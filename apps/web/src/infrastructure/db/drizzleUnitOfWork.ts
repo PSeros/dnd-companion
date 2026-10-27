@@ -1,0 +1,14 @@
+import type { Repositories, UnitOfWork } from '@dnd/application';
+import { DrizzleCampaignRepository } from '../campaigns/drizzleCampaignRepository';
+import { DrizzleInviteRepository } from '../campaigns/drizzleInviteRepository';
+import type { Database } from './database';
+
+export class DrizzleUnitOfWork implements UnitOfWork {
+  constructor(private readonly database: Database) {}
+
+  run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
+    return this.database.transaction((tx) =>
+      work({ campaigns: new DrizzleCampaignRepository(tx), invites: new DrizzleInviteRepository(tx) }),
+    );
+  }
+}

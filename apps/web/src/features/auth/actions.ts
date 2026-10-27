@@ -1,0 +1,62 @@
+'use server';
+
+import { getTranslations } from 'next-intl/server';
+import { redirect } from 'next/navigation';
+import { z } from 'zod';
+import { MIN_PASSWORD_LENGTH, type AuthResult } from '@/server/authService';
+import { serverContainer } from '@/server/compositionRoot';
+import type { FormState } from '../shared/formState';
+import { safeRedirectPath } from './safeRedirectPath';
+
+const registrationSchema = z.object({
+  name: z.string().trim().min(1, 'nameRequired').max(50, 'nameTooLong'),
+  email: z.email('emailInvalid'),
+  password: z.string().min(MIN_PASSWORD_LENGTH, 'passwordTooShort'),
+});
+
+const credentialsSchema = z.object({
+  email: z.email('emailInvalid'),
+  password: z.string().min(1, 'passwordTooShort'),
+});
+
+export async function registerAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const values = { name: String(formData.get('name') ?? ''), email: String(formData.get('email') ?? '') };
+  const parsed = registrationSchema.safeParse({ ...values, password: formData.get('password') });
+  if (!parsed.success) {
+    return validationFailure(parsed.error, values);
+  }
+  const result = await serverContainer().auth.register(parsed.data);
+  return finish(result, { values, next: formData.get('next') });
+}
+
+export async function signInAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const values = { email: String(formData.get('email') ?? '') };
+  const parsed = credentialsSchema.safeParse({ ...values, password: formData.get('password') });
+  if (!parsed.success) {
+    return validationFailure(parsed.error, values);
+  }
+  const result = await serverContainer().auth.signIn(parsed.data);
+  return finish(result, { values, next: formData.get('next') });
+}
+
+export async function signOutAction(): Promise<void> {
+  await serverContainer().auth.signOut();
+  redirect('/');
+}
+
+async function finish(
+  result: AuthResult,
+  context: { values: Readonly<Record<string, string>>; next: FormDataEntryValue | null },
+): Promise<FormState> {
+  if (!result.ok) {
+    const t = await getTranslations('auth.failures');
+    return { status: 'error', message: t(result.failure, { min: MIN_PASSWORD_LENGTH }), values: context.values };
+  }
+  redirect(safeRedirectPath(context.next));
+}
+
+async function validationFailure(error: z.ZodError, values: Readonly<Record<string, string>>): Promise<FormState> {
+  const t = await getTranslations('auth.validation');
+  const key = error.issues[0]?.message ?? 'emailInvalid';
+  return { status: 'error', message: t(key, { min: MIN_PASSWORD_LENGTH }), values };
+}

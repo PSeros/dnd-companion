@@ -1,0 +1,12 @@
+declare const brand: unique symbol;
+
+/** Verhindert, dass IDs verschiedener Entitäten verwechselt werden (z. B. UserId statt CampaignId). */
+export type Branded<T, B extends string> = T & { readonly [brand]: B };
+
+export type UserId = Branded<string, 'UserId'>;
+export type CampaignId = Branded<string, 'CampaignId'>;
+export type InviteToken = Branded<string, 'InviteToken'>;
+
+export const asUserId = (value: string): UserId => value as UserId;
+export const asCampaignId = (value: string): CampaignId => value as CampaignId;
+export const asInviteToken = (value: string): InviteToken => value as InviteToken;

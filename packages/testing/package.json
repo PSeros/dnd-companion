@@ -1,0 +1,17 @@
+{
+  "name": "@dnd/testing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Test-DSL: Builder, In-Memory-Adapter und Fakes für Ports.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dnd/application": "workspace:*",
+    "@dnd/domain": "workspace:*"
+  }
+}

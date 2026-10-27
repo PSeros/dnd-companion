@@ -1,0 +1,16 @@
+{
+  "name": "@dnd/content",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Seed-Quellen (SRD) und Parser, die sie in Domain-Inhalte übersetzen.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dnd/domain": "workspace:*"
+  }
+}

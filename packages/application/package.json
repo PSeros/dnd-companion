@@ -1,0 +1,19 @@
+{
+  "name": "@dnd/application",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Use Cases und Ports. Hängt nur von @dnd/domain ab.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@dnd/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@dnd/testing": "workspace:*"
+  }
+}

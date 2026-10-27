@@ -1,0 +1,184 @@
+{
+  "app": {
+    "name": "Abenteuer-Companion",
+    "tagline": "Charaktere, Kämpfe und das gemeinsame Wissen eurer Runde – an einem Ort."
+  },
+  "home": {
+    "register": "Konto erstellen",
+    "signIn": "Anmelden",
+    "toCampaigns": "Zu meinen Abenteuern",
+    "features": {
+      "characters": {
+        "title": "Charaktere",
+        "description": "Attribute, Fertigkeiten, Zauberplätze und Ressourcen – automatisch berechnet, für 5e 2014 und 2024."
+      },
+      "combat": {
+        "title": "Kampf",
+        "description": "Trefferpunkte, Zustände, Konzentration und Initiative – live für die ganze Gruppe."
+      },
+      "compendium": {
+        "title": "Zauber & Fähigkeiten",
+        "description": "Durchsuchen, filtern und per Hover nachlesen – auf Deutsch, metrisch."
+      },
+      "wiki": {
+        "title": "Wiki",
+        "description": "NPCs, Orte, Fraktionen und Legenden mit [[Wikilinks]], Backlinks und SL-Geheimnissen."
+      },
+      "sessions": {
+        "title": "Sessions",
+        "description": "Gemeinsames Session-Log mit Beiträgen aller Spieler und einem Rückblick vom SL."
+      },
+      "notes": {
+        "title": "Notizen",
+        "description": "Private und geteilte Notizen – du bestimmst, wer was sieht."
+      }
+    }
+  },
+  "nav": {
+    "campaigns": "Abenteuer",
+    "signIn": "Anmelden",
+    "register": "Registrieren",
+    "signOut": "Abmelden",
+    "userMenu": "Benutzermenü"
+  },
+  "auth": {
+    "signInTitle": "Anmelden",
+    "signInSubtitle": "Willkommen zurück am Spieltisch.",
+    "registerTitle": "Konto erstellen",
+    "registerSubtitle": "Ein Konto für alle deine Abenteuer und Charaktere.",
+    "name": "Anzeigename",
+    "namePlaceholder": "So sehen dich die anderen",
+    "email": "E-Mail",
+    "password": "Passwort",
+    "passwordHint": "Mindestens {min} Zeichen.",
+    "submitSignIn": "Anmelden",
+    "submitRegister": "Konto erstellen",
+    "noAccount": "Noch kein Konto?",
+    "hasAccount": "Schon ein Konto?",
+    "toRegister": "Jetzt registrieren",
+    "toSignIn": "Hier anmelden",
+    "failures": {
+      "emailTaken": "Diese E-Mail-Adresse ist bereits registriert.",
+      "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+      "invalidEmail": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "invalidPassword": "Das Passwort muss mindestens {min} Zeichen lang sein.",
+      "unknown": "Das hat leider nicht geklappt. Bitte versuch es noch einmal."
+    },
+    "validation": {
+      "nameRequired": "Bitte gib einen Anzeigenamen ein.",
+      "nameTooLong": "Der Anzeigename darf höchstens 50 Zeichen lang sein.",
+      "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
+      "passwordTooShort": "Das Passwort muss mindestens {min} Zeichen lang sein."
+    }
+  },
+  "editions": {
+    "2014": "5e (2014)",
+    "2024": "5e (2024)"
+  },
+  "roles": {
+    "gm": "Spielleitung",
+    "co_gm": "Co-Spielleitung",
+    "player": "Spieler:in",
+    "spectator": "Zuschauer:in"
+  },
+  "campaigns": {
+    "title": "Meine Abenteuer",
+    "new": "Neues Abenteuer",
+    "empty": "Du bist noch in keinem Abenteuer. Lege eins an oder lass dir von deiner Spielleitung einen Einladungslink schicken.",
+    "memberCount": "{count, plural, one {# Mitglied} other {# Mitglieder}}",
+    "create": {
+      "title": "Neues Abenteuer",
+      "subtitle": "Du wirst die Spielleitung und kannst danach Mitspieler einladen.",
+      "name": "Name",
+      "namePlaceholder": "z. B. Grabmal der Vernichtung",
+      "description": "Beschreibung",
+      "descriptionPlaceholder": "Worum geht es? (optional)",
+      "edition": "Regelversion",
+      "editionHint": "Die Regelversion lässt sich später nicht mehr ändern.",
+      "edition2014": "Das klassische Regelwerk (SRD 5.1).",
+      "edition2024": "Die überarbeiteten Regeln von 2024 (SRD 5.2.1).",
+      "submit": "Abenteuer anlegen",
+      "nameRequired": "Bitte gib dem Abenteuer einen Namen (höchstens 80 Zeichen).",
+      "descriptionTooLong": "Die Beschreibung darf höchstens 2000 Zeichen lang sein."
+    },
+    "nav": {
+      "overview": "Übersicht",
+      "members": "Mitglieder"
+    },
+    "overview": {
+      "group": "Gruppe",
+      "noDescription": "Noch keine Beschreibung.",
+      "invite": "Mitspieler einladen"
+    },
+    "members": {
+      "title": "Mitglieder",
+      "you": "du",
+      "joined": "dabei seit {date}",
+      "changeRole": "Rolle ändern",
+      "remove": "Entfernen",
+      "confirmRemove": "Wirklich entfernen?",
+      "leave": "Abenteuer verlassen",
+      "confirmLeave": "Wirklich verlassen?",
+      "cancel": "Abbrechen",
+      "unknownUser": "Unbekanntes Konto"
+    },
+    "invites": {
+      "title": "Einladungen",
+      "subtitle": "Wer den Link öffnet, kann dem Abenteuer mit der gewählten Rolle beitreten.",
+      "role": "Rolle",
+      "validity": "Gültigkeit",
+      "maxUses": "Nutzungen",
+      "validFor": "{days, plural, one {# Tag} other {# Tage}}",
+      "forever": "unbegrenzt",
+      "uses": "{count, plural, one {# Person} other {# Personen}}",
+      "unlimitedUses": "beliebig viele",
+      "create": "Link erstellen",
+      "empty": "Keine aktiven Einladungen.",
+      "copy": "Kopieren",
+      "copied": "Kopiert!",
+      "revoke": "Widerrufen",
+      "usage": "{uses} von {max} genutzt",
+      "usageUnlimited": "{uses}× genutzt",
+      "expires": "gültig bis {date}",
+      "neverExpires": "läuft nicht ab",
+      "status": {
+        "usable": "aktiv",
+        "expired": "abgelaufen",
+        "exhausted": "aufgebraucht",
+        "revoked": "widerrufen"
+      }
+    }
+  },
+  "invite": {
+    "title": "Einladung",
+    "invitedTo": "Du wurdest zum Abenteuer „{campaign}“ eingeladen.",
+    "asRole": "Rolle: {role} · Regelversion: {edition}",
+    "accept": "Beitreten",
+    "alreadyMember": "Du bist bereits Mitglied.",
+    "toCampaign": "Zum Abenteuer",
+    "signInFirst": "Melde dich an oder erstelle ein Konto, um beizutreten.",
+    "notFound": "Diese Einladung gibt es nicht (mehr).",
+    "unusable": {
+      "expired": "Diese Einladung ist abgelaufen. Bitte die Spielleitung um einen neuen Link.",
+      "exhausted": "Diese Einladung wurde bereits vollständig genutzt. Bitte die Spielleitung um einen neuen Link.",
+      "revoked": "Diese Einladung wurde widerrufen. Bitte die Spielleitung um einen neuen Link."
+    }
+  },
+  "errors": {
+    "campaignNotFound": "Dieses Abenteuer gibt es nicht oder du bist kein Mitglied.",
+    "permissionDenied": "Dazu fehlt dir die Berechtigung.",
+    "concurrentModification": "Jemand anderes hat gerade etwas geändert. Bitte lade die Seite neu und versuch es noch einmal.",
+    "invalidInput": "Bitte überprüfe deine Eingaben.",
+    "inviteNotFound": "Diese Einladung gibt es nicht (mehr)."
+  },
+  "footer": {
+    "attribution": "Lizenzhinweise",
+    "compatible": "5E-kompatibel"
+  },
+  "attribution": {
+    "title": "Lizenzhinweise",
+    "intro": "Regelinhalte dieser App stammen aus den System Reference Documents von Wizards of the Coast und stehen unter der Lizenz CC-BY-4.0.",
+    "german": "Deutsch",
+    "english": "Englisch"
+  }
+}

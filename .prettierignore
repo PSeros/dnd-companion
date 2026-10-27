@@ -1,0 +1,8 @@
+pnpm-lock.yaml
+packages/content/sources/
+docs/reference/
+.next/
+coverage/
+playwright-report/
+test-results/
+Additional_material_ToBeDeletetLater/
