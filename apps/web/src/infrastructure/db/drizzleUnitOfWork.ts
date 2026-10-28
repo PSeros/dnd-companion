@@ -1,6 +1,7 @@
 import type { Repositories, UnitOfWork } from '@dnd/application';
 import { DrizzleCampaignRepository } from '../campaigns/drizzleCampaignRepository';
 import { DrizzleInviteRepository } from '../campaigns/drizzleInviteRepository';
+import { DrizzleHomebrewRepository } from '../homebrew/drizzleHomebrewRepository';
 import type { Database } from './database';
 
 export class DrizzleUnitOfWork implements UnitOfWork {
@@ -8,7 +9,11 @@ export class DrizzleUnitOfWork implements UnitOfWork {
 
   run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
     return this.database.transaction((tx) =>
-      work({ campaigns: new DrizzleCampaignRepository(tx), invites: new DrizzleInviteRepository(tx) }),
+      work({
+        campaigns: new DrizzleCampaignRepository(tx),
+        invites: new DrizzleInviteRepository(tx),
+        homebrew: new DrizzleHomebrewRepository(tx),
+      }),
     );
   }
 }

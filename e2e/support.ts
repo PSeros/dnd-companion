@@ -28,7 +28,7 @@ export async function registerViaPage(page: Page, user: TestUser): Promise<void>
 export async function createCampaign(page: Page, campaign: { name: string; edition: '2014' | '2024' }): Promise<void> {
   await page.goto('/campaigns/new');
   await page.getByLabel('Name').fill(campaign.name);
-  await page.getByText(`5e (${campaign.edition})`).click();
+  await page.getByText(`5e · ${campaign.edition}`).click();
   await page.getByRole('button', { name: 'Abenteuer anlegen' }).click();
   await expect(page.getByRole('heading', { level: 1, name: campaign.name })).toBeVisible();
 }

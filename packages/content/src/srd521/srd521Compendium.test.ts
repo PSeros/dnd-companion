@@ -1,0 +1,105 @@
+import { readFileSync } from 'node:fs';
+import { CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
+import { describe, expect, it } from 'vitest';
+import { buildSrd521Compendium } from './srd521Compendium';
+
+const SOURCE = readFileSync(new URL('../../sources/srd521-de/srd521-de.md', import.meta.url), 'utf8');
+
+describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
+  const compendium = buildSrd521Compendium(SOURCE);
+  const spell = (name: string) => compendium.spells.find((candidate) => candidate.name === name);
+  const feature = (id: string) => compendium.features.find((candidate) => candidate.id === id);
+
+  it('enthält alle 339 Zauber mit eindeutigen Kennungen und Klassen', () => {
+    expect(compendium.spells).toHaveLength(339);
+    expect(new Set(compendium.spells.map((candidate) => candidate.id)).size).toBe(339);
+    expect(compendium.spells.filter((candidate) => candidate.classes.length === 0)).toEqual([]);
+  });
+
+  it('liest Feuerball nach den Regeln von 2024', () => {
+    expect(spell('Feuerball')).toMatchObject({
+      id: 'srd521:feuerball',
+      edition: '2024',
+      level: 3,
+      school: 'evocation',
+      castingTime: 'Aktion',
+      range: '45 Meter',
+      classes: ['wizard', 'sorcerer'],
+      higherLevels: 'Für jeden Zauberplatzgrad über dem 3. wird der Schaden um 1W6 erhöht.',
+    });
+  });
+
+  it('erkennt Rituale am Zeitaufwand und Verbesserungen von Zaubertricks', () => {
+    expect(spell('Alarm')).toMatchObject({ ritual: true, castingTime: '1 Minute oder Ritual' });
+    expect(spell('Feuerpfeil')?.higherLevels).toMatch(/1W10/);
+  });
+
+  it('kennt Zauber jeder Klasse und jedes Grades', () => {
+    for (const spellcastingClass of SPELLCASTING_CLASSES) {
+      expect(compendium.spells.some((candidate) => candidate.classes.includes(spellcastingClass))).toBe(true);
+    }
+    expect(new Set(compendium.spells.map((candidate) => candidate.level))).toEqual(
+      new Set([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]),
+    );
+  });
+
+  it('setzt verschachtelte Tabellen als saubere Markdown-Tabellen', () => {
+    expect(spell('Teleportieren')?.description).toContain('| Sehr vertraut | 1–5 | 6–13 | 14–24 | 25–100 |');
+    expect(spell('Wetterkontrolle')?.description).toContain('**Wind**\n\n| Stufe | Bedingung |');
+  });
+
+  it('enthält alle 15 Zustände in der Fassung von 2024', () => {
+    expect(compendium.conditions.map((condition) => condition.key).sort()).toEqual([...CONDITION_KEYS].sort());
+    const exhaustion = compendium.conditions.find((condition) => condition.key === 'exhaustion');
+    expect(exhaustion?.description).toContain('doppelter Höhe deiner Erschöpfungsstufen');
+  });
+
+  it('liest Klassenmerkmale mit Stufe aus der Überschrift, ohne die Klassentabelle', () => {
+    expect(feature('srd521:barbar-kampfrausch')).toMatchObject({
+      kind: 'classFeature',
+      level: 1,
+      characterClass: 'barbarian',
+    });
+    expect(feature('srd521:barbar-kampfrausch')?.description).not.toContain('Übungsbonus');
+    expect(feature('srd521:pfad-des-berserkers-raserei')).toMatchObject({ kind: 'subclassFeature', level: 3 });
+  });
+
+  it('liest Talente mit Kategorie und Voraussetzung', () => {
+    expect(feature('srd521:wachsam')).toMatchObject({ featCategory: 'origin', prerequisite: null });
+    expect(feature('srd521:ringer')).toMatchObject({
+      featCategory: 'general',
+      prerequisite: 'min. 4. Stufe, min. Stärke oder Geschicklichkeit 13',
+    });
+    expect(compendium.features.filter((candidate) => candidate.kind === 'feat')).toHaveLength(17);
+  });
+
+  it('liest Unterklassen vollständig, auch wenn ihre Überschrift unter einer Tabelle der Nachbarspalte steht', () => {
+    const names = (origin: string) =>
+      compendium.features.filter((candidate) => candidate.origin === origin).map((candidate) => candidate.name);
+
+    expect(names('Schwur der Hingabe')).toEqual([
+      'Heilige Waffe',
+      'Schwurzauber der Hingabe',
+      'Aura der Hingabe',
+      'Schützendes Niederstrecken',
+      'Heiliger Nimbus',
+    ]);
+    expect(names('Unhold-Schutzherr')).toHaveLength(5);
+  });
+
+  it('ordnet Speziesmerkmale ihrer Spezies zu und liest Tabellenköpfe nicht als Merkmal', () => {
+    expect(feature('srd521:zwerg-dunkelsicht')?.species).toBe('Zwerg');
+    expect(feature('srd521:tiefling-erbe')).toBeUndefined();
+    expect(feature('srd521:tiefling-unholdisches-erbe')?.description).toContain('| Abyssisch |');
+  });
+
+  it('liest Speziesmerkmale und Anrufungen mit eindeutigen Kennungen', () => {
+    const ids = compendium.features.map((candidate) => candidate.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(feature('srd521:zwerg-dunkelsicht')?.kind).toBe('speciesTrait');
+    expect(feature('srd521:schauerliche-anrufung-aufsteigender-schritt')).toMatchObject({
+      level: 5,
+      characterClass: 'warlock',
+    });
+  });
+});

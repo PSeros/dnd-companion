@@ -22,7 +22,10 @@
     "db:up": "${CONTAINER_ENGINE:-docker} compose up -d db",
     "db:down": "${CONTAINER_ENGINE:-docker} compose down",
     "db:generate": "pnpm --filter @dnd/web db:generate",
-    "db:migrate": "pnpm --filter @dnd/web db:migrate"
+    "db:migrate": "pnpm --filter @dnd/web db:migrate",
+    "content:generate": "tsx --tsconfig packages/content/tsconfig.json packages/content/scripts/generateContent.ts",
+    "content:extract": "tsx --tsconfig packages/content/tsconfig.json packages/content/scripts/extractPdfText.ts",
+    "content:check": "tsx --tsconfig apps/web/tsconfig.json apps/web/scripts/checkContentPacks.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
@@ -33,6 +36,7 @@
     "eslint-config-next": "16.4.3",
     "globals": "17.13.0",
     "prettier": "3.9.10",
+    "tsx": "4.23.15",
     "typescript": "6.0.3",
     "typescript-eslint": "8.72.1",
     "vitest": "5.0.5"

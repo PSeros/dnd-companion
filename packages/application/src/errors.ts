@@ -20,3 +20,18 @@ export class InviteNotFoundError extends Error {
     this.name = 'InviteNotFoundError';
   }
 }
+
+export class CompendiumEntryNotFoundError extends Error {
+  constructor(kind: string, slug: string) {
+    super(`Kompendium-Eintrag ${kind}/${slug} nicht gefunden`);
+    this.name = 'CompendiumEntryNotFoundError';
+  }
+}
+
+/** Gilt auch für fremde Einträge – deren Existenz wird nicht verraten. */
+export class HomebrewNotFoundError extends Error {
+  constructor(id: string) {
+    super(`Homebrew ${id} nicht gefunden`);
+    this.name = 'HomebrewNotFoundError';
+  }
+}

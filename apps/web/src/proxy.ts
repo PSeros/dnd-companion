@@ -15,5 +15,5 @@ export function proxy(request: NextRequest): NextResponse {
 }
 
 export const config = {
-  matcher: ['/campaigns/:path*', '/characters/:path*'],
+  matcher: ['/campaigns/:path*', '/characters/:path*', '/compendium/:path*', '/homebrew/:path*'],
 };

@@ -1,0 +1,165 @@
+'use client';
+
+import type { CompendiumHit, CompendiumHitKind } from '@dnd/application';
+import { Activity, FlaskConical, type LucideIcon, Map, Search, Sparkles, Wand } from 'lucide-react';
+import type { Route } from 'next';
+import { usePathname, useRouter } from 'next/navigation';
+import { useTranslations } from 'next-intl';
+import { useEffect, useState } from 'react';
+import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { CAMPAIGN_PARAM, campaignIdFromPath, EMPTY_RESULTS, hitHref, type SearchResults } from '../searchResults';
+
+const DEBOUNCE_MS = 150;
+
+/** Globale Schnellsuche (Strg/⌘ + K) über Abenteuer und Kompendium. */
+export function CommandPalette() {
+  const t = useTranslations('commandPalette');
+  const [open, setOpen] = useState(false);
+  const [query, setQuery] = useState('');
+  const campaignId = campaignIdFromPath(usePathname());
+  const results = useSearchResults(query, campaignId);
+  const router = useRouter();
+  useShortcut(() => setOpen((isOpen) => !isOpen));
+
+  const go = (href: string) => {
+    setOpen(false);
+    setQuery('');
+    router.push(href as Route);
+  };
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => setOpen(true)}
+        className="flex h-9 items-center gap-2 rounded-lg border bg-card px-2.5 text-sm text-muted-foreground transition-colors hover:text-foreground sm:px-3"
+      >
+        <Search aria-hidden className="size-4" />
+        <span className="sr-only sm:not-sr-only">{t('open')}</span>
+        <kbd className="hidden rounded border border-input px-1.5 font-sans text-[11px] lg:inline">Strg K</kbd>
+      </button>
+      <Dialog open={open} onOpenChange={setOpen}>
+        <DialogContent className="overflow-hidden p-0 sm:max-w-xl" showCloseButton={false}>
+          <DialogTitle className="sr-only">{t('open')}</DialogTitle>
+          <DialogDescription className="sr-only">{t('hint')}</DialogDescription>
+          <Command shouldFilter={false} className="[&_[cmdk-group-heading]]:text-muted-foreground">
+            <CommandInput value={query} onValueChange={setQuery} placeholder={t('placeholder')} />
+            <CommandList className="max-h-96">
+              <CommandEmpty>{query.trim() === '' ? t('hint') : t('empty')}</CommandEmpty>
+              <ResultGroups results={results} campaignId={campaignId} onSelect={go} />
+            </CommandList>
+          </Command>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+}
+
+const HIT_GROUPS: readonly { kind: CompendiumHitKind; heading: string; icon: LucideIcon }[] = [
+  { kind: 'spell', heading: 'spells', icon: Sparkles },
+  { kind: 'feature', heading: 'abilities', icon: Wand },
+  { kind: 'condition', heading: 'conditions', icon: Activity },
+];
+
+function ResultGroups(props: {
+  readonly results: SearchResults;
+  readonly campaignId: string | undefined;
+  readonly onSelect: (href: string) => void;
+}) {
+  const t = useTranslations('commandPalette');
+  const { results, onSelect } = props;
+  return (
+    <>
+      {results.campaigns.length > 0 && (
+        <CommandGroup heading={t('groups.campaigns')}>
+          {results.campaigns.map((campaign) => (
+            <CommandItem
+              key={campaign.id}
+              value={`campaign-${campaign.id}`}
+              onSelect={() => onSelect(`/campaigns/${campaign.id}`)}
+            >
+              <Map aria-hidden className="text-primary" />
+              {campaign.name}
+            </CommandItem>
+          ))}
+        </CommandGroup>
+      )}
+      {HIT_GROUPS.map(({ kind, heading, icon: Icon }) => {
+        const hits = results.hits.filter((hit) => hit.kind === kind);
+        return (
+          hits.length > 0 && (
+            <CommandGroup key={kind} heading={t(`groups.${heading}`)}>
+              {hits.map((hit) => (
+                <CommandItem
+                  key={`${hit.slug}-${hit.edition}`}
+                  value={`${kind}-${hit.slug}-${hit.edition}`}
+                  onSelect={() => onSelect(hitHref(hit, props.campaignId))}
+                >
+                  <Icon aria-hidden className="text-primary" />
+                  <span className="flex-1">{hit.name}</span>
+                  <HitDetails hit={hit} showEdition={props.campaignId === undefined} />
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )
+        );
+      })}
+    </>
+  );
+}
+
+function HitDetails({ hit, showEdition }: { readonly hit: CompendiumHit; readonly showEdition: boolean }) {
+  const t = useTranslations();
+  const detail =
+    hit.kind === 'spell'
+      ? t('spells.level', { level: hit.level ?? 0 })
+      : [hit.origin, hit.level === null ? null : t('abilities.level', { level: hit.level })]
+          .filter(Boolean)
+          .join(' · ');
+  return (
+    <span className="flex items-center gap-1.5 text-xs text-muted-foreground">
+      {hit.homebrew && (
+        <FlaskConical aria-label={t('compendium.sources.homebrew')} className="size-3.5 text-buff-foreground" />
+      )}
+      {detail}
+      {showEdition && <span className="rounded border border-input px-1 text-[10px]">{hit.edition}</span>}
+    </span>
+  );
+}
+
+function useSearchResults(query: string, campaignId: string | undefined): SearchResults {
+  const [latest, setLatest] = useState<SearchResults>(EMPTY_RESULTS);
+  const hasQuery = query.trim() !== '';
+  useEffect(() => {
+    if (!hasQuery) {
+      return undefined;
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => {
+      const scope = campaignId === undefined ? '' : `&${CAMPAIGN_PARAM}=${campaignId}`;
+      fetch(`/api/search?q=${encodeURIComponent(query)}${scope}`, { signal: controller.signal })
+        .then((response) => (response.ok ? (response.json() as Promise<SearchResults>) : EMPTY_RESULTS))
+        .then(setLatest)
+        .catch(() => undefined);
+    }, DEBOUNCE_MS);
+    return () => {
+      clearTimeout(timeout);
+      controller.abort();
+    };
+  }, [query, hasQuery, campaignId]);
+  return hasQuery ? latest : EMPTY_RESULTS;
+}
+
+function useShortcut(toggle: () => void): void {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key.toLowerCase() === 'k' && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault();
+        toggle();
+      }
+    };
+    document.addEventListener('keydown', onKeyDown);
+    return () => document.removeEventListener('keydown', onKeyDown);
+  }, [toggle]);
+}

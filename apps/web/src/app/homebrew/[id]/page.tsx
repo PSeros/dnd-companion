@@ -1,0 +1,78 @@
+import { HomebrewNotFoundError } from '@dnd/application';
+import { asHomebrewId, homebrewName } from '@dnd/domain';
+import { ArrowLeft, ExternalLink, Share2 } from 'lucide-react';
+import type { Route } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
+import { z } from 'zod';
+import { EditionBadge } from '@/features/campaigns/components/EditionBadge';
+import { DeleteHomebrewButton } from '@/features/homebrew/components/DeleteHomebrewButton';
+import { HomebrewForm } from '@/features/homebrew/components/HomebrewForm';
+import { ShareList } from '@/features/homebrew/components/ShareList';
+import { homebrewListItem, shareOptions } from '@/features/homebrew/presenters';
+import { serverContainer } from '@/server/compositionRoot';
+import { requireUser } from '@/server/session';
+
+async function loadOwnEntry(id: string) {
+  const user = await requireUser();
+  const parsedId = z.uuid().safeParse(id);
+  if (!parsedId.success) {
+    notFound();
+  }
+  const { useCases } = serverContainer();
+  try {
+    const [entry, campaigns] = await Promise.all([
+      useCases.getHomebrew.execute({ actorId: user.id, id: asHomebrewId(parsedId.data) }),
+      useCases.listMyCampaigns.execute({ actorId: user.id }),
+    ]);
+    return { entry, campaigns };
+  } catch (error) {
+    if (error instanceof HomebrewNotFoundError) {
+      notFound();
+    }
+    throw error;
+  }
+}
+
+export default async function EditHomebrewPage({ params }: { readonly params: Promise<{ id: string }> }) {
+  const [{ entry, campaigns }, t] = await Promise.all([loadOwnEntry((await params).id), getTranslations('homebrew')]);
+  const item = homebrewListItem(entry, campaigns);
+  return (
+    <div className="space-y-8">
+      <Link
+        href="/homebrew"
+        className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
+      >
+        <ArrowLeft aria-hidden className="size-4" />
+        {t('back')}
+      </Link>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <p className="text-xs tracking-[0.14em] text-muted-foreground uppercase">{t(`kinds.${item.kind}`)}</p>
+          <h1 className="mt-1 text-3xl font-semibold sm:text-4xl">{homebrewName(entry)}</h1>
+          <div className="mt-3 flex flex-wrap items-center gap-3">
+            <EditionBadge edition={entry.edition} />
+            <Link
+              href={item.compendiumHref as Route}
+              className="inline-flex items-center gap-1.5 text-sm text-primary hover:underline"
+            >
+              <ExternalLink aria-hidden className="size-4" />
+              {t('viewInCompendium')}
+            </Link>
+          </div>
+        </div>
+        <DeleteHomebrewButton entryId={entry.id} />
+      </header>
+      <HomebrewForm target={{ mode: 'edit', id: entry.id, content: entry.content }} />
+      <section className="space-y-3">
+        <h2 className="flex items-center gap-2 text-xl font-semibold">
+          <Share2 aria-hidden className="size-5 text-primary" />
+          {t('share.title')}
+        </h2>
+        <p className="text-sm text-muted-foreground">{t('share.hint')}</p>
+        <ShareList entryId={entry.id} options={shareOptions(entry, campaigns)} />
+      </section>
+    </div>
+  );
+}

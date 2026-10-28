@@ -1,0 +1,81 @@
+import { type ConditionRule, contentId, type Feature, type Spell, slugify } from '@dnd/domain';
+import { parseConditionSections } from '../conditions/conditionSections';
+import { toFeatures } from '../features/parsedFeature';
+import { parseSchoolLineWithClasses } from '../spells/schoolLine';
+import { spellSections } from '../spells/spellSections';
+import { parseSpellText } from '../spells/spellText';
+import { withCuratedRanges } from '../structured/curatedTables';
+import { parseHeading, StructuredDocument } from '../structured/structuredDocument';
+import { SRD521_CURATED_RANGES } from './curatedTables';
+import { parseSrd521Features } from './srd521Features';
+
+export interface Srd521Compendium {
+  readonly spells: readonly Spell[];
+  readonly conditions: readonly ConditionRule[];
+  readonly features: readonly Feature[];
+}
+
+const SOURCE = 'srd521';
+const EDITION = '2024';
+
+/** Baut das Kompendium aus dem strukturierten Text des offiziellen deutschen SRD 5.2.1 (Regelversion 2024). */
+export function buildSrd521Compendium(sourceText: string): Srd521Compendium {
+  const document = new StructuredDocument(sourceText);
+  return {
+    spells: parseSpells(document),
+    conditions: parseConditions(document),
+    features: toFeatures(parseSrd521Features(document), SOURCE, EDITION),
+  };
+}
+
+const HIGHER_LEVEL_LABELS = ['Verwenden von Zauberplätzen höheren Grades', 'Zaubertrick-Aufwertung'];
+
+/** 2024 steht die Klassenliste in der Schulzeile, das Ritual im Zeitaufwand („1 Minute oder Ritual“). */
+function parseSpells(document: StructuredDocument): Spell[] {
+  const section = document.heading('Beschreibungen der Zauber', { level: 3 });
+  return spellSections(document, section, (line) => parseSchoolLineWithClasses(line) !== null).map(
+    ({ name, schoolLine, lines }): Spell => {
+      const { school, level, classes } = parseSchoolLineWithClasses(schoolLine) ?? {
+        school: 'abjuration',
+        level: 0,
+        classes: [],
+      };
+      const text = parseSpellText({
+        name,
+        lines: withCuratedRanges(name, lines, SRD521_CURATED_RANGES[name]),
+        higherLevelLabels: HIGHER_LEVEL_LABELS,
+      });
+      return {
+        id: contentId(SOURCE, slugify(name)),
+        slug: slugify(name),
+        source: SOURCE,
+        edition: EDITION,
+        name,
+        level,
+        school,
+        ritual: text.castingTime.includes('Ritual'),
+        concentration: text.duration.startsWith('Konzentration'),
+        ...text,
+        classes,
+      };
+    },
+  );
+}
+
+const CONDITION_TITLE = /^(.+) \(Zustand\)$/;
+
+/** Im Regelglossar heißen Zustände „Betäubt (Zustand)“; jeder Eintrag endet vor der nächsten Überschrift. */
+function parseConditions(document: StructuredDocument): ConditionRule[] {
+  const lines = document.body(document.heading('Regelglossar', { level: 2 }));
+  return parseConditionSections(
+    lines,
+    (line) => CONDITION_TITLE.exec(parseHeading(line)?.title ?? '')?.[1] ?? null,
+    (line) => parseHeading(line) !== null,
+  ).map((condition) => ({
+    ...condition,
+    id: contentId(SOURCE, slugify(condition.name)),
+    slug: slugify(condition.name),
+    source: SOURCE,
+    edition: EDITION,
+  }));
+}

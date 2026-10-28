@@ -1,9 +1,19 @@
 import type { InviteView } from '@dnd/application';
+import type { InviteStatus } from '@dnd/domain';
+import { Ban, CheckCircle2, CircleSlash, Clock, Hourglass, Users, type LucideIcon } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { CopyLinkButton } from './CopyLinkButton';
 import { RevokeInviteButton } from './RevokeInviteButton';
+import { RoleBadge } from './RoleBadge';
+
+const STATUS_ICONS: Readonly<Record<InviteStatus, LucideIcon>> = {
+  usable: CheckCircle2,
+  expired: Clock,
+  exhausted: CircleSlash,
+  revoked: Ban,
+};
 
 export function InviteList(props: {
   readonly campaignId: string;
@@ -29,29 +39,29 @@ export function InviteList(props: {
 }
 
 function InviteRow(props: { readonly campaignId: string; readonly invite: InviteView; readonly url: string }) {
-  const t = useTranslations();
+  const t = useTranslations('campaigns.invites');
   const format = useFormatter();
   const { invite } = props;
+  const StatusIcon = STATUS_ICONS[invite.status];
   return (
-    <li className="space-y-3 p-4" data-testid="invite-row">
-      <div className="flex flex-wrap items-center gap-2 text-sm">
-        <Badge variant={invite.status === 'usable' ? 'default' : 'secondary'}>
-          {t(`campaigns.invites.status.${invite.status}`)}
+    <li className="space-y-3 px-4 py-4 sm:px-5" data-testid="invite-row">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+        <Badge variant={invite.status === 'usable' ? 'default' : 'secondary'} className="gap-1.5">
+          <StatusIcon aria-hidden />
+          {t(`status.${invite.status}`)}
         </Badge>
-        <span>{t(`roles.${invite.role}`)}</span>
-        <span className="text-muted-foreground">
-          ·{' '}
+        <RoleBadge role={invite.role} className="bg-transparent" />
+        <span className="flex items-center gap-1.5 text-muted-foreground">
+          <Users aria-hidden className="size-4" />
           {invite.maxUses === null
-            ? t('campaigns.invites.usageUnlimited', { uses: invite.uses })
-            : t('campaigns.invites.usage', { uses: invite.uses, max: invite.maxUses })}
+            ? t('usageUnlimited', { uses: invite.uses })
+            : t('usage', { uses: invite.uses, max: invite.maxUses })}
         </span>
-        <span className="text-muted-foreground">
-          ·{' '}
+        <span className="flex items-center gap-1.5 text-muted-foreground">
+          <Hourglass aria-hidden className="size-4" />
           {invite.expiresAt === null
-            ? t('campaigns.invites.neverExpires')
-            : t('campaigns.invites.expires', {
-                date: format.dateTime(invite.expiresAt, { dateStyle: 'medium', timeStyle: 'short' }),
-              })}
+            ? t('neverExpires')
+            : t('expires', { date: format.dateTime(invite.expiresAt, { dateStyle: 'medium', timeStyle: 'short' }) })}
         </span>
       </div>
       <div className="flex flex-wrap items-center gap-2">

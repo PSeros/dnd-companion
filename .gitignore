@@ -21,6 +21,9 @@ blob-report/
 .cache/
 
 uploads/
+
+# Inhaltspakete der Instanz (Buchinhalte) gehören in ein eigenes privates Repository – nie hierher
+inhalte/
 .DS_Store
 .idea/
 .vscode/*

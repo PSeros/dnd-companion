@@ -39,7 +39,13 @@
     "signIn": "Anmelden",
     "register": "Registrieren",
     "signOut": "Abmelden",
-    "userMenu": "Benutzermenü"
+    "userMenu": "Benutzermenü",
+    "main": "Hauptnavigation",
+    "characters": "Charaktere",
+    "compendium": "Kompendium",
+    "soon": "bald",
+    "search": "Suchen",
+    "homebrew": "Homebrew"
   },
   "auth": {
     "signInTitle": "Anmelden",
@@ -72,8 +78,8 @@
     }
   },
   "editions": {
-    "2014": "5e (2014)",
-    "2024": "5e (2024)"
+    "2014": "5e · 2014",
+    "2024": "5e · 2024"
   },
   "roles": {
     "gm": "Spielleitung",
@@ -102,13 +108,24 @@
       "descriptionTooLong": "Die Beschreibung darf höchstens 2000 Zeichen lang sein."
     },
     "nav": {
+      "label": "Bereiche des Abenteuers",
       "overview": "Übersicht",
-      "members": "Mitglieder"
+      "combat": "Kampf",
+      "spells": "Zauber",
+      "abilities": "Fähigkeiten",
+      "sessions": "Sessions",
+      "wiki": "Wiki",
+      "notes": "Notizen",
+      "members": "Mitglieder",
+      "live": "live",
+      "rules": "Regeln"
     },
     "overview": {
       "group": "Gruppe",
       "noDescription": "Noch keine Beschreibung.",
-      "invite": "Mitspieler einladen"
+      "invite": "Mitspieler einladen",
+      "about": "Über das Abenteuer",
+      "inviteHint": "Teile einen Einladungslink, damit deine Gruppe beitreten kann."
     },
     "members": {
       "title": "Mitglieder",
@@ -147,7 +164,10 @@
         "exhausted": "aufgebraucht",
         "revoked": "widerrufen"
       }
-    }
+    },
+    "eyebrow": "Abenteuer",
+    "subtitle": "Alle Runden, in denen du spielst oder leitest.",
+    "emptyTitle": "Noch keine Abenteuer"
   },
   "invite": {
     "title": "Einladung",
@@ -169,7 +189,9 @@
     "permissionDenied": "Dazu fehlt dir die Berechtigung.",
     "concurrentModification": "Jemand anderes hat gerade etwas geändert. Bitte lade die Seite neu und versuch es noch einmal.",
     "invalidInput": "Bitte überprüfe deine Eingaben.",
-    "inviteNotFound": "Diese Einladung gibt es nicht (mehr)."
+    "inviteNotFound": "Diese Einladung gibt es nicht (mehr).",
+    "homebrewNotFound": "Diesen Homebrew-Eintrag gibt es nicht (mehr).",
+    "homebrewEditionMismatch": "Homebrew lässt sich nur mit Abenteuern derselben Regelversion teilen."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -180,5 +202,217 @@
     "intro": "Regelinhalte dieser App stammen aus den System Reference Documents von Wizards of the Coast und stehen unter der Lizenz CC-BY-4.0.",
     "german": "Deutsch",
     "english": "Englisch"
+  },
+  "compendium": {
+    "title": "Kompendium",
+    "subtitle": "Regeltexte aus den offiziellen deutschen Systemreferenzdokumenten 5.1 (2014) und 5.2.1 (2024) – durchsuchbar, verlinkbar, mit eigenem Homebrew.",
+    "sections": {
+      "spells": {
+        "title": "Zauber",
+        "description": "Alle Zauber mit Suche und Filtern nach Grad, Schule und Klasse."
+      },
+      "conditions": {
+        "title": "Zustände",
+        "description": "Von Bezaubert bis Versteinert – was jeder Zustand bewirkt."
+      },
+      "abilities": {
+        "title": "Fähigkeiten",
+        "description": "Klassen- und Unterklassenmerkmale, Volks- und Speziesmerkmale, Talente."
+      },
+      "items": {
+        "title": "Gegenstände",
+        "description": "Magische Gegenstände und Ausrüstung."
+      },
+      "monsters": {
+        "title": "Bestiarium",
+        "description": "Monster mit vollständigem Statblock."
+      }
+    },
+    "source": "Quelle: {source} · CC-BY-4.0",
+    "sources": {
+      "srd51": "SRD 5.1 (deutsch)",
+      "srd521": "SRD 5.2.1 (deutsch)",
+      "homebrew": "Homebrew"
+    },
+    "back": "Zurück zur Übersicht",
+    "filters": {
+      "scope": "Regeln & Quelle"
+    },
+    "homebrewShort": "HB",
+    "homebrewSource": "Quelle: Homebrew",
+    "packSource": "Quelle: Inhaltspaket „{name}“",
+    "editionSwitch": "Fassung wählen"
+  },
+  "spells": {
+    "title": "Zauber",
+    "searchPlaceholder": "Zauber suchen …",
+    "searchLabel": "Zauber suchen",
+    "count": "{count, plural, =0 {Keine Zauber gefunden} one {# Zauber} other {# Zauber}}",
+    "empty": "Kein Zauber passt zu diesen Filtern.",
+    "reset": "Filter zurücksetzen",
+    "filters": {
+      "levels": "Grad",
+      "schools": "Schule",
+      "classes": "Klasse",
+      "flags": "Eigenschaften"
+    },
+    "level": "{level, select, 0 {Zaubertrick} other {{level}. Grad}}",
+    "levelShort": "{level, select, 0 {Trick} other {{level}.}}",
+    "ritual": "Ritual",
+    "concentration": "Konzentration",
+    "fields": {
+      "castingTime": "Zeitaufwand",
+      "range": "Reichweite",
+      "components": "Komponenten",
+      "duration": "Wirkungsdauer",
+      "classes": "Klassen"
+    },
+    "material": "Material: {material}",
+    "higherLevels": "Auf höheren Graden",
+    "schools": {
+      "abjuration": "Bannmagie",
+      "conjuration": "Beschwörung",
+      "divination": "Erkenntnis",
+      "enchantment": "Verzauberung",
+      "evocation": "Hervorrufung",
+      "illusion": "Illusion",
+      "necromancy": "Nekromantie",
+      "transmutation": "Verwandlung"
+    },
+    "classes": {
+      "bard": "Barde",
+      "cleric": "Kleriker",
+      "druid": "Druide",
+      "paladin": "Paladin",
+      "ranger": "Waldläufer",
+      "sorcerer": "Zauberer",
+      "warlock": "Hexenmeister",
+      "wizard": "Magier"
+    }
+  },
+  "conditions": {
+    "title": "Zustände",
+    "subtitle": "Was jeder Zustand bewirkt – in der Fassung der gewählten Regelversion."
+  },
+  "tooltip": {
+    "loading": "Lade Regeltext …",
+    "error": "Regeltext konnte nicht geladen werden.",
+    "more": "Ganzen Text lesen",
+    "facts": {
+      "castingTime": "Zeitaufwand",
+      "range": "Reichweite",
+      "components": "Komponenten",
+      "duration": "Wirkungsdauer",
+      "prerequisite": "Voraussetzung"
+    }
+  },
+  "commandPalette": {
+    "open": "Suchen",
+    "placeholder": "Zauber, Fähigkeiten, Zustände, Abenteuer …",
+    "empty": "Keine Treffer.",
+    "hint": "Tippe, um das Kompendium zu durchsuchen.",
+    "groups": {
+      "campaigns": "Abenteuer",
+      "spells": "Zauber",
+      "abilities": "Fähigkeiten",
+      "conditions": "Zustände"
+    }
+  },
+  "abilities": {
+    "title": "Fähigkeiten",
+    "subtitle": "Klassen- und Volksmerkmale, Talente und Hintergrundmerkmale – mit Suche und Filtern.",
+    "searchPlaceholder": "Fähigkeit suchen …",
+    "searchLabel": "Fähigkeiten suchen",
+    "count": "{count, plural, =0 {Keine Fähigkeiten gefunden} one {# Fähigkeit} other {# Fähigkeiten}}",
+    "empty": "Keine Fähigkeit passt zu diesen Filtern.",
+    "level": "Stufe {level}",
+    "prerequisite": "Voraussetzung",
+    "filters": {
+      "kinds": "Art",
+      "classes": "Klasse",
+      "species": "{edition, select, 2014 {Volk} 2024 {Spezies} other {Volk/Spezies}}",
+      "origins": "Gruppe",
+      "featCategories": "Talentkategorie"
+    },
+    "kinds": {
+      "classFeature": "Klassenmerkmal",
+      "subclassFeature": "Unterklassenmerkmal",
+      "speciesTrait": "Volks-/Speziesmerkmal",
+      "feat": "Talent",
+      "backgroundFeature": "Hintergrundmerkmal"
+    },
+    "featCategories": {
+      "origin": "Herkunft",
+      "general": "Allgemein",
+      "fightingStyle": "Kampfstil",
+      "epicBoon": "Epische Gabe"
+    }
+  },
+  "classes": {
+    "barbarian": "Barbar",
+    "bard": "Barde",
+    "cleric": "Kleriker",
+    "druid": "Druide",
+    "fighter": "Kämpfer",
+    "monk": "Mönch",
+    "paladin": "Paladin",
+    "ranger": "Waldläufer",
+    "rogue": "Schurke",
+    "sorcerer": "Zauberer",
+    "warlock": "Hexenmeister",
+    "wizard": "Magier"
+  },
+  "homebrew": {
+    "title": "Homebrew",
+    "subtitle": "Eigene Zauber, Talente und Merkmale. Sie erscheinen in deinem Kompendium und in den Abenteuern, mit denen du sie teilst.",
+    "newSpell": "Neuer Zauber",
+    "newFeature": "Neue Fähigkeit",
+    "emptyTitle": "Noch kein Homebrew",
+    "empty": "Lege deinen ersten eigenen Zauber oder eine eigene Fähigkeit an – etwa Feenstaub-Zauber oder ein Volksmerkmal.",
+    "kinds": {
+      "spell": "Zauber",
+      "feature": "Fähigkeit"
+    },
+    "edit": "Bearbeiten",
+    "editNamed": "{name} bearbeiten",
+    "back": "Zurück zu Homebrew",
+    "editionHint": "Die Regelversion lässt sich später nicht mehr ändern – geteilt wird nur mit Abenteuern derselben Version.",
+    "viewInCompendium": "Im Kompendium ansehen",
+    "delete": "Löschen",
+    "confirmDelete": "Endgültig löschen",
+    "cancel": "Abbrechen",
+    "saved": "Gespeichert.",
+    "share": {
+      "title": "Mit Abenteuern teilen",
+      "hint": "Geteiltes Homebrew sehen alle Mitglieder des Abenteuers in dessen Kompendium.",
+      "noCampaigns": "Du bist noch in keinem Abenteuer.",
+      "incompatible": "andere Regelversion",
+      "share": "Teilen",
+      "unshare": "Nicht mehr teilen",
+      "shareIn": "In {name} teilen",
+      "unshareIn": "In {name} nicht mehr teilen"
+    },
+    "form": {
+      "name": "Name",
+      "description": "Beschreibung",
+      "higherLevels": "Auf höheren Graden (optional)",
+      "create": "Anlegen",
+      "save": "Speichern",
+      "write": "Schreiben",
+      "preview": "Vorschau",
+      "emptyPreview": "Noch kein Text.",
+      "markdownHint": "Markdown: **fett**, _kursiv_, Listen mit „- “, Tabellen mit „| … |“.",
+      "level": "Grad",
+      "school": "Schule",
+      "verbal": "Verbal (V)",
+      "somatic": "Gestik (G)",
+      "material": "Material (M)",
+      "materialText": "Materialkomponente, z. B. „eine Prise Feenstaub“",
+      "featureKind": "Art",
+      "origin": "Herkunft",
+      "originPlaceholder": "z. B. Fairy, Summoner, Pfad des Sturms",
+      "featureLevel": "Ab Stufe (optional)",
+      "none": "—"
+    }
   }
 }

@@ -1,22 +1,36 @@
+import type { Route } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
+import { GLOBAL_NAVIGATION } from '@/features/navigation/navigation';
+import { CommandPalette } from '@/features/search/components/CommandPalette';
 import { currentUser } from '@/server/session';
+import { LogoMark } from './LogoMark';
 import { UserMenu } from './UserMenu';
 
 export async function SiteHeader() {
   const [t, user] = await Promise.all([getTranslations(), currentUser()]);
   return (
-    <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4">
-        <Link href="/" className="font-[family-name:var(--font-display)] text-lg font-semibold">
-          {t('app.name')}
+    <header className="sticky top-0 z-40 border-b bg-header/90 backdrop-blur">
+      <div className="mx-auto flex h-15 max-w-7xl items-center gap-6 px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2.5">
+          <LogoMark />
+          <span className="font-display text-base font-bold tracking-wide text-heading sm:text-lg">
+            {t('app.name')}
+          </span>
         </Link>
         {user !== null && (
-          <nav className="text-sm">
-            <Link href="/campaigns" className="text-muted-foreground hover:text-foreground">
-              {t('nav.campaigns')}
-            </Link>
+          <nav aria-label={t('nav.main')} className="hidden items-center gap-1 md:flex">
+            {GLOBAL_NAVIGATION.filter((item) => item.available).map(({ key, href, icon: Icon }) => (
+              <Link
+                key={key}
+                href={href as Route}
+                className="flex items-center gap-2 rounded-md px-3 py-1.5 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+              >
+                <Icon aria-hidden className="size-4" />
+                {t(`nav.${key}`)}
+              </Link>
+            ))}
           </nav>
         )}
         <div className="ml-auto flex items-center gap-2">
@@ -30,7 +44,10 @@ export async function SiteHeader() {
               </Button>
             </>
           ) : (
-            <UserMenu name={user.name} email={user.email} />
+            <>
+              <CommandPalette />
+              <UserMenu name={user.name} email={user.email} />
+            </>
           )}
         </div>
       </div>

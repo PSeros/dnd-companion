@@ -1,4 +1,5 @@
 import { asCampaignId } from '@dnd/domain';
+import { Link2, Users } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
 import { CreateInviteForm } from '@/features/campaigns/components/CreateInviteForm';
 import { InviteList } from '@/features/campaigns/components/InviteList';
@@ -21,16 +22,24 @@ export default async function CampaignMembersPage({ params }: { readonly params:
   return (
     <div className="space-y-10">
       <section className="space-y-4">
-        <h2 className="text-xl font-semibold">{t('members.title')}</h2>
+        <h2 className="flex items-center gap-2 text-xl font-semibold">
+          <Users aria-hidden className="size-5 text-primary" />
+          {t('members.title')}
+        </h2>
         <MemberList overview={campaign} />
       </section>
       {campaign.permissions.manageInvites && (
         <section className="space-y-4">
           <div>
-            <h2 className="text-xl font-semibold">{t('invites.title')}</h2>
-            <p className="text-sm text-muted-foreground">{t('invites.subtitle')}</p>
+            <h2 className="flex items-center gap-2 text-xl font-semibold">
+              <Link2 aria-hidden className="size-5 text-primary" />
+              {t('invites.title')}
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">{t('invites.subtitle')}</p>
           </div>
-          <CreateInviteForm campaignId={campaign.id} assignableRoles={campaign.assignableRoles} />
+          <div className="rounded-xl border bg-card p-5 sm:p-6">
+            <CreateInviteForm campaignId={campaign.id} assignableRoles={campaign.assignableRoles} />
+          </div>
           <InviteList campaignId={campaign.id} invites={invites} baseUrl={publicBaseUrl()} />
         </section>
       )}

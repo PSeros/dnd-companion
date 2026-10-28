@@ -27,10 +27,13 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-companion}:${POSTGRES_PASSWORD:-companion}@db:5432/${POSTGRES_DB:-companion}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET in .env setzen (openssl rand -base64 32)}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
+      CONTENT_PACKS_DIR: /app/inhalte
     ports:
       - '${APP_PORT:-3000}:3000'
     volumes:
       - uploads:/app/uploads
+      # Inhaltspakete (docs/content-packs.md): Ordner vorher anlegen; „z“ für SELinux (Fedora, Podman)
+      - ${CONTENT_PACKS_PATH:-./inhalte}:/app/inhalte:ro,z
     depends_on:
       db:
         condition: service_healthy

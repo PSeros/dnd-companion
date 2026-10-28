@@ -1,0 +1,76 @@
+import { CHARACTER_CLASSES } from '../compendium/characterClass';
+import { FEAT_CATEGORIES, FEATURE_KINDS } from '../compendium/feature';
+import { MAX_SPELL_LEVEL, SPELL_SCHOOLS, SPELLCASTING_CLASSES } from '../compendium/spell';
+import type { FeatureData, HomebrewContent, SpellData } from './homebrewContent';
+
+const MAX_NAME_LENGTH = 80;
+const MAX_SHORT_TEXT_LENGTH = 200;
+const MAX_DESCRIPTION_LENGTH = 20_000;
+
+export class InvalidHomebrewError extends Error {
+  constructor(reason: string) {
+    super(`Ungültiges Homebrew: ${reason}`);
+    this.name = 'InvalidHomebrewError';
+  }
+}
+
+/** Prüft die Regeln, die unabhängig vom Eingabeformular gelten, und schneidet Leerraum ab. */
+export function validateHomebrewContent(content: HomebrewContent): HomebrewContent {
+  return content.kind === 'spell'
+    ? { kind: 'spell', spell: validateSpell(content.spell) }
+    : { kind: 'feature', feature: validateFeature(content.feature) };
+}
+
+function validateSpell(spell: SpellData): SpellData {
+  check(Number.isInteger(spell.level) && spell.level >= 0 && spell.level <= MAX_SPELL_LEVEL, 'Grad muss 0–9 sein');
+  check(SPELL_SCHOOLS.includes(spell.school), 'unbekannte Schule');
+  check(
+    spell.classes.every((spellClass) => SPELLCASTING_CLASSES.includes(spellClass)),
+    'unbekannte Klasse',
+  );
+  return {
+    ...spell,
+    name: text(spell.name, 'Name', MAX_NAME_LENGTH),
+    castingTime: text(spell.castingTime, 'Zeitaufwand', MAX_SHORT_TEXT_LENGTH),
+    range: text(spell.range, 'Reichweite', MAX_SHORT_TEXT_LENGTH),
+    duration: text(spell.duration, 'Wirkungsdauer', MAX_SHORT_TEXT_LENGTH),
+    components: { ...spell.components, material: optionalText(spell.components.material, MAX_SHORT_TEXT_LENGTH) },
+    description: text(spell.description, 'Beschreibung', MAX_DESCRIPTION_LENGTH),
+    higherLevels: optionalText(spell.higherLevels, MAX_DESCRIPTION_LENGTH),
+  };
+}
+
+function validateFeature(feature: FeatureData): FeatureData {
+  check(FEATURE_KINDS.includes(feature.kind), 'unbekannte Art');
+  check(feature.characterClass === null || CHARACTER_CLASSES.includes(feature.characterClass), 'unbekannte Klasse');
+  check(feature.featCategory === null || FEAT_CATEGORIES.includes(feature.featCategory), 'unbekannte Talentkategorie');
+  check(
+    feature.level === null || (Number.isInteger(feature.level) && feature.level >= 1 && feature.level <= 20),
+    'Stufe muss 1–20 sein',
+  );
+  return {
+    ...feature,
+    name: text(feature.name, 'Name', MAX_NAME_LENGTH),
+    origin: feature.origin.trim().slice(0, MAX_NAME_LENGTH),
+    prerequisite: optionalText(feature.prerequisite, MAX_SHORT_TEXT_LENGTH),
+    description: text(feature.description, 'Beschreibung', MAX_DESCRIPTION_LENGTH),
+  };
+}
+
+function check(condition: boolean, reason: string): void {
+  if (!condition) {
+    throw new InvalidHomebrewError(reason);
+  }
+}
+
+function text(value: string, field: string, maxLength: number): string {
+  const trimmed = value.trim();
+  check(trimmed.length > 0 && trimmed.length <= maxLength, `${field} muss 1–${maxLength} Zeichen lang sein`);
+  return trimmed;
+}
+
+function optionalText(value: string | null, maxLength: number): string | null {
+  const trimmed = value?.trim() ?? '';
+  check(trimmed.length <= maxLength, `Text darf höchstens ${maxLength} Zeichen lang sein`);
+  return trimmed === '' ? null : trimmed;
+}

@@ -32,6 +32,7 @@ export default tseslint.config(
       'playwright-report/**',
       'test-results/**',
       'apps/web/drizzle/**',
+      'packages/content/src/generated/**',
       'Additional_material_ToBeDeletetLater/**',
     ],
   },

@@ -1,5 +1,6 @@
 'use client';
 
+import { Ban } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -15,7 +16,8 @@ export function RevokeInviteButton(props: { readonly campaignId: string; readonl
   );
   return (
     <form action={formAction}>
-      <Button type="submit" variant="ghost" size="sm" disabled={pending}>
+      <Button type="submit" variant="ghost" size="sm" className="text-muted-foreground" disabled={pending}>
+        <Ban aria-hidden />
         {t('revoke')}
       </Button>
       <FormError state={state} />

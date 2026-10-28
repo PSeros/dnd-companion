@@ -1,0 +1,54 @@
+import type { Ability, AbilityScores } from '../abilities/abilityScore';
+import type { ArmorClassFormula } from '../armor/armorClassFormula';
+import type { HitDie } from '../character/hitDice';
+import type { EffectChange, NumericStat } from '../effects/effectChange';
+import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
+import type { Skill } from '../proficiency/skill';
+import type { Recharge } from '../rest/resourcePool';
+import type { SpellcastingProgression } from '../spellcasting/spellcastingProgression';
+
+export interface CharacterClassLevel {
+  /** Anzeigename, z. B. „Kleriker“ */
+  readonly name: string;
+  readonly level: number;
+  readonly hitDie: HitDie;
+  readonly spellcasting?: {
+    readonly ability: Ability;
+    readonly progression: SpellcastingProgression;
+  };
+}
+
+/** Dauerhafte Änderung durch ein Merkmal, Talent oder einen ausgerüsteten Gegenstand */
+export interface SheetFeature {
+  readonly name: string;
+  readonly changes: readonly EffectChange[];
+}
+
+export interface FeatureResource {
+  readonly id: string;
+  readonly name: string;
+  readonly maximum: number;
+  readonly recharges: readonly Recharge[];
+}
+
+/**
+ * Der aufgelöste Aufbau eines Charakters: Alle Verweise auf Kompendium-Inhalte (Volk, Klasse, Rüstung …)
+ * sind bereits in Zahlen und Änderungen übersetzt. So bleibt die Berechnung rein und unabhängig vom Kompendium.
+ */
+export interface SheetInput {
+  /** Attributswerte inklusive Erhöhungen durch Volk/Hintergrund und Stufenaufstiege */
+  readonly abilityScores: AbilityScores;
+  readonly classes: readonly CharacterClassLevel[];
+  readonly savingThrowProficiencies: readonly Ability[];
+  readonly skillProficiencies: Readonly<Partial<Record<Skill, ProficiencyLevel>>>;
+  /** Bewegungsrate in Metern */
+  readonly baseSpeed: number;
+  /** Summe der Trefferpunkte aus den Stufen ohne Konstitutionsmodifikator */
+  readonly hitPointBase: number;
+  /** Mögliche Rüstungsklassen aus Rüstung und Merkmalen; leer = ungerüstet */
+  readonly armorClassFormulas: readonly ArmorClassFormula[];
+  readonly features: readonly SheetFeature[];
+  readonly resources: readonly FeatureResource[];
+  /** Manuell gesetzte Werte haben das letzte Wort (z. B. für Homebrew). */
+  readonly overrides: Readonly<Partial<Record<NumericStat, number>>>;
+}

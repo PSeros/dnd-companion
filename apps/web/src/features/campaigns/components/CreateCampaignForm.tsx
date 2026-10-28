@@ -1,6 +1,7 @@
 'use client';
 
 import { EDITIONS } from '@dnd/domain';
+import { BookMarked, Plus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ export function CreateCampaignForm() {
   const tEditions = useTranslations('editions');
   const [state, formAction, pending] = useActionState(createCampaignAction, IDLE_FORM_STATE);
   return (
-    <form action={formAction} className="space-y-6">
+    <form action={formAction} className="space-y-6 rounded-xl border bg-card p-5 sm:p-6">
       <div className="space-y-2">
         <Label htmlFor="name">{t('name')}</Label>
         <Input id="name" name="name" required maxLength={80} placeholder={t('namePlaceholder')} />
@@ -39,11 +40,14 @@ export function CreateCampaignForm() {
             <Label
               key={edition}
               htmlFor={`edition-${edition}`}
-              className="flex cursor-pointer items-start gap-3 rounded-lg border p-4 font-normal has-[[data-state=checked]]:border-primary"
+              className="flex cursor-pointer items-start gap-3 rounded-lg border bg-background/40 p-4 font-normal transition-colors hover:border-primary/40 has-[[data-state=checked]]:border-primary has-[[data-state=checked]]:bg-secondary/60"
             >
               <RadioGroupItem id={`edition-${edition}`} value={edition} className="mt-0.5" />
               <span className="space-y-1">
-                <span className="block font-medium">{tEditions(edition)}</span>
+                <span className="flex items-center gap-2 font-medium text-heading">
+                  <BookMarked aria-hidden className="size-4 text-primary" />
+                  {tEditions(edition)}
+                </span>
                 <span className="block text-sm text-muted-foreground">{t(`edition${edition}`)}</span>
               </span>
             </Label>
@@ -53,6 +57,7 @@ export function CreateCampaignForm() {
       </fieldset>
       <FormError state={state} />
       <Button type="submit" disabled={pending}>
+        <Plus aria-hidden />
         {t('submit')}
       </Button>
     </form>

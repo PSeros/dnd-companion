@@ -1,7 +1,15 @@
-import { CampaignNotFoundError, ConcurrentModificationError, InviteNotFoundError } from '@dnd/application';
+import {
+  CampaignNotFoundError,
+  ConcurrentModificationError,
+  HomebrewNotFoundError,
+  InviteNotFoundError,
+} from '@dnd/application';
 import {
   CampaignPermissionError,
+  HomebrewEditionMismatchError,
+  HomebrewPermissionError,
   InvalidCampaignError,
+  InvalidHomebrewError,
   InvalidInviteError,
   InviteNotUsableError,
   NotCampaignMemberError,
@@ -17,6 +25,10 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [InviteNotFoundError, 'errors.inviteNotFound'],
   [InvalidCampaignError, 'errors.invalidInput'],
   [InvalidInviteError, 'errors.invalidInput'],
+  [HomebrewNotFoundError, 'errors.homebrewNotFound'],
+  [HomebrewPermissionError, 'errors.permissionDenied'],
+  [HomebrewEditionMismatchError, 'errors.homebrewEditionMismatch'],
+  [InvalidHomebrewError, 'errors.invalidInput'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */

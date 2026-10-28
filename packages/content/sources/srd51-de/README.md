@@ -1,14 +1,16 @@
-# SRD 5.1 – deutsche Quellen
+# SRD 5.1 – offizielle deutsche Fassung
 
-Diese Dateien stammen aus dem Obsidian-Kompendium der Gruppe. Inhaltlich sind sie das deutsche
-**System Reference Document 5.1** als Markdown-Aufbereitung von [openrpg.de](https://openrpg.de/srd/5e/de/); der Text ist wortgleich
-mit dem offiziellen `SRD_CC_v5.1_DE.pdf` (Stichprobe „Ablenkung“ geprüft).
+`srd51-de.md` ist der Text des offiziellen **Systemreferenzdokuments 5.1 (deutsch)** von Wizards of the Coast,
+lizenziert unter CC-BY-4.0 (Pflichthinweis in der App unter `/legal/attribution`).
 
-| Datei | Einträge | Inhalt |
-|---|---|---|
-| `Zauberbuch.md` | 319 | Zauber (`# Name`, fett markierte Felder, `***Auf höheren Graden:***`) |
-| `Monster.md` | 317 | Monster mit Statblock |
-| `Schatzkammer.md` | 240 | Magische Gegenstände, teilweise mit HTML-Resten |
+Erzeugt mit dem strukturierten Extraktor (braucht poppler `pdftohtml`):
 
-Lizenz: CC-BY-4.0 (SRD 5.1). Den Pflichthinweis zeigt die App unter `/legal/attribution`.
-Die Dateien werden **nicht verändert**, die Parser in `packages/content/src` lesen sie direkt ein.
+```bash
+curl -L -o /tmp/SRD_CC_v5.1_DE.pdf https://media.dndbeyond.com/compendium-images/srd/5.1/SRD_CC_v5.1_DE.pdf
+pnpm content:extract /tmp/SRD_CC_v5.1_DE.pdf packages/content/sources/srd51-de/srd51-de.md
+pnpm content:generate
+```
+
+Format: Überschriften als `#`-Zeilen (Ebene nach Schriftgröße), fett gesetzte Einleitungen als `**Name:**`,
+Tabellen als Markdown, Absätze durch Leerzeilen getrennt. Die Parser in `packages/content/src/srd51` lesen diese
+Datei; Tabellen, die der Extraktor nicht sauber zerlegt, stehen kuratiert in `src/srd51/curatedTables.ts`.

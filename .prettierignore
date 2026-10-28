@@ -1,5 +1,7 @@
 pnpm-lock.yaml
 packages/content/sources/
+packages/content/src/generated/
+apps/web/drizzle/
 docs/reference/
 .next/
 coverage/

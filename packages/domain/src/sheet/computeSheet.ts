@@ -1,0 +1,220 @@
+import { ABILITIES, type Ability, abilityModifier } from '../abilities/abilityScore';
+import { armorClassFrom, UNARMORED } from '../armor/armorClassFormula';
+import type { CharacterState } from '../character/characterState';
+import { DAMAGE_DEFENSES, type DamageDefenses } from '../combat/damage';
+import type { D20Test } from '../effects/d20Scope';
+import type { EffectCondition } from '../effects/effect';
+import { applyStatChanges, type EffectChange, type NumericStat, statChangesFor } from '../effects/effectChange';
+import { proficiencyBonus } from '../proficiency/proficiencyBonus';
+import { type ProficiencyLevel, proficiencyContribution } from '../proficiency/proficiencyLevel';
+import { SKILL_ABILITIES, type Skill, SKILLS } from '../proficiency/skill';
+import { EXHAUSTION_DEATH_LEVEL } from '../ruleset/exhaustion';
+import type { Ruleset } from '../ruleset/ruleset';
+import { spellAttackBonus, spellSaveDc } from '../spellcasting/spellcastingProgression';
+import { d20AdjustmentFor } from './d20Adjustment';
+import type { AbilityValue, D20Value, DerivedSheet, SkillValue, SpellcastingValue } from './derivedSheet';
+import type { SheetInput } from './sheetInput';
+import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
+
+const MIN_ABILITY_SCORE = 1;
+const MAX_ABILITY_SCORE = 30;
+
+/** Kontext, den die Teilberechnungen gemeinsam brauchen */
+interface SheetContext {
+  readonly input: SheetInput;
+  readonly state: CharacterState;
+  readonly ruleset: Ruleset;
+  readonly changes: readonly EffectChange[];
+  readonly level: number;
+  readonly abilities: Readonly<Record<Ability, AbilityValue>>;
+  readonly proficiencyBonus: number;
+}
+
+/**
+ * Berechnet den Charakterbogen in der Reihenfolge Grundwerte → Merkmale/Gegenstände → Effekte und Zustände
+ * → manuelle Überschreibungen.
+ */
+export function computeSheet(input: SheetInput, state: CharacterState, ruleset: Ruleset): DerivedSheet {
+  const context = sheetContext(input, state, ruleset);
+  return {
+    ...rollValues(context),
+    ...survivalValues(context),
+    ...spellcastingAndResources(context),
+    defenses: defensesOf(context.changes),
+    conditions: activeConditions(state),
+    exhaustion: state.exhaustion,
+    dead: state.exhaustion >= EXHAUSTION_DEATH_LEVEL,
+  };
+}
+
+function sheetContext(input: SheetInput, state: CharacterState, ruleset: Ruleset): SheetContext {
+  const changes = collectChanges(input, state, ruleset);
+  const level = input.classes.reduce((sum, characterClass) => sum + characterClass.level, 0);
+  return {
+    input,
+    state,
+    ruleset,
+    changes,
+    level,
+    abilities: abilityValues(input, changes),
+    proficiencyBonus: proficiencyBonus(level),
+  };
+}
+
+function rollValues(context: SheetContext) {
+  return {
+    level: context.level,
+    proficiencyBonus: context.proficiencyBonus,
+    abilities: context.abilities,
+    savingThrows: mapAbilities((ability) => savingThrow(context, ability)),
+    skills: Object.fromEntries(SKILLS.map((skill) => [skill, skillValue(context, skill)])) as Record<Skill, SkillValue>,
+    initiative: d20Value(
+      context,
+      { test: 'initiative' },
+      { base: modifierOf(context, 'dexterity'), proficiency: 'none' },
+    ),
+    attackRolls: d20AdjustmentFor(context.changes, { test: 'attackRoll' }),
+  };
+}
+
+function survivalValues(context: SheetContext) {
+  const maximum = hitPointMaximumOf(context);
+  const { state, input } = context;
+  return {
+    armorClass: armorClassOf(context),
+    speed: finalStat(context, 'speed', input.baseSpeed),
+    hitPoints: { current: Math.min(state.hitPoints, maximum), maximum, temporary: state.temporaryHitPoints },
+    hitDice: hitDicePools(input.classes),
+  };
+}
+
+function spellcastingAndResources(context: SheetContext) {
+  const { input, state, ruleset } = context;
+  const casterLevel = ruleset.casterLevel(input.classes.flatMap(spellcastingClassLevel));
+  const pools = [...spellSlotPools(casterLevel), ...pactMagicPools(input.classes), ...featurePools(input.resources)];
+  return {
+    casterLevel,
+    spellcasting: input.classes.flatMap((characterClass) => spellcastingValue(context, characterClass)),
+    resources: resourceValues(pools, state.resourcesUsed),
+  };
+}
+
+function collectChanges(input: SheetInput, state: CharacterState, ruleset: Ruleset): EffectChange[] {
+  return [
+    ...input.features.flatMap((feature) => feature.changes),
+    ...state.effects.flatMap((effect) => [
+      ...(effect.condition === undefined ? [] : ruleset.conditionChanges(effect.condition)),
+      ...effect.changes,
+    ]),
+    ...ruleset.exhaustionChanges(state.exhaustion),
+  ];
+}
+
+function abilityValues(input: SheetInput, changes: readonly EffectChange[]): Readonly<Record<Ability, AbilityValue>> {
+  return mapAbilities((ability) => {
+    const raw =
+      input.overrides[ability] ?? applyStatChanges(input.abilityScores[ability], statChangesFor(changes, ability));
+    const score = Math.min(MAX_ABILITY_SCORE, Math.max(MIN_ABILITY_SCORE, Math.floor(raw)));
+    return { score, modifier: abilityModifier(score) };
+  });
+}
+
+function mapAbilities<T>(valueOf: (ability: Ability) => T): Readonly<Record<Ability, T>> {
+  return Object.fromEntries(ABILITIES.map((ability) => [ability, valueOf(ability)])) as Record<Ability, T>;
+}
+
+function modifierOf(context: SheetContext, ability: Ability): number {
+  return context.abilities[ability].modifier;
+}
+
+function d20Value(
+  context: SheetContext,
+  test: D20Test,
+  own: { base: number; proficiency: ProficiencyLevel },
+): D20Value {
+  const { bonus, ...adjustment } = d20AdjustmentFor(context.changes, test);
+  const modifier = own.base + proficiencyContribution(own.proficiency, context.proficiencyBonus) + bonus;
+  return { ...adjustment, modifier, proficiency: own.proficiency };
+}
+
+function savingThrow(context: SheetContext, ability: Ability): D20Value {
+  const proficiency = context.input.savingThrowProficiencies.includes(ability) ? 'proficient' : 'none';
+  return d20Value(context, { test: 'savingThrow', ability }, { base: modifierOf(context, ability), proficiency });
+}
+
+function skillValue(context: SheetContext, skill: Skill): SkillValue {
+  const ability = SKILL_ABILITIES[skill];
+  const proficiency = context.input.skillProficiencies[skill] ?? 'none';
+  const value = d20Value(
+    context,
+    { test: 'abilityCheck', ability, skill },
+    { base: modifierOf(context, ability), proficiency },
+  );
+  return { ...value, ability, passive: 10 + value.modifier + PASSIVE_MODE_BONUS[value.mode] };
+}
+
+const PASSIVE_MODE_BONUS = { normal: 0, advantage: 5, disadvantage: -5 } as const;
+
+function finalStat(context: SheetContext, stat: NumericStat, base: number): number {
+  return context.input.overrides[stat] ?? applyStatChanges(base, statChangesFor(context.changes, stat));
+}
+
+function armorClassOf(context: SheetContext): number {
+  const fromEffects = context.changes.flatMap((change) =>
+    change.kind === 'armorClassFormula' ? [change.formula] : [],
+  );
+  const formulas = [
+    ...(context.input.armorClassFormulas.length === 0 ? [UNARMORED] : context.input.armorClassFormulas),
+    ...fromEffects,
+  ];
+  const modifiers = mapAbilities((ability) => modifierOf(context, ability));
+  const best = Math.max(...formulas.map((formula) => armorClassFrom(formula, modifiers)));
+  return finalStat(context, 'armorClass', best);
+}
+
+/** Jede Stufe bringt mindestens 1 TP, auch bei negativem Konstitutionsmodifikator. */
+function hitPointMaximumOf(context: SheetContext): number {
+  const { level, input } = context;
+  const base = Math.max(level, input.hitPointBase + level * modifierOf(context, 'constitution'));
+  return Math.max(1, Math.floor(finalStat(context, 'hitPointMaximum', base)));
+}
+
+function spellcastingClassLevel(characterClass: SheetInput['classes'][number]) {
+  return characterClass.spellcasting === undefined
+    ? []
+    : [{ progression: characterClass.spellcasting.progression, level: characterClass.level }];
+}
+
+function spellcastingValue(context: SheetContext, characterClass: SheetInput['classes'][number]): SpellcastingValue[] {
+  if (characterClass.spellcasting === undefined) {
+    return [];
+  }
+  const { ability } = characterClass.spellcasting;
+  const stats = { proficiencyBonus: context.proficiencyBonus, abilityModifier: modifierOf(context, ability) };
+  return [
+    {
+      className: characterClass.name,
+      ability,
+      saveDc: finalStat(context, 'spellSaveDc', spellSaveDc(stats)),
+      attackBonus: finalStat(context, 'spellAttackBonus', spellAttackBonus(stats)),
+    },
+  ];
+}
+
+function defensesOf(changes: readonly EffectChange[]): DamageDefenses {
+  const entries = DAMAGE_DEFENSES.map((defense) => [
+    defense,
+    [
+      ...new Set(
+        changes.flatMap((change) =>
+          change.kind === 'damageDefense' && change.defense === defense ? [change.damageType] : [],
+        ),
+      ),
+    ],
+  ]);
+  return Object.fromEntries(entries) as DamageDefenses;
+}
+
+function activeConditions(state: CharacterState): EffectCondition[] {
+  return [...new Set(state.effects.flatMap((effect) => (effect.condition === undefined ? [] : [effect.condition])))];
+}

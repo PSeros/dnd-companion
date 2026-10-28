@@ -12,7 +12,7 @@ test.describe('Abenteuer und Einladungen', () => {
 
     await registerViaPage(gmPage, gm);
     await createCampaign(gmPage, { name: 'Grabmal der Vernichtung', edition: '2024' });
-    await expect(gmPage.getByText('5e (2024)')).toBeVisible();
+    await expect(gmPage.getByText('5e · 2024')).toBeVisible();
 
     await gmPage.getByRole('link', { name: 'Mitglieder' }).click();
     await gmPage.getByRole('button', { name: 'Link erstellen' }).click();

@@ -1,0 +1,141 @@
+# Inhaltspakete
+
+Ein Inhaltspaket ergänzt das Kompendium um Zauber und Fähigkeiten, die nicht im SRD stehen – etwa Unterklassen,
+Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
+Homebrew, das einem Benutzer gehört). Sie erscheinen in Katalogen, Filtern („Regeln & Quelle“), Tooltips und Strg+K.
+
+> **Nie ins App-Repository.** Buchinhalte gehören in ein eigenes, privates Repository und werden nur auf eurem Server
+> eingebunden. `inhalte/` ist deshalb in `.gitignore` und `.dockerignore` eingetragen.
+
+## Aufbau
+
+```
+dnd-inhalte/                  ← privates Repository, eingebunden als CONTENT_PACKS_DIR
+  phb-2024/                   ← ein Paket; der Ordnername ist seine Kennung (URL: ?quelle=phb-2024)
+    paket.yaml
+    zauber/schauerlicher-strahl.md
+    unterklassen/erzfee/feenhafte-gestalt.md
+    spezies/aasimar/himmlische-resistenz.md
+    talente/zaeh.md
+  xanathar-2014/
+    paket.yaml
+    …
+```
+
+- Jeder Unterordner mit einer `paket.yaml` ist ein Paket. Liegt `paket.yaml` direkt im eingebundenen Ordner, ist er
+  selbst das (einzige) Paket.
+- Innerhalb eines Pakets dürft ihr Ordner frei gliedern; die Art steht in jeder Datei.
+- Markdown-Dateien **ohne** Kopf (z. B. `README.md`, Notizen) werden übersprungen, ebenso versteckte Ordner wie `.git`
+  oder `.obsidian`.
+
+### `paket.yaml`
+
+```yaml
+name: PHB 2024 # Anzeigename, z. B. im Quellenfilter und auf der Detailseite
+edition: 2024 # 2014 oder 2024 – gilt für alle Einträge des Pakets
+```
+
+## Einträge
+
+Eine Datei pro Eintrag: oben ein YAML-Kopf zwischen zwei `---`-Zeilen, darunter die Beschreibung als Markdown (Absätze,
+Listen, **Fettes**, Tabellen wie in der App). Feldnamen und Auswahlwerte sind englisch wie im Code (Tabellen unten),
+Texte deutsch. Unbekannte Felder sind ein Fehler – so fallen Tippfehler auf.
+
+### Zauber
+
+```markdown
+---
+type: spell
+name: Funkenregen
+level: 2 # 0 = Zaubertrick
+school: evocation
+classes: [sorcerer, wizard]
+castingTime: Aktion
+range: 18 Meter
+components: V, G, M (ein Feuerstein)
+duration: Konzentration, bis zu 1 Minute
+ritual: false # optional, Standard: false
+concentration: true # optional, Standard: Wirkungsdauer beginnt mit „Konzentration“
+higherLevels: | # optional
+  Der Schaden steigt um 1W6 für jeden Grad über dem 2.
+---
+
+Ein Schauer glühender Funken …
+```
+
+### Fähigkeiten
+
+| `type`              | Pflichtfelder             | Optional                   | Bedeutung                                            |
+| ------------------- | ------------------------- | -------------------------- | ---------------------------------------------------- |
+| `classFeature`      | `name`, `origin`, `class` | `level`, `prerequisite`    | Klassenmerkmal oder Option (`origin`: Optionsliste)  |
+| `subclassFeature`   | `name`, `origin`, `class` | `level`, `prerequisite`    | Merkmal einer Unterklasse (`origin`: Unterklasse)    |
+| `speciesTrait`      | `name`, `origin`          | `species`, `prerequisite`  | Volks-/Speziesmerkmal (`origin`: Volk oder Unterart) |
+| `feat`              | `name`                    | `category`, `prerequisite` | Talent                                               |
+| `backgroundFeature` | `name`, `origin`          |                            | Hintergrundmerkmal (`origin`: Hintergrund)           |
+
+- `origin` ist die **Gruppe** im Filter: Unterklasse („Erzfeen-Schutzherr“), Optionsliste („Schauerliche Anrufung“),
+  Volk bzw. Unterart („Hochelf“) oder Hintergrund.
+- `species` nur bei Unterarten: das übergeordnete Volk (`origin: Hochelf`, `species: Elf`). Fehlt es, gilt `origin`.
+- `level`: Klassenstufe 1–20, ab der das Merkmal gilt.
+- `category` bei Talenten; nach den Regeln von 2014 ist `general` der Standard.
+
+```markdown
+---
+type: subclassFeature
+name: Sturmzorn
+origin: Domäne der Böen
+class: cleric
+level: 3
+---
+
+Wenn dich eine Kreatur …
+```
+
+### Werte
+
+| Feld       | Werte                                                                                                                                                                                                                                                               |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `school`   | `abjuration` Bannmagie, `conjuration` Beschwörung, `divination` Erkenntnis, `enchantment` Verzauberung, `evocation` Hervorrufung, `illusion` Illusion, `necromancy` Nekromantie, `transmutation` Verwandlung                                                        |
+| `class`    | `barbarian` Barbar, `bard` Barde, `cleric` Kleriker, `druid` Druide, `fighter` Kämpfer, `monk` Mönch, `paladin` Paladin, `ranger` Waldläufer, `rogue` Schurke, `sorcerer` Zauberer, `warlock` Hexenmeister, `wizard` Magier (bei `classes` nur die zauberwirkenden) |
+| `category` | `origin` Herkunft, `general` Allgemein, `fightingStyle` Kampfstil, `epicBoon` Epische Gabe                                                                                                                                                                          |
+
+## Kennungen und SRD
+
+Die Kennung (URL) eines Eintrags ergibt sich aus dem Namen, bei Fähigkeiten außer Talenten aus Gruppe und Name
+(„domaene-der-boeen-sturmzorn“).
+
+- **Gleiche Kennung und Regelversion wie ein SRD-Eintrag:** Der Paketeintrag **ersetzt** den SRD-Text. So könnt ihr
+  etwa einen Zauber in der Buchfassung hinterlegen.
+- **Anderer Name als im SRD:** Mit dem Feld `replaces` tritt ein Eintrag an die Stelle eines SRD-Eintrags derselben
+  Regelversion, der anders heißt; der SRD-Eintrag verschwindet. Anzugeben ist dessen Kennung aus der URL, bei Zaubern
+  und Talenten genügt auch der Name. `content:check` meldet Kennungen, die es nicht gibt.
+
+  ```yaml
+  name: Schauriger Strahl
+  replaces: unheimlicher-strahl # SRD 5.1 nennt den Zaubertrick „Unheimlicher Strahl“
+  ```
+
+- **Gleiche Kennung in zwei Paketen** (gleiche Regelversion): Der erste Eintrag gilt (Pakete alphabetisch), der zweite
+  wird gemeldet und übersprungen.
+
+## Prüfen
+
+```bash
+pnpm content:check ../dnd-inhalte
+```
+
+Nennt pro Paket, was es enthält, und jede fehlerhafte Datei mit Feld und Grund; mit Fehlern endet der Befehl mit
+Exit-Code 1 (praktisch auch als CI im privaten Repository). Die App selbst startet trotz Fehlern: Sie überspringt nur die
+betroffenen Dateien und schreibt die Meldungen ins Log.
+
+## Einbinden
+
+- **Entwicklung:** in `apps/web/.env.local` `CONTENT_PACKS_DIR=/absoluter/pfad/zu/dnd-inhalte` setzen.
+- **Server (compose):** in `.env` `CONTENT_PACKS_PATH=/pfad/zu/dnd-inhalte` setzen (Standard: `./inhalte` neben
+  `compose.yaml`; der Ordner muss existieren). Er wird schreibgeschützt nach `/app/inhalte` eingebunden.
+- **Aktualisieren:** `git pull` im Paketordner, dann `docker compose restart app` – Pakete werden beim Start gelesen.
+
+## Grenzen
+
+Neue Klassen (z. B. Magieschmied), Hintergründe als eigene Einträge und Gegenstände können Pakete noch nicht
+enthalten; die Modelle dafür kommen mit Phase 3. Unterklassen, Optionen, Spezies und Talente gehen bereits.

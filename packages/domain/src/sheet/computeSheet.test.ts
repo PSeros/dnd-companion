@@ -1,0 +1,276 @@
+import { describe, expect, it } from 'vitest';
+import { type CharacterState, freshCharacterState } from '../character/characterState';
+import type { Effect } from '../effects/effect';
+import { rulesetFor } from '../ruleset/rulesetFor';
+import { computeSheet } from './computeSheet';
+import type { SheetInput } from './sheetInput';
+
+/** Kleriker der 5. Stufe als Ausgangspunkt; jeder Test ändert nur, was er prüft. */
+function aCleric(changes: Partial<SheetInput> = {}): SheetInput {
+  return {
+    abilityScores: { strength: 10, dexterity: 14, constitution: 14, intelligence: 8, wisdom: 16, charisma: 12 },
+    classes: [{ name: 'Kleriker', level: 5, hitDie: 8, spellcasting: { ability: 'wisdom', progression: 'full' } }],
+    savingThrowProficiencies: ['wisdom', 'charisma'],
+    skillProficiencies: { insight: 'proficient', stealth: 'expertise' },
+    baseSpeed: 9,
+    hitPointBase: 30,
+    armorClassFormulas: [],
+    features: [],
+    resources: [],
+    overrides: {},
+    ...changes,
+  };
+}
+
+const ruleset2014 = rulesetFor('2014');
+const rested = freshCharacterState(40);
+
+const withEffects = (...effects: Effect[]): CharacterState => ({ ...rested, effects });
+
+const anEffect = (changes: Partial<Effect>): Effect => ({
+  id: 'effekt',
+  name: 'Effekt',
+  source: 'spell',
+  changes: [],
+  duration: { kind: 'untilRemoved' },
+  ...changes,
+});
+
+describe('computeSheet – Grundwerte', () => {
+  it('leitet Stufe und Übungsbonus aus den Klassen ab', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect([sheet.level, sheet.proficiencyBonus]).toEqual([5, 3]);
+  });
+
+  it('addiert bei geübten Rettungswürfen den Übungsbonus', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.savingThrows.wisdom.modifier).toBe(6);
+  });
+
+  it('verdoppelt bei Expertise den Übungsbonus', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.skills.stealth.modifier).toBe(8);
+  });
+
+  it('berechnet passive Werte als 10 + Modifikator', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.skills.insight.passive).toBe(16);
+  });
+
+  it('erhöht passive Werte bei Vorteil um 5', () => {
+    const keenSenses = anEffect({ changes: [{ kind: 'rollMode', scope: { skill: 'insight' }, mode: 'advantage' }] });
+
+    const sheet = computeSheet(aCleric(), withEffects(keenSenses), ruleset2014);
+
+    expect(sheet.skills.insight.passive).toBe(21);
+  });
+
+  it('nutzt für die Initiative den Geschicklichkeitsmodifikator', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.initiative.modifier).toBe(2);
+  });
+
+  it('erhöht Attributswerte durch Gegenstände höchstens bis zum festen Wert', () => {
+    const gauntlets = {
+      name: 'Ogerkraft-Handschuhe',
+      changes: [{ kind: 'stat', stat: 'strength', operation: 'atLeast', value: 19 }],
+    } as const;
+
+    const sheet = computeSheet(aCleric({ features: [gauntlets] }), rested, ruleset2014);
+
+    expect(sheet.abilities.strength).toEqual({ score: 19, modifier: 4 });
+  });
+});
+
+describe('computeSheet – Rüstungsklasse, Bewegung und Trefferpunkte', () => {
+  it('ist ungerüstet 10 + GES', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.armorClass).toBe(12);
+  });
+
+  it('nimmt die beste Rüstungsformel und addiert den Schild', () => {
+    const chainMail = { name: 'Kettenhemd', base: 16, abilities: [] };
+    const shield = {
+      name: 'Schild',
+      changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 }],
+    } as const;
+
+    const sheet = computeSheet(aCleric({ armorClassFormulas: [chainMail], features: [shield] }), rested, ruleset2014);
+
+    expect(sheet.armorClass).toBe(18);
+  });
+
+  it('lässt manuelle Überschreibungen gewinnen', () => {
+    const sheet = computeSheet(aCleric({ overrides: { armorClass: 20 } }), rested, ruleset2014);
+
+    expect(sheet.armorClass).toBe(20);
+  });
+
+  it('addiert pro Stufe den Konstitutionsmodifikator zum Trefferpunktemaximum', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.hitPoints).toEqual({ current: 40, maximum: 40, temporary: 0 });
+  });
+
+  it('gibt pro Stufe mindestens 1 Trefferpunkt, auch bei sehr niedriger Konstitution', () => {
+    const frail = aCleric({ abilityScores: { ...aCleric().abilityScores, constitution: 3 }, hitPointBase: 12 });
+
+    const sheet = computeSheet(frail, rested, ruleset2014);
+
+    expect(sheet.hitPoints.maximum).toBe(5);
+  });
+
+  it('halbiert 2014 mit Erschöpfungsstufe 4 Trefferpunktemaximum und Bewegungsrate', () => {
+    const sheet = computeSheet(aCleric(), { ...rested, exhaustion: 4 }, ruleset2014);
+
+    expect([sheet.hitPoints.maximum, sheet.speed]).toEqual([20, 4.5]);
+  });
+
+  it('zieht 2024 pro Erschöpfungsstufe 2 von W20-Prüfungen und 1,5 m von der Bewegungsrate ab', () => {
+    const sheet = computeSheet(aCleric(), { ...rested, exhaustion: 2 }, rulesetFor('2024'));
+
+    expect([sheet.skills.stealth.modifier, sheet.speed]).toEqual([4, 6]);
+  });
+
+  it('gilt mit Erschöpfungsstufe 6 als tot', () => {
+    const sheet = computeSheet(aCleric(), { ...rested, exhaustion: 6 }, ruleset2014);
+
+    expect(sheet.dead).toBe(true);
+  });
+});
+
+describe('computeSheet – Effekte und Zustände', () => {
+  it('gibt Vergifteten Nachteil bei Attributs- und Angriffswürfen', () => {
+    const sheet = computeSheet(
+      aCleric(),
+      withEffects(anEffect({ source: 'condition', condition: 'poisoned' })),
+      ruleset2014,
+    );
+
+    expect([sheet.skills.insight.mode, sheet.attackRolls.mode]).toEqual(['disadvantage', 'disadvantage']);
+  });
+
+  it('senkt passive Werte bei Nachteil um 5', () => {
+    const sheet = computeSheet(
+      aCleric(),
+      withEffects(anEffect({ source: 'condition', condition: 'poisoned' })),
+      ruleset2014,
+    );
+
+    expect(sheet.skills.insight.passive).toBe(11);
+  });
+
+  it('listet aktive Zustände', () => {
+    const sheet = computeSheet(
+      aCleric(),
+      withEffects(anEffect({ source: 'condition', condition: 'prone' })),
+      ruleset2014,
+    );
+
+    expect(sheet.conditions).toEqual(['prone']);
+  });
+
+  it('gibt bei Segnen einen W4 auf Rettungswürfe', () => {
+    const bless = anEffect({
+      name: 'Segnen',
+      changes: [{ kind: 'd20Dice', scope: { test: 'savingThrow' }, dice: '1W4' }],
+    });
+
+    const sheet = computeSheet(aCleric(), withEffects(bless), ruleset2014);
+
+    expect(sheet.savingThrows.dexterity.dice).toEqual(['1W4']);
+  });
+
+  it('lässt Gelähmte bei Stärkerettungswürfen automatisch scheitern', () => {
+    const sheet = computeSheet(
+      aCleric(),
+      withEffects(anEffect({ source: 'condition', condition: 'paralyzed' })),
+      ruleset2014,
+    );
+
+    expect(sheet.savingThrows.strength.autoFail).toBe(true);
+  });
+
+  it('sammelt Resistenzen aus Zuständen', () => {
+    const sheet = computeSheet(
+      aCleric(),
+      withEffects(anEffect({ source: 'condition', condition: 'petrified' })),
+      ruleset2014,
+    );
+
+    expect(sheet.defenses).toEqual({ resistance: ['all'], immunity: [], vulnerability: [] });
+  });
+});
+
+describe('computeSheet – Zauberwirken und Ressourcen', () => {
+  it('berechnet Zauberrettungswurf-SG und Zauberangriffsbonus pro Klasse', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.spellcasting).toEqual([{ className: 'Kleriker', ability: 'wisdom', saveDc: 14, attackBonus: 6 }]);
+  });
+
+  it('legt Zauberplätze nach der Zauberwirkerstufe an', () => {
+    const sheet = computeSheet(aCleric(), { ...rested, resourcesUsed: { 'spellSlot:1': 1 } }, ruleset2014);
+
+    expect(sheet.resources.map(({ pool, remaining }) => [pool.id, remaining])).toEqual([
+      ['spellSlot:1', 3],
+      ['spellSlot:2', 3],
+      ['spellSlot:3', 2],
+    ]);
+  });
+
+  it('führt Paktmagie als eigenen Pool neben den Zauberplätzen', () => {
+    const warlockSorcerer = aCleric({
+      classes: [
+        { name: 'Hexenmeister', level: 3, hitDie: 8, spellcasting: { ability: 'charisma', progression: 'pact' } },
+        { name: 'Zauberer', level: 2, hitDie: 6, spellcasting: { ability: 'charisma', progression: 'full' } },
+      ],
+    });
+
+    const sheet = computeSheet(warlockSorcerer, rested, ruleset2014);
+
+    expect(sheet.resources.map(({ pool }) => [pool.id, pool.maximum])).toEqual([
+      ['spellSlot:1', 3],
+      ['pactMagic', 2],
+    ]);
+  });
+
+  it('führt Trefferwürfel getrennt nach Würfelgröße', () => {
+    const multiclass = aCleric({
+      classes: [
+        { name: 'Kleriker', level: 3, hitDie: 8 },
+        { name: 'Kämpfer', level: 2, hitDie: 10 },
+      ],
+    });
+
+    const sheet = computeSheet(multiclass, rested, ruleset2014);
+
+    expect(sheet.hitDice).toEqual([
+      { die: 10, total: 2 },
+      { die: 8, total: 3 },
+    ]);
+  });
+
+  it('zeigt verbrauchte Anwendungen eigener Ressourcen', () => {
+    const channelDivinity = {
+      id: 'gm',
+      name: 'Göttliche Macht',
+      maximum: 1,
+      recharges: [{ on: 'shortRest', amount: 'all' }],
+    } as const;
+
+    const sheet = computeSheet(
+      aCleric({ resources: [channelDivinity] }),
+      { ...rested, resourcesUsed: { gm: 1 } },
+      ruleset2014,
+    );
+
+    expect(sheet.resources.at(-1)).toMatchObject({ used: 1, remaining: 0 });
+  });
+});

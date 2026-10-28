@@ -10,6 +10,7 @@ const nextConfig: NextConfig = {
   turbopack: { root: monorepoRoot },
   transpilePackages: ['@dnd/domain', '@dnd/application', '@dnd/content'],
   typedRoutes: true,
+  devIndicators: { position: 'bottom-right' },
 };
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');

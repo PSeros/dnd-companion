@@ -76,6 +76,7 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Konzentration                             | `concentration`                          |
 | Ritual                                    | `ritual`                                 |
 | Zauberrettungswurf-SG                     | `spellSaveDc`                            |
+| Zauberwirkerstufe (für Zauberplätze)      | `casterLevel`                            |
 | Zauberangriffsbonus                       | `spellAttackBonus`                       |
 | bekannt / vorbereitet / immer vorbereitet | `known` / `prepared` / `alwaysPrepared`  |
 
@@ -96,14 +97,24 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Schwierigkeitsgrad                   | `difficultyClass` (SG)                      |
 | Würfelwurf                           | `DiceRoll`                                  |
 | Würfelausdruck (`2W6+3`)             | `DiceExpression`                            |
+| W20-Prüfung (Angriff, Attribut, RW)  | `D20Test`                                   |
+| Effekt-Änderung (Bonus, Vorteil …)   | `EffectChange`                              |
+| Regelwerk einer Regelversion         | `Ruleset` (`rulesetFor(edition)`)           |
+| Rast-Zusammenfassung                 | `RestSummary`                               |
 
 ## Kompendium
 
-| UI (Deutsch)                        | Code (Englisch)            |
-| ----------------------------------- | -------------------------- |
-| Kompendium                          | `Compendium`               |
-| Kompendium-Eintrag                  | `ContentEntry`             |
-| Monster / Bestiarium                | `Monster` / `bestiary`     |
-| Schatzkammer (magische Gegenstände) | `magic items`              |
-| Homebrew                            | `homebrew` (Quelle)        |
-| SRD 5.1 / SRD 5.2.1                 | Quellen `srd51` / `srd521` |
+| UI (Deutsch)                         | Code (Englisch)                      |
+| ------------------------------------ | ------------------------------------ |
+| Kompendium                           | `Compendium`                         |
+| Kompendium-Eintrag                   | `ContentEntry`                       |
+| Monster / Bestiarium                 | `Monster` / `bestiary`               |
+| Schatzkammer (magische Gegenstände)  | `magic items`                        |
+| Homebrew                             | `homebrew` (Quelle), `HomebrewEntry` |
+| Fähigkeit (Merkmal, Talent …)        | `Feature`                            |
+| Talentkategorie                      | `FeatCategory`                       |
+| Gruppe (Unterklasse, Optionsliste …) | `Feature.origin`, Filter `origins`   |
+| Volk/Spezies einer Fähigkeit         | `Feature.species`                    |
+| Inhaltspaket                         | `ContentPack`, Quelle `pack:<id>`    |
+| Charakterbogen (berechnet)           | `DerivedSheet`                       |
+| SRD 5.1 / SRD 5.2.1                  | Quellen `srd51` / `srd521`           |

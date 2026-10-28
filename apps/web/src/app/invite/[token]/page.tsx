@@ -3,10 +3,12 @@ import { asInviteToken } from '@dnd/domain';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
+import { MailOpen } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { AcceptInviteForm } from '@/features/campaigns/components/AcceptInviteForm';
+import { EditionBadge } from '@/features/campaigns/components/EditionBadge';
+import { RoleBadge } from '@/features/campaigns/components/RoleBadge';
 import type { AuthenticatedUser } from '@/server/authService';
 import { serverContainer } from '@/server/compositionRoot';
 import { currentUser } from '@/server/session';
@@ -19,23 +21,24 @@ export default async function InvitePage({ params }: { readonly params: Promise<
   const preview = await loadPreview(token, user);
   return (
     <div className="mx-auto max-w-md px-4 py-12 sm:py-20">
-      <Card>
-        <CardHeader>
-          <CardTitle>
-            <h1 className="text-2xl">{t('invite.title')}</h1>
-          </CardTitle>
-          {preview !== null && (
-            <CardDescription>
-              {t('invite.invitedTo', { campaign: preview.campaignName })}
-              <br />
-              {t('invite.asRole', { role: t(`roles.${preview.role}`), edition: t(`editions.${preview.edition}`) })}
-            </CardDescription>
-          )}
-        </CardHeader>
-        <CardContent>
+      <div className="rounded-2xl border bg-card p-6 shadow-2xl shadow-black/40 sm:p-8">
+        <span className="flex size-11 items-center justify-center rounded-lg border border-buff-border bg-secondary">
+          <MailOpen aria-hidden className="size-5 text-primary" />
+        </span>
+        <h1 className="mt-5 text-2xl font-semibold">{t('invite.title')}</h1>
+        {preview !== null && (
+          <div className="mt-2 space-y-3">
+            <p className="text-muted-foreground">{t('invite.invitedTo', { campaign: preview.campaignName })}</p>
+            <div className="flex flex-wrap gap-2">
+              <RoleBadge role={preview.role} />
+              <EditionBadge edition={preview.edition} />
+            </div>
+          </div>
+        )}
+        <div className="mt-6">
           <InviteAction token={token} preview={preview} signedIn={user !== null} />
-        </CardContent>
-      </Card>
+        </div>
+      </div>
     </div>
   );
 }

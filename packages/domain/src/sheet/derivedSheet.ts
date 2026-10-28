@@ -1,0 +1,63 @@
+import type { Ability } from '../abilities/abilityScore';
+import type { HitDicePool } from '../character/hitDice';
+import type { DamageDefenses } from '../combat/damage';
+import type { HitPoints } from '../combat/hitPoints';
+import type { EffectCondition } from '../effects/effect';
+import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
+import type { Skill } from '../proficiency/skill';
+import type { ResourcePool } from '../rest/resourcePool';
+import type { D20Adjustment } from './d20Adjustment';
+
+export interface AbilityValue {
+  readonly score: number;
+  readonly modifier: number;
+}
+
+/** Gesamtmodifikator einer W20-Prüfung plus das, was Effekte zusätzlich daran ändern */
+export interface D20Value extends Omit<D20Adjustment, 'bonus'> {
+  readonly modifier: number;
+  readonly proficiency: ProficiencyLevel;
+}
+
+export interface SkillValue extends D20Value {
+  readonly ability: Ability;
+  /** Passiver Wert: 10 + Modifikator, ±5 bei Vorteil/Nachteil */
+  readonly passive: number;
+}
+
+export interface SpellcastingValue {
+  readonly className: string;
+  readonly ability: Ability;
+  readonly saveDc: number;
+  readonly attackBonus: number;
+}
+
+export interface ResourceValue {
+  readonly pool: ResourcePool;
+  readonly used: number;
+  readonly remaining: number;
+}
+
+/** Der berechnete Charakterbogen – alles, was die Oberfläche anzeigt */
+export interface DerivedSheet {
+  readonly level: number;
+  readonly proficiencyBonus: number;
+  readonly abilities: Readonly<Record<Ability, AbilityValue>>;
+  readonly savingThrows: Readonly<Record<Ability, D20Value>>;
+  readonly skills: Readonly<Record<Skill, SkillValue>>;
+  readonly initiative: D20Value;
+  /** Was Effekte an allen Angriffswürfen ändern; die Waffe kommt erst beim Angriff dazu */
+  readonly attackRolls: D20Adjustment;
+  readonly armorClass: number;
+  readonly speed: number;
+  readonly hitPoints: HitPoints;
+  readonly hitDice: readonly HitDicePool[];
+  readonly casterLevel: number;
+  readonly spellcasting: readonly SpellcastingValue[];
+  /** Zauberplätze, Paktplätze und Merkmal-Ressourcen */
+  readonly resources: readonly ResourceValue[];
+  readonly defenses: DamageDefenses;
+  readonly conditions: readonly EffectCondition[];
+  readonly exhaustion: number;
+  readonly dead: boolean;
+}

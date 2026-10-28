@@ -27,6 +27,10 @@ export class VersionedTable<V extends Versioned> {
     this.rows.set(key, { ...entity, version: entity.version + 1 });
   }
 
+  delete(key: string): void {
+    this.rows.delete(key);
+  }
+
   /** Arbeitskopie für eine Transaktion – Entitäten sind unveränderlich, eine flache Kopie genügt. */
   copy(): VersionedTable<V> {
     return new VersionedTable(this.entityName, new Map(this.rows));
