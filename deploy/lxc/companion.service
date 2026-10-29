@@ -1,0 +1,23 @@
+# Installiert von deploy/lxc/install.sh – Änderungen hier gehen beim nächsten Update verloren.
+[Unit]
+Description=Abenteuer-Companion
+After=network-online.target postgresql.service
+Wants=network-online.target
+Requires=postgresql.service
+
+[Service]
+User=companion
+Group=companion
+EnvironmentFile=/etc/companion/companion.env
+WorkingDirectory=/opt/companion/app
+# Migrationen laufen beim Start (instrumentation.ts)
+ExecStart=/opt/node/bin/node apps/web/server.js
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

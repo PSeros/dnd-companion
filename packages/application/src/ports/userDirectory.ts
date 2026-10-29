@@ -7,4 +7,5 @@ export interface UserSummary {
 
 export interface UserDirectory {
   findByIds(ids: readonly UserId[]): Promise<readonly UserSummary[]>;
+  hasAnyUser(): Promise<boolean>;
 }

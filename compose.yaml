@@ -1,5 +1,6 @@
 # Lokale Entwicklung:  pnpm db:up            (startet nur die Datenbank)
-# Server / Proxmox:    docker compose up -d  (bzw. podman compose)
+# Server mit Docker:   docker compose up -d  (bzw. podman compose), Details in docs/deployment.md
+# Inhaltspakete:       pnpm content:push <ordner> gegen die Datenbank auf 127.0.0.1:5432
 name: companion
 
 services:
@@ -27,17 +28,12 @@ services:
       DATABASE_URL: postgres://${POSTGRES_USER:-companion}:${POSTGRES_PASSWORD:-companion}@db:5432/${POSTGRES_DB:-companion}
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET in .env setzen (openssl rand -base64 32)}
       BETTER_AUTH_URL: ${BETTER_AUTH_URL:-http://localhost:3000}
-      CONTENT_PACKS_DIR: /app/inhalte
+      REGISTRATION: ${REGISTRATION:-invite}
     ports:
       - '${APP_PORT:-3000}:3000'
-    volumes:
-      - uploads:/app/uploads
-      # Inhaltspakete (docs/content-packs.md): Ordner vorher anlegen; „z“ für SELinux (Fedora, Podman)
-      - ${CONTENT_PACKS_PATH:-./inhalte}:/app/inhalte:ro,z
     depends_on:
       db:
         condition: service_healthy
 
 volumes:
   db-data:
-  uploads:

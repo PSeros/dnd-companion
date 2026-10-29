@@ -17,4 +17,9 @@ export class DrizzleUserDirectory implements UserDirectory {
       .where(inArray(user.id, [...ids]));
     return rows.map((row) => ({ id: asUserId(row.id), displayName: row.name }));
   }
+
+  async hasAnyUser(): Promise<boolean> {
+    const rows = await this.database.select({ id: user.id }).from(user).limit(1);
+    return rows.length > 0;
+  }
 }

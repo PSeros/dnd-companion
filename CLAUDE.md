@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Selbst gehostete Companion-App für 5e-Runden: Charaktere, Live-Kampf, Kompendium mit Tooltips, Wiki, Sessions und
+Companion-App für 5e-Runden (auf Vercel, mit Docker oder nativ im LXC): Charaktere, Live-Kampf, Kompendium mit Tooltips, Wiki, Sessions und
 Notizen. Die UI ist deutsch, der Code englisch (siehe `docs/glossary.md`).
 
 ## Befehle
@@ -10,10 +10,11 @@ corepack pnpm install         # pnpm über corepack (packageManager in package.j
 pnpm dev                      # Next.js-Dev-Server (apps/web), braucht DATABASE_URL in apps/web/.env.local
 pnpm check                    # format:check + lint + lint:deps + typecheck + test  → muss vor jedem Commit grün sein
 pnpm test                     # Vitest (alle Projekte), pnpm test:watch für TDD
-pnpm e2e                      # Playwright gegen den Production-Build, Port 3100 (E2E_SERVER=dev: Dev-Server)
+pnpm e2e                      # Playwright gegen den Production-Build, Ports 3100/3101, eigene DB companion_e2e
 pnpm content:extract <pdf> <md> # SRD-PDF → strukturierter Text (braucht poppler pdftohtml)
 pnpm content:generate         # Datenmodule aus packages/content/sources neu erzeugen
 pnpm content:check <ordner>   # Inhaltspakete prüfen (docs/content-packs.md)
+pnpm content:push <ordner>    # Inhaltspakete prüfen und in die Datenbank aus DATABASE_URL laden
 pnpm db:up                    # Postgres per compose (CONTAINER_ENGINE=podman für Podman)
 pnpm db:generate / db:migrate # Drizzle-Migrationen
 ```
@@ -41,6 +42,9 @@ pnpm db:generate / db:migrate # Drizzle-Migrationen
   `src/srd521/curatedTables.ts`), nicht im Quelltext geflickt.
 - Next.js lädt Servercode in mehreren Modul-Instanzen: nie eigene Klassen/Container auf `globalThis` cachen
   (instanceof bricht), nur den Postgres-Pool.
+- Alles muss auch auf Vercel laufen (docs/adr/0002-betrieb.md): kein Schreiben ins Dateisystem, kein Zustand im
+  Speicher einer Instanz, Anfragen ≤ 4,5 MB, Funktionen ≤ 300 s. Laufzeitvariablen erst im Request lesen, nie beim
+  Build (`currentUser()` ruft deshalb zuerst `connection()`).
 
 ## Regeln (Details: docs/guidelines.md)
 
@@ -55,9 +59,10 @@ pnpm db:generate / db:migrate # Drizzle-Migrationen
   Definition of Done.
 - Keine committeten TODO-Kommentare, kein auskommentierter Code. Kommentare erklären nur das _Warum_.
 - Keine Inhalte aus PHB/DMG/MM bündeln. Im Repo gibt es nur SRD (CC-BY-4.0); Buchinhalte kommen als Inhaltspaket
-  (eigenes privates Repo, `CONTENT_PACKS_DIR`) oder als Homebrew in die Instanz.
+  (eigenes privates Repo, `pnpm content:push`) oder als Homebrew in die Instanz.
 - Der Ordner `Additional_material_ToBeDeletetLater/` ist Arbeitsmaterial: nicht einchecken, nicht referenzieren.
 
 ## Plan
 
-Die Roadmap mit den Phasen 0–6 steht in `docs/adr/0001-architektur.md` und `docs/roadmap.md`.
+Die Roadmap mit den Phasen 0–6 steht in `docs/adr/0001-architektur.md` und `docs/roadmap.md`, der Betrieb in
+`docs/adr/0002-betrieb.md` und `docs/deployment.md`.

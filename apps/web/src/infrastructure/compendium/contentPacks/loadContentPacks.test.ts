@@ -2,7 +2,7 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { loadContentPacks, replacementProblems } from './loadContentPacks';
+import { readContentPacks, replacementProblems } from './loadContentPacks';
 
 const roots: string[] = [];
 
@@ -23,7 +23,7 @@ async function aFolder(files: Readonly<Record<string, string>>): Promise<string>
 
 const feat = (name: string) => `---\ntype: feat\nname: ${name}\ncategory: general\n---\nText.\n`;
 
-describe('loadContentPacks', () => {
+describe('readContentPacks', () => {
   it('liest jeden Unterordner mit paket.yaml als Paket, alphabetisch', async () => {
     const root = await aFolder({
       'xanathar/paket.yaml': 'name: Xanathar\nedition: 2014',
@@ -33,7 +33,7 @@ describe('loadContentPacks', () => {
       'notizen/idee.md': feat('Kein Paket'),
     });
 
-    const loaded = await loadContentPacks(root);
+    const { loaded } = await readContentPacks(root);
 
     expect([loaded.packs.map((pack) => pack.name), loaded.features.entries.map((feature) => feature.name)]).toEqual([
       ['PHB', 'Xanathar'],
@@ -48,7 +48,7 @@ describe('loadContentPacks', () => {
       '.obsidian/vorlage.md': feat('Vorlage'),
     });
 
-    const loaded = await loadContentPacks(root);
+    const { loaded } = await readContentPacks(root);
 
     expect(loaded.features.entries.map((feature) => feature.name)).toEqual(['Zäh']);
   });
@@ -61,7 +61,7 @@ describe('loadContentPacks', () => {
       'b/zaeh.md': feat('Zäh'),
     });
 
-    const loaded = await loadContentPacks(root);
+    const { loaded } = await readContentPacks(root);
 
     expect([
       loaded.features.entries.map((feature) => feature.source),
@@ -70,7 +70,7 @@ describe('loadContentPacks', () => {
   });
 
   it('meldet einen fehlenden Paketordner, statt abzustürzen', async () => {
-    const loaded = await loadContentPacks('/gibt/es/nicht');
+    const { loaded } = await readContentPacks('/gibt/es/nicht');
 
     expect([loaded.packs, loaded.problems[0]?.message]).toEqual([[], expect.stringContaining('nicht lesbar')]);
   });
@@ -83,7 +83,7 @@ describe('replacementProblems', () => {
       'alt/flink.md': '---\ntype: feat\nname: Flink\nreplaces: Leichtfüßig\n---\nText.\n',
       'alt/zaeh.md': '---\ntype: feat\nname: Zäh\nreplaces: Robust\n---\nText.\n',
     });
-    const loaded = await loadContentPacks(root);
+    const { loaded } = await readContentPacks(root);
 
     const problems = replacementProblems(loaded, {
       spells: [],

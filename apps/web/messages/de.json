@@ -75,6 +75,10 @@
       "nameTooLong": "Der Anzeigename darf höchstens 50 Zeichen lang sein.",
       "emailInvalid": "Bitte gib eine gültige E-Mail-Adresse ein.",
       "passwordTooShort": "Das Passwort muss mindestens {min} Zeichen lang sein."
+    },
+    "registration": {
+      "inviteRequired": "Neue Konten gibt es nur über einen Einladungslink. Frag deine Spielleitung nach dem Link zu eurem Abenteuer.",
+      "inviteUnusable": "Dieser Einladungslink ist abgelaufen, widerrufen oder schon aufgebraucht. Frag deine Spielleitung nach einem neuen."
     }
   },
   "editions": {
@@ -195,7 +199,7 @@
     "characterNotFound": "Diesen Charakter gibt es nicht (mehr).",
     "characterName": "Der Name braucht 1 bis 80 Zeichen.",
     "characterBuildIncomplete": "Der Charakter ist noch nicht vollständig – sieh dir die offenen Punkte an.",
-    "portraitInvalid": "Das Bild muss ein JPEG, PNG oder WebP bis 5 MB sein.",
+    "portraitInvalid": "Das Bild muss ein JPEG, PNG oder WebP bis 4 MB sein.",
     "portraitUnreadable": "Das Bild lässt sich nicht lesen – ist es wirklich ein Bild?",
     "notesTooLong": "Ein Notizfeld ist zu lang (höchstens 10.000 Zeichen)."
   },

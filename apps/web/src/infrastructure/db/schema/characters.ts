@@ -28,7 +28,7 @@ export const characters = pgTable(
   (table) => [index('characters_owner_id_idx').on(table.ownerId)],
 );
 
-/** Drizzle kennt `bytea` nicht als eigenen Spaltentyp; postgres.js liefert dafür einen Buffer. */
+/** Drizzle kennt `bytea` nicht als eigenen Spaltentyp; node-postgres liefert dafür einen Buffer. */
 const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
   dataType: () => 'bytea',
   toDriver: (value) => Buffer.from(value),

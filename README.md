@@ -1,6 +1,6 @@
 # Abenteuer-Companion
 
-Eine selbst gehostete Companion-App für 5e-Pen-&-Paper-Runden. Sie umfasst:
+Eine Companion-App für 5e-Pen-&-Paper-Runden. Sie umfasst:
 
 - Charakterverwaltung mit Regel-Engine (2014 und 2024)
 - Live-Kampf mit Initiative, Zuständen und Konzentration
@@ -33,19 +33,11 @@ pnpm e2e                        # Akzeptanztests (einmalig: pnpm exec playwright
 Die Regeln dahinter stehen in [docs/guidelines.md](docs/guidelines.md), die Begriffe in
 [docs/glossary.md](docs/glossary.md) und der Plan in [docs/roadmap.md](docs/roadmap.md).
 
-## Betrieb (Proxmox)
+## Betrieb
 
-```bash
-cp .env.example .env            # Passwörter + BETTER_AUTH_SECRET/-URL anpassen!
-docker compose up -d --build    # oder: podman compose up -d --build
-```
-
-- **LXC:** Der Container braucht `nesting=1` (Optionen → Features), damit Docker darin läuft. Alternativ eine
-  kleine VM verwenden.
-- **Reverse-Proxy** (Caddy oder nginx) für HTTPS: Für den Live-Stream (`/api/campaigns/*/stream`) muss Response
-  Buffering deaktiviert sein.
-- **Migrationen** laufen beim Start der App automatisch.
-- **Backups:** `docker compose exec db pg_dump -U companion companion > backup.sql`
+Auf Vercel (Hobby, mit Neon), mit Docker compose oder nativ in einem Proxmox-LXC – Schritt für Schritt in
+[docs/deployment.md](docs/deployment.md). Inhaltspakete aus dem privaten Repository kommen mit
+`pnpm content:push <ordner>` in die Datenbank ([docs/content-packs.md](docs/content-packs.md)).
 
 ## Lizenz der Regelinhalte
 

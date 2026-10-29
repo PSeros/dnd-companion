@@ -1,8 +1,32 @@
 import { fileURLToPath } from 'node:url';
-import { expect, test } from '@playwright/test';
+import { expect, type Page, test } from '@playwright/test';
 import { aUser, createHighElfWizard, registerViaPage } from './support';
 
 const PORTRAIT = fileURLToPath(new URL('./fixtures/portrait.png', import.meta.url));
+
+/** Rauschen lässt sich kaum komprimieren – so wird das JPEG so groß wie ein echtes Handyfoto oder größer. */
+async function aNoisyPhoto(page: Page, size: { width: number; height: number }): Promise<Buffer> {
+  const base64 = await page.evaluate(async ({ width, height }) => {
+    const canvas = new OffscreenCanvas(width, height);
+    const context = canvas.getContext('2d');
+    const pixels = new ImageData(width, height);
+    for (let offset = 0; offset < pixels.data.length; offset += 65_536) {
+      crypto.getRandomValues(pixels.data.subarray(offset, offset + 65_536));
+    }
+    for (let alpha = 3; alpha < pixels.data.length; alpha += 4) {
+      pixels.data[alpha] = 255;
+    }
+    context?.putImageData(pixels, 0, 0);
+    const blob = await canvas.convertToBlob({ type: 'image/jpeg', quality: 1 });
+    const bytes = new Uint8Array(await blob.arrayBuffer());
+    let binary = '';
+    for (let offset = 0; offset < bytes.length; offset += 32_768) {
+      binary += String.fromCharCode(...bytes.subarray(offset, offset + 32_768));
+    }
+    return btoa(binary);
+  }, size);
+  return Buffer.from(base64, 'base64');
+}
 
 test.describe('Charakterbogen', () => {
   test.beforeEach(async ({ page }, testInfo) => {
@@ -30,6 +54,17 @@ test.describe('Charakterbogen', () => {
     await expect(page.getByRole('img', { name: 'Bild von Elaria' })).toBeVisible();
     await page.getByRole('link', { name: 'Zurück zu meinen Charakteren' }).click();
     await expect(page.locator('a[href^="/characters/"] img')).toHaveCount(1);
+  });
+
+  test('Given ein Handyfoto über der Anfragegrenze, When es hochgeladen wird, Then verkleinert der Browser es vorher', async ({
+    page,
+  }) => {
+    const photo = await aNoisyPhoto(page, { width: 3000, height: 4000 });
+    expect(photo.length).toBeGreaterThan(4.5 * 1024 * 1024);
+
+    await page.getByLabel('Bild hochladen').setInputFiles({ name: 'foto.jpg', mimeType: 'image/jpeg', buffer: photo });
+
+    await expect(page.getByRole('img', { name: 'Bild von Elaria' })).toBeVisible();
   });
 
   test('Given der Reiter Merkmale, When nach Volk gefiltert wird, Then stehen dort die Merkmale des Hochelfen', async ({

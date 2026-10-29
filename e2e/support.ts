@@ -25,6 +25,14 @@ export async function registerViaPage(page: Page, user: TestUser): Promise<void>
   await expect(page).toHaveURL(/\/campaigns$/);
 }
 
+export async function signInViaPage(page: Page, user: TestUser): Promise<void> {
+  await page.goto('/login');
+  await page.getByLabel('E-Mail').fill(user.email);
+  await page.getByLabel('Passwort').fill(user.password);
+  await page.getByRole('button', { name: 'Anmelden' }).click();
+  await expect(page).toHaveURL(/\/campaigns$/);
+}
+
 export async function createCampaign(page: Page, campaign: { name: string; edition: '2014' | '2024' }): Promise<void> {
   await page.goto('/campaigns/new');
   await page.getByLabel('Name').fill(campaign.name);

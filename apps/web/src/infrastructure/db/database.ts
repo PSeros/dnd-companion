@@ -1,6 +1,7 @@
+import { attachDatabasePool } from '@vercel/functions';
 import { sql } from 'drizzle-orm';
-import { drizzle } from 'drizzle-orm/postgres-js';
-import postgres from 'postgres';
+import { drizzle } from 'drizzle-orm/node-postgres';
+import { Pool } from 'pg';
 import * as schema from './schema';
 
 export type Database = ReturnType<typeof createDatabase>;
@@ -12,18 +13,30 @@ export function createDatabase(databaseUrl: string) {
   return drizzle(sharedConnectionPool(databaseUrl), { schema });
 }
 
-const globalForPools = globalThis as typeof globalThis & { postgresPools?: Map<string, postgres.Sql> };
+/** Für Skripte: Ohne geschlossenen Pool beendet sich der Node-Prozess nicht. */
+export async function closeDatabase(database: Database): Promise<void> {
+  for (const [url, pool] of globalForPools.postgresPools ?? []) {
+    if (pool === database.$client) {
+      globalForPools.postgresPools?.delete(url);
+    }
+  }
+  await database.$client.end();
+}
+
+const globalForPools = globalThis as typeof globalThis & { postgresPools?: Map<string, Pool> };
 
 /**
  * Next.js lädt Servercode in mehreren Modul-Instanzen (Instrumentation, RSC, Server Actions, Hot Reload).
  * Global geteilt wird deshalb nur der Connection-Pool – niemals eigene Klassen, sonst schlagen
  * instanceof-Prüfungen über Instanzgrenzen hinweg fehl.
  */
-function sharedConnectionPool(databaseUrl: string): postgres.Sql {
+function sharedConnectionPool(databaseUrl: string): Pool {
   globalForPools.postgresPools ??= new Map();
   let pool = globalForPools.postgresPools.get(databaseUrl);
   if (pool === undefined) {
-    pool = postgres(databaseUrl, { max: 10 });
+    pool = new Pool({ connectionString: databaseUrl, max: 10, idleTimeoutMillis: 5_000 });
+    // Auf Vercel gibt das freie Verbindungen zurück, bevor die Funktion einfriert; anderswo wirkungslos.
+    attachDatabasePool(pool);
     globalForPools.postgresPools.set(databaseUrl, pool);
   }
   return pool;

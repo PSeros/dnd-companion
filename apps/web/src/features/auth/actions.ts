@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { MIN_PASSWORD_LENGTH, type AuthResult } from '@/server/authService';
 import { serverContainer } from '@/server/compositionRoot';
 import type { FormState } from '../shared/formState';
+import { registrationVerdict } from './registrationVerdict';
 import { safeRedirectPath } from './safeRedirectPath';
 
 const registrationSchema = z.object({
@@ -25,8 +26,14 @@ export async function registerAction(_previous: FormState, formData: FormData): 
   if (!parsed.success) {
     return validationFailure(parsed.error, values);
   }
+  const next = formData.get('next');
+  const verdict = await registrationVerdict(next);
+  if (verdict !== 'allowed') {
+    const t = await getTranslations('auth.registration');
+    return { status: 'error', message: t(verdict), values };
+  }
   const result = await serverContainer().auth.register(parsed.data);
-  return finish(result, { values, next: formData.get('next') });
+  return finish(result, { values, next });
 }
 
 export async function signInAction(_previous: FormState, formData: FormData): Promise<FormState> {

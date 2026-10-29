@@ -4,13 +4,13 @@ Ein Inhaltspaket ergänzt das Kompendium um Zauber, Fähigkeiten, Völker/Spezie
 stehen – etwa Unterklassen, Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
 Homebrew, das einem Benutzer gehört). Sie erscheinen in Katalogen, Filtern („Regeln & Quelle“), Tooltips und Strg+K.
 
-> **Nie ins App-Repository.** Buchinhalte gehören in ein eigenes, privates Repository und werden nur auf eurem Server
-> eingebunden. `inhalte/` ist deshalb in `.gitignore` und `.dockerignore` eingetragen.
+> **Nie ins App-Repository.** Buchinhalte gehören in ein eigenes, privates Repository und werden nur in die Datenbank
+> eurer Instanz hochgeladen. `inhalte/` ist deshalb in `.gitignore`, `.dockerignore` und `.vercelignore` eingetragen.
 
 ## Aufbau
 
 ```
-dnd-inhalte/                  ← privates Repository, eingebunden als CONTENT_PACKS_DIR
+dnd-inhalte/                  ← privates Repository, hochgeladen mit pnpm content:push
   phb-2024/                   ← ein Paket; der Ordnername ist seine Kennung (URL: ?quelle=phb-2024)
     paket.yaml
     zauber/schauerlicher-strahl.md
@@ -24,7 +24,7 @@ dnd-inhalte/                  ← privates Repository, eingebunden als CONTENT_P
     …
 ```
 
-- Jeder Unterordner mit einer `paket.yaml` ist ein Paket. Liegt `paket.yaml` direkt im eingebundenen Ordner, ist er
+- Jeder Unterordner mit einer `paket.yaml` ist ein Paket. Liegt `paket.yaml` direkt im hochgeladenen Ordner, ist er
   selbst das (einzige) Paket.
 - Innerhalb eines Pakets dürft ihr Ordner frei gliedern; die Art steht in jeder Datei.
 - Markdown-Dateien **ohne** Kopf (z. B. `README.md`, Notizen) werden übersprungen, ebenso versteckte Ordner wie `.git`
@@ -186,15 +186,31 @@ pnpm content:check ../dnd-inhalte
 ```
 
 Nennt pro Paket, was es enthält, und jede fehlerhafte Datei mit Feld und Grund; mit Fehlern endet der Befehl mit
-Exit-Code 1 (praktisch auch als CI im privaten Repository). Die App selbst startet trotz Fehlern: Sie überspringt nur die
-betroffenen Dateien und schreibt die Meldungen ins Log.
+Exit-Code 1 (praktisch auch als CI im privaten Repository).
 
-## Einbinden
+## Hochladen
 
-- **Entwicklung:** in `apps/web/.env.local` `CONTENT_PACKS_DIR=/absoluter/pfad/zu/dnd-inhalte` setzen.
-- **Server (compose):** in `.env` `CONTENT_PACKS_PATH=/pfad/zu/dnd-inhalte` setzen (Standard: `./inhalte` neben
-  `compose.yaml`; der Ordner muss existieren). Er wird schreibgeschützt nach `/app/inhalte` eingebunden.
-- **Aktualisieren:** `git pull` im Paketordner, dann `docker compose restart app` – Pakete werden beim Start gelesen.
+Die Pakete liegen in der Datenbank der Instanz, nicht auf dem Server: Auf Vercel gibt es zur Laufzeit keinen Ordner, und
+so funktionieren alle Wege gleich (docs/deployment.md).
+
+```bash
+pnpm content:push ../dnd-inhalte
+```
+
+- Prüft zuerst wie `content:check` und lädt **nur ohne Fehler** hoch.
+- Ersetzt **alle** Pakete der Instanz durch die des Ordners: Ein Paket, das im Ordner fehlt, verschwindet aus der App.
+- Ziel ist die Datenbank aus `DATABASE_URL`, in der Entwicklung aus `apps/web/.env.local`. Für eine andere Instanz die
+  Adresse davor setzen:
+  - **Vercel/Neon:** `DATABASE_URL='postgres://…' pnpm content:push ../dnd-inhalte` mit der Adresse aus dem
+    Neon-Dashboard (oder `vercel env pull`).
+  - **Docker:** compose gibt die Datenbank auf `127.0.0.1:5432` des Servers frei, z. B. per SSH-Tunnel
+    `ssh -L 5432:127.0.0.1:5432 server` und dann die Adresse mit Benutzer und Passwort aus `.env`.
+  - **LXC:** wie Docker, mit den Zugangsdaten aus `/etc/companion/companion.env`.
+- Die App fragt höchstens alle 30 Sekunden nach einem neuen Stand; ein Neustart ist nicht nötig. Die Tabelle muss
+  existieren, eine frische Datenbank also vorher migrieren (`pnpm db:migrate` oder einmal die App starten).
+
+Fehlerhafte Dateien kommen gar nicht erst in die Datenbank. Meldet die App beim Lesen trotzdem etwas (etwa nach einem
+Update, das ein Feld strenger prüft), überspringt sie nur die betroffenen Dateien und schreibt die Meldungen ins Log.
 
 ## Grenzen
 

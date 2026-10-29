@@ -6,8 +6,8 @@ export interface PortraitImage {
 
 export const PORTRAIT_CONTENT_TYPES: readonly string[] = ['image/jpeg', 'image/png', 'image/webp'];
 
-/** Fotos vom Handy sind oft einige MB groß; gespeichert wird eine verkleinerte Fassung. */
-export const MAX_PORTRAIT_UPLOAD_BYTES = 5 * 1024 * 1024;
+/** Unter der Anfragegrenze von Hosting-Plattformen (Vercel: 4,5 MB); große Fotos verkleinert vorher der Browser. */
+export const MAX_PORTRAIT_UPLOAD_BYTES = 4 * 1024 * 1024;
 
 export class InvalidPortraitError extends Error {
   constructor(reason: 'type' | 'size' | 'empty') {

@@ -1,6 +1,6 @@
 # ADR 0001 – Grundarchitektur
 
-- **Status:** angenommen
+- **Status:** angenommen; Realtime und Deployment ergänzt durch [ADR 0002](0002-betrieb.md)
 - **Datum:** 2026-10-27
 
 ## Kontext

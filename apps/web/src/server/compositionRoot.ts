@@ -17,6 +17,7 @@ import {
   GetHomebrewEntry,
   GetSpecies,
   GetSpell,
+  InviteOnlyRegistration,
   ListBackgrounds,
   ListBuildOptions,
   ListClasses,
@@ -27,6 +28,7 @@ import {
   ListMyCharacters,
   ListMyHomebrew,
   ListSpecies,
+  OpenRegistration,
   PreviewInvite,
   RemoveCharacterPortrait,
   RemoveMember,
@@ -44,7 +46,8 @@ import {
 import { createBetterAuth } from '@/infrastructure/auth/betterAuth';
 import { BetterAuthService } from '@/infrastructure/auth/betterAuthService';
 import { DrizzleUserDirectory } from '@/infrastructure/auth/drizzleUserDirectory';
-import { StaticCompendiumCatalog } from '@/infrastructure/compendium/staticCompendiumCatalog';
+import { DrizzleContentPackStore } from '@/infrastructure/compendium/contentPacks/drizzleContentPackStore';
+import { SrdWithPacksCatalog } from '@/infrastructure/compendium/srdWithPacksCatalog';
 import { createDatabase, type Database } from '@/infrastructure/db/database';
 import { DrizzleUnitOfWork } from '@/infrastructure/db/drizzleUnitOfWork';
 import { SharpImageProcessor } from '@/infrastructure/images/sharpImageProcessor';
@@ -52,7 +55,7 @@ import { CryptoRandomSource } from '@/infrastructure/system/cryptoRandomSource';
 import { SystemClock } from '@/infrastructure/system/systemClock';
 import { UuidIdGenerator } from '@/infrastructure/system/uuidIdGenerator';
 import type { AuthService } from './authService';
-import { type ServerEnv, serverEnv } from './env';
+import { type ServerEnv, serverEnv, vercelPreviewOrigins } from './env';
 
 /** Einzige Stelle, an der konkrete Adapter erzeugt und mit den Use Cases verdrahtet werden. */
 export interface ServerContainer {
@@ -73,7 +76,12 @@ export function serverContainer(): ServerContainer {
 function createServerContainer(): ServerContainer {
   const env = serverEnv();
   const database = createDatabase(env.DATABASE_URL);
-  const betterAuth = createBetterAuth({ database, secret: env.BETTER_AUTH_SECRET, baseUrl: env.BETTER_AUTH_URL });
+  const betterAuth = createBetterAuth({
+    database,
+    secret: env.BETTER_AUTH_SECRET,
+    baseUrl: env.BETTER_AUTH_URL,
+    trustedOrigins: vercelPreviewOrigins(),
+  });
   return {
     database,
     auth: new BetterAuthService(betterAuth),
@@ -83,8 +91,9 @@ function createServerContainer(): ServerContainer {
 }
 
 function createUseCases(database: Database, env: ServerEnv) {
-  const deps = createDeps(database, env);
+  const deps = createDeps(database);
   return {
+    registration: env.REGISTRATION === 'open' ? new OpenRegistration() : new InviteOnlyRegistration(deps),
     ...campaignUseCases(deps),
     ...compendiumUseCases(deps),
     ...homebrewUseCases(deps),
@@ -92,14 +101,15 @@ function createUseCases(database: Database, env: ServerEnv) {
   };
 }
 
-function createDeps(database: Database, env: ServerEnv) {
+function createDeps(database: Database) {
+  const clock = new SystemClock();
   return {
     unitOfWork: new DrizzleUnitOfWork(database),
     users: new DrizzleUserDirectory(database),
-    clock: new SystemClock(),
+    clock,
     ids: new UuidIdGenerator(),
     random: new CryptoRandomSource(),
-    catalog: new StaticCompendiumCatalog(env.CONTENT_PACKS_DIR),
+    catalog: new SrdWithPacksCatalog({ store: new DrizzleContentPackStore(database), clock }),
     images: new SharpImageProcessor(),
   };
 }

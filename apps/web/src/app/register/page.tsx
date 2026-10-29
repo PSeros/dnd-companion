@@ -2,6 +2,8 @@ import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
+import { Alert, AlertDescription } from '@/components/ui/alert';
+import { registrationVerdict } from '@/features/auth/registrationVerdict';
 import { safeRedirectPath } from '@/features/auth/safeRedirectPath';
 import { AuthCard } from '@/features/auth/components/AuthCard';
 import { RegisterForm } from '@/features/auth/components/RegisterForm';
@@ -14,6 +16,7 @@ export default async function RegisterPage({ searchParams }: { readonly searchPa
   if (user !== null) {
     redirect(safeRedirectPath(next));
   }
+  const verdict = await registrationVerdict(next);
   const loginHref: Route = next === undefined ? '/login' : `/login?next=${encodeURIComponent(next)}`;
   return (
     <AuthCard
@@ -28,7 +31,13 @@ export default async function RegisterPage({ searchParams }: { readonly searchPa
         </span>
       }
     >
-      <RegisterForm next={next} />
+      {verdict === 'allowed' ? (
+        <RegisterForm next={next} />
+      ) : (
+        <Alert>
+          <AlertDescription>{t(`registration.${verdict}`)}</AlertDescription>
+        </Alert>
+      )}
     </AuthCard>
   );
 }

@@ -11,4 +11,8 @@ export class InMemoryUserDirectory implements UserDirectory {
   async findByIds(ids: readonly UserId[]): Promise<readonly UserSummary[]> {
     return ids.flatMap((id) => this.users.get(id) ?? []);
   }
+
+  hasAnyUser(): Promise<boolean> {
+    return Promise.resolve(this.users.size > 0);
+  }
 }

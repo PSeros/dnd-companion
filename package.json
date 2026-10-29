@@ -25,7 +25,8 @@
     "db:migrate": "pnpm --filter @dnd/web db:migrate",
     "content:generate": "tsx --tsconfig packages/content/tsconfig.json packages/content/scripts/generateContent.ts",
     "content:extract": "tsx --tsconfig packages/content/tsconfig.json packages/content/scripts/extractPdfText.ts",
-    "content:check": "tsx --tsconfig apps/web/tsconfig.json apps/web/scripts/checkContentPacks.ts"
+    "content:check": "tsx --tsconfig apps/web/tsconfig.json apps/web/scripts/checkContentPacks.ts",
+    "content:push": "tsx --env-file-if-exists=apps/web/.env.local --tsconfig apps/web/tsconfig.json apps/web/scripts/pushContentPacks.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

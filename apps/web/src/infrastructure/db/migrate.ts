@@ -1,5 +1,5 @@
 import path from 'node:path';
-import { migrate } from 'drizzle-orm/postgres-js/migrator';
+import { migrate } from 'drizzle-orm/node-postgres/migrator';
 import type { Database } from './database';
 
 /** Migrationsordner relativ zu apps/web – gilt im Dev-Server wie im Standalone-Build. */

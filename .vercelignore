@@ -1,0 +1,12 @@
+# Was `vercel deploy` vom Rechner nicht hochladen darf (Git-Deployments sehen ohnehin nur eingecheckte Dateien)
+Additional_material_ToBeDeletetLater/
+inhalte/
+.env
+.env.local
+.env.*.local
+**/.env.local
+node_modules/
+**/.next/
+test-results/
+playwright-report/
+blob-report/

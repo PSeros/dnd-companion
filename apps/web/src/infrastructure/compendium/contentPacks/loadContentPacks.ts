@@ -8,7 +8,13 @@ import {
   type Spell,
   unmatchedReplacements,
 } from '@dnd/domain';
-import { type ContentPackProblem, type Located, type ParsedContentPack, parseContentPack } from './parseContentPack';
+import {
+  type ContentPackProblem,
+  type Located,
+  type PackFolder,
+  type ParsedContentPack,
+  parseContentPack,
+} from './parseContentPack';
 import { readPackFolders } from './readPackFolders';
 
 /** Ersetzung aus einem Paket; die Datei braucht es für Meldungen. */
@@ -41,13 +47,18 @@ export const NO_CONTENT_PACKS: LoadedContentPacks = {
   problems: [],
 };
 
-/** Liest alle Pakete eines Ordners; ist der Ordner nicht lesbar, gibt es keine Pakete und eine Meldung. */
-export async function loadContentPacks(root: string): Promise<LoadedContentPacks> {
+/**
+ * Liest alle Pakete eines Ordners auf der Platte, etwa zum Prüfen und Hochladen; ist der Ordner nicht lesbar, gibt es
+ * keine Pakete und eine Meldung.
+ */
+export async function readContentPacks(root: string): Promise<{ folders: PackFolder[]; loaded: LoadedContentPacks }> {
   try {
-    return combineContentPacks((await readPackFolders(root)).map(parseContentPack));
+    const folders = await readPackFolders(root);
+    return { folders, loaded: combineContentPacks(folders.map(parseContentPack)) };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    return { ...NO_CONTENT_PACKS, problems: [{ file: root, message: `Paketordner nicht lesbar: ${message}` }] };
+    const problem = { file: root, message: `Paketordner nicht lesbar: ${message}` };
+    return { folders: [], loaded: { ...NO_CONTENT_PACKS, problems: [problem] } };
   }
 }
 

@@ -4,6 +4,7 @@ import {
   CreateCampaign,
   CreateInvite,
   GetCampaignOverview,
+  InviteOnlyRegistration,
   ListInvites,
   ListMyCampaigns,
   PreviewInvite,
@@ -37,6 +38,7 @@ export class CampaignTestbed {
   readonly revokeInvite = new RevokeInvite(this.deps);
   readonly previewInvite = new PreviewInvite(this.deps);
   readonly acceptInvite = new AcceptInvite(this.deps);
+  readonly inviteOnlyRegistration = new InviteOnlyRegistration(this.deps);
 
   user(displayName: string): UserId {
     const id = asUserId(`user-${displayName.toLowerCase()}`);

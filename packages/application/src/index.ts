@@ -43,6 +43,12 @@ export { AcceptInvite, type AcceptInviteResult } from './invites/acceptInvite';
 export { CreateInvite, type CreateInviteInput } from './invites/createInvite';
 export { ListInvites, type InviteView } from './invites/listInvites';
 export { PreviewInvite, type InvitePreview } from './invites/previewInvite';
+export {
+  InviteOnlyRegistration,
+  OpenRegistration,
+  type RegistrationPolicy,
+  type RegistrationVerdict,
+} from './invites/registrationPolicy';
 export { RevokeInvite } from './invites/revokeInvite';
 export type { CampaignRepository } from './ports/campaignRepository';
 export type { CharacterRepository } from './ports/characterRepository';
