@@ -1,7 +1,7 @@
 # Inhaltspakete
 
-Ein Inhaltspaket ergänzt das Kompendium um Zauber und Fähigkeiten, die nicht im SRD stehen – etwa Unterklassen,
-Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
+Ein Inhaltspaket ergänzt das Kompendium um Zauber, Fähigkeiten, Völker/Spezies und Hintergründe, die nicht im SRD
+stehen – etwa Unterklassen, Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
 Homebrew, das einem Benutzer gehört). Sie erscheinen in Katalogen, Filtern („Regeln & Quelle“), Tooltips und Strg+K.
 
 > **Nie ins App-Repository.** Buchinhalte gehören in ein eigenes, privates Repository und werden nur auf eurem Server
@@ -15,7 +15,9 @@ dnd-inhalte/                  ← privates Repository, eingebunden als CONTENT_P
     paket.yaml
     zauber/schauerlicher-strahl.md
     unterklassen/erzfee/feenhafte-gestalt.md
+    spezies/aasimar.md
     spezies/aasimar/himmlische-resistenz.md
+    hintergruende/laternentraeger.md
     talente/zaeh.md
   xanathar-2014/
     paket.yaml
@@ -91,18 +93,77 @@ level: 3
 Wenn dich eine Kreatur …
 ```
 
+### Völker und Spezies
+
+Ein Volk (2014) bzw. eine Spezies (2024) beschreibt Größe, Bewegungsrate und – nach den Regeln von 2014 – die
+Attributswerterhöhung; seine Merkmale sind eigene Einträge vom Typ `speciesTrait` mit dem Volk als `origin`. Unter dem
+Kopf stehen Beschreibung und Angaben ohne Regelwirkung (Alter, Sprachen …).
+
+| Feld                   | Pflicht                | Bedeutung                                                                     |
+| ---------------------- | ---------------------- | ----------------------------------------------------------------------------- |
+| `name`                 | ja                     | Name des Volkes, der Spezies oder Unterart                                    |
+| `sizes`                | ja, außer bei Unterart | wählbare Größen, z. B. `[small]` oder `[medium, small]`                       |
+| `speed`                | ja, außer bei Unterart | Bewegungsrate in Metern, z. B. `9` oder `10.5`                                |
+| `parent`               | nein                   | macht den Eintrag zur Unterart dieses Volkes (`parent: Elf`); auch SRD-Völker |
+| `abilityScoreIncrease` | nein                   | feste Erhöhungen, z. B. `{ dexterity: 2 }`                                    |
+| `abilityScoreChoice`   | nein                   | frei wählbare Erhöhungen, z. B. `{ count: 2, amount: 1 }`                     |
+
+```markdown
+---
+type: species
+name: Nebelelf
+parent: Elf
+speed: 10.5 # optional: eine Unterart behält sonst Größe und Bewegungsrate ihres Volkes
+abilityScoreIncrease: { wisdom: 1 }
+---
+
+Nebelelfen leben in den Küstenwäldern und verschwinden, wenn der Dunst aufzieht.
+```
+
+### Hintergründe
+
+Unter dem Kopf steht die Beschreibung. Ein Hintergrundmerkmal (2014) ist ein eigener Eintrag vom Typ
+`backgroundFeature` mit dem Hintergrund als `origin`.
+
+| Feld            | Pflicht | Bedeutung                                                                                       |
+| --------------- | ------- | ----------------------------------------------------------------------------------------------- |
+| `name`          | ja      | Name des Hintergrunds                                                                           |
+| `equipment`     | ja      | Ausrüstung als Text                                                                             |
+| `skills`        | nein    | Fertigkeiten, in denen der Hintergrund Übung gibt, z. B. `[insight, religion]`                  |
+| `tools`         | nein    | Übung mit Werkzeug als Text                                                                     |
+| `languages`     | nein    | Sprachen als Text, z. B. „Zwei deiner Wahl“                                                     |
+| `abilityScores` | nein    | 2024: die drei Attribute, z. B. `[intelligence, wisdom, charisma]`                              |
+| `feat`          | nein    | 2024: Herkunftstalent; ein Zusatz in Klammern ist erlaubt („Eingeweihter der Magie (Kleriker)“) |
+
+```markdown
+---
+type: background
+name: Laternenträger
+skills: [perception, stealth]
+tools: Diebeswerkzeug
+equipment: 'Wähle A oder B aus: (A) Laterne, Diebeswerkzeug, Reisekleidung und 20 GM oder (B) 50 GM'
+abilityScores: [dexterity, constitution, wisdom]
+feat: Wachsam
+---
+
+Du hast nachts die Gassen deiner Stadt erleuchtet und kennst jede dunkle Ecke.
+```
+
 ### Werte
 
-| Feld       | Werte                                                                                                                                                                                                                                                               |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `school`   | `abjuration` Bannmagie, `conjuration` Beschwörung, `divination` Erkenntnis, `enchantment` Verzauberung, `evocation` Hervorrufung, `illusion` Illusion, `necromancy` Nekromantie, `transmutation` Verwandlung                                                        |
-| `class`    | `barbarian` Barbar, `bard` Barde, `cleric` Kleriker, `druid` Druide, `fighter` Kämpfer, `monk` Mönch, `paladin` Paladin, `ranger` Waldläufer, `rogue` Schurke, `sorcerer` Zauberer, `warlock` Hexenmeister, `wizard` Magier (bei `classes` nur die zauberwirkenden) |
-| `category` | `origin` Herkunft, `general` Allgemein, `fightingStyle` Kampfstil, `epicBoon` Epische Gabe                                                                                                                                                                          |
+| Feld       | Werte                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `school`   | `abjuration` Bannmagie, `conjuration` Beschwörung, `divination` Erkenntnis, `enchantment` Verzauberung, `evocation` Hervorrufung, `illusion` Illusion, `necromancy` Nekromantie, `transmutation` Verwandlung                                                                                                                                                                                                                                                                    |
+| `class`    | `barbarian` Barbar, `bard` Barde, `cleric` Kleriker, `druid` Druide, `fighter` Kämpfer, `monk` Mönch, `paladin` Paladin, `ranger` Waldläufer, `rogue` Schurke, `sorcerer` Zauberer, `warlock` Hexenmeister, `wizard` Magier (bei `classes` nur die zauberwirkenden)                                                                                                                                                                                                             |
+| `category` | `origin` Herkunft, `general` Allgemein, `fightingStyle` Kampfstil, `epicBoon` Epische Gabe                                                                                                                                                                                                                                                                                                                                                                                      |
+| `sizes`    | `tiny` Winzig, `small` Klein, `medium` Mittelgroß, `large` Groß, `huge` Riesig, `gargantuan` Gigantisch                                                                                                                                                                                                                                                                                                                                                                         |
+| Attribute  | `strength` Stärke, `dexterity` Geschicklichkeit, `constitution` Konstitution, `intelligence` Intelligenz, `wisdom` Weisheit, `charisma` Charisma                                                                                                                                                                                                                                                                                                                                |
+| `skills`   | `acrobatics` Akrobatik, `animalHandling` Mit Tieren umgehen, `arcana` Arkane Kunde, `athletics` Athletik, `deception` Täuschen, `history` Geschichte, `insight` Motiv erkennen, `intimidation` Einschüchtern, `investigation` Nachforschungen, `medicine` Heilkunde, `nature` Naturkunde, `perception` Wahrnehmung, `performance` Auftreten, `persuasion` Überzeugen, `religion` Religion, `sleightOfHand` Fingerfertigkeit, `stealth` Heimlichkeit, `survival` Überlebenskunst |
 
 ## Kennungen und SRD
 
 Die Kennung (URL) eines Eintrags ergibt sich aus dem Namen, bei Fähigkeiten außer Talenten aus Gruppe und Name
-(„domaene-der-boeen-sturmzorn“).
+(„domaene-der-boeen-sturmzorn“). `replaces` gilt für Zauber, Fähigkeiten, Völker/Spezies und Hintergründe.
 
 - **Gleiche Kennung und Regelversion wie ein SRD-Eintrag:** Der Paketeintrag **ersetzt** den SRD-Text. So könnt ihr
   etwa einen Zauber in der Buchfassung hinterlegen.
@@ -137,5 +198,6 @@ betroffenen Dateien und schreibt die Meldungen ins Log.
 
 ## Grenzen
 
-Neue Klassen (z. B. Magieschmied), Hintergründe als eigene Einträge und Gegenstände können Pakete noch nicht
-enthalten; die Modelle dafür kommen mit Phase 3. Unterklassen, Optionen, Spezies und Talente gehen bereits.
+Neue Klassen (z. B. Magieschmied) können Pakete noch nicht enthalten, weil die App bisher nur die zwölf Klassen des SRD
+kennt; Gegenstände kommen mit dem Gegenstandskatalog in Phase 3. Unterklassen, Optionen, Völker/Spezies samt Unterarten,
+Hintergründe und Talente gehen bereits.

@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
+import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
 import { buildSrd521Compendium } from './srd521Compendium';
 
@@ -100,6 +100,60 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
     expect(feature('srd521:schauerliche-anrufung-aufsteigender-schritt')).toMatchObject({
       level: 5,
       characterClass: 'warlock',
+    });
+  });
+
+  it('liest alle zwölf Klassen aus ihren Hauptmerkmalen, auch wenn Tabellenzeilen umbrechen', () => {
+    const entry = (key: string) => compendium.classes.find((candidate) => candidate.key === key);
+
+    expect(compendium.classes.map((candidate) => candidate.key).sort()).toEqual([...CHARACTER_CLASSES].sort());
+    expect(entry('rogue')).toMatchObject({
+      id: 'srd521:schurke',
+      hitDie: 8,
+      primaryAbilities: ['dexterity'],
+      savingThrows: ['dexterity', 'intelligence'],
+      weaponProficiencies: 'Einfache Waffen und Kriegswaffen mit der Eigenschaft Finesse oder Leicht',
+      toolProficiencies: 'Diebeswerkzeug',
+      subclassLevel: 3,
+    });
+    expect(entry('bard')?.skillChoice.count).toBe(3);
+    expect(entry('monk')?.armorTraining).toBeNull();
+  });
+
+  it('kennt Zauberwirken und kürzt die Zauberplatz-Spalten der Klassentabelle auf den Grad', () => {
+    const paladin = compendium.classes.find((candidate) => candidate.key === 'paladin');
+
+    expect(paladin?.spellcasting).toEqual({ ability: 'charisma', progression: 'half' });
+    expect(paladin?.table.columns).toEqual([
+      'Übungsbonus',
+      'Klassenmerkmale',
+      'Göttliche Macht fokussieren',
+      'Vorbereitete Zauber',
+      '1',
+      '2',
+      '3',
+      '4',
+      '5',
+    ]);
+  });
+
+  it('liest neun Spezies mit wählbarer Größe und ohne Attributswerterhöhung', () => {
+    const entry = (name: string) => compendium.species.find((candidate) => candidate.name === name);
+
+    expect(compendium.species).toHaveLength(9);
+    expect(entry('Mensch')).toMatchObject({ sizes: ['medium', 'small'], speed: 9, abilityScoreIncrease: null });
+    expect(entry('Goliath')?.speed).toBe(10.5);
+  });
+
+  it('liest vier Hintergründe mit Attributen und Herkunftstalent', () => {
+    const acolyte = compendium.backgrounds.find((candidate) => candidate.name === 'Akolyth');
+
+    expect(compendium.backgrounds).toHaveLength(4);
+    expect(acolyte).toMatchObject({
+      abilityScores: ['intelligence', 'wisdom', 'charisma'],
+      feat: 'Eingeweihter der Magie (Kleriker)',
+      skillProficiencies: ['insight', 'religion'],
+      toolProficiencies: 'Kalligrafiewerkzeug',
     });
   });
 });

@@ -1,3 +1,5 @@
+import type { BuildProblem } from '@dnd/domain';
+
 /** Ein anderer Schreibvorgang war schneller (optimistisches Locking) – erneut laden und wiederholen. */
 export class ConcurrentModificationError extends Error {
   constructor(entity: string, id: string) {
@@ -33,5 +35,29 @@ export class HomebrewNotFoundError extends Error {
   constructor(id: string) {
     super(`Homebrew ${id} nicht gefunden`);
     this.name = 'HomebrewNotFoundError';
+  }
+}
+
+/** Gilt auch für fremde Charaktere – deren Existenz wird nicht verraten. */
+export class CharacterNotFoundError extends Error {
+  constructor(id: string) {
+    super(`Charakter ${id} nicht gefunden`);
+    this.name = 'CharacterNotFoundError';
+  }
+}
+
+/** Der Aufbau ist unvollständig oder passt nicht zu den Regeln; `problems` nennt, was. */
+export class InvalidCharacterBuildError extends Error {
+  constructor(readonly problems: readonly BuildProblem[]) {
+    super(`Charakteraufbau unvollständig: ${problems.join(', ')}`);
+    this.name = 'InvalidCharacterBuildError';
+  }
+}
+
+/** Die Bildbearbeitung erkennt den Upload nicht als Bild (etwa eine umbenannte andere Datei). */
+export class UnreadableImageError extends Error {
+  constructor() {
+    super('Das Bild lässt sich nicht lesen');
+    this.name = 'UnreadableImageError';
   }
 }

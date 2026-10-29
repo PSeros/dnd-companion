@@ -4,7 +4,7 @@ import { paragraphsOf } from '../structured/paragraphs';
 import type { Heading, StructuredDocument } from '../structured/structuredDocument';
 import { joinWrappedLines, toMarkdown } from '../text/markdown';
 
-const CLASSES: readonly { key: CharacterClass; name: string }[] = [
+export const SRD521_CLASSES: readonly { key: CharacterClass; name: string }[] = [
   { key: 'barbarian', name: 'Barbar' },
   { key: 'bard', name: 'Barde' },
   { key: 'cleric', name: 'Kleriker' },
@@ -33,7 +33,7 @@ const FEAT_CATEGORIES: Readonly<Record<string, FeatCategory>> = {
 };
 
 /** Kopfwerte einer Spezies gehören in den Charakterbau, nicht in den Fähigkeiten-Katalog. */
-const SPECIES_HEADER_FIELDS = new Set(['Kreaturentyp', 'Größe', 'Bewegungsrate']);
+export const SPECIES_HEADER_FIELDS = new Set(['Kreaturentyp', 'Größe', 'Bewegungsrate']);
 
 const SECTION_LEVEL = 5;
 const ENTRY_LEVEL = 6;
@@ -43,7 +43,7 @@ const base = { characterClass: null, species: null, level: null, featCategory: n
 
 export function parseSrd521Features(document: StructuredDocument): ParsedFeature[] {
   return [
-    ...CLASSES.flatMap((spec) => classFeatures(document, spec)),
+    ...SRD521_CLASSES.flatMap((spec) => classFeatures(document, spec)),
     ...CLASS_OPTIONS.flatMap((options) => classOptions(document, options)),
     ...speciesTraits(document),
     ...feats(document),

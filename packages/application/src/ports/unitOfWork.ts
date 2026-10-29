@@ -1,11 +1,15 @@
 import type { CampaignRepository } from './campaignRepository';
+import type { CharacterRepository } from './characterRepository';
 import type { HomebrewRepository } from './homebrewRepository';
 import type { InviteRepository } from './inviteRepository';
+import type { PortraitRepository } from './portraitRepository';
 
 export interface Repositories {
   readonly campaigns: CampaignRepository;
   readonly invites: InviteRepository;
   readonly homebrew: HomebrewRepository;
+  readonly characters: CharacterRepository;
+  readonly portraits: PortraitRepository;
 }
 
 /** Alles innerhalb von `run` wird gemeinsam gespeichert oder gemeinsam verworfen (Transaktion). */

@@ -3,26 +3,42 @@ import {
   AcceptInvite,
   ChangeMemberRole,
   CreateCampaign,
+  CreateCharacter,
   CreateHomebrewEntry,
   CreateInvite,
+  DeleteCharacter,
   DeleteHomebrewEntry,
+  GetBackground,
   GetCampaignOverview,
+  GetCharacter,
+  GetCharacterPortrait,
+  GetClass,
   GetFeature,
   GetHomebrewEntry,
+  GetSpecies,
   GetSpell,
+  ListBackgrounds,
+  ListBuildOptions,
+  ListClasses,
   ListConditions,
   ListContentPacks,
   ListInvites,
   ListMyCampaigns,
+  ListMyCharacters,
   ListMyHomebrew,
+  ListSpecies,
   PreviewInvite,
+  RemoveCharacterPortrait,
   RemoveMember,
   RevokeInvite,
+  RollAbilityScores,
   SearchCompendium,
   SearchFeatures,
   SearchSpells,
+  SetCharacterPortrait,
   ShareHomebrewEntry,
   UnshareHomebrewEntry,
+  UpdateCharacterNotes,
   UpdateHomebrewEntry,
 } from '@dnd/application';
 import { createBetterAuth } from '@/infrastructure/auth/betterAuth';
@@ -31,6 +47,7 @@ import { DrizzleUserDirectory } from '@/infrastructure/auth/drizzleUserDirectory
 import { StaticCompendiumCatalog } from '@/infrastructure/compendium/staticCompendiumCatalog';
 import { createDatabase, type Database } from '@/infrastructure/db/database';
 import { DrizzleUnitOfWork } from '@/infrastructure/db/drizzleUnitOfWork';
+import { SharpImageProcessor } from '@/infrastructure/images/sharpImageProcessor';
 import { CryptoRandomSource } from '@/infrastructure/system/cryptoRandomSource';
 import { SystemClock } from '@/infrastructure/system/systemClock';
 import { UuidIdGenerator } from '@/infrastructure/system/uuidIdGenerator';
@@ -67,7 +84,12 @@ function createServerContainer(): ServerContainer {
 
 function createUseCases(database: Database, env: ServerEnv) {
   const deps = createDeps(database, env);
-  return { ...campaignUseCases(deps), ...compendiumUseCases(deps), ...homebrewUseCases(deps) };
+  return {
+    ...campaignUseCases(deps),
+    ...compendiumUseCases(deps),
+    ...homebrewUseCases(deps),
+    ...characterUseCases(deps),
+  };
 }
 
 function createDeps(database: Database, env: ServerEnv) {
@@ -78,6 +100,7 @@ function createDeps(database: Database, env: ServerEnv) {
     ids: new UuidIdGenerator(),
     random: new CryptoRandomSource(),
     catalog: new StaticCompendiumCatalog(env.CONTENT_PACKS_DIR),
+    images: new SharpImageProcessor(),
   };
 }
 
@@ -105,6 +128,12 @@ function compendiumUseCases(deps: Deps) {
     searchFeatures: new SearchFeatures(deps),
     getFeature: new GetFeature(deps),
     listConditions: new ListConditions(deps),
+    listClasses: new ListClasses(deps),
+    getClass: new GetClass(deps),
+    listSpecies: new ListSpecies(deps),
+    getSpecies: new GetSpecies(deps),
+    listBackgrounds: new ListBackgrounds(deps),
+    getBackground: new GetBackground(deps),
     listContentPacks: new ListContentPacks(deps),
     searchCompendium: new SearchCompendium(deps),
   };
@@ -119,5 +148,20 @@ function homebrewUseCases(deps: Deps) {
     listMyHomebrew: new ListMyHomebrew(deps),
     shareHomebrew: new ShareHomebrewEntry(deps),
     unshareHomebrew: new UnshareHomebrewEntry(deps),
+  };
+}
+
+function characterUseCases(deps: Deps) {
+  return {
+    listBuildOptions: new ListBuildOptions(deps),
+    createCharacter: new CreateCharacter(deps),
+    listMyCharacters: new ListMyCharacters(deps),
+    getCharacter: new GetCharacter(deps),
+    deleteCharacter: new DeleteCharacter(deps),
+    rollAbilityScores: new RollAbilityScores(deps),
+    setCharacterPortrait: new SetCharacterPortrait(deps),
+    removeCharacterPortrait: new RemoveCharacterPortrait(deps),
+    getCharacterPortrait: new GetCharacterPortrait(deps),
+    updateCharacterNotes: new UpdateCharacterNotes(deps),
   };
 }

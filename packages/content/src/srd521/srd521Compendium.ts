@@ -1,4 +1,13 @@
-import { type ConditionRule, contentId, type Feature, type Spell, slugify } from '@dnd/domain';
+import {
+  type Background,
+  type ClassDescription,
+  type ConditionRule,
+  contentId,
+  type Feature,
+  type Species,
+  type Spell,
+  slugify,
+} from '@dnd/domain';
 import { parseConditionSections } from '../conditions/conditionSections';
 import { toFeatures } from '../features/parsedFeature';
 import { parseSchoolLineWithClasses } from '../spells/schoolLine';
@@ -7,12 +16,17 @@ import { parseSpellText } from '../spells/spellText';
 import { withCuratedRanges } from '../structured/curatedTables';
 import { parseHeading, StructuredDocument } from '../structured/structuredDocument';
 import { SRD521_CURATED_RANGES } from './curatedTables';
+import { parseSrd521Classes } from './srd521Classes';
 import { parseSrd521Features } from './srd521Features';
+import { parseSrd521Backgrounds, parseSrd521Species } from './srd521Origins';
 
 export interface Srd521Compendium {
   readonly spells: readonly Spell[];
   readonly conditions: readonly ConditionRule[];
   readonly features: readonly Feature[];
+  readonly classes: readonly ClassDescription[];
+  readonly species: readonly Species[];
+  readonly backgrounds: readonly Background[];
 }
 
 const SOURCE = 'srd521';
@@ -21,10 +35,14 @@ const EDITION = '2024';
 /** Baut das Kompendium aus dem strukturierten Text des offiziellen deutschen SRD 5.2.1 (Regelversion 2024). */
 export function buildSrd521Compendium(sourceText: string): Srd521Compendium {
   const document = new StructuredDocument(sourceText);
+  const features = toFeatures(parseSrd521Features(document), SOURCE, EDITION);
   return {
     spells: parseSpells(document),
     conditions: parseConditions(document),
-    features: toFeatures(parseSrd521Features(document), SOURCE, EDITION),
+    features,
+    classes: parseSrd521Classes(document, features),
+    species: parseSrd521Species(document),
+    backgrounds: parseSrd521Backgrounds(document),
   };
 }
 

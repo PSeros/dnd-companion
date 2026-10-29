@@ -1,15 +1,18 @@
 import type { CompendiumCatalog } from '@dnd/application';
-import type { ConditionRule, ContentPack, Feature, Spell } from '@dnd/domain';
+import type { Background, ClassDescription, ConditionRule, ContentPack, Feature, Species, Spell } from '@dnd/domain';
+
+export interface CatalogContent {
+  readonly spells?: readonly Spell[];
+  readonly features?: readonly Feature[];
+  readonly conditions?: readonly ConditionRule[];
+  readonly classes?: readonly ClassDescription[];
+  readonly species?: readonly Species[];
+  readonly backgrounds?: readonly Background[];
+  readonly packs?: readonly ContentPack[];
+}
 
 export class InMemoryCompendiumCatalog implements CompendiumCatalog {
-  constructor(
-    private readonly content: {
-      spells?: readonly Spell[];
-      features?: readonly Feature[];
-      conditions?: readonly ConditionRule[];
-      packs?: readonly ContentPack[];
-    } = {},
-  ) {}
+  constructor(private readonly content: CatalogContent = {}) {}
 
   async spells(): Promise<readonly Spell[]> {
     return this.content.spells ?? [];
@@ -21,6 +24,18 @@ export class InMemoryCompendiumCatalog implements CompendiumCatalog {
 
   async conditions(): Promise<readonly ConditionRule[]> {
     return this.content.conditions ?? [];
+  }
+
+  async classes(): Promise<readonly ClassDescription[]> {
+    return this.content.classes ?? [];
+  }
+
+  async species(): Promise<readonly Species[]> {
+    return this.content.species ?? [];
+  }
+
+  async backgrounds(): Promise<readonly Background[]> {
+    return this.content.backgrounds ?? [];
   }
 
   async packs(): Promise<readonly ContentPack[]> {

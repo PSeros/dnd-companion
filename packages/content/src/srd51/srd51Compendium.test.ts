@@ -1,5 +1,5 @@
 import { readFileSync } from 'node:fs';
-import { CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
+import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
 import { buildSrd51Compendium } from './srd51Compendium';
 
@@ -100,5 +100,70 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
 
   it('enthält alle 15 Zustände', () => {
     expect(compendium.conditions.map((condition) => condition.key).sort()).toEqual([...CONDITION_KEYS].sort());
+  });
+
+  it('liest alle zwölf Klassen mit Trefferwürfel, Übungen und Klassentabelle', () => {
+    const barbarian = compendium.classes.find((entry) => entry.key === 'barbarian');
+
+    expect(compendium.classes.map((entry) => entry.key).sort()).toEqual([...CHARACTER_CLASSES].sort());
+    expect(barbarian).toMatchObject({
+      id: 'srd51:barbar',
+      hitDie: 12,
+      primaryAbilities: ['strength'],
+      savingThrows: ['strength', 'constitution'],
+      skillChoice: {
+        count: 2,
+        options: ['animalHandling', 'athletics', 'intimidation', 'nature', 'perception', 'survival'],
+      },
+      armorTraining: 'Leichte und mittelschwere Rüstung, Schilde',
+      toolProficiencies: null,
+      spellcasting: null,
+      subclassLevel: 3,
+    });
+    expect(barbarian?.table.rows[19]).toEqual(['+6', 'Meister der Wildnis', 'Unbegrenzt', '+4']);
+  });
+
+  it('kennt Zauberwirken, Unterklassen-Stufe und kuratierte Tabellenköpfe', () => {
+    const entry = (key: string) => compendium.classes.find((candidate) => candidate.key === key);
+
+    expect(entry('wizard')).toMatchObject({ spellcasting: { ability: 'intelligence', progression: 'full' } });
+    expect(entry('wizard')?.subclassLevel).toBe(2);
+    expect(entry('cleric')?.subclassLevel).toBe(1);
+    expect(entry('paladin')?.spellcasting).toEqual({ ability: 'charisma', progression: 'half' });
+    expect(entry('warlock')?.spellcasting).toEqual({ ability: 'charisma', progression: 'pact' });
+    expect(entry('monk')?.table.columns).toEqual([
+      'Übungsbonus',
+      'Kampfkünste',
+      'Ki-Punkte',
+      'Ungerüstete Bewegung',
+      'Merkmale',
+    ]);
+  });
+
+  it('liest Völker mit Unterarten, Größe, Bewegungsrate und Attributswerterhöhung', () => {
+    const entry = (name: string) => compendium.species.find((candidate) => candidate.name === name);
+
+    expect(compendium.species).toHaveLength(13);
+    expect(entry('Zwerg')).toMatchObject({
+      sizes: ['medium'],
+      speed: 7.5,
+      abilityScoreIncrease: { fixed: { constitution: 2 } },
+    });
+    expect(entry('Hügelzwerg')).toMatchObject({ parent: 'Zwerg', sizes: [], speed: null });
+    expect(entry('Halbelf')?.abilityScoreIncrease).toEqual({ fixed: { charisma: 2 }, choice: { count: 2, amount: 1 } });
+    expect(entry('Tiefling')?.sizes).toEqual(['medium']);
+    expect(entry('Elf')?.description).toContain('**Sprachen:** Du kannst sowohl Elfisch');
+  });
+
+  it('liest den Hintergrund mit Übungen und getrennten Tabellen der empfohlenen Merkmale', () => {
+    const [acolyte] = compendium.backgrounds;
+
+    expect(compendium.backgrounds).toHaveLength(1);
+    expect(acolyte).toMatchObject({
+      name: 'Tempeldiener',
+      skillProficiencies: ['insight', 'religion'],
+      languages: 'Zwei deiner Wahl',
+    });
+    expect(acolyte?.description).toContain('| W6 | Makel |\n| --- | --- |\n| 1 | Ich urteile streng');
   });
 });

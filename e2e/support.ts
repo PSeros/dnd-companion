@@ -32,3 +32,25 @@ export async function createCampaign(page: Page, campaign: { name: string; editi
   await page.getByRole('button', { name: 'Abenteuer anlegen' }).click();
   await expect(page.getByRole('heading', { level: 1, name: campaign.name })).toBeVisible();
 }
+
+/** Baut über den Wizard einen Hochelf-Magier nach 2014 und landet auf seinem Bogen. */
+export async function createHighElfWizard(page: Page, name: string): Promise<void> {
+  const next = (step: string) => page.getByRole('button', { name: `Weiter: ${step}` }).click();
+  await page.goto('/characters/new');
+  await next('Volk/Spezies');
+  await page.getByRole('button', { name: /^Elf/ }).click();
+  await page.getByRole('button', { name: /^Hochelf/ }).click();
+  await next('Klasse');
+  await page.getByRole('button', { name: /^Magier/ }).click();
+  await next('Hintergrund');
+  await page.getByRole('button', { name: /^Tempeldiener/ }).click();
+  await next('Attribute');
+  await page.getByRole('button', { name: 'Standardreihe' }).click();
+  await next('Übungen');
+  await page.getByRole('checkbox', { name: 'Arkane Kunde' }).click();
+  await page.getByRole('checkbox', { name: 'Geschichte' }).click();
+  await next('Abschluss');
+  await page.getByLabel('Name', { exact: true }).fill(name);
+  await page.getByRole('button', { name: 'Charakter anlegen' }).click();
+  await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+}

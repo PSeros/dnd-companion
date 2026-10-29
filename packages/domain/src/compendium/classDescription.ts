@@ -1,0 +1,84 @@
+import type { Ability } from '../abilities/abilityScore';
+import type { Edition } from '../campaign/edition';
+import type { HitDie } from '../character/hitDice';
+import type { Skill } from '../proficiency/skill';
+import type { SpellcastingProgression } from '../spellcasting/spellcastingProgression';
+import type { CharacterClass } from './characterClass';
+import type { ContentSource } from './contentSource';
+import type { Feature } from './feature';
+
+/** „Wähle zwei aus …“: wie viele Fertigkeiten aus welchen */
+export interface SkillChoice {
+  readonly count: number;
+  /** Alle Fertigkeiten, wenn die Wahl frei ist (Barde) */
+  readonly options: readonly Skill[];
+}
+
+/** Die Klassentabelle mit einer Zeile pro Klassenstufe (1–20) */
+export interface ClassTable {
+  /** Spaltenköpfe nach der Stufe, z. B. „Übungsbonus“, „Merkmale“, „Kampfrausch-Anzahl“ */
+  readonly columns: readonly string[];
+  readonly rows: readonly (readonly string[])[];
+}
+
+export interface ClassSpellcasting {
+  readonly ability: Ability;
+  readonly progression: SpellcastingProgression;
+}
+
+/**
+ * Eine Klasse mit den Werten, die der Charakterbau braucht. Ihre Merkmale und Unterklassen sind eigene Fähigkeiten
+ * (`Feature`), die über Klasse und Regelversion zugeordnet werden.
+ */
+export interface ClassDescription {
+  /** Global eindeutig: `${source}:${slug}` */
+  readonly id: string;
+  readonly slug: string;
+  readonly source: ContentSource;
+  readonly edition: Edition;
+  readonly key: CharacterClass;
+  readonly name: string;
+  readonly hitDie: HitDie;
+  /** 2014 aus den Voraussetzungen für Klassenkombinationen */
+  readonly primaryAbilities: readonly Ability[];
+  readonly savingThrows: readonly Ability[];
+  readonly skillChoice: SkillChoice;
+  /** Texte wie im Regelwerk („Leichte Rüstung, Schilde“); null = keine */
+  readonly armorTraining: string | null;
+  readonly weaponProficiencies: string;
+  readonly toolProficiencies: string | null;
+  /** Markdown */
+  readonly startingEquipment: string;
+  readonly spellcasting: ClassSpellcasting | null;
+  /** Stufe, auf der die Unterklasse hinzukommt (2014: Kleriker 1, Druide 2 …; 2024 immer 3) */
+  readonly subclassLevel: number;
+  readonly table: ClassTable;
+}
+
+type ClassOwner = Pick<ClassDescription, 'key' | 'name' | 'edition'>;
+
+/** Die Merkmale der Klasse selbst nach Stufe – ohne Optionen wie Anrufungen und ohne Unterklassen */
+export function classFeaturesOf(features: readonly Feature[], owner: ClassOwner): Feature[] {
+  return ownedBy(features, owner, 'classFeature')
+    .filter((feature) => feature.origin === owner.name)
+    .sort((a, b) => (a.level ?? 0) - (b.level ?? 0));
+}
+
+/** Unterklassen und Optionslisten („Schauerliche Anrufung“) einer Klasse, alphabetisch */
+export function classGroupsOf(
+  features: readonly Feature[],
+  owner: ClassOwner,
+): { readonly subclasses: readonly string[]; readonly optionLists: readonly string[] } {
+  const options = ownedBy(features, owner, 'classFeature').filter((feature) => feature.origin !== owner.name);
+  return { subclasses: originsOf(ownedBy(features, owner, 'subclassFeature')), optionLists: originsOf(options) };
+}
+
+function ownedBy(features: readonly Feature[], owner: ClassOwner, kind: Feature['kind']): Feature[] {
+  return features.filter(
+    (feature) => feature.kind === kind && feature.characterClass === owner.key && feature.edition === owner.edition,
+  );
+}
+
+function originsOf(features: readonly Feature[]): string[] {
+  return [...new Set(features.map((feature) => feature.origin))].sort((a, b) => a.localeCompare(b, 'de'));
+}

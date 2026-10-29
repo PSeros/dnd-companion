@@ -1,4 +1,4 @@
-import { Activity, Gem, Skull, Sparkles, Wand, type LucideIcon } from 'lucide-react';
+import { Activity, Compass, Gem, type LucideIcon, PersonStanding, Shield, Skull, Sparkles, Wand } from 'lucide-react';
 import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
@@ -9,6 +9,9 @@ const SECTIONS: readonly { key: string; icon: LucideIcon; href: Route | null }[]
   { key: 'spells', icon: Sparkles, href: '/compendium/spells' },
   { key: 'conditions', icon: Activity, href: '/compendium/conditions' },
   { key: 'abilities', icon: Wand, href: '/compendium/abilities' },
+  { key: 'classes', icon: Shield, href: '/compendium/classes' },
+  { key: 'species', icon: PersonStanding, href: '/compendium/species' },
+  { key: 'backgrounds', icon: Compass, href: '/compendium/backgrounds' },
   { key: 'items', icon: Gem, href: null },
   { key: 'monsters', icon: Skull, href: null },
 ];

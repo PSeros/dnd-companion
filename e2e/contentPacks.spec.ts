@@ -53,4 +53,30 @@ test.describe('Inhaltspakete', () => {
     await expect(page.getByRole('button', { name: 'Homebrew' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Testpaket' })).toHaveCount(0);
   });
+
+  test('Given eine Spezies aus dem Paket, When die Spezies von 2024 gezeigt werden, Then steht sie mit Merkmal und Paket als Quelle bereit', async ({
+    page,
+  }) => {
+    await page.goto('/compendium/species?regeln=2024');
+
+    await page.getByRole('link', { name: /^Sternenkind/ }).click();
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Sternenkind' })).toBeVisible();
+    await expect(page.getByText('Mittelgroß oder Klein')).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Sternenglanz' })).toBeVisible();
+    await expect(page.getByText('Quelle: Inhaltspaket „Testpaket“')).toBeVisible();
+  });
+
+  test('Given ein Hintergrund aus dem Paket, When er geöffnet wird, Then nennt er Attribute und verlinkt sein Herkunftstalent', async ({
+    page,
+  }) => {
+    await page.goto('/compendium/backgrounds?regeln=2024');
+
+    await page.getByRole('link', { name: /^Wanderer/ }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Wanderer' })).toBeVisible();
+    await expect(page.getByText('Stärke, Geschicklichkeit, Weisheit')).toBeVisible();
+    await page.getByRole('link', { name: 'Wachsam' }).click();
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Wachsam' })).toBeVisible();
+  });
 });

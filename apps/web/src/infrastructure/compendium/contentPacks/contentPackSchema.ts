@@ -1,8 +1,19 @@
-import { CHARACTER_CLASSES, EDITIONS, FEAT_CATEGORIES, SPELL_SCHOOLS, SPELLCASTING_CLASSES } from '@dnd/domain';
+import {
+  ABILITIES,
+  CHARACTER_CLASSES,
+  CREATURE_SIZES,
+  EDITIONS,
+  FEAT_CATEGORIES,
+  SKILLS,
+  SPELL_SCHOOLS,
+  SPELLCASTING_CLASSES,
+} from '@dnd/domain';
 import { z } from 'zod';
 
 const MAX_NAME_LENGTH = 80;
 const MAX_SHORT_TEXT_LENGTH = 200;
+const MAX_SPEED = 60;
+const MAX_INCREASE = 3;
 
 const name = z.string().trim().min(1).max(MAX_NAME_LENGTH);
 const shortText = z.string().trim().min(1).max(MAX_SHORT_TEXT_LENGTH);
@@ -44,6 +55,43 @@ const classFeatureFields = {
   replaces,
 };
 
+const abilityIncrease = z.int().min(1).max(MAX_INCREASE);
+
+/** Ohne `parent` ein Volk bzw. eine Spezies mit Größe und Bewegungsrate; mit `parent` eine Unterart (2014). */
+const speciesSchema = z
+  .strictObject({
+    type: z.literal('species'),
+    name,
+    parent: name.optional(),
+    sizes: z.array(z.enum(CREATURE_SIZES)).min(1).optional(),
+    /** Meter */
+    speed: z.number().positive().max(MAX_SPEED).optional(),
+    /** Feste Erhöhungen, z. B. `{ dexterity: 2 }` */
+    abilityScoreIncrease: z.partialRecord(z.enum(ABILITIES), abilityIncrease).optional(),
+    /** Frei wählbare Erhöhungen, z. B. `{ count: 2, amount: 1 }` */
+    abilityScoreChoice: z
+      .strictObject({ count: z.int().min(1).max(ABILITIES.length), amount: abilityIncrease })
+      .optional(),
+    replaces,
+  })
+  .refine((entry) => entry.parent !== undefined || (entry.sizes !== undefined && entry.speed !== undefined), {
+    message: 'sizes und speed fehlen (nur Unterarten mit parent dürfen sie weglassen)',
+  });
+
+const backgroundSchema = z.strictObject({
+  type: z.literal('background'),
+  name,
+  skills: z.array(z.enum(SKILLS)).default([]),
+  tools: shortText.optional(),
+  languages: shortText.optional(),
+  equipment: z.string().trim().min(1),
+  /** 2024: die drei Attribute, die der Hintergrund erhöht */
+  abilityScores: z.array(z.enum(ABILITIES)).max(ABILITIES.length).default([]),
+  /** 2024: Herkunftstalent, z. B. „Eingeweihter der Magie (Kleriker)“ */
+  feat: shortText.optional(),
+  replaces,
+});
+
 /** Ein Eintrag pro Markdown-Datei; `type` bestimmt die übrigen Felder. */
 export const entrySchema = z.discriminatedUnion('type', [
   spellSchema,
@@ -67,8 +115,12 @@ export const entrySchema = z.discriminatedUnion('type', [
     replaces,
   }),
   z.strictObject({ type: z.literal('backgroundFeature'), name, origin: name, replaces }),
+  speciesSchema,
+  backgroundSchema,
 ]);
 
 export type PackEntry = z.infer<typeof entrySchema>;
 export type SpellPackEntry = Extract<PackEntry, { type: 'spell' }>;
-export type FeaturePackEntry = Exclude<PackEntry, SpellPackEntry>;
+export type SpeciesPackEntry = Extract<PackEntry, { type: 'species' }>;
+export type BackgroundPackEntry = Extract<PackEntry, { type: 'background' }>;
+export type FeaturePackEntry = Exclude<PackEntry, SpellPackEntry | SpeciesPackEntry | BackgroundPackEntry>;

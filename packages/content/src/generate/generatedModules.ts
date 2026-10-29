@@ -12,50 +12,45 @@ const HEADER = '// Erzeugt mit `pnpm content:generate` aus packages/content/sour
 const SRD51_SOURCE = new URL('../../sources/srd51-de/srd51-de.md', import.meta.url);
 const SRD521_SOURCE = new URL('../../sources/srd521-de/srd521-de.md', import.meta.url);
 
+/** Was jedes SRD liefert: Sammlung im Kompendium, Typ und Name des Datenmoduls */
+const COLLECTIONS = [
+  { key: 'spells', type: 'Spell', name: 'Spells' },
+  { key: 'conditions', type: 'ConditionRule', name: 'Conditions' },
+  { key: 'features', type: 'Feature', name: 'Features' },
+  { key: 'classes', type: 'ClassDescription', name: 'Classes' },
+  { key: 'species', type: 'Species', name: 'Species' },
+  { key: 'backgrounds', type: 'Background', name: 'Backgrounds' },
+] as const;
+
+type Compendium = Readonly<Record<(typeof COLLECTIONS)[number]['key'], readonly unknown[]>>;
+
 /** Alle generierten Datenmodule – genutzt vom Generator-Skript und vom Aktualitäts-Test. */
 export function generatedModules(): readonly GeneratedModule[] {
-  return [...srd51Modules(), ...srd521Modules()];
+  return [...modulesOf('srd51', srd51Compendium()), ...modulesOf('srd521', srd521Compendium())];
 }
 
-function srd51Modules(): GeneratedModule[] {
+function srd51Compendium(): Compendium {
   const compendium = buildSrd51Compendium(readFileSync(SRD51_SOURCE, 'utf8'));
   if (compendium.unmatchedSpellListNames.length > 0) {
     throw new Error(`Zauberlisten ohne Beschreibung: ${compendium.unmatchedSpellListNames.join(', ')}`);
   }
-  return [
-    module({ path: 'src/generated/srd51Spells.ts', type: 'Spell', name: 'SRD51_SPELLS', data: compendium.spells }),
-    module({
-      path: 'src/generated/srd51Conditions.ts',
-      type: 'ConditionRule',
-      name: 'SRD51_CONDITIONS',
-      data: compendium.conditions,
-    }),
-    module({
-      path: 'src/generated/srd51Features.ts',
-      type: 'Feature',
-      name: 'SRD51_FEATURES',
-      data: compendium.features,
-    }),
-  ];
+  return compendium;
 }
 
-function srd521Modules(): GeneratedModule[] {
-  const compendium = buildSrd521Compendium(readFileSync(SRD521_SOURCE, 'utf8'));
-  return [
-    module({ path: 'src/generated/srd521Spells.ts', type: 'Spell', name: 'SRD521_SPELLS', data: compendium.spells }),
+function srd521Compendium(): Compendium {
+  return buildSrd521Compendium(readFileSync(SRD521_SOURCE, 'utf8'));
+}
+
+/** z. B. src/generated/srd51Spells.ts mit `SRD51_SPELLS` */
+function modulesOf(prefix: 'srd51' | 'srd521', compendium: Compendium): GeneratedModule[] {
+  return COLLECTIONS.map(({ key, type, name }) =>
     module({
-      path: 'src/generated/srd521Conditions.ts',
-      type: 'ConditionRule',
-      name: 'SRD521_CONDITIONS',
-      data: compendium.conditions,
+      path: `src/generated/${prefix}${name}.ts`,
+      type,
+      name: `${prefix.toUpperCase()}_${name.toUpperCase()}`,
+      data: compendium[key],
     }),
-    module({
-      path: 'src/generated/srd521Features.ts',
-      type: 'Feature',
-      name: 'SRD521_FEATURES',
-      data: compendium.features,
-    }),
-  ];
+  );
 }
 
 function module(spec: { path: string; type: string; name: string; data: readonly unknown[] }): GeneratedModule {

@@ -1,15 +1,15 @@
 import {
   type ConditionRule,
-  type ContentSource,
   type Edition,
   type Feature,
   matchesSearch,
   normalizeSearchText,
+  type Species,
   type Spell,
 } from '@dnd/domain';
-import { type CompendiumDeps, type CompendiumScope, visibleCompendium } from './visibleCompendium';
+import { type CompendiumDeps, type CompendiumScope, inEdition, visibleCompendium } from './visibleCompendium';
 
-export type CompendiumHitKind = 'spell' | 'feature' | 'condition';
+export type CompendiumHitKind = 'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background';
 
 export interface CompendiumHit {
   readonly kind: CompendiumHitKind;
@@ -19,7 +19,7 @@ export interface CompendiumHit {
   readonly homebrew: boolean;
   /** Grad bei Zaubern, Stufe bei Merkmalen */
   readonly level: number | null;
-  /** Herkunft bei Merkmalen (Klasse, Volk …) */
+  /** Herkunft bei Merkmalen (Klasse, Volk …), Volk bei Unterarten */
   readonly origin: string | null;
 }
 
@@ -45,14 +45,22 @@ export class SearchCompendium {
   }
 
   private async allHits(scope: CompendiumScope): Promise<CompendiumHit[]> {
-    const [visible, conditions] = await Promise.all([
+    const { catalog } = this.deps;
+    const [visible, conditions, classes, species, backgrounds] = await Promise.all([
       visibleCompendium(this.deps, scope),
-      this.deps.catalog.conditions(),
+      catalog.conditions(),
+      catalog.classes(),
+      catalog.species(),
+      catalog.backgrounds(),
     ]);
+    const { edition } = visible;
     return [
       ...visible.spells.map(spellHit),
       ...visible.features.map(featureHit),
-      ...conditions.filter((rule) => visible.edition === null || rule.edition === visible.edition).map(conditionHit),
+      ...inEdition(conditions, edition).map((rule) => plainHit('condition', rule)),
+      ...inEdition(classes, edition).map((entry) => plainHit('class', entry)),
+      ...inEdition(species, edition).map(speciesHit),
+      ...inEdition(backgrounds, edition).map((entry) => plainHit('background', entry)),
     ];
   }
 }
@@ -69,14 +77,17 @@ function featureHit(feature: Feature): CompendiumHit {
   };
 }
 
-function conditionHit(rule: ConditionRule): CompendiumHit {
-  return { ...identity('condition', rule), level: null, origin: null };
+function speciesHit(species: Species): CompendiumHit {
+  return { ...identity('species', species), level: null, origin: species.parent };
 }
 
-function identity(
-  kind: CompendiumHitKind,
-  entry: { readonly slug: string; readonly name: string; readonly edition: Edition; readonly source: ContentSource },
-) {
+function plainHit(kind: CompendiumHitKind, entry: Identified): CompendiumHit {
+  return { ...identity(kind, entry), level: null, origin: null };
+}
+
+type Identified = Pick<ConditionRule, 'slug' | 'name' | 'edition' | 'source'>;
+
+function identity(kind: CompendiumHitKind, entry: Identified) {
   return { kind, slug: entry.slug, name: entry.name, edition: entry.edition, homebrew: entry.source === 'homebrew' };
 }
 

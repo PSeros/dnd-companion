@@ -1,0 +1,85 @@
+import { type CharacterRepository, ConcurrentModificationError } from '@dnd/application';
+import { asCharacterId, asUserId, type Character, type CharacterId, characterNotes, type UserId } from '@dnd/domain';
+import { and, eq } from 'drizzle-orm';
+import { isUniqueViolation, type Transaction } from '../db/database';
+import { characters } from '../db/schema';
+
+type CharacterRow = typeof characters.$inferSelect;
+
+export class DrizzleCharacterRepository implements CharacterRepository {
+  constructor(private readonly tx: Transaction) {}
+
+  async findById(id: CharacterId): Promise<Character | null> {
+    const [row] = await this.tx.select().from(characters).where(eq(characters.id, id));
+    return row === undefined ? null : toCharacter(row);
+  }
+
+  async findByOwner(ownerId: UserId): Promise<readonly Character[]> {
+    const rows = await this.tx.select().from(characters).where(eq(characters.ownerId, ownerId));
+    return rows.map(toCharacter);
+  }
+
+  async save(character: Character): Promise<void> {
+    if (character.version === 0) {
+      await this.insert(character);
+    } else {
+      await this.update(character);
+    }
+  }
+
+  async delete(id: CharacterId): Promise<void> {
+    await this.tx.delete(characters).where(eq(characters.id, id));
+  }
+
+  private async insert(character: Character): Promise<void> {
+    try {
+      await this.tx.insert(characters).values({ ...columns(character), version: 1 });
+    } catch (error) {
+      throw isUniqueViolation(error) ? new ConcurrentModificationError('Character', character.id) : error;
+    }
+  }
+
+  private async update(character: Character): Promise<void> {
+    const updated = await this.tx
+      .update(characters)
+      .set({ ...columns(character), version: character.version + 1 })
+      .where(and(eq(characters.id, character.id), eq(characters.version, character.version)))
+      .returning({ id: characters.id });
+    if (updated.length === 0) {
+      throw new ConcurrentModificationError('Character', character.id);
+    }
+  }
+}
+
+function columns(character: Character) {
+  return {
+    id: character.id,
+    ownerId: character.ownerId,
+    name: character.name,
+    edition: character.edition,
+    build: character.build,
+    state: character.state,
+    notes: character.notes,
+    portraitUpdatedAt: character.portraitUpdatedAt,
+    createdAt: character.createdAt,
+    updatedAt: character.updatedAt,
+  };
+}
+
+function toCharacter(row: CharacterRow): Character {
+  return {
+    id: asCharacterId(row.id),
+    ownerId: asUserId(row.ownerId),
+    name: row.name,
+    edition: row.edition,
+    // Charaktere von vor der optionalen Regel „Herkunft anpassen“ kennen das Feld noch nicht.
+    build: { ...row.build, reassignedSpeciesIncreases: row.build.reassignedSpeciesIncreases ?? null },
+    state: row.state,
+    // Ältere Zeilen haben nicht jedes Notizfeld.
+    notes: characterNotes(row.notes),
+    portraitUpdatedAt: row.portraitUpdatedAt,
+    createdAt: row.createdAt,
+    updatedAt: row.updatedAt,
+    version: row.version,
+  };
+}

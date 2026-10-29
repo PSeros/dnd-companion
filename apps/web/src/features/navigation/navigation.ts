@@ -1,6 +1,7 @@
 import {
   Activity,
   BookOpen,
+  Compass,
   FlaskConical,
   Gem,
   Library,
@@ -9,7 +10,9 @@ import {
   Map,
   Scale,
   NotebookPen,
+  PersonStanding,
   ScrollText,
+  Shield,
   Sparkles,
   Swords,
   UserRound,
@@ -32,7 +35,7 @@ export interface CampaignNavigationItem extends NavigationItem {
 
 export const GLOBAL_NAVIGATION: readonly (NavigationItem & { readonly href: string })[] = [
   { key: 'campaigns', href: '/campaigns', icon: Map, available: true },
-  { key: 'characters', href: '/characters', icon: UserRound, available: false },
+  { key: 'characters', href: '/characters', icon: UserRound, available: true },
   { key: 'compendium', href: '/compendium', icon: Library, available: true },
   { key: 'homebrew', href: '/homebrew', icon: FlaskConical, available: true },
 ];
@@ -54,6 +57,9 @@ export const COMPENDIUM_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'spells', segment: 'spells', icon: Sparkles, available: true },
   { key: 'conditions', segment: 'conditions', icon: Activity, available: true },
   { key: 'abilities', segment: 'abilities', icon: Wand, available: true },
+  { key: 'classes', segment: 'classes', icon: Shield, available: true },
+  { key: 'species', segment: 'species', icon: PersonStanding, available: true },
+  { key: 'backgrounds', segment: 'backgrounds', icon: Compass, available: true },
   { key: 'items', segment: 'items', icon: Gem, available: false },
   { key: 'monsters', segment: 'monsters', icon: Skull, available: false },
 ];

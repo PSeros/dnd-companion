@@ -1,7 +1,18 @@
 'use client';
 
 import type { CompendiumHit, CompendiumHitKind } from '@dnd/application';
-import { Activity, FlaskConical, type LucideIcon, Map, Search, Sparkles, Wand } from 'lucide-react';
+import {
+  Activity,
+  Compass,
+  FlaskConical,
+  type LucideIcon,
+  Map,
+  PersonStanding,
+  Search,
+  Shield,
+  Sparkles,
+  Wand,
+} from 'lucide-react';
 import type { Route } from 'next';
 import { usePathname, useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
@@ -60,6 +71,9 @@ const HIT_GROUPS: readonly { kind: CompendiumHitKind; heading: string; icon: Luc
   { kind: 'spell', heading: 'spells', icon: Sparkles },
   { kind: 'feature', heading: 'abilities', icon: Wand },
   { kind: 'condition', heading: 'conditions', icon: Activity },
+  { kind: 'class', heading: 'classes', icon: Shield },
+  { kind: 'species', heading: 'species', icon: PersonStanding },
+  { kind: 'background', heading: 'backgrounds', icon: Compass },
 ];
 
 function ResultGroups(props: {

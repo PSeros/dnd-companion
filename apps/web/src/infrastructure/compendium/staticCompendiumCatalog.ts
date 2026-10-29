@@ -1,6 +1,15 @@
 import type { CompendiumCatalog } from '@dnd/application';
 import type * as Content from '@dnd/content';
-import { type ConditionRule, type ContentPack, type Feature, overlayEntries, type Spell } from '@dnd/domain';
+import {
+  type Background,
+  type ClassDescription,
+  type ConditionRule,
+  type ContentPack,
+  type Feature,
+  overlayEntries,
+  type Species,
+  type Spell,
+} from '@dnd/domain';
 import type { ContentPackProblem } from './contentPacks/parseContentPack';
 import {
   type LoadedContentPacks,
@@ -14,6 +23,9 @@ export interface SrdBase {
   readonly spells: readonly Spell[];
   readonly features: readonly Feature[];
   readonly conditions: readonly ConditionRule[];
+  readonly classes: readonly ClassDescription[];
+  readonly species: readonly Species[];
+  readonly backgrounds: readonly Background[];
 }
 
 export function srdBase(srd: typeof Content): SrdBase {
@@ -21,6 +33,9 @@ export function srdBase(srd: typeof Content): SrdBase {
     spells: [...srd.SRD51_SPELLS, ...srd.SRD521_SPELLS],
     features: [...srd.SRD51_FEATURES, ...srd.SRD521_FEATURES],
     conditions: [...srd.SRD51_CONDITIONS, ...srd.SRD521_CONDITIONS],
+    classes: [...srd.SRD51_CLASSES, ...srd.SRD521_CLASSES],
+    species: [...srd.SRD51_SPECIES, ...srd.SRD521_SPECIES],
+    backgrounds: [...srd.SRD51_BACKGROUNDS, ...srd.SRD521_BACKGROUNDS],
   };
 }
 
@@ -51,6 +66,21 @@ export class StaticCompendiumCatalog implements CompendiumCatalog {
 
   async conditions(): Promise<readonly ConditionRule[]> {
     return (await this.load()).srd.conditions;
+  }
+
+  /** Neue Klassen können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
+  async classes(): Promise<readonly ClassDescription[]> {
+    return (await this.load()).srd.classes;
+  }
+
+  async species(): Promise<readonly Species[]> {
+    const { srd, packs } = await this.load();
+    return overlayEntries(srd.species, packs.species);
+  }
+
+  async backgrounds(): Promise<readonly Background[]> {
+    const { srd, packs } = await this.load();
+    return overlayEntries(srd.backgrounds, packs.backgrounds);
   }
 
   async packs(): Promise<readonly ContentPack[]> {

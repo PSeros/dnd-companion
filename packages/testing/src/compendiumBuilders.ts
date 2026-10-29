@@ -1,4 +1,4 @@
-import type { ConditionRule, Feature, Spell } from '@dnd/domain';
+import type { Background, ClassDescription, ConditionRule, Feature, Species, Spell } from '@dnd/domain';
 
 export function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
@@ -41,6 +41,64 @@ export function aFeature(overrides: Partial<Feature> & Pick<Feature, 'name'>): F
     level: 1,
     featCategory: null,
     prerequisite: null,
+    description: 'Beschreibung.',
+    ...overrides,
+  };
+}
+
+export function aClass(
+  overrides: Partial<ClassDescription> & Pick<ClassDescription, 'name' | 'key'>,
+): ClassDescription {
+  const slug = overrides.slug ?? overrides.name.toLowerCase();
+  return {
+    id: `srd51:${slug}`,
+    slug,
+    source: 'srd51',
+    edition: '2014',
+    hitDie: 8,
+    primaryAbilities: [],
+    savingThrows: [],
+    skillChoice: { count: 2, options: [] },
+    armorTraining: null,
+    weaponProficiencies: 'Einfache Waffen',
+    toolProficiencies: null,
+    startingEquipment: 'Ausrüstung.',
+    spellcasting: null,
+    subclassLevel: 3,
+    table: { columns: [], rows: [] },
+    ...overrides,
+  };
+}
+
+export function aSpecies(overrides: Partial<Species> & Pick<Species, 'name'>): Species {
+  const slug = overrides.slug ?? overrides.name.toLowerCase();
+  return {
+    id: `srd51:${slug}`,
+    slug,
+    source: 'srd51',
+    edition: '2014',
+    parent: null,
+    sizes: ['medium'],
+    speed: 9,
+    abilityScoreIncrease: null,
+    description: 'Beschreibung.',
+    ...overrides,
+  };
+}
+
+export function aBackground(overrides: Partial<Background> & Pick<Background, 'name'>): Background {
+  const slug = overrides.slug ?? overrides.name.toLowerCase();
+  return {
+    id: `srd51:${slug}`,
+    slug,
+    source: 'srd51',
+    edition: '2014',
+    skillProficiencies: [],
+    toolProficiencies: null,
+    languages: null,
+    equipment: 'Ausrüstung.',
+    abilityScores: [],
+    feat: null,
     description: 'Beschreibung.',
     ...overrides,
   };

@@ -85,7 +85,12 @@ describe('replacementProblems', () => {
     });
     const loaded = await loadContentPacks(root);
 
-    const problems = replacementProblems(loaded, { spells: [], features: [{ slug: 'robust', edition: '2014' }] });
+    const problems = replacementProblems(loaded, {
+      spells: [],
+      features: [{ slug: 'robust', edition: '2014' }],
+      species: [],
+      backgrounds: [],
+    });
 
     expect(problems).toEqual([
       { file: 'alt/flink.md', message: 'replaces: „leichtfuessig“ gibt es nach den Regeln von 2014 nicht' },

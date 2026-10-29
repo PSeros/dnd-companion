@@ -1,18 +1,17 @@
 import {
+  type Background,
   type ContentPack,
-  contentId,
-  type Edition,
   type Feature,
-  featureSlug,
   packSource,
-  parseSpellComponents,
   slugify,
+  type Species,
   type Spell,
 } from '@dnd/domain';
 import { parse } from 'yaml';
 import { z } from 'zod';
-import { entrySchema, type FeaturePackEntry, manifestSchema, type SpellPackEntry } from './contentPackSchema';
+import { entrySchema, manifestSchema } from './contentPackSchema';
 import { type FrontmatterDocument, parseFrontmatter } from './frontmatter';
+import { toBackground, toFeature, toSpecies, toSpell } from './packEntries';
 
 /** Ein Paketordner, wie er von der Platte kommt; Pfade relativ zum Ordner */
 export interface PackFolder {
@@ -44,6 +43,8 @@ export interface ParsedContentPack {
   readonly pack: ContentPack | null;
   readonly spells: readonly Located<Spell>[];
   readonly features: readonly Located<Feature>[];
+  readonly species: readonly Located<Species>[];
+  readonly backgrounds: readonly Located<Background>[];
   readonly problems: readonly ContentPackProblem[];
 }
 
@@ -55,7 +56,7 @@ const GERMAN_MESSAGES = { error: z.locales.de().localeError };
 export function parseContentPack(folder: PackFolder): ParsedContentPack {
   const manifest = readManifest(folder);
   if (!manifest.ok) {
-    return { pack: null, spells: [], features: [], problems: [manifest.problem] };
+    return { pack: null, spells: [], features: [], species: [], backgrounds: [], problems: [manifest.problem] };
   }
   const id = slugify(folder.name);
   const pack: ContentPack = { id, source: packSource(id), ...manifest.value };
@@ -64,6 +65,8 @@ export function parseContentPack(folder: PackFolder): ParsedContentPack {
     pack,
     spells: results.flatMap((result) => (result.kind === 'spell' ? [result.located] : [])),
     features: results.flatMap((result) => (result.kind === 'feature' ? [result.located] : [])),
+    species: results.flatMap((result) => (result.kind === 'species' ? [result.located] : [])),
+    backgrounds: results.flatMap((result) => (result.kind === 'background' ? [result.located] : [])),
     problems: results.flatMap((result) => (result.kind === 'problem' ? [result.problem] : [])),
   };
 }
@@ -86,6 +89,8 @@ function readManifest(folder: PackFolder): Outcome<z.infer<typeof manifestSchema
 type EntryResult =
   | { readonly kind: 'spell'; readonly located: Located<Spell> }
   | { readonly kind: 'feature'; readonly located: Located<Feature> }
+  | { readonly kind: 'species'; readonly located: Located<Species> }
+  | { readonly kind: 'background'; readonly located: Located<Background> }
   | { readonly kind: 'problem'; readonly problem: ContentPackProblem }
   | { readonly kind: 'skipped' };
 
@@ -110,89 +115,17 @@ function toEntry(file: string, document: FrontmatterDocument, pack: ContentPack)
   }
   const entry = parsed.data;
   const replaces = entry.replaces === undefined ? null : slugify(entry.replaces);
-  return entry.type === 'spell'
-    ? { kind: 'spell', located: { file, entry: toSpell(entry, document.body, pack), replaces } }
-    : { kind: 'feature', located: { file, entry: toFeature(entry, document.body, pack), replaces } };
-}
-
-function toSpell(entry: SpellPackEntry, description: string, pack: ContentPack): Spell {
-  const slug = slugify(entry.name);
-  return {
-    id: contentId(pack.source, slug),
-    slug,
-    source: pack.source,
-    edition: pack.edition,
-    name: entry.name,
-    level: entry.level,
-    school: entry.school,
-    ritual: entry.ritual,
-    concentration: entry.concentration ?? /^konzentration/i.test(entry.duration),
-    castingTime: entry.castingTime,
-    range: entry.range,
-    components: parseSpellComponents(entry.components),
-    duration: entry.duration,
-    classes: entry.classes,
-    description,
-    higherLevels: entry.higherLevels?.trim() ?? null,
-  };
-}
-
-function toFeature(entry: FeaturePackEntry, description: string, pack: ContentPack): Feature {
-  const fields = featureFields(entry, pack.edition);
-  const slug = featureSlug(fields);
-  return { id: contentId(pack.source, slug), slug, source: pack.source, edition: pack.edition, ...fields, description };
-}
-
-type FeatureFields = Omit<Feature, 'id' | 'slug' | 'source' | 'edition' | 'description'>;
-type OwnerFields = Omit<FeatureFields, 'kind' | 'name'>;
-type EntryOf<T extends FeaturePackEntry['type']> = Extract<FeaturePackEntry, { type: T }>;
-
-const NO_OWNER = { characterClass: null, species: null, level: null, featCategory: null, prerequisite: null } as const;
-
-function featureFields(entry: FeaturePackEntry, edition: Edition): FeatureFields {
-  return { kind: entry.type, name: entry.name, ...ownerFields(entry, edition) };
-}
-
-function ownerFields(entry: FeaturePackEntry, edition: Edition): OwnerFields {
-  if (entry.type === 'speciesTrait') {
-    return speciesTraitFields(entry);
+  const located = <T>(value: T): Located<T> => ({ file, entry: value, replaces });
+  switch (entry.type) {
+    case 'spell':
+      return { kind: 'spell', located: located(toSpell(entry, document.body, pack)) };
+    case 'species':
+      return { kind: 'species', located: located(toSpecies(entry, document.body, pack)) };
+    case 'background':
+      return { kind: 'background', located: located(toBackground(entry, document.body, pack)) };
+    default:
+      return { kind: 'feature', located: located(toFeature(entry, document.body, pack)) };
   }
-  if (entry.type === 'feat') {
-    return featFields(entry, edition);
-  }
-  if (entry.type === 'backgroundFeature') {
-    return { ...NO_OWNER, origin: entry.origin };
-  }
-  return classFeatureFields(entry);
-}
-
-function classFeatureFields(entry: EntryOf<'classFeature' | 'subclassFeature'>): OwnerFields {
-  return {
-    ...NO_OWNER,
-    origin: entry.origin,
-    characterClass: entry.class,
-    level: entry.level ?? null,
-    prerequisite: entry.prerequisite ?? null,
-  };
-}
-
-function speciesTraitFields(entry: EntryOf<'speciesTrait'>): OwnerFields {
-  return {
-    ...NO_OWNER,
-    origin: entry.origin,
-    species: entry.species ?? entry.origin,
-    prerequisite: entry.prerequisite ?? null,
-  };
-}
-
-/** 2014 gibt es nur allgemeine Talente – dort darf die Kategorie fehlen. */
-function featFields(entry: EntryOf<'feat'>, edition: Edition): OwnerFields {
-  return {
-    ...NO_OWNER,
-    origin: '',
-    featCategory: entry.category ?? (edition === '2014' ? 'general' : null),
-    prerequisite: entry.prerequisite ?? null,
-  };
 }
 
 function describe(error: z.ZodError): string {

@@ -1,8 +1,7 @@
-import { EDITIONS } from '@dnd/domain';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { ConditionList } from '@/features/compendium/components/ConditionList';
-import { EditionSwitch } from '@/features/compendium/components/EditionSwitch';
+import { EditionCatalogPage } from '@/features/compendium/components/EditionCatalogPage';
 import { editionFromParams } from '@/features/compendium/editionParam';
 import { SCOPE_PARAM, type SearchParamValues } from '@/features/compendium/urlParams';
 import { serverContainer } from '@/server/compositionRoot';
@@ -16,17 +15,13 @@ export default async function ConditionsPage({ searchParams }: { readonly search
     serverContainer().useCases.listConditions.execute({ edition }),
   ]);
   return (
-    <div className="space-y-6">
-      <div>
-        <h1 className="text-3xl font-semibold sm:text-4xl">{t('title')}</h1>
-        <p className="mt-2 text-muted-foreground">{t('subtitle')}</p>
-      </div>
-      <EditionSwitch
-        current={edition}
-        editions={EDITIONS}
-        hrefFor={(target) => `/compendium/conditions?${SCOPE_PARAM.edition}=${target}`}
-      />
+    <EditionCatalogPage
+      title={t('title')}
+      subtitle={t('subtitle')}
+      edition={edition}
+      hrefFor={(target) => `/compendium/conditions?${SCOPE_PARAM.edition}=${target}`}
+    >
       <ConditionList conditions={conditions} />
-    </div>
+    </EditionCatalogPage>
   );
 }

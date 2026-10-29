@@ -97,3 +97,8 @@ export const SRD51_CURATED_RANGES: Readonly<Record<string, readonly CuratedRange
     },
   ],
 };
+
+/** Spaltenköpfe von Klassentabellen, deren mehrzeilige Kopfzeile der Extraktor verklebt (siehe `parseClassTable`) */
+export const SRD51_CLASS_TABLE_COLUMNS: Readonly<Record<string, readonly string[]>> = {
+  Mönch: ['Übungsbonus', 'Kampfkünste', 'Ki-Punkte', 'Ungerüstete Bewegung', 'Merkmale'],
+};

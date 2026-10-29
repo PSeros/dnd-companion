@@ -1,12 +1,19 @@
-import type { Edition } from '@dnd/domain';
+import type { Edition, FeatureFilter } from '@dnd/domain';
+import { featureFilterToParams } from './featureFilterParams';
 import { SCOPE_PARAM } from './urlParams';
 
-export type CompendiumKind = 'spell' | 'feature' | 'condition';
+export type CompendiumKind = 'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background';
 
 const SECTIONS: Readonly<Record<Exclude<CompendiumKind, 'condition'>, string>> = {
   spell: 'spells',
   feature: 'abilities',
+  class: 'classes',
+  species: 'species',
+  background: 'backgrounds',
 };
+
+/** Klassen, Völker und Hintergründe stehen nur im globalen Kompendium. */
+const GLOBAL_ONLY: ReadonlySet<CompendiumKind> = new Set(['class', 'species', 'background']);
 
 export interface CompendiumTarget {
   readonly kind: CompendiumKind;
@@ -21,11 +28,22 @@ export interface CompendiumTarget {
  * existieren kann; Zustände stehen gesammelt auf einer Seite mit Anker.
  */
 export function compendiumHref(target: CompendiumTarget): string {
-  const base = target.campaignId === undefined ? '/compendium' : `/campaigns/${target.campaignId}`;
-  const edition = target.campaignId === undefined ? `?${SCOPE_PARAM.edition}=${target.edition}` : '';
+  const campaignId = GLOBAL_ONLY.has(target.kind) ? undefined : target.campaignId;
+  const base = campaignId === undefined ? '/compendium' : `/campaigns/${campaignId}`;
+  const edition = campaignId === undefined ? `?${SCOPE_PARAM.edition}=${target.edition}` : '';
   if (target.kind === 'condition') {
-    const page = target.campaignId === undefined ? 'conditions' : 'rules';
+    const page = campaignId === undefined ? 'conditions' : 'rules';
     return `${base}/${page}${edition}#${target.slug}`;
   }
   return `${base}/${SECTIONS[target.kind]}/${target.slug}${edition}`;
+}
+
+/** Übersicht eines Katalogs ohne Filter, etwa aller Klassen einer Regelversion */
+export function catalogHref(kind: 'class' | 'species' | 'background', edition: Edition): string {
+  return `/compendium/${SECTIONS[kind]}?${SCOPE_PARAM.edition}=${edition}`;
+}
+
+/** Der Fähigkeiten-Katalog mit gesetzten Filtern, etwa alle Merkmale einer Unterklasse */
+export function featureCatalogHref(filter: FeatureFilter): string {
+  return `/compendium/abilities?${featureFilterToParams(filter).toString()}`;
 }

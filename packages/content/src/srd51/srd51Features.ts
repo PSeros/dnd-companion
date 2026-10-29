@@ -4,14 +4,14 @@ import type { Heading, StructuredDocument } from '../structured/structuredDocume
 import { toMarkdown } from '../text/markdown';
 import { classTableLevels } from './classTable';
 
-interface ClassSpec {
+export interface Srd51ClassSpec {
   readonly key: CharacterClass;
   readonly name: string;
   /** Das SRD 5.1 enthält pro Klasse genau eine Unterklasse. */
   readonly subclass: string;
 }
 
-const CLASSES: readonly ClassSpec[] = [
+export const SRD51_CLASSES: readonly Srd51ClassSpec[] = [
   { key: 'barbarian', name: 'Barbar', subclass: 'Pfad des Berserkers' },
   { key: 'bard', name: 'Barde', subclass: 'Schule des Wissens' },
   { key: 'cleric', name: 'Kleriker', subclass: 'Domäne des Lebens' },
@@ -26,7 +26,17 @@ const CLASSES: readonly ClassSpec[] = [
   { key: 'wizard', name: 'Magier', subclass: 'Schule der Hervorrufungsmagie' },
 ];
 
-const SPECIES = ['Elf', 'Halbling', 'Mensch', 'Zwerg', 'Drachenblütige', 'Gnom', 'Halbelf', 'Halbork', 'Tiefling'];
+export const SRD51_SPECIES = [
+  'Elf',
+  'Halbling',
+  'Mensch',
+  'Zwerg',
+  'Drachenblütige',
+  'Gnom',
+  'Halbelf',
+  'Halbork',
+  'Tiefling',
+];
 
 /** Einige Überschriften stehen im Plural; im Katalog heißt es wie im SRD 5.2.1 „Drachenblütiger“, „Hochelf“. */
 const SINGULAR: Readonly<Record<string, string>> = {
@@ -35,13 +45,13 @@ const SINGULAR: Readonly<Record<string, string>> = {
   'Leichtfuß-Halblinge': 'Leichtfuß-Halbling',
 };
 
-const singular = (title: string) => SINGULAR[title] ?? title;
+export const singular = (title: string) => SINGULAR[title] ?? title;
 
 /** Klassenmerkmale, deren Optionen eigene Fähigkeiten sind – wie im SRD 5.2.1 */
 const OPTION_LISTS = new Set(['Metamagie', 'Segen des Pakts']);
 
 /** Beschreibende Einträge eines Volkes, die als Werte in den Charakterbau gehören, nicht in den Fähigkeiten-Katalog */
-const DESCRIPTIVE_TRAITS = new Set([
+export const DESCRIPTIVE_TRAITS = new Set([
   'Alter',
   'Attributswerterhöhung',
   'Bewegungsrate',
@@ -56,9 +66,9 @@ const SUB_FEATURE_LEVEL = 6;
 
 export function parseSrd51Features(document: StructuredDocument): ParsedFeature[] {
   return [
-    ...CLASSES.flatMap((spec) => classFeatures(document, spec)),
+    ...SRD51_CLASSES.flatMap((spec) => classFeatures(document, spec)),
     ...invocations(document),
-    ...SPECIES.flatMap((name) => speciesTraits(document, name)),
+    ...SRD51_SPECIES.flatMap((name) => speciesTraits(document, name)),
     ...feats(document),
     ...backgroundFeatures(document),
   ];
@@ -66,7 +76,7 @@ export function parseSrd51Features(document: StructuredDocument): ParsedFeature[
 
 const base = { characterClass: null, species: null, level: null, featCategory: null, prerequisite: null } as const;
 
-function classFeatures(document: StructuredDocument, spec: ClassSpec): ParsedFeature[] {
+function classFeatures(document: StructuredDocument, spec: Srd51ClassSpec): ParsedFeature[] {
   const section = document.heading(spec.name, { level: 2 });
   const tableLevels = classTableLevels(document.body(section));
   const subclass = document.heading(spec.subclass, { within: section, level: CLASS_FEATURE_LEVEL });
@@ -106,7 +116,7 @@ function withOptions(document: StructuredDocument, heading: Heading, feature: Pa
 }
 
 /** Merkmale ohne Stufenangabe (z. B. Schwurzauber) gelten ab der Stufe, auf der die Unterklasse gewählt wird. */
-function subclassFeatures(document: StructuredDocument, subclass: Heading, spec: ClassSpec): ParsedFeature[] {
+function subclassFeatures(document: StructuredDocument, subclass: Heading, spec: Srd51ClassSpec): ParsedFeature[] {
   const features = document.headingsWithin(subclass, SUB_FEATURE_LEVEL).map((heading): ParsedFeature => {
     const lines = document.body(heading);
     return {

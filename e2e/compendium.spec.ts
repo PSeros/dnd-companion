@@ -84,7 +84,7 @@ test.describe('Kompendium', () => {
     await page.goto('/campaigns');
 
     await page.keyboard.press('Control+k');
-    await page.getByPlaceholder('Zauber, Fähigkeiten, Zustände, Abenteuer …').fill('verst');
+    await page.getByPlaceholder('Zauber, Fähigkeiten, Klassen, Abenteuer …').fill('verst');
     await page.getByRole('option', { name: /Versteinert.*2014/ }).click();
 
     await expect(page).toHaveURL(/\/compendium\/conditions\?regeln=2014#versteinert$/);

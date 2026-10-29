@@ -1,16 +1,23 @@
 import {
   CampaignNotFoundError,
+  CharacterNotFoundError,
   ConcurrentModificationError,
   HomebrewNotFoundError,
+  InvalidCharacterBuildError,
   InviteNotFoundError,
+  UnreadableImageError,
 } from '@dnd/application';
 import {
   CampaignPermissionError,
+  CharacterPermissionError,
   HomebrewEditionMismatchError,
   HomebrewPermissionError,
   InvalidCampaignError,
+  InvalidCharacterNameError,
+  InvalidCharacterNotesError,
   InvalidHomebrewError,
   InvalidInviteError,
+  InvalidPortraitError,
   InviteNotUsableError,
   NotCampaignMemberError,
 } from '@dnd/domain';
@@ -29,6 +36,13 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [HomebrewPermissionError, 'errors.permissionDenied'],
   [HomebrewEditionMismatchError, 'errors.homebrewEditionMismatch'],
   [InvalidHomebrewError, 'errors.invalidInput'],
+  [CharacterNotFoundError, 'errors.characterNotFound'],
+  [CharacterPermissionError, 'errors.permissionDenied'],
+  [InvalidCharacterNameError, 'errors.characterName'],
+  [InvalidCharacterBuildError, 'errors.characterBuildIncomplete'],
+  [InvalidPortraitError, 'errors.portraitInvalid'],
+  [UnreadableImageError, 'errors.portraitUnreadable'],
+  [InvalidCharacterNotesError, 'errors.notesTooLong'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */

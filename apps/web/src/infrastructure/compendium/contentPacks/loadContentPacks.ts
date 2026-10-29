@@ -1,8 +1,10 @@
 import {
+  type Background,
   type ContentPack,
   type EntryKey,
   type Feature,
   type Overlay,
+  type Species,
   type Spell,
   unmatchedReplacements,
 } from '@dnd/domain';
@@ -20,8 +22,13 @@ export interface LoadedContentPacks {
   readonly packs: readonly ContentPack[];
   readonly spells: PackOverlay<Spell>;
   readonly features: PackOverlay<Feature>;
+  readonly species: PackOverlay<Species>;
+  readonly backgrounds: PackOverlay<Background>;
   readonly problems: readonly ContentPackProblem[];
 }
+
+/** Was Pakete überlagern können: die Einträge des SRD, an deren Stelle sie treten */
+export type OverlayBase = Readonly<Record<'spells' | 'features' | 'species' | 'backgrounds', readonly EntryKey[]>>;
 
 const NO_ENTRIES = { entries: [], replaces: [] } as const;
 
@@ -29,6 +36,8 @@ export const NO_CONTENT_PACKS: LoadedContentPacks = {
   packs: [],
   spells: NO_ENTRIES,
   features: NO_ENTRIES,
+  species: NO_ENTRIES,
+  backgrounds: NO_ENTRIES,
   problems: [],
 };
 
@@ -49,22 +58,28 @@ export async function loadContentPacks(root: string): Promise<LoadedContentPacks
 export function combineContentPacks(parsed: readonly ParsedContentPack[]): LoadedContentPacks {
   const spells = firstOfEach(parsed.flatMap((pack) => pack.spells));
   const features = firstOfEach(parsed.flatMap((pack) => pack.features));
+  const species = firstOfEach(parsed.flatMap((pack) => pack.species));
+  const backgrounds = firstOfEach(parsed.flatMap((pack) => pack.backgrounds));
   return {
     packs: parsed.flatMap((pack) => (pack.pack === null ? [] : [pack.pack])),
     spells: toOverlay(spells.kept),
     features: toOverlay(features.kept),
-    problems: [...parsed.flatMap((pack) => pack.problems), ...spells.problems, ...features.problems],
+    species: toOverlay(species.kept),
+    backgrounds: toOverlay(backgrounds.kept),
+    problems: [
+      ...parsed.flatMap((pack) => pack.problems),
+      ...[spells, features, species, backgrounds].flatMap((collection) => collection.problems),
+    ],
   };
 }
 
 /** Meldet `replaces`, deren Ziel es in der Basis (dem SRD) nicht gibt – sonst blieben beide Einträge stumm stehen. */
-export function replacementProblems(
-  packs: LoadedContentPacks,
-  base: { readonly spells: readonly EntryKey[]; readonly features: readonly EntryKey[] },
-): ContentPackProblem[] {
+export function replacementProblems(packs: LoadedContentPacks, base: OverlayBase): ContentPackProblem[] {
   return [
     ...unmatchedReplacements(base.spells, packs.spells.replaces),
     ...unmatchedReplacements(base.features, packs.features.replaces),
+    ...unmatchedReplacements(base.species, packs.species.replaces),
+    ...unmatchedReplacements(base.backgrounds, packs.backgrounds.replaces),
   ].map(({ file, slug, edition }) => ({
     file,
     message: `replaces: „${slug}“ gibt es nach den Regeln von ${edition} nicht`,

@@ -40,12 +40,16 @@ export async function visibleCompendium(deps: CompendiumDeps, scope: CompendiumS
     deps.catalog.features(),
     visibleHomebrew(deps.unitOfWork, scope),
   ]);
-  const inEdition = <T extends { readonly edition: Edition }>(entries: readonly T[]): T[] =>
-    entries.filter((entry) => homebrew.edition === null || entry.edition === homebrew.edition);
   return {
     edition: homebrew.edition,
-    spells: inEdition([...spells, ...homebrew.entries.flatMap((entry) => homebrewSpell(entry) ?? [])]),
-    features: inEdition([...features, ...homebrew.entries.flatMap((entry) => homebrewFeature(entry) ?? [])]),
+    spells: inEdition(
+      [...spells, ...homebrew.entries.flatMap((entry) => homebrewSpell(entry) ?? [])],
+      homebrew.edition,
+    ),
+    features: inEdition(
+      [...features, ...homebrew.entries.flatMap((entry) => homebrewFeature(entry) ?? [])],
+      homebrew.edition,
+    ),
   };
 }
 
@@ -66,6 +70,14 @@ async function visibleHomebrew(
     });
     return { edition: null, entries };
   });
+}
+
+/** Im Abenteuer gilt nur dessen Regelversion (`edition`); global sind beide sichtbar (null). */
+export function inEdition<T extends { readonly edition: Edition }>(
+  entries: readonly T[],
+  edition: Edition | null,
+): T[] {
+  return entries.filter((entry) => edition === null || entry.edition === edition);
 }
 
 /** Ein Eintrag samt den Regelversionen, in denen es ihn unter dieser Kennung gibt (für den Fassungswechsel). */

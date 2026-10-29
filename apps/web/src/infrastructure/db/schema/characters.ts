@@ -1,0 +1,45 @@
+import { type CharacterBuild, type CharacterNotes, type CharacterState, EMPTY_NOTES } from '@dnd/domain';
+import { customType, index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { user } from './auth';
+import { editionEnum } from './campaigns';
+
+/** Ältere Zeilen kennen nicht jedes spätere Feld des Aufbaus; der Adapter ergänzt es beim Lesen. */
+export type StoredCharacterBuild = Omit<CharacterBuild, 'reassignedSpeciesIncreases'> &
+  Partial<Pick<CharacterBuild, 'reassignedSpeciesIncreases'>>;
+
+/** Aufbau und Spielstand als JSON: Sie ändern sich mit den Regeln, ohne dass jede Änderung eine Migration braucht. */
+export const characters = pgTable(
+  'characters',
+  {
+    id: uuid('id').primaryKey(),
+    ownerId: text('owner_id')
+      .notNull()
+      .references(() => user.id, { onDelete: 'cascade' }),
+    name: text('name').notNull(),
+    edition: editionEnum('edition').notNull(),
+    build: jsonb('build').$type<StoredCharacterBuild>().notNull(),
+    state: jsonb('state').$type<CharacterState>().notNull(),
+    notes: jsonb('notes').$type<CharacterNotes>().notNull().default(EMPTY_NOTES),
+    portraitUpdatedAt: timestamp('portrait_updated_at', { withTimezone: true }),
+    createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
+    updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
+    version: integer('version').notNull(),
+  },
+  (table) => [index('characters_owner_id_idx').on(table.ownerId)],
+);
+
+/** Drizzle kennt `bytea` nicht als eigenen Spaltentyp; postgres.js liefert dafür einen Buffer. */
+const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
+  dataType: () => 'bytea',
+  toDriver: (value) => Buffer.from(value),
+  fromDriver: (value) => new Uint8Array(value),
+});
+
+/** Bilddaten in eigener Tabelle, damit Charakterlisten sie nicht mitladen */
+export const characterPortraits = pgTable('character_portraits', {
+  characterId: uuid('character_id')
+    .primaryKey()
+    .references(() => characters.id, { onDelete: 'cascade' }),
+  contentType: text('content_type').notNull(),
+  data: bytea('data').notNull(),
+});

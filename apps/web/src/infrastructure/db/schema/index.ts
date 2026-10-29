@@ -1,3 +1,4 @@
 export * from './auth';
 export * from './campaigns';
 export * from './homebrew';
+export * from './characters';

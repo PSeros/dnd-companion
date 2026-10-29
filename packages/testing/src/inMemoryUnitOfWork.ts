@@ -1,17 +1,32 @@
 import type {
   CampaignRepository,
+  CharacterRepository,
   HomebrewRepository,
   InviteRepository,
+  PortraitRepository,
   Repositories,
   UnitOfWork,
 } from '@dnd/application';
-import type { Campaign, CampaignId, CampaignInvite, HomebrewEntry, HomebrewId, InviteToken, UserId } from '@dnd/domain';
+import type {
+  Campaign,
+  CampaignId,
+  CampaignInvite,
+  Character,
+  CharacterId,
+  HomebrewEntry,
+  HomebrewId,
+  InviteToken,
+  PortraitImage,
+  UserId,
+} from '@dnd/domain';
 import { VersionedTable } from './versionedTable';
 
 interface Tables {
   readonly campaigns: VersionedTable<Campaign>;
   readonly invites: VersionedTable<CampaignInvite>;
   readonly homebrew: VersionedTable<HomebrewEntry>;
+  readonly characters: VersionedTable<Character>;
+  readonly portraits: Map<string, PortraitImage>;
 }
 
 /** Transaktionale In-Memory-Persistenz: Wirft `work`, bleibt der vorherige Stand erhalten. */
@@ -20,6 +35,8 @@ export class InMemoryUnitOfWork implements UnitOfWork {
     campaigns: new VersionedTable<Campaign>('Campaign'),
     invites: new VersionedTable<CampaignInvite>('CampaignInvite'),
     homebrew: new VersionedTable<HomebrewEntry>('HomebrewEntry'),
+    characters: new VersionedTable<Character>('Character'),
+    portraits: new Map(),
   };
 
   async run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
@@ -27,11 +44,15 @@ export class InMemoryUnitOfWork implements UnitOfWork {
       campaigns: this.tables.campaigns.copy(),
       invites: this.tables.invites.copy(),
       homebrew: this.tables.homebrew.copy(),
+      characters: this.tables.characters.copy(),
+      portraits: new Map(this.tables.portraits),
     };
     const result = await work({
       campaigns: new InMemoryCampaignRepository(draft.campaigns),
       invites: new InMemoryInviteRepository(draft.invites),
       homebrew: new InMemoryHomebrewRepository(draft.homebrew),
+      characters: new InMemoryCharacterRepository(draft.characters),
+      portraits: new InMemoryPortraitRepository(draft.portraits),
     });
     this.tables = draft;
     return result;
@@ -98,5 +119,41 @@ class InMemoryHomebrewRepository implements HomebrewRepository {
 
   async delete(id: HomebrewId): Promise<void> {
     this.table.delete(id);
+  }
+}
+
+class InMemoryCharacterRepository implements CharacterRepository {
+  constructor(private readonly table: VersionedTable<Character>) {}
+
+  async findById(id: CharacterId): Promise<Character | null> {
+    return this.table.get(id);
+  }
+
+  async findByOwner(ownerId: UserId): Promise<readonly Character[]> {
+    return this.table.values().filter((character) => character.ownerId === ownerId);
+  }
+
+  async save(character: Character): Promise<void> {
+    this.table.save(character.id, character);
+  }
+
+  async delete(id: CharacterId): Promise<void> {
+    this.table.delete(id);
+  }
+}
+
+class InMemoryPortraitRepository implements PortraitRepository {
+  constructor(private readonly images: Map<string, PortraitImage>) {}
+
+  async find(characterId: CharacterId): Promise<PortraitImage | null> {
+    return this.images.get(characterId) ?? null;
+  }
+
+  async save(characterId: CharacterId, image: PortraitImage): Promise<void> {
+    this.images.set(characterId, image);
+  }
+
+  async delete(characterId: CharacterId): Promise<void> {
+    this.images.delete(characterId);
   }
 }

@@ -105,6 +105,71 @@ describe('parseContentPack', () => {
     expect(aPack([feat]).features[0]?.replaces).toBe('leichtfuessig');
   });
 
+  it('liest ein Volk mit Größe, Bewegungsrate und Attributswerterhöhung', () => {
+    const fairy = file(
+      'spezies/fee.md',
+      '---',
+      'type: species',
+      'name: Fee',
+      'sizes: [small]',
+      'speed: 9',
+      'abilityScoreIncrease: { dexterity: 2 }',
+      'abilityScoreChoice: { count: 1, amount: 1 }',
+      '---',
+      'Kleine Flügelwesen.',
+    );
+
+    expect(aPack([fairy], 'name: Alt\nedition: 2014').species[0]?.entry).toEqual({
+      id: 'pack:unser-buch:fee',
+      slug: 'fee',
+      source: 'pack:unser-buch',
+      edition: '2014',
+      name: 'Fee',
+      parent: null,
+      sizes: ['small'],
+      speed: 9,
+      abilityScoreIncrease: { fixed: { dexterity: 2 }, choice: { count: 1, amount: 1 } },
+      description: 'Kleine Flügelwesen.',
+    });
+  });
+
+  it('erlaubt einer Unterart, Größe und Bewegungsrate ihres Volkes zu behalten', () => {
+    const woodElf = file('spezies/waldelf.md', '---', 'type: species', 'name: Waldelf', 'parent: Elf', '---', 'Text.');
+
+    expect(aPack([woodElf]).species[0]?.entry).toMatchObject({ parent: 'Elf', sizes: [], speed: null });
+  });
+
+  it('meldet ein Volk ohne Größe und Bewegungsrate', () => {
+    const broken = file('spezies/x.md', '---', 'type: species', 'name: X', '---', 'Text.');
+
+    expect(aPack([broken]).problems[0]?.message).toContain('sizes und speed fehlen');
+  });
+
+  it('liest einen Hintergrund mit Attributen, Herkunftstalent und Übungen', () => {
+    const sage = file(
+      'hintergruende/gelehrter.md',
+      '---',
+      'type: background',
+      'name: Gelehrter',
+      'skills: [arcana, history]',
+      'tools: Kalligrafiewerkzeug',
+      'equipment: Buch und 8 GM',
+      'abilityScores: [constitution, intelligence, wisdom]',
+      'feat: Eingeweihter der Magie (Magier)',
+      '---',
+      'Du hast studiert.',
+    );
+
+    expect(aPack([sage]).backgrounds[0]?.entry).toMatchObject({
+      slug: 'gelehrter',
+      skillProficiencies: ['arcana', 'history'],
+      toolProficiencies: 'Kalligrafiewerkzeug',
+      languages: null,
+      abilityScores: ['constitution', 'intelligence', 'wisdom'],
+      feat: 'Eingeweihter der Magie (Magier)',
+    });
+  });
+
   it('meldet ungültige Felder mit Pfad und überspringt den Eintrag', () => {
     const broken = file('zauber/kaputt.md', '---', 'type: spell', 'name: Kaputt', 'level: 12', '---', 'Text.');
 
@@ -134,7 +199,7 @@ describe('parseContentPack', () => {
   it('überspringt Markdown ohne Kopf, etwa eine README', () => {
     const pack = aPack([file('README.md', '# Unser Buch', '', 'Hinweise.')]);
 
-    expect([pack.spells, pack.features, pack.problems]).toEqual([[], [], []]);
+    expect([pack.spells, pack.features, pack.species, pack.backgrounds, pack.problems]).toEqual([[], [], [], [], []]);
   });
 
   it('überspringt das ganze Paket, wenn paket.yaml fehlerhaft ist', () => {

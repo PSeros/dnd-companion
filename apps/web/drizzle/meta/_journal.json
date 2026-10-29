@@ -15,6 +15,20 @@
       "when": 1793142453128,
       "tag": "0001_homebrew",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1793222964938,
+      "tag": "0002_characters",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1793227490843,
+      "tag": "0003_character_sheet",
+      "breakpoints": true
     }
   ]
 }

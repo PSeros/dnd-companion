@@ -1,0 +1,92 @@
+import { describe, expect, it } from 'vitest';
+import type { Background } from '../compendium/background';
+import type { ClassDescription } from '../compendium/classDescription';
+import type { Feature } from '../compendium/feature';
+import type { Species } from '../compendium/species';
+import { EMPTY_BUILD } from './characterBuild';
+import { characterFeatures } from './characterFeatures';
+import type { BuildCatalog } from './resolvedBuild';
+
+function aFeature(changes: Partial<Feature> & Pick<Feature, 'name'>): Feature {
+  return {
+    id: `srd51:${changes.name}`,
+    slug: changes.name,
+    source: 'srd51',
+    edition: '2014',
+    kind: 'classFeature',
+    origin: 'Kleriker',
+    characterClass: 'cleric',
+    species: null,
+    level: 1,
+    featCategory: null,
+    prerequisite: null,
+    description: '',
+    ...changes,
+  };
+}
+
+const cleric = { id: 'srd51:kleriker', key: 'cleric', name: 'Kleriker', edition: '2014' } as ClassDescription;
+const dwarf = { id: 'srd51:zwerg', name: 'Zwerg', edition: '2014' } as Species;
+const hillDwarf = { id: 'srd51:huegelzwerg', name: 'Hügelzwerg', edition: '2014' } as Species;
+const acolyte = { id: 'srd51:tempeldiener', name: 'Tempeldiener', edition: '2014', feat: null } as Background;
+const catalog: BuildCatalog = { classes: [cleric], species: [dwarf, hillDwarf], backgrounds: [acolyte] };
+
+const features = [
+  aFeature({ name: 'Zauberwirken' }),
+  aFeature({ name: 'Göttliche Macht fokussieren', level: 2 }),
+  aFeature({ name: 'Jünger des Lebens', kind: 'subclassFeature', origin: 'Domäne des Lebens' }),
+  aFeature({ name: 'Gesegneter Heiler', kind: 'subclassFeature', origin: 'Domäne des Lebens', level: 6 }),
+  aFeature({ name: 'Sturmzorn', kind: 'subclassFeature', origin: 'Domäne des Sturms' }),
+  aFeature({ name: 'Dunkelsicht', kind: 'speciesTrait', origin: 'Zwerg', characterClass: null, level: null }),
+  aFeature({
+    name: 'Zwergische Zähigkeit',
+    kind: 'speciesTrait',
+    origin: 'Hügelzwerg',
+    characterClass: null,
+    level: null,
+  }),
+  aFeature({
+    name: 'Zufluchtsort',
+    kind: 'backgroundFeature',
+    origin: 'Tempeldiener',
+    characterClass: null,
+    level: null,
+  }),
+];
+
+describe('characterFeatures', () => {
+  it('Given einen Hügelzwerg-Kleriker der Domäne des Lebens auf Stufe 1, When seine Merkmale gesammelt werden, Then kommen nur die erreichten', () => {
+    const build = {
+      ...EMPTY_BUILD,
+      species: { source: 'compendium', id: dwarf.id, name: dwarf.name },
+      subspecies: { id: hillDwarf.id, name: hillDwarf.name },
+      classes: [
+        {
+          characterClass: { source: 'compendium', id: cleric.id, name: cleric.name },
+          level: 1,
+          subclass: 'Domäne des Lebens',
+        },
+      ],
+      background: { source: 'compendium', id: acolyte.id, name: acolyte.name },
+    } as const;
+
+    const result = characterFeatures(build, catalog, features);
+
+    expect(result.map(({ group, feature }) => [group, feature.name])).toEqual([
+      ['class', 'Zauberwirken'],
+      ['subclass', 'Jünger des Lebens'],
+      ['species', 'Dunkelsicht'],
+      ['species', 'Zwergische Zähigkeit'],
+      ['background', 'Zufluchtsort'],
+    ]);
+  });
+
+  it('Given eigene Einträge aus dem freien Modus, When Merkmale gesammelt werden, Then gibt es keine', () => {
+    const build = {
+      ...EMPTY_BUILD,
+      species: { source: 'custom', entry: { name: 'Fee', sizes: ['small'], speed: 9, abilityScoreIncrease: null } },
+    } as const;
+
+    expect(characterFeatures(build, catalog, features)).toEqual([]);
+  });
+});

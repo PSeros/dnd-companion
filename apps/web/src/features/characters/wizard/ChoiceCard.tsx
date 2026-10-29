@@ -1,0 +1,35 @@
+import type { ReactNode } from 'react';
+import { cn } from '@/lib/utils';
+
+/** Eine wählbare Karte; `custom` kennzeichnet den freien Modus (eigener Eintrag) mit gestricheltem Rahmen. */
+export function ChoiceCard(props: {
+  readonly title: string;
+  readonly selected: boolean;
+  readonly onSelect: () => void;
+  readonly custom?: boolean;
+  readonly children?: ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      aria-pressed={props.selected}
+      onClick={props.onSelect}
+      className={cn(
+        'flex h-full min-h-20 flex-col items-start rounded-xl border p-4 text-left transition-colors',
+        props.selected ? 'border-primary bg-secondary' : 'bg-card hover:border-primary/50',
+        props.custom === true && !props.selected && 'border-dashed bg-transparent',
+      )}
+    >
+      <span className="font-display text-base font-semibold text-heading">{props.title}</span>
+      {props.children !== undefined && <span className="mt-1 text-sm text-muted-foreground">{props.children}</span>}
+    </button>
+  );
+}
+
+export function ChoiceGrid({ label, children }: { readonly label: string; readonly children: ReactNode }) {
+  return (
+    <div role="group" aria-label={label} className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+      {children}
+    </div>
+  );
+}

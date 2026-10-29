@@ -16,10 +16,18 @@ if (directory === undefined) {
 
 const loaded = await loadContentPacks(resolve(directory));
 const problems = [...loaded.problems, ...replacementProblems(loaded, srdBase(await import('@dnd/content')))];
+const COLLECTIONS = [
+  ['spells', 'Zauber'],
+  ['features', 'Fähigkeiten'],
+  ['species', 'Völker/Spezies'],
+  ['backgrounds', 'Hintergründe'],
+] as const;
 for (const pack of loaded.packs) {
-  const spells = loaded.spells.entries.filter((spell) => spell.source === pack.source).length;
-  const features = loaded.features.entries.filter((feature) => feature.source === pack.source).length;
-  console.log(`✓ ${pack.name} (${pack.edition}, Kennung ${pack.id}): ${spells} Zauber, ${features} Fähigkeiten`);
+  const counts = COLLECTIONS.map(([collection, label]) => {
+    const count = loaded[collection].entries.filter((entry) => entry.source === pack.source).length;
+    return `${count} ${label}`;
+  });
+  console.log(`✓ ${pack.name} (${pack.edition}, Kennung ${pack.id}): ${counts.join(', ')}`);
 }
 for (const problem of problems) {
   console.error(`✗ ${problem.file}: ${problem.message}`);

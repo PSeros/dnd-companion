@@ -191,7 +191,13 @@
     "invalidInput": "Bitte überprüfe deine Eingaben.",
     "inviteNotFound": "Diese Einladung gibt es nicht (mehr).",
     "homebrewNotFound": "Diesen Homebrew-Eintrag gibt es nicht (mehr).",
-    "homebrewEditionMismatch": "Homebrew lässt sich nur mit Abenteuern derselben Regelversion teilen."
+    "homebrewEditionMismatch": "Homebrew lässt sich nur mit Abenteuern derselben Regelversion teilen.",
+    "characterNotFound": "Diesen Charakter gibt es nicht (mehr).",
+    "characterName": "Der Name braucht 1 bis 80 Zeichen.",
+    "characterBuildIncomplete": "Der Charakter ist noch nicht vollständig – sieh dir die offenen Punkte an.",
+    "portraitInvalid": "Das Bild muss ein JPEG, PNG oder WebP bis 5 MB sein.",
+    "portraitUnreadable": "Das Bild lässt sich nicht lesen – ist es wirklich ein Bild?",
+    "notesTooLong": "Ein Notizfeld ist zu lang (höchstens 10.000 Zeichen)."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -218,6 +224,18 @@
       "abilities": {
         "title": "Fähigkeiten",
         "description": "Klassen- und Unterklassenmerkmale, Volks- und Speziesmerkmale, Talente."
+      },
+      "classes": {
+        "title": "Klassen",
+        "description": "Trefferwürfel, Übungen, Klassentabelle und Merkmale jeder Klasse."
+      },
+      "species": {
+        "title": "Völker & Spezies",
+        "description": "Größe, Bewegungsrate und Merkmale – 2014 mit Unterarten."
+      },
+      "backgrounds": {
+        "title": "Hintergründe",
+        "description": "Übungen und Ausrüstung, 2024 mit Attributen und Herkunftstalent."
       },
       "items": {
         "title": "Gegenstände",
@@ -308,14 +326,17 @@
   },
   "commandPalette": {
     "open": "Suchen",
-    "placeholder": "Zauber, Fähigkeiten, Zustände, Abenteuer …",
+    "placeholder": "Zauber, Fähigkeiten, Klassen, Abenteuer …",
     "empty": "Keine Treffer.",
     "hint": "Tippe, um das Kompendium zu durchsuchen.",
     "groups": {
       "campaigns": "Abenteuer",
       "spells": "Zauber",
       "abilities": "Fähigkeiten",
-      "conditions": "Zustände"
+      "conditions": "Zustände",
+      "classes": "Klassen",
+      "species": "Völker & Spezies",
+      "backgrounds": "Hintergründe"
     }
   },
   "abilities": {
@@ -413,6 +434,358 @@
       "originPlaceholder": "z. B. Fairy, Summoner, Pfad des Sturms",
       "featureLevel": "Ab Stufe (optional)",
       "none": "—"
+    }
+  },
+  "attributes": {
+    "strength": "Stärke",
+    "dexterity": "Geschicklichkeit",
+    "constitution": "Konstitution",
+    "intelligence": "Intelligenz",
+    "wisdom": "Weisheit",
+    "charisma": "Charisma"
+  },
+  "skills": {
+    "acrobatics": "Akrobatik",
+    "animalHandling": "Mit Tieren umgehen",
+    "arcana": "Arkane Kunde",
+    "athletics": "Athletik",
+    "deception": "Täuschen",
+    "history": "Geschichte",
+    "insight": "Motiv erkennen",
+    "intimidation": "Einschüchtern",
+    "investigation": "Nachforschungen",
+    "medicine": "Heilkunde",
+    "nature": "Naturkunde",
+    "perception": "Wahrnehmung",
+    "performance": "Auftreten",
+    "persuasion": "Überzeugen",
+    "religion": "Religion",
+    "sleightOfHand": "Fingerfertigkeit",
+    "stealth": "Heimlichkeit",
+    "survival": "Überlebenskunst"
+  },
+  "sizes": {
+    "tiny": "Winzig",
+    "small": "Klein",
+    "medium": "Mittelgroß",
+    "large": "Groß",
+    "huge": "Riesig",
+    "gargantuan": "Gigantisch"
+  },
+  "characterOptions": {
+    "or": "oder",
+    "none": "Keine",
+    "anySkills": "{count} beliebige",
+    "skillChoice": "Wähle {count} aus: {options}",
+    "allAbilities": "Alle Attribute +{amount}",
+    "abilityChoice": "{count, plural, one {ein weiteres Attribut} other {# weitere Attribute}} deiner Wahl +{amount}",
+    "editionEmpty": "Für diese Regelversion gibt es hier noch keine Einträge."
+  },
+  "characterClasses": {
+    "title": "Klassen",
+    "subtitle": "Was jede Klasse mitbringt – Trefferwürfel, Übungen, Klassentabelle und Merkmale.",
+    "kind": "Klasse",
+    "hitDie": "Trefferwürfel",
+    "hitDieValue": "W{die} pro Stufe",
+    "primaryAbilities": "Hauptattribut",
+    "savingThrows": "Rettungswürfe",
+    "skills": "Fertigkeiten",
+    "armor": "Rüstung",
+    "weapons": "Waffen",
+    "tools": "Werkzeug",
+    "spellcasting": "Zauberwirken",
+    "progressions": {
+      "full": "Vollzauberer",
+      "half": "Halbzauberer",
+      "third": "Drittelzauberer",
+      "pact": "Paktmagie"
+    },
+    "subclassLevel": "Unterklasse",
+    "subclassLevelValue": "ab Stufe {level}",
+    "coreTraits": "Hauptmerkmale",
+    "table": "Klassentabelle",
+    "level": "Stufe",
+    "features": "Klassenmerkmale",
+    "subclasses": "Unterklassen",
+    "optionLists": "Optionen",
+    "equipment": "Anfangsausrüstung"
+  },
+  "species": {
+    "title": "Völker & Spezies",
+    "subtitle": "Völker (2014) und Spezies (2024) mit Größe, Bewegungsrate und ihren Merkmalen.",
+    "kind": "{edition, select, 2014 {Volk} other {Spezies}}",
+    "subspeciesOf": "Unterart von {parent}",
+    "size": "Größe",
+    "speed": "Bewegungsrate",
+    "abilityScoreIncrease": "Attributswerterhöhung",
+    "traits": "Merkmale",
+    "subspecies": "Unterarten",
+    "sameAsParent": "wie {parent}"
+  },
+  "backgrounds": {
+    "title": "Hintergründe",
+    "subtitle": "Woher dein Charakter kommt – Übungen, Ausrüstung und, nach den Regeln von 2024, Attribute und Herkunftstalent.",
+    "kind": "Hintergrund",
+    "abilityScores": "Attributswerte",
+    "abilityScoresHint": "eines +2 und ein anderes +1 oder alle drei +1",
+    "feat": "Herkunftstalent",
+    "skills": "Fertigkeiten",
+    "tools": "Werkzeug",
+    "languages": "Sprachen",
+    "equipment": "Ausrüstung",
+    "features": "Merkmal"
+  },
+  "characters": {
+    "title": "Meine Charaktere",
+    "subtitle": "Deine Helden – angelegt nach den Regeln von 2014 oder 2024.",
+    "new": "Neuer Charakter",
+    "emptyTitle": "Noch keine Charaktere",
+    "empty": "Leg deinen ersten Charakter an: Regeln, Volk, Klasse, Hintergrund und Attribute – Schritt für Schritt.",
+    "back": "Zurück zu meinen Charakteren",
+    "delete": "Löschen",
+    "confirmDelete": "Wirklich löschen",
+    "cancel": "Abbrechen",
+    "abilities": "Attribute",
+    "proficientSkills": "Geübte Fertigkeiten",
+    "sheetUnavailable": "Der Bogen lässt sich nicht berechnen – die Klasse fehlt im Kompendium.",
+    "abilityShort": {
+      "strength": "STÄ",
+      "dexterity": "GES",
+      "constitution": "KON",
+      "intelligence": "INT",
+      "wisdom": "WEI",
+      "charisma": "CHA"
+    },
+    "methods": {
+      "pointBuy": "Punktekauf",
+      "standardArray": "Standardreihe",
+      "rolled": "4W6 würfeln",
+      "manual": "Frei eintragen"
+    },
+    "preview": {
+      "label": "Vorschau des Charakterbogens",
+      "name": "Name",
+      "namePlaceholder": "Wie heißt dein Charakter?",
+      "hitPoints": "TP",
+      "armorClass": "RK",
+      "initiative": "Initiative",
+      "spellSaveDc": "Zauber-SG",
+      "speed": "Bewegungsrate",
+      "proficiencyBonus": "Übungsbonus",
+      "hint": "Der Bogen rechnet mit – was noch fehlt, bleibt leer."
+    },
+    "problems": {
+      "nameMissing": "Dein Charakter braucht noch einen Namen.",
+      "speciesMissing": "Wähle ein Volk bzw. eine Spezies – oder gib deinem eigenen einen Namen.",
+      "subspeciesMissing": "Wähle eine Unterart.",
+      "speciesIncreasesInvalid": "Verteile die freie Attributswerterhöhung des Volkes.",
+      "classMissing": "Wähle eine Klasse – oder gib deiner eigenen einen Namen.",
+      "backgroundMissing": "Wähle einen Hintergrund – oder gib deinem eigenen einen Namen.",
+      "backgroundIncreasesInvalid": "Verteile die Erhöhungen des Hintergrunds: +2 und +1 oder dreimal +1.",
+      "abilityScoresInvalid": "Die Attributswerte passen nicht zur gewählten Methode.",
+      "abilityScoreAboveTwenty": "Mit dem Hintergrund darf kein Wert über 20 steigen.",
+      "classSkillsInvalid": "Wähle die Fertigkeiten deiner Klasse."
+    },
+    "wizard": {
+      "stepsLabel": "Schritte",
+      "steps": {
+        "edition": "Regeln",
+        "species": "Volk/Spezies",
+        "class": "Klasse",
+        "background": "Hintergrund",
+        "abilities": "Attribute",
+        "skills": "Übungen",
+        "review": "Abschluss"
+      },
+      "titles": {
+        "edition": "Nach welchen Regeln?",
+        "species": "Woher stammt dein Charakter?",
+        "class": "Wähle eine Klasse",
+        "background": "Wähle einen Hintergrund",
+        "abilities": "Attributswerte",
+        "skills": "Übungen",
+        "review": "Abschluss"
+      },
+      "intro": {
+        "edition": "Die Regelversion legt fest, welche Völker, Klassen und Hintergründe zur Wahl stehen.",
+        "species": "{edition, select, 2014 {Dein Volk bestimmt Größe, Bewegungsrate und Attributswerterhöhung; manche Völker haben Unterarten.} other {Deine Spezies bestimmt Größe, Bewegungsrate und besondere Merkmale.}}",
+        "class": "Die Klasse bestimmt Trefferwürfel, Rettungswürfe, Fertigkeiten und ob und wie dein Charakter zaubert.",
+        "background": "{edition, select, 2014 {Der Hintergrund gibt Fertigkeiten, Sprachen und Ausrüstung.} other {Der Hintergrund gibt Attributswerte, ein Herkunftstalent, Fertigkeiten und Werkzeug.}}",
+        "abilities": "Lege die sechs Grundwerte fest; die Erhöhungen von Volk und Hintergrund kommen automatisch dazu.",
+        "skills": "Fertigkeiten aus Hintergrund und Klasse – und was Merkmale sonst noch geben.",
+        "review": "Prüfe deinen Charakter und gib ihm einen Namen."
+      },
+      "editionHint": {
+        "2014": "SRD 5.1: Völker mit Unterarten, Attributswerterhöhung über das Volk.",
+        "2024": "SRD 5.2.1: Spezies; Attributswerte und Herkunftstalent kommen vom Hintergrund."
+      },
+      "progress": "Schritt {step} von {total}",
+      "back": "Zurück",
+      "next": "Weiter: {step}",
+      "subspecies": "Unterart",
+      "speciesChoice": "{count, plural, one {Ein weiteres Attribut} other {# weitere Attribute}} deiner Wahl +{amount}",
+      "subclass": "Unterklasse",
+      "subclassAtLevel": "{name} wählt die Unterklasse auf Stufe {level} – beim Stufenaufstieg.",
+      "subclassOptions": "Zur Wahl stehen: {options}.",
+      "backgroundIncreases": "Verteile die Erhöhungen auf die Attribute des Hintergrunds – kein Wert steigt dabei über 20.",
+      "patterns": {
+        "twoAndOne": "+2 und +1",
+        "threeOnes": "dreimal +1"
+      },
+      "choose": "Wählen …",
+      "method": "Methode",
+      "methodHint": {
+        "standardArray": "Verteile 15, 14, 13, 12, 10 und 8 auf die sechs Attribute.",
+        "manual": "Trag Werte von 1 bis 30 ein – etwa für Homebrew oder einen Charakter vom Papierbogen."
+      },
+      "pointsLeft": "Noch {left} von {budget} Punkten.",
+      "roll": "4W6 würfeln",
+      "rollAgain": "Neu würfeln",
+      "rolls": "Würfe",
+      "table": {
+        "ability": "Attribut",
+        "base": "Grundwert",
+        "bonus": "Bonus",
+        "total": "Wert",
+        "modifier": "Mod"
+      },
+      "lower": "{ability} senken",
+      "raise": "{ability} erhöhen",
+      "backgroundSkills": "Aus dem Hintergrund",
+      "classSkills": "Aus der Klasse – wähle {count} ({chosen} gewählt)",
+      "extraSkills": "Weitere Fertigkeiten",
+      "extraSkillsHint": "Etwa aus Volksmerkmalen (Elf: Wahrnehmung) oder Talenten – die App leitet sie noch nicht selbst ab.",
+      "skillCount": "{count, plural, one {# Fertigkeit} other {# Fertigkeiten}}",
+      "summary": "Charakter",
+      "ready": "Alles bereit – du kannst den Charakter anlegen.",
+      "openPoints": "Noch offen",
+      "goTo": "Zu „{step}“",
+      "create": "Charakter anlegen",
+      "custom": {
+        "species": "Eigenes Volk",
+        "class": "Eigene Klasse",
+        "background": "Eigener Hintergrund",
+        "hint": "Freier Modus: selbst eintragen",
+        "speciesHint": "Für Völker, die nicht im Kompendium stehen. Merkmale wie Flugfähigkeit beschreibst du später am Bogen.",
+        "classHint": "Für Klassen, die nicht im Kompendium stehen. Merkmale und Ressourcen kommen später dazu.",
+        "backgroundHint": "Für Hintergründe, die nicht im Kompendium stehen.",
+        "speciesName": "Name des Volkes",
+        "className": "Name der Klasse",
+        "backgroundName": "Name des Hintergrunds",
+        "speed": "Bewegungsrate (m)",
+        "sizes": {
+          "medium": "Mittelgroß",
+          "small": "Klein",
+          "both": "Klein oder mittelgroß"
+        },
+        "increaseOf": "Erhöhung von {ability}",
+        "skillCount": "Fertigkeiten zur Wahl",
+        "savingThrows": "Rettungswürfe (zwei)",
+        "noSpellcasting": "Keins",
+        "progression": "Art der Magie"
+      },
+      "characterName": "Name des Charakters",
+      "reassign": {
+        "toggle": "Erhöhungen frei verteilen (optionale Regel „Herkunft anpassen“)",
+        "hint": "Die Beträge des Volkes bleiben, die Attribute wählst du selbst – jedes höchstens einmal.",
+        "target": "Attribut für +{amount}"
+      }
+    },
+    "sheet": {
+      "card": "Charakterkarte",
+      "portraitAlt": "Bild von {name}",
+      "portraitUpload": "Bild hochladen",
+      "portraitChange": "Bild ändern",
+      "portraitUploading": "Lädt hoch …",
+      "portraitRemove": "Bild entfernen",
+      "hitPoints": "Trefferpunkte",
+      "temporaryHitPoints": "Temporäre TP: {value}",
+      "armorClass": "Rüstungsklasse",
+      "initiative": "Initiative",
+      "speed": "Bewegungsrate",
+      "passivePerception": "Passive Wahrnehmung",
+      "spellSaveAndAttack": "Zauber-SG · Angriff",
+      "hitDiceTotal": "Trefferwürfel",
+      "noConditions": "Keine Zustände",
+      "exhaustion": "Erschöpfung {level}",
+      "inspiration": "Inspiration",
+      "conditionNames": {
+        "blinded": "Blind",
+        "charmed": "Bezaubert",
+        "deafened": "Taub",
+        "frightened": "Verängstigt",
+        "grappled": "Gepackt",
+        "incapacitated": "Kampfunfähig",
+        "invisible": "Unsichtbar",
+        "paralyzed": "Gelähmt",
+        "petrified": "Versteinert",
+        "poisoned": "Vergiftet",
+        "prone": "Liegend",
+        "restrained": "Festgesetzt",
+        "stunned": "Betäubt",
+        "unconscious": "Bewusstlos"
+      },
+      "tabs": {
+        "label": "Bereiche des Bogens",
+        "overview": "Übersicht",
+        "features": "Merkmale",
+        "spells": "Zauber",
+        "inventory": "Inventar",
+        "notes": "Notizen"
+      },
+      "abilities": "Attribute",
+      "save": "RW {value}",
+      "skills": "Fertigkeiten",
+      "proficient": "geübt",
+      "spellSlots": "Zauberplätze",
+      "slotLevel": "{level}. Grad",
+      "pactSlots": "Paktmagie ({grade})",
+      "concentration": "Konzentration",
+      "noSpellSlots": "Keine Zauberplätze.",
+      "resources": "Ressourcen",
+      "hitDice": "Trefferwürfel W{die}",
+      "hitDiceRecharge": "für kurze Rasten",
+      "recharge": {
+        "shortRest": "nach einer kurzen Rast",
+        "longRest": "nach einer langen Rast",
+        "dawn": "bei Tagesanbruch"
+      },
+      "remaining": "{remaining} von {maximum} übrig",
+      "effects": "Aktive Effekte",
+      "noEffects": "Keine aktiven Effekte. Buffs und Zustände – auch von anderen – erscheinen hier.",
+      "heldByConcentration": "hält jemand per Konzentration aufrecht",
+      "duration": {
+        "rounds": "{count, plural, one {noch # Runde} other {noch # Runden}}",
+        "shortRest": "bis zur kurzen Rast",
+        "longRest": "bis zur langen Rast",
+        "untilRemoved": "bis entfernt"
+      },
+      "favorites": "Favoriten",
+      "noFavorites": "Gegenstände, die du im Inventar mit dem Stern markierst, stehen hier – das Inventar kommt mit dem nächsten Schritt.",
+      "featureFilter": "Merkmale nach Herkunft",
+      "groups": {
+        "all": "Alle",
+        "class": "Klasse",
+        "subclass": "Unterklasse",
+        "species": "Volk/Spezies",
+        "background": "Hintergrund",
+        "feat": "Talent"
+      },
+      "noFeatures": "Keine Merkmale aus dem Kompendium – eigene Einträge aus dem freien Modus bringen (noch) keine mit.",
+      "openInCompendium": "Im Kompendium öffnen",
+      "notes": {
+        "personalityTraits": "Persönlichkeitsmerkmale",
+        "ideals": "Ideale",
+        "bonds": "Bindungen",
+        "flaws": "Makel",
+        "notes": "Notizen"
+      },
+      "saveNotes": "Notizen speichern",
+      "notesSaved": "Notizen gespeichert.",
+      "comingSoon": {
+        "spells": "Zauberverwaltung mit vorbereiteten Zaubern und Plätzen kommt in einem der nächsten Schritte.",
+        "inventory": "Inventar, Münzen, Einstimmung und Favoriten kommen mit dem nächsten Schritt."
+      }
     }
   }
 }

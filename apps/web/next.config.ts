@@ -11,6 +11,8 @@ const nextConfig: NextConfig = {
   transpilePackages: ['@dnd/domain', '@dnd/application', '@dnd/content'],
   typedRoutes: true,
   devIndicators: { position: 'bottom-right' },
+  // Charakterbilder kommen per Server Action; Fotos vom Handy sind oft größer als das Standardlimit von 1 MB.
+  experimental: { serverActions: { bodySizeLimit: '6mb' } },
 };
 
 const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');

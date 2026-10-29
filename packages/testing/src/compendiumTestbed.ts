@@ -1,12 +1,18 @@
 import {
   CreateHomebrewEntry,
   DeleteHomebrewEntry,
+  GetBackground,
+  GetClass,
   GetFeature,
   GetHomebrewEntry,
+  GetSpecies,
   GetSpell,
+  ListBackgrounds,
+  ListClasses,
   ListConditions,
   ListContentPacks,
   ListMyHomebrew,
+  ListSpecies,
   SearchCompendium,
   SearchFeatures,
   SearchSpells,
@@ -14,19 +20,9 @@ import {
   UnshareHomebrewEntry,
   UpdateHomebrewEntry,
 } from '@dnd/application';
-import type {
-  ConditionRule,
-  ContentPack,
-  Edition,
-  Feature,
-  HomebrewContent,
-  HomebrewId,
-  Spell,
-  SpellData,
-  UserId,
-} from '@dnd/domain';
+import type { Edition, HomebrewContent, HomebrewId, SpellData, UserId } from '@dnd/domain';
 import { CampaignTestbed } from './campaignTestbed';
-import { InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';
+import { type CatalogContent, InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';
 import { SequentialIdGenerator } from './sequentialIdGenerator';
 
 /**
@@ -34,13 +30,19 @@ import { SequentialIdGenerator } from './sequentialIdGenerator';
  * aus dem CampaignTestbed.
  */
 export class CompendiumTestbed extends CampaignTestbed {
-  private readonly compendiumDeps;
+  protected readonly compendiumDeps;
 
   readonly searchSpells;
   readonly getSpell;
   readonly searchFeatures;
   readonly getFeature;
   readonly listConditions;
+  readonly listClasses;
+  readonly getClass;
+  readonly listSpecies;
+  readonly getSpecies;
+  readonly listBackgrounds;
+  readonly getBackground;
   readonly listContentPacks;
   readonly searchCompendium;
   readonly createHomebrew;
@@ -51,14 +53,7 @@ export class CompendiumTestbed extends CampaignTestbed {
   readonly shareHomebrew;
   readonly unshareHomebrew;
 
-  constructor(
-    content: {
-      spells?: readonly Spell[];
-      features?: readonly Feature[];
-      conditions?: readonly ConditionRule[];
-      packs?: readonly ContentPack[];
-    } = {},
-  ) {
+  constructor(content: CatalogContent = {}) {
     super();
     this.compendiumDeps = {
       catalog: new InMemoryCompendiumCatalog(content),
@@ -71,6 +66,12 @@ export class CompendiumTestbed extends CampaignTestbed {
     this.searchFeatures = new SearchFeatures(this.compendiumDeps);
     this.getFeature = new GetFeature(this.compendiumDeps);
     this.listConditions = new ListConditions(this.compendiumDeps);
+    this.listClasses = new ListClasses(this.compendiumDeps);
+    this.getClass = new GetClass(this.compendiumDeps);
+    this.listSpecies = new ListSpecies(this.compendiumDeps);
+    this.getSpecies = new GetSpecies(this.compendiumDeps);
+    this.listBackgrounds = new ListBackgrounds(this.compendiumDeps);
+    this.getBackground = new GetBackground(this.compendiumDeps);
     this.listContentPacks = new ListContentPacks(this.compendiumDeps);
     this.searchCompendium = new SearchCompendium(this.compendiumDeps);
     this.createHomebrew = new CreateHomebrewEntry(this.compendiumDeps);

@@ -3,6 +3,11 @@ import { type CompendiumDeps, type CompendiumScope, visibleCompendium } from './
 
 export type FeatureSummary = Omit<Feature, 'description'>;
 
+/** Für Listen genügt die Fähigkeit ohne Langtext. */
+export function featureSummary({ description: _description, ...summary }: Feature): FeatureSummary {
+  return summary;
+}
+
 export interface FeatureSearchResult {
   readonly features: readonly FeatureSummary[];
   /** Wählbare Völker und Merkmalsgruppen für die Filterleiste */
@@ -18,7 +23,7 @@ export class SearchFeatures {
   }): Promise<FeatureSearchResult> {
     const { features } = await visibleCompendium(this.deps, input.scope);
     return {
-      features: filterFeatures(features, input.filter).map(({ description: _description, ...summary }) => summary),
+      features: filterFeatures(features, input.filter).map(featureSummary),
       facets: featureFacets(features, input.filter),
     };
   }
