@@ -1,8 +1,10 @@
 import type { CharacterClass, FeatCategory } from '@dnd/domain';
+import { withCuratedMechanics } from '../features/featureMechanics';
 import { type ParsedFeature, runInTraits, splitPrerequisite } from '../features/parsedFeature';
 import { paragraphsOf } from '../structured/paragraphs';
 import type { Heading, StructuredDocument } from '../structured/structuredDocument';
 import { joinWrappedLines, toMarkdown } from '../text/markdown';
+import { SRD521_FEATURE_MECHANICS } from './featureMechanics';
 
 export const SRD521_CLASSES: readonly { key: CharacterClass; name: string }[] = [
   { key: 'barbarian', name: 'Barbar' },
@@ -39,15 +41,27 @@ const SECTION_LEVEL = 5;
 const ENTRY_LEVEL = 6;
 const LEVELED_TITLE = /^(\d{1,2})\. Stufe: (.+)$/;
 
-const base = { characterClass: null, species: null, level: null, featCategory: null, prerequisite: null } as const;
+const base = {
+  characterClass: null,
+  species: null,
+  level: null,
+  featCategory: null,
+  prerequisite: null,
+  choice: null,
+  effects: [],
+  uses: null,
+} as const;
 
 export function parseSrd521Features(document: StructuredDocument): ParsedFeature[] {
-  return [
-    ...SRD521_CLASSES.flatMap((spec) => classFeatures(document, spec)),
-    ...CLASS_OPTIONS.flatMap((options) => classOptions(document, options)),
-    ...speciesTraits(document),
-    ...feats(document),
-  ];
+  return withCuratedMechanics(
+    [
+      ...SRD521_CLASSES.flatMap((spec) => classFeatures(document, spec)),
+      ...CLASS_OPTIONS.flatMap((options) => classOptions(document, options)),
+      ...speciesTraits(document),
+      ...feats(document),
+    ],
+    SRD521_FEATURE_MECHANICS,
+  );
 }
 
 function classFeatures(document: StructuredDocument, spec: { key: CharacterClass; name: string }): ParsedFeature[] {

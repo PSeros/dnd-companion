@@ -20,6 +20,7 @@ import type {
   SpeciesPackEntry,
   SpellPackEntry,
 } from './contentPackSchema';
+import { mechanicsOf } from './packMechanics';
 
 export function toSpell(entry: SpellPackEntry, description: string, pack: ContentPack): Spell {
   return {
@@ -48,10 +49,20 @@ type FeatureFields = Omit<Feature, 'id' | 'slug' | 'source' | 'edition' | 'descr
 type OwnerFields = Omit<FeatureFields, 'kind' | 'name'>;
 type EntryOf<T extends FeaturePackEntry['type']> = Extract<FeaturePackEntry, { type: T }>;
 
-const NO_OWNER = { characterClass: null, species: null, level: null, featCategory: null, prerequisite: null } as const;
+const NO_OWNER = {
+  characterClass: null,
+  species: null,
+  level: null,
+  featCategory: null,
+  prerequisite: null,
+  choice: null,
+  effects: [],
+  uses: null,
+} as const;
 
 function featureFields(entry: FeaturePackEntry, edition: Edition): FeatureFields {
-  return { kind: entry.type, name: entry.name, ...ownerFields(entry, edition) };
+  const mechanics = entry.type === 'backgroundFeature' ? {} : mechanicsOf(entry);
+  return { kind: entry.type, name: entry.name, ...ownerFields(entry, edition), ...mechanics };
 }
 
 function ownerFields(entry: FeaturePackEntry, edition: Edition): OwnerFields {
@@ -82,6 +93,7 @@ function speciesTraitFields(entry: EntryOf<'speciesTrait'>): OwnerFields {
     ...NO_OWNER,
     origin: entry.origin,
     species: entry.species ?? entry.origin,
+    level: entry.level ?? null,
     prerequisite: entry.prerequisite ?? null,
   };
 }

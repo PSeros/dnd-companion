@@ -1,5 +1,6 @@
 import { ABILITIES, type Ability, abilityModifier } from '../abilities/abilityScore';
 import { armorClassFrom, UNARMORED } from '../armor/armorClassFormula';
+import { armorConditionMet } from '../armor/wornArmor';
 import type { CharacterState } from '../character/characterState';
 import { DAMAGE_DEFENSES, type DamageDefenses } from '../combat/damage';
 import type { D20Test } from '../effects/d20Scope';
@@ -40,6 +41,7 @@ export function computeSheet(input: SheetInput, state: CharacterState, ruleset: 
     ...rollValues(context),
     ...survivalValues(context),
     ...spellcastingAndResources(context),
+    weaponEffects: input.weaponEffects,
     defenses: defensesOf(context.changes),
     conditions: activeConditions(state),
     exhaustion: state.exhaustion,
@@ -106,7 +108,9 @@ function spellcastingAndResources(context: SheetContext) {
 
 function collectChanges(input: SheetInput, state: CharacterState, ruleset: Ruleset): EffectChange[] {
   return [
-    ...input.features.flatMap((feature) => feature.changes),
+    ...input.features
+      .filter((feature) => armorConditionMet(feature.when, input.armor))
+      .flatMap((feature) => feature.changes),
     ...state.effects.flatMap((effect) => [
       ...(effect.condition === undefined ? [] : ruleset.conditionChanges(effect.condition)),
       ...effect.changes,

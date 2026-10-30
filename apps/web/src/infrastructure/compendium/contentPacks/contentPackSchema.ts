@@ -12,6 +12,7 @@ import {
   SPELLCASTING_CLASSES,
 } from '@dnd/domain';
 import { z } from 'zod';
+import { mechanicsFields } from './mechanicsSchema';
 
 const MAX_NAME_LENGTH = 80;
 const MAX_SHORT_TEXT_LENGTH = 200;
@@ -55,6 +56,7 @@ const classFeatureFields = {
   class: z.enum(CHARACTER_CLASSES),
   level: level.optional(),
   prerequisite: shortText.optional(),
+  ...mechanicsFields,
   replaces,
 };
 
@@ -159,7 +161,10 @@ export const entrySchema = z.discriminatedUnion('type', [
     origin: name,
     /** Übergeordnetes Volk bei Unterarten; sonst wie `origin` */
     species: name.optional(),
+    /** Ab dieser Charakterstufe (Segen der Rabenkönigin: Widerstand ab Stufe 3) */
+    level: level.optional(),
     prerequisite: shortText.optional(),
+    ...mechanicsFields,
     replaces,
   }),
   z.strictObject({
@@ -167,6 +172,7 @@ export const entrySchema = z.discriminatedUnion('type', [
     name,
     category: z.enum(FEAT_CATEGORIES).optional(),
     prerequisite: shortText.optional(),
+    ...mechanicsFields,
     replaces,
   }),
   z.strictObject({ type: z.literal('backgroundFeature'), name, origin: name, replaces }),

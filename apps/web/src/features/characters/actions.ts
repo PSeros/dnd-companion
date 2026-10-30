@@ -29,6 +29,29 @@ export async function createCharacterAction(input: unknown): Promise<FormState> 
   redirect(`/characters/${outcome.value.characterId}`);
 }
 
+/** Der Wizard im Bearbeiten-Modus schickt Name und Aufbau; die Regelversion bleibt die des Charakters. */
+export async function updateCharacterAction(id: string, input: unknown): Promise<FormState> {
+  const user = await requireUser();
+  const characterId = parseCharacterId(id);
+  const parsed = parseCharacterInput(input);
+  if (characterId === null || parsed === null) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.updateCharacter.execute({
+      actorId: user.id,
+      characterId,
+      name: parsed.name,
+      build: parsed.build,
+    }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath('/', 'layout');
+  redirect(`/characters/${characterId}`);
+}
+
 /** Die Würfel fallen auf dem Server (Port `RandomSource`), damit sie in Tests vorhersagbar sind. */
 export async function rollAbilityScoresAction(): Promise<readonly AbilityScoreRoll[]> {
   await requireUser();

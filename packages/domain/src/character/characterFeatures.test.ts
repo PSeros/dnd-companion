@@ -5,7 +5,7 @@ import type { Feature } from '../compendium/feature';
 import type { Species } from '../compendium/species';
 import { EMPTY_BUILD } from './characterBuild';
 import { characterFeatures } from './characterFeatures';
-import type { BuildCatalog } from './resolvedBuild';
+import type { BuildCatalog } from './characterBuild';
 
 function aFeature(changes: Partial<Feature> & Pick<Feature, 'name'>): Feature {
   return {
@@ -20,6 +20,9 @@ function aFeature(changes: Partial<Feature> & Pick<Feature, 'name'>): Feature {
     level: 1,
     featCategory: null,
     prerequisite: null,
+    choice: null,
+    effects: [],
+    uses: null,
     description: '',
     ...changes,
   };
@@ -29,7 +32,7 @@ const cleric = { id: 'srd51:kleriker', key: 'cleric', name: 'Kleriker', edition:
 const dwarf = { id: 'srd51:zwerg', name: 'Zwerg', edition: '2014' } as Species;
 const hillDwarf = { id: 'srd51:huegelzwerg', name: 'Hügelzwerg', edition: '2014' } as Species;
 const acolyte = { id: 'srd51:tempeldiener', name: 'Tempeldiener', edition: '2014', feat: null } as Background;
-const catalog: BuildCatalog = { classes: [cleric], species: [dwarf, hillDwarf], backgrounds: [acolyte] };
+const catalog: BuildCatalog = { classes: [cleric], species: [dwarf, hillDwarf], backgrounds: [acolyte], features: [] };
 
 const features = [
   aFeature({ name: 'Zauberwirken' }),
@@ -65,6 +68,7 @@ describe('characterFeatures', () => {
           characterClass: { source: 'compendium', id: cleric.id, name: cleric.name },
           level: 1,
           subclass: 'Domäne des Lebens',
+          levelUps: [],
         },
       ],
       background: { source: 'compendium', id: acolyte.id, name: acolyte.name },
@@ -79,6 +83,32 @@ describe('characterFeatures', () => {
       ['species', 'Zwergische Zähigkeit'],
       ['background', 'Zufluchtsort'],
     ]);
+  });
+
+  it('Given ein Talent aus einem Stufenaufstieg, When Merkmale gesammelt werden, Then steht es bei den Talenten', () => {
+    const ringer = aFeature({ name: 'Ringer', kind: 'feat', origin: '', characterClass: null, level: null });
+    const build = {
+      ...EMPTY_BUILD,
+      classes: [
+        {
+          characterClass: { source: 'compendium', id: cleric.id, name: cleric.name },
+          level: 4,
+          subclass: null,
+          levelUps: [
+            {
+              level: 4,
+              hitPointRoll: null,
+              skills: [],
+              feat: { kind: 'feat', id: ringer.id, name: 'Ringer', ability: null },
+            },
+          ],
+        },
+      ],
+    } as const;
+
+    const result = characterFeatures(build, catalog, [ringer]);
+
+    expect(result.map(({ group, feature }) => [group, feature.name])).toEqual([['feat', 'Ringer']]);
   });
 
   it('Given eigene Einträge aus dem freien Modus, When Merkmale gesammelt werden, Then gibt es keine', () => {

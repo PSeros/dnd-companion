@@ -11,6 +11,9 @@ describe('toFeatures', () => {
     level: null,
     featCategory: null,
     prerequisite: null,
+    choice: null,
+    effects: [],
+    uses: null,
     description: '',
   } as const;
 

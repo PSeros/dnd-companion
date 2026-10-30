@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ARMOR } from '../armor/wornArmor';
 import { type CharacterState, freshCharacterState } from '../character/characterState';
 import type { Effect } from '../effects/effect';
 import { rulesetFor } from '../ruleset/rulesetFor';
@@ -18,6 +19,8 @@ function aCleric(changes: Partial<SheetInput> = {}): SheetInput {
     features: [],
     resources: [],
     overrides: {},
+    armor: NO_ARMOR,
+    weaponEffects: [],
     ...changes,
   };
 }

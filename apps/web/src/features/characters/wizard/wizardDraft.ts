@@ -12,14 +12,22 @@ import {
   type BuildStep,
   type CharacterBuild,
   EMPTY_BUILD,
+  type FeatureSelection,
   type Edition,
   problemsOfStep,
+  type ResolvedBuild,
   type Skill,
+  withoutLastLevel,
+  withSelection,
 } from '@dnd/domain';
+import type { StepStatus } from '../components/StepList';
 
 /** Die Schritte des Wizards in ihrer Reihenfolge; Regeln und Abschluss haben keine eigenen Regelprobleme. */
 export const WIZARD_STEPS = ['edition', 'species', 'class', 'background', 'abilities', 'skills', 'review'] as const;
 export type WizardStep = (typeof WIZARD_STEPS)[number];
+
+/** Beim Bearbeiten steht die Regelversion fest – Inventar und Zauber hängen an ihr. */
+export const EDIT_STEPS: readonly WizardStep[] = WIZARD_STEPS.filter((step) => step !== 'edition');
 
 export interface WizardDraft {
   readonly edition: Edition;
@@ -78,11 +86,37 @@ export function moveIncrease(
 }
 
 export function withClass(draft: WizardDraft, characterClass: BuildChoice<BuildClass>): WizardDraft {
-  return change(draft, { classes: [{ characterClass, level: 1, subclass: null }], classSkills: [] });
+  return change(draft, { classes: [{ characterClass, level: 1, subclass: null, levelUps: [] }], classSkills: [] });
 }
 
-export function withSubclass(draft: WizardDraft, subclass: string | null): WizardDraft {
-  return change(draft, { classes: draft.build.classes.map((levels) => ({ ...levels, subclass })) });
+/** Freier Modus: Änderungen an der eigenen Klasse behalten ihre Stufen und die übrigen Entscheidungen. */
+export function withCustomClass(draft: WizardDraft, entry: BuildClass): WizardDraft {
+  const [first, ...others] = draft.build.classes;
+  if (first === undefined) {
+    return withClass(draft, { source: 'custom', entry });
+  }
+  return change(draft, { classes: [{ ...first, characterClass: { source: 'custom', entry } }, ...others] });
+}
+
+export function withSubclass(
+  draft: WizardDraft,
+  choice: { readonly index: number; readonly subclass: string | null },
+): WizardDraft {
+  return change(draft, {
+    classes: draft.build.classes.map((levels, index) =>
+      index === choice.index ? { ...levels, subclass: choice.subclass } : levels,
+    ),
+  });
+}
+
+/** Kampfstil, Anrufungen, Expertise …: die Wahl zu einem Merkmal ersetzen */
+export function withFeatureSelection(draft: WizardDraft, selection: FeatureSelection): WizardDraft {
+  return { ...draft, build: withSelection(draft.build, selection) };
+}
+
+/** Beim Bearbeiten: die höchste Stufe einer Klasse samt ihren Entscheidungen zurücknehmen */
+export function withLevelTakenBack(draft: WizardDraft, resolved: ResolvedBuild, index: number): WizardDraft {
+  return { ...draft, build: withoutLastLevel(resolved, index) };
 }
 
 /** Fertigkeiten, die der neue Hintergrund schon gibt, fallen aus der Wahl der Klasse heraus. */
@@ -174,7 +208,7 @@ function startingScores(method: AbilityScoreMethod): AbilityScores {
   }
 }
 
-export type StepStatus = 'done' | 'open' | 'current';
+export type { StepStatus };
 
 /** Erledigt ist ein Schritt ohne offene Probleme, den man schon gesehen hat; Regeln sind immer erledigt. */
 export function stepStatus(

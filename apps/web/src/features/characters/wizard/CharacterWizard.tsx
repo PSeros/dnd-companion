@@ -16,7 +16,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
-import { createCharacterAction, rollAbilityScoresAction } from '../actions';
+import { createCharacterAction, rollAbilityScoresAction, updateCharacterAction } from '../actions';
 import { SheetPreview } from './SheetPreview';
 import { AbilitiesStep } from './steps/AbilitiesStep';
 import { BackgroundStep } from './steps/BackgroundStep';
@@ -27,21 +27,42 @@ import { SkillsStep } from './steps/SkillsStep';
 import { SpeciesStep } from './steps/SpeciesStep';
 import type { StepProps } from './steps/stepProps';
 import { WizardSteps } from './WizardSteps';
-import { NEW_DRAFT, stepStatus, WIZARD_STEPS, type WizardStep, withAbilityScores } from './wizardDraft';
+import {
+  EDIT_STEPS,
+  NEW_DRAFT,
+  stepStatus,
+  WIZARD_STEPS,
+  type WizardDraft,
+  type WizardStep,
+  withAbilityScores,
+} from './wizardDraft';
 import { draftSummary, stepSummary } from './wizardLabels';
 
-export type WizardOptions = Readonly<Record<Edition, BuildOptions>>;
+/** Beim Bearbeiten genügt die Regelversion des Charakters. */
+export type WizardOptions = Readonly<Partial<Record<Edition, BuildOptions>>>;
 
-/** Charakterbau in Schritten: links die Schritte, in der Mitte der aktuelle, rechts der mitrechnende Bogen. */
-export function CharacterWizard({ options }: { readonly options: WizardOptions }) {
+/** Ein vorhandener Charakter im Wizard: sein bisheriger Stand */
+export interface WizardEditing {
+  readonly characterId: string;
+  readonly draft: WizardDraft;
+}
+
+/**
+ * Charakterbau in Schritten: links die Schritte, in der Mitte der aktuelle, rechts der mitrechnende Bogen. Beim
+ * Bearbeiten fehlt die Regelversion, und jeder Schritt gilt schon als gesehen.
+ */
+export function CharacterWizard(props: { readonly options: WizardOptions; readonly editing: WizardEditing | null }) {
   const t = useTranslations();
-  const [draft, setDraft] = useState(NEW_DRAFT);
-  const [step, setStep] = useState<WizardStep>('edition');
-  const [visited, setVisited] = useState<ReadonlySet<WizardStep>>(new Set(['edition']));
+  const { editing } = props;
+  const start = startOf(editing);
+  const { steps } = start;
+  const [draft, setDraft] = useState(start.draft);
+  const [step, setStep] = useState<WizardStep>(start.step);
+  const [visited, setVisited] = useState<ReadonlySet<WizardStep>>(start.visited);
   const [rolls, setRolls] = useState<readonly AbilityScoreRoll[] | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [pending, startTransition] = useTransition();
-  const editionOptions = options[draft.edition];
+  const editionOptions = optionsFor(props.options, draft.edition);
   const resolved = useMemo(() => resolveBuild(draft.build, editionOptions.catalog), [draft.build, editionOptions]);
   const problems = useMemo(() => buildProblems(resolved), [resolved]);
   const sheet = useMemo(() => {
@@ -70,20 +91,21 @@ export function CharacterWizard({ options }: { readonly options: WizardOptions }
       );
     });
   const rename = (name: string) => setDraft((current) => ({ ...current, name }));
-  const create = () =>
+  const save = () =>
     startTransition(async () => {
-      const state = await createCharacterAction(draft);
+      const state = await saveDraft(draft, editing);
       setError(state.status === 'error' ? state.message : null);
     });
 
   const stepProps: StepProps = { draft, options: editionOptions, resolved, onChange: setDraft };
-  const index = WIZARD_STEPS.indexOf(step);
-  const previous = WIZARD_STEPS[index - 1];
-  const next = WIZARD_STEPS[index + 1];
+  const index = steps.indexOf(step);
+  const previous = steps[index - 1];
+  const next = steps[index + 1];
   return (
     <div className="flex flex-wrap items-start gap-6 lg:gap-8">
       <div className="w-full lg:w-60 lg:shrink-0">
         <WizardSteps
+          steps={steps}
           statusOf={(candidate) => stepStatus(candidate, { current: step, visited, problems })}
           summaryOf={(candidate) => stepSummary(candidate, { draft, resolved, t })}
           onSelect={go}
@@ -92,7 +114,7 @@ export function CharacterWizard({ options }: { readonly options: WizardOptions }
       <section aria-labelledby="step-title" className="min-w-0 flex-[999_1_28rem] space-y-6">
         <header>
           <p className="text-sm text-buff-foreground">
-            {t('characters.wizard.progress', { step: index + 1, total: WIZARD_STEPS.length })}
+            {t('characters.wizard.progress', { step: index + 1, total: steps.length })}
           </p>
           <h1 id="step-title" className="mt-1 text-3xl font-semibold">
             {t(`characters.wizard.titles.${step}`)}
@@ -112,7 +134,8 @@ export function CharacterWizard({ options }: { readonly options: WizardOptions }
             {...stepProps}
             problems={problems}
             onGo={go}
-            onCreate={create}
+            onSubmit={save}
+            submitLabel={t(start.submitLabel)}
             pending={pending}
             error={error}
             onNameChange={rename}
@@ -145,5 +168,40 @@ export function CharacterWizard({ options }: { readonly options: WizardOptions }
         />
       </div>
     </div>
+  );
+}
+
+/** Ein neuer Charakter beginnt bei der Regelversion; ein vorhandener bei seinem Volk, alles schon gesehen. */
+function startOf(editing: WizardEditing | null) {
+  if (editing === null) {
+    return {
+      steps: WIZARD_STEPS,
+      draft: NEW_DRAFT,
+      step: 'edition',
+      visited: new Set<WizardStep>(['edition']),
+      submitLabel: 'characters.wizard.create',
+    } as const;
+  }
+  return {
+    steps: EDIT_STEPS,
+    draft: editing.draft,
+    step: 'species',
+    visited: new Set<WizardStep>(EDIT_STEPS),
+    submitLabel: 'characters.wizard.saveChanges',
+  } as const;
+}
+
+function saveDraft(draft: WizardDraft, editing: WizardEditing | null) {
+  return editing === null ? createCharacterAction(draft) : updateCharacterAction(editing.characterId, draft);
+}
+
+/** Beim Bearbeiten liegt nur die Regelversion des Charakters vor. */
+function optionsFor(options: WizardOptions, edition: Edition): BuildOptions {
+  return (
+    options[edition] ?? {
+      edition,
+      catalog: { classes: [], species: [], backgrounds: [], features: [] },
+      subclasses: {},
+    }
   );
 }

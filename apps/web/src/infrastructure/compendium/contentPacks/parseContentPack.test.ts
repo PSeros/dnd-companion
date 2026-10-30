@@ -82,6 +82,101 @@ describe('parseContentPack', () => {
     expect(pack.features[0]?.entry).toMatchObject({ origin: 'Fee', species: 'Fee' });
   });
 
+  it('liest Wahl, Wirkung und Anwendungen einer Fähigkeit', () => {
+    const pack = aPack(
+      [
+        file(
+          'klassen/paladin/kampfstil.md',
+          '---',
+          'type: classFeature',
+          'name: Kampfstil',
+          'origin: Paladin',
+          'class: paladin',
+          'level: 2',
+          'choice: { from: Kampfstil, names: [Duellieren, Verteidigung], count: 1 }',
+          '---',
+          'Wähle einen Kampfstil.',
+        ),
+        file(
+          'klassen/kampfstil/verteidigung.md',
+          '---',
+          'type: classFeature',
+          'name: Verteidigung',
+          'origin: Kampfstil',
+          'class: fighter',
+          'effects: [{ armorClass: 1, when: wearingArmor }]',
+          '---',
+          '+1 RK in Rüstung.',
+        ),
+        file(
+          'spezies/shadar-kai/segen.md',
+          '---',
+          'type: speciesTrait',
+          'name: Segen der Rabenkönigin',
+          'origin: Shadar-kai',
+          'species: Elf',
+          'uses: { count: proficiencyBonus, recharge: longRest }',
+          '---',
+          'Teleport.',
+        ),
+      ],
+      'name: Alt\nedition: 2014',
+    );
+
+    expect(pack.features.map(({ entry }) => [entry.choice, entry.effects, entry.uses])).toEqual([
+      [
+        {
+          source: { kind: 'options', origin: 'Kampfstil', names: ['Duellieren', 'Verteidigung'] },
+          count: { kind: 'fixed', count: 1 },
+          swappable: false,
+        },
+        [],
+        null,
+      ],
+      [
+        null,
+        [
+          {
+            target: 'sheet',
+            change: { kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 },
+            when: 'wearingArmor',
+            per: null,
+          },
+        ],
+        null,
+      ],
+      [null, [], { count: { kind: 'proficiencyBonus' }, recharge: 'longRest' }],
+    ]);
+  });
+
+  it('liest eine Anzahl nach Stufen und meldet eine Waffenwirkung ohne Waffenbedingung', () => {
+    const pack = aPack([
+      file(
+        'klassen/metamagie.md',
+        '---',
+        'type: classFeature',
+        'name: Metamagie',
+        'origin: Zauberer',
+        'class: sorcerer',
+        'choice: { from: Metamagie, count: { steps: { 10: 3, 3: 2 } } }',
+        '---',
+        'Wähle.',
+      ),
+      file('talente/x.md', '---', 'type: feat', 'name: X', 'effects: [{ weaponAttack: 2 }]', '---', 'Text.'),
+    ]);
+
+    expect([pack.features[0]?.entry.choice?.count, pack.problems.length]).toEqual([
+      {
+        kind: 'steps',
+        steps: [
+          [3, 2],
+          [10, 3],
+        ],
+      },
+      1,
+    ]);
+  });
+
   it('gibt Talenten nach den Regeln von 2014 die Kategorie „allgemein“', () => {
     const pack = aPack(
       [file('talente/zaeh.md', '---', 'type: feat', 'name: Zäh', '---', 'Mehr TP.')],

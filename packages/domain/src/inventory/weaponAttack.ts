@@ -1,5 +1,6 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { DamageType } from '../combat/damage';
+import type { WeaponCondition } from '../compendium/feature';
 import type { Item, WeaponStats } from '../compendium/item';
 import { normalizeSearchText } from '../compendium/searchText';
 import type { DerivedSheet } from '../sheet/derivedSheet';
@@ -21,7 +22,7 @@ export interface WeaponAttack {
   readonly versatileDamage: WeaponDamage | null;
 }
 
-type AttackSheet = Pick<DerivedSheet, 'abilities' | 'proficiencyBonus' | 'attackRolls'>;
+type AttackSheet = Pick<DerivedSheet, 'abilities' | 'proficiencyBonus' | 'attackRolls' | 'weaponEffects'>;
 
 /**
  * Angriff und Schaden mit einer Waffe: Finesse nimmt das bessere von Stärke und Geschicklichkeit,
@@ -40,16 +41,30 @@ export function weaponAttackOf(
   const bonus = item.bonus ?? 0;
   const modifier = sheet.abilities[ability].modifier + bonus;
   const proficiency = training.proficient ? sheet.proficiencyBonus : 0;
+  const effects = sheet.weaponEffects.filter((effect) => weaponConditionMet(effect.when, weapon));
+  const sum = (part: 'attack' | 'damage') => effects.reduce((total, effect) => total + effect[part], 0);
   return {
     ability,
     proficient: training.proficient,
-    attackBonus: modifier + proficiency + sheet.attackRolls.bonus,
-    damage: weapon.damage === null ? null : { ...weapon.damage, modifier },
+    attackBonus: modifier + proficiency + sheet.attackRolls.bonus + sum('attack'),
+    damage: weapon.damage === null ? null : { ...weapon.damage, modifier: modifier + sum('damage') },
     versatileDamage:
       weapon.damage === null || weapon.versatileDice === null
         ? null
         : { dice: weapon.versatileDice, modifier, type: weapon.damage.type },
   };
+}
+
+/** Einhändig heißt hier: Nahkampfwaffe ohne „Zweihändig“; zweihändig geführt (Vielseitig) zählt nicht. */
+function weaponConditionMet(condition: WeaponCondition, weapon: WeaponStats): boolean {
+  switch (condition) {
+    case 'rangedWeapon':
+      return weapon.kind === 'ranged';
+    case 'meleeWeapon':
+      return weapon.kind === 'melee';
+    case 'oneHandedMeleeWeapon':
+      return weapon.kind === 'melee' && !weapon.properties.includes('twoHanded');
+  }
 }
 
 function attackAbility(weapon: WeaponStats, sheet: AttackSheet): Ability {

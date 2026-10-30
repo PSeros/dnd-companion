@@ -1,5 +1,6 @@
 import {
   AssignCharacterToCampaign,
+  ChangeAdjustments,
   ChangeCharacterState,
   ChangeInventory,
   ChangeSpells,
@@ -9,11 +10,14 @@ import {
   GetCharacter,
   GetCharacterPortrait,
   GetCharacterProfile,
+  GetLevelUpOptions,
+  LevelUpCharacter,
   ListBuildOptions,
   ListMyCharacters,
   RemoveCharacterPortrait,
   SetCharacterPortrait,
   UnassignCharacter,
+  UpdateCharacter,
   UpdateCharacterNotes,
   UpdateCharacterProfile,
 } from '@dnd/application';
@@ -46,6 +50,7 @@ const wizard = aClass({
     },
   ],
   subclassLevel: 2,
+  featLevels: [{ level: 4, grant: 'abilityScoreImprovement' }],
   table: {
     columns: ['Übungsbonus', 'Bekannte Zaubertricks'],
     rows: Array.from({ length: 20 }, (_, index) => [`+${2 + Math.floor(index / 4)}`, index < 3 ? '3' : '4']),
@@ -141,6 +146,7 @@ export const CHARACTER_CATALOG: CatalogContent = {
       level: 2,
     }),
     aFeature({ name: 'Arkane Tradition', origin: 'Magier', characterClass: 'wizard', level: 2 }),
+    aFeature({ name: 'Ringer', kind: 'feat', origin: '', characterClass: null, level: null }),
     aFeature({
       name: 'Dunkelsicht',
       kind: 'speciesTrait',
@@ -157,7 +163,14 @@ export const HIGH_ELF_WIZARD_BUILD: CharacterBuild = {
   ...EMPTY_BUILD,
   species: { source: 'compendium', id: elf.id, name: elf.name },
   subspecies: { id: highElf.id, name: highElf.name },
-  classes: [{ characterClass: { source: 'compendium', id: wizard.id, name: wizard.name }, level: 1, subclass: null }],
+  classes: [
+    {
+      characterClass: { source: 'compendium', id: wizard.id, name: wizard.name },
+      level: 1,
+      subclass: null,
+      levelUps: [],
+    },
+  ],
   background: { source: 'compendium', id: acolyte.id, name: acolyte.name },
   abilityScoreMethod: 'standardArray',
   baseAbilityScores: { strength: 8, dexterity: 14, constitution: 13, intelligence: 15, wisdom: 12, charisma: 10 },
@@ -183,6 +196,10 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly getProfile;
   readonly updateProfile;
   readonly getCampaignHeroes;
+  readonly levelUp;
+  readonly changeAdjustments;
+  readonly getLevelUpOptions;
+  readonly updateCharacter;
 
   constructor(content: CatalogContent = CHARACTER_CATALOG) {
     super(content);
@@ -209,6 +226,10 @@ export class CharacterTestbed extends CompendiumTestbed {
     this.getProfile = new GetCharacterProfile(deps);
     this.updateProfile = new UpdateCharacterProfile(deps);
     this.getCampaignHeroes = new GetCampaignHeroes(deps);
+    this.levelUp = new LevelUpCharacter(deps);
+    this.changeAdjustments = new ChangeAdjustments(deps);
+    this.getLevelUpOptions = new GetLevelUpOptions(deps);
+    this.updateCharacter = new UpdateCharacter(deps);
   }
 
   async characterOf(ownerId: UserId, name = 'Elaria'): Promise<CharacterId> {

@@ -1,5 +1,6 @@
 import type { CharacterView } from '@dnd/application';
-import type { CharacterFeatureGroup } from '@dnd/domain';
+import { type CharacterBuild, type CharacterFeatureGroup, type Feature, hasMechanics, picksOf } from '@dnd/domain';
+import { Calculator } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -7,19 +8,34 @@ import { Markdown } from '@/components/markdown/Markdown';
 import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { featureSubtitle } from '../../compendium/presenters/featureLabels';
+import { AdjustmentsSection } from '../adjustments/AdjustmentsSection';
 import { featureGroupsOf, featuresInGroup, SHEET_PARAM, SHEET_TABS } from './sheetPresenter';
+import { EditableOnly } from './SheetAccess';
 
-/** Die Merkmale aus Klasse, Volk und Hintergrund zum Aufklappen, filterbar nach Herkunft */
+/**
+ * Die Merkmale aus Klasse, Volk und Hintergrund zum Aufklappen, filterbar nach Herkunft. Was mitrechnet, trägt ein
+ * Zeichen; darunter stehen die eigenen Anpassungen für alles, was die App nicht rechnet.
+ */
 export function FeaturesTab(props: { readonly view: CharacterView; readonly group: CharacterFeatureGroup | null }) {
+  const t = useTranslations();
+  const { character } = props.view;
+  return (
+    <div className="space-y-5">
+      {props.view.features.length === 0 ? (
+        <p className="rounded-2xl border border-dashed p-6 text-muted-foreground">{t('characters.sheet.noFeatures')}</p>
+      ) : (
+        <FeatureList {...props} />
+      )}
+      <AdjustmentsSection characterId={character.id} adjustments={character.build.adjustments} />
+    </div>
+  );
+}
+
+function FeatureList(props: { readonly view: CharacterView; readonly group: CharacterFeatureGroup | null }) {
   const t = useTranslations();
   const { view, group } = props;
   const base = `/characters/${view.character.id}?${SHEET_PARAM.tab}=${SHEET_TABS.features}`;
   const features = featuresInGroup(view.features, group);
-  if (view.features.length === 0) {
-    return (
-      <p className="rounded-2xl border border-dashed p-6 text-muted-foreground">{t('characters.sheet.noFeatures')}</p>
-    );
-  }
   return (
     <div className="space-y-4">
       <nav aria-label={t('characters.sheet.featureFilter')} className="flex flex-wrap gap-2">
@@ -44,6 +60,15 @@ export function FeaturesTab(props: { readonly view: CharacterView; readonly grou
             <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
               <span>
                 <span className="font-semibold text-heading">{feature.name}</span>{' '}
+                {hasMechanics(feature) && (
+                  <Calculator
+                    role="img"
+                    aria-label={t('characters.sheet.calculated')}
+                    className="inline size-3.5 align-[-2px] text-buff-foreground"
+                  >
+                    <title>{t('characters.sheet.calculated')}</title>
+                  </Calculator>
+                )}{' '}
                 <span className="text-xs text-muted-foreground">· {featureSubtitle(feature, t)}</span>
               </span>
               {feature.level !== null && (
@@ -53,6 +78,9 @@ export function FeaturesTab(props: { readonly view: CharacterView; readonly grou
               )}
             </summary>
             <div className="space-y-2 px-4 pb-4">
+              {feature.choice !== null && (
+                <ChosenLine feature={feature} build={view.character.build} characterId={view.character.id} />
+              )}
               <Markdown className="prose-sm">{feature.description}</Markdown>
               <Link
                 href={compendiumHref({ kind: 'feature', slug: feature.slug, edition: feature.edition }) as Route}
@@ -65,5 +93,38 @@ export function FeaturesTab(props: { readonly view: CharacterView; readonly grou
         ))}
       </div>
     </div>
+  );
+}
+
+/** Was zu einem Merkmal mit Wahl gewählt ist; fehlt es, führt „Bearbeiten“ hin. */
+function ChosenLine(props: {
+  readonly feature: Feature;
+  readonly build: CharacterBuild;
+  readonly characterId: string;
+}) {
+  const t = useTranslations();
+  const picks = picksOf(props.build, props.feature.id);
+  const expertise = props.feature.choice?.source.kind === 'expertise';
+  if (picks.length === 0) {
+    return (
+      <p className="text-sm text-muted-foreground">
+        {t('characters.sheet.notChosen')}{' '}
+        <EditableOnly>
+          <Link
+            href={`/characters/${props.characterId}/edit` as Route}
+            className="text-buff-foreground hover:underline"
+          >
+            {t('characters.sheet.edit')}
+          </Link>
+        </EditableOnly>
+      </p>
+    );
+  }
+  const names = picks.map((pick) => (expertise ? t(`skills.${pick.id}`) : pick.name));
+  return (
+    <p className="text-sm">
+      <span className="text-muted-foreground">{t('characters.sheet.chosen')}: </span>
+      <span className="text-buff-foreground">{names.join(', ')}</span>
+    </p>
   );
 }

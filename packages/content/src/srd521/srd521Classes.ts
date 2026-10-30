@@ -2,6 +2,7 @@ import { type CharacterClass, type ClassDescription, contentId, type Feature, sl
 import { type CoreTrait, coreTraitsOf, FIRST_CORE_TRAIT } from '../classes/coreTraitsTable';
 import { parseClassTable } from '../classes/progressionTable';
 import { spellcastingFields } from '../classes/spellPreparation';
+import { featLevelsOf } from '../classes/featLevels';
 import { subclassLevelOf } from '../classes/subclassLevel';
 import { required } from '../structured/required';
 import { runInFields, withoutCrossReferences } from '../structured/runInFields';
@@ -46,6 +47,7 @@ function parseClass(
     startingEquipment: trait('equipment'),
     ...spellcastingFields(table, spec.key, ability),
     resources: SRD521_CLASS_RESOURCES[spec.key],
+    featLevels: featLevelsOf(table),
     table,
   };
 }

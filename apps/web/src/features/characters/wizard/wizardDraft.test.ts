@@ -8,9 +8,11 @@ import {
   withAbilityScoreMethod,
   withBackground,
   withClass,
+  withCustomClass,
   withEdition,
   withReassignedSpeciesIncreases,
   withSpecies,
+  withSubclass,
   type WizardDraft,
 } from './wizardDraft';
 
@@ -41,6 +43,57 @@ describe('withClass', () => {
     const draft = withClass(highElfWizard, { source: 'compendium', id: 'srd51:barbar', name: 'Barbar' });
 
     expect([draft.build.classes[0]?.level, draft.build.classSkills]).toEqual([1, []]);
+  });
+});
+
+describe('withCustomClass', () => {
+  it('Given eine eigene Klasse auf Stufe 3, When ihr Name geändert wird, Then bleibt die Stufe', () => {
+    const entry = {
+      name: 'Runenritter',
+      hitDie: 10,
+      savingThrows: [],
+      skillChoice: { count: 0, options: [] },
+    } as const;
+    const leveled = {
+      ...highElfWizard,
+      build: {
+        ...highElfWizard.build,
+        classes: [
+          {
+            characterClass: { source: 'custom', entry: { ...entry, spellcasting: null } },
+            level: 3,
+            subclass: null,
+            levelUps: [],
+          },
+        ],
+      },
+    } as const;
+
+    const draft = withCustomClass(leveled, { ...entry, name: 'Runenmeister', spellcasting: null });
+
+    expect([draft.build.classes[0]?.level, draft.build.classes[0]?.characterClass]).toEqual([
+      3,
+      { source: 'custom', entry: { ...entry, name: 'Runenmeister', spellcasting: null } },
+    ]);
+  });
+});
+
+describe('withSubclass', () => {
+  it('Given zwei Klassen, When für die zweite eine Unterklasse gewählt wird, Then bleibt die erste ohne', () => {
+    const fighter = {
+      characterClass: { source: 'compendium', id: 'srd51:kaempfer', name: 'Kämpfer' },
+      level: 3,
+      subclass: null,
+      levelUps: [],
+    } as const;
+    const twoClasses = {
+      ...highElfWizard,
+      build: { ...highElfWizard.build, classes: [...highElfWizard.build.classes, fighter] },
+    };
+
+    const draft = withSubclass(twoClasses, { index: 1, subclass: 'Champion' });
+
+    expect(draft.build.classes.map(({ subclass }) => subclass)).toEqual([null, 'Champion']);
   });
 });
 

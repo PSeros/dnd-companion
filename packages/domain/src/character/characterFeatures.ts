@@ -2,8 +2,8 @@ import { backgroundFeaturesOf, originFeatOf } from '../compendium/background';
 import { classFeaturesOf } from '../compendium/classDescription';
 import type { Feature } from '../compendium/feature';
 import { type Species, speciesTraitsOf } from '../compendium/species';
-import type { CharacterBuild, ClassLevels } from './characterBuild';
-import type { BuildCatalog } from './resolvedBuild';
+import type { BuildCatalog, CharacterBuild, ClassLevels } from './characterBuild';
+import { characterLevelOf } from './characterLevel';
 
 /** Woher ein Merkmal des Charakters stammt – zugleich die Filter im Bogen */
 export const CHARACTER_FEATURE_GROUPS = ['class', 'subclass', 'species', 'background', 'feat'] as const;
@@ -16,7 +16,8 @@ export interface CharacterFeature {
 
 /**
  * Die Merkmale aus dem Kompendium, die der Aufbau mit sich bringt: Klassen- und Unterklassenmerkmale bis zur
- * erreichten Stufe, Merkmale von Volk und Unterart, das Hintergrundmerkmal (2014) und das Herkunftstalent (2024).
+ * erreichten Stufe, Merkmale von Volk und Unterart (manche erst ab einer Charakterstufe), das Hintergrundmerkmal
+ * (2014), das Herkunftstalent (2024) und die Talente der Stufenaufstiege – jeweils mit dem, was dazu gewählt ist.
  * Eigene Einträge aus dem freien Modus haben (noch) keine Merkmale.
  */
 export function characterFeatures(
@@ -24,11 +25,39 @@ export function characterFeatures(
   catalog: BuildCatalog,
   features: readonly Feature[],
 ): CharacterFeature[] {
-  return [
+  const owned = [
     ...build.classes.flatMap((levels) => classFeatures(levels, catalog, features)),
     ...speciesFeatures(build, catalog, features),
     ...backgroundFeatures(build, catalog, features),
+    ...levelUpFeats(build, features),
   ];
+  return owned.flatMap((entry) => [entry, ...chosenFor(entry, { build, features })]);
+}
+
+/** Gewählte Optionen und Talente stehen direkt nach dem Merkmal, das die Wahl stellt (Kampfstil → Verteidigung). */
+function chosenFor(
+  { group, feature }: CharacterFeature,
+  context: { readonly build: CharacterBuild; readonly features: readonly Feature[] },
+): CharacterFeature[] {
+  if (feature.choice === null || feature.choice.source.kind === 'expertise') {
+    return [];
+  }
+  const picks = context.build.featureChoices.find((selection) => selection.featureId === feature.id)?.picks ?? [];
+  return grouped(
+    group,
+    picks.flatMap((pick) => context.features.filter((candidate) => candidate.id === pick.id)),
+  );
+}
+
+/** Talente aus Stufenaufstiegen; die Attributswerterhöhung steht schon bei den Klassenmerkmalen. */
+function levelUpFeats(build: CharacterBuild, features: readonly Feature[]): CharacterFeature[] {
+  const ids = build.classes.flatMap(({ levelUps }) =>
+    levelUps.flatMap(({ feat }) => (feat?.kind === 'feat' ? [feat.id] : [])),
+  );
+  return grouped(
+    'feat',
+    ids.flatMap((id) => features.filter((feature) => feature.id === id)),
+  );
 }
 
 function classFeatures(levels: ClassLevels, catalog: BuildCatalog, features: readonly Feature[]): CharacterFeature[] {
@@ -64,9 +93,10 @@ function speciesFeatures(
   const { species, subspecies } = build;
   const ids = [species?.source === 'compendium' ? species.id : null, subspecies?.id ?? null];
   const entries = ids.flatMap((id) => catalog.species.filter((entry: Species) => entry.id === id));
+  const level = characterLevelOf(build);
   return grouped(
     'species',
-    entries.flatMap((entry) => speciesTraitsOf(features, entry)),
+    entries.flatMap((entry) => speciesTraitsOf(features, entry)).filter((trait) => (trait.level ?? 0) <= level),
   );
 }
 

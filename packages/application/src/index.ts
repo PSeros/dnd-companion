@@ -3,6 +3,7 @@ export { type BuildOptions, ListBuildOptions } from './characters/buildOptions';
 export { GetCharacterPortrait, RemoveCharacterPortrait, SetCharacterPortrait } from './characters/characterPortraits';
 export { AssignCharacterToCampaign, UnassignCharacter } from './characters/characterCampaign';
 export { type CharacterProfileView, GetCharacterProfile, UpdateCharacterProfile } from './characters/characterProfile';
+export { type AdjustmentChange, ChangeAdjustments } from './characters/changeAdjustments';
 export { ChangeCharacterState } from './characters/changeCharacterState';
 export { ChangeInventory } from './characters/changeInventory';
 export { ChangeSpells } from './characters/changeSpells';
@@ -13,9 +14,13 @@ export type { EquippedSheet, InventoryEntryView, InventoryView } from './charact
 export { type CharacterView, GetCharacter } from './characters/getCharacter';
 export type { InventoryChange } from './characters/inventoryChange';
 export { type CharacterSummary, ListMyCharacters } from './characters/listMyCharacters';
+export { LevelUpCharacter, type LevelUpCharacterInput, type LevelUpSpells } from './characters/levelUpCharacter';
+export { GetLevelUpOptions, type LevelUpOptions } from './characters/levelUpOptions';
 export { RollAbilityScores } from './characters/rollAbilityScores';
+export { RollHitPoints } from './characters/rollHitPoints';
 export type { SpellChange } from './characters/spellChange';
 export type { StateChange } from './characters/stateChange';
+export { UpdateCharacter, type UpdateCharacterInput } from './characters/updateCharacter';
 export { UpdateCharacterNotes } from './characters/updateCharacterNotes';
 export { CreateCampaign, type CreateCampaignInput } from './campaigns/createCampaign';
 export { GetCampaignOverview, type CampaignMemberView, type CampaignOverview } from './campaigns/getCampaignOverview';
@@ -43,6 +48,7 @@ export {
   ConcurrentModificationError,
   HomebrewNotFoundError,
   InvalidCharacterBuildError,
+  InvalidLevelUpError,
   InviteNotFoundError,
   UnreadableImageError,
 } from './errors';

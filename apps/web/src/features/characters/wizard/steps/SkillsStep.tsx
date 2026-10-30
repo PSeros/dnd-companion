@@ -2,6 +2,7 @@ import { type ResolvedBuild, type Skill, SKILLS } from '@dnd/domain';
 import { useTranslations } from 'next-intl';
 import { abilitiesText } from '../../../compendium/presenters/characterOptionLabels';
 import { withClassSkills, withExtraSkills } from '../wizardDraft';
+import { FeatureChoices } from './ClassStep';
 import { ToggleChip } from './ToggleChip';
 import type { StepProps } from './stepProps';
 
@@ -54,6 +55,7 @@ export function SkillsStep({ draft, resolved, onChange }: StepProps) {
           ))}
         </SkillGroup>
       )}
+      <FeatureChoices draft={draft} resolved={resolved} onChange={onChange} expertise />
       <details className="rounded-xl border bg-card p-4" open={extraSkills.length > 0}>
         <summary className="cursor-pointer font-medium">{t('characters.wizard.extraSkills')}</summary>
         <p className="mt-2 text-sm text-muted-foreground">{t('characters.wizard.extraSkillsHint')}</p>

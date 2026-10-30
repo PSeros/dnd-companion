@@ -1,4 +1,4 @@
-import { type Character, type CharacterId, choiceName, type Edition, type UserId } from '@dnd/domain';
+import { type Character, type CharacterId, characterLevelOf, choiceName, type Edition, type UserId } from '@dnd/domain';
 import type { UnitOfWork } from '../ports/unitOfWork';
 
 export interface CharacterSummary {
@@ -33,7 +33,7 @@ export function summaryOf(character: Character): CharacterSummary {
     edition: character.edition,
     species: build.subspecies?.name ?? (build.species === null ? null : choiceName(build.species)),
     classes,
-    level: classes.reduce((sum, levels) => sum + levels.level, 0),
+    level: characterLevelOf(build),
     portraitVersion: character.portraitUpdatedAt === null ? null : String(character.portraitUpdatedAt.getTime()),
     updatedAt: character.updatedAt,
   };

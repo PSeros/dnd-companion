@@ -17,6 +17,9 @@ function aFeature(changes: Partial<Feature>): Feature {
     featCategory: 'origin',
     prerequisite: null,
     description: '',
+    choice: null,
+    effects: [],
+    uses: null,
     ...changes,
   };
 }

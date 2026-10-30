@@ -124,6 +124,27 @@ export function withState(character: Character, state: CharacterState, now: Date
   return { ...character, state, updatedAt: now };
 }
 
+/** Ein geänderter Aufbau (Bearbeiten, Stufenaufstieg): Die aktuellen TP wandern mit dem Maximum mit. */
+export function withBuild(
+  character: Character,
+  change: {
+    readonly name: string;
+    readonly build: CharacterBuild;
+    readonly hitPointMaximum: { readonly before: number; readonly after: number };
+  },
+  now: Date,
+): Character {
+  const { before, after } = change.hitPointMaximum;
+  const hitPoints = Math.min(after, Math.max(0, character.state.hitPoints + after - before));
+  return {
+    ...character,
+    name: characterName(change.name),
+    build: change.build,
+    state: { ...character.state, hitPoints },
+    updatedAt: now,
+  };
+}
+
 export function withPortrait(character: Character, now: Date): Character {
   return { ...character, portraitUpdatedAt: now, updatedAt: now };
 }

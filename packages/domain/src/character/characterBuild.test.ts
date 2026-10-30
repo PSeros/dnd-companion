@@ -7,7 +7,8 @@ import { computeSheet } from '../sheet/computeSheet';
 import { buildProblems } from './buildValidation';
 import { type CharacterBuild, EMPTY_BUILD } from './characterBuild';
 import { freshCharacterState } from './characterState';
-import { type BuildCatalog, finalAbilityScores, resolveBuild, sheetInputOf } from './resolvedBuild';
+import { finalAbilityScores, resolveBuild, sheetInputOf } from './resolvedBuild';
+import type { BuildCatalog } from './characterBuild';
 
 /** Ein kleiner Katalog für die Tests des Charakterbaus (Werte wie im SRD 5.1) */
 const WIZARD: ClassDescription = {
@@ -33,6 +34,7 @@ const WIZARD: ClassDescription = {
   },
   resources: [],
   subclassLevel: 2,
+  featLevels: [],
   table: { columns: [], rows: [] },
 };
 
@@ -92,6 +94,7 @@ const CATALOG: BuildCatalog = {
   classes: [WIZARD],
   species: [ELF, HIGH_ELF, HALF_ELF],
   backgrounds: [ACOLYTE, SAGE_2024],
+  features: [],
 };
 
 /** Hochelf-Magier mit Tempeldiener-Hintergrund und der Standardreihe – ein gültiger Aufbau */
@@ -99,7 +102,14 @@ const HIGH_ELF_WIZARD: CharacterBuild = {
   ...EMPTY_BUILD,
   species: { source: 'compendium', id: ELF.id, name: ELF.name },
   subspecies: { id: HIGH_ELF.id, name: HIGH_ELF.name },
-  classes: [{ characterClass: { source: 'compendium', id: WIZARD.id, name: WIZARD.name }, level: 1, subclass: null }],
+  classes: [
+    {
+      characterClass: { source: 'compendium', id: WIZARD.id, name: WIZARD.name },
+      level: 1,
+      subclass: null,
+      levelUps: [],
+    },
+  ],
   background: { source: 'compendium', id: ACOLYTE.id, name: ACOLYTE.name },
   abilityScoreMethod: 'standardArray',
   baseAbilityScores: { strength: 8, dexterity: 14, constitution: 13, intelligence: 15, wisdom: 12, charisma: 10 },
@@ -171,7 +181,9 @@ describe('buildProblems', () => {
 
   it('Given eine eigene Klasse ohne Namen, When geprüft wird, Then gilt sie als nicht gewählt', () => {
     const unnamed = { ...WIZARD, name: ' ' };
-    const classes = [{ characterClass: { source: 'custom', entry: unnamed }, level: 1, subclass: null }] as const;
+    const classes = [
+      { characterClass: { source: 'custom', entry: unnamed }, level: 1, subclass: null, levelUps: [] },
+    ] as const;
 
     expect(buildProblems(resolve({ classes }))).toEqual(['classMissing']);
   });

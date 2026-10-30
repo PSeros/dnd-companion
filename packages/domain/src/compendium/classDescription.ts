@@ -40,6 +40,18 @@ export type SpellCount =
   /** 2014: Stufe (beim Paladin die halbe) plus Attributsmodifikator, mindestens 1 */
   | { readonly kind: 'levelPlusModifier'; readonly divisor: number };
 
+/**
+ * Was eine Klassenstufe an Talent bringt: die Attributswerterhöhung (die selbst ein Talent ist oder ein anderes
+ * ersetzt) oder 2024 auf Stufe 19 die epische Gabe.
+ */
+export const FEAT_GRANTS = ['abilityScoreImprovement', 'epicBoon'] as const;
+export type FeatGrant = (typeof FEAT_GRANTS)[number];
+
+export interface FeatLevel {
+  readonly level: number;
+  readonly grant: FeatGrant;
+}
+
 export interface SpellPreparation {
   readonly mode: SpellPreparationMode;
   readonly spells: SpellCount;
@@ -77,6 +89,8 @@ export interface ClassDescription {
   readonly resources: readonly ClassResource[];
   /** Stufe, auf der die Unterklasse hinzukommt (2014: Kleriker 1, Druide 2 …; 2024 immer 3) */
   readonly subclassLevel: number;
+  /** Klassenstufen, die ein Talent bringen (aus der Merkmalspalte der Klassentabelle) */
+  readonly featLevels: readonly FeatLevel[];
   readonly table: ClassTable;
 }
 

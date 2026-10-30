@@ -1,4 +1,4 @@
-import type { BuildProblem } from '@dnd/domain';
+import type { BuildProblem, LevelUpProblem } from '@dnd/domain';
 
 /** Ein anderer Schreibvorgang war schneller (optimistisches Locking) – erneut laden und wiederholen. */
 export class ConcurrentModificationError extends Error {
@@ -51,6 +51,14 @@ export class InvalidCharacterBuildError extends Error {
   constructor(readonly problems: readonly BuildProblem[]) {
     super(`Charakteraufbau unvollständig: ${problems.join(', ')}`);
     this.name = 'InvalidCharacterBuildError';
+  }
+}
+
+/** Der Stufenaufstieg passt nicht zu den Regeln oder lässt eine Entscheidung offen; `problems` nennt, was. */
+export class InvalidLevelUpError extends Error {
+  constructor(readonly problems: readonly LevelUpProblem[]) {
+    super(`Stufenaufstieg ungültig: ${problems.join(', ')}`);
+    this.name = 'InvalidLevelUpError';
   }
 }
 

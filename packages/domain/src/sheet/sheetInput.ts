@@ -1,6 +1,8 @@
 import type { Ability, AbilityScores } from '../abilities/abilityScore';
 import type { ArmorClassFormula } from '../armor/armorClassFormula';
+import type { WornArmor } from '../armor/wornArmor';
 import type { HitDie } from '../character/hitDice';
+import type { ArmorCondition, WeaponCondition } from '../compendium/feature';
 import type { EffectChange, NumericStat } from '../effects/effectChange';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import type { Skill } from '../proficiency/skill';
@@ -22,6 +24,16 @@ export interface CharacterClassLevel {
 export interface SheetFeature {
   readonly name: string;
   readonly changes: readonly EffectChange[];
+  /** Nur mit passender Rüstung (Verteidigung, Ungerüstete Verteidigung); fehlt = immer */
+  readonly when?: ArmorCondition;
+}
+
+/** Bonus auf Angriff und Schaden mit passenden Waffen (Bogenschießen, Duellieren) */
+export interface WeaponEffect {
+  readonly name: string;
+  readonly attack: number;
+  readonly damage: number;
+  readonly when: WeaponCondition;
 }
 
 /** Eine feste Anzahl oder ein Attributsmodifikator plus Bonus – der steht erst mit dem fertigen Bogen fest. */
@@ -50,7 +62,10 @@ export interface SheetInput {
   readonly hitPointBase: number;
   /** Mögliche Rüstungsklassen aus Rüstung und Merkmalen; leer = ungerüstet */
   readonly armorClassFormulas: readonly ArmorClassFormula[];
+  /** Was getragen wird; davon hängen Wirkungen wie Verteidigung ab */
+  readonly armor: WornArmor;
   readonly features: readonly SheetFeature[];
+  readonly weaponEffects: readonly WeaponEffect[];
   readonly resources: readonly FeatureResource[];
   /** Manuell gesetzte Werte haben das letzte Wort (z. B. für Homebrew). */
   readonly overrides: Readonly<Partial<Record<NumericStat, number>>>;

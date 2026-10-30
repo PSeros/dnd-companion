@@ -13,5 +13,5 @@ export default async function NewCharacterPage() {
     listBuildOptions.execute({ viewerId: user.id, edition: '2014' }),
     listBuildOptions.execute({ viewerId: user.id, edition: '2024' }),
   ]);
-  return <CharacterWizard options={{ 2014: forWizard(options2014), 2024: forWizard(options2024) }} />;
+  return <CharacterWizard options={{ 2014: forWizard(options2014), 2024: forWizard(options2024) }} editing={null} />;
 }

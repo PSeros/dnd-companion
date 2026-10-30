@@ -1,5 +1,9 @@
 import {
   ABILITIES,
+  D20_TESTS,
+  MAX_ADJUSTMENTS,
+  MAX_ADJUSTMENT_NAME_LENGTH,
+  NUMERIC_STATS,
   ABILITY_SCORE_METHODS,
   type CharacterBuild,
   CREATURE_SIZES,
@@ -20,9 +24,12 @@ const MAX_SPEED = 60;
 const MAX_SCORE = 30;
 const MAX_INCREASE = 3;
 
-const name = z.string().trim().min(1).max(MAX_NAME_LENGTH);
+export const nameSchema = z.string().trim().min(1).max(MAX_NAME_LENGTH);
+const name = nameSchema;
 const ability = z.enum(ABILITIES);
+export const skillsSchema = z.array(z.enum(SKILLS)).max(SKILLS.length);
 const skill = z.enum(SKILLS);
+export const compendiumIdSchema = z.string().min(1).max(MAX_ID_LENGTH);
 const increases = z.partialRecord(ability, z.int().min(0).max(MAX_INCREASE));
 
 const compendiumChoice = z.strictObject({
@@ -64,6 +71,56 @@ const customBackground = z.strictObject({
   feat: z.string().trim().min(1).max(MAX_TEXT_LENGTH).nullable(),
 });
 
+/** Die Attributswerterhöhung (ein oder zwei Attribute) oder ein Talent mit höchstens einem Attribut */
+export const levelFeatSchema = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('abilityScoreImprovement'), abilities: z.array(ability).min(1).max(2) }),
+  z.strictObject({ kind: z.literal('feat'), id: compendiumIdSchema, name, ability: ability.nullable() }),
+]);
+
+export const hitPointRollSchema = z
+  .int()
+  .min(1)
+  .max(Math.max(...HIT_DICE))
+  .nullable();
+
+const classLevelUp = z.strictObject({
+  level: z.int().min(1).max(MAX_CHARACTER_LEVEL),
+  hitPointRoll: hitPointRollSchema,
+  feat: levelFeatSchema.nullable(),
+  skills: skillsSchema,
+});
+
+const MAX_PICKS = 30;
+const MAX_FEATURE_CHOICES = 60;
+const MAX_ADJUSTMENT = 30;
+
+/** Was zu Merkmalen gewählt ist; ob es zu den Regeln passt, prüft der Use Case. */
+export const featureSelectionsSchema = z
+  .array(
+    z.strictObject({
+      featureId: compendiumIdSchema,
+      picks: z.array(z.strictObject({ id: compendiumIdSchema, name })).max(MAX_PICKS),
+    }),
+  )
+  .max(MAX_FEATURE_CHOICES);
+
+/** Eigene Anpassungen: ein fester Bonus auf einen Wert oder auf W20-Würfe */
+export const adjustmentChangeSchema = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal('stat'),
+    stat: z.enum(NUMERIC_STATS),
+    operation: z.literal('add'),
+    value: z.int().min(-MAX_ADJUSTMENT).max(MAX_ADJUSTMENT),
+  }),
+  z.strictObject({
+    kind: z.literal('d20Bonus'),
+    scope: z.strictObject({ test: z.enum(D20_TESTS).optional(), ability: ability.optional(), skill: skill.optional() }),
+    amount: z.int().min(-MAX_ADJUSTMENT).max(MAX_ADJUSTMENT),
+  }),
+]);
+
+export const adjustmentNameSchema = z.string().trim().min(1).max(MAX_ADJUSTMENT_NAME_LENGTH);
+
 const buildSchema = z.strictObject({
   species: choiceOf(customSpecies).nullable(),
   subspecies: z.strictObject({ id: z.string().min(1).max(MAX_ID_LENGTH), name }).nullable(),
@@ -73,6 +130,7 @@ const buildSchema = z.strictObject({
         characterClass: choiceOf(customClass),
         level: z.int().min(1).max(MAX_CHARACTER_LEVEL),
         subclass: name.nullable(),
+        levelUps: z.array(classLevelUp).max(MAX_CHARACTER_LEVEL),
       }),
     )
     .max(MAX_CHARACTER_LEVEL),
@@ -84,6 +142,16 @@ const buildSchema = z.strictObject({
   backgroundIncreases: increases,
   classSkills: z.array(skill).max(SKILLS.length),
   extraSkills: z.array(skill).max(SKILLS.length),
+  featureChoices: featureSelectionsSchema,
+  adjustments: z
+    .array(
+      z.strictObject({
+        id: z.string().min(1).max(MAX_ID_LENGTH),
+        name: adjustmentNameSchema,
+        change: adjustmentChangeSchema,
+      }),
+    )
+    .max(MAX_ADJUSTMENTS),
 });
 
 const characterInputSchema = z.strictObject({

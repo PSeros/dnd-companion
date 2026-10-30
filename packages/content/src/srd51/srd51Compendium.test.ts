@@ -98,6 +98,22 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
     expect(classFeatures.filter((feature) => feature.level === null).map((feature) => feature.name)).toEqual([]);
   });
 
+  it('teilt die Kampfstile in eigene Optionen, aus denen jede Klasse ihre Liste wählt', () => {
+    const paladin = compendium.features.find((feature) => feature.origin === 'Paladin' && feature.name === 'Kampfstil');
+
+    expect([
+      compendium.features.filter((feature) => feature.origin === 'Kampfstil').map((feature) => feature.name),
+      paladin?.choice?.source,
+    ]).toEqual([
+      ['Bogenschießen', 'Duellieren', 'Kampf mit großen Waffen', 'Leibwache', 'Verteidigung', 'Zwei-Waffen-Kampf'],
+      {
+        kind: 'options',
+        origin: 'Kampfstil',
+        names: ['Duellieren', 'Kampf mit großen Waffen', 'Leibwache', 'Verteidigung'],
+      },
+    ]);
+  });
+
   it('enthält alle 15 Zustände', () => {
     expect(compendium.conditions.map((condition) => condition.key).sort()).toEqual([...CONDITION_KEYS].sort());
   });

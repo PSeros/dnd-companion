@@ -52,6 +52,7 @@ test.describe('Charaktere', () => {
     await page.getByLabel('Name des Volkes').fill('Fee');
     await next(page, 'Klasse');
     await page.getByRole('button', { name: /^Kämpfer/ }).click();
+    await page.getByRole('checkbox', { name: 'Verteidigung' }).click();
     await next(page, 'Hintergrund');
     await page.getByRole('button', { name: /^Soldat/ }).click();
     await page.getByRole('button', { name: 'dreimal +1' }).click();

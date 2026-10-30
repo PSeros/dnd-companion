@@ -1,13 +1,62 @@
-import type { ClassDescription } from '@dnd/domain';
+import {
+  canTakeBackLevel,
+  choiceDemands,
+  type ClassDescription,
+  characterLevelOf,
+  choiceName,
+  type ResolvedBuild,
+} from '@dnd/domain';
+import { Undo2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useId } from 'react';
+import { Button } from '@/components/ui/button';
 import { ProgressionBadge } from '../../../compendium/components/ProgressionBadge';
 import { abilitiesText, skillChoiceText } from '../../../compendium/presenters/characterOptionLabels';
 import { ChoiceCard, ChoiceGrid } from '../ChoiceCard';
 import { CustomClassForm, NEW_CUSTOM_CLASS } from '../custom/CustomClassForm';
-import { withClass, withSubclass } from '../wizardDraft';
+import { FeatureChoiceList } from '../../choices/FeatureChoiceList';
+import {
+  withClass,
+  withCustomClass,
+  withFeatureSelection,
+  withLevelTakenBack,
+  withSubclass,
+  type WizardDraft,
+} from '../wizardDraft';
 import type { StepProps } from './stepProps';
 
-export function ClassStep({ draft, options, onChange }: StepProps) {
+/**
+ * Auf Stufe 1 wird die Klasse gewählt; ein aufgestiegener Charakter (Bearbeiten) zeigt seine Klassen mit Stufen.
+ * Darunter stehen die Wahlen der Merkmale (Kampfstil, Anrufungen …); Expertise kommt bei den Übungen.
+ */
+export function ClassStep(props: StepProps) {
+  return (
+    <div className="space-y-8">
+      {characterLevelOf(props.draft.build) > 1 ? <ClassLevelsEditor {...props} /> : <ClassChoice {...props} />}
+      <FeatureChoices {...props} expertise={false} />
+    </div>
+  );
+}
+
+/** Die Wahlen der Merkmale, entweder nur Expertise oder alles außer ihr */
+export function FeatureChoices(props: {
+  readonly draft: WizardDraft;
+  readonly resolved: ResolvedBuild;
+  readonly onChange: (draft: WizardDraft) => void;
+  readonly expertise: boolean;
+}) {
+  const demands = choiceDemands(props.resolved).filter(
+    (demand) => (demand.choice.source.kind === 'expertise') === props.expertise,
+  );
+  return (
+    <FeatureChoiceList
+      demands={demands}
+      onChange={(selection) => props.onChange(withFeatureSelection(props.draft, selection))}
+    />
+  );
+}
+
+function ClassChoice({ draft, options, onChange }: StepProps) {
   const t = useTranslations();
   const chosen = draft.build.classes[0];
   const choice = chosen?.characterClass;
@@ -42,18 +91,16 @@ export function ClassStep({ draft, options, onChange }: StepProps) {
         </ChoiceCard>
       </ChoiceGrid>
       {choice?.source === 'custom' && (
-        <CustomClassForm
-          entry={choice.entry}
-          onChange={(entry) => onChange(withClass(draft, { source: 'custom', entry }))}
-        />
+        <CustomClassForm entry={choice.entry} onChange={(entry) => onChange(withCustomClass(draft, entry))} />
       )}
       {selectedEntry !== undefined && (
         <>
           <SubclassChoice
             entry={selectedEntry}
             subclasses={options.subclasses[selectedEntry.id] ?? []}
+            level={1}
             subclass={chosen?.subclass ?? null}
-            onSubclass={(subclass) => onChange(withSubclass(draft, subclass))}
+            onSubclass={(subclass) => onChange(withSubclass(draft, { index: 0, subclass }))}
           />
           <ClassFacts entry={selectedEntry} />
         </>
@@ -62,25 +109,70 @@ export function ClassStep({ draft, options, onChange }: StepProps) {
   );
 }
 
+/** Die Klassen eines aufgestiegenen Charakters: Unterklasse ändern oder die höchste Stufe zurücknehmen */
+function ClassLevelsEditor({ draft, options, resolved, onChange }: StepProps) {
+  const t = useTranslations('characters.wizard');
+  return (
+    <ul aria-label={t('classLevels')} className="space-y-4">
+      {draft.build.classes.map((levels, index) => {
+        const { characterClass } = levels;
+        const entry = options.catalog.classes.find(
+          (candidate) => characterClass.source === 'compendium' && candidate.id === characterClass.id,
+        );
+        const name = choiceName(characterClass);
+        return (
+          <li key={`${name}-${index}`} className="space-y-4 rounded-xl border bg-card p-5">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <h2 className="text-lg font-semibold">{t('classLevel', { name, level: levels.level })}</h2>
+              {canTakeBackLevel(draft.build, index) && (
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={() => onChange(withLevelTakenBack(draft, resolved, index))}
+                >
+                  <Undo2 aria-hidden />
+                  {t('takeBackLevel')}
+                </Button>
+              )}
+            </div>
+            {entry !== undefined && (
+              <SubclassChoice
+                entry={entry}
+                subclasses={options.subclasses[entry.id] ?? []}
+                level={levels.level}
+                subclass={levels.subclass}
+                onSubclass={(subclass) => onChange(withSubclass(draft, { index, subclass }))}
+              />
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 /**
- * Beginnt die Unterklasse auf Stufe 1 (2014: Kleriker, Zauberer, Hexenmeister), wird sie hier gewählt – ein zweiter
- * Klick hebt die Wahl auf. Sonst sagt der Abschnitt, ab wann sie kommt und welche es gibt.
+ * Ist die Unterklasse fällig (2014 bei Kleriker, Zauberer, Hexenmeister schon auf Stufe 1), wird sie hier gewählt –
+ * ein zweiter Klick hebt die Wahl auf. Sonst sagt der Abschnitt, ab wann sie kommt und welche es gibt.
  */
 function SubclassChoice(props: {
   readonly entry: ClassDescription;
   readonly subclasses: readonly string[];
+  readonly level: number;
   readonly subclass: string | null;
   readonly onSubclass: (subclass: string | null) => void;
 }) {
   const t = useTranslations('characters.wizard');
+  const headingId = useId();
   const { entry, subclasses } = props;
   const options = subclasses.length === 0 ? '' : t('subclassOptions', { options: subclasses.join(', ') });
   return (
-    <section aria-labelledby="subclass-heading" className="space-y-3">
-      <h2 id="subclass-heading" className="text-lg font-semibold">
+    <section aria-labelledby={headingId} className="space-y-3">
+      <h2 id={headingId} className="text-lg font-semibold">
         {t('subclass')}
       </h2>
-      {entry.subclassLevel === 1 && subclasses.length > 0 ? (
+      {entry.subclassLevel <= props.level && subclasses.length > 0 ? (
         <ChoiceGrid label={t('subclass')}>
           {subclasses.map((name) => (
             <ChoiceCard

@@ -41,6 +41,9 @@ export function aFeature(overrides: Partial<Feature> & Pick<Feature, 'name'>): F
     level: 1,
     featCategory: null,
     prerequisite: null,
+    choice: null,
+    effects: [],
+    uses: null,
     description: 'Beschreibung.',
     ...overrides,
   };
@@ -67,6 +70,7 @@ export function aClass(
     spellPreparation: null,
     resources: [],
     subclassLevel: 3,
+    featLevels: [],
     table: { columns: [], rows: [] },
     ...overrides,
   };

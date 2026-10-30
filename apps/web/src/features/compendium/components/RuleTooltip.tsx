@@ -48,6 +48,8 @@ export function RuleTooltip(props: {
   readonly edition: Edition;
   readonly href: string;
   readonly className?: string;
+  /** Für Seiten mit ungespeicherter Auswahl (Stufenaufstieg): der Link öffnet einen neuen Tab. */
+  readonly newTab?: boolean;
   readonly children: ReactNode;
 }) {
   const [model, setModel] = useState<RuleTooltipModel | null>(null);
@@ -60,7 +62,11 @@ export function RuleTooltip(props: {
   return (
     <HoverCard openDelay={250} closeDelay={120} onOpenChange={open}>
       <HoverCardTrigger asChild>
-        <Link href={props.href as Route} className={props.className}>
+        <Link
+          href={props.href as Route}
+          className={props.className}
+          {...(props.newTab === true ? { target: '_blank', rel: 'noopener' } : {})}
+        >
           {props.children}
         </Link>
       </HoverCardTrigger>

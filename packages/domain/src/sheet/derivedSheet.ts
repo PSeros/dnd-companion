@@ -7,6 +7,7 @@ import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import type { Skill } from '../proficiency/skill';
 import type { ResourcePool } from '../rest/resourcePool';
 import type { D20Adjustment } from './d20Adjustment';
+import type { WeaponEffect } from './sheetInput';
 
 export interface AbilityValue {
   readonly score: number;
@@ -56,6 +57,8 @@ export interface DerivedSheet {
   readonly spellcasting: readonly SpellcastingValue[];
   /** Zauberplätze, Paktplätze und Merkmal-Ressourcen */
   readonly resources: readonly ResourceValue[];
+  /** Für die Waffenangriffe im Inventar */
+  readonly weaponEffects: readonly WeaponEffect[];
   readonly defenses: DamageDefenses;
   readonly conditions: readonly EffectCondition[];
   readonly exhaustion: number;

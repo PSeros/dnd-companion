@@ -16,6 +16,9 @@ function aFeature(changes: Partial<Feature>): Feature {
     level: 1,
     featCategory: null,
     prerequisite: null,
+    choice: null,
+    effects: [],
+    uses: null,
     description: '',
     ...changes,
   };

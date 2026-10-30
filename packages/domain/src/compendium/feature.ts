@@ -1,4 +1,7 @@
+import type { Ability } from '../abilities/abilityScore';
 import type { Edition } from '../campaign/edition';
+import type { EffectChange } from '../effects/effectChange';
+import type { RechargeTrigger } from '../rest/resourcePool';
 import type { CharacterClass } from './characterClass';
 import type { ContentSource } from './contentSource';
 import { slugify } from './slug';
@@ -33,9 +36,99 @@ export interface Feature {
   readonly prerequisite: string | null;
   /** Markdown */
   readonly description: string;
+  /** Was das Merkmal zur Wahl stellt („Wähle einen Kampfstil“); null = nichts */
+  readonly choice: FeatureChoice | null;
+  /** Was es am Bogen ändert; leer = es wirkt nur als Text */
+  readonly effects: readonly FeatureEffect[];
+  /** Begrenzte Anwendungen; null = keine */
+  readonly uses: FeatureUses | null;
+}
+
+/** Wie viele Optionen ein Merkmal auf einer Stufe zulässt */
+export type ChoiceCount =
+  | { readonly kind: 'fixed'; readonly count: number }
+  /** Spalte der Klassentabelle („Bekannte Anrufungen“) */
+  | { readonly kind: 'column'; readonly column: string }
+  /** [ab Stufe, Anzahl], aufsteigend */
+  | { readonly kind: 'steps'; readonly steps: readonly (readonly [number, number])[] };
+
+/** Woraus gewählt wird */
+export type ChoiceSource =
+  /** Merkmale mit dieser Herkunft („Kampfstil“, „Schauerliche Anrufung“); `names` schränkt auf einige ein */
+  | { readonly kind: 'options'; readonly origin: string; readonly names: readonly string[] | null }
+  /** Talente einer Kategorie (2024: Kampfstil-Talente) */
+  | { readonly kind: 'feats'; readonly category: FeatCategory }
+  /** Geübte Fertigkeiten, die Expertise bekommen */
+  | { readonly kind: 'expertise' };
+
+export interface FeatureChoice {
+  readonly source: ChoiceSource;
+  readonly count: ChoiceCount;
+  /** Mit jedem Stufenaufstieg darf eine Wahl gegen eine andere getauscht werden (Anrufungen). */
+  readonly swappable: boolean;
+}
+
+/** Wovon eine Wirkung auf den Bogen abhängt: von der angelegten Rüstung */
+export const ARMOR_CONDITIONS = ['wearingArmor', 'noArmor', 'noArmorNoShield', 'noHeavyArmor'] as const;
+export type ArmorCondition = (typeof ARMOR_CONDITIONS)[number];
+
+/** Für welche Waffenangriffe eine Wirkung gilt (Bogenschießen, Duellieren) */
+export const WEAPON_CONDITIONS = ['rangedWeapon', 'meleeWeapon', 'oneHandedMeleeWeapon'] as const;
+export type WeaponCondition = (typeof WEAPON_CONDITIONS)[number];
+
+/** Werte, die mit der Stufe oder dem Übungsbonus wachsen (Zwergische Zähigkeit: +1 TP je Stufe) */
+export const EFFECT_SCALINGS = ['classLevel', 'characterLevel', 'proficiencyBonus'] as const;
+export type EffectScaling = (typeof EFFECT_SCALINGS)[number];
+
+export type FeatureEffect =
+  /** Eine Änderung am Bogen, auf Wunsch nur mit passender Rüstung und mit der Stufe wachsend */
+  | {
+      readonly target: 'sheet';
+      readonly change: EffectChange;
+      readonly when: ArmorCondition | null;
+      readonly per: EffectScaling | null;
+    }
+  /** Ein Bonus auf Angriff und Schaden mit passenden Waffen */
+  | { readonly target: 'weapon'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition };
+
+/** Anwendungen: feste Zahl, so viele wie der Übungsbonus oder ein Attributsmodifikator plus Bonus */
+export type FeatureUsesCount =
+  | { readonly kind: 'fixed'; readonly count: number }
+  | { readonly kind: 'proficiencyBonus' }
+  | { readonly kind: 'abilityModifier'; readonly ability: Ability; readonly bonus: number; readonly minimum: number };
+
+export interface FeatureUses {
+  readonly count: FeatureUsesCount;
+  readonly recharge: RechargeTrigger;
+}
+
+/** Ein Merkmal ohne Mechanik: keine Wahl, keine Wirkung, keine Anwendungen */
+export const NO_MECHANICS = { choice: null, effects: [], uses: null } as const satisfies Pick<
+  Feature,
+  'choice' | 'effects' | 'uses'
+>;
+
+/** Hat das Merkmal etwas, das die App rechnet oder abfragt? */
+export function hasMechanics(feature: Pick<Feature, 'choice' | 'effects' | 'uses'>): boolean {
+  return feature.choice !== null || feature.effects.length > 0 || feature.uses !== null;
 }
 
 /** Talente heißen eindeutig; alle anderen Merkmale werden über ihre Herkunft eindeutig („zwerg-dunkelsicht“). */
 export function featureSlug(feature: Pick<Feature, 'kind' | 'origin' | 'name'>): string {
   return slugify(feature.kind === 'feat' ? feature.name : `${feature.origin} ${feature.name}`);
+}
+
+/**
+ * Ersetzt ein Paket nur den Text eines SRD-Merkmals gleicher Kennung, behält es dessen Wahl, Wirkung und Anwendungen –
+ * solange das Paket keine eigene Mechanik angibt.
+ */
+export function keepingMechanics(base: readonly Feature[], combined: readonly Feature[]): Feature[] {
+  const keyOf = (feature: Feature) => `${feature.edition}:${feature.slug}`;
+  const originals = new Map(base.filter(hasMechanics).map((feature) => [keyOf(feature), feature]));
+  return combined.map((feature) => {
+    const original = originals.get(keyOf(feature));
+    return original === undefined || hasMechanics(feature)
+      ? feature
+      : { ...feature, choice: original.choice, effects: original.effects, uses: original.uses };
+  });
 }

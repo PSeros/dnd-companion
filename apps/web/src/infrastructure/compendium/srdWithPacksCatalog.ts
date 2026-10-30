@@ -8,6 +8,7 @@ import {
   type Feature,
   type Item,
   normalizeSearchText,
+  keepingMechanics,
   overlayEntries,
   type Species,
   type Spell,
@@ -67,7 +68,7 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
 
   async features(): Promise<readonly Feature[]> {
     const { srd, packs } = await this.load();
-    return overlayEntries(srd.features, packs.features);
+    return keepingMechanics(srd.features, overlayEntries(srd.features, packs.features));
   }
 
   async conditions(): Promise<readonly ConditionRule[]> {

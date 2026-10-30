@@ -32,6 +32,7 @@ const CLERIC: ClassDescription = {
   },
   resources: [],
   subclassLevel: 1,
+  featLevels: [],
   table: {
     columns: ['Übungsbonus', 'Bekannte Zaubertricks'],
     rows: [
@@ -65,7 +66,7 @@ const CUSTOM_CASTER: BuildClass = {
   spellcasting: { ability: 'intelligence', progression: 'half' },
 };
 
-const catalog = { classes: [CLERIC, WIZARD], species: [], backgrounds: [] };
+const catalog = { classes: [CLERIC, WIZARD], species: [], backgrounds: [], features: [] };
 
 const buildWith = (classes: CharacterBuild['classes']): CharacterBuild => ({
   ...EMPTY_BUILD,
@@ -77,6 +78,7 @@ const level5 = (entry: ClassDescription) => ({
   characterClass: { source: 'compendium', id: entry.id, name: entry.name } as const,
   level: 5,
   subclass: null,
+  levelUps: [],
 });
 
 const spell = (changes: Partial<CharacterSpell> & { readonly level: number }): CharacterSpell => ({
@@ -129,7 +131,9 @@ describe('spellcastingSummaries', () => {
   });
 
   it('Given eine eigene zaubernde Klasse, When gezählt wird, Then gibt es keine Höchstzahlen', () => {
-    const build = buildWith([{ characterClass: { source: 'custom', entry: CUSTOM_CASTER }, level: 5, subclass: null }]);
+    const build = buildWith([
+      { characterClass: { source: 'custom', entry: CUSTOM_CASTER }, level: 5, subclass: null, levelUps: [] },
+    ]);
 
     const [summary] = summariesFor(build, []);
 

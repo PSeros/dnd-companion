@@ -1,5 +1,6 @@
 import type { CharacterView } from '@dnd/application';
-import { Footprints, Heart, Shield, UserRound, Zap } from 'lucide-react';
+import { characterLevelOf, MAX_CHARACTER_LEVEL } from '@dnd/domain';
+import { ArrowUpCircle, Footprints, Heart, Pencil, Shield, UserRound, Zap } from 'lucide-react';
 import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -8,6 +9,7 @@ import type { ReactNode } from 'react';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
 import { DeleteCharacterButton } from '../components/DeleteCharacterButton';
+import { Button } from '@/components/ui/button';
 import { signed } from '../wizard/wizardLabels';
 import { portraitUrl } from './portraitUrl';
 import { PortraitControls } from './PortraitControls';
@@ -126,10 +128,10 @@ function CardValues({ view }: { readonly view: CharacterView }) {
         <dd className="text-right text-heading">{sheet.skills.perception.passive}</dd>
         {casting !== undefined && (
           <>
-            <dt className="text-muted-foreground">{t('characters.sheet.spellSaveAndAttack')}</dt>
-            <dd className="text-right text-heading">
-              {casting.saveDc} · {signed(casting.attackBonus)}
-            </dd>
+            <dt className="text-muted-foreground">{t('characters.sheet.spellSaveDc')}</dt>
+            <dd className="text-right text-heading">{casting.saveDc}</dd>
+            <dt className="text-muted-foreground">{t('characters.sheet.spellAttack')}</dt>
+            <dd className="text-right text-heading">{signed(casting.attackBonus)}</dd>
           </>
         )}
         <dt className="text-muted-foreground">{t('characters.sheet.hitDiceTotal')}</dt>
@@ -151,8 +153,24 @@ function CardValues({ view }: { readonly view: CharacterView }) {
         )}
       </div>
       <EditableOnly>
-        <div className="flex justify-end">
-          <DeleteCharacterButton characterId={character.id} />
+        <div className="flex flex-wrap items-center gap-2 border-t pt-3">
+          {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (
+            <Button asChild size="sm">
+              <Link href={`/characters/${character.id}/level-up` as Route}>
+                <ArrowUpCircle aria-hidden />
+                {t('characters.sheet.levelUp')}
+              </Link>
+            </Button>
+          )}
+          <Button asChild size="sm" variant="outline">
+            <Link href={`/characters/${character.id}/edit` as Route}>
+              <Pencil aria-hidden />
+              {t('characters.sheet.edit')}
+            </Link>
+          </Button>
+          <span className="ml-auto">
+            <DeleteCharacterButton characterId={character.id} />
+          </span>
         </div>
       </EditableOnly>
     </div>

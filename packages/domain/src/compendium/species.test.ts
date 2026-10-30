@@ -31,6 +31,9 @@ function aTrait(changes: Partial<Feature>): Feature {
     level: null,
     featCategory: null,
     prerequisite: null,
+    choice: null,
+    effects: [],
+    uses: null,
     description: '',
     ...changes,
   };

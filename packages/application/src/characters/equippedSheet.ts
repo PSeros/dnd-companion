@@ -20,6 +20,7 @@ import {
   type InventoryEntry,
   isTrainedWith,
   type Item,
+  multiclassWeaponTraining,
   type ResolvedBuild,
   resolveBuild,
   rulesetFor,
@@ -166,10 +167,16 @@ function sizeOf(resolved: ResolvedBuild): CreatureSize {
   return resolved.subspecies?.sizes[0] ?? resolved.species?.sizes[0] ?? 'medium';
 }
 
+/** Volle Waffenübung bringt nur die erste Klasse, jede weitere die aus der Tabelle der Klassenkombinationen. */
 function weaponTrainingOf(resolved: ResolvedBuild, catalog: BuildCatalog): string[] {
-  return resolved.build.classes.map(({ characterClass }) =>
-    characterClass.source === 'compendium'
-      ? (catalog.classes.find((entry) => entry.id === characterClass.id)?.weaponProficiencies ?? '')
-      : ALL_WEAPONS,
-  );
+  return resolved.build.classes.map(({ characterClass }, index) => {
+    if (characterClass.source === 'custom') {
+      return ALL_WEAPONS;
+    }
+    const entry = catalog.classes.find((candidate) => candidate.id === characterClass.id);
+    if (entry === undefined) {
+      return '';
+    }
+    return index === 0 ? entry.weaponProficiencies : (multiclassWeaponTraining(entry.key) ?? '');
+  });
 }

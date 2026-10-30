@@ -4,7 +4,11 @@ import type { Spell } from '../compendium/spell';
 /** Inhalt eines Zaubers ohne Kennung, Quelle und Regelversion – die ergeben sich aus dem Homebrew-Eintrag. */
 export type SpellData = Omit<Spell, 'id' | 'slug' | 'source' | 'edition'>;
 /** Das Volk ergibt sich bei Homebrew aus der Herkunft – Unterarten gibt es dort nicht. */
-export type FeatureData = Omit<Feature, 'id' | 'slug' | 'source' | 'edition' | 'species'>;
+/** Homebrew-Fähigkeiten sind (noch) reiner Text: ohne Wahl, Wirkung und Anwendungen. */
+export type FeatureData = Omit<
+  Feature,
+  'id' | 'slug' | 'source' | 'edition' | 'species' | 'choice' | 'effects' | 'uses'
+>;
 
 export const HOMEBREW_KINDS = ['spell', 'feature'] as const;
 export type HomebrewKind = (typeof HOMEBREW_KINDS)[number];

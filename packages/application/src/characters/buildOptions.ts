@@ -25,14 +25,23 @@ export class ListBuildOptions {
   }
 }
 
-/** Klassen, Völker und Hintergründe einer Regelversion, alphabetisch – gegen sie wird ein Aufbau aufgelöst. */
+/**
+ * Klassen, Völker, Hintergründe und Merkmale einer Regelversion, alphabetisch – gegen sie wird ein Aufbau aufgelöst.
+ * Merkmale kommen aus SRD und Paketen; Homebrew-Fähigkeiten haben keine Wahl und keine Wirkung.
+ */
 export async function buildCatalogFor(catalog: CompendiumCatalog, edition: Edition): Promise<BuildCatalog> {
-  const [classes, species, backgrounds] = await Promise.all([
+  const [classes, species, backgrounds, features] = await Promise.all([
     catalog.classes(),
     catalog.species(),
     catalog.backgrounds(),
+    catalog.features(),
   ]);
   const inEdition = <T extends { readonly edition: Edition; readonly name: string }>(entries: readonly T[]) =>
     entries.filter((entry) => entry.edition === edition).sort((a, b) => a.name.localeCompare(b.name, 'de'));
-  return { classes: inEdition(classes), species: inEdition(species), backgrounds: inEdition(backgrounds) };
+  return {
+    classes: inEdition(classes),
+    species: inEdition(species),
+    backgrounds: inEdition(backgrounds),
+    features: features.filter((feature) => feature.edition === edition),
+  };
 }

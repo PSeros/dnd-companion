@@ -10,12 +10,13 @@ import type { WizardStep } from '../wizardDraft';
 import { draftSummary } from '../wizardLabels';
 import type { StepProps } from './stepProps';
 
-/** Überblick vor dem Anlegen: was fehlt, führt mit einem Klick zum passenden Schritt. */
+/** Überblick vor dem Anlegen bzw. Speichern: was fehlt, führt mit einem Klick zum passenden Schritt. */
 export function ReviewStep(
   props: StepProps & {
     readonly problems: readonly BuildProblem[];
     readonly onGo: (step: WizardStep) => void;
-    readonly onCreate: () => void;
+    readonly onSubmit: () => void;
+    readonly submitLabel: string;
     readonly pending: boolean;
     readonly error: string | null;
     readonly onNameChange: (name: string) => void;
@@ -50,8 +51,8 @@ export function ReviewStep(
           <AlertDescription>{props.error}</AlertDescription>
         </Alert>
       )}
-      <Button type="button" size="lg" onClick={props.onCreate} disabled={!ready || props.pending}>
-        {t('characters.wizard.create')}
+      <Button type="button" size="lg" onClick={props.onSubmit} disabled={!ready || props.pending}>
+        {props.submitLabel}
       </Button>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { ArmorClassFormula } from '../armor/armorClassFormula';
+import type { WornArmor } from '../armor/wornArmor';
 import type { Item, ItemCategory } from '../compendium/item';
 import type { EffectChange } from '../effects/effectChange';
 import type { SheetFeature, SheetInput } from '../sheet/sheetInput';
@@ -8,6 +9,7 @@ import type { EntryResolver, Inventory, InventoryEntry } from './inventory';
 /** Was die Ausrüstung am Körper zum Bogen beiträgt */
 export interface SheetEquipment {
   readonly armorClassFormulas: readonly ArmorClassFormula[];
+  readonly armor: WornArmor;
   readonly features: readonly SheetFeature[];
 }
 
@@ -55,14 +57,23 @@ export function equipmentOf(inventory: Inventory, resolve: EntryResolver): Sheet
   });
   return {
     armorClassFormulas: worn.flatMap(({ item }) => bodyArmorFormula(item) ?? []),
+    armor: wornArmorOf(worn),
     features: [...shieldFeature(worn), ...stealthFeatures(worn), ...magicFeatures(worn)],
   };
+}
+
+/** Bei mehreren Rüstungen zählt die schwerste. */
+function wornArmorOf(worn: readonly Worn[]): WornArmor {
+  const types = worn.flatMap(({ item }) => (item.armor === null ? [] : [item.armor.type]));
+  const body = (['heavy', 'medium', 'light'] as const).find((type) => types.includes(type)) ?? null;
+  return { body, shield: types.includes('shield') };
 }
 
 export function withEquipment(input: SheetInput, equipment: SheetEquipment): SheetInput {
   return {
     ...input,
     armorClassFormulas: [...input.armorClassFormulas, ...equipment.armorClassFormulas],
+    armor: equipment.armor,
     features: [...input.features, ...equipment.features],
   };
 }

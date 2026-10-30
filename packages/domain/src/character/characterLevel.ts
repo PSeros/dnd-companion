@@ -15,3 +15,8 @@ export function assertValidCharacterLevel(level: number): void {
     throw new InvalidCharacterLevelError(level);
   }
 }
+
+/** Die Charakterstufe ist die Summe der Klassenstufen. */
+export function characterLevelOf(build: { readonly classes: readonly { readonly level: number }[] }): number {
+  return build.classes.reduce((sum, { level }) => sum + level, 0);
+}

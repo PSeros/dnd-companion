@@ -5,6 +5,7 @@ import {
   asUserId,
   type CampaignId,
   type Character,
+  type CharacterBuild,
   type CharacterId,
   characterNotes,
   type UserId,
@@ -12,6 +13,7 @@ import {
 import { and, eq } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { characters } from '../db/schema';
+import type { StoredCharacterBuild } from '../db/schema/characters';
 
 type CharacterRow = typeof characters.$inferSelect;
 
@@ -84,6 +86,17 @@ function columns(character: Character) {
   };
 }
 
+/** Ältere Charaktere kennen „Herkunft anpassen“, Stufenaufstiege, Wahlen und Anpassungen noch nicht. */
+function buildOf(stored: StoredCharacterBuild): CharacterBuild {
+  return {
+    ...stored,
+    reassignedSpeciesIncreases: stored.reassignedSpeciesIncreases ?? null,
+    featureChoices: stored.featureChoices ?? [],
+    adjustments: stored.adjustments ?? [],
+    classes: stored.classes.map((levels) => ({ ...levels, levelUps: levels.levelUps ?? [] })),
+  };
+}
+
 function toCharacter(row: CharacterRow): Character {
   return {
     id: asCharacterId(row.id),
@@ -91,8 +104,7 @@ function toCharacter(row: CharacterRow): Character {
     name: row.name,
     edition: row.edition,
     campaignId: row.campaignId === null ? null : asCampaignId(row.campaignId),
-    // Charaktere von vor der optionalen Regel „Herkunft anpassen“ kennen das Feld noch nicht.
-    build: { ...row.build, reassignedSpeciesIncreases: row.build.reassignedSpeciesIncreases ?? null },
+    build: buildOf(row.build),
     state: row.state,
     inventory: row.inventory,
     spells: row.spells,

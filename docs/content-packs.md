@@ -68,19 +68,56 @@ Ein Schauer glühender Funken …
 
 ### Fähigkeiten
 
-| `type`              | Pflichtfelder             | Optional                   | Bedeutung                                            |
-| ------------------- | ------------------------- | -------------------------- | ---------------------------------------------------- |
-| `classFeature`      | `name`, `origin`, `class` | `level`, `prerequisite`    | Klassenmerkmal oder Option (`origin`: Optionsliste)  |
-| `subclassFeature`   | `name`, `origin`, `class` | `level`, `prerequisite`    | Merkmal einer Unterklasse (`origin`: Unterklasse)    |
-| `speciesTrait`      | `name`, `origin`          | `species`, `prerequisite`  | Volks-/Speziesmerkmal (`origin`: Volk oder Unterart) |
-| `feat`              | `name`                    | `category`, `prerequisite` | Talent                                               |
-| `backgroundFeature` | `name`, `origin`          |                            | Hintergrundmerkmal (`origin`: Hintergrund)           |
+| `type`              | Pflichtfelder             | Optional                                     | Bedeutung                                            |
+| ------------------- | ------------------------- | -------------------------------------------- | ---------------------------------------------------- |
+| `classFeature`      | `name`, `origin`, `class` | `level`, `prerequisite`, Mechanik            | Klassenmerkmal oder Option (`origin`: Optionsliste)  |
+| `subclassFeature`   | `name`, `origin`, `class` | `level`, `prerequisite`, Mechanik            | Merkmal einer Unterklasse (`origin`: Unterklasse)    |
+| `speciesTrait`      | `name`, `origin`          | `species`, `level`, `prerequisite`, Mechanik | Volks-/Speziesmerkmal (`origin`: Volk oder Unterart) |
+| `feat`              | `name`                    | `category`, `prerequisite`, Mechanik         | Talent                                               |
+| `backgroundFeature` | `name`, `origin`          |                                              | Hintergrundmerkmal (`origin`: Hintergrund)           |
 
 - `origin` ist die **Gruppe** im Filter: Unterklasse („Erzfeen-Schutzherr“), Optionsliste („Schauerliche Anrufung“),
   Volk bzw. Unterart („Hochelf“) oder Hintergrund.
 - `species` nur bei Unterarten: das übergeordnete Volk (`origin: Hochelf`, `species: Elf`). Fehlt es, gilt `origin`.
-- `level`: Klassenstufe 1–20, ab der das Merkmal gilt.
+- `level`: Klassenstufe 1–20, ab der das Merkmal gilt; bei Volksmerkmalen die Charakterstufe (ein Teil, der erst
+  „ab Stufe 3“ gilt, wird ein eigener Eintrag mit `level: 3`). Bei Optionen ist es die Stufe der Voraussetzung.
 - `category` bei Talenten; nach den Regeln von 2014 ist `general` der Standard.
+
+#### Mechanik: Wahl, Wirkung, Anwendungen
+
+Ohne diese Felder ist eine Fähigkeit reiner Text. Mit ihnen fragt die App die Wahl ab (Wizard, Bearbeiten,
+Stufenaufstieg) und rechnet die Wirkung in den Bogen ein; im Bogen trägt sie dann ein Rechner-Zeichen. Ersetzt ein
+Eintrag nur den Text eines SRD-Eintrags gleicher Kennung, behält er dessen Mechanik, solange er keine eigene angibt.
+
+| Feld      | Beispiel                                                                                   | Bedeutung                                                                                                                                  |
+| --------- | ------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `choice`  | `{ from: Kampfstil, names: [Duellieren, Verteidigung], count: 1 }`                         | Wahl aus den Einträgen mit `origin: Kampfstil` (`names`: nur diese)                                                                        |
+|           | `{ from: Schauerliche Anrufung, count: { column: Bekannte Anrufungen }, swappable: true }` | Anzahl aus der Klassentabelle; mit jedem Aufstieg eine tauschbar                                                                           |
+|           | `{ from: Metamagie, count: { steps: { 3: 2, 10: 3, 17: 4 } } }`                            | Anzahl nach Klassenstufe                                                                                                                   |
+|           | `{ feats: fightingStyle, count: 1 }` · `{ expertise: true, count: 2 }`                     | Talente einer Kategorie · Expertise in geübten Fertigkeiten                                                                                |
+| `effects` | `[{ armorClass: 1, when: wearingArmor }]`                                                  | Liste von Wirkungen, je **ein** Wert (siehe unten)                                                                                         |
+| `uses`    | `{ count: proficiencyBonus, recharge: longRest }`                                          | Anwendungen zum Abhaken; `count` auch Zahl oder `{ ability: charisma, bonus: 1, minimum: 1 }`; `recharge`: `shortRest`, `longRest`, `dawn` |
+
+Werte in `effects`: `armorClass`, `speed` (Meter), `hitPointMaximum`, `initiative`, `savingThrows`, `attackRolls`,
+`armorClassFormula: { base: 10, abilities: [dexterity, constitution] }`, `resistance: fire` (oder `all`) sowie
+`weaponAttack`/`weaponDamage` für Waffenangriffe. Dazu optional:
+
+- `when`: Rüstung `wearingArmor`, `noArmor`, `noArmorNoShield`, `noHeavyArmor`; Waffen (für `weaponAttack`/`weaponDamage`
+  Pflicht) `rangedWeapon`, `meleeWeapon`, `oneHandedMeleeWeapon`.
+- `per`: wächst mit `classLevel`, `characterLevel` oder `proficiencyBonus` (Zwergische Zähigkeit: `hitPointMaximum: 1,
+per: characterLevel`).
+
+```markdown
+---
+type: speciesTrait
+name: Segen der Rabenkönigin
+origin: Shadar-kai
+species: Elf
+uses: { count: proficiencyBonus, recharge: longRest }
+---
+
+Als Bonusaktion kannst du dich …
+```
 
 ```markdown
 ---

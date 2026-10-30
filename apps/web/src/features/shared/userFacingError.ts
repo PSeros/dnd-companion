@@ -5,6 +5,7 @@ import {
   ConcurrentModificationError,
   HomebrewNotFoundError,
   InvalidCharacterBuildError,
+  InvalidLevelUpError,
   InviteNotFoundError,
   UnreadableImageError,
 } from '@dnd/application';
@@ -20,6 +21,7 @@ import {
   InvalidCampaignError,
   InvalidCharacterNameError,
   InvalidCharacterNotesError,
+  InvalidAdjustmentError,
   InvalidCharacterProfileError,
   InvalidCoinAmountError,
   InvalidContainerError,
@@ -35,6 +37,7 @@ import {
   NotEnoughCoinsError,
   NotEnoughResourceError,
   ResourcePoolNotFoundError,
+  TooManyAdjustmentsError,
 } from '@dnd/domain';
 
 type ErrorClass = abstract new (...args: never[]) => Error;
@@ -55,6 +58,9 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [CharacterPermissionError, 'errors.permissionDenied'],
   [InvalidCharacterNameError, 'errors.characterName'],
   [InvalidCharacterBuildError, 'errors.characterBuildIncomplete'],
+  [InvalidLevelUpError, 'errors.levelUpInvalid'],
+  [InvalidAdjustmentError, 'errors.adjustmentName'],
+  [TooManyAdjustmentsError, 'errors.tooManyAdjustments'],
   [InvalidPortraitError, 'errors.portraitInvalid'],
   [UnreadableImageError, 'errors.portraitUnreadable'],
   [InvalidCharacterNotesError, 'errors.notesTooLong'],

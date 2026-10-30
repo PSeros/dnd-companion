@@ -1,9 +1,10 @@
 import { ABILITIES, type Ability } from '../abilities/abilityScore';
 import { abilityScoresFitMethod } from './abilityScoreGeneration';
 import type { BuildBackground } from './characterBuild';
+import { choiceComplete, choiceDemands } from './featureChoices';
 import {
-  finalAbilityScores,
   fixedSpeciesIncrease,
+  originAbilityScores,
   type ResolvedBuild,
   speciesChoice,
   speciesIncreasesAsGiven,
@@ -23,6 +24,8 @@ export const BUILD_PROBLEMS = {
   abilityScoresInvalid: 'abilities',
   abilityScoreAboveTwenty: 'abilities',
   classSkillsInvalid: 'skills',
+  featureChoicesOpen: 'class',
+  expertiseOpen: 'skills',
 } as const satisfies Readonly<Record<string, BuildStep>>;
 
 export type BuildProblem = keyof typeof BUILD_PROBLEMS;
@@ -39,6 +42,7 @@ const CHECKS: readonly Check[] = [
   ({ build }) =>
     abilityScoresFitMethod(build.abilityScoreMethod, build.baseAbilityScores) ? [] : ['abilityScoresInvalid'],
   classSkillProblems,
+  choiceProblems,
 ];
 
 /** Was am Aufbau noch fehlt oder nicht zu den Regeln passt; leer = der Charakter kann gespeichert werden */
@@ -48,6 +52,16 @@ export function buildProblems(resolved: ResolvedBuild): BuildProblem[] {
 
 export function problemsOfStep(problems: readonly BuildProblem[], step: BuildStep): BuildProblem[] {
   return problems.filter((problem) => BUILD_PROBLEMS[problem] === step);
+}
+
+/** Expertise wählt man bei den Übungen, alle anderen Wahlen bei der Klasse. */
+function choiceProblems(resolved: ResolvedBuild): BuildProblem[] {
+  const open = choiceDemands(resolved).filter((demand) => !choiceComplete(demand));
+  const expertise = (demand: (typeof open)[number]) => demand.choice.source.kind === 'expertise';
+  return [
+    ...(open.some((demand) => !expertise(demand)) ? (['featureChoicesOpen'] as const) : []),
+    ...(open.some(expertise) ? (['expertiseOpen'] as const) : []),
+  ];
 }
 
 /** Fehlt ein Eintrag, oder hat ein eigener (freier Modus) noch keinen Namen, ist er nicht gewählt. */
@@ -102,7 +116,7 @@ function backgroundProblems(resolved: ResolvedBuild): BuildProblem[] {
   if (!backgroundIncreasesValid(background, build.backgroundIncreases)) {
     return ['backgroundIncreasesInvalid'];
   }
-  const scores = finalAbilityScores(resolved);
+  const scores = originAbilityScores(resolved);
   const raisedAboveCap = ABILITIES.some(
     (ability) => (build.backgroundIncreases[ability] ?? 0) > 0 && scores[ability] > BACKGROUND_INCREASE_CAP,
   );

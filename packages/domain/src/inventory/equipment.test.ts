@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ARMOR } from '../armor/wornArmor';
 import type { ArmorStats, Item } from '../compendium/item';
 import { asInventoryEntryId } from '../shared/ids';
 import { NO_COINS } from './coins';
@@ -76,6 +77,7 @@ describe('equipmentOf', () => {
 
     expect(result).toEqual({
       armorClassFormulas: [{ name: 'kettenpanzer', base: 16, abilities: [] }],
+      armor: { body: 'heavy', shield: false },
       features: [
         {
           name: 'kettenpanzer',
@@ -104,7 +106,7 @@ describe('equipmentOf', () => {
   it('Given ein Kettenpanzer am Körper, der nicht angelegt ist, When die Ausrüstung gelesen wird, Then zählt er nicht', () => {
     const inventory = inventoryOf(anEntry('a', 'kettenpanzer', { equipped: false }));
 
-    expect(equipmentOf(inventory, resolve)).toEqual({ armorClassFormulas: [], features: [] });
+    expect(equipmentOf(inventory, resolve)).toEqual({ armorClassFormulas: [], armor: NO_ARMOR, features: [] });
   });
 
   it('Given ein Ring des Schutzes, When er nicht eingestimmt ist, Then wirkt er nicht', () => {

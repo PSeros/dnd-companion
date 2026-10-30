@@ -51,6 +51,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
         ]
       }
     ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -277,6 +299,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
             "amount": "all"
           }
         ]
+      }
+    ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
       }
     ],
     "table": {
@@ -674,6 +718,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
         ]
       }
     ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -1041,6 +1107,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
             "amount": "all"
           }
         ]
+      }
+    ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
       }
     ],
     "table": {
@@ -1460,6 +1548,36 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
         ]
       }
     ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 6,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 14,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -1601,6 +1719,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
             "amount": "all"
           }
         ]
+      }
+    ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
       }
     ],
     "table": {
@@ -1862,6 +2002,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
         ]
       }
     ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -2103,6 +2265,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
       "cantripsColumn": null
     },
     "resources": [],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -2382,6 +2566,32 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
         ]
       }
     ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 10,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -2553,6 +2763,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
             "amount": "all"
           }
         ]
+      }
+    ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
       }
     ],
     "table": {
@@ -2941,6 +3173,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
       "cantripsColumn": "Bekannte Zaubertricks"
     },
     "resources": [],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -3201,6 +3455,28 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
             "amount": "all"
           }
         ]
+      }
+    ],
+    "featLevels": [
+      {
+        "level": 4,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 8,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 12,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 16,
+        "grant": "abilityScoreImprovement"
+      },
+      {
+        "level": 19,
+        "grant": "abilityScoreImprovement"
       }
     ],
     "table": {

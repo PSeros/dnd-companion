@@ -237,7 +237,10 @@
     "attunement": {
       "notRequired": "Dieser Gegenstand verlangt keine Einstimmung.",
       "limitReached": "Du bist schon auf drei Gegenstände eingestimmt."
-    }
+    },
+    "levelUpInvalid": "Der Stufenaufstieg ist noch nicht vollständig oder passt nicht zu den Regeln.",
+    "adjustmentName": "Eine Anpassung braucht eine Quelle mit 1 bis 80 Zeichen.",
+    "tooManyAdjustments": "Mehr als 30 eigene Anpassungen gehen nicht."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -712,7 +715,9 @@
       "backgroundIncreasesInvalid": "Verteile die Erhöhungen des Hintergrunds: +2 und +1 oder dreimal +1.",
       "abilityScoresInvalid": "Die Attributswerte passen nicht zur gewählten Methode.",
       "abilityScoreAboveTwenty": "Mit dem Hintergrund darf kein Wert über 20 steigen.",
-      "classSkillsInvalid": "Wähle die Fertigkeiten deiner Klasse."
+      "classSkillsInvalid": "Wähle die Fertigkeiten deiner Klasse.",
+      "featureChoicesOpen": "Bei einem Merkmal fehlt noch eine Wahl.",
+      "expertiseOpen": "Wähle die Fertigkeiten für Expertise."
     },
     "wizard": {
       "stepsLabel": "Schritte",
@@ -785,7 +790,7 @@
       "extraSkillsHint": "Etwa aus Volksmerkmalen (Elf: Wahrnehmung) oder Talenten – die App leitet sie noch nicht selbst ab.",
       "skillCount": "{count, plural, one {# Fertigkeit} other {# Fertigkeiten}}",
       "summary": "Charakter",
-      "ready": "Alles bereit – du kannst den Charakter anlegen.",
+      "ready": "Alles bereit.",
       "openPoints": "Noch offen",
       "goTo": "Zu „{step}“",
       "create": "Charakter anlegen",
@@ -817,7 +822,12 @@
         "toggle": "Erhöhungen frei verteilen (optionale Regel „Herkunft anpassen“)",
         "hint": "Die Beträge des Volkes bleiben, die Attribute wählst du selbst – jedes höchstens einmal.",
         "target": "Attribut für +{amount}"
-      }
+      },
+      "saveChanges": "Änderungen speichern",
+      "classLevels": "Deine Klassen",
+      "classLevel": "{name} {level}",
+      "takeBackLevel": "Stufe zurücknehmen",
+      "editTitle": "{name} bearbeiten"
     },
     "sheet": {
       "card": "Charakterkarte",
@@ -832,7 +842,8 @@
       "initiative": "Initiative",
       "speed": "Bewegungsrate",
       "passivePerception": "Passive Wahrnehmung",
-      "spellSaveAndAttack": "Zauber-SG · Angriff",
+      "spellSaveDc": "Zauberrettungswurf-SG",
+      "spellAttack": "Zauberangriff",
       "hitDiceTotal": "Trefferwürfel",
       "noConditions": "Keine Zustände",
       "exhaustion": "Erschöpfung {level}",
@@ -932,7 +943,12 @@
         "saved": "Profil gespeichert.",
         "markdownHint": "Markdown geht: **fett**, Listen mit „-“",
         "empty": "Noch kein Profil."
-      }
+      },
+      "levelUp": "Aufsteigen",
+      "edit": "Bearbeiten",
+      "calculated": "Rechnet mit",
+      "chosen": "Gewählt",
+      "notChosen": "Noch nicht gewählt."
     },
     "spells": {
       "sidebar": "Zauberwirken und Ressourcen",
@@ -1073,6 +1089,96 @@
       "removeConfirm": "Wirklich entfernen",
       "removeCancel": "Abbrechen",
       "chargesLabel": "Ladungen"
+    },
+    "levelUp": {
+      "title": "{name} steigt auf",
+      "stepsLabel": "Entscheidungen",
+      "level": "Stufe {level}",
+      "progress": "Schritt {step} von {total}",
+      "steps": {
+        "class": "Klasse",
+        "subclass": "Unterklasse",
+        "feat": "Talent",
+        "spells": "Zauber",
+        "options": "Klassenoptionen"
+      },
+      "unavailable": "Diese Klasse fehlt im Kompendium und kann nicht aufsteigen.",
+      "ownClasses": "Deine Klassen",
+      "addClass": "Klasse hinzufügen",
+      "classStep": "{name} {from} → {to}",
+      "newClass": "{name} 1",
+      "requires": "braucht {requirement}",
+      "requiresLevel": "braucht Stufe {level}",
+      "hitDie": "W{die}",
+      "skill": "{count, plural, one {Fertigkeit} other {# Fertigkeiten}}",
+      "hitPoints": {
+        "title": "Trefferpunkte",
+        "fixed": "Fester Wert {fixed}",
+        "rolled": "Würfeln W{die}",
+        "own": "Eigener Wurf",
+        "roll": "W{die} würfeln",
+        "rolledValue": "Gewürfelt: {value}",
+        "ownRoll": "Eigener Wurf mit W{die}"
+      },
+      "noSubclasses": "Für diese Klasse gibt es im Kompendium keine Unterklasse.",
+      "abilityScoreImprovement": "Attributswerterhöhung",
+      "asiDescription": "Erhöhe einen Attributswert um 2 oder zwei Attributswerte um je 1. Kein Wert steigt dabei über 20.",
+      "chooseFeat": "Noch kein Talent gewählt.",
+      "featAbility": "Attributswert +1",
+      "scoreCap": "Kein Wert steigt dabei über {cap}.",
+      "saveDc": "Zauberrettungswurf-SG",
+      "spellAttack": "Zauberangriff",
+      "spellCount": {
+        "known": "Bekannte Zauber",
+        "prepared": "Vorbereitete Zauber",
+        "spellbook": "Zauberbuch"
+      },
+      "spellLimit": {
+        "known": "Bekannte Zauber",
+        "prepared": "Vorbereitete Zauber",
+        "spellbook": "Vorbereitete Zauber"
+      },
+      "slots": "Plätze {grade}",
+      "newInBook": "{count} / {total} neu",
+      "swapSpell": "{name} tauschen",
+      "removeSpell": "{name} abwählen",
+      "addSpell": "{name} lernen",
+      "summary": "Vorher und nachher",
+      "newAtLevel": "Neu auf Stufe {level}",
+      "submit": "Aufsteigen",
+      "open": "offen",
+      "classSummary": "{name} · {hitPoints} TP",
+      "spellsSummary": "{count, plural, one {# neuer Zauber} other {# neue Zauber}}",
+      "abilities": "Attribute",
+      "optionsDone": "gewählt"
+    },
+    "choices": {
+      "details": "Mehr zu {name}"
+    },
+    "adjustments": {
+      "title": "Eigene Anpassungen",
+      "name": "Quelle",
+      "namePlaceholder": "z. B. Segen der Spielleitung",
+      "target": "Ziel",
+      "value": "Wert",
+      "add": "Hinzufügen",
+      "remove": "{name} entfernen",
+      "targets": {
+        "armorClass": "Rüstungsklasse",
+        "initiative": "Initiative",
+        "speed": "Bewegungsrate (m)",
+        "hitPointMaximum": "TP-Maximum",
+        "attackRolls": "Angriffswürfe",
+        "savingThrows": "Rettungswürfe",
+        "spellSaveDc": "Zauberrettungswurf-SG",
+        "spellAttackBonus": "Zauberangriff",
+        "strength": "Stärke",
+        "dexterity": "Geschicklichkeit",
+        "constitution": "Konstitution",
+        "intelligence": "Intelligenz",
+        "wisdom": "Weisheit",
+        "charisma": "Charisma"
+      }
     }
   },
   "campaignRules": {

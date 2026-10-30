@@ -1,8 +1,11 @@
-import type { CharacterClass } from '@dnd/domain';
+import type { CharacterClass, FeatureChoice } from '@dnd/domain';
+import { boldOptionsOf } from '../features/boldOptions';
+import { withCuratedMechanics } from '../features/featureMechanics';
 import { levelMentioned, type ParsedFeature, runInTraits, splitPrerequisite } from '../features/parsedFeature';
 import type { Heading, StructuredDocument } from '../structured/structuredDocument';
 import { toMarkdown } from '../text/markdown';
 import { classTableLevels } from './classTable';
+import { SRD51_FEATURE_MECHANICS } from './featureMechanics';
 
 export interface Srd51ClassSpec {
   readonly key: CharacterClass;
@@ -65,16 +68,28 @@ const CLASS_FEATURE_LEVEL = 4;
 const SUB_FEATURE_LEVEL = 6;
 
 export function parseSrd51Features(document: StructuredDocument): ParsedFeature[] {
-  return [
-    ...SRD51_CLASSES.flatMap((spec) => classFeatures(document, spec)),
-    ...invocations(document),
-    ...SRD51_SPECIES.flatMap((name) => speciesTraits(document, name)),
-    ...feats(document),
-    ...backgroundFeatures(document),
-  ];
+  return withCuratedMechanics(
+    [
+      ...SRD51_CLASSES.flatMap((spec) => classFeatures(document, spec)),
+      ...invocations(document),
+      ...SRD51_SPECIES.flatMap((name) => speciesTraits(document, name)),
+      ...feats(document),
+      ...backgroundFeatures(document),
+    ],
+    SRD51_FEATURE_MECHANICS,
+  );
 }
 
-const base = { characterClass: null, species: null, level: null, featCategory: null, prerequisite: null } as const;
+const base = {
+  characterClass: null,
+  species: null,
+  level: null,
+  featCategory: null,
+  prerequisite: null,
+  choice: null,
+  effects: [],
+  uses: null,
+} as const;
 
 function classFeatures(document: StructuredDocument, spec: Srd51ClassSpec): ParsedFeature[] {
   const section = document.heading(spec.name, { level: 2 });
@@ -94,6 +109,9 @@ function classFeatures(document: StructuredDocument, spec: Srd51ClassSpec): Pars
         level: tableLevels.get(heading.title) ?? levelMentioned(lines) ?? 1,
         description: toMarkdown(lines),
       };
+      if (heading.title === FIGHTING_STYLE) {
+        return fightingStyle(feature, spec);
+      }
       return OPTION_LISTS.has(heading.title) ? withOptions(document, heading, feature) : [feature];
     });
   return [...own, ...subclassFeatures(document, subclass, spec)];
@@ -111,6 +129,34 @@ function withOptions(document: StructuredDocument, heading: Heading, feature: Pa
       name: option.title,
       origin: feature.name,
       description: toMarkdown(document.body(option)),
+    })),
+  ];
+}
+
+const FIGHTING_STYLE = 'Kampfstil';
+
+/**
+ * Kämpfer, Paladin und Waldläufer wählen je aus ihrer Liste im Text. Die Stile selbst stehen einmal als Optionen da –
+ * aus dem Text des Kämpfers, der alle hat.
+ */
+function fightingStyle(feature: ParsedFeature, spec: Srd51ClassSpec): ParsedFeature[] {
+  const { intro, options } = boldOptionsOf(feature.description);
+  const choice: FeatureChoice = {
+    source: { kind: 'options', origin: FIGHTING_STYLE, names: options.map(({ name }) => name) },
+    count: { kind: 'fixed', count: 1 },
+    swappable: false,
+  };
+  if (spec.key !== 'fighter') {
+    return [{ ...feature, choice }];
+  }
+  const list = options.map(({ name }) => `- ${name}`).join('\n');
+  return [
+    { ...feature, choice, description: `${intro}\n\n${list}` },
+    ...options.map((option): ParsedFeature => ({
+      ...feature,
+      name: option.name,
+      origin: FIGHTING_STYLE,
+      description: option.description,
     })),
   ];
 }

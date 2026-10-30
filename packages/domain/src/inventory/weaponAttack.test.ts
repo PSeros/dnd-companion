@@ -50,7 +50,11 @@ const sheet = {
   },
   proficiencyBonus: 3,
   attackRolls: { bonus: 0, dice: [], mode: 'normal' as const, autoFail: false },
+  weaponEffects: [],
 };
+
+const ARCHERY = { name: 'Bogenschießen', attack: 2, damage: 0, when: 'rangedWeapon' } as const;
+const DUELING = { name: 'Duellieren', attack: 0, damage: 2, when: 'oneHandedMeleeWeapon' } as const;
 
 const longsword = aWeapon('Langschwert', {
   category: 'martial',
@@ -111,5 +115,27 @@ describe('isTrainedWith', () => {
     ['Einfache Waffen und Kriegswaffen mit der Eigenschaft Leicht', longsword, false],
   ] as const)('Given „%s“, When %s geprüft wird, Then geübt = %s', (text, weapon, expected) => {
     expect(isTrainedWith(weapon, [text])).toBe(expected);
+  });
+
+  it('Given Bogenschießen, When mit einer Armbrust und einem Langschwert angegriffen wird, Then trifft nur die Armbrust besser', () => {
+    const crossbow = aWeapon('Schwere Armbrust', { kind: 'ranged', damage: { dice: '1W10', type: 'piercing' } });
+    const archer = { ...sheet, weaponEffects: [ARCHERY] };
+
+    const bonuses = [crossbow, longsword].map(
+      (weapon) => weaponAttackOf(weapon, archer, { proficient: true })?.attackBonus,
+    );
+
+    expect(bonuses).toEqual([6, 6]);
+  });
+
+  it('Given Duellieren, When ein Zweihandschwert geführt wird, Then gibt es keinen Schadensbonus', () => {
+    const greatsword = aWeapon('Zweihandschwert', { properties: ['heavy', 'twoHanded'] });
+    const duelist = { ...sheet, weaponEffects: [DUELING] };
+
+    const modifiers = [longsword, greatsword].map(
+      (weapon) => weaponAttackOf(weapon, duelist, { proficient: true })?.damage?.modifier,
+    );
+
+    expect(modifiers).toEqual([5, 3]);
   });
 });

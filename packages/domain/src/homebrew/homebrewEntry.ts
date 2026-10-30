@@ -2,7 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { roleOf } from '../campaign/campaign';
 import type { Edition } from '../campaign/edition';
 import { contentId } from '../compendium/contentSource';
-import type { Feature } from '../compendium/feature';
+import { type Feature, NO_MECHANICS } from '../compendium/feature';
 import { slugify } from '../compendium/slug';
 import type { Spell } from '../compendium/spell';
 import type { CampaignId, HomebrewId, UserId } from '../shared/ids';
@@ -130,7 +130,12 @@ export function homebrewFeature(entry: HomebrewEntry): Feature | null {
     return null;
   }
   const feature = entry.content.feature;
-  return { ...feature, species: feature.kind === 'speciesTrait' ? feature.origin : null, ...identity(entry) };
+  return {
+    ...feature,
+    ...NO_MECHANICS,
+    species: feature.kind === 'speciesTrait' ? feature.origin : null,
+    ...identity(entry),
+  };
 }
 
 function identity(entry: HomebrewEntry) {

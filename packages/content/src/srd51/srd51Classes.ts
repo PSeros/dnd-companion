@@ -1,6 +1,7 @@
 import { type Ability, type ClassDescription, contentId, type Feature, slugify } from '@dnd/domain';
 import { parseClassTable } from '../classes/progressionTable';
 import { spellcastingFields } from '../classes/spellPreparation';
+import { featLevelsOf } from '../classes/featLevels';
 import { subclassLevelOf } from '../classes/subclassLevel';
 import { paragraphsOf } from '../structured/paragraphs';
 import { required } from '../structured/required';
@@ -51,6 +52,7 @@ function parseClass(
     startingEquipment: toMarkdown(equipmentLines(detail('Ausrüstung'))),
     ...spellcastingFields(table, spec.key, ability),
     resources: SRD51_CLASS_RESOURCES[spec.key],
+    featLevels: featLevelsOf(table),
     table,
   };
 }

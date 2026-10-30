@@ -1,5 +1,6 @@
 import {
   type CharacterBuild,
+  type ClassLevels,
   type CharacterNotes,
   type CharacterSpell,
   type CharacterState,
@@ -12,8 +13,13 @@ import { user } from './auth';
 import { campaigns, editionEnum } from './campaigns';
 
 /** Ältere Zeilen kennen nicht jedes spätere Feld des Aufbaus; der Adapter ergänzt es beim Lesen. */
-export type StoredCharacterBuild = Omit<CharacterBuild, 'reassignedSpeciesIncreases'> &
-  Partial<Pick<CharacterBuild, 'reassignedSpeciesIncreases'>>;
+export type StoredCharacterBuild = Omit<
+  CharacterBuild,
+  'reassignedSpeciesIncreases' | 'classes' | 'featureChoices' | 'adjustments'
+> &
+  Partial<Pick<CharacterBuild, 'reassignedSpeciesIncreases' | 'featureChoices' | 'adjustments'>> & {
+    readonly classes: readonly (Omit<ClassLevels, 'levelUps'> & Partial<Pick<ClassLevels, 'levelUps'>>)[];
+  };
 
 /** Aufbau, Spielstand, Inventar und Zauber als JSON: Sie ändern sich mit den Regeln, ohne dass jede Änderung eine Migration braucht. */
 export const characters = pgTable(
