@@ -43,6 +43,26 @@ async function createHighElf(
   await expect(page.getByRole('heading', { level: 1, name: character.name })).toBeVisible();
 }
 
+/** Hexenmeister 1 → 2: der Unhold, zwei Anrufungen und Höllischer Tadel; `checkOptions` prüft die Klassenoptionen. */
+async function levelUpToWarlock2(page: Page, checkOptions?: (page: Page) => Promise<void>): Promise<void> {
+  await card(page).getByRole('link', { name: 'Aufsteigen' }).click();
+  await page.getByRole('button', { name: 'Weiter: Unterklasse' }).click();
+  await page.getByRole('button', { name: /^Der Unhold/ }).click();
+  await page.getByRole('button', { name: 'Weiter: Klassenoptionen' }).click();
+  for (const name of ['Teufelssicht', 'Maske der vielen Gesichter']) {
+    await page.getByRole('checkbox', { name }).click();
+  }
+  await checkOptions?.(page);
+  await page.getByRole('button', { name: 'Weiter: Zauber' }).click();
+  await page.getByRole('tab', { name: '1. Grad' }).click();
+  await page.getByRole('button', { name: 'Höllischer Tadel lernen' }).click();
+  await page
+    .getByRole('complementary', { name: 'Vorher und nachher' })
+    .getByRole('button', { name: 'Aufsteigen' })
+    .click();
+  await expect(card(page).getByText('Hochelf · Hexenmeister 2')).toBeVisible();
+}
+
 async function openTab(page: Page, name: string): Promise<void> {
   await page.getByRole('navigation', { name: 'Bereiche des Bogens' }).getByRole('link', { name, exact: true }).click();
 }
@@ -85,25 +105,29 @@ test.describe('Merkmale mit Wahl und Wirkung', () => {
   }) => {
     await createHighElf(page, { name: 'Vex', className: 'Hexenmeister', skills: ['Arkane Kunde', 'Geschichte'] });
 
-    await card(page).getByRole('link', { name: 'Aufsteigen' }).click();
-    await page.getByRole('button', { name: 'Weiter: Unterklasse' }).click();
-    await page.getByRole('button', { name: /^Der Unhold/ }).click();
-    await page.getByRole('button', { name: 'Weiter: Klassenoptionen' }).click();
-    for (const name of ['Teufelssicht', 'Maske der vielen Gesichter']) {
-      await page.getByRole('checkbox', { name }).click();
-    }
-    await expect(page.getByRole('checkbox', { name: 'Tiersprache' })).toBeDisabled();
-    await page.getByRole('button', { name: 'Weiter: Zauber' }).click();
-    await page.getByRole('tab', { name: '1. Grad' }).click();
-    await page.getByRole('button', { name: 'Höllischer Tadel lernen' }).click();
-    await page
-      .getByRole('complementary', { name: 'Vorher und nachher' })
-      .getByRole('button', { name: 'Aufsteigen' })
-      .click();
+    await levelUpToWarlock2(page, (options) =>
+      expect(options.getByRole('checkbox', { name: 'Tiersprache' })).toBeDisabled(),
+    );
 
-    await expect(card(page).getByText('Hochelf · Hexenmeister 2')).toBeVisible();
     await openTab(page, 'Merkmale');
     await expect(page.getByText('Gewählt: Teufelssicht, Maske der vielen Gesichter')).toBeAttached();
+  });
+
+  test('Given einen Hexenmeister der Stufe 2 mit zwei Anrufungen, When er bearbeitet wird, Then zählen die Anrufungen 2 / 2 und das Speichern gelingt', async ({
+    page,
+  }) => {
+    await createHighElf(page, { name: 'Vex', className: 'Hexenmeister', skills: ['Arkane Kunde', 'Geschichte'] });
+    await levelUpToWarlock2(page);
+
+    await card(page).getByRole('link', { name: 'Bearbeiten' }).click();
+    const steps = page.getByRole('navigation', { name: 'Schritte' });
+    await steps.getByRole('button', { name: /Klasse/ }).click();
+    await expect(page.getByRole('region', { name: 'Schauerliche Anrufungen' })).toContainText('2 / 2');
+    await steps.getByRole('button', { name: /Abschluss/ }).click();
+    await page.getByLabel('Name', { exact: true }).fill('Vex Aschenherz');
+    await page.getByRole('button', { name: 'Änderungen speichern' }).click();
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Vex Aschenherz' })).toBeVisible();
   });
 
   test('Given eine eigene Anpassung RK +1, When sie hinzugefügt und wieder entfernt wird, Then folgt die RK', async ({
