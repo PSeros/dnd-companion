@@ -140,6 +140,25 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
     ]);
   });
 
+  it('kuratiert Ressourcen nur auf vorhandene Spalten und leitet die Zaubervorbereitung aus der Tabelle ab', () => {
+    const entry = (key: string) => compendium.classes.find((candidate) => candidate.key === key);
+    const columnsUsed = compendium.classes.flatMap((characterClass) =>
+      characterClass.resources.flatMap((resource) =>
+        resource.uses.kind === 'column' ? [characterClass.table.columns.includes(resource.uses.column)] : [],
+      ),
+    );
+
+    expect(columnsUsed.every(Boolean)).toBe(true);
+    expect(entry('bard')?.spellPreparation?.mode).toBe('known');
+    expect(entry('cleric')?.spellPreparation).toEqual({
+      mode: 'prepared',
+      spells: { kind: 'levelPlusModifier', divisor: 1 },
+      cantripsColumn: 'Bekannte Zaubertricks',
+    });
+    expect(entry('wizard')?.spellPreparation?.mode).toBe('spellbook');
+    expect(entry('fighter')?.spellPreparation).toBeNull();
+  });
+
   it('liest Völker mit Unterarten, Größe, Bewegungsrate und Attributswerterhöhung', () => {
     const entry = (name: string) => compendium.species.find((candidate) => candidate.name === name);
 
@@ -165,5 +184,63 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
       languages: 'Zwei deiner Wahl',
     });
     expect(acolyte?.description).toContain('| W6 | Makel |\n| --- | --- |\n| 1 | Ich urteile streng');
+  });
+
+  describe('Gegenstände', () => {
+    const item = (name: string) => compendium.items.find((candidate) => candidate.name === name);
+
+    it('enthält Ausrüstung und magische Gegenstände mit eindeutigen Kennungen', () => {
+      expect(compendium.items).toHaveLength(438);
+      expect(new Set(compendium.items.map((candidate) => candidate.id)).size).toBe(438);
+    });
+
+    it('liest das Langschwert aus der Waffentabelle', () => {
+      expect(item('Langschwert')).toMatchObject({
+        category: 'weapon',
+        cost: { amount: 15, coin: 'gp' },
+        weight: 1.5,
+        weapon: { category: 'martial', damage: { dice: '1W8', type: 'slashing' }, versatileDice: '1W10' },
+      });
+    });
+
+    it('liest den Kettenpanzer mit Stärke und Nachteil beim Schleichen', () => {
+      expect(item('Kettenpanzer')?.armor).toEqual({
+        type: 'heavy',
+        armorClass: 16,
+        strength: 13,
+        stealthDisadvantage: true,
+      });
+    });
+
+    it('macht aus „Rüstung, +1, +2 oder +3“ drei Gegenstände mit eigener Seltenheit', () => {
+      const variants = ['Rüstung, +1', 'Rüstung, +2', 'Rüstung, +3'].map((name) => [
+        item(name)?.bonus,
+        item(name)?.rarity,
+      ]);
+
+      expect(variants).toEqual([
+        [1, 'rare'],
+        [2, 'veryRare'],
+        [3, 'legendary'],
+      ]);
+    });
+
+    it('kennt Einstimmung, Ladungen und Wirkung magischer Gegenstände', () => {
+      expect(item('Ring des Schutzes')).toMatchObject({ rarity: 'rare', attunement: true, changes: expect.any(Array) });
+      expect(item('Zauberstab der magischen Geschosse')?.charges).toBe(7);
+      expect(item('Nimmervoller Beutel')?.container).toEqual({ capacity: 250, weightless: true });
+    });
+
+    it('übernimmt die Werte der genannten Grundrüstung', () => {
+      expect(item('Drachenschuppenpanzer')?.armor?.armorClass).toBe(14);
+    });
+
+    it('löst jeden Paketinhalt zu einem Gegenstand auf', () => {
+      const slugs = new Set(compendium.items.map((candidate) => candidate.slug));
+      const missing = compendium.items.flatMap((pack) => pack.contents.filter((content) => !slugs.has(content.slug)));
+
+      expect(missing).toEqual([]);
+      expect(item('Entdeckerausrüstung')?.weight).toBe(29.5);
+    });
   });
 });

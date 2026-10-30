@@ -4,6 +4,7 @@ import {
   type ConditionRule,
   contentId,
   type Feature,
+  type Item,
   type Species,
   type Spell,
   slugify,
@@ -11,13 +12,14 @@ import {
 import { parseConditionSections } from '../conditions/conditionSections';
 import { toFeatures } from '../features/parsedFeature';
 import { parseSchoolLineWithClasses } from '../spells/schoolLine';
-import { spellSections } from '../spells/spellSections';
 import { parseSpellText } from '../spells/spellText';
 import { withCuratedRanges } from '../structured/curatedTables';
 import { parseHeading, StructuredDocument } from '../structured/structuredDocument';
+import { typedSections } from '../structured/typedSections';
 import { SRD521_CURATED_RANGES } from './curatedTables';
 import { parseSrd521Classes } from './srd521Classes';
 import { parseSrd521Features } from './srd521Features';
+import { parseSrd521Items } from './srd521Items';
 import { parseSrd521Backgrounds, parseSrd521Species } from './srd521Origins';
 
 export interface Srd521Compendium {
@@ -27,6 +29,7 @@ export interface Srd521Compendium {
   readonly classes: readonly ClassDescription[];
   readonly species: readonly Species[];
   readonly backgrounds: readonly Background[];
+  readonly items: readonly Item[];
 }
 
 const SOURCE = 'srd521';
@@ -43,6 +46,7 @@ export function buildSrd521Compendium(sourceText: string): Srd521Compendium {
     classes: parseSrd521Classes(document, features),
     species: parseSrd521Species(document),
     backgrounds: parseSrd521Backgrounds(document),
+    items: parseSrd521Items(document),
   };
 }
 
@@ -51,9 +55,9 @@ const HIGHER_LEVEL_LABELS = ['Verwenden von Zauberplätzen höheren Grades', 'Za
 /** 2024 steht die Klassenliste in der Schulzeile, das Ritual im Zeitaufwand („1 Minute oder Ritual“). */
 function parseSpells(document: StructuredDocument): Spell[] {
   const section = document.heading('Beschreibungen der Zauber', { level: 3 });
-  return spellSections(document, section, (line) => parseSchoolLineWithClasses(line) !== null).map(
-    ({ name, schoolLine, lines }): Spell => {
-      const { school, level, classes } = parseSchoolLineWithClasses(schoolLine) ?? {
+  return typedSections(document, section, (line) => parseSchoolLineWithClasses(line) !== null).map(
+    ({ name, typeLine, lines }): Spell => {
+      const { school, level, classes } = parseSchoolLineWithClasses(typeLine) ?? {
         school: 'abjuration',
         level: 0,
         classes: [],

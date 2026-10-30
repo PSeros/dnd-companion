@@ -90,6 +90,7 @@ describe('replacementProblems', () => {
       features: [{ slug: 'robust', edition: '2014' }],
       species: [],
       backgrounds: [],
+      items: [],
     });
 
     expect(problems).toEqual([

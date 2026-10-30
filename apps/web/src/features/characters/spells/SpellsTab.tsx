@@ -1,0 +1,74 @@
+import type { CharacterSpellsView, CharacterView } from '@dnd/application';
+import { useTranslations } from 'next-intl';
+import { EditableOnly } from '../sheet/SheetAccess';
+import { type PrepareClass, PrepareSpellsDialog, type SpellOption } from './PrepareSpellsDialog';
+import { SpellDetails } from './SpellDetails';
+import { SpellList } from './SpellList';
+import { SpellsSidebar } from './SpellsSidebar';
+import { spellGroups } from './spellsPresenter';
+
+export interface SpellsTabInput {
+  /** Alle Zauber der Regelversion, die der Besitzer sehen darf – für den Dialog „Zauber vorbereiten“ */
+  readonly options: readonly SpellOption[];
+}
+
+/** Links Zauberwirken, Konzentration, Ressourcen und Ladungen; rechts die Zauber nach Grad zum Aufklappen */
+export function SpellsTab(props: { readonly view: CharacterView; readonly input: SpellsTabInput | null }) {
+  const t = useTranslations();
+  const { view, input } = props;
+  const { sheet } = view;
+  if (sheet === null) {
+    return null;
+  }
+  const details = Object.fromEntries(
+    view.spells.entries.map(({ entry, spell }) => [
+      `${entry.className}:${entry.spell.id}`,
+      <SpellDetails key={entry.spell.id} spell={spell} />,
+    ]),
+  );
+  return (
+    <div className="flex flex-wrap items-start gap-4">
+      <aside aria-label={t('characters.spells.sidebar')} className="w-full space-y-3 sm:max-w-xs sm:flex-[1_1_16rem]">
+        <SpellsSidebar view={view} sheet={sheet} />
+      </aside>
+      <div className="min-w-0 flex-[999_1_28rem]">
+        <SpellList
+          characterId={view.character.id}
+          groups={spellGroups(view.spells, sheet, t)}
+          details={details}
+          concentratingOn={view.character.state.concentratingOn}
+          showClass={view.spells.classes.length > 1}
+          actions={
+            input !== null && (
+              <EditableOnly>
+                <PrepareSpellsDialog
+                  characterId={view.character.id}
+                  classes={prepareClasses(view.spells)}
+                  options={input.options}
+                />
+              </EditableOnly>
+            )
+          }
+        />
+      </div>
+    </div>
+  );
+}
+
+function prepareClasses(spells: CharacterSpellsView): PrepareClass[] {
+  return spells.classes.map((summary) => ({
+    ...summary,
+    entries: spells.entries
+      .filter(({ entry }) => entry.className === summary.className)
+      .map(({ entry }) => ({
+        spellId: entry.spell.id,
+        level: entry.spell.level,
+        alwaysPrepared: entry.alwaysPrepared,
+      })),
+  }));
+}
+
+/** Den Reiter gibt es nur für Charaktere, die zaubern oder Zauber haben. */
+export function hasSpellsTab(spells: CharacterSpellsView): boolean {
+  return spells.classes.length > 0 || spells.entries.length > 0;
+}

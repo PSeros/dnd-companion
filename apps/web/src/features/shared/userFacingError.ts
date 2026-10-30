@@ -1,6 +1,7 @@
 import {
   CampaignNotFoundError,
   CharacterNotFoundError,
+  CompendiumEntryNotFoundError,
   ConcurrentModificationError,
   HomebrewNotFoundError,
   InvalidCharacterBuildError,
@@ -8,18 +9,32 @@ import {
   UnreadableImageError,
 } from '@dnd/application';
 import {
+  AttunementError,
+  CampaignEditionMismatchError,
   CampaignPermissionError,
   CharacterPermissionError,
+  CharacterSpellNotFoundError,
+  DuplicateSpellError,
   HomebrewEditionMismatchError,
   HomebrewPermissionError,
   InvalidCampaignError,
   InvalidCharacterNameError,
   InvalidCharacterNotesError,
+  InvalidCharacterProfileError,
+  InvalidCoinAmountError,
+  InvalidContainerError,
   InvalidHomebrewError,
+  InvalidInventoryEntryError,
   InvalidInviteError,
   InvalidPortraitError,
+  InvalidSpellSlotError,
+  InventoryEntryNotFoundError,
   InviteNotUsableError,
+  NotASpellcastingClassError,
   NotCampaignMemberError,
+  NotEnoughCoinsError,
+  NotEnoughResourceError,
+  ResourcePoolNotFoundError,
 } from '@dnd/domain';
 
 type ErrorClass = abstract new (...args: never[]) => Error;
@@ -43,12 +58,29 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [InvalidPortraitError, 'errors.portraitInvalid'],
   [UnreadableImageError, 'errors.portraitUnreadable'],
   [InvalidCharacterNotesError, 'errors.notesTooLong'],
+  [InvalidCharacterProfileError, 'errors.profileTooLong'],
+  [CampaignEditionMismatchError, 'errors.editionMismatch'],
+  [CompendiumEntryNotFoundError, 'errors.compendiumEntryNotFound'],
+  [InventoryEntryNotFoundError, 'errors.inventoryEntryNotFound'],
+  [InvalidInventoryEntryError, 'errors.invalidInput'],
+  [InvalidCoinAmountError, 'errors.invalidInput'],
+  [InvalidContainerError, 'errors.invalidContainer'],
+  [NotEnoughCoinsError, 'errors.notEnoughCoins'],
+  [DuplicateSpellError, 'errors.duplicateSpell'],
+  [CharacterSpellNotFoundError, 'errors.characterSpellNotFound'],
+  [NotASpellcastingClassError, 'errors.invalidInput'],
+  [InvalidSpellSlotError, 'errors.invalidSpellSlot'],
+  [NotEnoughResourceError, 'errors.notEnoughResource'],
+  [ResourcePoolNotFoundError, 'errors.invalidInput'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */
 export function userFacingMessageKey(error: unknown): string | null {
   if (error instanceof InviteNotUsableError) {
     return `invite.unusable.${error.status}`;
+  }
+  if (error instanceof AttunementError) {
+    return `errors.attunement.${error.reason}`;
   }
   const match = MESSAGE_KEYS.find(([errorClass]) => error instanceof errorClass);
   return match?.[1] ?? null;

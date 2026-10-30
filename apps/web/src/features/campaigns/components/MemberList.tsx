@@ -4,7 +4,6 @@ import { useFormatter, useTranslations } from 'next-intl';
 import { MemberAvatar } from './MemberAvatar';
 import { RemoveMemberButton } from './RemoveMemberButton';
 import { RoleBadge } from './RoleBadge';
-import { RoleSelectForm } from './RoleSelectForm';
 
 export function MemberList({ overview }: { readonly overview: CampaignOverview }) {
   return (
@@ -33,17 +32,7 @@ function MemberRow({ overview, member }: { readonly overview: CampaignOverview; 
           {t('joined', { date: format.dateTime(member.joinedAt, { dateStyle: 'medium' }) })}
         </p>
       </div>
-      {member.canChangeRole && member.role !== 'gm' ? (
-        <RoleSelectForm
-          campaignId={overview.id}
-          memberId={member.userId}
-          memberName={name}
-          currentRole={member.role}
-          assignableRoles={overview.assignableRoles}
-        />
-      ) : (
-        <RoleBadge role={member.role} />
-      )}
+      <RoleBadge role={member.role} />
       {member.canRemove && (
         <RemoveMemberButton campaignId={overview.id} memberId={member.userId} isViewer={member.isViewer} />
       )}

@@ -1,12 +1,6 @@
 import type { CampaignId, UserId } from '../shared/ids';
-import {
-  type AssignableRole,
-  type CampaignPermission,
-  type CampaignRole,
-  hasCampaignPermission,
-  outranks,
-  rolesAssignableBy,
-} from './campaignRole';
+import { type CampaignPermission, type CampaignRole, hasCampaignPermission } from './campaignRole';
+import { type CampaignRules, DEFAULT_CAMPAIGN_RULES } from './campaignRules';
 import type { Edition } from './edition';
 
 const MAX_NAME_LENGTH = 80;
@@ -25,6 +19,7 @@ export interface Campaign {
   readonly edition: Edition;
   readonly createdAt: Date;
   readonly members: readonly CampaignMember[];
+  readonly rules: CampaignRules;
   /** Für optimistisches Locking – wird ausschließlich von Repositories erhöht. */
   readonly version: number;
 }
@@ -79,6 +74,7 @@ export function createCampaign(input: NewCampaign): Campaign {
     edition: input.edition,
     createdAt: input.createdAt,
     members: [{ userId: input.gameMasterId, role: 'gm', joinedAt: input.createdAt }],
+    rules: DEFAULT_CAMPAIGN_RULES,
     version: 0,
   };
 }
@@ -108,22 +104,6 @@ export function addMember(campaign: Campaign, member: CampaignMember): Campaign 
   return { ...campaign, members: [...campaign.members, member] };
 }
 
-export function changeMemberRole(
-  campaign: Campaign,
-  change: MemberChange & { readonly role: AssignableRole },
-): Campaign {
-  if (
-    !canManageMember(campaign, change) ||
-    !rolesAssignableBy(requireRole(campaign, change.actorId)).includes(change.role)
-  ) {
-    throw new CampaignPermissionError('changeMemberRole');
-  }
-  const members = campaign.members.map((member) =>
-    member.userId === change.memberId ? { ...member, role: change.role } : member,
-  );
-  return { ...campaign, members };
-}
-
 export function removeMember(campaign: Campaign, change: MemberChange): Campaign {
   if (!canRemoveMember(campaign, change)) {
     throw new CampaignPermissionError('removeMember');
@@ -131,18 +111,20 @@ export function removeMember(campaign: Campaign, change: MemberChange): Campaign
   return { ...campaign, members: campaign.members.filter((member) => member.userId !== change.memberId) };
 }
 
-export function assertMayInvite(campaign: Campaign, actorId: UserId, role: AssignableRole): void {
-  assertCampaignPermission(campaign, actorId, 'manageInvites');
-  if (!rolesAssignableBy(requireRole(campaign, actorId)).includes(role)) {
-    throw new CampaignPermissionError('inviteWithRole');
-  }
+/** Optionale Regeln wie die Traglast legt nur die Spielleitung fest. */
+export function changeCampaignRules(
+  campaign: Campaign,
+  change: { readonly actorId: UserId; readonly rules: CampaignRules },
+): Campaign {
+  assertCampaignPermission(campaign, change.actorId, 'editSettings');
+  return { ...campaign, rules: change.rules };
 }
 
-/** Darf der Akteur Rolle oder Mitgliedschaft dieses Mitglieds verwalten? */
+/** Die Spielleitung verwaltet die Mitspieler – sich selbst kann sie nicht entfernen. */
 export function canManageMember(campaign: Campaign, change: MemberChange): boolean {
   const actorRole = requireRole(campaign, change.actorId);
   const memberRole = requireRole(campaign, change.memberId);
-  return hasCampaignPermission(actorRole, 'manageMembers') && outranks(actorRole, memberRole);
+  return hasCampaignPermission(actorRole, 'manageMembers') && memberRole !== 'gm';
 }
 
 export function canRemoveMember(campaign: Campaign, change: MemberChange): boolean {

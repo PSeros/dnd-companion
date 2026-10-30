@@ -133,6 +133,10 @@ class InMemoryCharacterRepository implements CharacterRepository {
     return this.table.values().filter((character) => character.ownerId === ownerId);
   }
 
+  async findByCampaign(campaignId: CampaignId): Promise<readonly Character[]> {
+    return this.table.values().filter((character) => character.campaignId === campaignId);
+  }
+
   async save(character: Character): Promise<void> {
     this.table.save(character.id, character);
   }

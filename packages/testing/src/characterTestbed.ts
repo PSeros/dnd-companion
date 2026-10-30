@@ -1,16 +1,24 @@
 import {
+  AssignCharacterToCampaign,
+  ChangeCharacterState,
+  ChangeInventory,
+  ChangeSpells,
   CreateCharacter,
   DeleteCharacter,
+  GetCampaignHeroes,
   GetCharacter,
   GetCharacterPortrait,
+  GetCharacterProfile,
   ListBuildOptions,
   ListMyCharacters,
   RemoveCharacterPortrait,
   SetCharacterPortrait,
+  UnassignCharacter,
   UpdateCharacterNotes,
+  UpdateCharacterProfile,
 } from '@dnd/application';
 import { type CharacterBuild, type CharacterId, EMPTY_BUILD, type UserId } from '@dnd/domain';
-import { aBackground, aClass, aFeature, aSpecies } from './compendiumBuilders';
+import { aBackground, aClass, aFeature, anItem, aSpecies, aSpell } from './compendiumBuilders';
 import { CompendiumTestbed } from './compendiumTestbed';
 import type { CatalogContent } from './inMemoryCompendiumCatalog';
 import { PassThroughImageProcessor } from './passThroughImageProcessor';
@@ -23,7 +31,25 @@ const wizard = aClass({
   savingThrows: ['intelligence', 'wisdom'],
   skillChoice: { count: 2, options: ['arcana', 'history', 'insight', 'religion'] },
   spellcasting: { ability: 'intelligence', progression: 'full' },
+  spellPreparation: {
+    mode: 'spellbook',
+    spells: { kind: 'levelPlusModifier', divisor: 1 },
+    cantripsColumn: 'Bekannte Zaubertricks',
+  },
+  resources: [
+    {
+      id: 'wizard.arcaneRecovery',
+      name: 'Arkane Erholung',
+      levels: { from: 1, to: 20 },
+      uses: { kind: 'steps', steps: [[1, 1]] },
+      recharges: [{ on: 'longRest', amount: 'all' }],
+    },
+  ],
   subclassLevel: 2,
+  table: {
+    columns: ['Übungsbonus', 'Bekannte Zaubertricks'],
+    rows: Array.from({ length: 20 }, (_, index) => [`+${2 + Math.floor(index / 4)}`, index < 3 ? '3' : '4']),
+  },
 });
 const elf = aSpecies({ name: 'Elf', abilityScoreIncrease: { fixed: { dexterity: 2 }, choice: null } });
 const highElf = aSpecies({
@@ -35,11 +61,77 @@ const highElf = aSpecies({
 });
 const acolyte = aBackground({ name: 'Tempeldiener', skillProficiencies: ['insight', 'religion'] });
 
+const armor = (type: 'light' | 'medium' | 'heavy' | 'shield', armorClass: number) => ({
+  type,
+  armorClass,
+  strength: null,
+  stealthDisadvantage: false,
+});
+
+/** Ausrüstung nach SRD 5.1: Rüstungen, eine Waffe, ein Rucksack samt Paket und ein magischer Ring */
+export const CHARACTER_ITEMS = [
+  anItem({ name: 'Kettenhemd', category: 'armor', weight: 10, armor: armor('medium', 13) }),
+  anItem({ name: 'Schild', category: 'armor', weight: 3, armor: armor('shield', 2) }),
+  anItem({
+    name: 'Dolch',
+    category: 'weapon',
+    weight: 0.5,
+    weapon: {
+      category: 'simple',
+      kind: 'melee',
+      damage: { dice: '1W4', type: 'piercing' },
+      versatileDice: null,
+      range: { normal: 6, long: 18 },
+      properties: ['finesse', 'light', 'thrown'],
+      propertiesText: 'Finesse, leicht, Wurfwaffe (Reichweite 6/18)',
+      mastery: null,
+    },
+  }),
+  anItem({ name: 'Rucksack', weight: 2.5, container: { capacity: 15, weightless: false } }),
+  anItem({ name: 'Fackel', weight: 0.5 }),
+  anItem({
+    name: 'Entdeckerausrüstung',
+    slug: 'entdeckerausruestung',
+    weight: 7.5,
+    contents: [
+      { slug: 'rucksack', quantity: 1 },
+      { slug: 'fackel', quantity: 10 },
+    ],
+  }),
+  anItem({
+    name: 'Ring des Schutzes',
+    slug: 'ring-des-schutzes',
+    category: 'ring',
+    rarity: 'rare',
+    attunement: true,
+    weight: null,
+    changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }],
+  }),
+];
+
+/** Zauber nach SRD 5.1: ein Zaubertrick, Grad 1 und 2, ein Ritual mit Konzentration, einer nur für Kleriker */
+export const CHARACTER_SPELLS = [
+  aSpell({ name: 'Feuerpfeil', level: 0 }),
+  aSpell({ name: 'Magisches Geschoss', level: 1 }),
+  aSpell({ name: 'Magie entdecken', level: 1, school: 'divination', ritual: true, concentration: true }),
+  aSpell({ name: 'Spinnennetz', level: 2, school: 'conjuration', concentration: true }),
+  aSpell({ name: 'Heilendes Wort', level: 1, classes: ['cleric', 'bard'] }),
+  aSpell({
+    name: 'Magisches Geschoss',
+    slug: 'magisches-geschoss',
+    id: 'srd521:magisches-geschoss',
+    source: 'srd521',
+    edition: '2024',
+  }),
+];
+
 /** Ein kleiner Katalog nach SRD 5.1: Magier, Elf mit Hochelf, Tempeldiener */
 export const CHARACTER_CATALOG: CatalogContent = {
   classes: [wizard],
   species: [elf, highElf],
   backgrounds: [acolyte],
+  items: CHARACTER_ITEMS,
+  spells: CHARACTER_SPELLS,
   features: [
     aFeature({
       name: 'Hervorrufungsexperte',
@@ -83,6 +175,14 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly removePortrait;
   readonly getPortrait;
   readonly updateNotes;
+  readonly changeInventory;
+  readonly changeSpells;
+  readonly changeState;
+  readonly assignToCampaign;
+  readonly unassign;
+  readonly getProfile;
+  readonly updateProfile;
+  readonly getCampaignHeroes;
 
   constructor(content: CatalogContent = CHARACTER_CATALOG) {
     super(content);
@@ -90,6 +190,7 @@ export class CharacterTestbed extends CompendiumTestbed {
       ...this.compendiumDeps,
       ids: new SequentialIdGenerator('character'),
       images: new PassThroughImageProcessor(),
+      users: this.users,
     };
     this.listBuildOptions = new ListBuildOptions(deps);
     this.createCharacter = new CreateCharacter(deps);
@@ -100,6 +201,14 @@ export class CharacterTestbed extends CompendiumTestbed {
     this.removePortrait = new RemoveCharacterPortrait(deps);
     this.getPortrait = new GetCharacterPortrait(deps);
     this.updateNotes = new UpdateCharacterNotes(deps);
+    this.changeInventory = new ChangeInventory(deps);
+    this.changeSpells = new ChangeSpells(deps);
+    this.changeState = new ChangeCharacterState(deps);
+    this.assignToCampaign = new AssignCharacterToCampaign(deps);
+    this.unassign = new UnassignCharacter(deps);
+    this.getProfile = new GetCharacterProfile(deps);
+    this.updateProfile = new UpdateCharacterProfile(deps);
+    this.getCampaignHeroes = new GetCampaignHeroes(deps);
   }
 
   async characterOf(ownerId: UserId, name = 'Elaria'): Promise<CharacterId> {

@@ -1,5 +1,12 @@
 import { ConcurrentModificationError, type CampaignRepository } from '@dnd/application';
-import { asCampaignId, asUserId, type Campaign, type CampaignId, type UserId } from '@dnd/domain';
+import {
+  asCampaignId,
+  asUserId,
+  type Campaign,
+  type CampaignId,
+  DEFAULT_CAMPAIGN_RULES,
+  type UserId,
+} from '@dnd/domain';
 import { and, eq, inArray } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { campaignMembers, campaigns } from '../db/schema';
@@ -87,6 +94,7 @@ function campaignColumns(campaign: Campaign) {
     name: campaign.name,
     description: campaign.description,
     edition: campaign.edition,
+    rules: campaign.rules,
     createdAt: campaign.createdAt,
   };
 }
@@ -97,6 +105,8 @@ function toCampaign(row: CampaignRow, members: readonly MemberRow[]): Campaign {
     name: row.name,
     description: row.description,
     edition: row.edition,
+    // Später hinzugekommene Regeln fehlen in älteren Zeilen und gelten dann mit ihrem Standard.
+    rules: { ...DEFAULT_CAMPAIGN_RULES, ...row.rules },
     createdAt: row.createdAt,
     version: row.version,
     members: members.map((member) => ({

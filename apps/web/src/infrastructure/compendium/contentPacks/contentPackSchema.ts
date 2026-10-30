@@ -1,9 +1,12 @@
 import {
   ABILITIES,
+  ARMOR_TYPES,
   CHARACTER_CLASSES,
   CREATURE_SIZES,
   EDITIONS,
   FEAT_CATEGORIES,
+  ITEM_CATEGORIES,
+  ITEM_RARITIES,
   SKILLS,
   SPELL_SCHOOLS,
   SPELLCASTING_CLASSES,
@@ -92,6 +95,58 @@ const backgroundSchema = z.strictObject({
   replaces,
 });
 
+const MAX_WEIGHT_KG = 1000;
+const MAX_CHARGES = 100;
+const MAX_BONUS = 3;
+const MAX_BUNDLE = 1000;
+const MAX_ARMOR_CLASS = 30;
+
+/**
+ * Werte stehen wie in den Tabellen des Regelwerks („50 GM“, „1W8 Hieb“, „Vielseitig (1W10)“). Magische Waffen und
+ * Rüstungen übernehmen mit `base` die Werte einer Waffe oder Rüstung derselben Regelversion.
+ */
+const itemSchema = z.strictObject({
+  type: z.literal('item'),
+  name,
+  category: z.enum(ITEM_CATEGORIES),
+  /** Ohne Angabe nichtmagisch */
+  rarity: z.enum(ITEM_RARITIES).optional(),
+  attunement: z.boolean().default(false),
+  attunementRequirement: shortText.optional(),
+  cost: shortText.optional(),
+  /** Kilogramm pro Stück */
+  weight: z.number().min(0).max(MAX_WEIGHT_KG).optional(),
+  bundle: z.int().min(1).max(MAX_BUNDLE).default(1),
+  charges: z.int().min(1).max(MAX_CHARGES).optional(),
+  bonus: z.int().min(1).max(MAX_BONUS).optional(),
+  /** Name oder Kennung einer Waffe bzw. Rüstung derselben Regelversion, z. B. „Kriegshammer“ */
+  base: shortText.optional(),
+  weapon: z
+    .strictObject({
+      category: z.enum(['simple', 'martial']),
+      kind: z.enum(['melee', 'ranged']),
+      damage: shortText,
+      properties: shortText.default('−'),
+      mastery: shortText.optional(),
+    })
+    .optional(),
+  armor: z
+    .strictObject({
+      type: z.enum(ARMOR_TYPES),
+      armorClass: z.int().min(0).max(MAX_ARMOR_CLASS),
+      strength: z.int().min(1).max(MAX_ARMOR_CLASS).optional(),
+      stealthDisadvantage: z.boolean().default(false),
+    })
+    .optional(),
+  container: z
+    .strictObject({
+      capacity: z.number().positive().max(MAX_WEIGHT_KG).optional(),
+      weightless: z.boolean().default(false),
+    })
+    .optional(),
+  replaces,
+});
+
 /** Ein Eintrag pro Markdown-Datei; `type` bestimmt die übrigen Felder. */
 export const entrySchema = z.discriminatedUnion('type', [
   spellSchema,
@@ -117,10 +172,15 @@ export const entrySchema = z.discriminatedUnion('type', [
   z.strictObject({ type: z.literal('backgroundFeature'), name, origin: name, replaces }),
   speciesSchema,
   backgroundSchema,
+  itemSchema,
 ]);
 
 export type PackEntry = z.infer<typeof entrySchema>;
 export type SpellPackEntry = Extract<PackEntry, { type: 'spell' }>;
 export type SpeciesPackEntry = Extract<PackEntry, { type: 'species' }>;
 export type BackgroundPackEntry = Extract<PackEntry, { type: 'background' }>;
-export type FeaturePackEntry = Exclude<PackEntry, SpellPackEntry | SpeciesPackEntry | BackgroundPackEntry>;
+export type ItemPackEntry = Extract<PackEntry, { type: 'item' }>;
+export type FeaturePackEntry = Exclude<
+  PackEntry,
+  SpellPackEntry | SpeciesPackEntry | BackgroundPackEntry | ItemPackEntry
+>;

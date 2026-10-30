@@ -1,6 +1,5 @@
 'use client';
 
-import type { AssignableRole } from '@dnd/domain';
 import { Link2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
@@ -10,33 +9,16 @@ import { OptionSelect } from '@/components/ui/option-select';
 import { FormError } from '../../shared/FormError';
 import { IDLE_FORM_STATE } from '../../shared/formState';
 import { createInviteAction } from '../actions';
-import { RoleIcon } from './RoleBadge';
 
 const VALIDITY_DAYS = [1, 7, 30] as const;
 
-export function CreateInviteForm(props: {
-  readonly campaignId: string;
-  readonly assignableRoles: readonly AssignableRole[];
-}) {
+/** Wer über den Link kommt, spielt mit. */
+export function CreateInviteForm(props: { readonly campaignId: string }) {
   const t = useTranslations();
   const [state, formAction, pending] = useActionState(createInviteAction.bind(null, props.campaignId), IDLE_FORM_STATE);
   return (
     <form action={formAction} className="space-y-4">
-      <div className="grid gap-4 sm:grid-cols-3">
-        <div className="space-y-2">
-          <Label htmlFor="invite-role">{t('campaigns.invites.role')}</Label>
-          <OptionSelect
-            id="invite-role"
-            name="role"
-            defaultValue="player"
-            className="w-full"
-            options={props.assignableRoles.map((role) => ({
-              value: role,
-              label: t(`roles.${role}`),
-              icon: <RoleIcon role={role} />,
-            }))}
-          />
-        </div>
+      <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-2">
           <Label htmlFor="invite-validity">{t('campaigns.invites.validity')}</Label>
           <OptionSelect

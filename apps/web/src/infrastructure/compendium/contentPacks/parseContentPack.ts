@@ -2,6 +2,7 @@ import {
   type Background,
   type ContentPack,
   type Feature,
+  type Item,
   packSource,
   slugify,
   type Species,
@@ -11,7 +12,7 @@ import { parse } from 'yaml';
 import { z } from 'zod';
 import { entrySchema, manifestSchema } from './contentPackSchema';
 import { type FrontmatterDocument, parseFrontmatter } from './frontmatter';
-import { toBackground, toFeature, toSpecies, toSpell } from './packEntries';
+import { toBackground, toFeature, toItem, toSpecies, toSpell } from './packEntries';
 
 /** Ein Paketordner, wie er von der Platte kommt; Pfade relativ zum Ordner */
 export interface PackFolder {
@@ -45,6 +46,7 @@ export interface ParsedContentPack {
   readonly features: readonly Located<Feature>[];
   readonly species: readonly Located<Species>[];
   readonly backgrounds: readonly Located<Background>[];
+  readonly items: readonly Located<Item>[];
   readonly problems: readonly ContentPackProblem[];
 }
 
@@ -56,7 +58,15 @@ const GERMAN_MESSAGES = { error: z.locales.de().localeError };
 export function parseContentPack(folder: PackFolder): ParsedContentPack {
   const manifest = readManifest(folder);
   if (!manifest.ok) {
-    return { pack: null, spells: [], features: [], species: [], backgrounds: [], problems: [manifest.problem] };
+    return {
+      pack: null,
+      spells: [],
+      features: [],
+      species: [],
+      backgrounds: [],
+      items: [],
+      problems: [manifest.problem],
+    };
   }
   const id = slugify(folder.name);
   const pack: ContentPack = { id, source: packSource(id), ...manifest.value };
@@ -67,6 +77,7 @@ export function parseContentPack(folder: PackFolder): ParsedContentPack {
     features: results.flatMap((result) => (result.kind === 'feature' ? [result.located] : [])),
     species: results.flatMap((result) => (result.kind === 'species' ? [result.located] : [])),
     backgrounds: results.flatMap((result) => (result.kind === 'background' ? [result.located] : [])),
+    items: results.flatMap((result) => (result.kind === 'item' ? [result.located] : [])),
     problems: results.flatMap((result) => (result.kind === 'problem' ? [result.problem] : [])),
   };
 }
@@ -91,6 +102,7 @@ type EntryResult =
   | { readonly kind: 'feature'; readonly located: Located<Feature> }
   | { readonly kind: 'species'; readonly located: Located<Species> }
   | { readonly kind: 'background'; readonly located: Located<Background> }
+  | { readonly kind: 'item'; readonly located: Located<Item> }
   | { readonly kind: 'problem'; readonly problem: ContentPackProblem }
   | { readonly kind: 'skipped' };
 
@@ -123,6 +135,8 @@ function toEntry(file: string, document: FrontmatterDocument, pack: ContentPack)
       return { kind: 'species', located: located(toSpecies(entry, document.body, pack)) };
     case 'background':
       return { kind: 'background', located: located(toBackground(entry, document.body, pack)) };
+    case 'item':
+      return { kind: 'item', located: located(toItem(entry, document.body, pack)) };
     default:
       return { kind: 'feature', located: located(toFeature(entry, document.body, pack)) };
   }

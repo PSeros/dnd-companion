@@ -1,5 +1,5 @@
-import { index, integer, pgEnum, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
-import { CAMPAIGN_ROLES, EDITIONS } from '@dnd/domain';
+import { index, integer, jsonb, pgEnum, pgTable, primaryKey, text, timestamp, uuid } from 'drizzle-orm/pg-core';
+import { CAMPAIGN_ROLES, type CampaignRules, DEFAULT_CAMPAIGN_RULES, EDITIONS } from '@dnd/domain';
 import { user } from './auth';
 
 export const editionEnum = pgEnum('edition', EDITIONS);
@@ -10,6 +10,8 @@ export const campaigns = pgTable('campaigns', {
   name: text('name').notNull(),
   description: text('description').notNull().default(''),
   edition: editionEnum('edition').notNull(),
+  /** Optionale Regeln als JSON: Neue Regeln brauchen so keine Migration, ältere Zeilen ergänzt der Adapter. */
+  rules: jsonb('rules').$type<Partial<CampaignRules>>().notNull().default(DEFAULT_CAMPAIGN_RULES),
   createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
   version: integer('version').notNull(),
 });
@@ -39,7 +41,6 @@ export const campaignInvites = pgTable(
     campaignId: uuid('campaign_id')
       .notNull()
       .references(() => campaigns.id, { onDelete: 'cascade' }),
-    role: campaignRoleEnum('role').notNull(),
     createdBy: text('created_by')
       .notNull()
       .references(() => user.id, { onDelete: 'cascade' }),

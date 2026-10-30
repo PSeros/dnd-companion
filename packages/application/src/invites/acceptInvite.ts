@@ -25,7 +25,7 @@ export class AcceptInvite {
         return { campaignId: campaign.id, joined: false };
       }
       await invites.save(redeemInvite(invite, now));
-      await campaigns.save(addMember(campaign, { userId: input.actorId, role: invite.role, joinedAt: now }));
+      await campaigns.save(addMember(campaign, { userId: input.actorId, role: 'player', joinedAt: now }));
       return { campaignId: campaign.id, joined: true };
     });
   }

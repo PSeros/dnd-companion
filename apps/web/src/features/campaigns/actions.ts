@@ -1,8 +1,9 @@
 'use server';
 
-import { ASSIGNABLE_ROLES, asCampaignId, asInviteToken, asUserId, EDITIONS } from '@dnd/domain';
+import { asCampaignId, asInviteToken, asUserId, EDITIONS, ENCUMBRANCE_RULES } from '@dnd/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
+import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
@@ -19,7 +20,6 @@ const memberTargetSchema = z.object({ campaignId: z.uuid(), memberId: z.string()
 const inviteTargetSchema = z.object({ campaignId: z.uuid(), token: z.string().min(1) });
 
 const createInviteSchema = z.object({
-  role: z.enum(ASSIGNABLE_ROLES),
   validity: z.enum(['1', '7', '30', 'never']),
   maxUses: z.enum(['1', '5', 'unlimited']),
 });
@@ -37,29 +37,6 @@ export async function createCampaignAction(_previous: FormState, formData: FormD
     return outcome.state;
   }
   redirect(`/campaigns/${outcome.value.campaignId}`);
-}
-
-export async function changeMemberRoleAction(
-  target: { readonly campaignId: string; readonly memberId: string },
-  _previous: FormState,
-  formData: FormData,
-): Promise<FormState> {
-  const user = await requireUser();
-  const parsedTarget = memberTargetSchema.safeParse(target);
-  const role = z.enum(ASSIGNABLE_ROLES).safeParse(formData.get('role'));
-  if (!parsedTarget.success || !role.success) {
-    return invalidInputState();
-  }
-  const { campaignId, memberId } = parsedTarget.data;
-  const outcome = await attemptAction(() =>
-    serverContainer().useCases.changeMemberRole.execute({
-      actorId: user.id,
-      campaignId: asCampaignId(campaignId),
-      memberId: asUserId(memberId),
-      role: role.data,
-    }),
-  );
-  return settle(outcome, campaignId);
 }
 
 export async function removeMemberAction(
@@ -100,7 +77,6 @@ export async function createInviteAction(
     serverContainer().useCases.createInvite.execute({
       actorId: user.id,
       campaignId: asCampaignId(parsedCampaignId.data),
-      role: parsed.data.role,
       validForDays: parsed.data.validity === 'never' ? null : Number(parsed.data.validity),
       maxUses: parsed.data.maxUses === 'unlimited' ? null : Number(parsed.data.maxUses),
     }),
@@ -143,4 +119,30 @@ function settle(outcome: ActionOutcome<unknown>, campaignId: string): FormState 
   }
   revalidatePath(`/campaigns/${campaignId}`, 'layout');
   return IDLE_FORM_STATE;
+}
+
+/** Optionale Regeln des Abenteuers; ob der Akteur sie ändern darf, prüft der Use Case. */
+export async function updateCampaignRulesAction(
+  campaignId: string,
+  _previous: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const user = await requireUser();
+  const id = z.uuid().safeParse(campaignId);
+  const encumbrance = z.enum(ENCUMBRANCE_RULES).safeParse(formData.get('encumbrance'));
+  if (!id.success || !encumbrance.success) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.updateCampaignRules.execute({
+      actorId: user.id,
+      campaignId: asCampaignId(id.data),
+      rules: { encumbrance: encumbrance.data },
+    }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath(`/campaigns/${id.data}/rules`);
+  return { status: 'success', message: (await getTranslations('campaignRules'))('saved') };
 }

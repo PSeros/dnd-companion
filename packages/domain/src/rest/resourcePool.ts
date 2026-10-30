@@ -32,6 +32,21 @@ export class NotEnoughResourceError extends Error {
   }
 }
 
+export class ResourcePoolNotFoundError extends Error {
+  constructor(poolId: string) {
+    super(`Keine solche Ressource: ${poolId}`);
+    this.name = 'ResourcePoolNotFoundError';
+  }
+}
+
+export function findPool(pools: readonly ResourcePool[], poolId: string): ResourcePool {
+  const pool = pools.find((candidate) => candidate.id === poolId);
+  if (pool === undefined) {
+    throw new ResourcePoolNotFoundError(poolId);
+  }
+  return pool;
+}
+
 export function usedOf(pool: ResourcePool, usage: ResourceUsage): number {
   return Math.min(pool.maximum, usage[pool.id] ?? 0);
 }

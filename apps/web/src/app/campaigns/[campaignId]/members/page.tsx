@@ -38,7 +38,7 @@ export default async function CampaignMembersPage({ params }: { readonly params:
             <p className="mt-1 text-sm text-muted-foreground">{t('invites.subtitle')}</p>
           </div>
           <div className="rounded-xl border bg-card p-5 sm:p-6">
-            <CreateInviteForm campaignId={campaign.id} assignableRoles={campaign.assignableRoles} />
+            <CreateInviteForm campaignId={campaign.id} />
           </div>
           <InviteList campaignId={campaign.id} invites={invites} baseUrl={publicBaseUrl()} />
         </section>

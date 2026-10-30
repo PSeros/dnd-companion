@@ -1,0 +1,2 @@
+ALTER TABLE "campaigns" ADD COLUMN "rules" jsonb DEFAULT '{"encumbrance":"standard"}'::jsonb NOT NULL;--> statement-breakpoint
+ALTER TABLE "characters" ADD COLUMN "inventory" jsonb DEFAULT '{"entries":[],"coins":{"cp":0,"sp":0,"ep":0,"gp":0,"pp":0}}'::jsonb NOT NULL;

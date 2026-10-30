@@ -19,7 +19,6 @@ function anInvite(overrides: Partial<NewInvite> = {}): CampaignInvite {
   return createInvite({
     token: asInviteToken('token-1'),
     campaignId: asCampaignId('c-1'),
-    role: 'player',
     createdBy: asUserId('gm'),
     createdAt: CREATED_AT,
     expiresAt: TWO_DAYS_LATER,

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classFeaturesOf, classGroupsOf } from './classDescription';
+import { type ClassTable, classFeaturesOf, classGroupsOf, classTableValue } from './classDescription';
 import type { Feature } from './feature';
 
 function aFeature(changes: Partial<Feature>): Feature {
@@ -49,5 +49,27 @@ describe('classGroupsOf', () => {
     const result = classGroupsOf(features, warlock);
 
     expect(result).toEqual({ subclasses: ['Der Große Alte', 'Der Unhold'], optionLists: ['Schauerliche Anrufung'] });
+  });
+});
+
+describe('classTableValue', () => {
+  const table: ClassTable = {
+    columns: ['Übungsbonus', 'Kampfrausch-Anzahl', 'Ki-Punkte'],
+    rows: [
+      ['+2', '2', '−'],
+      ['+2', 'Unbegrenzt', '2'],
+    ],
+  };
+
+  it.each([
+    ['Kampfrausch-Anzahl', 1, 2],
+    ['Ki-Punkte', 1, 0],
+    ['Ki-Punkte', 2, 2],
+    ['Kampfrausch-Anzahl', 2, null],
+    ['Zaubereipunkte', 1, null],
+  ])('Given die Spalte %s, When Stufe %i gelesen wird, Then ist der Wert %s', (column, level, expected) => {
+    const value = classTableValue(table, column, level);
+
+    expect(value).toBe(expected);
   });
 });

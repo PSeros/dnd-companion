@@ -33,6 +33,31 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "toolProficiencies": null,
     "startingEquipment": "Wähle A oder B aus: (A) Zweihandaxt, vier Beile, Entdeckerausrüstung und 15 GM oder (B) 75 GM",
     "spellcasting": null,
+    "spellPreparation": null,
+    "resources": [
+      {
+        "id": "barbarian.rage",
+        "name": "Kampfrausch",
+        "levels": {
+          "from": 1,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Kampfrausch-Anzahl"
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": 1
+          },
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -232,6 +257,56 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "charisma",
       "progression": "full"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": "Zaubertricks"
+    },
+    "resources": [
+      {
+        "id": "bard.inspiration",
+        "name": "Bardische Inspiration",
+        "levels": {
+          "from": 1,
+          "to": 4
+        },
+        "uses": {
+          "kind": "abilityModifier",
+          "ability": "charisma",
+          "bonus": 0,
+          "minimum": 1
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      },
+      {
+        "id": "bard.inspiration",
+        "name": "Bardische Inspiration",
+        "levels": {
+          "from": 5,
+          "to": 20
+        },
+        "uses": {
+          "kind": "abilityModifier",
+          "ability": "charisma",
+          "bonus": 0,
+          "minimum": 1
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -607,6 +682,61 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "wisdom",
       "progression": "full"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": "Zaubertricks"
+    },
+    "resources": [
+      {
+        "id": "cleric.channelDivinity",
+        "name": "Göttliche Macht fokussieren",
+        "levels": {
+          "from": 2,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Göttliche Macht fokussieren"
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": 1
+          },
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      },
+      {
+        "id": "cleric.divineIntervention",
+        "name": "Göttliche Intervention",
+        "levels": {
+          "from": 10,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              10,
+              1
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -985,6 +1115,38 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "wisdom",
       "progression": "full"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": "Zaubertricks"
+    },
+    "resources": [
+      {
+        "id": "druid.wildShape",
+        "name": "Tiergestalt",
+        "levels": {
+          "from": 2,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Tiergestalt"
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": 1
+          },
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -1362,6 +1524,89 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "toolProficiencies": null,
     "startingEquipment": "Wähle A, B oder C aus: (A) Kettenpanzer, Zweihands chwert, Flegel, acht Wurfspeere, Gewölbeforscherausrüstung und 4 GM oder (B) Beschlagene Lederrüstung, Krummsäbel, Kurzschwert, Langbogen, 20 Pfeile, Köcher, Gewölbeforscherausrüstung und 11 GM oder (C) 155 GM",
     "spellcasting": null,
+    "spellPreparation": null,
+    "resources": [
+      {
+        "id": "fighter.secondWind",
+        "name": "Durchschnaufen",
+        "levels": {
+          "from": 1,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Durchschnaufen"
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": 1
+          },
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      },
+      {
+        "id": "fighter.actionSurge",
+        "name": "Tatendrang",
+        "levels": {
+          "from": 2,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              2,
+              1
+            ],
+            [
+              17,
+              2
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": "all"
+          }
+        ]
+      },
+      {
+        "id": "fighter.indomitable",
+        "name": "Unbeugsamkeit",
+        "levels": {
+          "from": 9,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              9,
+              1
+            ],
+            [
+              13,
+              2
+            ],
+            [
+              17,
+              3
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -1526,6 +1771,27 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "toolProficiencies": "Wähle eine Art von Handwerkszeug oder ein Musikinstrument aus",
     "startingEquipment": "Wähle A oder B aus: (A) Speer, fünf Dolche, Handwerkszeug oder Musikinstrument (im Rahmen von „Übung im Umgang mit Werkzeug“ oben ausgewählt), Entdeckerausrüstung und 11 GM oder (B) 50 GM",
     "spellcasting": null,
+    "spellPreparation": null,
+    "resources": [
+      {
+        "id": "monk.focus",
+        "name": "Fokuspunkte",
+        "levels": {
+          "from": 2,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Fokuspunkte"
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -1714,6 +1980,56 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "charisma",
       "progression": "half"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": null
+    },
+    "resources": [
+      {
+        "id": "paladin.layOnHands",
+        "name": "Handauflegen",
+        "levels": {
+          "from": 1,
+          "to": 20
+        },
+        "uses": {
+          "kind": "perLevel",
+          "factor": 5
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      },
+      {
+        "id": "paladin.channelDivinity",
+        "name": "Göttliche Macht fokussieren",
+        "levels": {
+          "from": 3,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Göttliche Macht fokussieren"
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": 1
+          },
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -1988,6 +2304,34 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "wisdom",
       "progression": "half"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": null
+    },
+    "resources": [
+      {
+        "id": "ranger.favoredEnemy",
+        "name": "Erzfeind",
+        "levels": {
+          "from": 1,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Erzfeind"
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -2260,6 +2604,32 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "toolProficiencies": "Diebeswerkzeug",
     "startingEquipment": "Wähle A oder B aus: (A) Lederrüstung, zwei Dolche, Kurzschwert, Kurzbogen, 20 Pfeile, Köcher, Diebeswerkzeug, Einbrecherausrüstung und 8 GM oder (B) 100 GM",
     "spellcasting": null,
+    "spellPreparation": null,
+    "resources": [
+      {
+        "id": "rogue.strokeOfLuck",
+        "name": "Glückstreffer",
+        "levels": {
+          "from": 20,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              20,
+              1
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "shortRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -2405,6 +2775,57 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "charisma",
       "progression": "full"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": "Zaubertricks"
+    },
+    "resources": [
+      {
+        "id": "sorcerer.innateSorcery",
+        "name": "Intuitive Zauberei",
+        "levels": {
+          "from": 1,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              1,
+              2
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      },
+      {
+        "id": "sorcerer.sorceryPoints",
+        "name": "Zaubereipunkte",
+        "levels": {
+          "from": 2,
+          "to": 20
+        },
+        "uses": {
+          "kind": "column",
+          "column": "Zaubereipunkte"
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -2782,6 +3203,39 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "charisma",
       "progression": "pact"
     },
+    "spellPreparation": {
+      "mode": "prepared",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": "Zaubertricks"
+    },
+    "resources": [
+      {
+        "id": "warlock.magicalCunning",
+        "name": "Magische Raffinesse",
+        "levels": {
+          "from": 2,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              2,
+              1
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",
@@ -3012,6 +3466,39 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
       "ability": "intelligence",
       "progression": "full"
     },
+    "spellPreparation": {
+      "mode": "spellbook",
+      "spells": {
+        "kind": "column",
+        "column": "Vorbereitete Zauber"
+      },
+      "cantripsColumn": "Zaubertricks"
+    },
+    "resources": [
+      {
+        "id": "wizard.arcaneRecovery",
+        "name": "Arkane Erholung",
+        "levels": {
+          "from": 1,
+          "to": 20
+        },
+        "uses": {
+          "kind": "steps",
+          "steps": [
+            [
+              1,
+              1
+            ]
+          ]
+        },
+        "recharges": [
+          {
+            "on": "longRest",
+            "amount": "all"
+          }
+        ]
+      }
+    ],
     "table": {
       "columns": [
         "Übungsbonus",

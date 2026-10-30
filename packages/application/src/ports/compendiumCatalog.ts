@@ -1,4 +1,13 @@
-import type { Background, ClassDescription, ConditionRule, ContentPack, Feature, Species, Spell } from '@dnd/domain';
+import type {
+  Background,
+  ClassDescription,
+  ConditionRule,
+  ContentPack,
+  Feature,
+  Item,
+  Species,
+  Spell,
+} from '@dnd/domain';
 
 /**
  * Unveränderliche Regelinhalte für alle Benutzer: die SRDs beider Regelversionen und die Inhaltspakete der Instanz.
@@ -11,5 +20,7 @@ export interface CompendiumCatalog {
   classes(): Promise<readonly ClassDescription[]>;
   species(): Promise<readonly Species[]>;
   backgrounds(): Promise<readonly Background[]>;
+  /** Ausrüstung und magische Gegenstände (Schatzkammer) */
+  items(): Promise<readonly Item[]>;
   packs(): Promise<readonly ContentPack[]>;
 }

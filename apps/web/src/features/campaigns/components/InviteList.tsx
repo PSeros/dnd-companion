@@ -6,7 +6,6 @@ import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
 import { CopyLinkButton } from './CopyLinkButton';
 import { RevokeInviteButton } from './RevokeInviteButton';
-import { RoleBadge } from './RoleBadge';
 
 const STATUS_ICONS: Readonly<Record<InviteStatus, LucideIcon>> = {
   usable: CheckCircle2,
@@ -50,7 +49,6 @@ function InviteRow(props: { readonly campaignId: string; readonly invite: Invite
           <StatusIcon aria-hidden />
           {t(`status.${invite.status}`)}
         </Badge>
-        <RoleBadge role={invite.role} className="bg-transparent" />
         <span className="flex items-center gap-1.5 text-muted-foreground">
           <Users aria-hidden className="size-4" />
           {invite.maxUses === null

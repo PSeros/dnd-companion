@@ -24,10 +24,13 @@ export interface SheetFeature {
   readonly changes: readonly EffectChange[];
 }
 
+/** Eine feste Anzahl oder ein Attributsmodifikator plus Bonus – der steht erst mit dem fertigen Bogen fest. */
+export type ResourceMaximum = number | { readonly ability: Ability; readonly bonus: number; readonly minimum: number };
+
 export interface FeatureResource {
   readonly id: string;
   readonly name: string;
-  readonly maximum: number;
+  readonly maximum: ResourceMaximum;
   readonly recharges: readonly Recharge[];
 }
 

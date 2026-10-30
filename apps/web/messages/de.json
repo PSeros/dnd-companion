@@ -87,9 +87,7 @@
   },
   "roles": {
     "gm": "Spielleitung",
-    "co_gm": "Co-Spielleitung",
-    "player": "Spieler:in",
-    "spectator": "Zuschauer:in"
+    "player": "Spieler:in"
   },
   "campaigns": {
     "title": "Meine Abenteuer",
@@ -114,6 +112,7 @@
     "nav": {
       "label": "Bereiche des Abenteuers",
       "overview": "Übersicht",
+      "heroes": "Helden",
       "combat": "Kampf",
       "spells": "Zauber",
       "abilities": "Fähigkeiten",
@@ -135,7 +134,6 @@
       "title": "Mitglieder",
       "you": "du",
       "joined": "dabei seit {date}",
-      "changeRole": "Rolle ändern",
       "remove": "Entfernen",
       "confirmRemove": "Wirklich entfernen?",
       "leave": "Abenteuer verlassen",
@@ -145,8 +143,7 @@
     },
     "invites": {
       "title": "Einladungen",
-      "subtitle": "Wer den Link öffnet, kann dem Abenteuer mit der gewählten Rolle beitreten.",
-      "role": "Rolle",
+      "subtitle": "Wer den Link öffnet, spielt im Abenteuer mit.",
       "validity": "Gültigkeit",
       "maxUses": "Nutzungen",
       "validFor": "{days, plural, one {# Tag} other {# Tage}}",
@@ -171,7 +168,32 @@
     },
     "eyebrow": "Abenteuer",
     "subtitle": "Alle Runden, in denen du spielst oder leitest.",
-    "emptyTitle": "Noch keine Abenteuer"
+    "emptyTitle": "Noch keine Abenteuer",
+    "heroes": {
+      "title": "Helden",
+      "introGm": "Als Spielleitung siehst du jeden Bogen vollständig.",
+      "playedBy": "gespielt von {name}",
+      "unknownPlayer": "einem gelöschten Konto",
+      "yours": "Dein Charakter",
+      "openSheet": "Bogen öffnen",
+      "profile": "Profil",
+      "editProfile": "Profil bearbeiten",
+      "noProfile": "Noch kein Profil.",
+      "empty": "Noch hat niemand einen Charakter eingebracht.",
+      "hitPoints": "Trefferpunkte",
+      "armorClass": "RK",
+      "initiative": "Init.",
+      "passivePerception": "Pass. WN",
+      "back": "Zurück zu den Helden",
+      "bring": {
+        "title": "Charakter einbringen",
+        "hint": "Nur Charaktere nach den Regeln von {edition}.",
+        "label": "Charakter",
+        "submit": "Einbringen",
+        "none": "Du hast keinen weiteren Charakter nach den Regeln von {edition}.",
+        "create": "Charakter anlegen"
+      }
+    }
   },
   "invite": {
     "title": "Einladung",
@@ -201,7 +223,21 @@
     "characterBuildIncomplete": "Der Charakter ist noch nicht vollständig – sieh dir die offenen Punkte an.",
     "portraitInvalid": "Das Bild muss ein JPEG, PNG oder WebP bis 4 MB sein.",
     "portraitUnreadable": "Das Bild lässt sich nicht lesen – ist es wirklich ein Bild?",
-    "notesTooLong": "Ein Notizfeld ist zu lang (höchstens 10.000 Zeichen)."
+    "notesTooLong": "Ein Notizfeld ist zu lang (höchstens 10.000 Zeichen).",
+    "compendiumEntryNotFound": "Diesen Eintrag gibt es im Kompendium nicht (mehr).",
+    "inventoryEntryNotFound": "Diesen Gegenstand gibt es im Inventar nicht (mehr) – lade die Seite neu.",
+    "invalidContainer": "Dorthin lässt sich der Gegenstand nicht legen.",
+    "notEnoughCoins": "Dafür reichen die Münzen nicht.",
+    "editionMismatch": "Charakter und Abenteuer folgen unterschiedlichen Regelversionen.",
+    "profileTooLong": "Das Profil ist zu lang (höchstens 4.000 Zeichen).",
+    "duplicateSpell": "Diesen Zauber hat der Charakter schon.",
+    "characterSpellNotFound": "Diesen Zauber hat der Charakter nicht (mehr) – lade die Seite neu.",
+    "invalidSpellSlot": "Dieser Platz passt nicht zum Zauber.",
+    "notEnoughResource": "Davon ist nichts mehr übrig.",
+    "attunement": {
+      "notRequired": "Dieser Gegenstand verlangt keine Einstimmung.",
+      "limitReached": "Du bist schon auf drei Gegenstände eingestimmt."
+    }
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -242,8 +278,8 @@
         "description": "Übungen und Ausrüstung, 2024 mit Attributen und Herkunftstalent."
       },
       "items": {
-        "title": "Gegenstände",
-        "description": "Magische Gegenstände und Ausrüstung."
+        "title": "Schatzkammer",
+        "description": "Waffen, Rüstungen, Ausrüstung und magische Gegenstände – mit Suche und Filtern."
       },
       "monsters": {
         "title": "Bestiarium",
@@ -340,7 +376,8 @@
       "conditions": "Zustände",
       "classes": "Klassen",
       "species": "Völker & Spezies",
-      "backgrounds": "Hintergründe"
+      "backgrounds": "Hintergründe",
+      "items": "Schatzkammer"
     }
   },
   "abilities": {
@@ -539,6 +576,93 @@
     "equipment": "Ausrüstung",
     "features": "Merkmal"
   },
+  "items": {
+    "title": "Schatzkammer",
+    "subtitle": "Waffen, Rüstungen, Ausrüstung und magische Gegenstände aus den SRD – in der Fassung der gewählten Regelversion.",
+    "searchLabel": "Gegenstand suchen",
+    "searchPlaceholder": "Gegenstand suchen …",
+    "count": "{count, plural, =0 {Keine Gegenstände gefunden} one {# Gegenstand} other {# Gegenstände}}",
+    "empty": "Kein Gegenstand passt zu diesen Filtern.",
+    "reset": "Filter zurücksetzen",
+    "filters": {
+      "categories": "Art",
+      "rarities": "Seltenheit",
+      "kind": "Magie",
+      "flags": "Eigenschaften"
+    },
+    "magic": "Magisch",
+    "mundane": "Nichtmagisch",
+    "attunementOnly": "Mit Einstimmung",
+    "categories": {
+      "weapon": "Waffe",
+      "armor": "Rüstung",
+      "gear": "Ausrüstung",
+      "tool": "Werkzeug",
+      "potion": "Trank",
+      "ring": "Ring",
+      "rod": "Zepter",
+      "scroll": "Schriftrolle",
+      "staff": "Stab",
+      "wand": "Zauberstab",
+      "wondrous": "Wundersamer Gegenstand"
+    },
+    "rarities": {
+      "common": "gewöhnlich",
+      "uncommon": "ungewöhnlich",
+      "rare": "selten",
+      "veryRare": "sehr selten",
+      "legendary": "legendär",
+      "artifact": "Artefakt",
+      "varies": "Seltenheit variiert"
+    },
+    "damageTypes": {
+      "acid": "Säure",
+      "bludgeoning": "Wucht",
+      "cold": "Kälte",
+      "fire": "Feuer",
+      "force": "Energie",
+      "lightning": "Blitz",
+      "necrotic": "Nekrotisch",
+      "piercing": "Stich",
+      "poison": "Gift",
+      "psychic": "Psychisch",
+      "radiant": "Gleißend",
+      "slashing": "Hieb",
+      "thunder": "Schall"
+    },
+    "armorClassBy": {
+      "light": "RK {value} + GES",
+      "medium": "RK {value} + GES (max. 2)",
+      "heavy": "RK {value}"
+    },
+    "shieldBonus": "+{value} RK",
+    "strengthRequired": "Stärke {value}",
+    "magicRarity": "magisch · {rarity}",
+    "requiresAttunement": "erfordert Einstimmung",
+    "attack": "Angriff",
+    "damage": "Schaden",
+    "versatile": "Zweihändig",
+    "range": "Reichweite",
+    "mastery": "Meisterschaft",
+    "armorClass": "Rüstungsklasse",
+    "stealth": "Heimlichkeit",
+    "disadvantage": "Nachteil",
+    "capacity": "Fasst",
+    "capacityUnknown": "–",
+    "cost": "Kosten",
+    "weight": "Gewicht",
+    "bundle": "{count} Stück",
+    "contents": "Inhalt",
+    "contentsNote": "Beim Hinzufügen kommt der Inhalt einzeln ins Inventar.",
+    "properties": "Eigenschaften",
+    "charges": "Ladungen",
+    "sources": {
+      "srd51": "SRD 5.1",
+      "srd521": "SRD 5.2.1",
+      "homebrew": "Homebrew",
+      "pack": "Inhaltspaket"
+    }
+  },
   "characters": {
     "title": "Meine Charaktere",
     "subtitle": "Deine Helden – angelegt nach den Regeln von 2014 oder 2024.",
@@ -735,6 +859,7 @@
         "features": "Merkmale",
         "spells": "Zauber",
         "inventory": "Inventar",
+        "profile": "Profil",
         "notes": "Notizen"
       },
       "abilities": "Attribute",
@@ -755,6 +880,10 @@
         "dawn": "bei Tagesanbruch"
       },
       "remaining": "{remaining} von {maximum} übrig",
+      "spendUse": "{label}: {number} abhaken",
+      "regainUse": "{label}: {number} zurückholen",
+      "spendOne": "{label}: eine verbrauchen",
+      "regainOne": "{label}: eine zurückholen",
       "effects": "Aktive Effekte",
       "noEffects": "Keine aktiven Effekte. Buffs und Zustände – auch von anderen – erscheinen hier.",
       "heldByConcentration": "hält jemand per Konzentration aufrecht",
@@ -765,7 +894,7 @@
         "untilRemoved": "bis entfernt"
       },
       "favorites": "Favoriten",
-      "noFavorites": "Gegenstände, die du im Inventar mit dem Stern markierst, stehen hier – das Inventar kommt mit dem nächsten Schritt.",
+      "noFavorites": "Gegenstände, die du im Inventar mit dem Stern markierst, stehen hier.",
       "featureFilter": "Merkmale nach Herkunft",
       "groups": {
         "all": "Alle",
@@ -786,10 +915,187 @@
       },
       "saveNotes": "Notizen speichern",
       "notesSaved": "Notizen gespeichert.",
-      "comingSoon": {
-        "spells": "Zauberverwaltung mit vorbereiteten Zaubern und Plätzen kommt in einem der nächsten Schritte.",
-        "inventory": "Inventar, Münzen, Einstimmung und Favoriten kommen mit dem nächsten Schritt."
+      "readOnly": "Du siehst diesen Bogen als Spielleitung – ändern kann ihn nur, wer ihn spielt.",
+      "backToHeroes": "Zurück zu den Helden",
+      "profile": {
+        "campaign": "Abenteuer",
+        "playsIn": "Spielt in",
+        "noCampaign": "Spielt noch in keinem Abenteuer.",
+        "choose": "Abenteuer wählen",
+        "join": "Einbringen",
+        "noCampaigns": "Du bist in keinem Abenteuer nach den Regeln von {edition}.",
+        "leave": "Aus dem Abenteuer nehmen",
+        "title": "Öffentliches Profil",
+        "hint": "Das sehen alle in deinem Abenteuer – zusammen mit Bild, Volk und Klasse. Werte, Inventar und Notizen bleiben bei dir und der Spielleitung.",
+        "placeholder": "Aussehen, Auftreten, Eigenheiten …",
+        "save": "Profil speichern",
+        "saved": "Profil gespeichert.",
+        "markdownHint": "Markdown geht: **fett**, Listen mit „-“",
+        "empty": "Noch kein Profil."
       }
+    },
+    "spells": {
+      "sidebar": "Zauberwirken und Ressourcen",
+      "saveDc": "SG",
+      "attack": "Angriff",
+      "tally": {
+        "known": "Bekannt",
+        "prepared": "Vorbereitet",
+        "spellbook": "Vorbereitet",
+        "cantrips": "Zaubertricks"
+      },
+      "concentration": "Konzentration",
+      "endConcentration": "Konzentration beenden",
+      "pactMagic": "Paktmagie · {level}. Grad",
+      "classResources": "Klassenressourcen",
+      "charges": "Ladungen",
+      "search": "Zauber suchen",
+      "searchPlaceholder": "Suchen …",
+      "filterLabel": "Zauber filtern",
+      "filters": {
+        "all": "Alle",
+        "cantrips": "Zaubertricks",
+        "action": "Aktion",
+        "bonusAction": "Bonusaktion",
+        "reaction": "Reaktion",
+        "concentration": "Konzentration",
+        "ritual": "Ritual",
+        "prepared": "Bereit"
+      },
+      "cantrips": "Zaubertricks",
+      "grade": "{level}. Grad",
+      "slots": "Plätze {remaining} / {maximum}",
+      "slotsLabel": "Zauberplatz {grade}",
+      "empty": "Noch keine Zauber.",
+      "emptyGrade": "Keine Zauber dieses Grades.",
+      "noMatch": "Kein Zauber passt.",
+      "cast": "Wirken",
+      "castWith": "Welchen Platz verbrauchen?",
+      "pactOption": "Paktplatz {grade}",
+      "free": "{count} frei",
+      "withoutSlot": "Ohne Platz",
+      "asRitual": "Als Ritual",
+      "endsConcentration": "Beendet die Konzentration auf {name}.",
+      "alwaysPrepared": "Immer vorbereitet",
+      "prepare": "Vorbereiten",
+      "prepared": "Vorbereitet",
+      "forClass": "als {className}",
+      "missing": "Nicht mehr im Kompendium",
+      "dialog": {
+        "open": {
+          "known": "Zauber wählen",
+          "prepared": "Zauber vorbereiten",
+          "spellbook": "Zauberbuch",
+          "custom": "Zauber wählen"
+        },
+        "class": "Klasse",
+        "grades": "Grade",
+        "search": "Zauberliste durchsuchen",
+        "allClasses": "Auch Zauber anderer Klassen",
+        "inBook": "{count} im Buch",
+        "alwaysPrepared": "{name}: immer vorbereitet",
+        "empty": "Keine Zauber auf dieser Liste.",
+        "done": "Fertig"
+      }
+    },
+    "inventory": {
+      "label": "Inventar",
+      "body": "Am Körper",
+      "weightless": "Inhalt zählt nicht",
+      "charges": "Ladungen {remaining}/{maximum}",
+      "custom": "Eigener Gegenstand",
+      "missing": "Nicht mehr im Kompendium",
+      "empty": "Noch nichts im Inventar. Füge Ausrüstung aus der Schatzkammer hinzu – ein Ausrüstungspaket bringt gleich alles mit.",
+      "load": {
+        "label": "Traglast",
+        "of": "von {capacity}",
+        "encumbered": "belastet · −3 m",
+        "heavilyEncumbered": "stark belastet · −6 m, Nachteil",
+        "overCapacity": "überladen"
+      },
+      "attunement": "Einstimmung",
+      "coins": "Münzen",
+      "bookingLabel": "Münzen buchen, etwa −12 GM oder 30 SM",
+      "bookingPlaceholder": "−12 GM",
+      "book": "Buchen",
+      "coinFormat": "Betrag und Münze, etwa −12 GM oder 30 SM.",
+      "needsChange": "Nicht genug {coin} im Beutel. Größere Münzen wechseln?",
+      "exchange": "Wechseln und zahlen",
+      "add": "Hinzufügen",
+      "tiles": "Gegenstände",
+      "emptyPlace": "Hier liegt nichts – zieh Gegenstände hierher.",
+      "select": "{name}: Karte zeigen",
+      "favoriteAdd": "{name} als Favorit markieren",
+      "favoriteRemove": "{name} aus den Favoriten nehmen",
+      "less": "{name}: eins weniger",
+      "more": "{name}: eins mehr",
+      "quantity": "Anzahl",
+      "place": "Ort",
+      "remove": "Entfernen",
+      "attune": "Einstimmen",
+      "attuned": "Eingestimmt",
+      "attuneBlocked": "Alle drei Plätze sind belegt",
+      "equip": "Anlegen",
+      "equipped": "Angelegt",
+      "equipItem": "{name} anlegen",
+      "unequipItem": "{name} ablegen",
+      "useCharge": "Ladung {number} verbrauchen",
+      "regainCharge": "Ladung {number} zurückgewinnen",
+      "openInCompendium": "In der Schatzkammer öffnen",
+      "pending": "Speichert …",
+      "dialog": {
+        "title": "Gegenstand hinzufügen",
+        "description": "Beschreibung (Markdown)",
+        "tabCatalog": "Aus der Schatzkammer",
+        "tabCustom": "Eigener Gegenstand",
+        "search": "In der Schatzkammer suchen …",
+        "searchLabel": "In der Schatzkammer suchen",
+        "noResults": "Nichts gefunden.",
+        "asCustom": "Als eigenen Gegenstand anlegen",
+        "more": "{count, plural, one {# weiterer Treffer – such genauer} other {# weitere Treffer – such genauer}}",
+        "target": "Ort",
+        "base": "Grundlage",
+        "baseNone": "ohne Werte",
+        "addPack": "Inhalt hinzufügen",
+        "added": "Hinzugefügt: {name}",
+        "customHint": "Gilt nur für diesen Charakter. Gegenstände für die ganze Runde kommen später über Homebrew.",
+        "name": "Name",
+        "category": "Art",
+        "rarity": "Seltenheit",
+        "nonmagic": "nichtmagisch",
+        "weight": "Gewicht je Stück (kg)",
+        "charges": "Ladungen",
+        "attunement": "erfordert Einstimmung",
+        "container": "ist ein Behälter",
+        "done": "Fertig",
+        "intro": "Aus der Schatzkammer oder als eigener Gegenstand nur für diesen Charakter."
+      },
+      "removeConfirm": "Wirklich entfernen",
+      "removeCancel": "Abbrechen",
+      "chargesLabel": "Ladungen"
     }
+  },
+  "campaignRules": {
+    "title": "Optionale Regeln",
+    "subtitle": "Gelten für alle Charaktere dieses Abenteuers. Nur die Spielleitung kann sie ändern.",
+    "encumbrance": "Traglast",
+    "options": {
+      "off": {
+        "label": "Aus",
+        "description": "Gewichte und Traglast erscheinen im Inventar nicht."
+      },
+      "standard": {
+        "label": "Einfach (Standard)",
+        "description": "Traglast = Stärke × 7,5 kg. Wer mehr trägt, sieht nur einen Hinweis."
+      },
+      "variant": {
+        "label": "Variante: Belastung",
+        "description": "Über Stärke × 2,5 kg belastet (Bewegungsrate −3 m), über Stärke × 5 kg stark belastet (−6 m und Nachteil bei Attributs-, Angriffs- und Rettungswürfen mit Stärke, Geschicklichkeit oder Konstitution)."
+      }
+    },
+    "save": "Speichern",
+    "saved": "Gespeichert.",
+    "gmOnly": "Festgelegt von der Spielleitung.",
+    "notYetApplied": "Wirkt auf den Charakterbogen, sobald Charaktere dem Abenteuer zugewiesen werden."
   }
 }

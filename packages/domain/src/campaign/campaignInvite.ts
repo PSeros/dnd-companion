@@ -1,12 +1,11 @@
 import type { CampaignId, InviteToken, UserId } from '../shared/ids';
-import type { AssignableRole } from './campaignRole';
 
 export type InviteStatus = 'usable' | 'expired' | 'exhausted' | 'revoked';
 
+/** Wer über eine Einladung kommt, spielt mit. */
 export interface CampaignInvite {
   readonly token: InviteToken;
   readonly campaignId: CampaignId;
-  readonly role: AssignableRole;
   readonly createdBy: UserId;
   readonly createdAt: Date;
   /** null = läuft nie ab */
@@ -20,7 +19,7 @@ export interface CampaignInvite {
 
 export type NewInvite = Pick<
   CampaignInvite,
-  'token' | 'campaignId' | 'role' | 'createdBy' | 'createdAt' | 'expiresAt' | 'maxUses'
+  'token' | 'campaignId' | 'createdBy' | 'createdAt' | 'expiresAt' | 'maxUses'
 >;
 
 export class InvalidInviteError extends Error {

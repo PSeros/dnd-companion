@@ -26,6 +26,12 @@ const WIZARD: ClassDescription = {
   toolProficiencies: null,
   startingEquipment: '',
   spellcasting: { ability: 'intelligence', progression: 'full' },
+  spellPreparation: {
+    mode: 'spellbook',
+    spells: { kind: 'levelPlusModifier', divisor: 1 },
+    cantripsColumn: 'Bekannte Zaubertricks',
+  },
+  resources: [],
   subclassLevel: 2,
   table: { columns: [], rows: [] },
 };

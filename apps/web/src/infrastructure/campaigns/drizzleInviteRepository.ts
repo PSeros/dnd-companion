@@ -6,7 +6,6 @@ import {
   type CampaignId,
   type CampaignInvite,
   type InviteToken,
-  isAssignableRole,
 } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
@@ -56,13 +55,9 @@ export class DrizzleInviteRepository implements InviteRepository {
 }
 
 function toInvite(row: InviteRow): CampaignInvite {
-  if (!isAssignableRole(row.role)) {
-    throw new Error(`Einladung ${row.token} hat eine unzulässige Rolle: ${row.role}`);
-  }
   return {
     token: asInviteToken(row.token),
     campaignId: asCampaignId(row.campaignId),
-    role: row.role,
     createdBy: asUserId(row.createdBy),
     createdAt: row.createdAt,
     expiresAt: row.expiresAt,

@@ -1,10 +1,10 @@
 export { CampaignTestbed } from './campaignTestbed';
-export { CHARACTER_CATALOG, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from './characterTestbed';
+export { CHARACTER_CATALOG, CHARACTER_ITEMS, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from './characterTestbed';
 export { aHomebrewSpell, CompendiumTestbed } from './compendiumTestbed';
 export { FixedClock } from './fixedClock';
 export { InMemoryUnitOfWork } from './inMemoryUnitOfWork';
 export { InMemoryUserDirectory } from './inMemoryUserDirectory';
 export { ScriptedRandomSource } from './scriptedRandomSource';
 export { SequentialIdGenerator } from './sequentialIdGenerator';
-export { aBackground, aClass, aCondition, aFeature, aSpecies, aSpell } from './compendiumBuilders';
+export { aBackground, aClass, aCondition, aFeature, anItem, aSpecies, aSpell } from './compendiumBuilders';
 export { InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';

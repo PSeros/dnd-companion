@@ -65,4 +65,20 @@ describe('SrdWithPacksCatalog', () => {
 
     expect(store.reads).toBe(1);
   });
+
+  it('Given ein Paketgegenstand mit Grundwaffe, When die Schatzkammer geladen wird, Then hat er deren Werte aus dem SRD', async () => {
+    const hammer = {
+      path: 'hammer.md',
+      text: '---\ntype: item\nname: Hammer der Bergfeste\ncategory: weapon\nrarity: uncommon\nbase: Kriegshammer\n---\nText.',
+    };
+    const { catalog } = aCatalog({ ...aPack('Buch'), files: [hammer] });
+
+    const items = await catalog.items();
+
+    expect(items.find((item) => item.name === 'Hammer der Bergfeste')).toMatchObject({
+      source: 'pack:buch',
+      weight: 2.5,
+      weapon: { damage: { dice: '1W8', type: 'bludgeoning' }, mastery: 'Stoßen' },
+    });
+  });
 });

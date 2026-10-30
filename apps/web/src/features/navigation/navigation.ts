@@ -14,6 +14,7 @@ import {
   ScrollText,
   Shield,
   Sparkles,
+  Sword,
   Swords,
   UserRound,
   Users,
@@ -42,6 +43,7 @@ export const GLOBAL_NAVIGATION: readonly (NavigationItem & { readonly href: stri
 
 export const CAMPAIGN_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'overview', segment: '', icon: LayoutDashboard, available: true },
+  { key: 'heroes', segment: 'heroes', icon: Sword, available: true },
   { key: 'combat', segment: 'combat', icon: Swords, available: false },
   { key: 'spells', segment: 'spells', icon: Sparkles, available: true },
   { key: 'abilities', segment: 'abilities', icon: Wand, available: true },
@@ -60,6 +62,6 @@ export const COMPENDIUM_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'classes', segment: 'classes', icon: Shield, available: true },
   { key: 'species', segment: 'species', icon: PersonStanding, available: true },
   { key: 'backgrounds', segment: 'backgrounds', icon: Compass, available: true },
-  { key: 'items', segment: 'items', icon: Gem, available: false },
+  { key: 'items', segment: 'items', icon: Gem, available: true },
   { key: 'monsters', segment: 'monsters', icon: Skull, available: false },
 ];

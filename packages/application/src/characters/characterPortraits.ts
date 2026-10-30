@@ -11,6 +11,7 @@ import type { Clock } from '../ports/clock';
 import type { ImageProcessor } from '../ports/imageProcessor';
 import type { UnitOfWork } from '../ports/unitOfWork';
 import { loadOwnCharacter } from './loadOwnCharacter';
+import { loadVisibleCharacter } from './loadVisibleCharacter';
 
 type CharacterInput = { readonly actorId: UserId; readonly characterId: CharacterId };
 
@@ -43,13 +44,14 @@ export class RemoveCharacterPortrait {
   }
 }
 
-/** Vorerst sieht nur der Besitzer das Bild; mit der Zuweisung zum Abenteuer kommt dessen Gruppe dazu. */
+/** Das Bild sieht jeder, der den Charakter sieht: Besitzer und die Gruppe seines Abenteuers. */
 export class GetCharacterPortrait {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: CharacterInput): Promise<PortraitImage> {
-    return this.deps.unitOfWork.run(async ({ characters, portraits }) => {
-      const character = await loadOwnCharacter(characters, input);
+    return this.deps.unitOfWork.run(async (repositories) => {
+      const { portraits } = repositories;
+      const { character } = await loadVisibleCharacter(repositories, input);
       const portrait = await portraits.find(character.id);
       if (portrait === null) {
         throw new CharacterNotFoundError(character.id);

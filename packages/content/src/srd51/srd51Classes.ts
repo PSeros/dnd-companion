@@ -1,5 +1,6 @@
 import { type Ability, type ClassDescription, contentId, type Feature, slugify } from '@dnd/domain';
-import { parseClassTable, progressionOf } from '../classes/progressionTable';
+import { parseClassTable } from '../classes/progressionTable';
+import { spellcastingFields } from '../classes/spellPreparation';
 import { subclassLevelOf } from '../classes/subclassLevel';
 import { paragraphsOf } from '../structured/paragraphs';
 import { required } from '../structured/required';
@@ -9,6 +10,7 @@ import { abilitiesIn, firstAbilityIn, hitDieIn, noneAsNull, skillChoiceIn } from
 import { joinWrappedLines, toMarkdown } from '../text/markdown';
 import { SRD51_CLASS_TABLE_COLUMNS } from './curatedTables';
 import { SRD51_CLASSES, type Srd51ClassSpec } from './srd51Features';
+import { SRD51_CLASS_RESOURCES } from './classResources';
 
 const SOURCE = 'srd51';
 const DETAIL_LEVEL = 6;
@@ -33,7 +35,6 @@ function parseClass(
   const proficiencies = runInFields(detail('Übung'));
   const table = parseClassTable(document.body(section), SRD51_CLASS_TABLE_COLUMNS[spec.name]);
   const ability = spellcastingAbility(document, section);
-  const progression = progressionOf(table);
   return {
     id: contentId(SOURCE, slugify(spec.name)),
     slug: slugify(spec.name),
@@ -48,7 +49,8 @@ function parseClass(
     weaponProficiencies: required(proficiencies.get('Waffen'), `Waffen ${spec.name}`),
     toolProficiencies: noneAsNull(proficiencies.get('Werkzeuge')),
     startingEquipment: toMarkdown(equipmentLines(detail('Ausrüstung'))),
-    spellcasting: ability === null || progression === null ? null : { ability, progression },
+    ...spellcastingFields(table, spec.key, ability),
+    resources: SRD51_CLASS_RESOURCES[spec.key],
     table,
   };
 }

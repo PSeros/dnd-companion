@@ -1,5 +1,14 @@
 import type { CompendiumCatalog } from '@dnd/application';
-import type { Background, ClassDescription, ConditionRule, ContentPack, Feature, Species, Spell } from '@dnd/domain';
+import type {
+  Background,
+  ClassDescription,
+  ConditionRule,
+  ContentPack,
+  Feature,
+  Item,
+  Species,
+  Spell,
+} from '@dnd/domain';
 
 export interface CatalogContent {
   readonly spells?: readonly Spell[];
@@ -8,6 +17,7 @@ export interface CatalogContent {
   readonly classes?: readonly ClassDescription[];
   readonly species?: readonly Species[];
   readonly backgrounds?: readonly Background[];
+  readonly items?: readonly Item[];
   readonly packs?: readonly ContentPack[];
 }
 
@@ -36,6 +46,10 @@ export class InMemoryCompendiumCatalog implements CompendiumCatalog {
 
   async backgrounds(): Promise<readonly Background[]> {
     return this.content.backgrounds ?? [];
+  }
+
+  async items(): Promise<readonly Item[]> {
+    return this.content.items ?? [];
   }
 
   async packs(): Promise<readonly ContentPack[]> {

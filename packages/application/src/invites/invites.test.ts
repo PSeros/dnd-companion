@@ -18,7 +18,6 @@ describe('Einladungen', () => {
     const { token } = await bed.createInvite.execute({
       actorId: gm,
       campaignId,
-      role: 'player',
       validForDays: 7,
       maxUses: null,
     });
@@ -28,19 +27,17 @@ describe('Einladungen', () => {
     expect(preview).toEqual({
       campaignName: 'Grabmal der Vernichtung',
       edition: '2014',
-      role: 'player',
       status: 'usable',
       alreadyMember: false,
     });
   });
 
-  it('Given eine Einladung, When sie angenommen wird, Then ist der Benutzer Mitglied mit der Rolle der Einladung', async () => {
+  it('Given eine Einladung, When sie angenommen wird, Then spielt der Benutzer mit', async () => {
     const { bed, gm, campaignId } = await campaignWithGm();
     const zoe = bed.user('Zoe');
     const { token } = await bed.createInvite.execute({
       actorId: gm,
       campaignId,
-      role: 'spectator',
       validForDays: null,
       maxUses: null,
     });
@@ -49,7 +46,7 @@ describe('Einladungen', () => {
 
     expect(result).toEqual({ campaignId, joined: true });
     const overview = await bed.getCampaignOverview.execute({ actorId: zoe, campaignId });
-    expect(overview.viewerRole).toBe('spectator');
+    expect(overview.viewerRole).toBe('player');
   });
 
   it('Given ein Mitglied, When es die Einladung erneut annimmt, Then wird keine Nutzung verbraucht', async () => {
@@ -58,7 +55,6 @@ describe('Einladungen', () => {
     const { token } = await bed.createInvite.execute({
       actorId: gm,
       campaignId,
-      role: 'player',
       validForDays: null,
       maxUses: 2,
     });
@@ -76,7 +72,6 @@ describe('Einladungen', () => {
     const { token } = await bed.createInvite.execute({
       actorId: gm,
       campaignId,
-      role: 'player',
       validForDays: null,
       maxUses: 1,
     });
@@ -92,7 +87,6 @@ describe('Einladungen', () => {
     const { token } = await bed.createInvite.execute({
       actorId: gm,
       campaignId,
-      role: 'player',
       validForDays: 1,
       maxUses: null,
     });
@@ -108,7 +102,6 @@ describe('Einladungen', () => {
     const { token } = await bed.createInvite.execute({
       actorId: gm,
       campaignId,
-      role: 'player',
       validForDays: null,
       maxUses: null,
     });
@@ -124,10 +117,10 @@ describe('Einladungen', () => {
   it('Given ein Spieler, When er eine Einladung erstellen will, Then wird das verweigert', async () => {
     const { bed, gm, campaignId } = await campaignWithGm();
     const zoe = bed.user('Zoe');
-    await bed.join(campaignId, { invitedBy: gm, userId: zoe, role: 'player' });
+    await bed.join(campaignId, { invitedBy: gm, userId: zoe });
 
     await expect(
-      bed.createInvite.execute({ actorId: zoe, campaignId, role: 'player', validForDays: null, maxUses: null }),
+      bed.createInvite.execute({ actorId: zoe, campaignId, validForDays: null, maxUses: null }),
     ).rejects.toThrow(CampaignPermissionError);
   });
 

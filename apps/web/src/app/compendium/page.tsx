@@ -12,7 +12,7 @@ const SECTIONS: readonly { key: string; icon: LucideIcon; href: Route | null }[]
   { key: 'classes', icon: Shield, href: '/compendium/classes' },
   { key: 'species', icon: PersonStanding, href: '/compendium/species' },
   { key: 'backgrounds', icon: Compass, href: '/compendium/backgrounds' },
-  { key: 'items', icon: Gem, href: null },
+  { key: 'items', icon: Gem, href: '/compendium/items' },
   { key: 'monsters', icon: Skull, href: null },
 ];
 

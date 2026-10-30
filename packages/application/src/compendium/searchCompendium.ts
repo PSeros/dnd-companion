@@ -9,7 +9,7 @@ import {
 } from '@dnd/domain';
 import { type CompendiumDeps, type CompendiumScope, inEdition, visibleCompendium } from './visibleCompendium';
 
-export type CompendiumHitKind = 'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background';
+export type CompendiumHitKind = 'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background' | 'item';
 
 export interface CompendiumHit {
   readonly kind: CompendiumHitKind;
@@ -46,12 +46,13 @@ export class SearchCompendium {
 
   private async allHits(scope: CompendiumScope): Promise<CompendiumHit[]> {
     const { catalog } = this.deps;
-    const [visible, conditions, classes, species, backgrounds] = await Promise.all([
+    const [visible, conditions, classes, species, backgrounds, items] = await Promise.all([
       visibleCompendium(this.deps, scope),
       catalog.conditions(),
       catalog.classes(),
       catalog.species(),
       catalog.backgrounds(),
+      catalog.items(),
     ]);
     const { edition } = visible;
     return [
@@ -61,6 +62,7 @@ export class SearchCompendium {
       ...inEdition(classes, edition).map((entry) => plainHit('class', entry)),
       ...inEdition(species, edition).map(speciesHit),
       ...inEdition(backgrounds, edition).map((entry) => plainHit('background', entry)),
+      ...inEdition(items, edition).map((entry) => plainHit('item', entry)),
     ];
   }
 }

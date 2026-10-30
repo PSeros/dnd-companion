@@ -8,9 +8,11 @@ export type CampaignId = Branded<string, 'CampaignId'>;
 export type InviteToken = Branded<string, 'InviteToken'>;
 export type HomebrewId = Branded<string, 'HomebrewId'>;
 export type CharacterId = Branded<string, 'CharacterId'>;
+export type InventoryEntryId = Branded<string, 'InventoryEntryId'>;
 
 export const asUserId = (value: string): UserId => value as UserId;
 export const asCampaignId = (value: string): CampaignId => value as CampaignId;
 export const asInviteToken = (value: string): InviteToken => value as InviteToken;
 export const asHomebrewId = (value: string): HomebrewId => value as HomebrewId;
 export const asCharacterId = (value: string): CharacterId => value as CharacterId;
+export const asInventoryEntryId = (value: string): InventoryEntryId => value as InventoryEntryId;

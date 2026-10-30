@@ -1,0 +1,95 @@
+import type { Coin, DamageType, ItemCost, WeaponProperty, WeaponStats } from '@dnd/domain';
+
+/** Werte aus den Ausrüstungstabellen, so wie sie im Regelwerk stehen („5 GM“, „0,5 kg“, „1W6 Hieb“ …) */
+
+const COIN_CODES: Readonly<Record<string, Coin>> = { KM: 'cp', SM: 'sp', EM: 'ep', GM: 'gp', PM: 'pp' };
+
+const DAMAGE_TYPES: Readonly<Record<string, DamageType>> = {
+  Hieb: 'slashing',
+  Stich: 'piercing',
+  Wucht: 'bludgeoning',
+};
+
+const PROPERTY_WORDS: Readonly<Record<string, WeaponProperty>> = {
+  geschosse: 'ammunition',
+  finesse: 'finesse',
+  schwer: 'heavy',
+  leicht: 'light',
+  laden: 'loading',
+  weitreichend: 'reach',
+  besonders: 'special',
+  wurfwaffe: 'thrown',
+  zweihändig: 'twoHanded',
+  vielseitig: 'versatile',
+};
+
+/** „1.500“ → 1500, „0,5“ → 0,5 */
+export function germanNumber(text: string): number {
+  return Number(text.trim().replaceAll('.', '').replace(',', '.'));
+}
+
+/** „5 GM“, „1.500 GM“; „−“ oder „Variiert“ ergeben null. */
+export function parseCost(text: string): ItemCost | null {
+  const match = /^([\d.]+)\s*(KM|SM|EM|GM|PM)$/.exec(text.trim());
+  const coin = match?.[2] === undefined ? undefined : COIN_CODES[match[2]];
+  return match?.[1] === undefined || coin === undefined ? null : { amount: germanNumber(match[1]), coin };
+}
+
+/** Kilogramm: „0,5 kg“, „125 g“, „2,5 kg (voll)“; „−“ ergibt null. */
+export function parseWeight(text: string): number | null {
+  const match = /^([\d.,]+)\s*(kg|g)\b/.exec(text.trim());
+  if (match?.[1] === undefined) {
+    return null;
+  }
+  const value = germanNumber(match[1]);
+  return match[2] === 'g' ? value / 1000 : value;
+}
+
+/** „1W6 Hieb“, „1 Stich“ (Blasrohr); „−“ ergibt null. */
+export function parseDamage(text: string): WeaponStats['damage'] {
+  const match = /^(\d+(?:W\d+)?)\s+(Hieb|Stich|Wucht)$/.exec(text.trim());
+  const type = match?.[2] === undefined ? undefined : DAMAGE_TYPES[match[2]];
+  return match?.[1] === undefined || type === undefined ? null : { dice: match[1], type };
+}
+
+export interface ParsedWeaponProperties {
+  readonly properties: readonly WeaponProperty[];
+  readonly versatileDice: string | null;
+  readonly range: WeaponStats['range'];
+}
+
+/** „Vielseitig (1W8), Wurfwaffe (Reichweite 6/18)“; 2024 nennt bei Geschossen auch die Munition („…, Pfeil“). */
+export function parseWeaponProperties(text: string): ParsedWeaponProperties {
+  const words = text
+    .split(/,(?![^(]*\))/)
+    .map((part) => part.trim().split(/[\s(]/)[0]?.toLowerCase() ?? '')
+    .flatMap((word) => {
+      const property = PROPERTY_WORDS[word];
+      return property === undefined ? [] : [property];
+    });
+  const versatile = /Vielseitig \((\d+W\d+)\)/i.exec(text);
+  const range = /Reichweite ([\d,]+)\/([\d,]+)/.exec(text);
+  return {
+    properties: words,
+    versatileDice: versatile?.[1] ?? null,
+    range:
+      range?.[1] === undefined || range[2] === undefined
+        ? null
+        : { normal: germanNumber(range[1]), long: germanNumber(range[2]) },
+  };
+}
+
+/** „11 + GES-Modifikator“, „16“, „+2“ (Schild) – die Zahl am Anfang */
+export function parseArmorClass(text: string): number {
+  const match = /^\+?(\d+)/.exec(text.trim());
+  if (match?.[1] === undefined) {
+    throw new Error(`Unbekannte Rüstungsklasse: ${text}`);
+  }
+  return Number(match[1]);
+}
+
+/** „STR 13“ (2014), „Stä. 13“ (2024); „−“ ergibt null. */
+export function parseStrength(text: string): number | null {
+  const match = /(\d+)/.exec(text);
+  return match?.[1] === undefined ? null : Number(match[1]);
+}

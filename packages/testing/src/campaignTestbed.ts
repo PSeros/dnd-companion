@@ -1,6 +1,5 @@
 import {
   AcceptInvite,
-  ChangeMemberRole,
   CreateCampaign,
   CreateInvite,
   GetCampaignOverview,
@@ -10,8 +9,9 @@ import {
   PreviewInvite,
   RemoveMember,
   RevokeInvite,
+  UpdateCampaignRules,
 } from '@dnd/application';
-import { type AssignableRole, asUserId, type CampaignId, type UserId } from '@dnd/domain';
+import { asUserId, type CampaignId, type UserId } from '@dnd/domain';
 import { FixedClock } from './fixedClock';
 import { InMemoryUnitOfWork } from './inMemoryUnitOfWork';
 import { InMemoryUserDirectory } from './inMemoryUserDirectory';
@@ -31,7 +31,6 @@ export class CampaignTestbed {
   readonly createCampaign = new CreateCampaign(this.deps);
   readonly listMyCampaigns = new ListMyCampaigns(this.deps);
   readonly getCampaignOverview = new GetCampaignOverview(this.deps);
-  readonly changeMemberRole = new ChangeMemberRole(this.deps);
   readonly removeMember = new RemoveMember(this.deps);
   readonly createInvite = new CreateInvite(this.deps);
   readonly listInvites = new ListInvites(this.deps);
@@ -39,6 +38,7 @@ export class CampaignTestbed {
   readonly previewInvite = new PreviewInvite(this.deps);
   readonly acceptInvite = new AcceptInvite(this.deps);
   readonly inviteOnlyRegistration = new InviteOnlyRegistration(this.deps);
+  readonly updateCampaignRules = new UpdateCampaignRules(this.deps);
 
   user(displayName: string): UserId {
     const id = asUserId(`user-${displayName.toLowerCase()}`);
@@ -56,14 +56,10 @@ export class CampaignTestbed {
     return campaignId;
   }
 
-  async join(
-    campaignId: CampaignId,
-    member: { invitedBy: UserId; userId: UserId; role: AssignableRole },
-  ): Promise<void> {
+  async join(campaignId: CampaignId, member: { invitedBy: UserId; userId: UserId }): Promise<void> {
     const { token } = await this.createInvite.execute({
       actorId: member.invitedBy,
       campaignId,
-      role: member.role,
       validForDays: null,
       maxUses: 1,
     });

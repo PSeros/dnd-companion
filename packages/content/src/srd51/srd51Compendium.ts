@@ -4,6 +4,7 @@ import {
   type ConditionRule,
   contentId,
   type Feature,
+  type Item,
   type Species,
   type Spell,
   slugify,
@@ -11,14 +12,15 @@ import {
 import { parseConditionSections } from '../conditions/conditionSections';
 import { toFeatures } from '../features/parsedFeature';
 import { parseSchoolLine } from '../spells/schoolLine';
-import { spellSections } from '../spells/spellSections';
 import { parseSpellText } from '../spells/spellText';
 import { withCuratedRanges, withCuratedTables } from '../structured/curatedTables';
 import { parseHeading, StructuredDocument } from '../structured/structuredDocument';
+import { typedSections } from '../structured/typedSections';
 import { SRD51_CURATED_RANGES, SRD51_CURATED_TABLES } from './curatedTables';
 import { parseSrd51Backgrounds } from './srd51Backgrounds';
 import { parseSrd51Classes } from './srd51Classes';
 import { parseSrd51Features } from './srd51Features';
+import { parseSrd51Items } from './srd51Items';
 import { parseSrd51Species } from './srd51Species';
 import { parseSpellLists } from './spellListParser';
 
@@ -29,6 +31,7 @@ export interface Srd51Compendium {
   readonly classes: readonly ClassDescription[];
   readonly species: readonly Species[];
   readonly backgrounds: readonly Background[];
+  readonly items: readonly Item[];
   /** Namen aus den Zauberlisten ohne passende Beschreibung – sollte leer sein. */
   readonly unmatchedSpellListNames: readonly string[];
 }
@@ -49,37 +52,36 @@ export function buildSrd51Compendium(sourceText: string): Srd51Compendium {
     classes: parseSrd51Classes(document, features),
     species: parseSrd51Species(document),
     backgrounds: parseSrd51Backgrounds(document),
+    items: parseSrd51Items(document),
     unmatchedSpellListNames: [...classesBySpell.keys()].filter((name) => !spellNames.has(name)),
   };
 }
 
 function parseSpells(document: StructuredDocument): Spell[] {
   const section = document.heading('Beschreibungen der Zauber');
-  return spellSections(document, section, (line) => parseSchoolLine(line) !== null).map(
-    ({ name, schoolLine, lines }) => {
-      const school = parseSchoolLine(schoolLine) ?? { school: 'abjuration', level: 0, ritual: false };
-      const text = parseSpellText({
+  return typedSections(document, section, (line) => parseSchoolLine(line) !== null).map(({ name, typeLine, lines }) => {
+    const school = parseSchoolLine(typeLine) ?? { school: 'abjuration', level: 0, ritual: false };
+    const text = parseSpellText({
+      name,
+      lines: withCuratedRanges(
         name,
-        lines: withCuratedRanges(
-          name,
-          withCuratedTables(name, lines, SRD51_CURATED_TABLES[name]),
-          SRD51_CURATED_RANGES[name],
-        ),
-        higherLevelLabels: ['Auf höheren Graden'],
-      });
-      return {
-        id: contentId(SOURCE, slugify(name)),
-        slug: slugify(name),
-        source: SOURCE,
-        edition: '2014',
-        name,
-        ...school,
-        concentration: text.duration.startsWith('Konzentration'),
-        ...text,
-        classes: [],
-      };
-    },
-  );
+        withCuratedTables(name, lines, SRD51_CURATED_TABLES[name]),
+        SRD51_CURATED_RANGES[name],
+      ),
+      higherLevelLabels: ['Auf höheren Graden'],
+    });
+    return {
+      id: contentId(SOURCE, slugify(name)),
+      slug: slugify(name),
+      source: SOURCE,
+      edition: '2014',
+      name,
+      ...school,
+      concentration: text.duration.startsWith('Konzentration'),
+      ...text,
+      classes: [],
+    };
+  });
 }
 
 /** Im Anhang sind die Zustände Überschriften – bis auf Erschöpfung, die in einem Kasten steht. */

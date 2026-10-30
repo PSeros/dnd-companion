@@ -17,16 +17,22 @@ export const SHEET_TABS = {
   features: 'merkmale',
   spells: 'zauber',
   inventory: 'inventar',
+  profile: 'profil',
   notes: 'notizen',
 } as const;
 export type SheetTab = keyof typeof SHEET_TABS;
 
-export const SHEET_PARAM = { tab: 'reiter', group: 'gruppe' } as const;
+export const SHEET_PARAM = { tab: 'reiter', group: 'gruppe', item: 'gegenstand' } as const;
 
 export function sheetTabFromParams(params: SearchParamValues): SheetTab {
   const value = firstParam(params[SHEET_PARAM.tab]);
   const match = Object.entries(SHEET_TABS).find(([, slug]) => slug === value);
   return (match?.[0] as SheetTab | undefined) ?? 'overview';
+}
+
+/** Die geöffnete Gegenstandskarte im Inventar („?gegenstand=<Eintrag>“) */
+export function inventoryEntryFromParams(params: SearchParamValues): string | null {
+  return firstParam(params[SHEET_PARAM.item]) ?? null;
 }
 
 export function featureGroupFromParams(params: SearchParamValues): CharacterFeatureGroup | null {
@@ -56,17 +62,29 @@ export function slotRows(sheet: DerivedSheet, t: Translate): PoolRow[] {
 export interface ResourceRow extends PoolRow {
   /** z. B. „nach einer langen Rast“ */
   readonly recharge: string;
+  /** Zum Abhaken; null bei Trefferwürfeln, die erst mit den Rasten ausgegeben werden */
+  readonly poolId: string | null;
 }
 
 /** Merkmal-Ressourcen (Kampfrausch, Arkane Erholung …) und die Trefferwürfel je Größe */
 export function resourceRows(sheet: DerivedSheet, state: CharacterState, t: Translate): ResourceRow[] {
   const features = sheet.resources.flatMap(({ pool, remaining }) =>
     pool.kind === 'feature'
-      ? [{ id: pool.id, label: pool.name, remaining, maximum: pool.maximum, recharge: rechargeText(pool.recharges, t) }]
+      ? [
+          {
+            id: pool.id,
+            poolId: pool.id,
+            label: pool.name,
+            remaining,
+            maximum: pool.maximum,
+            recharge: rechargeText(pool.recharges, t),
+          },
+        ]
       : [],
   );
   const hitDice = sheet.hitDice.map(({ die, total }) => ({
     id: `hitDice:${die}`,
+    poolId: null,
     label: t('characters.sheet.hitDice', { die }),
     remaining: total - (state.hitDiceSpent[die] ?? 0),
     maximum: total,

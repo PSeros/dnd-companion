@@ -4,6 +4,7 @@ import type { HitDie } from '../character/hitDice';
 import type { Skill } from '../proficiency/skill';
 import type { SpellcastingProgression } from '../spellcasting/spellcastingProgression';
 import type { CharacterClass } from './characterClass';
+import type { ClassResource } from './classResource';
 import type { ContentSource } from './contentSource';
 import type { Feature } from './feature';
 
@@ -24,6 +25,26 @@ export interface ClassTable {
 export interface ClassSpellcasting {
   readonly ability: Ability;
   readonly progression: SpellcastingProgression;
+}
+
+/**
+ * Woher die Zauber einer Klasse kommen: eine feste Liste bekannter Zauber (Barde 2014), täglich aus der ganzen
+ * Klassenliste vorbereitet (Kleriker) oder aus dem eigenen Zauberbuch vorbereitet (Magier).
+ */
+export const SPELL_PREPARATION_MODES = ['known', 'prepared', 'spellbook'] as const;
+export type SpellPreparationMode = (typeof SPELL_PREPARATION_MODES)[number];
+
+export type SpellCount =
+  /** „Bekannte Zauber“ bzw. „Vorbereitete Zauber“ der Klassentabelle */
+  | { readonly kind: 'column'; readonly column: string }
+  /** 2014: Stufe (beim Paladin die halbe) plus Attributsmodifikator, mindestens 1 */
+  | { readonly kind: 'levelPlusModifier'; readonly divisor: number };
+
+export interface SpellPreparation {
+  readonly mode: SpellPreparationMode;
+  readonly spells: SpellCount;
+  /** Spalte mit der Anzahl der Zaubertricks; null = die Klasse lernt keine */
+  readonly cantripsColumn: string | null;
 }
 
 /**
@@ -50,9 +71,29 @@ export interface ClassDescription {
   /** Markdown */
   readonly startingEquipment: string;
   readonly spellcasting: ClassSpellcasting | null;
+  /** null bei Klassen ohne Zauberwirken */
+  readonly spellPreparation: SpellPreparation | null;
+  /** Merkmale mit begrenzten Anwendungen */
+  readonly resources: readonly ClassResource[];
   /** Stufe, auf der die Unterklasse hinzukommt (2014: Kleriker 1, Druide 2 …; 2024 immer 3) */
   readonly subclassLevel: number;
   readonly table: ClassTable;
+}
+
+/**
+ * Der Zahlenwert einer Spalte auf einer Klassenstufe: „−“ heißt 0, „Unbegrenzt“ und fehlende Spalten null.
+ */
+export function classTableValue(table: ClassTable, column: string, level: number): number | null {
+  const index = table.columns.indexOf(column);
+  const cell = table.rows[level - 1]?.[index];
+  if (index === -1 || cell === undefined) {
+    return null;
+  }
+  if (/^[−–—-]$/.test(cell.trim())) {
+    return 0;
+  }
+  const digits = /\d+/.exec(cell);
+  return digits === null ? null : Number(digits[0]);
 }
 
 type ClassOwner = Pick<ClassDescription, 'key' | 'name' | 'edition'>;

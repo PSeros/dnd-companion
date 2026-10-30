@@ -9,7 +9,7 @@ async function aTable() {
   const player = compendium.user('Lyra');
   const stranger = compendium.user('Fremd');
   const campaignId = await compendium.campaignLedBy(gameMaster);
-  await compendium.join(campaignId, { invitedBy: gameMaster, userId: player, role: 'player' });
+  await compendium.join(campaignId, { invitedBy: gameMaster, userId: player });
   return { compendium, gameMaster, player, stranger, campaignId };
 }
 

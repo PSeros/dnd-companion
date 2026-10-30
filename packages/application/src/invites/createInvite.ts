@@ -1,7 +1,6 @@
 import {
-  type AssignableRole,
   asInviteToken,
-  assertMayInvite,
+  assertCampaignPermission,
   type CampaignId,
   createInvite,
   type InviteToken,
@@ -17,7 +16,6 @@ const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
 export interface CreateInviteInput {
   readonly actorId: UserId;
   readonly campaignId: CampaignId;
-  readonly role: AssignableRole;
   /** null = läuft nie ab */
   readonly validForDays: number | null;
   /** null = beliebig oft nutzbar */
@@ -30,11 +28,10 @@ export class CreateInvite {
   async execute(input: CreateInviteInput): Promise<{ readonly token: InviteToken }> {
     return this.deps.unitOfWork.run(async ({ campaigns, invites }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
-      assertMayInvite(campaign, input.actorId, input.role);
+      assertCampaignPermission(campaign, input.actorId, 'manageInvites');
       const invite = createInvite({
         token: asInviteToken(this.deps.ids.next()),
         campaignId: campaign.id,
-        role: input.role,
         createdBy: input.actorId,
         createdAt: this.deps.clock.now(),
         expiresAt: this.expiryFor(input.validForDays),

@@ -1,6 +1,8 @@
 import type { CharacterView } from '@dnd/application';
 import { Footprints, Heart, Shield, UserRound, Zap } from 'lucide-react';
+import type { Route } from 'next';
 import Image from 'next/image';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
@@ -9,6 +11,7 @@ import { DeleteCharacterButton } from '../components/DeleteCharacterButton';
 import { signed } from '../wizard/wizardLabels';
 import { portraitUrl } from './portraitUrl';
 import { PortraitControls } from './PortraitControls';
+import { EditableOnly } from './SheetAccess';
 
 /** Die Charakterkarte links: Bild, Name und was man im Spiel ständig braucht – sie bleibt bei jedem Reiter stehen. */
 export function SheetCard({ view }: { readonly view: CharacterView }) {
@@ -32,16 +35,26 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
             className="object-cover"
           />
         )}
-        <div className="absolute top-3 right-3">
-          <PortraitControls characterId={character.id} hasPortrait={url !== null} />
-        </div>
+        <EditableOnly>
+          <div className="absolute top-3 right-3">
+            <PortraitControls characterId={character.id} hasPortrait={url !== null} />
+          </div>
+        </EditableOnly>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/85 to-transparent px-4 pt-12 pb-3">
           <h1 className="font-display text-3xl font-semibold text-heading">{character.name}</h1>
           <p className="text-sm text-foreground/85">{characterLine(summary)}</p>
-          <p className="mt-1.5 text-[11px]">
+          <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
             <span className="rounded border border-input px-1.5 py-0.5 text-muted-foreground">
               {t(`editions.${character.edition}`)}
             </span>
+            {view.campaign !== null && (
+              <Link
+                href={`/campaigns/${view.campaign.id}/heroes` as Route}
+                className="rounded border border-buff-border px-1.5 py-0.5 text-buff-foreground hover:bg-secondary"
+              >
+                {view.campaign.name}
+              </Link>
+            )}
           </p>
         </div>
       </div>
@@ -137,9 +150,11 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           </span>
         )}
       </div>
-      <div className="flex justify-end">
-        <DeleteCharacterButton characterId={character.id} />
-      </div>
+      <EditableOnly>
+        <div className="flex justify-end">
+          <DeleteCharacterButton characterId={character.id} />
+        </div>
+      </EditableOnly>
     </div>
   );
 }

@@ -1,0 +1,167 @@
+import type { CharacterSpellsView, CharacterSpellView } from '@dnd/application';
+import {
+  type DerivedSheet,
+  matchesSearch,
+  type ResourceValue,
+  type Spell,
+  type SpellPreparationMode,
+} from '@dnd/domain';
+
+type Translate = (key: string, values?: Record<string, string | number>) => string;
+
+export const SPELL_FILTERS = [
+  'all',
+  'cantrips',
+  'action',
+  'bonusAction',
+  'reaction',
+  'concentration',
+  'ritual',
+  'prepared',
+] as const;
+export type SpellFilter = (typeof SPELL_FILTERS)[number];
+
+export type CastingTiming = 'action' | 'bonusAction' | 'reaction' | 'other';
+
+export interface PoolModel {
+  readonly poolId: string;
+  readonly remaining: number;
+  readonly maximum: number;
+}
+
+/** Ein Platz, mit dem sich ein Zauber wirken lässt; `poolId` null = als Ritual ohne Platz */
+export interface CastOption {
+  readonly poolId: string | null;
+  readonly label: string;
+  readonly remaining: number | null;
+}
+
+export interface SpellRowModel {
+  /** Ein Zauber kann für zwei Klassen dastehen – erst mit der Klasse eindeutig. */
+  readonly key: string;
+  readonly spellId: string;
+  readonly className: string;
+  readonly name: string;
+  readonly level: number;
+  readonly meta: string;
+  readonly timing: CastingTiming;
+  readonly concentration: boolean;
+  readonly ritual: boolean;
+  readonly missing: boolean;
+  readonly ready: boolean;
+  readonly alwaysPrepared: boolean;
+  /** Nur Zauberbuch-Zauber lassen sich im Reiter vorbereiten. */
+  readonly preparable: boolean;
+  /** Leer, wenn der Zauber ohne Platz gewirkt wird oder nicht bereit ist */
+  readonly castOptions: readonly CastOption[];
+  /** Zaubertricks mit Konzentration und Rituale wirken ohne Platz; der Knopf setzt die Konzentration. */
+  readonly castsWithoutSlot: boolean;
+}
+
+export interface SpellGroupModel {
+  readonly level: number;
+  readonly title: string;
+  readonly slots: PoolModel | null;
+  readonly rows: readonly SpellRowModel[];
+}
+
+/** Gruppen nach Grad: jeder Grad mit Zaubern oder Plätzen, aufsteigend; Zaubertricks zuerst */
+export function spellGroups(spells: CharacterSpellsView, sheet: DerivedSheet, t: Translate): SpellGroupModel[] {
+  const slots = sheet.resources.filter(({ pool }) => pool.kind === 'spellSlot');
+  const levels = new Set([
+    ...spells.entries.map(({ entry }) => entry.spell.level),
+    ...slots.map(({ pool }) => (pool.kind === 'spellSlot' ? pool.slotLevel : 0)),
+  ]);
+  const modeOf = (className: string) => spells.classes.find((summary) => summary.className === className)?.mode ?? null;
+  return [...levels]
+    .sort((a, b) => a - b)
+    .map((level) => ({
+      level,
+      title: level === 0 ? t('characters.spells.cantrips') : t('characters.spells.grade', { level }),
+      slots: slotOf(slots, level),
+      rows: spells.entries
+        .filter(({ entry }) => entry.spell.level === level)
+        .map((view) => spellRow(view, { sheet, mode: modeOf(view.entry.className), t })),
+    }));
+}
+
+export function matchesSpellFilter(row: SpellRowModel, filter: SpellFilter, query: string): boolean {
+  return (query.trim() === '' || matchesSearch(row.name, query)) && FILTERS[filter](row);
+}
+
+const FILTERS: Readonly<Record<SpellFilter, (row: SpellRowModel) => boolean>> = {
+  all: () => true,
+  cantrips: (row) => row.level === 0,
+  action: (row) => row.timing === 'action',
+  bonusAction: (row) => row.timing === 'bonusAction',
+  reaction: (row) => row.timing === 'reaction',
+  concentration: (row) => row.concentration,
+  ritual: (row) => row.ritual,
+  prepared: (row) => row.ready,
+};
+
+/** „1 Aktion“, „1 Bonusaktion“, „1 Reaktion, die du ausführst, …“ – alles andere dauert länger. */
+export function castingTimingOf(castingTime: string): CastingTiming {
+  const normalized = castingTime.trim().toLowerCase();
+  if (normalized.startsWith('1 bonusaktion')) {
+    return 'bonusAction';
+  }
+  if (normalized.startsWith('1 reaktion')) {
+    return 'reaction';
+  }
+  return normalized.startsWith('1 aktion') ? 'action' : 'other';
+}
+
+function slotOf(slots: readonly ResourceValue[], level: number): PoolModel | null {
+  const value = slots.find(({ pool }) => pool.kind === 'spellSlot' && pool.slotLevel === level);
+  return value === undefined
+    ? null
+    : { poolId: value.pool.id, remaining: value.remaining, maximum: value.pool.maximum };
+}
+
+function spellRow(
+  view: CharacterSpellView,
+  context: { readonly sheet: DerivedSheet; readonly mode: SpellPreparationMode | null; readonly t: Translate },
+): SpellRowModel {
+  const { entry, ready } = view;
+  const { level } = entry.spell;
+  const facts = factsOf(view.spell);
+  return {
+    key: `${entry.className}:${entry.spell.id}`,
+    spellId: entry.spell.id,
+    className: entry.className,
+    name: entry.spell.name,
+    level,
+    ...facts,
+    ready,
+    alwaysPrepared: entry.alwaysPrepared,
+    preparable: context.mode === 'spellbook' && level > 0 && !entry.alwaysPrepared,
+    castOptions: ready && level > 0 ? castOptionsFor(level, context) : [],
+    castsWithoutSlot: (level === 0 && facts.concentration) || facts.ritual,
+  };
+}
+
+/** Fehlt der Zauber im Kompendium, bleibt nur sein Name. */
+function factsOf(spell: Spell | null): Pick<SpellRowModel, 'meta' | 'timing' | 'concentration' | 'ritual' | 'missing'> {
+  if (spell === null) {
+    return { meta: '', timing: 'other', concentration: false, ritual: false, missing: true };
+  }
+  return {
+    meta: [spell.castingTime, spell.range, spell.duration].join(' · '),
+    timing: castingTimingOf(spell.castingTime),
+    concentration: spell.concentration,
+    ritual: spell.ritual,
+    missing: false,
+  };
+}
+
+function castOptionsFor(level: number, context: { readonly sheet: DerivedSheet; readonly t: Translate }): CastOption[] {
+  return context.sheet.resources.flatMap(({ pool, remaining }) => {
+    if (pool.kind === 'feature' || pool.slotLevel < level) {
+      return [];
+    }
+    const grade = context.t('characters.spells.grade', { level: pool.slotLevel });
+    const label = pool.kind === 'pactMagic' ? context.t('characters.spells.pactOption', { grade }) : grade;
+    return [{ poolId: pool.id, label, remaining }];
+  });
+}

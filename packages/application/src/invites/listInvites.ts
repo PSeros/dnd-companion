@@ -1,5 +1,4 @@
 import {
-  type AssignableRole,
   assertCampaignPermission,
   type CampaignId,
   inviteStatus,
@@ -13,7 +12,6 @@ import type { UnitOfWork } from '../ports/unitOfWork';
 
 export interface InviteView {
   readonly token: InviteToken;
-  readonly role: AssignableRole;
   readonly status: InviteStatus;
   readonly uses: number;
   readonly maxUses: number | null;
@@ -35,7 +33,6 @@ export class ListInvites {
     return invites
       .map((invite) => ({
         token: invite.token,
-        role: invite.role,
         status: inviteStatus(invite, now),
         uses: invite.uses,
         maxUses: invite.maxUses,

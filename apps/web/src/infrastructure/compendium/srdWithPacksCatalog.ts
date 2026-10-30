@@ -6,6 +6,8 @@ import {
   type ConditionRule,
   type ContentPack,
   type Feature,
+  type Item,
+  normalizeSearchText,
   overlayEntries,
   type Species,
   type Spell,
@@ -22,6 +24,7 @@ export interface SrdBase {
   readonly classes: readonly ClassDescription[];
   readonly species: readonly Species[];
   readonly backgrounds: readonly Background[];
+  readonly items: readonly Item[];
 }
 
 export function srdBase(srd: typeof Content): SrdBase {
@@ -32,6 +35,7 @@ export function srdBase(srd: typeof Content): SrdBase {
     classes: [...srd.SRD51_CLASSES, ...srd.SRD521_CLASSES],
     species: [...srd.SRD51_SPECIES, ...srd.SRD521_SPECIES],
     backgrounds: [...srd.SRD51_BACKGROUNDS, ...srd.SRD521_BACKGROUNDS],
+    items: [...srd.SRD51_ITEMS, ...srd.SRD521_ITEMS],
   };
 }
 
@@ -85,6 +89,14 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
     return overlayEntries(srd.backgrounds, packs.backgrounds);
   }
 
+  async items(): Promise<readonly Item[]> {
+    const { srd, packs } = await this.load();
+    return overlayEntries(srd.items, {
+      ...packs.items,
+      entries: packs.items.entries.map((item) => withBaseStats(item, srd.items)),
+    });
+  }
+
   async packs(): Promise<readonly ContentPack[]> {
     return (await this.load()).packs.packs;
   }
@@ -122,6 +134,23 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
     this.loadedPacks = { revision, packs };
     return packs;
   }
+}
+
+/** Paketgegenstände mit `base` übernehmen Werte und Gewicht der genannten Waffe oder Rüstung aus dem SRD. */
+function withBaseStats(item: Item, srdItems: readonly Item[]): Item {
+  if (item.variant === null || item.weapon !== null || item.armor !== null) {
+    return item;
+  }
+  const wanted = normalizeSearchText(item.variant);
+  const base = srdItems.find(
+    (candidate) =>
+      candidate.edition === item.edition &&
+      candidate.rarity === null &&
+      (candidate.slug === item.variant || normalizeSearchText(candidate.name) === wanted),
+  );
+  return base === undefined
+    ? item
+    : { ...item, weapon: base.weapon, armor: base.armor, weight: item.weight ?? base.weight };
 }
 
 function logProblems(problems: readonly ContentPackProblem[]) {

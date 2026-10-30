@@ -1,3 +1,4 @@
+import type { Ability } from '../abilities/abilityScore';
 import type { HitDicePool, HitDie } from '../character/hitDice';
 import { type ResourcePool, type ResourceUsage, remainingOf, usedOf } from '../rest/resourcePool';
 import { pactMagicSlots, spellSlotsForCasterLevel } from '../spellcasting/spellSlots';
@@ -27,8 +28,16 @@ export function pactMagicPools(classes: readonly CharacterClassLevel[]): Resourc
   ];
 }
 
-export function featurePools(resources: readonly FeatureResource[]): ResourcePool[] {
-  return resources.map((resource) => ({ kind: 'feature', ...resource }));
+export function featurePools(
+  resources: readonly FeatureResource[],
+  modifiers: Readonly<Record<Ability, number>>,
+): ResourcePool[] {
+  return resources.map(({ maximum, ...resource }) => ({
+    kind: 'feature',
+    ...resource,
+    maximum:
+      typeof maximum === 'number' ? maximum : Math.max(maximum.minimum, modifiers[maximum.ability] + maximum.bonus),
+  }));
 }
 
 export function resourceValues(pools: readonly ResourcePool[], usage: ResourceUsage): ResourceValue[] {

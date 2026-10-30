@@ -23,31 +23,66 @@ Vercel Hobby ist kostenlos, aber nur für nicht-kommerzielle Nutzung erlaubt –
 
 ### Einmalig einrichten
 
-1. **Repository auf GitHub** (privat, unter deinem **persönlichen** Konto – Hobby-Projekte können keine Repositories
-   einer GitHub-Organisation verbinden). Ohne GitHub geht es auch mit `vercel deploy --prod` vom Rechner; dann sorgt
-   `.vercelignore` dafür, dass Arbeitsmaterial und `.env`-Dateien nicht hochgeladen werden.
-2. **Projekt anlegen:** vercel.com → _Add New… → Project_ → Repository importieren.
-   - **Root Directory:** `apps/web` (Framework: Next.js wird erkannt). Build-Befehl und Region stehen in
-     `apps/web/vercel.json`, die Einstellungen dafür bleiben auf Standard.
-   - **Environment Variables** (für _Production_ und _Preview_):
-     - `ENABLE_EXPERIMENTAL_COREPACK` = `1` – damit Vercel die pnpm-Version aus `package.json` nimmt
-     - `BETTER_AUTH_SECRET` = Ergebnis von `openssl rand -base64 32`
-     - `BETTER_AUTH_URL` nur mit eigener Domain; ohne Angabe gilt die Produktionsadresse `https://<projekt>.vercel.app`
-3. **Datenbank:** im Projekt _Storage → Create Database → Neon_, Region **Frankfurt (aws-eu-central-1)**, mit dem
-   Projekt verbinden. Neon trägt `DATABASE_URL` (mit Connection-Pooler, für die App) und `DATABASE_URL_UNPOOLED`
-   (direkt, für Migrationen) selbst ein – unter _Settings → Environment Variables_ kurz prüfen.
-4. **Deployen:** _Deployments → Redeploy_ (oder ein Push auf `main`). Das Produktions-Deployment migriert die Datenbank im
-   Build (`apps/web/scripts/vercelBuild.sh`); die Funktionen laufen in Frankfurt (`fra1`).
-5. **Sofort selbst registrieren:** `https://<projekt>.vercel.app/register` – das erste Konto ist frei.
-6. **Inhaltspakete hochladen** – mit der direkten Adresse aus dem Neon-Dashboard (_Connect_, ohne „-pooler“) oder aus
-   `vercel env pull`:
+So hat es beim ersten Mal funktioniert (Oktober 2026). Bezeichnungen in der Oberfläche können sich ändern.
 
-   ```bash
-   DATABASE_URL='postgresql://…' pnpm content:push ~/Projects/dnd-inhalte
-   ```
+**1. Repository auf GitHub** – privat und unter deinem **persönlichen** Konto (Hobby-Projekte können keine Repositories
+einer GitHub-Organisation verbinden):
 
-7. **Freunde einladen:** Abenteuer anlegen → _Mitglieder_ → _Link erstellen_ → Link teilen. Wer ihn öffnet, kann sich
-   darüber registrieren.
+```bash
+gh repo create dnd-companion --private --source . --push
+```
+
+**2. Projekt anlegen:** vercel.com → _Add New… → Project_ → das Repository auswählen → _Import_. Auf der Seite
+_Configure Project_:
+
+- **Root Directory:** auf _Edit_ klicken und `apps/web` wählen. Das ist die wichtigste Einstellung.
+- **Framework Preset:** Next.js (wird danach erkannt). Build-, Output- und Install-Einstellungen nicht anfassen;
+  Build-Befehl und Region stehen in `apps/web/vercel.json`.
+- **Environment Variables** – jede einzeln eintragen und als Environment jeweils **„Production and Preview“** wählen.
+  Eine `.env`-Datei hochzuladen ist nicht nötig.
+
+  | Name                           | Wert                                                                                       |
+  | ------------------------------ | ------------------------------------------------------------------------------------------ |
+  | `ENABLE_EXPERIMENTAL_COREPACK` | `1` – damit Vercel die pnpm-Version aus `package.json` nimmt                               |
+  | `BETTER_AUTH_SECRET`           | Ausgabe von `openssl rand -base64 32` im eigenen Terminal, komplett kopiert; nie committen |
+
+  `BETTER_AUTH_URL` und `REGISTRATION` **nicht** anlegen: Ohne Angabe gilt `https://<projekt>.vercel.app` und
+  „nur per Einladung“. (`BETTER_AUTH_URL` braucht es nur mit eigener Domain, dann nur für _Production_.)
+
+**3. Auf _Deploy_ klicken.** Der erste Build schlägt erwartungsgemäß fehl: „Keine Datenbank verbunden“. Die Datenbank
+lässt sich erst verbinden, wenn das Projekt existiert.
+
+> Vercel blendet eventuell einen Hinweis „for AI agents“ ein, das Repository als Projekt mit mehreren _Services_
+> (Container aus dem `Dockerfile` plus Next.js) einzurichten. **Ignorieren** – das `Dockerfile` ist nur für den Betrieb
+> auf eigener Hardware; auf Vercel läuft allein `apps/web`.
+
+**4. Datenbank anlegen:** im Projekt Reiter _Storage_ → _Create Database_ → **Neon** → Region **Frankfurt
+(eu-central-1)**, Plan **Free** → anlegen → mit dem Projekt verbinden, dabei **Production** und **Preview** anhaken
+(Development nicht nötig). Unter _Settings → Environment Variables_ stehen danach u. a. `DATABASE_URL` (für die App)
+und `DATABASE_URL_UNPOOLED` (direkte Adresse, für Migrationen und `content:push`). Mit beiden ist nichts zu tun – nur
+prüfen, dass sie da sind.
+
+**5. Neu deployen:** Reiter _Deployments_ → beim fehlgeschlagenen Eintrag _⋯_ → _Redeploy_. Im Log steht diesmal
+`migrations applied successfully`. Gebaut wird in Washington, die Funktionen laufen aber in Frankfurt (`fra1`).
+
+**6. Sofort selbst registrieren:** _Visit_ → `/register` – das erste Konto ist frei, danach geht es nur per
+Einladungslink.
+
+**7. Inhaltspakete hochladen:** Die direkte Adresse der Datenbank steht in _Settings → Environment Variables_ unter
+`DATABASE_URL_UNPOOLED` (Auge-Symbol zum Anzeigen) oder im Neon-Dashboard unter _Connect_ (ohne „-pooler“ im
+Hostnamen). Auf deinem Rechner im App-Repository, die Adresse in **einfachen Anführungszeichen** (sie enthält `&`):
+
+```bash
+DATABASE_URL='postgresql://…' pnpm content:push ~/Projects/dnd-inhalte
+```
+
+Nach spätestens 30 Sekunden erscheinen die Pakete in der App. Für Änderungen am Paket denselben Befehl erneut ausführen.
+
+**8. Freunde einladen:** Abenteuer anlegen → _Mitglieder_ → _Link erstellen_ → Link teilen. Wer ihn öffnet, kann sich
+darüber registrieren.
+
+Ohne GitHub geht es auch mit `vercel deploy --prod` vom Rechner; `.vercelignore` hält Arbeitsmaterial und
+`.env`-Dateien zurück.
 
 ### Gut zu wissen
 

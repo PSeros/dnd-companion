@@ -5,6 +5,7 @@ import {
   GetClass,
   GetFeature,
   GetHomebrewEntry,
+  GetItem,
   GetSpecies,
   GetSpell,
   ListBackgrounds,
@@ -15,6 +16,7 @@ import {
   ListSpecies,
   SearchCompendium,
   SearchFeatures,
+  SearchItems,
   SearchSpells,
   ShareHomebrewEntry,
   UnshareHomebrewEntry,
@@ -45,6 +47,8 @@ export class CompendiumTestbed extends CampaignTestbed {
   readonly getBackground;
   readonly listContentPacks;
   readonly searchCompendium;
+  /** Schatzkammer: Suche und Detail */
+  readonly items;
   readonly createHomebrew;
   readonly updateHomebrew;
   readonly deleteHomebrew;
@@ -74,6 +78,7 @@ export class CompendiumTestbed extends CampaignTestbed {
     this.getBackground = new GetBackground(this.compendiumDeps);
     this.listContentPacks = new ListContentPacks(this.compendiumDeps);
     this.searchCompendium = new SearchCompendium(this.compendiumDeps);
+    this.items = { search: new SearchItems(this.compendiumDeps), get: new GetItem(this.compendiumDeps) };
     this.createHomebrew = new CreateHomebrewEntry(this.compendiumDeps);
     this.updateHomebrew = new UpdateHomebrewEntry(this.compendiumDeps);
     this.deleteHomebrew = new DeleteHomebrewEntry(this.compendiumDeps);

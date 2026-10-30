@@ -1,12 +1,14 @@
 import { type CharacterClass, type ClassDescription, contentId, type Feature, slugify } from '@dnd/domain';
 import { type CoreTrait, coreTraitsOf, FIRST_CORE_TRAIT } from '../classes/coreTraitsTable';
-import { parseClassTable, progressionOf } from '../classes/progressionTable';
+import { parseClassTable } from '../classes/progressionTable';
+import { spellcastingFields } from '../classes/spellPreparation';
 import { subclassLevelOf } from '../classes/subclassLevel';
 import { required } from '../structured/required';
 import { runInFields, withoutCrossReferences } from '../structured/runInFields';
 import type { StructuredDocument } from '../structured/structuredDocument';
 import { abilitiesIn, firstAbilityIn, hitDieIn, noneAsNull, skillChoiceIn } from '../text/germanTerms';
 import { SRD521_CLASSES } from './srd521Features';
+import { SRD521_CLASS_RESOURCES } from './classResources';
 
 const SOURCE = 'srd521';
 
@@ -27,7 +29,6 @@ function parseClass(
   const trait = (name: CoreTrait) => withoutCrossReferences(required(traits.get(name), `${name} ${spec.name}`));
   const table = parseClassTable(lines);
   const ability = firstAbilityIn(runInFields(lines).get('Attribut zum Zauberwirken') ?? '');
-  const progression = progressionOf(table);
   return {
     id: contentId(SOURCE, slugify(spec.name)),
     slug: slugify(spec.name),
@@ -43,7 +44,8 @@ function parseClass(
     weaponProficiencies: trait('weapons'),
     toolProficiencies: traits.has('tools') ? trait('tools') : null,
     startingEquipment: trait('equipment'),
-    spellcasting: ability === null || progression === null ? null : { ability, progression },
+    ...spellcastingFields(table, spec.key, ability),
+    resources: SRD521_CLASS_RESOURCES[spec.key],
     table,
   };
 }

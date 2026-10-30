@@ -170,6 +170,61 @@ describe('parseContentPack', () => {
     });
   });
 
+  it('liest einen magischen Gegenstand mit Grundwaffe, Kosten und Ladungen', () => {
+    const hammer = file(
+      'gegenstaende/hammer-der-bergfeste.md',
+      '---',
+      'type: item',
+      'name: Hammer der Bergfeste',
+      'category: weapon',
+      'rarity: uncommon',
+      'attunement: true',
+      'attunementRequirement: durch einen Zwerg',
+      'cost: 500 GM',
+      'base: Kriegshammer',
+      'charges: 3',
+      '---',
+      'Einmal pro langer Rast …',
+    );
+
+    expect(aPack([hammer]).items[0]?.entry).toMatchObject({
+      id: 'pack:unser-buch:hammer-der-bergfeste',
+      category: 'weapon',
+      rarity: 'uncommon',
+      attunement: true,
+      attunementRequirement: 'durch einen Zwerg',
+      cost: { amount: 500, coin: 'gp' },
+      variant: 'Kriegshammer',
+      charges: 3,
+      weapon: null,
+    });
+  });
+
+  it('liest eine eigene Waffe mit Werten wie in der Tabelle', () => {
+    const blade = file(
+      'gegenstaende/zwergenklinge.md',
+      '---',
+      'type: item',
+      'name: Zwergenklinge',
+      'category: weapon',
+      'weight: 1.5',
+      'weapon: { category: martial, kind: melee, damage: 1W8 Hieb, properties: Vielseitig (1W10), mastery: Auslaugen }',
+      '---',
+      'Eine schwere Klinge.',
+    );
+
+    expect(aPack([blade]).items[0]?.entry.weapon).toEqual({
+      category: 'martial',
+      kind: 'melee',
+      damage: { dice: '1W8', type: 'slashing' },
+      versatileDice: '1W10',
+      range: null,
+      properties: ['versatile'],
+      propertiesText: 'Vielseitig (1W10)',
+      mastery: 'Auslaugen',
+    });
+  });
+
   it('meldet ungültige Felder mit Pfad und überspringt den Eintrag', () => {
     const broken = file('zauber/kaputt.md', '---', 'type: spell', 'name: Kaputt', 'level: 12', '---', 'Text.');
 

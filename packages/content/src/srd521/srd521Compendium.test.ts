@@ -137,6 +137,23 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
     ]);
   });
 
+  it('kuratiert Ressourcen nur auf vorhandene Spalten und führt alle Zauber als vorbereitet', () => {
+    const entry = (key: string) => compendium.classes.find((candidate) => candidate.key === key);
+    const columnsUsed = compendium.classes.flatMap((characterClass) =>
+      characterClass.resources.flatMap((resource) =>
+        resource.uses.kind === 'column' ? [characterClass.table.columns.includes(resource.uses.column)] : [],
+      ),
+    );
+
+    expect(columnsUsed.every(Boolean)).toBe(true);
+    expect(entry('bard')?.spellPreparation).toEqual({
+      mode: 'prepared',
+      spells: { kind: 'column', column: 'Vorbereitete Zauber' },
+      cantripsColumn: 'Zaubertricks',
+    });
+    expect(entry('wizard')?.spellPreparation?.mode).toBe('spellbook');
+  });
+
   it('liest neun Spezies mit wählbarer Größe und ohne Attributswerterhöhung', () => {
     const entry = (name: string) => compendium.species.find((candidate) => candidate.name === name);
 
@@ -154,6 +171,46 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
       feat: 'Eingeweihter der Magie (Kleriker)',
       skillProficiencies: ['insight', 'religion'],
       toolProficiencies: 'Kalligrafiewerkzeug',
+    });
+  });
+
+  describe('Gegenstände', () => {
+    const item = (name: string) => compendium.items.find((candidate) => candidate.name === name);
+
+    it('enthält Ausrüstung und magische Gegenstände mit eindeutigen Kennungen', () => {
+      expect(compendium.items).toHaveLength(448);
+      expect(new Set(compendium.items.map((candidate) => candidate.id)).size).toBe(448);
+    });
+
+    it('liest Waffen mit Meisterschaft und erklärt sie', () => {
+      expect(item('Langschwert')).toMatchObject({
+        weapon: { mastery: 'Auslaugen', properties: ['versatile'] },
+        description: expect.stringContaining('**Meisterschaft – Auslaugen:**'),
+      });
+    });
+
+    it('liest Feuerwaffen mit Reichweite', () => {
+      expect(item('Pistole')?.weapon?.range).toEqual({ normal: 9, long: 27 });
+    });
+
+    it('macht aus „Schild +1, +2 oder +3“ Schilde mit Bonus', () => {
+      expect(item('Schild +2')).toMatchObject({ bonus: 2, armor: { type: 'shield', armorClass: 2 } });
+    });
+
+    it('liest Werkzeug mit Beschreibung', () => {
+      expect(item('Diebeswerkzeug')).toMatchObject({
+        category: 'tool',
+        weight: 0.5,
+        description: expect.stringContaining('Ein Schloss knacken (SG 15) oder eine Falle entschärfen'),
+      });
+    });
+
+    it('löst jeden Paketinhalt zu einem Gegenstand auf', () => {
+      const slugs = new Set(compendium.items.map((candidate) => candidate.slug));
+      const missing = compendium.items.flatMap((pack) => pack.contents.filter((content) => !slugs.has(content.slug)));
+
+      expect(missing).toEqual([]);
+      expect(item('Entdeckerausrüstung')?.weight).toBe(27.5);
     });
   });
 });

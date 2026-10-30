@@ -1,4 +1,4 @@
-import type { Background, ClassDescription, ConditionRule, Feature, Species, Spell } from '@dnd/domain';
+import type { Background, ClassDescription, ConditionRule, Feature, Item, Species, Spell } from '@dnd/domain';
 
 export function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
@@ -64,6 +64,8 @@ export function aClass(
     toolProficiencies: null,
     startingEquipment: 'Ausrüstung.',
     spellcasting: null,
+    spellPreparation: null,
+    resources: [],
     subclassLevel: 3,
     table: { columns: [], rows: [] },
     ...overrides,
@@ -99,6 +101,33 @@ export function aBackground(overrides: Partial<Background> & Pick<Background, 'n
     equipment: 'Ausrüstung.',
     abilityScores: [],
     feat: null,
+    description: 'Beschreibung.',
+    ...overrides,
+  };
+}
+
+export function anItem(overrides: Partial<Item> & Pick<Item, 'name'>): Item {
+  const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
+  return {
+    id: `${overrides.source ?? 'srd51'}:${slug}`,
+    slug,
+    source: 'srd51',
+    edition: '2014',
+    category: 'gear',
+    rarity: null,
+    variant: null,
+    attunement: false,
+    attunementRequirement: null,
+    cost: null,
+    weight: 1,
+    bundle: 1,
+    weapon: null,
+    armor: null,
+    bonus: null,
+    container: null,
+    contents: [],
+    charges: null,
+    changes: [],
     description: 'Beschreibung.',
     ...overrides,
   };

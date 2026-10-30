@@ -44,8 +44,8 @@ describe('Abenteuer-Übersicht', () => {
     const zoe = bed.user('Zoe');
     const anton = bed.user('Anton');
     const campaignId = await bed.campaignLedBy(gm);
-    await bed.join(campaignId, { invitedBy: gm, userId: zoe, role: 'player' });
-    await bed.join(campaignId, { invitedBy: gm, userId: anton, role: 'player' });
+    await bed.join(campaignId, { invitedBy: gm, userId: zoe });
+    await bed.join(campaignId, { invitedBy: gm, userId: anton });
 
     const overview = await bed.getCampaignOverview.execute({ actorId: zoe, campaignId });
 
@@ -63,14 +63,15 @@ describe('Abenteuer-Übersicht', () => {
     const gm = bed.user('Sl');
     const zoe = bed.user('Zoe');
     const campaignId = await bed.campaignLedBy(gm);
-    await bed.join(campaignId, { invitedBy: gm, userId: zoe, role: 'player' });
+    await bed.join(campaignId, { invitedBy: gm, userId: zoe });
 
     const overview = await bed.getCampaignOverview.execute({ actorId: gm, campaignId });
 
     const [gmView, zoeView] = overview.members;
-    expect(gmView).toMatchObject({ isViewer: true, canChangeRole: false, canRemove: false });
-    expect(zoeView).toMatchObject({ isViewer: false, canChangeRole: true, canRemove: true });
-    expect(overview.assignableRoles).toEqual(['co_gm', 'player', 'spectator']);
+    expect([gmView, zoeView]).toMatchObject([
+      { isViewer: true, canRemove: false },
+      { isViewer: false, canRemove: true },
+    ]);
   });
 
   it('Given ein Fremder, When er die Übersicht abruft, Then wird die Existenz des Abenteuers nicht verraten', async () => {
@@ -84,27 +85,14 @@ describe('Abenteuer-Übersicht', () => {
 });
 
 describe('Mitglieder verwalten', () => {
-  it('Given ein Spieler, When der SL ihn zum Co-SL macht, Then hat er die neue Rolle', async () => {
-    const bed = new CampaignTestbed();
-    const gm = bed.user('Sl');
-    const zoe = bed.user('Zoe');
-    const campaignId = await bed.campaignLedBy(gm);
-    await bed.join(campaignId, { invitedBy: gm, userId: zoe, role: 'player' });
-
-    await bed.changeMemberRole.execute({ actorId: gm, campaignId, memberId: zoe, role: 'co_gm' });
-
-    const overview = await bed.getCampaignOverview.execute({ actorId: zoe, campaignId });
-    expect(overview.viewerRole).toBe('co_gm');
-  });
-
   it('Given zwei Spieler, When einer den anderen entfernen will, Then wird das verweigert', async () => {
     const bed = new CampaignTestbed();
     const gm = bed.user('Sl');
     const zoe = bed.user('Zoe');
     const anton = bed.user('Anton');
     const campaignId = await bed.campaignLedBy(gm);
-    await bed.join(campaignId, { invitedBy: gm, userId: zoe, role: 'player' });
-    await bed.join(campaignId, { invitedBy: gm, userId: anton, role: 'player' });
+    await bed.join(campaignId, { invitedBy: gm, userId: zoe });
+    await bed.join(campaignId, { invitedBy: gm, userId: anton });
 
     await expect(bed.removeMember.execute({ actorId: zoe, campaignId, memberId: anton })).rejects.toThrow(
       CampaignPermissionError,
@@ -116,10 +104,39 @@ describe('Mitglieder verwalten', () => {
     const gm = bed.user('Sl');
     const zoe = bed.user('Zoe');
     const campaignId = await bed.campaignLedBy(gm);
-    await bed.join(campaignId, { invitedBy: gm, userId: zoe, role: 'player' });
+    await bed.join(campaignId, { invitedBy: gm, userId: zoe });
 
     await bed.removeMember.execute({ actorId: zoe, campaignId, memberId: zoe });
 
     expect(await bed.listMyCampaigns.execute({ actorId: zoe })).toEqual([]);
+  });
+});
+
+describe('Optionale Regeln', () => {
+  it('Given die SL, When sie die Variante Belastung wählt, Then zeigt die Übersicht sie an', async () => {
+    const testbed = new CampaignTestbed();
+    const gm = testbed.user('Mira');
+    const campaignId = await testbed.campaignLedBy(gm);
+    await testbed.updateCampaignRules.execute({ actorId: gm, campaignId, rules: { encumbrance: 'variant' } });
+
+    const overview = await testbed.getCampaignOverview.execute({ actorId: gm, campaignId });
+
+    expect(overview.rules).toEqual({ encumbrance: 'variant' });
+  });
+
+  it('Given ein Spieler, When er die Traglast abschalten will, Then darf er das nicht', async () => {
+    const testbed = new CampaignTestbed();
+    const gm = testbed.user('Mira');
+    const player = testbed.user('Lyra');
+    const campaignId = await testbed.campaignLedBy(gm);
+    await testbed.join(campaignId, { invitedBy: gm, userId: player });
+
+    const changing = testbed.updateCampaignRules.execute({
+      actorId: player,
+      campaignId,
+      rules: { encumbrance: 'off' },
+    });
+
+    await expect(changing).rejects.toThrow(CampaignPermissionError);
   });
 });

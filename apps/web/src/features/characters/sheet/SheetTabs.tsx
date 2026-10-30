@@ -5,11 +5,16 @@ import { cn } from '@/lib/utils';
 import { SHEET_PARAM, SHEET_TABS, type SheetTab } from './sheetPresenter';
 
 /** Reiter als Links: Jeder Bereich hat eine eigene Adresse und lädt ohne eigenes JavaScript. */
-export function SheetTabs({ characterId, current }: { readonly characterId: string; readonly current: SheetTab }) {
+export function SheetTabs(props: {
+  readonly characterId: string;
+  readonly tabs: readonly SheetTab[];
+  readonly current: SheetTab;
+}) {
+  const { characterId, current } = props;
   const t = useTranslations('characters.sheet.tabs');
   return (
     <nav aria-label={t('label')} className="-mx-4 flex gap-1 overflow-x-auto border-b px-4 sm:mx-0 sm:px-0">
-      {(Object.keys(SHEET_TABS) as SheetTab[]).map((tab) => (
+      {props.tabs.map((tab) => (
         <Link
           key={tab}
           href={`/characters/${characterId}?${SHEET_PARAM.tab}=${SHEET_TABS[tab]}` as Route}

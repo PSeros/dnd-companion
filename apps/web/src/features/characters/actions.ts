@@ -1,6 +1,6 @@
 'use server';
 
-import { type AbilityScoreRoll, asCharacterId, CHARACTER_NOTE_FIELDS, type CharacterId } from '@dnd/domain';
+import { type AbilityScoreRoll, asCampaignId, asCharacterId, CHARACTER_NOTE_FIELDS } from '@dnd/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { z } from 'zod';
@@ -10,6 +10,7 @@ import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/
 import type { FormState } from '../shared/formState';
 import { getTranslations } from 'next-intl/server';
 import { parseCharacterInput } from './characterInputSchema';
+import { parseCharacterId } from './characterIdParam';
 
 /** Der Wizard schickt seinen ganzen Stand als Objekt; bei Erfolg geht es zum neuen Charakter. */
 export async function createCharacterAction(input: unknown): Promise<FormState> {
@@ -94,9 +95,52 @@ export async function updateNotesAction(id: string, _previous: FormState, formDa
   return { status: 'success', message: (await getTranslations('characters.sheet'))('notesSaved') };
 }
 
-function parseCharacterId(id: string): CharacterId | null {
-  const parsed = z.uuid().safeParse(id);
-  return parsed.success ? asCharacterId(parsed.data) : null;
+export async function updateProfileAction(id: string, _previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const characterId = parseCharacterId(id);
+  if (characterId === null) {
+    return invalidInputState();
+  }
+  const profile = String(formData.get('profile') ?? '');
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.updateCharacterProfile.execute({ actorId: user.id, characterId, profile }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath('/', 'layout');
+  return { status: 'success', message: (await getTranslations('characters.sheet.profile'))('saved') };
+}
+
+/** Aus dem Bogen (Abenteuer gewählt) wie aus den Helden (Charakter gewählt): beides kommt als Formularfeld. */
+export async function assignCharacterAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const parsed = z
+    .object({ characterId: z.uuid(), campaignId: z.uuid() })
+    .safeParse({ characterId: formData.get('characterId'), campaignId: formData.get('campaignId') });
+  if (!parsed.success) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.assignCharacterToCampaign.execute({
+      actorId: user.id,
+      characterId: asCharacterId(parsed.data.characterId),
+      campaignId: asCampaignId(parsed.data.campaignId),
+    }),
+  );
+  return afterCampaignChange(outcome);
+}
+
+export async function unassignCharacterAction(id: string, _previous: FormState): Promise<FormState> {
+  const user = await requireUser();
+  const characterId = parseCharacterId(id);
+  if (characterId === null) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.unassignCharacter.execute({ actorId: user.id, characterId }),
+  );
+  return afterCampaignChange(outcome);
 }
 
 async function afterSheetChange(outcome: ActionOutcome<void>): Promise<FormState> {
@@ -104,5 +148,14 @@ async function afterSheetChange(outcome: ActionOutcome<void>): Promise<FormState
     return outcome.state;
   }
   revalidatePath('/characters', 'layout');
+  return { status: 'idle' };
+}
+
+/** Bogen und Heldenseite des Abenteuers zeigen die Zuweisung beide. */
+function afterCampaignChange(outcome: ActionOutcome<void>): FormState {
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath('/', 'layout');
   return { status: 'idle' };
 }

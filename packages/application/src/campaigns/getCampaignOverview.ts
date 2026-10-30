@@ -1,16 +1,14 @@
 import {
-  type AssignableRole,
   type Campaign,
   type CampaignId,
   type CampaignMember,
   type CampaignRole,
+  type CampaignRules,
   CAMPAIGN_ROLES,
-  canManageMember,
   canRemoveMember,
   type Edition,
   hasCampaignPermission,
   requireRole,
-  rolesAssignableBy,
   type UserId,
 } from '@dnd/domain';
 import type { UnitOfWork } from '../ports/unitOfWork';
@@ -24,7 +22,6 @@ export interface CampaignMemberView {
   readonly role: CampaignRole;
   readonly joinedAt: Date;
   readonly isViewer: boolean;
-  readonly canChangeRole: boolean;
   readonly canRemove: boolean;
 }
 
@@ -34,13 +31,13 @@ export interface CampaignOverview {
   readonly description: string;
   readonly edition: Edition;
   readonly createdAt: Date;
+  readonly rules: CampaignRules;
   readonly viewerRole: CampaignRole;
   readonly permissions: {
     readonly manageInvites: boolean;
     readonly manageMembers: boolean;
     readonly editSettings: boolean;
   };
-  readonly assignableRoles: readonly AssignableRole[];
   readonly members: readonly CampaignMemberView[];
 }
 
@@ -65,13 +62,13 @@ function toOverview(campaign: Campaign, viewerId: UserId, users: readonly UserSu
     description: campaign.description,
     edition: campaign.edition,
     createdAt: campaign.createdAt,
+    rules: campaign.rules,
     viewerRole,
     permissions: {
       manageInvites: hasCampaignPermission(viewerRole, 'manageInvites'),
       manageMembers: hasCampaignPermission(viewerRole, 'manageMembers'),
       editSettings: hasCampaignPermission(viewerRole, 'editSettings'),
     },
-    assignableRoles: rolesAssignableBy(viewerRole),
     members: campaign.members
       .map((member) => toMemberView({ campaign, viewerId, member, displayName: displayNames.get(member.userId) }))
       .sort(byRoleThenName),
@@ -91,7 +88,6 @@ function toMemberView(context: {
     role: context.member.role,
     joinedAt: context.member.joinedAt,
     isViewer: context.member.userId === context.viewerId,
-    canChangeRole: canManageMember(context.campaign, change),
     canRemove: canRemoveMember(context.campaign, change),
   };
 }

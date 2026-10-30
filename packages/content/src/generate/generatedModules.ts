@@ -20,6 +20,7 @@ const COLLECTIONS = [
   { key: 'classes', type: 'ClassDescription', name: 'Classes' },
   { key: 'species', type: 'Species', name: 'Species' },
   { key: 'backgrounds', type: 'Background', name: 'Backgrounds' },
+  { key: 'items', type: 'Item', name: 'Items' },
 ] as const;
 
 type Compendium = Readonly<Record<(typeof COLLECTIONS)[number]['key'], readonly unknown[]>>;

@@ -6,12 +6,20 @@ import {
   type Edition,
   type Feature,
   featureSlug,
+  type Item,
   parseSpellComponents,
   slugify,
   type Species,
   type Spell,
 } from '@dnd/domain';
-import type { BackgroundPackEntry, FeaturePackEntry, SpeciesPackEntry, SpellPackEntry } from './contentPackSchema';
+import { parseCost, parseDamage, parseWeaponProperties } from '@dnd/content/equipment';
+import type {
+  BackgroundPackEntry,
+  FeaturePackEntry,
+  ItemPackEntry,
+  SpeciesPackEntry,
+  SpellPackEntry,
+} from './contentPackSchema';
 
 export function toSpell(entry: SpellPackEntry, description: string, pack: ContentPack): Spell {
   return {
@@ -112,6 +120,48 @@ export function toBackground(entry: BackgroundPackEntry, description: string, pa
     abilityScores: entry.abilityScores,
     feat: entry.feat ?? null,
     description,
+  };
+}
+
+/** `base` steht vorerst in `variant`; der Katalog übernimmt daraus die Werte der genannten Waffe oder Rüstung. */
+export function toItem(entry: ItemPackEntry, description: string, pack: ContentPack): Item {
+  return {
+    ...identity(entry.name, pack),
+    category: entry.category,
+    rarity: entry.rarity ?? null,
+    variant: entry.base ?? null,
+    attunement: entry.attunement,
+    attunementRequirement: entry.attunementRequirement ?? null,
+    cost: entry.cost === undefined ? null : parseCost(entry.cost),
+    weight: entry.weight ?? null,
+    bundle: entry.bundle,
+    ...statsOf(entry),
+    contents: [],
+    charges: entry.charges ?? null,
+    changes: [],
+    description,
+  };
+}
+
+function statsOf(entry: ItemPackEntry): Pick<Item, 'weapon' | 'armor' | 'bonus' | 'container'> {
+  const { armor, container } = entry;
+  return {
+    weapon: entry.weapon === undefined ? null : weaponOf(entry.weapon),
+    armor: armor === undefined ? null : { ...armor, strength: armor.strength ?? null },
+    bonus: entry.bonus ?? null,
+    container:
+      container === undefined ? null : { capacity: container.capacity ?? null, weightless: container.weightless },
+  };
+}
+
+function weaponOf(weapon: NonNullable<ItemPackEntry['weapon']>): Item['weapon'] {
+  return {
+    category: weapon.category,
+    kind: weapon.kind,
+    damage: parseDamage(weapon.damage),
+    ...parseWeaponProperties(weapon.properties),
+    propertiesText: weapon.properties,
+    mastery: weapon.mastery ?? null,
   };
 }
 

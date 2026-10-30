@@ -1,0 +1,94 @@
+import { type Browser, expect, type Page, test, type TestInfo } from '@playwright/test';
+import { aUser, createCampaign, createHighElfWizard, registerViaPage } from './support';
+
+async function newPage(browser: Browser): Promise<Page> {
+  return (await browser.newContext()).newPage();
+}
+
+/** Ein Link gilt standardmäßig einmal – jede Person bekommt ihren eigenen. */
+async function inviteLink(gm: Page, campaignUrl: string): Promise<string> {
+  await gm.goto(`${campaignUrl}/members`);
+  await gm.getByRole('button', { name: 'Link erstellen' }).click();
+  await expect(gm.getByTestId('invite-row').filter({ hasText: '0 von 1 genutzt' })).toHaveCount(1);
+  return gm
+    .getByTestId('invite-row')
+    .filter({ hasText: '0 von 1 genutzt' })
+    .getByRole('textbox', { name: 'Einladungslink' })
+    .inputValue();
+}
+
+async function joinWith(page: Page, inviteUrl: string): Promise<void> {
+  await page.goto(inviteUrl);
+  await page.getByRole('button', { name: 'Beitreten' }).click();
+  await expect(page.getByRole('link', { name: 'Helden' })).toBeVisible();
+}
+
+/** Mira leitet „Grabmal der Vernichtung“; Lyra bringt ihre Elaria mit Profil ein. */
+async function aTableWithElaria(browser: Browser, testInfo: TestInfo) {
+  const gm = await newPage(browser);
+  const lyra = await newPage(browser);
+  await registerViaPage(gm, aUser(testInfo, 'Mira'));
+  await createCampaign(gm, { name: 'Grabmal der Vernichtung', edition: '2014' });
+  const campaignUrl = gm.url();
+  await registerViaPage(lyra, aUser(testInfo, 'Lyra'));
+  await createHighElfWizard(lyra, 'Elaria');
+  const sheetUrl = lyra.url();
+  await joinWith(lyra, await inviteLink(gm, campaignUrl));
+  await lyra.goto(`${sheetUrl}?reiter=profil`);
+  await lyra.getByRole('button', { name: 'Einbringen' }).click();
+  await expect(lyra.getByRole('link', { name: 'Grabmal der Vernichtung' }).first()).toBeVisible();
+  await lyra.getByRole('textbox', { name: 'Öffentliches Profil' }).fill('Sammelt **seltsame** Federn.');
+  await lyra.getByRole('button', { name: 'Profil speichern' }).click();
+  await expect(lyra.getByText('Profil gespeichert.')).toBeVisible();
+  return { gm, campaignUrl, sheetUrl };
+}
+
+test.describe('Helden im Abenteuer', () => {
+  test('Given Elaria im Abenteuer, When ein Mitspieler die Helden öffnet, Then sieht er Volk, Klasse und Profil, aber nicht ihren Bogen', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, campaignUrl, sheetUrl } = await aTableWithElaria(browser, testInfo);
+    const morn = await newPage(browser);
+    await registerViaPage(morn, aUser(testInfo, 'Morn'));
+    await joinWith(morn, await inviteLink(gm, campaignUrl));
+
+    await morn.getByRole('link', { name: 'Helden' }).click();
+
+    const card = morn.getByRole('listitem').filter({ hasText: 'Elaria' });
+    await expect(card).toContainText('Hochelf · Magier 1');
+    await expect(card).toContainText('Sammelt seltsame Federn.');
+    await expect(card.getByRole('link', { name: 'Bogen öffnen' })).toHaveCount(0);
+    expect((await morn.goto(sheetUrl))?.status()).toBe(404);
+  });
+
+  test('Given Elaria im Abenteuer, When die SL ihren Bogen öffnet, Then sieht sie ihn ganz, aber nur lesend', async ({
+    browser,
+  }, testInfo) => {
+    const { gm } = await aTableWithElaria(browser, testInfo);
+    await gm.getByRole('link', { name: 'Helden' }).click();
+
+    await gm.getByRole('listitem').filter({ hasText: 'Elaria' }).getByRole('link', { name: 'Bogen öffnen' }).click();
+
+    await expect(gm.getByText('Du siehst diesen Bogen als Spielleitung')).toBeVisible();
+    await expect(gm.getByRole('heading', { level: 1, name: 'Elaria' })).toBeVisible();
+    await expect(gm.getByText('Bild hochladen')).toHaveCount(0);
+    await gm.getByRole('link', { name: 'Notizen' }).click();
+    await expect(gm.getByRole('button', { name: 'Notizen speichern' })).toHaveCount(0);
+  });
+
+  test('Given Elaria im Abenteuer, When ein Mitspieler ihr Profil öffnet, Then steht dort der Text mit Formatierung', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, campaignUrl } = await aTableWithElaria(browser, testInfo);
+    const morn = await newPage(browser);
+    await registerViaPage(morn, aUser(testInfo, 'Morn'));
+    await joinWith(morn, await inviteLink(gm, campaignUrl));
+    await morn.getByRole('link', { name: 'Helden' }).click();
+
+    await morn.getByRole('link', { name: /^Elaria/ }).click();
+
+    await expect(morn.getByRole('heading', { level: 2, name: 'Elaria' })).toBeVisible();
+    await expect(morn.getByText('gespielt von Lyra')).toBeVisible();
+    await expect(morn.locator('strong', { hasText: 'seltsame' })).toBeVisible();
+  });
+});

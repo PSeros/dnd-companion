@@ -1,13 +1,21 @@
-import { type CharacterBuild, type CharacterNotes, type CharacterState, EMPTY_NOTES } from '@dnd/domain';
+import {
+  type CharacterBuild,
+  type CharacterNotes,
+  type CharacterSpell,
+  type CharacterState,
+  EMPTY_INVENTORY,
+  EMPTY_NOTES,
+  type Inventory,
+} from '@dnd/domain';
 import { customType, index, integer, jsonb, pgTable, text, timestamp, uuid } from 'drizzle-orm/pg-core';
 import { user } from './auth';
-import { editionEnum } from './campaigns';
+import { campaigns, editionEnum } from './campaigns';
 
 /** Ältere Zeilen kennen nicht jedes spätere Feld des Aufbaus; der Adapter ergänzt es beim Lesen. */
 export type StoredCharacterBuild = Omit<CharacterBuild, 'reassignedSpeciesIncreases'> &
   Partial<Pick<CharacterBuild, 'reassignedSpeciesIncreases'>>;
 
-/** Aufbau und Spielstand als JSON: Sie ändern sich mit den Regeln, ohne dass jede Änderung eine Migration braucht. */
+/** Aufbau, Spielstand, Inventar und Zauber als JSON: Sie ändern sich mit den Regeln, ohne dass jede Änderung eine Migration braucht. */
 export const characters = pgTable(
   'characters',
   {
@@ -17,15 +25,23 @@ export const characters = pgTable(
       .references(() => user.id, { onDelete: 'cascade' }),
     name: text('name').notNull(),
     edition: editionEnum('edition').notNull(),
+    /** Wird das Abenteuer gelöscht, spielt der Charakter in keinem mehr. */
+    campaignId: uuid('campaign_id').references(() => campaigns.id, { onDelete: 'set null' }),
     build: jsonb('build').$type<StoredCharacterBuild>().notNull(),
     state: jsonb('state').$type<CharacterState>().notNull(),
+    inventory: jsonb('inventory').$type<Inventory>().notNull().default(EMPTY_INVENTORY),
+    spells: jsonb('spells').$type<readonly CharacterSpell[]>().notNull().default([]),
     notes: jsonb('notes').$type<CharacterNotes>().notNull().default(EMPTY_NOTES),
+    profile: text('profile').notNull().default(''),
     portraitUpdatedAt: timestamp('portrait_updated_at', { withTimezone: true }),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull(),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull(),
     version: integer('version').notNull(),
   },
-  (table) => [index('characters_owner_id_idx').on(table.ownerId)],
+  (table) => [
+    index('characters_owner_id_idx').on(table.ownerId),
+    index('characters_campaign_id_idx').on(table.campaignId),
+  ],
 );
 
 /** Drizzle kennt `bytea` nicht als eigenen Spaltentyp; node-postgres liefert dafür einen Buffer. */

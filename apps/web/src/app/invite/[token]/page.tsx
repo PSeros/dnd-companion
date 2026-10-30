@@ -8,7 +8,6 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { AcceptInviteForm } from '@/features/campaigns/components/AcceptInviteForm';
 import { EditionBadge } from '@/features/campaigns/components/EditionBadge';
-import { RoleBadge } from '@/features/campaigns/components/RoleBadge';
 import type { AuthenticatedUser } from '@/server/authService';
 import { serverContainer } from '@/server/compositionRoot';
 import { currentUser } from '@/server/session';
@@ -30,7 +29,6 @@ export default async function InvitePage({ params }: { readonly params: Promise<
           <div className="mt-2 space-y-3">
             <p className="text-muted-foreground">{t('invite.invitedTo', { campaign: preview.campaignName })}</p>
             <div className="flex flex-wrap gap-2">
-              <RoleBadge role={preview.role} />
               <EditionBadge edition={preview.edition} />
             </div>
           </div>

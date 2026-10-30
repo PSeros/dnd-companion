@@ -91,7 +91,12 @@ function survivalValues(context: SheetContext) {
 function spellcastingAndResources(context: SheetContext) {
   const { input, state, ruleset } = context;
   const casterLevel = ruleset.casterLevel(input.classes.flatMap(spellcastingClassLevel));
-  const pools = [...spellSlotPools(casterLevel), ...pactMagicPools(input.classes), ...featurePools(input.resources)];
+  const modifiers = mapAbilities((ability) => modifierOf(context, ability));
+  const pools = [
+    ...spellSlotPools(casterLevel),
+    ...pactMagicPools(input.classes),
+    ...featurePools(input.resources, modifiers),
+  ];
   return {
     casterLevel,
     spellcasting: input.classes.flatMap((characterClass) => spellcastingValue(context, characterClass)),

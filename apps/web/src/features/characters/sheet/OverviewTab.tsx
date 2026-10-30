@@ -1,12 +1,17 @@
 import type { CharacterView } from '@dnd/application';
 import { ABILITIES, type DerivedSheet, SKILL_ABILITIES, SKILLS } from '@dnd/domain';
 import { CircleDot, Star } from 'lucide-react';
+import type { Route } from 'next';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
+import { favoriteRows } from '../inventory/favorites';
+import { inventoryHref } from '../inventory/inventoryHref';
 import { signed } from '../wizard/wizardLabels';
 import { Pips } from './Pips';
 import { effectRows, resourceRows, slotRows } from './sheetPresenter';
+import { UsePips } from './UsePips';
 
 /** Bento-Grid: Attribute oben über die ganze Breite, Fertigkeiten als hohe Spalte, daneben je zwei Kacheln. */
 export function OverviewTab({ view }: { readonly view: CharacterView }) {
@@ -21,7 +26,7 @@ export function OverviewTab({ view }: { readonly view: CharacterView }) {
       <SpellSlots view={view} sheet={sheet} />
       <Resources view={view} sheet={sheet} />
       <Effects view={view} />
-      <Favorites />
+      <Favorites view={view} />
     </div>
   );
 }
@@ -119,8 +124,14 @@ function SpellSlots({ view, sheet }: { readonly view: CharacterView; readonly sh
         <ul className="space-y-2 text-sm">
           {rows.map((row) => (
             <li key={row.id} className="flex items-center gap-3">
-              <span className="w-20 text-muted-foreground">{row.label}</span>
-              <Pips remaining={row.remaining} maximum={row.maximum} />
+              <span className="w-20 shrink-0 text-muted-foreground">{row.label}</span>
+              <UsePips
+                characterId={view.character.id}
+                target={{ kind: 'pool', poolId: row.id }}
+                label={row.label}
+                remaining={row.remaining}
+                maximum={row.maximum}
+              />
             </li>
           ))}
         </ul>
@@ -140,7 +151,18 @@ function Resources({ view, sheet }: { readonly view: CharacterView; readonly she
               {row.label}
               <span className="block text-xs text-muted-foreground">{row.recharge}</span>
             </span>
-            <Pips remaining={row.remaining} maximum={row.maximum} square />
+            {row.poolId === null ? (
+              <Pips remaining={row.remaining} maximum={row.maximum} square />
+            ) : (
+              <UsePips
+                characterId={view.character.id}
+                target={{ kind: 'pool', poolId: row.poolId }}
+                label={row.label}
+                remaining={row.remaining}
+                maximum={row.maximum}
+                square
+              />
+            )}
           </li>
         ))}
       </ul>
@@ -174,19 +196,36 @@ function Effects({ view }: { readonly view: CharacterView }) {
   );
 }
 
-function Favorites() {
-  const t = useTranslations('characters.sheet');
+function Favorites({ view }: { readonly view: CharacterView }) {
+  const t = useTranslations();
+  const rows = favoriteRows(view.inventory, t);
   return (
     <Tile
       title={
         <>
           <Star aria-hidden className="size-4 fill-primary text-primary" />
-          {t('favorites')}
+          {t('characters.sheet.favorites')}
         </>
       }
       className="lg:col-span-2"
     >
-      <p className="text-sm text-muted-foreground">{t('noFavorites')}</p>
+      {rows.length === 0 ? (
+        <p className="text-sm text-muted-foreground">{t('characters.sheet.noFavorites')}</p>
+      ) : (
+        <ul className="space-y-2">
+          {rows.map((row) => (
+            <li key={row.entryId}>
+              <Link
+                href={inventoryHref(view.character.id, row.entryId) as Route}
+                className="block rounded-xl border bg-background px-3 py-2 hover:border-primary/50"
+              >
+                <span className="block font-semibold text-heading">{row.name}</span>
+                <span className="block text-xs text-muted-foreground">{row.detail}</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </Tile>
   );
 }

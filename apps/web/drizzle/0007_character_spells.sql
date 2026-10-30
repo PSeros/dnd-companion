@@ -1,0 +1,1 @@
+ALTER TABLE "characters" ADD COLUMN "spells" jsonb DEFAULT '[]'::jsonb NOT NULL;

@@ -1,7 +1,7 @@
 # Inhaltspakete
 
-Ein Inhaltspaket ergänzt das Kompendium um Zauber, Fähigkeiten, Völker/Spezies und Hintergründe, die nicht im SRD
-stehen – etwa Unterklassen, Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
+Ein Inhaltspaket ergänzt das Kompendium um Zauber, Fähigkeiten, Völker/Spezies, Hintergründe und Gegenstände, die nicht
+im SRD stehen – etwa Unterklassen, Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
 Homebrew, das einem Benutzer gehört). Sie erscheinen in Katalogen, Filtern („Regeln & Quelle“), Tooltips und Strg+K.
 
 > **Nie ins App-Repository.** Buchinhalte gehören in ein eigenes, privates Repository und werden nur in die Datenbank
@@ -19,6 +19,7 @@ dnd-inhalte/                  ← privates Repository, hochgeladen mit pnpm cont
     spezies/aasimar/himmlische-resistenz.md
     hintergruende/laternentraeger.md
     talente/zaeh.md
+    gegenstaende/hammer-der-bergfeste.md
   xanathar-2014/
     paket.yaml
     …
@@ -149,21 +150,63 @@ feat: Wachsam
 Du hast nachts die Gassen deiner Stadt erleuchtet und kennst jede dunkle Ecke.
 ```
 
+### Gegenstände
+
+Waffen, Rüstungen, Ausrüstung und magische Gegenstände für die Schatzkammer. Unter dem Kopf steht die Beschreibung.
+Werte schreibt ihr wie in den Tabellen des Regelwerks („50 GM“, „1W8 Hieb“, „Vielseitig (1W10)“).
+
+| Feld                    | Pflicht | Bedeutung                                                                                                           |
+| ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
+| `name`                  | ja      | Name des Gegenstands                                                                                                |
+| `category`              | ja      | Art (siehe Werte unten)                                                                                             |
+| `rarity`                | nein    | Seltenheit; ohne Angabe ist der Gegenstand nichtmagisch                                                             |
+| `attunement`            | nein    | `true`, wenn er Einstimmung erfordert                                                                               |
+| `attunementRequirement` | nein    | Wer sich einstimmen kann, z. B. „durch einen Zwerg“                                                                 |
+| `cost`                  | nein    | Kosten, z. B. `50 GM`                                                                                               |
+| `weight`                | nein    | Gewicht pro Stück in Kilogramm, z. B. `1.5`                                                                         |
+| `bundle`                | nein    | So viele Stück werden zusammen verkauft (20 Pfeile); Standard 1                                                     |
+| `charges`               | nein    | Höchstzahl an Ladungen                                                                                              |
+| `bonus`                 | nein    | Magischer Bonus 1–3 auf Angriff und Schaden (Waffe) bzw. RK (Rüstung, Schild)                                       |
+| `base`                  | nein    | Name oder Kennung einer Waffe oder Rüstung derselben Regelversion; der Gegenstand übernimmt deren Werte und Gewicht |
+| `weapon`                | nein    | Eigene Werte: `{ category: simple/martial, kind: melee/ranged, damage, properties, mastery }`                       |
+| `armor`                 | nein    | Eigene Werte: `{ type: light/medium/heavy/shield, armorClass, strength, stealthDisadvantage }`                      |
+| `container`             | nein    | Behälter: `{ capacity: 15, weightless: false }`; `weightless: true`, wenn der Inhalt nicht zur Traglast zählt       |
+
+```markdown
+---
+type: item
+name: Hammer der Bergfeste
+category: weapon
+rarity: uncommon
+attunement: true
+attunementRequirement: durch einen Zwerg
+base: Kriegshammer
+charges: 3
+---
+
+Einmal pro langer Rast kannst du eine Ladung verbrauchen, um …
+```
+
+Magische Waffen und Rüstungen ohne `base` und ohne eigene Werte (wie „Waffe, +1“ im SRD) bekommen ihre Grundwaffe bzw.
+-rüstung erst beim Hinzufügen ins Inventar.
+
 ### Werte
 
-| Feld       | Werte                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `school`   | `abjuration` Bannmagie, `conjuration` Beschwörung, `divination` Erkenntnis, `enchantment` Verzauberung, `evocation` Hervorrufung, `illusion` Illusion, `necromancy` Nekromantie, `transmutation` Verwandlung                                                                                                                                                                                                                                                                    |
-| `class`    | `barbarian` Barbar, `bard` Barde, `cleric` Kleriker, `druid` Druide, `fighter` Kämpfer, `monk` Mönch, `paladin` Paladin, `ranger` Waldläufer, `rogue` Schurke, `sorcerer` Zauberer, `warlock` Hexenmeister, `wizard` Magier (bei `classes` nur die zauberwirkenden)                                                                                                                                                                                                             |
-| `category` | `origin` Herkunft, `general` Allgemein, `fightingStyle` Kampfstil, `epicBoon` Epische Gabe                                                                                                                                                                                                                                                                                                                                                                                      |
-| `sizes`    | `tiny` Winzig, `small` Klein, `medium` Mittelgroß, `large` Groß, `huge` Riesig, `gargantuan` Gigantisch                                                                                                                                                                                                                                                                                                                                                                         |
-| Attribute  | `strength` Stärke, `dexterity` Geschicklichkeit, `constitution` Konstitution, `intelligence` Intelligenz, `wisdom` Weisheit, `charisma` Charisma                                                                                                                                                                                                                                                                                                                                |
-| `skills`   | `acrobatics` Akrobatik, `animalHandling` Mit Tieren umgehen, `arcana` Arkane Kunde, `athletics` Athletik, `deception` Täuschen, `history` Geschichte, `insight` Motiv erkennen, `intimidation` Einschüchtern, `investigation` Nachforschungen, `medicine` Heilkunde, `nature` Naturkunde, `perception` Wahrnehmung, `performance` Auftreten, `persuasion` Überzeugen, `religion` Religion, `sleightOfHand` Fingerfertigkeit, `stealth` Heimlichkeit, `survival` Überlebenskunst |
+| Feld                    | Werte                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `school`                | `abjuration` Bannmagie, `conjuration` Beschwörung, `divination` Erkenntnis, `enchantment` Verzauberung, `evocation` Hervorrufung, `illusion` Illusion, `necromancy` Nekromantie, `transmutation` Verwandlung                                                                                                                                                                                                                                                                    |
+| `class`                 | `barbarian` Barbar, `bard` Barde, `cleric` Kleriker, `druid` Druide, `fighter` Kämpfer, `monk` Mönch, `paladin` Paladin, `ranger` Waldläufer, `rogue` Schurke, `sorcerer` Zauberer, `warlock` Hexenmeister, `wizard` Magier (bei `classes` nur die zauberwirkenden)                                                                                                                                                                                                             |
+| `category`              | `origin` Herkunft, `general` Allgemein, `fightingStyle` Kampfstil, `epicBoon` Epische Gabe                                                                                                                                                                                                                                                                                                                                                                                      |
+| `category` (Gegenstand) | `weapon` Waffe, `armor` Rüstung, `gear` Ausrüstung, `tool` Werkzeug, `potion` Trank, `ring` Ring, `rod` Zepter, `scroll` Schriftrolle, `staff` Stab, `wand` Zauberstab, `wondrous` Wundersamer Gegenstand                                                                                                                                                                                                                                                                       |
+| `rarity`                | `common` gewöhnlich, `uncommon` ungewöhnlich, `rare` selten, `veryRare` sehr selten, `legendary` legendär, `artifact` Artefakt, `varies` Seltenheit variiert                                                                                                                                                                                                                                                                                                                    |
+| `sizes`                 | `tiny` Winzig, `small` Klein, `medium` Mittelgroß, `large` Groß, `huge` Riesig, `gargantuan` Gigantisch                                                                                                                                                                                                                                                                                                                                                                         |
+| Attribute               | `strength` Stärke, `dexterity` Geschicklichkeit, `constitution` Konstitution, `intelligence` Intelligenz, `wisdom` Weisheit, `charisma` Charisma                                                                                                                                                                                                                                                                                                                                |
+| `skills`                | `acrobatics` Akrobatik, `animalHandling` Mit Tieren umgehen, `arcana` Arkane Kunde, `athletics` Athletik, `deception` Täuschen, `history` Geschichte, `insight` Motiv erkennen, `intimidation` Einschüchtern, `investigation` Nachforschungen, `medicine` Heilkunde, `nature` Naturkunde, `perception` Wahrnehmung, `performance` Auftreten, `persuasion` Überzeugen, `religion` Religion, `sleightOfHand` Fingerfertigkeit, `stealth` Heimlichkeit, `survival` Überlebenskunst |
 
 ## Kennungen und SRD
 
 Die Kennung (URL) eines Eintrags ergibt sich aus dem Namen, bei Fähigkeiten außer Talenten aus Gruppe und Name
-(„domaene-der-boeen-sturmzorn“). `replaces` gilt für Zauber, Fähigkeiten, Völker/Spezies und Hintergründe.
+(„domaene-der-boeen-sturmzorn“). `replaces` gilt für alle Arten von Einträgen.
 
 - **Gleiche Kennung und Regelversion wie ein SRD-Eintrag:** Der Paketeintrag **ersetzt** den SRD-Text. So könnt ihr
   etwa einen Zauber in der Buchfassung hinterlegen.
@@ -215,5 +258,5 @@ Update, das ein Feld strenger prüft), überspringt sie nur die betroffenen Date
 ## Grenzen
 
 Neue Klassen (z. B. Magieschmied) können Pakete noch nicht enthalten, weil die App bisher nur die zwölf Klassen des SRD
-kennt; Gegenstände kommen mit dem Gegenstandskatalog in Phase 3. Unterklassen, Optionen, Völker/Spezies samt Unterarten,
-Hintergründe und Talente gehen bereits.
+kennt. Unterklassen, Optionen, Völker/Spezies samt Unterarten, Hintergründe, Talente und Gegenstände gehen bereits.
+Regelwirkung magischer Gegenstände (etwa +1 auf Rettungswürfe) lesen Pakete noch nicht; nur `bonus` wirkt auf den Bogen.

@@ -6,6 +6,7 @@ import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import type { Skill } from '../proficiency/skill';
 import type { SheetInput } from '../sheet/sheetInput';
 import type { BuildBackground, BuildChoice, BuildClass, BuildSpecies, CharacterBuild } from './characterBuild';
+import { classResourcesAt } from './classResources';
 import { fixedHitPointsPerLevel } from './hitDice';
 
 /** Die Kompendium-Einträge einer Regelversion, aus denen gewählt wird */
@@ -15,9 +16,14 @@ export interface BuildCatalog {
   readonly backgrounds: readonly Background[];
 }
 
+/** Was nur Klassen aus dem Kompendium mitbringen: Tabelle, Ressourcen und wie sie Zauber vorbereiten */
+export type ClassDetails = Pick<ClassDescription, 'key' | 'table' | 'resources' | 'spellPreparation'>;
+
 export interface ResolvedClassLevels {
   /** null, wenn der Eintrag im Kompendium fehlt (etwa ein entferntes Paket) */
   readonly characterClass: BuildClass | null;
+  /** null bei eigenen Klassen (freier Modus) und fehlenden Einträgen */
+  readonly details: ClassDetails | null;
   readonly level: number;
   readonly subclass: string | null;
 }
@@ -44,11 +50,16 @@ export function resolveBuild(build: CharacterBuild, catalog: BuildCatalog): Reso
     species,
     subspecies: build.subspecies === null ? null : byId(catalog.species, build.subspecies.id),
     subspeciesOptions: parent === null ? [] : subspeciesOf(catalog.species, parent),
-    classes: build.classes.map((levels) => ({
-      characterClass: resolveChoice(levels.characterClass, catalog.classes),
-      level: levels.level,
-      subclass: levels.subclass,
-    })),
+    classes: build.classes.map((levels) => {
+      const { characterClass } = levels;
+      const details = characterClass.source === 'compendium' ? byId(catalog.classes, characterClass.id) : null;
+      return {
+        characterClass: characterClass.source === 'custom' ? characterClass.entry : details,
+        details,
+        level: levels.level,
+        subclass: levels.subclass,
+      };
+    }),
     background: resolveChoice(build.background, catalog.backgrounds),
   };
 }
@@ -131,7 +142,9 @@ export function sheetInputOf(resolved: ResolvedBuild): SheetInput | null {
     hitPointBase: hitPointBase(classes),
     armorClassFormulas: [],
     features: [],
-    resources: [],
+    resources: resolved.classes.flatMap(({ details, level }) =>
+      details === null ? [] : classResourcesAt(details.resources, { level, table: details.table }),
+    ),
     overrides: {},
   };
 }

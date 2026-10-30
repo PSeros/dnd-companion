@@ -10,7 +10,6 @@ async function instanceWithInvite() {
   const { token } = await bed.createInvite.execute({
     actorId: gm,
     campaignId,
-    role: 'player',
     validForDays: 7,
     maxUses: null,
   });

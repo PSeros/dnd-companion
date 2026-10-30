@@ -1,18 +1,29 @@
+import { type Campaign, requireRole } from '../campaign/campaign';
 import type { Edition } from '../campaign/edition';
-import type { CharacterId, UserId } from '../shared/ids';
+import { EMPTY_INVENTORY, type Inventory } from '../inventory/inventory';
+import type { CampaignId, CharacterId, UserId } from '../shared/ids';
 import type { CharacterBuild } from './characterBuild';
 import { type CharacterNotes, EMPTY_NOTES } from './characterNotes';
+import { characterProfile } from './characterProfile';
+import type { CharacterSpell } from './characterSpells';
 import { type CharacterState, freshCharacterState } from './characterState';
 
-/** Ein Charakter gehört einem Benutzer; Abenteuer kommen später über eine Zuweisung dazu. */
+/** Ein Charakter gehört einem Benutzer und spielt in höchstens einem Abenteuer. */
 export interface Character {
   readonly id: CharacterId;
   readonly ownerId: UserId;
   readonly name: string;
   readonly edition: Edition;
+  /** null = spielt in keinem Abenteuer */
+  readonly campaignId: CampaignId | null;
   readonly build: CharacterBuild;
   readonly state: CharacterState;
+  readonly inventory: Inventory;
+  /** Bekannte, vorbereitete und im Zauberbuch geführte Zauber */
+  readonly spells: readonly CharacterSpell[];
   readonly notes: CharacterNotes;
+  /** Öffentliches Profil (Markdown) für die Gruppe */
+  readonly profile: string;
   /** Wann das Charakterbild zuletzt geändert wurde (für Links, die bei neuem Bild neu laden); null = keines */
   readonly portraitUpdatedAt: Date | null;
   readonly createdAt: Date;
@@ -27,6 +38,13 @@ export class InvalidCharacterNameError extends Error {
   constructor() {
     super(`Der Name eines Charakters braucht 1 bis ${MAX_CHARACTER_NAME_LENGTH} Zeichen`);
     this.name = 'InvalidCharacterNameError';
+  }
+}
+
+export class CampaignEditionMismatchError extends Error {
+  constructor() {
+    super('Charakter und Abenteuer folgen unterschiedlichen Regelversionen');
+    this.name = 'CampaignEditionMismatchError';
   }
 }
 
@@ -54,9 +72,13 @@ export function createCharacter(input: NewCharacter): Character {
     ownerId: input.ownerId,
     name: characterName(input.name),
     edition: input.edition,
+    campaignId: null,
     build: input.build,
     state: freshCharacterState(input.hitPointMaximum),
+    inventory: EMPTY_INVENTORY,
+    spells: [],
     notes: EMPTY_NOTES,
+    profile: '',
     portraitUpdatedAt: null,
     createdAt: input.now,
     updatedAt: input.now,
@@ -66,6 +88,40 @@ export function createCharacter(input: NewCharacter): Character {
 
 export function withNotes(character: Character, notes: CharacterNotes, now: Date): Character {
   return { ...character, notes, updatedAt: now };
+}
+
+export function withProfile(character: Character, profile: string, now: Date): Character {
+  return { ...character, profile: characterProfile(profile), updatedAt: now };
+}
+
+/** Der Besitzer bringt seinen Charakter in ein Abenteuer, in dem er mitspielt; die Regelversion muss passen. */
+export function joinCampaign(
+  character: Character,
+  campaign: Campaign,
+  change: { readonly actorId: UserId; readonly now: Date },
+): Character {
+  assertOwnedBy(character, change.actorId, 'joinCampaign');
+  requireRole(campaign, change.actorId);
+  if (campaign.edition !== character.edition) {
+    throw new CampaignEditionMismatchError();
+  }
+  return { ...character, campaignId: campaign.id, updatedAt: change.now };
+}
+
+export function leaveCampaign(character: Character, now: Date): Character {
+  return { ...character, campaignId: null, updatedAt: now };
+}
+
+export function withInventory(character: Character, inventory: Inventory, now: Date): Character {
+  return { ...character, inventory, updatedAt: now };
+}
+
+export function withSpells(character: Character, spells: readonly CharacterSpell[], now: Date): Character {
+  return { ...character, spells, updatedAt: now };
+}
+
+export function withState(character: Character, state: CharacterState, now: Date): Character {
+  return { ...character, state, updatedAt: now };
 }
 
 export function withPortrait(character: Character, now: Date): Character {

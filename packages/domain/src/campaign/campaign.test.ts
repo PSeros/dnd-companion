@@ -2,14 +2,13 @@ import { describe, expect, it } from 'vitest';
 import { asCampaignId, asUserId } from '../shared/ids';
 import {
   addMember,
-  assertMayInvite,
+  assertCampaignPermission,
   canRemoveMember,
   AlreadyCampaignMemberError,
   CampaignPermissionError,
-  changeMemberRole,
+  changeCampaignRules,
   createCampaign,
   InvalidCampaignError,
-  NotCampaignMemberError,
   removeMember,
   roleOf,
   type Campaign,
@@ -17,7 +16,6 @@ import {
 import type { CampaignRole } from './campaignRole';
 
 const GM = asUserId('gm');
-const CO_GM = asUserId('co-gm');
 const PLAYER = asUserId('player');
 const OTHER_PLAYER = asUserId('other-player');
 const STRANGER = asUserId('stranger');
@@ -42,7 +40,7 @@ function withMembers(campaign: Campaign, members: Readonly<Record<string, Campai
 }
 
 function aFullTable(): Campaign {
-  return withMembers(aCampaign(), { [CO_GM]: 'co_gm', [PLAYER]: 'player', [OTHER_PLAYER]: 'player' });
+  return withMembers(aCampaign(), { [PLAYER]: 'player', [OTHER_PLAYER]: 'player' });
 }
 
 describe('createCampaign', () => {
@@ -102,51 +100,8 @@ describe('addMember', () => {
   it('lehnt doppelte Mitgliedschaft ab', () => {
     const campaign = aFullTable();
 
-    expect(() => addMember(campaign, { userId: PLAYER, role: 'spectator', joinedAt: NOW })).toThrow(
+    expect(() => addMember(campaign, { userId: PLAYER, role: 'player', joinedAt: NOW })).toThrow(
       AlreadyCampaignMemberError,
-    );
-  });
-});
-
-describe('changeMemberRole', () => {
-  it('erlaubt dem SL, einen Spieler zum Co-SL zu machen', () => {
-    const campaign = changeMemberRole(aFullTable(), { actorId: GM, memberId: PLAYER, role: 'co_gm' });
-
-    expect(roleOf(campaign, PLAYER)).toBe('co_gm');
-  });
-
-  it('erlaubt dem Co-SL, Spieler zu Zuschauern zu machen', () => {
-    const campaign = changeMemberRole(aFullTable(), { actorId: CO_GM, memberId: PLAYER, role: 'spectator' });
-
-    expect(roleOf(campaign, PLAYER)).toBe('spectator');
-  });
-
-  it('verbietet dem Co-SL, jemanden auf seine eigene Stufe zu befördern', () => {
-    expect(() => changeMemberRole(aFullTable(), { actorId: CO_GM, memberId: PLAYER, role: 'co_gm' })).toThrow(
-      CampaignPermissionError,
-    );
-  });
-
-  it('verbietet dem Co-SL, andere Co-SL oder den SL zu ändern', () => {
-    const campaign = withMembers(aFullTable(), { 'second-co-gm': 'co_gm' });
-
-    expect(() =>
-      changeMemberRole(campaign, { actorId: CO_GM, memberId: asUserId('second-co-gm'), role: 'player' }),
-    ).toThrow(CampaignPermissionError);
-    expect(() => changeMemberRole(campaign, { actorId: CO_GM, memberId: GM, role: 'player' })).toThrow(
-      CampaignPermissionError,
-    );
-  });
-
-  it('verbietet Spielern jede Rollenänderung', () => {
-    expect(() =>
-      changeMemberRole(aFullTable(), { actorId: PLAYER, memberId: OTHER_PLAYER, role: 'spectator' }),
-    ).toThrow(CampaignPermissionError);
-  });
-
-  it('meldet unbekannte Mitglieder', () => {
-    expect(() => changeMemberRole(aFullTable(), { actorId: GM, memberId: STRANGER, role: 'player' })).toThrow(
-      NotCampaignMemberError,
     );
   });
 });
@@ -175,26 +130,51 @@ describe('removeMember', () => {
   });
 });
 
-describe('assertMayInvite', () => {
-  it('erlaubt dem Co-SL, Spieler einzuladen', () => {
-    expect(() => assertMayInvite(aFullTable(), CO_GM, 'player')).not.toThrow();
-  });
-
-  it('verbietet dem Co-SL, weitere Co-SL einzuladen', () => {
-    expect(() => assertMayInvite(aFullTable(), CO_GM, 'co_gm')).toThrow(CampaignPermissionError);
-  });
-
-  it('verbietet Spielern, Einladungen zu erstellen', () => {
-    expect(() => assertMayInvite(aFullTable(), PLAYER, 'spectator')).toThrow(CampaignPermissionError);
+describe('assertCampaignPermission', () => {
+  it('Given ein Mitspieler, When er einladen will, Then darf er das nicht', () => {
+    expect(() => assertCampaignPermission(aFullTable(), PLAYER, 'manageInvites')).toThrow(CampaignPermissionError);
   });
 });
 
 describe('canRemoveMember', () => {
-  it('beantwortet die Frage, ohne etwas zu verändern', () => {
+  it('Given die SL, When sie gefragt wird, Then darf sie Mitspieler entfernen, aber nicht sich selbst', () => {
     const campaign = aFullTable();
 
-    expect(canRemoveMember(campaign, { actorId: CO_GM, memberId: PLAYER })).toBe(true);
-    expect(canRemoveMember(campaign, { actorId: CO_GM, memberId: GM })).toBe(false);
-    expect(roleOf(campaign, PLAYER)).toBe('player');
+    expect([
+      canRemoveMember(campaign, { actorId: GM, memberId: PLAYER }),
+      canRemoveMember(campaign, { actorId: GM, memberId: GM }),
+    ]).toEqual([true, false]);
+  });
+});
+
+describe('changeCampaignRules', () => {
+  const gm = asUserId('gm');
+  const player = asUserId('player');
+  const campaign = addMember(
+    createCampaign({
+      id: asCampaignId('c'),
+      name: 'Runde',
+      description: '',
+      edition: '2014',
+      gameMasterId: gm,
+      createdAt: new Date(0),
+    }),
+    { userId: player, role: 'player', joinedAt: new Date(0) },
+  );
+
+  it('Given die SL, When sie die Traglast abschaltet, Then gilt das für das Abenteuer', () => {
+    const result = changeCampaignRules(campaign, { actorId: gm, rules: { encumbrance: 'off' } });
+
+    expect(result.rules).toEqual({ encumbrance: 'off' });
+  });
+
+  it('Given ein Spieler, When er die Regeln ändern will, Then darf er das nicht', () => {
+    const change = () => changeCampaignRules(campaign, { actorId: player, rules: { encumbrance: 'variant' } });
+
+    expect(change).toThrow(CampaignPermissionError);
+  });
+
+  it('Given ein neues Abenteuer, When es angelegt wird, Then gilt die einfache Traglast', () => {
+    expect(campaign.rules).toEqual({ encumbrance: 'standard' });
   });
 });

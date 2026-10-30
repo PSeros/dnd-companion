@@ -1,7 +1,10 @@
 import 'server-only';
 import {
   AcceptInvite,
-  ChangeMemberRole,
+  AssignCharacterToCampaign,
+  ChangeCharacterState,
+  ChangeInventory,
+  ChangeSpells,
   CreateCampaign,
   CreateCharacter,
   CreateHomebrewEntry,
@@ -9,12 +12,15 @@ import {
   DeleteCharacter,
   DeleteHomebrewEntry,
   GetBackground,
+  GetCampaignHeroes,
   GetCampaignOverview,
   GetCharacter,
   GetCharacterPortrait,
+  GetCharacterProfile,
   GetClass,
   GetFeature,
   GetHomebrewEntry,
+  GetItem,
   GetSpecies,
   GetSpell,
   InviteOnlyRegistration,
@@ -36,11 +42,15 @@ import {
   RollAbilityScores,
   SearchCompendium,
   SearchFeatures,
+  SearchItems,
   SearchSpells,
   SetCharacterPortrait,
   ShareHomebrewEntry,
+  UnassignCharacter,
   UnshareHomebrewEntry,
+  UpdateCampaignRules,
   UpdateCharacterNotes,
+  UpdateCharacterProfile,
   UpdateHomebrewEntry,
 } from '@dnd/application';
 import { createBetterAuth } from '@/infrastructure/auth/betterAuth';
@@ -121,8 +131,9 @@ function campaignUseCases(deps: Deps) {
     createCampaign: new CreateCampaign(deps),
     listMyCampaigns: new ListMyCampaigns(deps),
     getCampaignOverview: new GetCampaignOverview(deps),
-    changeMemberRole: new ChangeMemberRole(deps),
+    getCampaignHeroes: new GetCampaignHeroes(deps),
     removeMember: new RemoveMember(deps),
+    updateCampaignRules: new UpdateCampaignRules(deps),
     createInvite: new CreateInvite(deps),
     listInvites: new ListInvites(deps),
     revokeInvite: new RevokeInvite(deps),
@@ -146,6 +157,8 @@ function compendiumUseCases(deps: Deps) {
     getBackground: new GetBackground(deps),
     listContentPacks: new ListContentPacks(deps),
     searchCompendium: new SearchCompendium(deps),
+    searchItems: new SearchItems(deps),
+    getItem: new GetItem(deps),
   };
 }
 
@@ -173,5 +186,12 @@ function characterUseCases(deps: Deps) {
     removeCharacterPortrait: new RemoveCharacterPortrait(deps),
     getCharacterPortrait: new GetCharacterPortrait(deps),
     updateCharacterNotes: new UpdateCharacterNotes(deps),
+    changeInventory: new ChangeInventory(deps),
+    changeSpells: new ChangeSpells(deps),
+    changeCharacterState: new ChangeCharacterState(deps),
+    assignCharacterToCampaign: new AssignCharacterToCampaign(deps),
+    unassignCharacter: new UnassignCharacter(deps),
+    getCharacterProfile: new GetCharacterProfile(deps),
+    updateCharacterProfile: new UpdateCharacterProfile(deps),
   };
 }

@@ -1,5 +1,14 @@
 import { type CharacterRepository, ConcurrentModificationError } from '@dnd/application';
-import { asCharacterId, asUserId, type Character, type CharacterId, characterNotes, type UserId } from '@dnd/domain';
+import {
+  asCampaignId,
+  asCharacterId,
+  asUserId,
+  type CampaignId,
+  type Character,
+  type CharacterId,
+  characterNotes,
+  type UserId,
+} from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { characters } from '../db/schema';
@@ -16,6 +25,11 @@ export class DrizzleCharacterRepository implements CharacterRepository {
 
   async findByOwner(ownerId: UserId): Promise<readonly Character[]> {
     const rows = await this.tx.select().from(characters).where(eq(characters.ownerId, ownerId));
+    return rows.map(toCharacter);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly Character[]> {
+    const rows = await this.tx.select().from(characters).where(eq(characters.campaignId, campaignId));
     return rows.map(toCharacter);
   }
 
@@ -57,9 +71,13 @@ function columns(character: Character) {
     ownerId: character.ownerId,
     name: character.name,
     edition: character.edition,
+    campaignId: character.campaignId,
     build: character.build,
     state: character.state,
+    inventory: character.inventory,
+    spells: character.spells,
     notes: character.notes,
+    profile: character.profile,
     portraitUpdatedAt: character.portraitUpdatedAt,
     createdAt: character.createdAt,
     updatedAt: character.updatedAt,
@@ -72,11 +90,15 @@ function toCharacter(row: CharacterRow): Character {
     ownerId: asUserId(row.ownerId),
     name: row.name,
     edition: row.edition,
+    campaignId: row.campaignId === null ? null : asCampaignId(row.campaignId),
     // Charaktere von vor der optionalen Regel „Herkunft anpassen“ kennen das Feld noch nicht.
     build: { ...row.build, reassignedSpeciesIncreases: row.build.reassignedSpeciesIncreases ?? null },
     state: row.state,
+    inventory: row.inventory,
+    spells: row.spells,
     // Ältere Zeilen haben nicht jedes Notizfeld.
     notes: characterNotes(row.notes),
+    profile: row.profile,
     portraitUpdatedAt: row.portraitUpdatedAt,
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,

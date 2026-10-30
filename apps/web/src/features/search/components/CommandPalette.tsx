@@ -5,6 +5,7 @@ import {
   Activity,
   Compass,
   FlaskConical,
+  Gem,
   type LucideIcon,
   Map,
   PersonStanding,
@@ -74,6 +75,7 @@ const HIT_GROUPS: readonly { kind: CompendiumHitKind; heading: string; icon: Luc
   { kind: 'class', heading: 'classes', icon: Shield },
   { kind: 'species', heading: 'species', icon: PersonStanding },
   { kind: 'background', heading: 'backgrounds', icon: Compass },
+  { kind: 'item', heading: 'items', icon: Gem },
 ];
 
 function ResultGroups(props: {
