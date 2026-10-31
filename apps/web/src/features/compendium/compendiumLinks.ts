@@ -2,7 +2,8 @@ import type { Edition, FeatureFilter } from '@dnd/domain';
 import { featureFilterToParams } from './featureFilterParams';
 import { SCOPE_PARAM } from './urlParams';
 
-export type CompendiumKind = 'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background' | 'item';
+export type CompendiumKind =
+  'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background' | 'item' | 'monster';
 
 const SECTIONS: Readonly<Record<Exclude<CompendiumKind, 'condition'>, string>> = {
   spell: 'spells',
@@ -11,10 +12,11 @@ const SECTIONS: Readonly<Record<Exclude<CompendiumKind, 'condition'>, string>> =
   species: 'species',
   background: 'backgrounds',
   item: 'items',
+  monster: 'monsters',
 };
 
-/** Klassen, Völker, Hintergründe und Gegenstände stehen nur im globalen Kompendium. */
-const GLOBAL_ONLY: ReadonlySet<CompendiumKind> = new Set(['class', 'species', 'background', 'item']);
+/** Klassen, Völker, Hintergründe, Gegenstände und Monster stehen nur im globalen Kompendium. */
+const GLOBAL_ONLY: ReadonlySet<CompendiumKind> = new Set(['class', 'species', 'background', 'item', 'monster']);
 
 export interface CompendiumTarget {
   readonly kind: CompendiumKind;

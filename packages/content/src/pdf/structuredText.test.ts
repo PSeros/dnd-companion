@@ -139,3 +139,147 @@ describe('structuredText – Tabellen', () => {
     ]);
   });
 });
+
+/** Ein Werteblock wie im SRD 5.2.1: Kopfangaben dunkelrot, Text in Optima – beides kleiner als der Fließtext */
+const statBlockPage = (...runs: string[]) => `
+<page number="1" position="absolute" top="0" left="0" height="1000" width="900">
+<fontspec id="0" size="15" family="Cambria" color="#000000"/>
+<fontspec id="28" size="14" family="Optima" color="#540000"/>
+<fontspec id="31" size="15" family="GillSans-SemiBold-SC700" color="#540000"/>
+<fontspec id="32" size="10" family="GillSans-SemiBold-SC700" color="#540000"/>
+<fontspec id="37" size="14" family="Optima" color="#000000"/>
+${runs.join('\n')}
+</page>`;
+
+const sized = (font: number, height: number) => (top: number, left: number, html: string) =>
+  `<text top="${top}" left="${left}" width="${html.replace(/<[^>]+>/g, '').length * 7}" height="${height}" font="${font}">${html}</text>`;
+const field = sized(28, 16);
+const statText = sized(37, 17);
+
+const statBlockText = (...runs: string[]) => structuredText(parsePdfXml(statBlockPage(...runs)));
+
+describe('structuredText – Werteblöcke', () => {
+  it('liest Kopfangaben als Zeilen eines Absatzes, nicht als Tabelle', () => {
+    const text = statBlockText(
+      field(640, 95, '<b>RK </b>17 '),
+      field(640, 257, '<b>Initiative </b>+7 (17)'),
+      field(658, 95, '<b>TP </b>150 (20W10+40)'),
+      field(780, 95, '<b>Immunitäten </b>Gift, Gleißend; Bezaubert, Erschöpft, '),
+      field(798, 105, 'Verängstigt, Vergiftet'),
+    );
+
+    expect(text).toBe(
+      [
+        'RK 17 Initiative +7 (17)',
+        'TP 150 (20W10+40)',
+        '',
+        'Immunitäten Gift, Gleißend; Bezaubert, Erschöpft,',
+        'Verängstigt, Vergiftet',
+        '',
+      ].join('\n'),
+    );
+  });
+
+  it('setzt Kapitälchen auf derselben Grundlinie zu einem Wort zusammen', () => {
+    const text = statBlockText(
+      sized(31, 17)(731, 99, '<b>I</b>'),
+      sized(32, 12)(736, 103, '<b>nt</b>'),
+      sized(31, 17)(732, 118, ' 18 +4 +8'),
+    );
+
+    expect(text).toBe('Int 18 +4 +8\n');
+  });
+
+  it('beendet im Flattersatz keinen Absatz an einer kurzen Zeile, wohl aber am Einzug', () => {
+    const text = statBlockText(
+      statText(100, 95, '<i><b>Tentakel: </b>Nahkampfangriffswurf:</i> +9, Reichweite 4,5 m. '),
+      statText(118, 95, 'Treffer: 12 (2W6+5) Wuchtschaden.'),
+      statText(136, 106, 'Das Ziel wiederholt den Rettungswurf.'),
+    );
+
+    expect(text).toBe(
+      [
+        '**Tentakel:** Nahkampfangriffswurf: +9, Reichweite 4,5 m.',
+        'Treffer: 12 (2W6+5) Wuchtschaden.',
+        '',
+        'Das Ziel wiederholt den Rettungswurf.',
+        '',
+      ].join('\n'),
+    );
+  });
+
+  it('setzt nach einem Komma eingerückt den Absatz fort (Zauberliste)', () => {
+    const text = statBlockText(
+      statText(100, 95, 'Zaubertricks (beliebig oft): Feuerpfeil, Licht,'),
+      statText(118, 106, 'Magierhand, Taschenspielerei'),
+    );
+
+    expect(text).toBe(
+      ['Zaubertricks (beliebig oft): Feuerpfeil, Licht,', 'Magierhand, Taschenspielerei', ''].join('\n'),
+    );
+  });
+
+  it('führt eine umbrochene fette Einleitung zusammen', () => {
+    const text = statBlockText(
+      statText(452, 95, '<i><b>Legendäre Resistenz (3-mal täglich, im Hort 4-mal </b></i>'),
+      statText(470, 95, '<i><b>täglich): </b></i>Wenn der Aboleth bei einem Rettungswurf '),
+      statText(488, 95, 'scheitert, kann er ihn stattdessen bestehen.'),
+    );
+
+    expect(text).toBe(
+      [
+        '**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Aboleth bei einem Rettungswurf',
+        'scheitert, kann er ihn stattdessen bestehen.',
+        '',
+      ].join('\n'),
+    );
+  });
+});
+
+/** Ein Werteblock wie im SRD 5.1: Calibri in Fließtextgröße, danach Hintergrundtext in Cambria */
+const srd51Page = (...runs: string[]) => `
+<page number="1" position="absolute" top="0" left="0" height="1000" width="900">
+<fontspec id="0" size="15" family="Cambria" color="#000000"/>
+<fontspec id="2" size="15" family="TEXWLM+Calibri" color="#000000"/>
+<fontspec id="38" size="21" family="DRWUVS+Calibri" color="#933634"/>
+${prose(80, 493, 'Fließtext der rechten Spalte legt die Schriftgröße fest.')}
+${prose(98, 493, 'Er ist häufiger als jede andere Schrift auf dieser Seite,')}
+${prose(116, 493, 'damit die Calibri des Werteblocks nicht als Fließtext gilt.')}
+${runs.join('\n')}
+</page>`;
+
+const calibri = textRun(2);
+
+describe('structuredText – Ende eines Werteblocks', () => {
+  it('trennt Hintergrundtext nach einem Werteblock mit --- ab', () => {
+    const text = structuredText(
+      parsePdfXml(
+        srd51Page(
+          textRun(38)(300, 86, '<b>Blutfalke</b>'),
+          calibri(330, 86, '<i>Kleines Tier, gesinnungslos</i>'),
+          calibri(348, 86, '<b>Rüstungsklasse</b> 12'),
+          prose(380, 86, 'Der Blutfalke wurde nach seinem Gefieder benannt.'),
+        ),
+      ),
+    );
+
+    expect(text).toContain(
+      ['Kleines Tier, gesinnungslos', 'Rüstungsklasse 12', '', '---', '', 'Der Blutfalke wurde'].join('\n'),
+    );
+  });
+
+  it('markiert einen Kasten in Werteblockschrift ohne Überschrift davor nicht', () => {
+    const text = structuredText(
+      parsePdfXml(
+        srd51Page(
+          prose(300, 86, 'Dein Zauberrettungswurf berechnet sich so:'),
+          calibri(330, 86, '<b>Zauberrettungswurf-SG</b> = 8 + dein Übungsbonus +'),
+          calibri(348, 86, 'dein Weisheitsmodifikator'),
+          prose(380, 86, 'Danach geht der Fließtext weiter.'),
+        ),
+      ),
+    );
+
+    expect(text).not.toContain('---');
+  });
+});

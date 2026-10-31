@@ -22,6 +22,7 @@ import {
   GetFeature,
   GetHomebrewEntry,
   GetItem,
+  GetMonster,
   GetLevelUpOptions,
   GetSpecies,
   GetSpell,
@@ -47,6 +48,7 @@ import {
   SearchCompendium,
   SearchFeatures,
   SearchItems,
+  SearchMonsters,
   SearchSpells,
   SetCharacterPortrait,
   ShareHomebrewEntry,
@@ -164,6 +166,8 @@ function compendiumUseCases(deps: Deps) {
     searchCompendium: new SearchCompendium(deps),
     searchItems: new SearchItems(deps),
     getItem: new GetItem(deps),
+    searchMonsters: new SearchMonsters(deps),
+    getMonster: new GetMonster(deps),
   };
 }
 

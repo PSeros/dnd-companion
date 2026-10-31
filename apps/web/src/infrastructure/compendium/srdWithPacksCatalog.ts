@@ -7,6 +7,7 @@ import {
   type ContentPack,
   type Feature,
   type Item,
+  type Monster,
   normalizeSearchText,
   keepingMechanics,
   overlayEntries,
@@ -26,6 +27,7 @@ export interface SrdBase {
   readonly species: readonly Species[];
   readonly backgrounds: readonly Background[];
   readonly items: readonly Item[];
+  readonly monsters: readonly Monster[];
 }
 
 export function srdBase(srd: typeof Content): SrdBase {
@@ -37,6 +39,7 @@ export function srdBase(srd: typeof Content): SrdBase {
     species: [...srd.SRD51_SPECIES, ...srd.SRD521_SPECIES],
     backgrounds: [...srd.SRD51_BACKGROUNDS, ...srd.SRD521_BACKGROUNDS],
     items: [...srd.SRD51_ITEMS, ...srd.SRD521_ITEMS],
+    monsters: [...srd.SRD51_MONSTERS, ...srd.SRD521_MONSTERS],
   };
 }
 
@@ -96,6 +99,11 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
       ...packs.items,
       entries: packs.items.entries.map((item) => withBaseStats(item, srd.items)),
     });
+  }
+
+  /** Monster können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
+  async monsters(): Promise<readonly Monster[]> {
+    return (await this.load()).srd.monsters;
   }
 
   async packs(): Promise<readonly ContentPack[]> {

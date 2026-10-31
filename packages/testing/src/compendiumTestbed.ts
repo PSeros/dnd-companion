@@ -6,6 +6,7 @@ import {
   GetFeature,
   GetHomebrewEntry,
   GetItem,
+  GetMonster,
   GetSpecies,
   GetSpell,
   ListBackgrounds,
@@ -17,6 +18,7 @@ import {
   SearchCompendium,
   SearchFeatures,
   SearchItems,
+  SearchMonsters,
   SearchSpells,
   ShareHomebrewEntry,
   UnshareHomebrewEntry,
@@ -86,6 +88,10 @@ export class CompendiumTestbed extends CampaignTestbed {
     this.listMyHomebrew = new ListMyHomebrew(this.compendiumDeps);
     this.shareHomebrew = new ShareHomebrewEntry(this.compendiumDeps);
     this.unshareHomebrew = new UnshareHomebrewEntry(this.compendiumDeps);
+  }
+
+  get monsters() {
+    return { search: new SearchMonsters(this.compendiumDeps), get: new GetMonster(this.compendiumDeps) };
   }
 
   async homebrewSpell(ownerId: UserId, spell: Partial<HomebrewSpellInput> & { name: string }): Promise<HomebrewId> {

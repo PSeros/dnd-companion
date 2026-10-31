@@ -63,5 +63,5 @@ export const COMPENDIUM_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'species', segment: 'species', icon: PersonStanding, available: true },
   { key: 'backgrounds', segment: 'backgrounds', icon: Compass, available: true },
   { key: 'items', segment: 'items', icon: Gem, available: true },
-  { key: 'monsters', segment: 'monsters', icon: Skull, available: false },
+  { key: 'monsters', segment: 'monsters', icon: Skull, available: true },
 ];

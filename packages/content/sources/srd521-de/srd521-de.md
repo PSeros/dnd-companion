@@ -291,9 +291,8 @@ Spielleiter (SL) teilt den Spielern mit, wo sich ihre
 Abenteurer befinden und was sie umgibt – etwa,
 wie viele Türen aus einem Raum herausführen,
 was sich auf einem Tisch befindet und so weiter.
-2. Die Spieler beschreiben, was ihre Charaktere
 
-**tun:** Üblicherweise halten die Charaktere
+**2. Die Spieler beschreiben, was ihre Charaktere tun:** Üblicherweise halten die Charaktere
 zusammen, während sie durch Gewölbe oder
 andere Umgebungen reisen. Manchmal handeln
 die verschiedenen Abenteurer unterschiedlich:
@@ -770,10 +769,7 @@ mehrere Umstände Nachteil bedeuten und nur
 einer Vorteil (sowie umgekehrt). In einer solchen
 Situation bist du weder im Vorteil noch im Nachteil.
 
-**h i**
-
-| eldische | nspirAtion |
-| --- | --- |
+**heldische inspirAtion**
 
 Manchmal gibt der SL oder eine Regel dir Heldische
 Inspiration. Wenn du Heldische Inspiration hast,
@@ -2011,9 +2007,7 @@ Blasrohrs). Unter „Ausrüstung“ findest du
 Informationen zu Schadenswürfeln von Waffen,
 unter „Zauber“ zu Schadenswürfeln von Zaubern.
 
-**r**
-
-Asten
+**rAsten**
 
 Charaktere können nicht rund um die Uhr Abenteuer
 erleben. Sie müssen rasten. Jede Kreatur kann
@@ -2991,9 +2985,7 @@ anderen Klasse um eine Stufe aufzusteigen.
 Verwende dazu die Regeln im Abschnitt
 „Klassenkombinationen“.
 
-2. Trefferpunkte und Trefferpunktewürfel
-
-**anpassen:** Bei jedem Stufenaufstieg erhältst
+**2. Trefferpunkte und Trefferpunktewürfel anpassen:** Bei jedem Stufenaufstieg erhältst
 du einen zusätzlichen Trefferwürfel. Würfle
 mit diesem Würfel, füge dem Ergebnis deinen
 Konstitutionsmodifikator hinzu und addiere die
@@ -3126,10 +3118,7 @@ erforderlich ist. Beispiel: Wenn der SL dich auf der
 
 **Anfangsausrüstung auf höheren Stufen**
 
-**b s 20**
-
-| onustAlenteAuf | tufe |
-| --- | --- |
+**bonustAlente Auf stufe 20**
 
 Der SL kann Talente als Entwicklungsmöglichkeit
 verwenden, wenn die Charaktere die 20. Stufe
@@ -10856,6 +10845,7 @@ verwendest, lies den Abschnitt „Improvisierte
 Waffen“ unter „Regelglossar“. Sieh dir diese Regeln
 auch an, wenn du eine Waffe auf ungewöhnliche Art
 verwendest, beispielsweise einen Nahkampfangriff
+mit einer Fernkampfwaffe ausführst.
 
 **Waffen**
 
@@ -14720,8 +14710,8 @@ Wertekasten.
 #### Drakonischer Geist
 
 Großer Drache, neutral
-RK 14 + Zaubergrad
 
+RK 14 + Zaubergrad
 TP 50 + 10 für jeden Zaubergrad ab dem 6.
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
@@ -14729,48 +14719,35 @@ Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 | --- | --- | --- |
 
 Stä 19 +4 +4 GeS 14 +2 +2 Kon 17 +3 +3
-I 10 +0 +0 W 14 +2 +2 C 14 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 10 +0 +0 WeI 14 +2 +2 Cha 14 +2 +2
 
 Resistenzen Blitz, Feuer, Gift, Kälte, Säure
 Immunitäten Bezaubert, Verängstigt, Vergiftet
 Sinne Blindsicht 9 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 12
-
 Sprachen Drakonisch, versteht die Sprachen, die du
-
 kennst
-
 HG − (EP 0, ÜB entspricht deinem Übungsbonus)
 
 ###### Merkmale
 
 **Gemeinsame Resistenzen:** Wenn du den Geist
-
 herbeirufst, wähle eine seiner Resistenzen aus.
 Du bist gegen die ausgewählte Schadensart resistent,
-
 bis der Zauber endet.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Geist führt eine Anzahl
-
 von Zerfetzen-Angriffen in Höhe der Hälfte des
 Zaubergrades (abgerundet) aus und setzt seine
-
 Odemwaffe ein.
 
 **Zerfetzen:** Nahkampfangriffswurf: Bonus in Höhe
-
 deines Zauberangriff-Modifikators, Reichweite 3 m.
 Treffer: 1W6+4 + Zaubergrad Stichschaden.
 
 **Odemwaffe:** Geschicklichkeitsrettungswurf:
-
 Der SG entspricht deinem Zauberrettungswurf-SG,
 alle Kreaturen in einem Kegel von neun Metern.
 Misserfolg: 2W6 Schaden von einer Art, gegen die
@@ -16879,18 +16856,13 @@ mittelgroß), 1W6 (groß) oder 1W12 (riesig) erhöht.
 Konstrukt von höchstens riesiger Größe, gesinnungslos
 
 RK 15
-
 TP 10 (höchstens mittelgroß), 20 (groß), 40 (riesig)
+Bewegungsrate 9 m
 
-| Bewegungsrate 9 m |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
-
-S 16 +3 +3 G 10 +0 +0 K 10 +0 +0
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 16 +3 +3 GeS 10 +0 +0 Kon 10 +0 +0
 Int 3 −4 −4 WeI 3 −4 −4 Cha 1 −5 −5
 
 Immunitäten Gift, Psychisch; Bezaubert, Erschöpft,
@@ -16902,7 +16874,6 @@ HG − (EP 0, ÜB entspricht deinem Übungsbonus)
 ###### Aktionen
 
 **Hieb:** Nahkampfangriffswurf: Bonus in Höhe deines
-
 Zauberangriff-Modifikators, Reichweite 1,5 m.
 Treffer: Energieschaden in Höhe von 1W4+3
 (höchstens mittelgroß), 2W6+3 + deinem Zauberwirken-
@@ -19085,6 +19056,7 @@ Angriffs- und Attributswürfen im Nachteil.
 
 **Verwenden von Zauberplätzen höheren Grades:**
 Für jeden Zauberplatzgrad über dem 2. wird der
+Schaden um 1W8 erhöht.
 
 ###### Meteoritenschwarm
 
@@ -19915,15 +19887,12 @@ Wertekasten.
 #### Außerweltliches Reittier
 
 Großes celestisches Wesen, Feenwesen oder Unhold
-
 (nach deiner Wahl), neutral
-RK 10 + 1 pro Zaubergrad
 
+RK 10 + 1 pro Zaubergrad
 TP 5 + 10 pro Zaubergrad (das Reittier verfügt über
 eine Anzahl von W10-Trefferwürfeln in Höhe des
-
 Zaubergrades)
-
 Bewegungsrate 18 m, Fliegen 18 m (erfordert einen
 Zauber des mindestens 4. Grades)
 
@@ -19934,24 +19903,20 @@ Stä 18 +4 +4 GeS 12 +1 +1 Kon 14 +2 +2
 Int 6 −2 −2 WeI 12 +1 +1 Cha 8 −1 −1
 
 Sinne Passive Wahrnehmung 11
-
 Sprachen Telepathie auf 1,6 Kilometer (nur mit dir)
 HG − (EP 0, ÜB entspricht deinem Übungsbonus)
 
 ###### Merkmale
 
 **Lebensbindung:** Wenn du Trefferpunkte durch einen
-
 Zauber ab dem 1. Grad zurückerhältst, erhält das
 Reittier die gleiche Anzahl von Trefferpunkten zurück,
 sofern du dich im Abstand von bis zu 1,5 Metern von
-
 ihm befindest.
 
 ###### Aktionen
 
 **Außerweltlicher Hieb:** Nahkampfangriffswurf:
-
 Bonus in Höhe deines Zauberangriff-Modifikators,
 Reichweite 1,5 m. Treffer: 1W8 plus Zaubergrad
 gleißender (celestisches Wesen), psychischer
@@ -19959,28 +19924,18 @@ gleißender (celestisches Wesen), psychischer
 
 ###### Bonusaktionen
 
-Böses Starren (nur Unhold, wird nach langer Rast
-
-**aufgeladen):** Weisheitsrettungswurf: Der SG entspricht
-
+**Böses Starren (nur Unhold, wird nach langer Rast aufgeladen):** Weisheitsrettungswurf: Der SG entspricht
 deinem Zauberrettungswurf-SG, eine Kreatur im Abstand
 von bis zu 18 Metern, die vom Reittier gesehen werden
 kann. Misserfolg: Das Ziel ist bis zum Ende deines
-
 nächsten Zugs verängstigt.
-Feenschritt (nur Feenwesen, wird nach langer Rast
 
-**aufgeladen):** Das Reittier teleportiert sich samt Reiter bis
-
+**Feenschritt (nur Feenwesen, wird nach langer Rast aufgeladen):** Das Reittier teleportiert sich samt Reiter bis
 zu 18 Meter weit in einen freien Bereich deiner Wahl.
 
-Heilende Berührung (nur celestisches Wesen, wird
-
-**nach langer Rast aufgeladen):** Eine Kreatur im Abstand
-
+**Heilende Berührung (nur celestisches Wesen, wird nach langer Rast aufgeladen):** Eine Kreatur im Abstand
 von bis zu 1,5 Metern vom Reittier erhält eine Anzahl
 von Trefferpunkten in Höhe von 2W8 plus Zaubergrad
-
 zurück.
 
 ###### Rieseninsekt
@@ -20021,14 +19976,14 @@ Wertekasten.
 #### Rieseninsekt
 
 Großes Tier, gesinnungslos
-RK 11 + Zaubergrad
 
+RK 11 + Zaubergrad
 TP 30 + 10 für jeden Zaubergrad ab dem 4.
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 12 m
+(nur Wespe)
 
-| (nur Wespe) |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 13 +1 +1 Kon 15 +2 +2
 Int 4 −3 −3 WeI 14 +2 +2 Cha 3 −4 −4
@@ -20040,28 +19995,21 @@ HG − (EP 0, ÜB entspricht deinem Übungsbonus)
 ###### Merkmale
 
 **Spinnenklettern:** Das Insekt kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Das Insekt führt eine Anzahl von
-
 Angriffen aus, die der Hälfte des Zaubergrads entspricht
-
 (abgerundet).
 
 **Giftstich:** Nahkampfangriffswurf: Bonus in Höhe
-
 deines Zauberangriff-Modifikators, Reichweite 3 m.
 Treffer: 1W6+3 plus Zaubergrad Stichschaden sowie
-
 1W4 Giftschaden.
 
 **Netzbolzen (nur Spinne):** Fernkampfangriffswurf:
-
 Bonus in Höhe deines Zauberangriff-Modifikators,
 Reichweite 18 m. Treffer: 1W10+3 plus Zaubergrad
 Wuchtschaden, und die Bewegungsrate des Ziels ist
@@ -20070,7 +20018,6 @@ bis zum Beginn seines nächsten Zugs auf 0 verringert.
 ###### Bonusaktionen
 
 **Giftspeien (nur Tausendfüßler):** Konstitutionsrettungs-
-
 wurf: Dein Zauberrettungswurf-SG, eine Kreatur
 im Abstand von bis zu drei Metern, die vom Insekt
 gesehen werden kann. Misserfolg: Das Ziel ist bis zum
@@ -28283,6 +28230,7 @@ oder durch den Zauber Schwache Genesung entfernen.
 ein langfristiger Effekt (siehe oben), der bestehen
 bleibt, bis er durch den Zauber Vollständige Genesung
 entfernt wird. Er lässt sich durch den Zauber
+Gefühle besänftigen unterdrücken.
 
 ### Gift
 
@@ -29350,12 +29298,13 @@ Wenn mehr als zwei Tränke gemischt werden, würfle
 für jeden weiteren Trank erneut und kombiniere
 die Ergebnisse. Sofern die Auswirkungen nicht
 sofort offensichtlich sind, enthülle sie erst, wenn
+sie offenbar werden.
 
 **Mischbarkeit von Tränken**
 
-**r g**
+**regeln für mAgische gegenstände**
 
-| 1W100 | Ergebnis | egelnfürmAgische egenstände |
+| 1W100 | Ergebnis |  |
 | --- | --- | --- |
 |  |  | Regeln zum Identifizieren, Einstimmen und |
 | 1 | Beide Tränke verlieren ihre Effekte, und die Mischung erzeugt eine magische Explosion in einer Kugel mit einem Radius von 1,5 Metern um sich. Jede Kreatur in diesem Bereich erleidet 4W10 Energieschaden. | Verwenden rund um magische Gegenstände sind unter „Ausrüstung“ zu finden. Im Folgenden werden zusätzliche Regeln vorgestellt. Voraussetzungen für die Einstimmung: Wenn ein magischer Gegenstand eine Klassenvoraussetzung hat, muss eine Kreatur dieser Klasse angehören, |
@@ -31029,26 +30978,23 @@ sie erst nach zwei Tagen erneut verwendet werden.
 
 #### Riesenfliege
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 11 TP 19 (3W10+3) | Initiative +1 (11) |
+Großes Tier, gesinnungslos
 
+RK 11 Initiative +1 (11)
+TP 19 (3W10+3)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 14 +2 +2 G 13 +1 +1 K 13 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 14 +2 +2 GeS 13 +1 +1 Kon 13 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 3 −4 −4
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
-
 Sprachen −
 HG 0 (EP 0; ÜB +2)
+
+---
 
 **Elfenbein-Ziegen (selten):** Diese Ziegenstatuetten
 aus Elfenbein werden immer zu dritt erschaffen.
@@ -32797,6 +32743,7 @@ gebnis auftauchen, würfle erneut anhand der Tabelle.)
 | 82–92 | 83–87 | Thron |
 | 93–100 | 88–91 | Totenschädel |
 | − | 92–95 | Turm |
+| − | 96–100 | Weiser |
 
 Die Effekte der Karten sind nachfolgend
 beschrieben.
@@ -32963,20 +32910,14 @@ Antwort auf diese Frage.
 
 Mittelgroßer Untoter, neutral böse
 
-| RK 20 | Initiative +3 (13) |
-| --- | --- |
-
+RK 20 Initiative +3 (13)
 TP Hälfte des TP-Maximums des Beschwörers
 Bewegungsrate 18 m, Fliegen 18 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 16 +3 +3 G 16 +3 +3 K 16 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 16 +3 +3 GeS 16 +3 +3 Kon 16 +3 +3
 Int 16 +3 +3 WeI 16 +3 +3 Cha 16 +3 +3
 
 Immunitäten Bewusstlos, Bezaubert, Erschöpft, Gelähmt,
@@ -32988,25 +32929,20 @@ HG − (EP 0; ÜB wie der seines Beschwörers)
 ###### Merkmale
 
 **Körperlose Bewegung:** Der Avatar kann sich
-
 durch andere Kreaturen und Gegenstände bewegen,
 als wären sie schwieriges Gelände. Er erleidet
 5 (1W10) Energieschaden, wenn er den Zug
-
 in einem Gegenstand beendet.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Avatar führt eine Anzahl von
-
 Sense-schwingen-Angriffen in Höhe der Hälfte des
 Übungsbonus (aufgerundet) des Beschwörers aus.
 
 **Sense schwingen:** Nahkampfangriffswurf:
-
 Automatischer Treffer, Reichweite 1,5 m.
 Treffer: 7 (1W8+3) Hiebschaden plus 4 (1W8)
-
 nekrotischer Schaden.
 
 ###### Nachtbrille
@@ -37290,20 +37226,14 @@ um ihn erneut einzusetzen.
 
 Große Aberration, rechtschaffen böse
 
-| RK 17 | Initiative +7 (17) |
-| --- | --- |
-| TP 150 (20W10+40) |  |
-
+RK 17 Initiative +7 (17)
+TP 150 (20W10+40)
 Bewegungsrate 3 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 21 +5 +5 G 9 −1 +3 K 15 +2 +6
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 21 +5 +5 GeS 9 −1 +3 Kon 15 +2 +6
 Int 18 +4 +8 WeI 15 +2 +6 Cha 18 +4 +4
 
 Fertigkeiten Geschichte +12, Wahrnehmung +10
@@ -37315,29 +37245,22 @@ HG 10 (EP 5.900 oder 7.200 im Hort; ÜB +4)
 
 **Amphibisch:** Der Aboleth kann Luft und Wasser atmen.
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Aboleth bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Aboleth bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 **Schauerliche Genesung:** Wenn der Aboleth zerstört
-
 wird, erhält er nach 5W10 Tagen einen neuen Körper,
 der mit allen Trefferpunkten im Fernen Reich oder an
 einem anderen Ort nach Wahl des SL aufersteht.
 
 **Schleimwolke:** Unter Wasser ist der Aboleth von
-
 Schleim umgeben. Konstitutionsrettungswurf: SG 14;
 jede Kreatur in einer Ausströmung von 1,5 Metern,
 die am Ende seines Zugs vom Abolethen ausgeht.
 Misserfolg: Das Ziel wird verflucht. Bis der Fluch endet,
 ist die Haut des Ziels schleimig, das Ziel kann Luft und
 Wasser atmen und nur unter Wasser Trefferpunkte
-
 zurückerhalten.
 
 Wenn die verfluchte Kreatur sich nicht im Wasser
@@ -37346,38 +37269,31 @@ Säureschaden, sofern ihre Haut nicht befeuchtet wird,
 bevor zehn Minuten vergangen sind.
 
 **Sondierende Telepathie:** Wenn eine Kreatur, die der
-
 Aboleth sehen kann, telepathisch mit dem Abolethen
 kommuniziert, erfährt er die tiefsten Wünsche der
-
 Kreatur.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Aboleth führt zwei Tentakel-
-
 angriffe aus und setzt entweder Erinnerungen verzehren
 oder Gedanken beherrschen ein, sofern verfügbar.
 
 **Tentakel:** Nahkampfangriffswurf: +9, Reichweite 4,5 m.
-
 Treffer: 12 (2W6+5) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird es
 von einem der vier Tentakel gepackt (Flucht-SG 14).
 
 **Erinnerungen verzehren:** Intelligenzrettungswurf:
-
 SG 16; eine Kreatur im Abstand von bis zu neun
 Metern, die vom Abolethen bezaubert ist oder gepackt
 wurde. Misserfolg: 10 (3W6) psychischer Schaden.
 Erfolg: Halber Schaden. Erfolg oder Misserfolg: Wenn
 das Ziel ein Humanoide ist und seine Trefferpunkte
 durch diese Aktion auf 0 sinken, erhält der Aboleth
-
 die Erinnerungen des Ziels.
 
 **Gedanken beherrschen (2-mal täglich):** Weisheits-
-
 rettungswurf: SG 16; eine Kreatur im Abstand von bis
 zu neun Metern vom Abolethen, die er sehen kann.
 Misserfolg: Das Ziel ist bezaubert, bis der Aboleth stirbt
@@ -37387,14 +37303,12 @@ des Abolethen und steht unter seiner Kontrolle, sofern
 es sich im Abstand von bis zu 18 Metern von ihm
 befindet. Außerdem können der Aboleth und das
 Ziel auf beliebige Distanz telepathisch miteinander
-
 kommunizieren.
 
 Das Ziel wiederholt den Rettungswurf, wann
 immer es Schaden erleidet, außerdem nach jeweils
 24 Stunden, die es mindestens 1,6 Kilometer weit vom
 Abolethen entfernt verbracht hat. Bei einem Erfolg
-
 endet der Effekt bei ihm.
 
 ###### Legendäre Aktionen
@@ -37406,14 +37320,11 @@ jedes seiner Züge stehen dem Aboleth wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Peitschenhieb:** Der Aboleth führt einen Tentakelangriff
-
 aus.
 
 **Psychische Absaugung:** Wenn der Aboleth mindestens
-
 eine Kreatur bezaubert hat oder gepackt hält, setzt
 er Erinnerungen verzehren ein und erhält 5 (1W10)
-
 Trefferpunkte zurück.
 
 ### Adeliger
@@ -37422,38 +37333,34 @@ Trefferpunkte zurück.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 15 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 9 (2W8) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +1 (11)
+TP 9 (2W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 12 +1 +1 Kon 11 +0 +0
 Int 12 +1 +1 WeI 14 +2 +2 Cha 16 +3 +3
 
 Fertigkeiten Motiv erkennen +4, Täuschen +5,
-
 Überzeugen +5
 Ausrüstung Brustplatte, Rapier
 Sinne Passive Wahrnehmung 12
-
 Sprachen Gemeinsprache und zwei weitere Sprachen
-
 HG 1/8 (EP 25; ÜB +2)
 
 ###### Aktionen
 
 **Rapier:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 5 (1W8+4) Stichschaden.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Der Adelige wird von einem
-
 Nahkampfangriffswurf getroffen, während er eine
 Waffe hält. Antwort: Der Adelige fügt seiner RK
 gegen diesen Angriff 2 hinzu, sodass der Angriff
-
 möglicherweise misslingt.
 
 ### Ankheg
@@ -37462,16 +37369,17 @@ möglicherweise misslingt.
 
 Große Monstrosität, gesinnungslos
 
-| RK 14 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 45 (6W10+12) Bewegungsrate 9 m, Graben 3 m |  |  |
+RK 14 Initiative +0 (10)
+TP 45 (6W10+12)
+Bewegungsrate 9 m, Graben 3 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 11 +0 +0 Kon 14 +2 +2
 Int 1 −5 −5 WeI 13 +1 +1 Cha 6 −2 −2
 
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m;
-
 Passive Wahrnehmung 11
 Sprachen −
 HG 2 (EP 450; ÜB +2)
@@ -37479,25 +37387,20 @@ HG 2 (EP 450; ÜB +2)
 ###### Merkmale
 
 **Tunnelbauer:** Der Ankheg kann sich mit halber
-
 Grabbewegungsrate durch massiven Fels graben.
 Dabei hinterlässt er einen Tunnel von drei Metern
-
 Durchmesser.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5 (im Vorteil, wenn das
-
 Ziel vom Ankheg gepackt wurde), Reichweite 1,5 m.
 Treffer: 10 (2W6+3) Hiebschaden plus 3 (1W6)
 Säureschaden. Wenn das Ziel eine Kreatur von
 höchstens großer Größe ist, wird es gepackt
-
 (Flucht-SG 13).
 
 **Säure versprühen (Aufladung 6):** Geschicklichkeits-
-
 rettungswurf: SG 12; jede Kreatur in einer neun Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 14 (4W6)
 Säureschaden. Erfolg: Halber Schaden.
@@ -37508,36 +37411,27 @@ Säureschaden. Erfolg: Halber Schaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 16 | Initiative +10 (20) |  |
-| --- | --- | --- |
-| TP 97 (15W8+30) Bewegungsrate 9 m |  |  |
+RK 16 Initiative +10 (20)
+TP 97 (15W8+30)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 11 +0 +0 G 18 +4 +7 K 14 +2 +2
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 11 +0 +0 GeS 18 +4 +7 Kon 14 +2 +2
 Int 16 +3 +6 WeI 11 +0 +0 Cha 10 +0 +0
-
 Fertigkeiten Akrobatik +7, Heimlichkeit +10,
-
 Wahrnehmung +6
 Resistenzen Gift
-
 Ausrüstung Beschlagene Lederrüstung, Kurzschwert,
-
 Leichte Armbrust
 Sinne Passive Wahrnehmung 16
-
 Sprachen Diebessprache, Gemeinsprache
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
 
 **Entrinnen:** Wenn ein Effekt auf den Assassinen wirkt,
-
 der ihm einen Geschicklichkeitsrettungswurf ermöglicht,
 damit er nur den halben Schaden erleidet, so erleidet
 er stattdessen bei einem Erfolg gar keinen Schaden und
@@ -37547,27 +37441,21 @@ Merkmal nicht verwenden, wenn sie kampfunfähig ist.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Assassine führt drei Angriffe
-
 mit dem Kurzschwert oder der leichten Armbrust
-
 in beliebiger Kombination aus.
 
 **Kurzschwert:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 7 (1W6+4) Stichschaden
 plus 17 (5W6) Giftschaden, und das Ziel ist bis zum
 Beginn des nächsten Zugs des Assassinen vergiftet.
 
 **Leichte Armbrust:** Fernkampfangriffswurf: +7,
-
 Reichweite 24/96 m. Treffer: 8 (1W8+4) Stichschaden
-
 plus 21 (6W6) Giftschaden.
 
 ###### Bonusaktionen
 
 **Raffinierte Aktion:** Der Assassine führt die Rückzug-,
-
 die Spurt- oder die Verstecken-Aktion aus.
 
 ### Atterkopp
@@ -37576,62 +37464,47 @@ die Spurt- oder die Verstecken-Aktion aus.
 
 Mittelgroße Monstrosität, neutral böse
 
-| RK 13 | Initiative +2 (12) |
-| --- | --- |
-| TP 44 (8W8+8) |  |
-
+RK 13 Initiative +2 (12)
+TP 44 (8W8+8)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 14 +2 +2 GeS 15 +2 +2 Kon 13 +1 +1
-I 7 −2 −2 W 12 +1 +1 C 8 −1 −1
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 7 −2 −2 WeI 12 +1 +1 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +4, Überlebenskunst +3,
-
 Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Netzwandler:** Der Atterkopp ignoriert Bewegungs-
-
 einschränkungen durch Netze und weiß genau,
 wo sich andere Kreaturen aufhalten, die in Kontakt
-
 mit demselben Netz sind.
 
 **Spinnenklettern:** Der Atterkopp kann ohne Attributs-
-
 würfe schwierige Oberflächen erklimmen und sich
+an Decken entlang bewegen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Atterkopp führt einen Bissangriff
-
 und einen Klauenangriff aus.
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden plus 2 (1W4) Giftschaden,
 und das Ziel ist bis zum Beginn des nächsten Zugs des
-
 Atterkopps vergiftet.
 
 **Klauen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (2W4+2) Hiebschaden.
 
 **Netzfaden (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 12; eine Kreatur von höchstens großer Größe
 im Abstand von bis zu neun Metern vom Atterkopp, die
 er sehen kann. Misserfolg: Das Ziel ist festgesetzt, bis das
@@ -37641,10 +37514,8 @@ gegen Gift-, psychischen und Wuchtschaden immun).
 ###### Bonusaktionen
 
 **Einholen:** Der Atterkopp zieht eine Kreatur im Abstand
-
 von bis zu neun Metern von sich, die von seinem
 Netzfaden festgesetzt ist, bis zu 7,5 Meter weit in
-
 gerader Linie auf sich zu.
 
 ### Axtschnabel
@@ -37653,10 +37524,12 @@ gerader Linie auf sich zu.
 
 Große Monstrosität, gesinnungslos
 
-| RK 11 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 19 (3W10+3) Bewegungsrate 15 m |  |  |
+RK 11 Initiative +1 (11)
+TP 19 (3W10+3)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 12 +1 +1 Kon 12 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 5 −3 −3
@@ -37668,7 +37541,6 @@ HG 1/4 (EP 50, ÜB +2)
 ###### Aktionen
 
 **Schnabel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Hiebschaden.
 
 ### Azer
@@ -37677,16 +37549,17 @@ Treffer: 6 (1W8+2) Hiebschaden.
 
 Mittelgroßer Elementar, rechtschaffen neutral
 
-| RK 17 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 39 (6W8+12) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +1 (11)
+TP 39 (6W8+12)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 12 +1 +1 Kon 15 +2 +4
 Int 12 +1 +1 WeI 13 +1 +1 Cha 10 +0 +0
 
 Immunitäten Feuer, Gift; Vergiftet
-
 Sinne Passive Wahrnehmung 11
 Sprachen Urtümlich (Ignal)
 HG 2 (EP 450; ÜB +2)
@@ -37694,12 +37567,10 @@ HG 2 (EP 450; ÜB +2)
 ###### Merkmale
 
 **Beleuchtung:** Der Azer spendet in einem Radius
-
 von drei Metern helles Licht und in einem Radius
 von weiteren drei Metern dämmriges Licht.
 
 **Feueraura:** Am Ende jedes Zugs des Azers erleidet
-
 jede Kreatur seiner Wahl in einer Ausströmung
 von 1,5 Metern, die vom Azer ausgeht, 5 (1W10)
 Feuerschaden, sofern der Azer nicht kampfunfähig ist.
@@ -37707,9 +37578,7 @@ Feuerschaden, sofern der Azer nicht kampfunfähig ist.
 ###### Aktionen
 
 **Brennender Hammer:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 8 (1W10+3) Wuchtschaden
-
 plus 3 (1W6) Feuerschaden.
 
 ### Balor
@@ -37718,48 +37587,37 @@ plus 3 (1W6) Feuerschaden.
 
 Riesiger Unhold (Dämon), chaotisch böse
 
-| RK 19 | Initiative +14 (24) |
-| --- | --- |
-| TP 287 (23W12+161) |  |
-
+RK 19 Initiative +14 (24)
+TP 287 (23W12+161)
 Bewegungsrate 12 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 26 +8 +8 GeS 15 +2 +2 Kon 22 +6 +12
-I 20 +5 +5 W 16 +3 +9 C 22 +6 +6
+Int 20 +5 +5 WeI 16 +3 +9 Cha 22 +6 +6
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +9 |
-| Resistenzen Blitz, Kälte |
-
+Fertigkeiten Wahrnehmung +9
+Resistenzen Blitz, Kälte
 Immunitäten Feuer, Gift; Bezaubert, Verängstigt, Vergiftet
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 19
 Sprachen Abyssisch; Telepathie auf 36 m
-
 HG 19 (EP 22.000; ÜB +6)
 
 ###### Merkmale
 
 **Feueraura:** Am Ende jedes Zugs des Balors erleidet
-
 jede Kreatur in einer Ausströmung von 1,5 Metern,
 die vom Balor ausgeht, 13 (3W8) Feuerschaden.
 
 **Legendäre Resistenz (3-mal täglich):** Wenn der Balor
-
 bei einem Rettungswurf scheitert, kann er beschließen,
-
 ihn stattdessen zu bestehen.
 
 **Magieresistenz:** Der Balor ist bei Rettungswürfen gegen
-
 Zauber und andere magische Effekte im Vorteil.
 
 **Todeszuckungen:** Der Balor explodiert, wenn er stirbt.
-
 Geschicklichkeitsrettungswurf: SG 20; jede Kreatur in
 einer Ausströmung von neun Metern, die vom Balor
 ausgeht. Misserfolg: 31 (9W6) Feuerschaden plus
@@ -37771,17 +37629,14 @@ mit allen Trefferpunkten irgendwo im Abyss aufersteht.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Balor führt einen Blitzklinge- und
-
 einen Flammenpeitsche-Angriff aus.
 
 **Blitzklinge:** Nahkampfangriffswurf: +14, Reichweite 3 m.
-
 Treffer: 21 (3W8+8) Energieschaden plus 22 (4W10)
 Blitzschaden, und das Ziel kann bis zum Beginn des
 nächsten Zugs des Balors keine Reaktionen ausführen.
 
 **Flammenpeitsche:** Nahkampfangriffswurf: +14,
-
 Reichweite 9 m. Treffer: 18 (3W6+8) Energieschaden
 plus 17 (5W6) Feuerschaden. Wenn das Ziel eine Kreatur
 von höchstens riesiger Größe ist, zieht der Balor es bis
@@ -37791,10 +37646,8 @@ Ziel wird umgestoßen und hat den Zustand Liegend.
 ###### Bonusaktionen
 
 **Teleportieren:** Der Balor teleportiert sich oder einen
-
 bereitwilligen Dämon im Abstand von bis zu drei Metern
 von sich bis zu 18 Meter weit in einen freien Bereich,
-
 den der Balor sehen kann.
 
 ### Banditen
@@ -37803,79 +37656,67 @@ den der Balor sehen kann.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 12 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 9 m |  |  |
+RK 12 Initiative +1 (11)
+TP 11 (2W8+2)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 12 +1 +1 Kon 12 +1 +1
-I 10 +0 +0 W 10 +0 +0 C 10 +0 +0
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 10 +0 +0 WeI 10 +0 +0 Cha 10 +0 +0
 
 Ausrüstung Lederrüstung, Leichte Armbrust, Krummsäbel
-
 Sinne Passive Wahrnehmung 10
-
 Sprachen Diebessprache, Gemeinsprache
-
 HG 1/8 (EP 25; ÜB +2)
 
 ###### Aktionen
 
 **Krummsäbel:** Nahkampfangriffswurf: +3,
-
 Reichweite 1,5 m. Treffer: 4 (1W6+1) Hiebschaden.
 
 **Leichte Armbrust:** Fernkampfangriffswurf: +3,
-
 Reichweite 24/96 m. Treffer: 5 (1W8+1) Stichschaden.
 
 #### Banditenhauptmann
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 15 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 52 (8W8+16) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +3 (13)
+TP 52 (8W8+16)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 15 +2 +4 GeS 16 +3 +5 Kon 14 +2 +2
 Int 14 +2 +2 WeI 11 +0 +2 Cha 14 +2 +2
 
 Fertigkeiten Athletik +4, Täuschen +4
 Ausrüstung Beschlagene Lederrüstung, Krummsäbel,
-
 Pistole
 Sinne Passive Wahrnehmung 10
-
 Sprachen Diebessprache, Gemeinsprache
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Bandit führt zwei Angriffe mit
-
 Krummsäbel oder Pistole in beliebiger Kombination aus.
 
 **Krummsäbel:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 6 (1W6+3) Hiebschaden.
 
 **Pistole:** Fernkampfangriffswurf: +5, Reichweite 9/27 m.
-
 Treffer: 8 (1W10+3) Stichschaden.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Der Bandit wird von einem
-
 Nahkampfangriffswurf getroffen, während er eine
 Waffe hält. Antwort: Der Bandit fügt seiner RK
 gegen diesen Angriff 2 hinzu, sodass der Angriff
-
 möglicherweise misslingt.
 
 ### Bartteufel
@@ -37884,47 +37725,40 @@ möglicherweise misslingt.
 
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
-| RK 13 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 58 (9W8+18) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +2 (12)
+TP 58 (9W8+18)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +5 GeS 15 +2 +2 Kon 15 +2 +4
-I 9 −1 −1 W 11 +0 +0 C 14 +2 +4
+Int 9 −1 −1 WeI 11 +0 +0 Cha 14 +2 +4
 
-| nt eI ha |
-| --- |
-| Resistenzen Kälte |
-
+Resistenzen Kälte
 Immunitäten Feuer, Gift; Verängstigt, Vergiftet
 Sinne Dunkelsicht 36 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 10
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Der Teufel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Teufel führt einen Bartangriff
-
 und einen Infernalische-Glefe-Angriff aus.
 
 **Bart:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Stichschaden, und das Ziel ist bis
 zum Beginn des nächsten Zugs des Teufels vergiftet.
 Solange das Ziel vergiftet ist, kann es keine
-
 Trefferpunkte zurückerhalten.
 
 **Infernalische Glefe:** Nahkampfangriffswurf: +5,
-
 Reichweite 3 m. Treffer: 8 (1W10+3) Hiebschaden.
 Wenn das Ziel eine Kreatur ist und noch keine
 infernalische Wunde hat, wirkt bei ihm der folgende
@@ -37945,34 +37779,29 @@ einen SG-12-Weisheitswurf (Heilkunde) besteht).
 
 Mittelgroße Monstrosität, gesinnungslos
 
-| RK 15 | Initiative −1 (9) |  |
-| --- | --- | --- |
-| TP 52 (8W8+16) Bewegungsrate 6 m |  |  |
+RK 15 Initiative −1 (9)
+TP 52 (8W8+16)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 8 −1 −1 Kon 15 +2 +2
-I 2 −4 −4 W 8 −1 −1 C 7 −2 −2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 2 −4 −4 WeI 8 −1 −1 Cha 7 −2 −2
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Stichschaden plus 7 (2W6)
-
 Giftschaden.
 
 ###### Bonusaktionen
 
 **Versteinernder Blick (Aufladung 4–6):** Konstitutions-
-
 rettungswurf: SG 12; jede Kreatur in einem Kegel von
 neun Metern. Wenn der Basilisk im Kegel seine Reflexion
 sieht, muss er selbst den Rettungswurf ausführen. Erster
@@ -37986,48 +37815,41 @@ mehr festgesetzt, sondern versteinert.
 
 #### Baumhirte
 
-| Riesige Pflanze, chaotisch gut |  |  |
-| --- | --- | --- |
-| RK 16 TP 138 (12W12+60) Bewegungsrate 9 m | Initiative +3 (13) |  |
+Riesige Pflanze, chaotisch gut
+
+RK 16 Initiative +3 (13)
+TP 138 (12W12+60)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 23 +6 +6 G 8 −1 −1 K 21 +5 +5
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 23 +6 +6 GeS 8 −1 −1 Kon 21 +5 +5
 Int 12 +1 +1 WeI 16 +3 +3 Cha 12 +1 +1
 
 Anfälligkeiten Feuer
 Resistenzen Stich, Wucht
 Sinne Passive Wahrnehmung 13
-
 Sprachen Druidisch, Elfisch, Gemeinsprache, Sylvanisch
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Merkmale
 
 **Belagerungsmonster:** Der Baumhirte fügt Gegenständen
-
 und Gebäuden doppelten Schaden zu.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Baumhirte führt zwei Hieban-
-
 griffe aus.
 
 **Hieb:** Nahkampfangriffswurf: +10, Reichweite 1,5 m.
-
 Treffer: 16 (3W6+6) Wuchtschaden.
 
 **Rindenhagel:** Fernkampfangriffswurf: +10,
-
 Reichweite 54 m. Treffer: 28 (4W10+6) Stichschaden.
 
 **Bäume beleben (1-mal täglich):** Der Baumhirte belebt
-
 auf magische Art bis zu zwei Bäume im Abstand von
 bis zu 18 Metern von sich, die er sehen kann. Jeder
 Baum verwendet den Wertekasten des Baumhirten,
@@ -38039,7 +37861,6 @@ und gehorcht dem Baumhirten. Ein Baum bleibt belebt,
 bis ein Tag vergangen ist, bis er stirbt, bis er weiter
 als 36 Meter vom Baumhirten entfernt ist oder bis der
 Baumhirte stirbt. In diesem Fall versucht er, sich wieder
-
 zu verwurzeln.
 
 ### Behir
@@ -38048,10 +37869,8 @@ zu verwurzeln.
 
 Riesige Monstrosität, neutral böse
 
-| RK 17 | Initiative +3 (13) |
-| --- | --- |
-| TP 168 (16W12+64) |  |
-
+RK 17 Initiative +3 (13)
+TP 168 (16W12+64)
 Bewegungsrate 15 m, Klettern 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38061,45 +37880,35 @@ Stä 23 +6 +6 GeS 16 +3 +3 Kon 18 +4 +4
 Int 7 −2 −2 WeI 14 +2 +2 Cha 12 +1 +1
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +6
-
 Immunitäten Blitz
-
 Sinne Dunkelsicht 27 m; Passive Wahrnehmung 16
-
 Sprachen Drakonisch
 HG 11 (EP 7.200; ÜB +4)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Behir führt einen Bissangriff aus
-
 und setzt Umschlingen ein.
 
 **Biss:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 19 (2W12+6) Stichschaden plus 11 (2W10)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 16; jede Kreatur in einer 27 Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 66 (12W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Umschlingen:** Stärkerettungswurf: SG 18; eine Kreatur
-
 von höchstens großer Größe im Abstand von bis zu
 1,5 Metern vom Behir, die er sehen kann. Misserfolg:
 28 (5W8+6) Wuchtschaden. Das Ziel wird gepackt
 (Flucht-SG 16). Solange es gepackt bleibt, ist es
-
 außerdem festgesetzt.
 
 ###### Bonusaktionen
 
 **Verschlucken:** Geschicklichkeitsrettungswurf: SG 18;
-
 eine Kreatur von höchstens großer Größe, die vom
 Behir gepackt wurde (der Behir kann nur jeweils eine
 Kreatur verschlucken). Misserfolg: Der Behir verschluckt
@@ -38108,6 +37917,7 @@ Eine verschluckte Kreatur ist blind und festgesetzt,
 hat vollständige Deckung gegen Angriffe und andere
 Effekte von außerhalb des Behirs und erleidet zu
 Beginn jedes Zugs des Behirs 21 (6W6) Säureschaden.
+
 Erleidet der Behir durch die verschluckte Kreatur in
 einem einzigen Zug mindestens 30 Schaden, so muss er
 am Ende des Zugs einen SG-14-Konstitutions rettungswurf
@@ -38125,10 +37935,12 @@ Bewegung und hat danach den Zustand Liegend.
 
 Mittelgroßes Konstrukt, gesinnungslos
 
-| RK 18 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 33 (6W8+6) Bewegungsrate 7,5 m |  |  |
+RK 18 Initiative +2 (12)
+TP 33 (6W8+6)
+Bewegungsrate 7,5 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 11 +0 +0 Kon 13 +1 +1
 Int 1 −5 −5 WeI 3 −4 −4 Cha 1 −5 −5
@@ -38136,28 +37948,23 @@ Int 1 −5 −5 WeI 3 −4 −4 Cha 1 −5 −5
 Immunitäten Gift, Psychisch; Bezaubert, Erschöpft,
 Gelähmt, Taub, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 18 m; Passive Wahrnehmung 6
-
 Sprachen −
 HG 1 (EP 200; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Rüstung führt zwei Hiebangriffe
-
 aus.
 
 **Hieb:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Wuchtschaden.
 
 #### Belebtes fliegendes Schwert
 
 Kleines Konstrukt, gesinnungslos
 
-| RK 17 | Initiative +4 (14) |
-| --- | --- |
-| TP 14 (4W6) |  |
-
+RK 17 Initiative +4 (14)
+TP 14 (4W6)
 Bewegungsrate 1,5 m, Fliegen 15 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -38169,24 +37976,24 @@ Int 1 −5 −5 WeI 5 −3 −3 Cha 1 −5 −5
 Immunitäten Gift, Psychisch; Bezaubert, Erschöpft,
 Gelähmt, Taub, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 18 m; Passive Wahrnehmung 7
-
 Sprachen −
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Schlitzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Hiebschaden.
 
 #### Belebter Teppich des Erstickens
 
 Großes Konstrukt, gesinnungslos
 
-| RK 12 | Initiative +4 (14) |  |
-| --- | --- | --- |
-| TP 27 (5W10) Bewegungsrate 3 m |  |  |
+RK 12 Initiative +4 (14)
+TP 27 (5W10)
+Bewegungsrate 3 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 14 +2 +2 Kon 10 +0 +0
 Int 1 −5 −5 WeI 3 −4 −4 Cha 1 −5 −5
@@ -38194,14 +38001,12 @@ Int 1 −5 −5 WeI 3 −4 −4 Cha 1 −5 −5
 Immunitäten Gift, Psychisch; Bezaubert, Erschöpft,
 Gelähmt, Taub, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 18 m; Passive Wahrnehmung 6
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Ersticken:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, kann der
 Teppich es packen (Flucht-SG 13), statt ihm Schaden
@@ -38209,6 +38014,7 @@ zuzufügen. Das gepackte Ziel ist blind und festgesetzt.
 Es beginnt zu ersticken und erleidet zu Beginn jedes
 seiner Züge 10 (2W6+3) Wuchtschaden. Der Teppich
 kann nur jeweils eine Kreatur ersticken.
+
 Solange der Teppich ein Ziel gepackt hält, kann er
 diese Aktion nicht erneut ausführen, halbiert jedoch
 jeden Schaden, den er erleidet (abgerundet), und das
@@ -38220,16 +38026,17 @@ Ziel erleidet die gleiche Menge an Schaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 13 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 67 (9W8+27) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +1 (11)
+TP 67 (9W8+27)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 12 +1 +1 Kon 17 +3 +3
 Int 9 −1 −1 WeI 11 +0 +0 Cha 9 −1 −1
 
 Ausrüstung Fellrüstung, Zweihandaxt
-
 Sinne Passive Wahrnehmung 10
 Sprachen Gemeinsprache
 HG 2 (EP 450; ÜB +2)
@@ -38237,13 +38044,11 @@ HG 2 (EP 450; ÜB +2)
 ###### Merkmale
 
 **Blutige Raserei:** Wenn der Berserker blutig ist, ist er bei
-
 Angriffswürfen und Rettungswürfen im Vorteil.
 
 ###### Aktionen
 
 **Zweihandaxt:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 9 (1W12+3) Hiebschaden.
 
 ### Blaue Drachen
@@ -38252,27 +38057,19 @@ Reichweite 1,5 m. Treffer: 9 (1W12+3) Hiebschaden.
 
 Mittelgroßer Drache (chromatisch), rechtschaffen böse
 
-| RK 17 | Initiative +2 (12) |
-| --- | --- |
-| TP 65 (10W8+20) |  |
-
+RK 17 Initiative +2 (12)
+TP 65 (10W8+20)
 Bewegungsrate 9 m, Fliegen 18 m, Graben 4,5 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 17 +3 +3 GeS 10 +0 +2 Kon 15 +2 +2
-I 12 +1 +1 W 11 +0 +2 C 15 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 12 +1 +1 WeI 11 +0 +2 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
-
 Immunitäten Blitz
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 3 (EP 700; ÜB +2)
@@ -38280,30 +38077,23 @@ HG 3 (EP 700; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 8 (1W10+3) Hiebschaden plus 3 (1W6)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 12; jede Kreatur in einer neun Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 21 (6W6) Blitzschaden.
-
 Erfolg: Halber Schaden.
 
 #### Junger blauer Drache
 
 Großer Drache (chromatisch), rechtschaffen böse
 
-| RK 18 | Initiative +4 (14) |
-| --- | --- |
-| TP 152 (16W10+64) |  |
-
+RK 18 Initiative +4 (14)
+TP 152 (16W10+64)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38313,31 +38103,22 @@ Stä 21 +5 +5 GeS 10 +0 +4 Kon 19 +4 +4
 Int 14 +2 +2 WeI 13 +1 +5 Cha 17 +3 +3
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +9
-
 Immunitäten Blitz
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 19
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +9, Reichweite 3 m.
-
 Treffer: 12 (2W6+5) Hiebschaden plus 5 (1W10)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 16; jede Kreatur in einer 18 Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 55 (10W10)
 Blitzschaden. Erfolg: Halber Schaden.
@@ -38346,10 +38127,8 @@ Blitzschaden. Erfolg: Halber Schaden.
 
 Riesiger Drache (chromatisch), rechtschaffen böse
 
-| RK 19 | Initiative +10 (20) |
-| --- | --- |
-| TP 212 (17W12+102) |  |
-
+RK 19 Initiative +10 (20)
+TP 212 (17W12+102)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38359,56 +38138,40 @@ Stä 25 +7 +7 GeS 10 +0 +5 Kon 23 +6 +6
 Int 16 +3 +3 WeI 15 +2 +7 Cha 20 +5 +5
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +12
-
 Immunitäten Blitz
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 22
-
 Sprachen Drakonisch, Gemeinsprache
 HG 16 (EP 15.000 oder 18.000 im Hort; ÜB +5)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Zauberwirken ersetzen, um den Zauber Zerbersten
-
 zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +12, Reichweite 3 m.
-
 Treffer: 16 (2W8+7) Hiebschaden plus 5 (1W10)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 19; jede Kreatur in einer 27 Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 60 (11W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 18):
 
 **Beliebig oft:** Magie entdecken, Magierhand,
-
 Unsichtbarkeit, Zerbersten
 
 **Je 1-mal täglich:** Ausspähung, Verständigung
@@ -38422,31 +38185,25 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Getarnter Flug:** Der Drache setzt Zauberwirken ein,
-
 um den Zauber Unsichtbarkeit auf sich selbst zu wirken,
 und er kann bis zur Hälfte seiner Flugbewegungsrate
 verwenden. Der Drache kann diese Aktion erst nach
 Beginn seines nächsten Zugs erneut ausführen.
 
 **Schallknall:** Der Drache setzt Zauberwirken ein, um
-
 den Zauber Zerbersten zu wirken. Der Drache kann
 diese Aktion erst nach Beginn seines nächsten Zugs
-
 erneut ausführen.
 
 **Schwanzstreich:** Der Drache führt einen Zerfetzen-
-
 Angriff aus.
 
 #### Uralter blauer Drache
 
 Gigantischer Drache (chromatisch), rechtschaffen böse
 
-| RK 22 | Initiative +14 (24) |
-| --- | --- |
-| TP 481 (26W20+208) |  |
-
+RK 22 Initiative +14 (24)
+TP 481 (26W20+208)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38456,55 +38213,40 @@ Stä 29 +9 +9 GeS 10 +0 +7 Kon 27 +8 +8
 Int 18 +4 +4 WeI 17 +3 +10 Cha 25 +7 +7
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +17
-
 Immunitäten Blitz
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 27
-
 Sprachen Drakonisch, Gemeinsprache
 HG 23 (EP 50.000 oder 62.000 im Hort; ÜB +7)
 
 ###### Merkmale
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Zauberwirken ersetzen, um den Zauber Zerbersten
 (Version des 3. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +16, Reichweite 4,5 m.
-
 Treffer: 18 (2W8+9) Hiebschaden plus 11 (2W10)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 23; jede Kreatur in einer 36 Meter langen,
 drei Meter breiten Linie. Misserfolg: 88 (16W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 22):
 
 **Beliebig oft:** Magie entdecken, Magierhand,
-
 Unsichtbarkeit, Zerbersten (Version des 3. Grades)
 
 **Je 1-mal täglich:** Ausspähung, Verständigung
@@ -38518,20 +38260,17 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Getarnter Flug:** Der Drache setzt Zauberwirken ein,
-
 um den Zauber Unsichtbarkeit auf sich selbst zu wirken,
 und er kann bis zur Hälfte seiner Flugbewegungsrate
 verwenden. Der Drache kann diese Aktion erst nach
 Beginn seines nächsten Zugs erneut ausführen.
 
 **Schallknall:** Der Drache setzt Zauberwirken ein,
-
 um den Zauber Zerbersten (Version des 3. Grades)
 zu wirken. Der Drache kann diese Aktion erst nach
 Beginn seines nächsten Zugs erneut ausführen.
 
 **Schwanzstreich:** Der Drache führt einen Zerfetzen-
-
 Angriff aus.
 
 ### Blutmücke
@@ -38540,35 +38279,27 @@ Angriff aus.
 
 Winzige Monstrosität, gesinnungslos
 
-| RK 13 | Initiative +3 (13) |
-| --- | --- |
-| TP 5 (2W4) |  |
-
+RK 13 Initiative +3 (13)
+TP 5 (2W4)
 Bewegungsrate 3 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 4 −3 −3 GeS 16 +3 +3 Kon 11 +0 +0
-I 2 −4 −4 W 8 −1 −1 C 6 −2 −2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 2 −4 −4 WeI 8 −1 −1 Cha 6 −2 −2
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 1/8 (EP 25; ÜB +2)
 
 ###### Aktionen
 
 **Saugrüssel:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Stichschaden, und die Blutmücke
 heftet sich an das Ziel an. Die angeheftete Blutmücke
 kann keine Saugrüsselangriffe ausführen, und das Ziel
 erleidet zu Beginn jedes Zugs der Blutmücke 5 (2W4)
-
 nekrotischen Schaden.
 
 Die Blutmücke kann sich lösen, indem sie 1,5 Meter
@@ -38582,27 +38313,19 @@ kann die Blutmücke als Aktion lösen.
 
 Mittelgroßer Drache (metallisch), rechtschaffen gut
 
-| RK 15 | Initiative +2 (12) |
-| --- | --- |
-| TP 39 (6W8+12) |  |
-
+RK 15 Initiative +2 (12)
+TP 39 (6W8+12)
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 17 +3 +3 GeS 10 +0 +2 Kon 15 +2 +2
-I 12 +1 +1 W 11 +0 +2 C 15 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 12 +1 +1 WeI 11 +0 +2 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
-
 Immunitäten Blitz
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 2 (EP 450; ÜB +2)
@@ -38614,21 +38337,17 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 8 (1W10+3) Hiebschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 12; jede Kreatur in einer 12 Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 16 (3W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Odem der Abstoßung:** Stärkerettungswurf: SG 12;
-
 jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: Das Ziel wird bis zu neun Meter weit in
 gerader Linie vom Drachen weg- und umgestoßen,
@@ -38638,10 +38357,8 @@ sodass es den Zustand Liegend hat.
 
 Großer Drache (metallisch), rechtschaffen gut
 
-| RK 17 | Initiative +3 (13) |
-| --- | --- |
-| TP 142 (15W10+60) |  |
-
+RK 17 Initiative +3 (13)
+TP 142 (15W10+60)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38651,16 +38368,11 @@ Stä 21 +5 +5 GeS 10 +0 +3 Kon 19 +4 +4
 Int 14 +2 +2 WeI 13 +1 +4 Cha 17 +3 +3
 
 Fertigkeiten Heimlichkeit +3, Motiv erkennen +4,
-
 Wahrnehmung +7
 Immunitäten Blitz
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 17
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
@@ -38670,22 +38382,18 @@ HG 8 (EP 3.900; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Odem der Abstoßung ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +8, Reichweite 3 m.
-
 Treffer: 16 (2W10+5) Hiebschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 15; jede Kreatur in einer 18 Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 49 (9W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Odem der Abstoßung:** Stärkerettungswurf: SG 15;
-
 jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: Das Ziel wird bis zu zwölf Meter weit in
 gerader Linie vom Drachen weg- und umgestoßen,
@@ -38695,10 +38403,8 @@ sodass es den Zustand Liegend hat.
 
 Riesiger Drache (metallisch), rechtschaffen gut
 
-| RK 18 | Initiative +10 (20) |
-| --- | --- |
-| TP 212 (17W12+102) |  |
-
+RK 18 Initiative +10 (20)
+TP 212 (17W12+102)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38708,14 +38414,10 @@ Stä 25 +7 +7 GeS 10 +0 +5 Kon 23 +6 +6
 Int 16 +3 +3 WeI 15 +2 +7 Cha 20 +5 +5
 
 Fertigkeiten Heimlichkeit +5, Motiv erkennen +7,
-
 Wahrnehmung +12
 Immunitäten Blitz
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 22
-
 Sprachen Drakonisch, Gemeinsprache
 HG 15 (EP 13.000 oder 15.000 im Hort; ÜB +5)
 
@@ -38723,51 +38425,39 @@ HG 15 (EP 13.000 oder 15.000 im Hort; ÜB +5)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Odem der Abstoßung oder (B) Zauberwirken
 ersetzen, um den Zauber Lenkendes Geschoss (Version
-
 des 2. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +12, Reichweite 3 m.
-
 Treffer: 16 (2W8+7) Hiebschaden plus 5 (1W10)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 19; jede Kreatur in einer 27 Meter langen,
 1,5 Meter breiten Linie. Misserfolg: 55 (10W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Odem der Abstoßung:** Stärkerettungswurf: SG 19;
-
 jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: Das Ziel wird bis zu 18 Meter weit in
 gerader Linie vom Drachen weg- und umgestoßen,
 sodass es den Zustand Liegend hat.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 17, +10 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Gestaltwandel (nur in Tier- oder
-
 humanoider Gestalt; durch den Zauber werden keine
 temporären Trefferpunkte erhalten, und zum Aufrechter-
 halten des Zaubers sind weder Konzentration noch
@@ -38786,13 +38476,10 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Donnerschlag:** Konstitutionsrettungswurf: SG 17;
-
 jede Kreatur in einer Kugel mit einem Radius von
 sechs Metern um einen Punkt im Abstand von bis
 zu 27 Metern vom Drachen, den er sehen kann.
@@ -38800,19 +38487,15 @@ Misserfolg: 10 (3W6) Schallschaden, und das Ziel
 ist bis zum Ende seines nächsten Zugs taub.
 
 **Lenkendes Licht:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Lenkendes Geschoss (Version
-
 des 2. Grades) zu wirken.
 
 #### Uralter Bronzedrache
 
 Gigantischer Drache (metallisch), rechtschaffen gut
 
-| RK 22 | Initiative +14 (24) |
-| --- | --- |
-| TP 444 (24W20+192) |  |
-
+RK 22 Initiative +14 (24)
+TP 444 (24W20+192)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -38822,14 +38505,10 @@ Stä 29 +9 +9 GeS 10 +0 +7 Kon 27 +8 +8
 Int 18 +4 +4 WeI 17 +3 +10 Cha 25 +7 +7
 
 Fertigkeiten Heimlichkeit +7, Motiv erkennen +10,
-
 Wahrnehmung +17
 Immunitäten Blitz
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 27
-
 Sprachen Drakonisch, Gemeinsprache
 HG 22 (EP 41.000 oder 50.000 im Hort; ÜB +7)
 
@@ -38837,52 +38516,39 @@ HG 22 (EP 41.000 oder 50.000 im Hort; ÜB +7)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Odem der Abstoßung oder (B) Zauberwirken
 ersetzen, um den Zauber Lenkendes Geschoss (Version
-
 des 2. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +16, Reichweite 4,5 m.
-
 Treffer: 18 (2W8+9) Hiebschaden plus 9 (2W8)
-
 Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 23; jede Kreatur in einer 36 Meter langen,
 drei Meter breiten Linie. Misserfolg: 82 (15W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Odem der Abstoßung:** Stärkerettungswurf: SG 23; jede
-
 Kreatur in einem Kegel von neun Metern. Misserfolg:
 Das Ziel wird bis zu 18 Meter weit in gerader Linie vom
 Drachen weg- und umgestoßen, sodass es den Zustand
-
 Liegend hat.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 22, +14 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Gestaltwandel (nur in Tier- oder
-
 humanoider Gestalt; durch den Zauber werden keine
 temporären Trefferpunkte erhalten, und zum Aufrechter-
 halten des Zaubers sind weder Konzentration noch
@@ -38891,7 +38557,6 @@ Geschoss (Version des 2. Grades), Magie entdecken,
 Mit Tieren sprechen, Thaumaturgie
 
 **Je 1-mal täglich:** Ausspähung, Gedanken wahrnehmen,
-
 Wasser atmen, Wasser kontrollieren
 
 ###### Legendäre Aktionen
@@ -38903,13 +38568,10 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Donnerschlag:** Konstitutionsrettungswurf: SG 22;
-
 jede Kreatur in einer Kugel mit einem Radius von
 sechs Metern um einen Punkt im Abstand von bis
 zu 36 Metern vom Drachen, den er sehen kann.
@@ -38917,9 +38579,7 @@ Misserfolg: 13 (3W8) Schallschaden, und das Ziel
 ist bis zum Ende seines nächsten Zugs taub.
 
 **Lenkendes Licht:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Lenkendes Geschoss (Version
-
 des 2. Grades) zu wirken.
 
 ### Chimäre
@@ -38928,59 +38588,44 @@ des 2. Grades) zu wirken.
 
 Große Monstrosität, chaotisch böse
 
-| RK 14 | Initiative +0 (10) |
-| --- | --- |
-| TP 114 (12W10+48) |  |
-
+RK 14 Initiative +0 (10)
+TP 114 (12W10+48)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 19 +4 +4 G 11 +0 +0 K 19 +4 +4
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 19 +4 +4 GeS 11 +0 +0 Kon 19 +4 +4
 Int 3 −4 −4 WeI 14 +2 +2 Cha 10 +0 +0
 
 Fertigkeiten Wahrnehmung +8
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 18
 Sprachen Versteht Drakonisch, kann jedoch nicht sprechen
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Chimäre führt einen Bissangriff,
-
 einen Klauenangriff und einen Rammen-Angriff aus.
 Sie kann den Klauenangriff durch einen Einsatz von
 Feuerodem ersetzen, sofern verfügbar.
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 11 (2W6+4) Stichschaden oder 18 (4W6+4)
 Stichschaden, wenn die Chimäre beim Angriffswurf
-
 im Vorteil war.
 
 **Klauen:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 7 (1W6+4) Hiebschaden.
 
 **Rammen:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 10 (1W12+4) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens mittelgroßer Größe ist,
 wird es umgestoßen und hat den Zustand Liegend.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeitsrettungs-
-
 wurf: SG 15; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 31 (7W8) Feuerschaden. Erfolg: Halber
-
 Schaden.
 
 ### Chuul
@@ -38989,26 +38634,20 @@ Schaden.
 
 Große Aberration, chaotisch böse
 
-| RK 16 | Initiative +0 (10) |
-| --- | --- |
-| TP 76 (9W10+27) |  |
-
+RK 16 Initiative +0 (10)
+TP 76 (9W10+27)
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 19 +4 +4 GeS 10 +0 +0 Kon 16 +3 +3
-I 5 −3 −3 W 11 +0 +0 C 5 −3 −3
+Int 5 −3 −3 WeI 11 +0 +0 Cha 5 −3 −3
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +4 |
-| Immunitäten Gift; Vergiftet |
-
+Fertigkeiten Wahrnehmung +4
+Immunitäten Gift; Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Versteht Tiefensprache, kann jedoch nicht
-
 sprechen
 HG 4 (EP 1.100; ÜB +2)
 
@@ -39017,32 +38656,26 @@ HG 4 (EP 1.100; ÜB +2)
 **Amphibisch:** Der Chuul kann Luft und Wasser atmen.
 
 **Magie spüren:** Der Chuul spürt Magie im Abstand von
-
 bis zu 36 Metern von sich. Dieses Merkmal ist selbst
 nicht magisch, funktioniert aber ansonsten wie der
-
 Zauber Magie entdecken.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Chuul führt zwei Zangenangriffe
-
 aus und setzt Lähmende Tentakel ein.
 
 **Zange:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 9 (1W10+4) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird es
 von einer der zwei Zangen gepackt (Flucht-SG 14).
 
 **Lähmende Tentakel:** Konstitutionsrettungswurf: SG 13;
-
 eine Kreatur, die vom Chuul gepackt wurde. Misserfolg:
 Das Ziel ist vergiftet und wiederholt den Rettungswurf
 am Ende jedes seiner Züge. Bei einem Erfolg endet
 der Effekt bei ihm. Nach einer Minute besteht es den
 Rettungswurf automatisch. Solange das Ziel vergiftet ist,
-
 ist es außerdem gelähmt.
 
 ### Couatl
@@ -39051,10 +38684,8 @@ ist es außerdem gelähmt.
 
 Mittelgroßes celestisches Wesen, rechtschaffen gut
 
-| RK 19 | Initiative +5 (15) |
-| --- | --- |
-| TP 60 (8W8+24) |  |
-
+RK 19 Initiative +5 (15)
+TP 60 (8W8+24)
 Bewegungsrate 9 m, Fliegen 27 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -39064,17 +38695,14 @@ Stä 16 +3 +3 GeS 20 +5 +5 Kon 17 +3 +5
 Int 18 +4 +4 WeI 20 +5 +7 Cha 18 +4 +4
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Gleißend, Psychisch
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 15
 Sprachen Alle; Telepathie auf 36 m
-
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Merkmale
 
 **Abgeschirmter Geist:** Die Gedanken des Couatls
-
 können mit keinen Methoden gelesen werden, und
 andere Kreaturen können nur dann telepathisch mit
 ihm kommunizieren, wenn er es gestattet.
@@ -39082,44 +38710,35 @@ ihm kommunizieren, wenn er es gestattet.
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 11 (1W12+5) Stichschaden, und das Ziel ist bis
 zum Beginn des nächsten Zugs des Couatls vergiftet.
 
 **Umschlingen:** Stärkerettungswurf: SG 15; eine Kreatur
-
 von höchstens mittelgroßer Größe im Abstand von
 bis zu 1,5 Metern vom Couatl, die er sehen kann.
 Misserfolg: 8 (1W6+5) Wuchtschaden. Das Ziel wird
 gepackt (Flucht-SG 13). Solange es gepackt bleibt,
-
 ist es außerdem festgesetzt.
 
 **Zauberwirken:** Der Couatl wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken,
 ohne Zauberkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 15):
 
 **Beliebig oft:** Gedanken wahrnehmen, Gestaltwandel
-
 (nur in Tier- oder humanoider Gestalt; durch den
 Zauber werden keine temporären Trefferpunkte
 erhalten, und zum Aufrechterhalten des Zaubers sind
 weder Kon zentration noch temporäre Trefferpunkte
 erforderlich), Gutes und Böses entdecken, Magie
-
 entdecken
 
 **Je 1-mal täglich:** Ausspähung, Nahrung und Wasser
-
 erschaffen, Schlaf, Traum, Vollständige Genesung
 
 ###### Bonusaktionen
 
 **Göttlicher Beistand (2-mal täglich):** Der Couatl wirkt
-
 einen der Zauber Heiligtum, Schwache Genesung
 oder Segnen, ohne Zauberkomponenten zu benötigen.
 Sein Attribut zum Zauberwirken ist dasselbe wie beim
@@ -39131,65 +38750,49 @@ Ausführen der Zauberwirken-Aktion.
 
 Mittelgroßes celestisches Wesen (Engel), rechtschaffen gut
 
-| RK 17 | Initiative +4 (14) |
-| --- | --- |
-| TP 229 (27W8+108) |  |
-
+RK 17 Initiative +4 (14)
+TP 229 (27W8+108)
 Bewegungsrate 9 m, Fliegen 27 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 18 +4 +4 GeS 18 +4 +4 Kon 18 +4 +4
-I 17 +3 +3 W 20 +5 +9 C 20 +5 +9
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 17 +3 +3 WeI 20 +5 +9 Cha 20 +5 +9
 
 Fertigkeiten Motiv erkennen +9, Wahrnehmung +9
-
 Resistenzen Gleißend
-
 Immunitäten Bezaubert, Erschöpft, Verängstigt
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 19
 Sprachen Alle; Telepathie auf 36 m
-
 HG 10 (EP 5.900; ÜB +4)
 
 ###### Merkmale
 
 **Erhabene Genesung:** Wenn der Deva außerhalb
-
 des Bergs Celestia stirbt, verschwindet sein Körper.
 Der Deva erhält sofort einen neuen Körper, der mit
 allen Trefferpunkten irgendwo am Berg Celestia
-
 aufersteht.
 
 **Magieresistenz:** Der Deva ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Deva führt zwei Heiliger-
-
 Streitkolben-Angriffe aus.
 
 **Heiliger Streitkolben:** Nahkampfangriffswurf: +8,
-
 Reichweite 1,5 m. Treffer: 7 (1W6+4) Wuchtschaden
 plus 18 (4W8) gleißender Schaden.
 
 **Zauberwirken:** Der Deva wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 17):
 
 **Beliebig oft:** Gestaltwandel (nur in Tier- oder
-
 humanoider Gestalt; durch den Zauber werden
 keine temporären Trefferpunkte erhalten, und
 zum Aufrechterhalten des Zaubers sind weder
@@ -39201,11 +38804,9 @@ erforderlich), Gutes und Böses entdecken
 ###### Bonusaktionen
 
 **Göttlicher Beistand (2-mal täglich):** Der Deva wirkt
-
 einen der Zauber Fluch brechen, Schwache Genesung
 oder Wunden heilen. Sein Attribut zum Zauberwirken
 ist dasselbe wie beim Ausführen der Zauberwirken-
-
 Aktion.
 
 ### Doppelgänger
@@ -39214,62 +38815,49 @@ Aktion.
 
 Mittelgroße Monstrosität, neutral
 
-| RK 14 | Initiative +4 (14) |  |
-| --- | --- | --- |
-| TP 52 (8W8+16) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +4 (14)
+TP 52 (8W8+16)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 18 +4 +4 Kon 14 +2 +2
-I 11 +0 +0 W 12 +1 +1 C 14 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 11 +0 +0 WeI 12 +1 +1 Cha 14 +2 +2
 
 Fertigkeiten Motiv erkennen +3, Täuschen +6
-
 Immunitäten Bezaubert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
 Sprachen Gemeinsprache und drei weitere Sprachen
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Doppelgänger führt zwei
-
 Hiebangriffe aus und setzt Verstörendes Antlitz ein,
-
 sofern verfügbar.
 
 **Hieb:** Nahkampfangriffswurf: +6 (in der ersten Runde
-
 jedes Kampfs im Vorteil), Reichweite 1,5 m. Treffer:
-
 11 (2W6+4) Wuchtschaden.
 
 **Gedanken lesen:** Der Doppelgänger wirkt den Zauber
-
 Gedanken wahrnehmen mit Charisma als Attribut zum
 Zauberwirken, ohne Zauberkomponenten zu benötigen
-
 (Zauberrettungswurf-SG 12).
 
 **Verstörendes Antlitz (Aufladung 6):** Weisheitsrettungs-
-
 wurf: SG 12; jede Kreatur, die den Doppelgänger sehen
 kann und sich in einer Ausströmung von 4,5 Metern
 befindet, die vom Doppelgänger ausgeht. Misserfolg:
 Das Ziel ist verängstigt und wiederholt den Rettungswurf
 am Ende jedes seiner Züge. Bei einem Erfolg endet
 der Effekt bei ihm. Nach einer Minute besteht es den
-
 Rettungswurf automatisch.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Doppelgänger nimmt die Gestalt
-
 eines Humanoiden von höchstens mittelgroßer Größe
 oder wieder seine wahre Gestalt an. Seine Spielwerte
 sind abgesehen von der Größe in jeder Gestalt gleich.
@@ -39279,25 +38867,21 @@ Ausrüstung, die er trägt oder hält, wird nicht verwandelt.
 
 #### Drachenschildkröte
 
-| Gigantischer Drache, neutral |  |
-| --- | --- |
-| RK 20 TP 356 (23W20+115) | Initiative +6 (16) |
+Gigantischer Drache, neutral
 
+RK 20 Initiative +6 (16)
+TP 356 (23W20+115)
 Bewegungsrate 6 m, Schwimmen 15 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 25 +7 +7 GeS 10 +0 +0 Kon 20 +5 +11
-I 10 +0 +0 W 12 +1 +7 C 12 +1 +1
+Int 10 +0 +0 WeI 12 +1 +7 Cha 12 +1 +1
 
-| nt eI ha |
-| --- |
-| Resistenzen Feuer |
-
+Resistenzen Feuer
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 11
 Sprachen Drakonisch, Urtümlich (Aqual)
-
 HG 17 (EP 18.000; ÜB +6)
 
 ###### Merkmale
@@ -39307,25 +38891,20 @@ HG 17 (EP 18.000; ÜB +6)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Bissangriffe
-
 aus. Er kann einen Angriff durch einen Schwanzangriff
-
 ersetzen.
 
 **Biss:** Nahkampfangriffswurf: +13, Reichweite 4,5 m.
-
 Treffer: 23 (3W10+7) Stichschaden plus 7 (2W6)
 Feuerschaden. Unter Wasser zu sein gewährt keine
 Resistenz gegen diesen Feuerschaden.
 
 **Schwanz:** Nahkampfangriffswurf: +13, Reichweite 4,5 m.
-
 Treffer: 18 (2W10+7) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens riesiger Größe ist, wird es
 umgestoßen und hat den Zustand Liegend.
 
 **Dampfodem (Aufladung 5–6):** Konstitutions rettungs-
-
 wurf: SG 19; jede Kreatur in einem Kegel von 18 Metern.
 Misserfolg: 56 (16W6) Feuerschaden. Erfolg: Halber
 Schaden. Erfolg oder Misserfolg: Unter Wasser zu sein
@@ -39337,32 +38916,29 @@ gewährt keine Resistenz gegen diesen Feuerschaden.
 
 Kleiner Unhold (Dämon), chaotisch böse
 
-| RK 11 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 18 (4W6+4) Bewegungsrate 6 m |  |  |
+RK 11 Initiative +0 (10)
+TP 18 (4W6+4)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 12 +1 +1 GeS 11 +0 +0 Kon 12 +1 +1
 Int 5 −3 −3 WeI 8 −1 −1 Cha 3 −4 −4
 
 Resistenzen Blitz, Feuer, Kälte
-
 Immunitäten Gift; Vergiftet
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Abyssisch; Telepathie auf 18 m (nur mit Kreaturen,
-
 die Abyssisch verstehen)
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 4 (1W6+1) Hiebschaden.
 
 **Stinkwolke (1-mal täglich):** Konstitutionsrettungswurf:
-
 SG 11; jede Kreatur in einer Ausströmung von drei Metern,
 die vom Dretch ausgeht. Misserfolg: Das Ziel ist bis zum
 Ende seines nächsten Zugs vergiftet. Eine vergiftete
@@ -39376,10 +38952,8 @@ Bonusaktion ausführen, aber nicht beides.
 
 Große Monstrosität, chaotisch böse
 
-| RK 19 | Initiative +4 (14) |
-| --- | --- |
-| TP 123 (13W10+52) |  |
-
+RK 19 Initiative +4 (14)
+TP 123 (13W10+52)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -39391,50 +38965,38 @@ Int 13 +1 +1 WeI 16 +3 +3 Cha 12 +1 +1
 Fertigkeiten Heimlichkeit +10, Wahrnehmung +6
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 16
 Sprachen Elfisch, Gemeinsprache der Unterreiche
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Merkmale
 
 **Empfindlich gegenüber Sonnenlicht:** Im Sonnenlicht
-
 ist der Drinne bei Angriffs- und Attributswürfen im
-
 Nachteil.
 
 **Netzwandler:** Der Drinne ignoriert Bewegungs-
-
 einschränkungen durch Netze und weiß genau,
 wo sich andere Kreaturen aufhalten, die in Kontakt
-
 mit demselben Netz sind.
 
 **Spinnenklettern:** Der Drinne kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drinne führt drei Angriffe
-
 mit Vorderbein oder Giftexplosion in beliebiger
-
 Kombination aus.
 
 **Vorderbein:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 13 (2W8+4) Stichschaden.
 
 **Giftexplosion:** Fernkampfangriffswurf: +6,
-
 Reichweite 36 m. Treffer: 13 (3W6+3) Giftschaden.
 
 ###### Bonusaktionen
 
 **Magie der Spinnenkönigin (Aufladung 5–6):**
-
 Der Drinne wirkt einen der Zauber Dunkelheit,
 Feenfeuer oder Spinnennetz mit Weisheit als Attribut
 zum Zauberwirken, ohne Materialkomponenten
@@ -39446,51 +39008,38 @@ zu benötigen (Zauber rettungswurf-SG 14).
 
 Kleiner oder mittelgroßer Humanoide (Druide), neutral
 
-| RK 13 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 44 (8W8+8) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +1 (11)
+TP 44 (8W8+8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 12 +1 +1 Kon 13 +1 +1
-I 12 +1 +1 W 16 +3 +3 C 11 +0 +0
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 12 +1 +1 WeI 16 +3 +3 Cha 11 +0 +0
 
 Fertigkeiten Heilkunde +5, Naturkunde +3,
-
 Wahrnehmung +5
-
 Ausrüstung Beschlagene Lederrüstung
-
 Sinne Passive Wahrnehmung 15
-
 Sprachen Druidisch, Gemeinsprache, Sylvanisch
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Druide führt zwei Angriffe
-
 mit Rankenstab oder Grüner Funke in beliebiger
-
 Kombination aus.
 
 **Rankenstab:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 7 (1W8+3) Wuchtschaden
-
 plus 2 (1W4) Giftschaden.
 
 **Grüner Funke:** Fernkampfangriffswurf: +5,
-
 Reichweite 27 m. Treffer: 10 (3W6) gleißender Schaden.
 
 **Zauberwirken:** Der Druide wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken
-
 (Zauberrettungswurf-SG 13):
 
 **Beliebig oft:** Druidenkunst, Mit Tieren sprechen
@@ -39505,58 +39054,49 @@ Zauber mit Weisheit als Attribut zum Zauberwirken
 
 Mittelgroßes Feenwesen, neutral
 
-| RK 16 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 22 (5W8) Bewegungsrate 9 m |  |  |
+RK 16 Initiative +1 (11)
+TP 22 (5W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 12 +1 +1 Kon 11 +0 +0
 Int 14 +2 +2 WeI 15 +2 +2 Cha 18 +4 +4
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +4
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen Elfisch, Sylvanisch
 HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Die Dryade ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Mit Tieren und Pflanzen sprechen:** Die Dryade kann
-
 sich mit Tieren und Pflanzen verständigen, als sprächen
-
 sie ihre Sprache.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Dryade führt einen Rankenhieb-
-
 oder einen Dornenexplosion-Angriff aus und kann
 Zauberwirken einsetzen, um den Zauber Monster
-
 bezaubern zu wirken.
 
 **Rankenhieb:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 8 (1W8+4) Hiebschaden.
 
 **Dornenexplosion:** Fernkampfangriffswurf: +6,
-
 Reichweite 18 m. Treffer: 7 (1W6+4) Stichschaden.
 
 **Zauberwirken:** Die Dryade wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 14):
 
 **Beliebig oft:** Druidenkunst, Monster bezaubern (wirkt
-
 24 Stunden lang; endet vorzeitig, wenn die Dryade
 den Zauber erneut wirkt), Tierfreundschaft
 
@@ -39565,13 +39105,11 @@ den Zauber erneut wirkt), Tierfreundschaft
 ###### Bonusaktionen
 
 **Baumwandeln:** Wenn die Dryade sich im Abstand von
-
 bis zu 1,5 Metern von einem Baum von mindestens
 großer Größe befindet, teleportiert sie sich in einen
 freien Bereich im Abstand von bis zu 1,5 Metern eines
 zweiten Baums von mindestens großer Größe, der sich
 im Abstand von bis zu 18 Metern vom ersten Baum
-
 befindet.
 
 ### Dschinni
@@ -39580,10 +39118,8 @@ befindet.
 
 Großer Elementar (Dschinn), neutral
 
-| RK 17 | Initiative +2 (12) |
-| --- | --- |
-| TP 218 (19W10+114) |  |
-
+RK 17 Initiative +2 (12)
+TP 218 (19W10+114)
 Bewegungsrate 9 m, Fliegen 27 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -39593,27 +39129,22 @@ Stä 21 +5 +5 GeS 15 +2 +6 Kon 22 +6 +6
 Int 15 +2 +2 WeI 16 +3 +7 Cha 20 +5 +5
 
 Immunitäten Blitz, Schall
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 13
-
 Sprachen Urtümlich (Aural)
 HG 11 (EP 7.200; ÜB +4)
 
 ###### Merkmale
 
 **Elementare Genesung:** Wenn der Dschinni außerhalb
-
 der Elementarebene der Luft stirbt, löst sein Körper
 sich in Nebel auf. Der Dschinni erhält nach 1W4 Tagen
 einen neuen Körper, der mit allen Trefferpunkten
 irgendwo auf der Elementarebene der Luft aufersteht.
 
 **Magieresistenz:** Der Dschinni ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Wünsche:** Der Dschinni kennt mit 30-prozentiger
-
 Wahrscheinlichkeit den Zauber Wunsch. Wenn er
 ihn kennt, kann er ihn nur für eine Kreatur wirken,
 die kein Dschinn ist und die einen Wunsch auf eine
@@ -39621,29 +39152,23 @@ Weise kommuniziert, die der Dschinni verstehen kann.
 Wirkt der Dschinni den Zauber für diese Kreatur, so
 belastet ihn der Zauber in keiner Weise. Wenn er den
 Zauber dreimal gewirkt hat, kann er dies erst nach
-
 365 Tagen erneut tun.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Dschinni führt drei Angriffe mit
-
 Sturmklinge oder Sturmblitz in beliebiger Kombination aus.
 
 **Sturmklinge:** Nahkampfangriffswurf: +9,
-
 Reichweite 1,5 m. Treffer: 12 (2W6+5) Hiebschaden
-
 plus 7 (2W6) Blitzschaden.
 
 **Sturmblitz:** Fernkampfangriffswurf: +9, Reichweite 36 m.
-
 Treffer: 13 (3W8) Schallschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist, wird es
 umgestoßen und hat den Zustand Liegend.
 
 **Wirbelwind erzeugen:** Der Dschinni beschwört einen
-
 Wirbelwind an einem Punkt im Abstand von bis zu
 36 Metern von sich, den er sehen kann. Der Wirbelwind
 füllt einen 18 Meter hohen Zylinder mit einem Radius
@@ -39651,6 +39176,7 @@ von sechs Metern um diesen Punkt. Er bleibt bestehen,
 bis die Konzentration des Dschinni auf ihn endet.
 Der Dschinni kann den Wirbelwind zu Beginn jedes
 seiner Züge bis zu sechs Meter weit bewegen.
+
 Wann immer der Wirbelwind in den Bereich einer
 Kreatur eindringt oder eine Kreatur in den Wirbelwind
 gerät, wirkt der folgende Effekt auf die Kreatur:
@@ -39664,22 +39190,17 @@ Das Ziel wiederholt den Rettungswurf am Ende jedes
 seiner Züge. Bei einem Erfolg endet der Effekt.
 
 **Zauberwirken:** Der Dschinni wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 17):
 
 **Beliebig oft:** Gutes und Böses entdecken,
-
 Magie entdecken
 
 **Je 2-mal täglich:** Nahrung und Wasser erschaffen (kann
-
 Wein statt Wasser erschaffen), Windwandeln, Zungen
 
 **Je 1-mal täglich:** Ebenenwechsel, Erschaffung,
-
 Gasförmige Gestalt, Mächtiges Trugbild, Unsichtbarkeit
 
 ### Düstermantel
@@ -39688,36 +39209,36 @@ Gasförmige Gestalt, Mächtiges Trugbild, Unsichtbarkeit
 
 Kleine Aberration, gesinnungslos
 
-| RK 11 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 22 (5W6+5) Bewegungsrate 3 m, Fliegen 9 m |  |  |
+RK 11 Initiative +3 (13)
+TP 22 (5W6+5)
+Bewegungsrate 3 m, Fliegen 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 12 +1 +1 Kon 13 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 5 −3 −3
-
 Fertigkeiten Heimlichkeit +3
-
 Sinne Blindsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Aktionen
 
 **Zermalmen:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 6 (1W6+3) Wuchtschaden,
 und der Düstermantel heftet sich an das Ziel an. Wenn
 das Ziel eine Kreatur von höchstens mittelgroßer Größe
 ist und der Düstermantel beim Angriffswurf im Vorteil
 war, bedeckt der Düstermantel das Ziel. Dieses ist dann
 blind und beginnt zu ersticken.
+
 Während der Düstermantel an das Ziel angeheftet ist,
 kann er nur das Ziel angreifen, ist bei seinen Angriffs-
 würfen jedoch im Vorteil. Seine Bewegungsrate wird zu 0,
 und Boni auf seine Bewegungsrate bringen ihm keinen
 Vorzug. Der Düstermantel bewegt sich mit dem Ziel.
+
 Die Kreatur kann eine Aktion ausführen und
 versuchen, den Düstermantel von sich zu lösen.
 Dies gelingt mit einem erfolgreichen SG-13-Stärkewurf
@@ -39725,7 +39246,6 @@ Dies gelingt mit einem erfolgreichen SG-13-Stärkewurf
 lösen, indem er 1,5 Meter Bewegung verbraucht.
 
 **Aura der Dunkelheit (1-mal täglich):** Magische
-
 Dunkelheit füllt eine Ausströmung von 4,5 Metern, die
 vom Düstermantel ausgeht. Dieser Effekt bleibt bis zu
 zehn Minuten lang bestehen, sofern der Düstermantel
@@ -39738,75 +39258,60 @@ nicht durchdringen, und kein Licht kann ihn erhellen.
 
 Großes celestisches Wesen, rechtschaffen gut
 
-| RK 12 | Initiative +8 (18) |  |
-| --- | --- | --- |
-| TP 97 (13W10+26) Bewegungsrate 15 m |  |  |
+RK 12 Initiative +8 (18)
+TP 97 (13W10+26)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 14 +2 +2 Kon 15 +2 +2
-I 11 +0 +0 W 17 +3 +3 C 16 +3 +3
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 11 +0 +0 WeI 17 +3 +3 Cha 16 +3 +3
 
 Immunitäten Gift; Bezaubert, Gelähmt, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
 Sprachen Celestisch, Elfisch, Sylvanisch; Telepathie auf 36 m
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Legendäre Resistenz (3-mal täglich):** Wenn das Einhorn
-
 bei einem Rettungswurf scheitert, kann es beschließen,
-
 ihn stattdessen zu bestehen.
 
 **Magieresistenz:** Das Einhorn ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Das Einhorn führt einen Gleißendes-
-
 Horn-Angriff und einen Hufeangriff aus.
 
 **Gleißendes Horn:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 9 (1W10+4) gleißender
-
 Schaden.
 
 **Hufe:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 11 (2W6+4) Wuchtschaden.
 
 **Zauberwirken:** Das Einhorn wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Zauberkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 14):
 
 **Beliebig oft:** Druidenkunst, Gutes und Böses entdecken
 
 **Je 1-mal täglich:** Gefühle besänftigen, Gutes und Böses
-
 bannen, Spurloses Gehen, Verstricken, Wort des
-
 Rückrufs
 
 ###### Bonusaktionen
 
 **Segen des Einhorns (3-mal täglich):** Das Einhorn
-
 berührt eine andere Kreatur mit seinem Horn und
 wirkt einen der Zauber Schwache Genesung oder
 Wunden heilen auf diese Kreatur. Sein Attribut zum
 Zauberwirken ist dasselbe wie beim Ausführen der
-
 Zauberwirken-Aktion.
 
 ###### Legendäre Aktionen
@@ -39815,11 +39320,9 @@ Anwendungen legendärer Aktionen: 3. Unmittelbar nach
 dem Zug einer anderen Kreatur kann das Einhorn eine
 legendäre Aktion ausführen. Zu Beginn jedes seiner Züge
 stehen dem Einhorn wieder alle ausgeführten legendären
-
 Aktionen zur Verfügung.
 
 **Schimmernder Schild:** Das Einhorn zielt auf eine
-
 Kreatur im Abstand von bis zu 18 Metern von sich,
 die es sehen kann. Das Ziel erhält bis zum Ende des
 nächsten Zugs des Einhorns 10 (3W6) temporäre
@@ -39828,10 +39331,8 @@ Das Einhorn kann diese Aktion erst nach Beginn seines
 nächsten Zugs erneut ausführen.
 
 **Stürmendes Horn:** Das Einhorn nutzt bis zur Hälfte
-
 seiner Bewegungsrate, ohne Gelegenheitsangriffe zu
 provozieren, und führt einen Gleißendes-Horn-Angriff
-
 aus.
 
 ### Eisengolem
@@ -39840,10 +39341,12 @@ aus.
 
 Großes Konstrukt, gesinnungslos
 
-| RK 20 | Initiative +9 (19) |  |
-| --- | --- | --- |
-| TP 252 (24W10+120) Bewegungsrate 9 m |  |  |
+RK 20 Initiative +9 (19)
+TP 252 (24W10+120)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 24 +7 +7 GeS 9 −1 −1 Kon 20 +5 +5
 Int 3 −4 −4 WeI 11 +0 +0 Cha 1 −5 −5
@@ -39853,48 +39356,36 @@ Gelähmt, Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 10
 Sprachen Versteht Gemeinsprache und zwei weitere
 Sprachen, kann jedoch nicht sprechen
-
 HG 16 (EP 15.000; ÜB +5)
 
 ###### Merkmale
 
 **Feuerabsorption:** Der Golem erleidet durch Feuer
-
 keinen Schaden, sondern erhält Trefferpunkte in Höhe
-
 des Feuerschadens zurück.
 
 **Magieresistenz:** Der Golem ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Unveränderliche Gestalt:** Der Golem kann keine
-
 andere Gestalt annehmen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Golem führt zwei Angriffe
-
 mit Klingenarm oder Feuerbolzen in beliebiger
-
 Kombination aus.
 
 **Klingenarm:** Nahkampfangriffswurf: +12, Reichweite 3 m.
-
 Treffer: 20 (3W8+7) Hiebschaden plus 10 (3W6)
-
 Feuerschaden.
 
 **Feuerbolzen:** Fernkampfangriffswurf: +10,
-
 Reichweite 36 m. Treffer: 36 (8W8) Feuerschaden.
 
 **Giftodem (Aufladung 6):** Konstitutionsrettungswurf:
-
 SG 18; jede Kreatur in einem Kegel von 18 Metern.
 Misserfolg: 55 (10W10) Giftschaden. Erfolg: Halber
-
 Schaden.
 
 ### Eisteufel
@@ -39903,48 +39394,41 @@ Schaden.
 
 Großer Unhold (Teufel), rechtschaffen böse
 
-| RK 18 | Initiative +7 (17) |  |
-| --- | --- | --- |
-| TP 228 (24W10+96) Bewegungsrate 12 m |  |  |
+RK 18 Initiative +7 (17)
+TP 228 (24W10+96)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 21 +5 +5 GeS 14 +2 +7 Kon 18 +4 +9
 Int 18 +4 +4 WeI 15 +2 +7 Cha 18 +4 +9
 
 Fertigkeiten Motiv erkennen +7, Überzeugen +9,
-
 Wahrnehmung +7
-
 Immunitäten Feuer, Gift, Kälte; Vergiftet
 Sinne Blindsicht 36 m; Passive Wahrnehmung 17
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 14 (EP 11.500; ÜB +5)
 
 ###### Merkmale
 
 **Diabolische Genesung:** Wenn der Teufel außerhalb
-
 der Neun Höllen stirbt, löst sein Körper sich in
 Schwefeldampf auf. Der Teufel erhält sofort einen
 neuen Körper, der mit allen Trefferpunkten irgendwo
-
 in den Neun Höllen aufersteht.
 
 **Magieresistenz:** Der Teufel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Teufel führt drei Eisspeer-Angriffe
-
 aus. Er kann einen Angriff durch einen Schwanzangriff
-
 ersetzen.
 
 **Eisspeer:** Nah- oder Fernkampfangriffswurf: +10,
-
 Reichweite 1,5 m oder Reichweite 9/36 m. Treffer:
 14 (2W8+5) Stichschaden plus 10 (3W6) Kälteschaden.
 Das Ziel kann bis zum Ende seines nächsten Zugs
@@ -39957,13 +39441,10 @@ einem Fernkampfangriff kehrt der Speer auf magische
 Art in die Hand des Teufels zurück.
 
 **Schwanz:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 15 (3W6+5) Wuchtschaden plus 18 (4W8)
-
 Kälteschaden.
 
 **Eiswand (Aufladung 6):** Der Teufel wirkt den Zauber
-
 Eiswand (Version des 8. Grades) mit Intelligenz als
 Attribut zum Zauberwirken, ohne Zauberkomponenten
 zu benötigen (Zauberrettungswurf-SG 17).
@@ -39972,22 +39453,22 @@ zu benötigen (Zauberrettungswurf-SG 17).
 
 #### Erdelementar
 
-| Großer Elementar, neutral |  |  |
-| --- | --- | --- |
-| RK 17 TP 147 (14W10+70) Bewegungsrate 9 m, Graben 9 m | Initiative −1 (9) |  |
+Großer Elementar, neutral
+
+RK 17 Initiative −1 (9)
+TP 147 (14W10+70)
+Bewegungsrate 9 m, Graben 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 20 +5 +5 GeS 8 −1 −1 Kon 20 +5 +5
 Int 5 −3 −3 WeI 10 +0 +0 Cha 5 −3 −3
 
 Anfälligkeiten Schall
-
 Immunitäten Gift; Bewusstlos, Erschöpft, Gelähmt,
-
 Vergiftet, Versteinert
-
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m;
-
 Passive Wahrnehmung 10
 Sprachen Urtümlich (Terral)
 HG 5 (EP 1.800; ÜB +3)
@@ -39995,28 +39476,22 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Merkmale
 
 **Belagerungsmonster:** Der Elementar fügt Gegenständen
-
 und Gebäuden doppelten Schaden zu.
 
 **Erdgleiten:** Der Elementar kann sich durch
-
 nichtmagisches, unbearbeitetes Erd- und Steinmaterial
 graben. Dabei beeinträchtigt er das Material nicht,
-
 durch das er sich bewegt.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Elementar führt zwei Angriffe mit
-
 Hieb oder Steinwurf in beliebiger Kombination aus.
 
 **Hieb:** Nahkampfangriffswurf: +8, Reichweite 3 m.
-
 Treffer: 14 (2W8+5) Wuchtschaden.
 
 **Steinwurf:** Fernkampfangriffswurf: +8, Reichweite 18 m.
-
 Treffer: 8 (1W6+5) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
@@ -40027,47 +39502,35 @@ es umgestoßen und hat den Zustand Liegend.
 
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
-| RK 18 | Initiative +7 (17) |
-| --- | --- |
-| TP 178 (21W8+84) |  |
-
+RK 18 Initiative +7 (17)
+TP 178 (21W8+84)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 18 +4 +4 GeS 16 +3 +7 Kon 18 +4 +8
-I 14 +2 +2 W 14 +2 +2 C 18 +4 +8
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 14 +2 +2 WeI 14 +2 +2 Cha 18 +4 +8
 
 Fertigkeiten Überzeugen +8, Wahrnehmung +6
-
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Vergiftet
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 16
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 12 (EP 8.400; ÜB +4)
 
 ###### Merkmale
 
 **Diabolische Genesung:** Wenn die Erinnye außerhalb
-
 der Neun Höllen stirbt, löst ihr Körper sich in
 Schwefeldampf auf. Die Erinnye erhält sofort einen
 neuen Körper, der mit allen Trefferpunkten irgendwo
-
 in den Neun Höllen aufersteht.
 
 **Magieresistenz:** Die Erinnye ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Magisches Seil:** Die Erinnye hat ein magisches Seil.
-
 Solange sie es mitführt, kann sie die Fesselndes-Seil-
 Aktion ausführen. Das Seil besitzt eine RK von 20,
 90 Trefferpunkte und ist gegen Gift- und psychischen
@@ -40077,37 +39540,30 @@ Stunde lang weiter als 1,5 Meter von der Erinnye
 entfernt ist oder wenn die Erinnye stirbt. Wird das
 Seil beschädigt oder zerstört, so kann die Erinnye es
 vollständig wiederherstellen, wenn sie eine kurze oder
-
 lange Rast beendet.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Erinnye führt drei Vernichtendes-
-
 Schwert-Angriffe aus und kann Fesselndes Seil
-
 einsetzen.
 
 **Vernichtendes Schwert:** Nahkampfangriffswurf: +8,
-
 Reichweite 1,5 m. Treffer: 13 (2W8+4) Hiebschaden
 plus 11 (2W10) nekrotischer Schaden.
 
 **Fesselndes Seil (erfordert magisches Seil):**
-
 Stärkerettungswurf: SG 16; eine Kreatur im Abstand
 von bis zu 36 Metern von der Erinnye, die von der
 Erinnye gesehen werden kann. Misserfolg: 14 (4W6)
 Energieschaden, und das Ziel ist festgesetzt, bis das
 Seil zerstört wird, bis die Erinnye das Ziel mit einer
 Bonusaktion befreit oder bis die Erinnye Fesselndes
-
 Seil erneut einsetzt.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Die Erinnye wird von einem Nah-
-
 kampfangriffswurf getroffen, während sie eine Waffe hält.
 Antwort: Die Erinnye fügt ihrer RK gegen diesen Angriff 4
 hinzu, sodass der Angriff möglicherweise misslingt.
@@ -40116,38 +39572,39 @@ hinzu, sodass der Angriff möglicherweise misslingt.
 
 #### Erwachter Baum
 
-| Riesige Pflanze, neutral |  |  |
-| --- | --- | --- |
-| RK 13 TP 59 (7W12+14) Bewegungsrate 6 m | Initiative −2 (8) |  |
+Riesige Pflanze, neutral
+
+RK 13 Initiative −2 (8)
+TP 59 (7W12+14)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 19 +4 +4 G 6 −2 −2 K 15 +2 +2
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 19 +4 +4 GeS 6 −2 −2 Kon 15 +2 +2
 Int 10 +0 +0 WeI 10 +0 +0 Cha 7 −2 −2
 
 Anfälligkeiten Feuer
 Resistenzen Stich, Wucht
 Sinne Passive Wahrnehmung 10
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Hieb:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 14 (3W6+4) Wuchtschaden.
 
 #### Erwachter Busch
 
-| Kleine Pflanze, neutral |  |  |
-| --- | --- | --- |
-| RK 9 TP 10 (3W6) Bewegungsrate 6 m | Initiative −1 (9) |  |
+Kleine Pflanze, neutral
+
+RK 9 Initiative −1 (9)
+TP 10 (3W6)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 3 −4 −4 GeS 8 −1 −1 Kon 11 +0 +0
 Int 10 +0 +0 WeI 10 +0 +0 Cha 6 −2 −2
@@ -40155,59 +39612,48 @@ Int 10 +0 +0 WeI 10 +0 +0 Cha 6 −2 −2
 Anfälligkeiten Feuer
 Resistenzen Stich
 Sinne Passive Wahrnehmung 10
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Harken:** Nahkampfangriffswurf: +1, Reichweite 1,5 m.
-
 Treffer: 1 Hiebschaden.
 
 ### Ettin
 
 #### Ettin
 
-| Großer Riese, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 12 TP 85 (10W10+30) Bewegungsrate 12 m | Initiative −1 (9) |  |
+Großer Riese, chaotisch böse
+
+RK 12 Initiative −1 (9)
+TP 85 (10W10+30)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 21 +5 +5 G 8 −1 −1 K 17 +3 +3
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 21 +5 +5 GeS 8 −1 −1 Kon 17 +3 +3
 Int 6 −2 −2 WeI 10 +0 +0 Cha 8 −1 −1
-
 Fertigkeiten Wahrnehmung +4
-
 Immunitäten Betäubt, Bewusstlos, Bezaubert, Blind, Taub,
-
 Verängstigt
-
 Ausrüstung Morgenstern, Streitaxt
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen Riesisch
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Ettin führt einen Morgenstern-
-
 Angriff und einen Streitaxt-Angriff aus.
 
 **Morgenstern:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 14 (2W8+5) Stichschaden,
 und das Ziel ist bei seinem nächsten Angriffswurf vor
 Ende seines nächsten Zugs im Nachteil.
 
 **Streitaxt:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 14 (2W8+5) Hiebschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird es
 umgestoßen und hat den Zustand Liegend.
@@ -40218,37 +39664,27 @@ umgestoßen und hat den Zustand Liegend.
 
 Große Monstrosität, gesinnungslos
 
-| RK 13 | Initiative +1 (11) |
-| --- | --- |
-| TP 59 (7W10+21) |  |
-
+RK 13 Initiative +1 (11)
+TP 59 (7W10+21)
 Bewegungsrate 12 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 20 +5 +5 G 12 +1 +1 K 17 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 20 +5 +5 GeS 12 +1 +1 Kon 17 +3 +3
 Int 3 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +5
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Eulenbär führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 14 (2W8+5) Hiebschaden.
 
 ### Feengeist
@@ -40259,7 +39695,6 @@ Winziges Feenwesen, neutral gut
 
 RK 15 Initiative +4 (14)
 TP 10 (4W4)
-
 Bewegungsrate 3 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -40269,77 +39704,67 @@ Stä 3 −4 −4 GeS 18 +4 +4 Kon 10 +0 +0
 Int 14 +2 +2 WeI 13 +1 +1 Cha 11 +0 +0
 
 Fertigkeiten Heimlichkeit +8, Wahrnehmung +3
-
 Sinne Passive Wahrnehmung 13
-
 Sprachen Elfisch, Gemeinsprache, Sylvanisch
-
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Nadelschwert:** Nahkampfangriffswurf: +6,
-
 Reichweite 1,5 m. Treffer: 6 (1W4+4) Stichschaden.
 
 **Bezaubernder Bogen:** Fernkampfangriffswurf: +6,
-
 Reichweite 12/48 m. Treffer: 1 Stichschaden, und das
 Ziel ist bis zum Beginn des nächsten Zugs des Feengeists
-
 bezaubert.
 
 **Herzsicht:** Charismarettungswurf: SG 10; eine Kreatur
-
 im Abstand von bis zu 1,5 Metern vom Feengeist, die er
 sehen kann (celestische Wesen, Unholde und Unholde
 scheitern automatisch). Misserfolg: Der Feengeist erkennt
 die Emotionen und die Gesinnung des Ziels.
 
 **Unsichtbarkeit:** Der Feengeist wirkt den Zauber
-
 Unsichtbarkeit auf sich selbst mit Charisma als Attribut
 zum Zauberwirken, ohne Zauberkomponenten zu
-
 benötigen.
 
 ### Feuerelementar
 
 #### Feuerelementar
 
-| Großer Elementar, neutral |  |  |
-| --- | --- | --- |
-| RK 13 TP 93 (11W10+33) Bewegungsrate 15 m | Initiative +3 (13) |  |
+Großer Elementar, neutral
+
+RK 13 Initiative +3 (13)
+TP 93 (11W10+33)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 17 +3 +3 Kon 16 +3 +3
 Int 6 −2 −2 WeI 10 +0 +0 Cha 7 −2 −2
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Feuer, Gift; Bewusstlos, Erschöpft, Festgesetzt,
 Gelähmt, Gepackt, Liegend, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Urtümlich (Ignal)
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Beleuchtung:** Der Elementar spendet in einem Radius
-
 von neun Metern helles Licht und in einem Radius von
 weiteren neun Metern dämmriges Licht.
 
 **Feueraura:** Am Ende jedes Zugs des Elementars erleidet
-
 jede Kreatur in einer Ausströmung von drei Metern,
 die vom Elementar ausgeht, 5 (1W10) Feuerschaden.
 Kreaturen und brennbare Gegenstände in der
 Ausströmung beginnen zu brennen.
 
 **Feuergestalt:** Der Elementar kann sich durch enge
-
 Bereiche von nur 2,5 Zentimetern Durchmesser
 bewegen, ohne zusätzliche Bewegung aufzuwenden.
 Außerdem kann er in den Bereich einer anderen
@@ -40348,23 +39773,18 @@ Zug erstmals in den Bereich einer Kreatur gelangt,
 erleidet die Kreatur 5 (1W10) Feuerschaden.
 
 **Wasserempfindlichkeit:** Je 1,5 Meter, die der Elementar
-
 sich in Wasser bewegt, oder je vier Liter Wasser, die auf
 ihn gegossen werden, erleidet der Elementar 3 (1W6)
-
 Kälteschaden.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Elementar führt zwei Brand-
-
 Angriffe aus.
 
 **Brand:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Feuerschaden. Wenn das Ziel eine
 Kreatur oder ein brennbarer Gegenstand ist, beginnt
-
 es zu brennen.
 
 ### Feuerriese
@@ -40373,16 +39793,17 @@ es zu brennen.
 
 Riesiger Riese, rechtschaffen böse
 
-| RK 18 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 162 (13W12+78) Bewegungsrate 9 m |  |  |
+RK 18 Initiative +3 (13)
+TP 162 (13W12+78)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 25 +7 +7 GeS 9 −1 +3 Kon 23 +6 +10
 Int 10 +0 +0 WeI 14 +2 +2 Cha 13 +1 +5
 
 Fertigkeiten Athletik +11, Wahrnehmung +6
-
 Immunitäten Feuer
 Sinne Passive Wahrnehmung 16
 Sprachen Riesisch
@@ -40391,19 +39812,14 @@ HG 9 (EP 5.000; ÜB +4)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riese führt zwei Angriffe mit
-
 Flammenschwert oder Hammerwurf in beliebiger
-
 Kombination aus.
 
 **Flammenschwert:** Nahkampfangriffswurf: +11,
-
 Reichweite 3 m. Treffer: 21 (4W6+7) Hiebschaden
-
 plus 10 (3W6) Feuerschaden.
 
 **Hammerwurf:** Fernkampfangriffswurf: +11,
-
 Reichweite 18/72 m. Treffer: 23 (3W10+7) Wuchtschaden
 plus 4 (1W8) Feuerschaden; das Ziel wird bis zu 4,5 Meter
 weit in gerader Linie vom Riesen weggestoßen und ist
@@ -40416,16 +39832,14 @@ nächsten Zugs ausführt, im Nachteil.
 
 Mittelgroßes Konstrukt, neutral
 
-| RK 9 | Initiative −1 (9) |  |
-| --- | --- | --- |
-| TP 127 (15W8+60) Bewegungsrate 9 m |  |  |
+RK 9 Initiative −1 (9)
+TP 127 (15W8+60)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 19 +4 +4 G 9 −1 −1 K 18 +4 +4
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 19 +4 +4 GeS 9 −1 −1 Kon 18 +4 +4
 Int 6 −2 −2 WeI 10 +0 +0 Cha 5 −3 −3
 
 Immunitäten Blitz, Gift; Bezaubert, Erschöpft, Gelähmt,
@@ -40433,18 +39847,15 @@ Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Versteht Gemeinsprache und eine weitere
 Sprache, kann jedoch nicht sprechen
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Abneigung gegen Feuer:** Wenn der Golem Feuer-
-
 schaden erleidet, ist er bis zum Ende seines nächsten
 Zugs bei Angriffs- und Attributswürfen im Nachteil.
 
 **Berserker:** Wann immer der Golem seinen Zug blutig
-
 beginnt, würfle mit 1W6. Bei einer 6 gerät der Golem
 in Kampfrausch. Im Kampfrausch greift der Golem die
 Kreatur an, die ihm am nächsten ist und die er sehen
@@ -40452,6 +39863,7 @@ kann. Wenn sich keine Kreatur in Angriffsreichweite
 befindet, greift der Golem einen Gegenstand an.
 Der Kampfrausch hält an, bis der Golem zerstört
 wird oder nicht mehr blutig ist.
+
 Der Schöpfer des Golems kann versuchen, ihn
 zu besänftigen, sofern er sich im Abstand von bis
 zu 18 Metern von ihm befindet. Dazu muss der
@@ -40463,29 +39875,22 @@ Kampfrausch. Wenn er dann noch blutig ist, würfelt
 er sein Berserker-Merkmal erneut aus.
 
 **Blitzabsorption:** Der Golem erleidet keinen Schaden
-
 durch Blitze, sondern erhält Trefferpunkte in Höhe
-
 des Blitzschadens zurück.
 
 **Magieresistenz:** Der Golem ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Unveränderliche Gestalt:** Der Golem kann keine
-
 andere Gestalt annehmen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Golem führt zwei Hiebangriffe
-
 aus.
 
 **Hieb:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+4) Wuchtschaden plus 4 (1W8)
-
 Blitzschaden.
 
 ### Flimmerhund
@@ -40494,10 +39899,12 @@ Blitzschaden.
 
 Mittelgroßes Feenwesen, rechtschaffen gut
 
-| RK 13 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 22 (4W8+4) Bewegungsrate 12 m |  |  |
+RK 13 Initiative +3 (13)
+TP 22 (4W8+4)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 12 +1 +1 GeS 17 +3 +3 Kon 12 +1 +1
 Int 10 +0 +0 WeI 13 +1 +1 Cha 11 +0 +0
@@ -40505,42 +39912,37 @@ Int 10 +0 +0 WeI 13 +1 +1 Cha 11 +0 +0
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +5
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
 Sprachen Flimmerhundisch; versteht Elfisch und Sylvanisch,
-
 kann sie jedoch nicht sprechen
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Stichschaden.
 
 ###### Bonusaktionen
 
 **Teleportieren (Aufladung 4–6):** Der Hund teleportiert
-
 sich bis zu zwölf Meter weit in einen freien Bereich,
-
 den er sehen kann.
 
 ### Frostriese
 
 #### Frostriese
 
-| Riesiger Riese, neutral böse |  |  |
-| --- | --- | --- |
-| RK 15 TP 149 (13W12+65) Bewegungsrate 12 m | Initiative +2 (12) |  |
+Riesiger Riese, neutral böse
+
+RK 15 Initiative +2 (12)
+TP 149 (13W12+65)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 23 +6 +6 G 9 −1 −1 K 21 +5 +8
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 23 +6 +6 GeS 9 −1 −1 Kon 21 +5 +8
 Int 9 −1 −1 WeI 10 +0 +3 Cha 12 +1 +4
 
 Fertigkeiten Athletik +9, Wahrnehmung +3
-
 Immunitäten Kälte
 Sinne Passive Wahrnehmung 13
 Sprachen Riesisch
@@ -40549,17 +39951,13 @@ HG 8 (EP 3.900; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riese führt zwei Angriffe mit
-
 Frostaxt oder Großbogen in beliebiger Kombination aus.
 
 **Frostaxt:** Nahkampfangriffswurf: +9, Reichweite 3 m.
-
 Treffer: 19 (2W12+6) Hiebschaden plus 9 (2W8)
-
 Kälteschaden.
 
 **Großbogen:** Fernkampfangriffswurf: +9, Reichweite
-
 45/180 m. Treffer: 17 (2W10+6) Stichschaden plus 7 (2W6)
 Kälteschaden, und die Bewegungsrate des Ziels ist bis zum
 Ende seines nächsten Zugs um drei Meter verringert.
@@ -40567,55 +39965,50 @@ Ende seines nächsten Zugs um drei Meter verringert.
 ###### Bonusaktionen
 
 **Kriegsschrei (Aufladung 5–6):** Der Riese oder eine
-
 Kreatur seiner Wahl, die er hören oder sehen kann,
 erhält 16 (2W10+5) temporäre Trefferpunkte und ist
 bis zum Beginn des nächsten Zugs des Riesen bei
-
 Angriffswürfen im Vorteil.
 
 ### Gallertwürfel
 
 #### Gallertwürfel
 
-| Großer Schlick, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 6 TP 63 (6W10+30) Bewegungsrate 4,5 m | Initiative −4 (6) |  |
+Großer Schlick, gesinnungslos
+
+RK 6 Initiative −4 (6)
+TP 63 (6W10+30)
+Bewegungsrate 4,5 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 3 −4 −4 Kon 20 +5 +5
 Int 1 −5 −5 WeI 6 −2 −2 Cha 1 −5 −5
 
 Immunitäten Säure; Bezaubert, Blind, Erschöpft, Liegend,
-
 Taub, Verängstigt
-
 Sinne Blindsicht 18 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Durchsichtig:** Selbst wenn der Würfel sich in direkter
-
 Sichtlinie befindet, muss eine Kreatur einen SG-15-
 Weisheitswurf (Wahrnehmung) bestehen, um ihn zu
 bemerken, sofern sie nicht beobachtet hat, dass der
 Würfel sich bewegt oder anderweitig handelt.
 
 **Schlickwürfel:** Der Würfel nimmt seinen gesamten
-
 Bereich ein und ist durchsichtig. Andere Kreaturen
 können in diesen Bereich gelangen, werden dabei
 jedoch vom Würfel eingehüllt und sind beim
-
 Rettungswurf im Nachteil.
 
 Kreaturen im Würfel haben vollständige Deckung.
 Der Würfel kann jeweils eine Kreatur von großer Größe
 oder bis zu vier Kreaturen von kleiner oder mittelgroßer
-
 Größe enthalten.
 
 Eine Kreatur im Abstand von bis zu 1,5 Metern
@@ -40627,11 +40020,9 @@ Kreatur erleidet dabei 10 (3W6) Säureschaden.
 ###### Aktionen
 
 **Scheinfuß:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 12 (3W6+2) Säureschaden.
 
 **Einhüllen:** Der Würfel nutzt seine Bewegungsrate,
-
 ohne Gelegenheitsangriffe zu provozieren. Er kann
 sich durch die Bereiche bewegen, in denen sich
 Kreaturen von höchstens großer Größe befinden,
@@ -40659,10 +40050,8 @@ verfügbar, so misslingt der Rettungswurf stattdessen.
 
 Mittelgroßer Elementar, chaotisch böse
 
-| RK 15 | Initiative +2 (12) |
-| --- | --- |
-| TP 67 (9W8+27) |  |
-
+RK 15 Initiative +2 (12)
+TP 67 (9W8+27)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -40670,95 +40059,72 @@ Bewegungsrate 9 m, Fliegen 18 m
 
 Stä 15 +2 +2 GeS 11 +0 +0 Kon 16 +3 +3
 Int 6 −2 −2 WeI 11 +0 +0 Cha 7 −2 −2
-
 Fertigkeiten Heimlichkeit +4
-
 Immunitäten Gift; Erschöpft, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Urtümlich (Terral)
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Vorbeifliegen:** Der Gargyl provoziert keine Gelegenheits-
-
 angriffe, wenn er aus der Reichweite eines Gegners fliegt.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Gargyl führt zwei Klauenangriffe
-
 aus.
 
 **Klauen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (2W4+2) Hiebschaden.
 
 ### Geist
 
 #### Geist
 
-| Mittelgroßer Untoter, neutral |  |
-| --- | --- |
-| RK 11 TP 45 (10W8) | Initiative +1 (11) |
+Mittelgroßer Untoter, neutral
 
+RK 11 Initiative +1 (11)
+TP 45 (10W8)
 Bewegungsrate 1,5 m, Fliegen 12 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 7 −2 −2 G 13 +1 +1 K 10 +0 +0
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 7 −2 −2 GeS 13 +1 +1 Kon 10 +0 +0
 Int 10 +0 +0 WeI 12 +1 +1 Cha 17 +3 +3
 
 Resistenzen Blitz, Feuer, Hieb, Kälte, Säure, Schall, Stich,
-
 Wucht
-
 Immunitäten Nekrotisch, Gift; Bezaubert, Erschöpft,
 Festgesetzt, Gelähmt, Gepackt, Liegend, Verängstigt,
-
 Vergiftet, Versteinert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Merkmale
 
 **Ätherische Sicht:** Der Geist kann 18 Meter weit in die
-
 Ätherebene blicken, wenn er sich auf der materiellen
-
 Ebene befindet.
 
 **Körperlose Bewegung:** Der Geist kann sich durch
-
 andere Kreaturen und Gegenstände bewegen, als
 wären sie schwieriges Gelände. Er erleidet 5 (1W10)
 Energieschaden, wenn er den Zug in einem Gegenstand
-
 beendet.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Geist führt zwei Vernichtende-
-
 Berührung-Angriffe aus.
 
 **Vernichtende Berührung:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 19 (3W10+3) nekrotischer
-
 Schaden.
 
 **Ätherische Gestalten:** Der Geist wirkt den Zauber
-
 Körperlosigkeit mit Charisma als Attribut zum Zauber-
 wirken, ohne Zauberkomponenten zu benötigen. Er ist
 auf der materiellen Ebene sichtbar, solange er sich an der
@@ -40767,7 +40133,6 @@ weder etwas auf der anderen Ebene beeinflussen noch
 von etwas auf der anderen Ebene beeinflusst werden.
 
 **Grauenhaftes Antlitz:** Weisheitsrettungswurf: SG 13;
-
 jede Kreatur in einem Kegel von 18 Metern, die den
 Geist sehen kann und kein Untoter ist. Misserfolg:
 10 (2W6+3) psychischer Schaden, und das Ziel ist bis
@@ -40776,7 +40141,6 @@ Erfolg: Das Ziel ist 24 Stunden lang gegen den Zauber
 Grauenhaftes Antlitz dieses Geists immun.
 
 **Inbesitznahme (Aufladung 6):** Charismarettungswurf:
-
 SG 13; ein Humanoide im Abstand von bis zu
 1,5 Metern vom Geist, die er sehen kann. Misserfolg:
 Der Geist verschwindet und ergreift Besitz vom Ziel.
@@ -40789,13 +40153,13 @@ auf Untote zielen. Die Spielwerte des Geists bleiben
 unverändert mit folgenden Ausnahmen: Der Geist
 verwendet die Bewegungsrate sowie die Modifikatoren
 für Stärke, Geschicklichkeit und Konstitution des Ziels.
+
 Die Besessenheit bleibt bestehen, bis die Trefferpunkte
 des besessenen Körpers auf 0 sinken oder der Geist
 ihn als Bonusaktion verlässt. Wenn die Besessenheit
 endet, erscheint der Geist in einem freien Bereich im
 Abstand von bis zu 1,5 Metern vom Ziel, und das Ziel
 ist 24 Stunden lang gegen den Zauber Inbesitznahme
-
 dieses Geists immun.
 
 Erfolg: Das Ziel ist 24 Stunden lang gegen den Zauber
@@ -40805,27 +40169,26 @@ Inbesitznahme dieses Geists immun.
 
 #### Geisternaga
 
-| Großer Unhold, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 17 TP 135 (18W10+36) Bewegungsrate 12 m | Initiative +3 (13) |  |
+Großer Unhold, chaotisch böse
+
+RK 17 Initiative +3 (13)
+TP 135 (18W10+36)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 17 +3 +6 Kon 14 +2 +5
-I 16 +3 +3 W 15 +2 +5 C 16 +3 +6
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 16 +3 +3 WeI 15 +2 +5 Cha 16 +3 +6
 
 Immunitäten Gift; Bezaubert, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
 Sprachen Abyssisch, Gemeinsprache
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
 
 **Unholdische Genesung:** Wenn der Naga stirbt, wird
-
 er nach 1W6 Tagen wieder lebendig und erhält all seine
 Trefferpunkte zurück. Nur der Zauber Wunsch kann
 verhindern, dass dieses Merkmal wirkt.
@@ -40833,30 +40196,23 @@ verhindern, dass dieses Merkmal wirkt.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Naga führt drei Angriffe mit Biss
-
 oder Nekrotischer Strahl in beliebiger Kombination aus.
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 3 m. Treffer:
-
 7 (1W6+4) Stichschaden plus 14 (4W6) Giftschaden.
 
 **Nekrotischer Strahl:** Fernkampfangriffswurf: +6,
-
 Reichweite 18 m. Treffer: 21 (6W6) nekrotischer Schaden.
 
 **Zauberwirken:** Der Naga wirkt einen der folgenden
-
 Zauber mit Intelligenz als Attribut zum Zauberwirken,
 ohne Gesten- oder Materialkomponenten zu benötigen
-
 (Zauberrettungswurf-SG 14):
 
 **Beliebig oft:** Einfache Illusion, Magie entdecken,
-
 Magierhand, Wasser atmen
 
 **Je 2-mal täglich:** Blitz (Version des 4. Grades),
-
 Dimensionstür, Gedanken wahrnehmen,
 Person festhalten (Version des 3. Grades)
 
@@ -40866,10 +40222,12 @@ Person festhalten (Version des 3. Grades)
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 10 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 4 (1W8) Bewegungsrate 9 m |  |  |
+RK 10 Initiative +0 (10)
+TP 4 (1W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 10 +0 +0 Kon 10 +0 +0
 Int 10 +0 +0 WeI 10 +0 +0 Cha 10 +0 +0
@@ -40882,14 +40240,12 @@ HG 0 (EP 10; ÜB +2)
 ###### Merkmale
 
 **Ausbildung:** Der Gemeine hat Übung in einer Fertigkeit
-
 nach Wahl des SL und ist im Vorteil, wann immer er
 einen Attributswurf mit dieser Fertigkeit ausführt.
 
 ###### Aktionen
 
 **Knüppel:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 2 (1W4) Wuchtschaden.
 
 ### Ghul
@@ -40898,17 +40254,18 @@ Treffer: 2 (1W4) Wuchtschaden.
 
 Mittelgroßer Untoter, chaotisch böse
 
-| RK 12 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 22 (5W8) Bewegungsrate 9 m |  |  |
+RK 12 Initiative +2 (12)
+TP 22 (5W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 15 +2 +2 Kon 10 +0 +0
 Int 7 −2 −2 WeI 10 +0 +0 Cha 6 −2 −2
 
 Immunitäten Gift; Bezaubert, Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Gemeinsprache
 HG 1 (EP 200; ÜB +2)
 
@@ -40917,18 +40274,14 @@ HG 1 (EP 200; ÜB +2)
 **Mehrfachangriff:** Der Ghul führt zwei Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden plus 3 (1W6)
-
 nekrotischer Schaden.
 
 **Klauen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Hiebschaden. Wenn das Ziel eine
 Kreatur, jedoch kein Untoter und kein Elf ist, erleidet es
 den folgenden Effekt: Konstitutionsrettungswurf: SG 10.
 Misserfolg: Das Ziel ist bis zum Ende seines nächsten
-
 Zugs gelähmt.
 
 ### Glabrezu
@@ -40937,64 +40290,54 @@ Zugs gelähmt.
 
 Großer Unhold (Dämon), chaotisch böse
 
-| RK 17 | Initiative +6 (16) |  |
-| --- | --- | --- |
-| TP 189 (18W10+90) Bewegungsrate 12 m |  |  |
+RK 17 Initiative +6 (16)
+TP 189 (18W10+90)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 20 +5 +9 GeS 15 +2 +2 Kon 21 +5 +9
 Int 19 +4 +4 WeI 17 +3 +7 Cha 16 +3 +7
 
 Fertigkeiten Täuschen +7, Wahrnehmung +7
 Resistenzen Blitz, Feuer, Kälte
-
 Immunitäten Gift; Vergiftet
-
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 17
 Sprachen Abyssisch; Telepathie auf 36 m
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Merkmale
 
 **Dämonische Genesung:** Wenn der Glabrezu
-
 außerhalb des Abyss stirbt, löst sein Körper sich zu
 einer widerlichen Flüssigkeit auf. Der Glabrezu erhält
 sofort einen neuen Körper, der mit allen Trefferpunkten
-
 irgendwo im Abyss aufersteht.
 
 **Magieresistenz:** Der Glabrezu ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Glabrezu führt zwei Zangen-
-
 angriffe aus und setzt Prügeln oder Zauberwirken ein.
 
 **Zange:** Nahkampfangriffswurf: +9, Reichweite 3 m.
-
 Treffer: 16 (2W10+5) Hiebschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 von einem der zwei Zangen gepackt (Flucht-SG 15).
 
 **Prügeln:** Geschicklichkeitsrettungswurf: SG 17; eine
-
 Kreatur, die vom Glabrezu gepackt wurde. Misserfolg:
 15 (3W6+5) Wuchtschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Glabrezu wirkt einen der folgenden
-
 Zauber mit Intelligenz als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 16):
 
 **Beliebig oft:** Dunkelheit, Magie bannen,
-
 Magie entdecken
 
 **Je 1-mal täglich:** Fliegen, Verwirrung, Wort der Macht:
@@ -41007,20 +40350,18 @@ Betäubung
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 16 | Initiative +5 (15) |  |
-| --- | --- | --- |
-| TP 112 (15W8+45) Bewegungsrate 9 m |  |  |
+RK 16 Initiative +5 (15)
+TP 112 (15W8+45)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +7 GeS 15 +2 +5 Kon 16 +3 +6
-I 10 +0 +0 W 12 +1 +4 C 15 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 10 +0 +0 WeI 12 +1 +4 Cha 15 +2 +2
 
 Fertigkeiten Athletik +10, Auftreten +5
 Ausrüstung Beschlagene Lederrüstung, Schild, Speere (3)
-
 Sinne Passive Wahrnehmung 11
 Sprachen Gemeinsprache
 HG 5 (EP 1.800; ÜB +3)
@@ -41028,34 +40369,26 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Gladiator führt drei Speer-Angriffe
-
 aus. Er kann einen Angriff durch einen Einsatz von
-
 Schildstoß ersetzen.
 
 **Speer:** Nah- oder Fernkampfangriffswurf: +7,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
-
 11 (2W6+4) Stichschaden.
 
 **Schildstoß:** Stärkerettungswurf: SG 15; eine Kreatur
-
 im Abstand von bis zu 1,5 Metern vom Gladiator, die
 er sehen kann. Misserfolg: 9 (2W4+4) Wuchtschaden.
 Wenn das Ziel eine Kreatur von höchstens mittelgroßer
 Größe ist, wird es umgestoßen und hat den Zustand
-
 Liegend.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Die Gladiator wird von einem
-
 Nahkampfangriffswurf getroffen, während er eine
 Waffe hält. Antwort: Der Gladiator fügt seiner RK
 gegen diesen Angriff 3 hinzu, sodass der Angriff
-
 möglicherweise misslingt.
 
 ### Gnoll
@@ -41064,33 +40397,31 @@ möglicherweise misslingt.
 
 Mittelgroßer Unhold, chaotisch böse
 
-| RK 15 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 27 (6W8) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +1 (11)
+TP 27 (6W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 12 +1 +1 Kon 11 +0 +0
 Int 6 −2 −2 WeI 10 +0 +0 Cha 7 −2 −2
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Gnollisch
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden.
 
 **Knochenbogen:** Fernkampfangriffswurf: +3,
-
 Reichweite 45/180 m. Treffer: 6 (1W10+1) Stichschaden.
 
 ###### Bonusaktionen
 
 **Wüten (1-mal täglich):** Unmittelbar nachdem der Gnoll
-
 einer bereits blutigen Kreatur Schaden zugefügt hat,
 legt er bis zur Hälfte seiner Bewegungsrate zurück und
 führt einen Zerfetzen-Angriff aus.
@@ -41101,138 +40432,119 @@ führt einen Zerfetzen-Angriff aus.
 
 Kleines Feenwesen (Goblinoide), chaotisch neutral
 
-| RK 12 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 7 (2W6) Bewegungsrate 9 m |  |  |
+RK 12 Initiative +2 (12)
+TP 7 (2W6)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 8 −1 −1 GeS 15 +2 +2 Kon 10 +0 +0
-I 10 +0 +0 W 8 −1 −1 C 8 −1 −1
+Int 10 +0 +0 WeI 8 −1 −1 Cha 8 −1 −1
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Heimlichkeit +6 |
-| Ausrüstung Dolche (3) |
-
+Fertigkeiten Heimlichkeit +6
+Ausrüstung Dolche (3)
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Gemeinsprache, Goblinisch
-
 HG 1/8 (EP 25; ÜB +2)
 
 ###### Aktionen
 
 **Dolch:** Nah- oder Fernkampfangriffswurf: +4,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
-
 4 (1W4+2) Stichschaden.
 
 ###### Bonusaktionen
 
 **Behändes Entkommen:** Der Goblin führt die Rückzug-
-
 oder Verstecken-Aktion aus.
 
 #### Goblinkrieger
 
 Kleines Feenwesen (Goblinoide), chaotisch neutral
 
-| RK 15 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 10 (3W6) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +2 (12)
+TP 10 (3W6)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 8 −1 −1 GeS 15 +2 +2 Kon 10 +0 +0
 Int 10 +0 +0 WeI 8 −1 −1 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +6
-
 Ausrüstung Krummsäbel, Kurzbogen, Lederrüstung, Schild
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Gemeinsprache, Goblinisch
-
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Krummsäbel:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) Hiebschaden
 plus 2 (1W4) Hiebschaden, wenn der Angriffswurf
-
 im Vorteil war.
 
 **Kurzbogen:** Fernkampfangriffswurf: +4,
-
 Reichweite 24/96 m. Treffer: 5 (1W6+2) Stichschaden
 plus 2 (1W4) Stichschaden, wenn der Angriffswurf im
-
 Vorteil war.
 
 ###### Bonusaktionen
 
 **Behändes Entkommen:** Der Goblin führt die Rückzug-
-
 oder Verstecken-Aktion aus.
 
 #### Goblin-Boss
 
 Kleines Feenwesen (Goblinoide), chaotisch neutral
 
-| RK 17 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 21 (6W6) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +2 (12)
+TP 21 (6W6)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 15 +2 +2 Kon 10 +0 +0
 Int 10 +0 +0 WeI 8 −1 −1 Cha 10 +0 +0
 
 Fertigkeiten Heimlichkeit +6
-
 Ausrüstung Kettenhemd, Krummsäbel, Kurzbogen, Schild
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Gemeinsprache, Goblinisch
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Goblin führt zwei Angriffe mit
-
 Krummsäbel oder Kurzbogen in beliebiger Kombination
-
 aus.
 
 **Krummsäbel:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) Hiebschaden
 plus 2 (1W4) Hiebschaden, wenn der Angriffswurf
-
 im Vorteil war.
 
 **Kurzbogen:** Fernkampfangriffswurf: +4,
-
 Reichweite 24/96 m. Treffer: 5 (1W6+2) Stichschaden
 plus 2 (1W4) Stichschaden, wenn der Angriffswurf
-
 im Vorteil war.
 
 ###### Bonusaktionen
 
 **Behändes Entkommen:** Der Goblin führt die Rückzug-
-
 oder Verstecken-Aktion aus.
 
 ###### Reaktionen
 
 **Angriff umlenken:** Auslöser: Eine Kreatur, die der
-
 Goblin sehen kann, führt einen Angriffswurf gegen ihn
 aus. Antwort: Der Goblin wählt einen Verbündeten
 von höchstens mittelgroßer Größe im Abstand von bis
 zu 1,5 Metern von sich aus. Mit diesem tauscht er die
 Plätze, und der Verbündete wird statt seiner zum Ziel
-
 des Angriffs.
 
 ### Golddrachen
@@ -41241,27 +40553,19 @@ des Angriffs.
 
 Mittelgroßer Drache (metallisch), rechtschaffen gut
 
-| RK 17 | Initiative +4 (14) |
-| --- | --- |
-| TP 60 (8W8+24) |  |
-
+RK 17 Initiative +4 (14)
+TP 60 (8W8+24)
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 19 +4 +4 GeS 14 +2 +4 Kon 17 +3 +3
-I 14 +2 +2 W 11 +0 +2 C 16 +3 +3
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 14 +2 +2 WeI 11 +0 +2 Cha 16 +3 +3
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +4
-
 Immunitäten Feuer
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 3 (700 EP; ÜB +2)
@@ -41273,22 +40577,17 @@ HG 3 (700 EP; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 9 (1W10+4) Hiebschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungs wurf: SG 13; jede Kreatur in einem Kegel
 von 4,5 Metern. Misserfolg: 22 (4W10) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 **Schwächender Odem:** Stärkerettungswurf: SG 13; jede
-
 Kreatur in einem Kegel von 4,5 Metern, die derzeit
 nicht von diesem Odem betroffen ist. Misserfolg:
 Das Ziel ist bei W20-Prüfungen, die auf Stärke
@@ -41296,17 +40595,14 @@ basieren, im Nachteil, und es zieht 2 (1W4) von seinen
 Schadenswürfen ab. Es wiederholt den Rettungswurf
 am Ende jedes seiner Züge. Bei einem Erfolg endet
 der Effekt bei ihm. Nach einer Minute besteht es den
-
 Rettungswurf automatisch.
 
 #### Junger Golddrache
 
 Großer Drache (metallisch), rechtschaffen gut
 
-| RK 18 | Initiative +6 (16) |
-| --- | --- |
-| TP 178 (17W10+85) |  |
-
+RK 18 Initiative +6 (16)
+TP 178 (17W10+85)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -41316,16 +40612,11 @@ Stä 23 +6 +6 GeS 14 +2 +6 Kon 21 +5 +5
 Int 16 +3 +3 WeI 13 +1 +5 Cha 20 +5 +5
 
 Fertigkeiten Heimlichkeit +6, Motiv erkennen +5,
-
 Überzeugen +9, Wahrnehmung +9
 Immunitäten Feuer
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 19
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 10 (EP 5.900; ÜB +4)
 
 ###### Merkmale
@@ -41335,23 +40626,18 @@ HG 10 (EP 5.900; ÜB +4)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Schwächender Odem ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 17 (2W10+6) Hiebschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 17; jede Kreatur in einem Kegel von
 neun Metern. Misserfolg: 55 (10W10) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 **Schwächender Odem:** Stärkerettungswurf: SG 17;
-
 jede Kreatur in einem Kegel von neun Metern,
 die derzeit nicht von diesem Odem betroffen ist.
 Misserfolg: Das Ziel ist bei W20-Prüfungen, die auf
@@ -41365,10 +40651,8 @@ besteht es den Rettungswurf automatisch.
 
 Riesiger Drache (metallisch), rechtschaffen gut
 
-| RK 19 | Initiative +14 (24) |
-| --- | --- |
-| TP 243 (18W12+126) |  |
-
+RK 19 Initiative +14 (24)
+TP 243 (18W12+126)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -41379,13 +40663,9 @@ Int 16 +3 +3 WeI 15 +2 +8 Cha 24 +7 +7
 
 Fertigkeiten Heimlichkeit +8, Motiv erkennen +8,
 Überzeugen +13, Wahrnehmung +14
-
 Immunitäten Feuer
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 24
-
 Sprachen Drakonisch, Gemeinsprache
 HG 17 (EP 18.000 oder 20.000 im Hort; ÜB +6)
 
@@ -41393,40 +40673,28 @@ HG 17 (EP 18.000 oder 20.000 im Hort; ÜB +6)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Zauberwirken ersetzen, um den Zauber
 Lenkendes Geschoss (Version des 2. Grades) zu wirken,
 oder (B) Schwächender Odem ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +14, Reichweite 3 m.
-
 Treffer: 17 (2W8+8) Hiebschaden plus 4 (1W8)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
-Fertigkeiten Heimlichkeit +9, Motiv erkennen +10,
-
-| rettungswurf: SG 21; jede Kreatur in einem Kegel | Überzeugen +16, Wahrnehmung +17 |
-| --- | --- |
-| von 18 Metern. Misserfolg: 66 (12W10) Feuerschaden. | Immunitäten Feuer |
-| Erfolg: Halber Schaden. | Sinne Blindsicht 18 m, Dunkelsicht 36 m; Passive Wahrnehmung 27 |
+rettungswurf: SG 21; jede Kreatur in einem Kegel
+von 18 Metern. Misserfolg: 66 (12W10) Feuerschaden.
+Erfolg: Halber Schaden.
 
 **Schwächender Odem:** Stärkerettungswurf: SG 21;
-
 jede Kreatur in einem Kegel von 18 Metern, die derzeit
 nicht von diesem Odem betroffen ist. Misserfolg:
 Das Ziel ist bei W20-Prüfungen, die auf Stärke
@@ -41434,43 +40702,16 @@ basieren, im Nachteil, und es zieht 3 (1W6) von seinen
 Schadenswürfen ab. Es wiederholt den Rettungswurf
 am Ende jedes seiner Züge. Bei einem Erfolg endet
 der Effekt bei ihm. Nach einer Minute besteht es den
-
 Rettungswurf automatisch.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 21, +13 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Gestaltwandel (nur in Tier- oder humanoider
-
-Sprachen Drakonisch, Gemeinsprache
-HG 24 (EP 62.000 oder 75.000 im Hort; ÜB +7)
-
-###### Merkmale
-
-**Amphibisch:** Der Drache kann Luft und Wasser atmen.
-
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
-scheitert, kann er beschließen, ihn stattdessen zu
-
-bestehen.
-
-###### Aktionen
-
-**Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
-Angriffe aus. Er kann einen Angriff durch einen Einsatz
-von (A) Zauberwirken ersetzen, um den Zauber
-
-| Gestalt; durch den Zauber werden keine temporären | Lenkendes Geschoss (Version des 4. Grades) zu wirken, |
-| --- | --- |
-| Trefferpunkte erhalten, und zum Aufrechterhalten des | oder (B) Schwächender Odem ersetzen. |
-
+Gestalt; durch den Zauber werden keine temporären
+Trefferpunkte erhalten, und zum Aufrechterhalten des
 Zaubers sind weder Konzentration noch temporäre
 Trefferpunkte erforderlich), Lenkendes Geschoss
 (Version des 2. Grades), Magie entdecken
@@ -41486,73 +40727,30 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
-**Zerfetzen:** Nahkampfangriffswurf: +17 auf Treffer,
-
-Reichweite 4,5 m. Treffer: 19 (2W8+10) Hiebschaden
-
-plus 9 (2W8) Feuerschaden.
-
-**Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
-rettungs wurf: SG 24; jede Kreatur in einem Kegel
-von 27 Metern. Misserfolg: 71 (13W10) Feuerschaden.
-
-Erfolg: Halber Schaden.
-
-**Schwächender Odem:** Stärkerettungswurf: SG 24;
-
-jede Kreatur in einem Kegel von 27 Metern, die derzeit
-nicht von diesem Odem betroffen ist. Misserfolg: Das
-
-| Bewegungsrate zurück und führt einen Zerfetzen- | Ziel ist bei W20-Prüfungen, die auf Stärke basieren, |
-| --- | --- |
-| Angriff aus. | im Nachteil, und es zieht 5 (1W10) von seinen Schadenswürfen ab. Es wiederholt den Rettungswurf |
+Bewegungsrate zurück und führt einen Zerfetzen-
+Angriff aus.
 
 **Lenkendes Licht:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Lenkendes Geschoss (Version
-
 des 2. Grades) zu wirken.
 
 **Verbannen:** Charismarettungswurf: SG 21; eine Kreatur
-
-am Ende jedes seiner Züge. Bei einem Erfolg endet
-der Effekt bei ihm. Nach einer Minute besteht es den
-
-Rettungswurf automatisch.
-
-**Zauberwirken:** Der Drache wirkt einen der folgenden
-
 im Abstand von bis zu 36 Metern, die der Drache
-
-Zauber mit Charisma als Attribut zum Zauberwirken,
-
 sehen kann. Misserfolg: 10 (3W6) Energieschaden, und
-
-ohne Materialkomponenten zu benötigen (Zauber-
-
 das Ziel ist kampfunfähig und gelangt auf eine harmlose
-
-rettungswurf-SG 24, +16 auf Treffer mit Zauberangriffen):
-
 Halbebene, wo es bis zum Beginn des nächsten Zugs
-
-| des Drachen verbleibt. Dann erscheint es in einem | Beliebig oft: Gestaltwandel (nur in Tier- oder |
-| --- | --- |
-| freien Bereich nach Wahl des Drachen im Abstand von | humanoider Gestalt; durch den Zauber werden |
-| bis zu 36 Metern vom Drachen. Erfolg oder Misserfolg: | keine temporären Trefferpunkte erhalten, und |
-| Der Drache kann diese Aktion erst nach Beginn seines | zum Aufrechterhalten des Zaubers sind weder |
-| nächsten Zugs erneut ausführen. | Konzentration noch temporäre Trefferpunkte erforderlich), Lenkendes Geschoss (Version des |
+des Drachen verbleibt. Dann erscheint es in einem
+freien Bereich nach Wahl des Drachen im Abstand von
+bis zu 36 Metern vom Drachen. Erfolg oder Misserfolg:
+Der Drache kann diese Aktion erst nach Beginn seines
+nächsten Zugs erneut ausführen.
 
 #### Uralter Golddrache
 
 Gigantischer Drache (metallisch), rechtschaffen gut
 
-| RK 22 | Initiative +16 (26) |
-| --- | --- |
-| TP 546 (28W20+252) |  |
-
+RK 22 Initiative +16 (26)
+TP 546 (28W20+252)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -41560,11 +40758,63 @@ Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 Stä 30 +10 +10 GeS 14 +2 +9 Kon 29 +9 +9
 Int 18 +4 +4 WeI 17 +3 +10 Cha 28 +9 +9
+Fertigkeiten Heimlichkeit +9, Motiv erkennen +10,
+Überzeugen +16, Wahrnehmung +17
+Immunitäten Feuer
+Sinne Blindsicht 18 m, Dunkelsicht 36 m;
+Passive Wahrnehmung 27
+Sprachen Drakonisch, Gemeinsprache
+HG 24 (EP 62.000 oder 75.000 im Hort; ÜB +7)
 
+###### Merkmale
+
+**Amphibisch:** Der Drache kann Luft und Wasser atmen.
+
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
+scheitert, kann er beschließen, ihn stattdessen zu
+bestehen.
+
+###### Aktionen
+
+**Mehrfachangriff:** Der Drache führt drei Zerfetzen-
+Angriffe aus. Er kann einen Angriff durch einen Einsatz
+von (A) Zauberwirken ersetzen, um den Zauber
+Lenkendes Geschoss (Version des 4. Grades) zu wirken,
+oder (B) Schwächender Odem ersetzen.
+
+**Zerfetzen:** Nahkampfangriffswurf: +17 auf Treffer,
+Reichweite 4,5 m. Treffer: 19 (2W8+10) Hiebschaden
+plus 9 (2W8) Feuerschaden.
+
+**Feuerodem (Aufladung 5–6):** Geschicklichkeits-
+rettungs wurf: SG 24; jede Kreatur in einem Kegel
+von 27 Metern. Misserfolg: 71 (13W10) Feuerschaden.
+Erfolg: Halber Schaden.
+
+**Schwächender Odem:** Stärkerettungswurf: SG 24;
+jede Kreatur in einem Kegel von 27 Metern, die derzeit
+nicht von diesem Odem betroffen ist. Misserfolg: Das
+Ziel ist bei W20-Prüfungen, die auf Stärke basieren,
+im Nachteil, und es zieht 5 (1W10) von seinen
+Schadenswürfen ab. Es wiederholt den Rettungswurf
+am Ende jedes seiner Züge. Bei einem Erfolg endet
+der Effekt bei ihm. Nach einer Minute besteht es den
+Rettungswurf automatisch.
+
+**Zauberwirken:** Der Drache wirkt einen der folgenden
+Zauber mit Charisma als Attribut zum Zauberwirken,
+ohne Materialkomponenten zu benötigen (Zauber-
+rettungswurf-SG 24, +16 auf Treffer mit Zauberangriffen):
+
+**Beliebig oft:** Gestaltwandel (nur in Tier- oder
+humanoider Gestalt; durch den Zauber werden
+keine temporären Trefferpunkte erhalten, und
+zum Aufrechterhalten des Zaubers sind weder
+Konzentration noch temporäre Trefferpunkte
+erforderlich), Lenkendes Geschoss (Version des
 4. Grades), Magie entdecken
 
 **Je 1-mal täglich:** Flammenschlag (Version des
-
 6. Grades), Wort des Rückrufs, Zone der Wahrheit
 
 ###### Legendäre Aktionen
@@ -41576,19 +40826,14 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Lenkendes Licht:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Lenkendes Geschoss (Version
-
 des 4. Grades) zu wirken.
 
 **Verbannen:** Charismarettungswurf: SG 24; eine Kreatur
-
 im Abstand von bis zu 36 Metern, die der Drache
 sehen kann. Misserfolg: 24 (7W6) Energieschaden, und
 das Ziel ist kampfunfähig und gelangt auf eine harmlose
@@ -41605,49 +40850,44 @@ nächsten Zugs erneut ausführen.
 
 Großes Konstrukt, gesinnungslos
 
-| RK 19 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 114 (12W10+48) Bewegungsrate 12 m |  |  |
+RK 19 Initiative +0 (10)
+TP 114 (12W10+48)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 20 +5 +5 GeS 11 +0 +0 Kon 18 +4 +4
 Int 2 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +7
-
 Immunitäten Erschöpft, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 17
-
 Sprachen −
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Aktionen
 
 **Zerfleischen:** Nahkampfangriffswurf: +8,
-
 Reichweite 1,5 m. Treffer: 18 (2W12+5) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens großer
 Größe ist und der Gorgone sich unmittelbar vor dem
 Treffer mindestens sechs Meter weit in gerader Linie
 auf das Ziel zubewegt hat, wird das Ziel umgestoßen
-
 und hat den Zustand Liegend.
 
 **Versteinernder Odem (Aufladung 5–6):** Konstitutions-
-
 rettungswurf: SG 15; jede Kreatur in einem Kegel von
 neun Metern. Erster Misserfolg: Das Ziel ist festgesetzt
 und wiederholt den Rettungswurf am Ende seines
 nächsten Zugs, sofern es auch dann noch festgesetzt
 ist. Bei einem Erfolg endet der Effekt bei ihm. Zweiter
 Misserfolg: Das Ziel ist nicht mehr festgesetzt, sondern
-
 versteinert.
 
 ###### Bonusaktionen
 
 **Zertrampeln:** Geschicklichkeitsrettungswurf: SG 16;
-
 eine Kreatur im Abstand von bis zu 1,5 Metern, die
 den Zustand Liegend hat. Misserfolg: 16 (2W10+5)
 Wuchtschaden. Erfolg: Halber Schaden.
@@ -41658,10 +40898,8 @@ Wuchtschaden. Erfolg: Halber Schaden.
 
 Mittelgroßer Schlick, gesinnungslos
 
-| RK 9 | Initiative −2 (13) |
-| --- | --- |
-| TP 22 (3W8+9) |  |
-
+RK 9 Initiative −2 (13)
+TP 22 (3W8+9)
 Bewegungsrate 3 m, Klettern 3 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -41671,24 +40909,20 @@ Stä 12 +1 +1 GeS 6 −2 −2 Kon 16 +3 +3
 Int 1 −5 −5 WeI 6 −2 −2 Cha 2 −4 −4
 
 Fertigkeiten Heimlichkeit +2
-
 Resistenzen Feuer, Kälte, Säure
 Immunitäten Bezaubert, Blind, Erschöpft, Festgesetzt,
 Gepackt, Liegend, Taub, Verängstigt
 Sinne Blindsicht 18 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Amorph:** Der Schlick kann sich durch enge Bereiche
-
 von nur 2,5 Zentimetern Durchmesser bewegen, ohne
 zusätzliche Bewegung aufzuwenden.
 
 **Korrosive Form:** Nichtmagische Geschosse werden
-
 zerstört, sobald sie den Schlick getroffen und Schaden
 bewirkt haben. Jede nichtmagische Waffe erleidet einen
 kumulativen Malus von −1 auf Angriffswürfe, sobald
@@ -41696,18 +40930,15 @@ sie dem Schlick Schaden zugefügt hat und in Kontakt
 mit ihm gekommen ist. Wenn der Malus −5 erreicht,
 wird die Waffe zerstört. Der Malus kann aufgehoben
 werden, indem der Zauber Ausbessern auf die Waffe
-
 gewirkt wird.
 
 Der Schlick kann sich in einer Runde durch fünf
 Zentimeter starkes nichtmagisches Holz oder Metall
-
 fressen.
 
 ###### Aktionen
 
 **Scheinfuß:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 10 (2W8+1) Säureschaden. Nichtmagische
 Rüstung, die vom Ziel getragen wird, erhält einen
 Malus von −1 auf die RK, die sie bietet. Die Rüstung
@@ -41721,39 +40952,30 @@ Ausbessern auf die Rüstung gewirkt wird.
 
 Große Monstrosität, gesinnungslos
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 59 (7W10+21) |  |
-
+RK 12 Initiative +2 (12)
+TP 59 (7W10+21)
 Bewegungsrate 9 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 18 +4 +4 GeS 15 +2 +2 Kon 16 +3 +3
-I 2 −4 −4 W 13 +1 +1 C 8 −1 −1
+Int 2 −4 −4 WeI 13 +1 +1 Cha 8 −1 −1
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +5 |
-
+Fertigkeiten Wahrnehmung +5
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Greif führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 8 (1W8+4) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens mittelgroßer Größe ist,
 wird es von beiden Vorderklauen des Greifs gepackt
-
 (Flucht-SG 14).
 
 ### Grick
@@ -41762,10 +40984,8 @@ wird es von beiden Vorderklauen des Greifs gepackt
 
 Mittelgroße Aberration, gesinnungslos
 
-| RK 14 | Initiative +2 (12) |
-| --- | --- |
-| TP 54 (12W8) |  |
-
+RK 14 Initiative +2 (12)
+TP 54 (12W8)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -41775,24 +40995,19 @@ Stä 14 +2 +2 GeS 14 +2 +2 Kon 11 +0 +0
 Int 3 −4 −4 WeI 14 +2 +2 Cha 5 −3 −3
 
 Fertigkeiten Heimlichkeit +4
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Grick führt einen Schnabelangriff
-
 und einen Tentakelangriff aus.
 
 **Schnabel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 9 (2W6+2) Stichschaden.
 
 **Tentakel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (1W10+2) Hiebschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 von allen vier Tentakeln gepackt (Flucht-SG 12).
@@ -41803,34 +41018,25 @@ von allen vier Tentakeln gepackt (Flucht-SG 12).
 
 Mittelgroße Aberration, neutral böse
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 11 (2W8+2) |  |
-
+RK 11 Initiative +1 (11)
+TP 11 (2W8+2)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 16 +3 +3 GeS 12 +1 +1 Kon 12 +1 +1
-I 9 −1 −1 W 8 −1 −1 C 6 −2 −2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 9 −1 −1 WeI 8 −1 −1 Cha 6 −2 −2
 
 Fertigkeiten Athletik +5, Heimlichkeit +5,
-
 Wahrnehmung +3
-
 Sinne Blindsicht 9 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Knochenkeule:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 6 (1W6+3) Wuchtschaden
 plus 2 (1W4) psychischer Schaden.
 
@@ -41840,55 +41046,50 @@ plus 2 (1W4) psychischer Schaden.
 
 Mittelgroßes Feenwesen (Goblinoide), chaotisch böse
 
-| RK 14 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 33 (6W8+6) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +2 (12)
+TP 33 (6W8+6)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 15 +2 +2 GeS 14 +2 +2 Kon 13 +1 +1
-I 8 −1 −1 W 11 +0 +0 C 9 −1 −1
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 8 −1 −1 WeI 11 +0 +0 Cha 9 −1 −1
 
 Fertigkeiten Heimlichkeit +6, Überlebenskunst +2
 Ausrüstung Fellrüstung, Leichte Hämmer (3)
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Gemeinsprache, Goblinisch
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Entführen:** Der Grottenschrat muss keine zusätzliche
-
 Bewegung verbrauchen, um eine Kreatur zu bewegen,
-
 die er gepackt hält.
 
 ###### Aktionen
 
 **Leichter Hammer:** Nah- oder Fernkampfangriffswurf:
-
 +4 (im Vorteil, wenn das Ziel vom Grottenschrat
 gepackt wurde), Reichweite 3 m oder Reichweite
 6/18 m. Treffer: 9 (3W4+2) Wuchtschaden.
 
 **Packen:** Nahkampfangriffswurf: +4, Reichweite 3 m.
-
 Treffer: 9 (2W6+2) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
-
 gepackt (Flucht-SG 12).
 
 #### Grottenschratpirscher
 
 Mittelgroßes Feenwesen (Goblinoide), chaotisch böse
 
-| RK 15 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 65 (10W8+20) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +2 (12)
+TP 65 (10W8+20)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 14 +2 +2 Kon 14 +2 +4
 Int 11 +0 +0 WeI 12 +1 +3 Cha 11 +0 +0
@@ -41897,42 +41098,33 @@ Fertigkeiten Heimlichkeit +6, Überlebenskunst +3
 Ausrüstung Kettenhemd, Morgenstern, Wurfspeere (6)
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
 Sprachen Gemeinsprache, Goblinisch
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Entführen:** Der Grottenschrat muss keine zusätzliche
-
 Bewegung verbrauchen, um eine Kreatur zu bewegen,
-
 die er gepackt hält.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Grottenschrat führt zwei
-
 Morgenstern- oder Wurfspeer-Angriffe aus.
 
 **Morgenstern:** Nahkampfangriffswurf: +5 (im Vorteil,
-
 wenn das Ziel vom Grottenschrat gepackt wurde),
 Reichweite 3 m. Treffer: 12 (2W8+3) Stichschaden.
 
 **Wurfspeer:** Nah- oder Fernkampfangriffswurf: +5,
-
 Reichweite 3 m oder Reichweite 9/36 m. Treffer:
-
 13 (3W6+3) Stichschaden.
 
 ###### Bonusaktionen
 
 **Schnelles Packen:** Geschicklichkeitsrettungswurf: SG 13;
-
 eine Kreatur von höchstens mittelgroßer Größe im
 Abstand von bis zu drei Metern vom Grottenschrat,
 die er sehen kann. Misserfolg: Das Ziel wird gepackt
-
 (Flucht-SG 13).
 
 ### Gruftschrecken
@@ -41941,61 +41133,51 @@ die er sehen kann. Misserfolg: Das Ziel wird gepackt
 
 Mittelgroßer Untoter, neutral böse
 
-| RK 14 | Initiative +4 (14) |  |
-| --- | --- | --- |
-| TP 82 (11W8+33) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +4 (14)
+TP 82 (11W8+33)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 15 +2 +2 GeS 14 +2 +2 Kon 16 +3 +3
-I 10 +0 +0 W 13 +1 +1 C 15 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 10 +0 +0 WeI 13 +1 +1 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
-
 Resistenzen Nekrotisch
-
 Immunitäten Gift; Erschöpft, Vergiftet
 Ausrüstung Beschlagene Lederrüstung
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Empfindlich gegenüber Sonnenlicht:** Im Sonnenlicht ist
-
 der Gruftschrecken bei Angriffs- und Attributswürfen
-
 im Nachteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Gruftschrecken führt zwei
-
 Angriffe mit Nekrotisches Schwert oder Nekrotischer
 Bogen in beliebiger Kombination aus. Er kann einen
 Angriff durch einen Einsatz von Lebensentzug ersetzen.
 
 **Nekrotisches Schwert:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 6 (1W8+2) Hiebschaden plus
-
 4 (1W8) nekrotischer Schaden.
 
 **Nekrotischer Bogen:** Fernkampfangriffswurf: +4,
-
 Reichweite 45/180 m. Treffer: 6 (1W8+2) Stichschaden
 plus 4 (1W8) nekrotischer Schaden.
 
 **Lebensentzug:** Konstitutionsrettungswurf: SG 13;
-
 eine Kreatur im Abstand von bis zu 1,5 Metern.
 Misserfolg: 6 (1W8+2) nekrotischer Schaden, und das
 Trefferpunktemaximum des Ziels wird um eine Anzahl
 in Höhe des erlittenen Schadens verringert.
+
 Humanoide, die durch diesen Angriff getötet werden,
 erheben sich 24 Stunden später als Zombies unter
 Kontrolle des Gruftschrecken, sofern sie nicht zuvor
@@ -42009,43 +41191,38 @@ zugleich unter seiner Kontrolle haben.
 
 Mittelgroßer Untoter, chaotisch böse
 
-| RK 13 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 36 (8W8) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +3 (13)
+TP 36 (8W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 17 +3 +3 Kon 10 +0 +0
 Int 11 +0 +0 WeI 10 +0 +2 Cha 8 −1 −1
 
 Resistenzen Nekrotisch
-
 Immunitäten Gift; Bezaubert, Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Gemeinsprache
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Gestank:** Konstitutionsrettungswurf: SG 10; jede Kreatur,
-
 die ihren Zug in einer Ausströmung von 1,5 Metern
 beginnt, die vom Grul ausgeht. Misserfolg: Das Ziel
 ist bis zum Beginn seines nächsten Zugs vergiftet.
 Erfolg: Das Ziel ist 24 Stunden lang gegen den Gestank
-
 dieses Gruls immun.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Stichschaden plus 9 (2W8)
-
 nekrotischer Schaden.
 
 **Klauen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Hiebschaden. Wenn das Ziel kein
 Untoter ist, erleidet es den folgenden Effekt: Konstitutions-
 rettungswurf: SG 10. Misserfolg: Das Ziel ist bis zum
@@ -42057,28 +41234,19 @@ Ende seines nächsten Zugs gelähmt.
 
 Mittelgroßer Drache (chromatisch), rechtschaffen böse
 
-| RK 17 | Initiative +3 (13) |
-| --- | --- |
-| TP 38 (7W8+7) |  |
-
+RK 17 Initiative +3 (13)
+TP 38 (7W8+7)
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 15 +2 +2 G 12 +1 +3 K 13 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 15 +2 +2 GeS 12 +1 +3 Kon 13 +1 +1
 Int 14 +2 +2 WeI 11 +0 +2 Cha 13 +1 +1
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +4
-
 Immunitäten Gift; Vergiftet
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 2 (EP 450; ÜB +2)
@@ -42090,17 +41258,13 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (1W10+2) Hiebschaden plus 3 (1W6)
-
 Giftschaden.
 
 **Giftodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 11; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 21 (6W6) Giftschaden. Erfolg: Halber Schaden.
 
@@ -42108,33 +41272,22 @@ Misserfolg: 21 (6W6) Giftschaden. Erfolg: Halber Schaden.
 
 Großer Drache (chromatisch), rechtschaffen böse
 
-| RK 18 | Initiative +4 (14) |
-| --- | --- |
-| TP 136 (16W10+48) |  |
-
+RK 18 Initiative +4 (14)
+TP 136 (16W10+48)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 19 +4 +4 G 12 +1 +4 K 17 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 19 +4 +4 GeS 12 +1 +4 Kon 17 +3 +3
 Int 16 +3 +3 WeI 13 +1 +4 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +4, Täuschen +5,
-
 Wahrnehmung +7
 Immunitäten Gift; Vergiftet
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 17
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
@@ -42144,50 +41297,36 @@ HG 8 (EP 3.900; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Hiebschaden plus 7 (2W6)
-
 Giftschaden.
 
 **Giftodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 14; jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: 42 (12W6) Giftschaden. Erfolg: Halber
-
 Schaden.
 
 #### Ausgewachsener grüner Drache
 
 Riesiger Drache (chromatisch), rechtschaffen böse
 
-| RK 19 | Initiative +11 (21) |
-| --- | --- |
-| TP 207 (18W12+90) |  |
-
+RK 19 Initiative +11 (21)
+TP 207 (18W12+90)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 23 +6 +6 GeS 12 +1 +6 Kon 21 +5 +5
-I 18 +4 +4 W 15 +2 +7 C 18 +4 +4
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 18 +4 +4 WeI 15 +2 +7 Cha 18 +4 +4
 
 Fertigkeiten Heimlichkeit +6, Täuschen +9,
-
 Überzeugen +9, Wahrnehmung +12
 Immunitäten Gift; Vergiftet
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 22
-
 Sprachen Drakonisch, Gemeinsprache
 HG 15 (EP 13.000 oder 15.000 im Hort; ÜB +5)
 
@@ -42195,44 +41334,32 @@ HG 15 (EP 13.000 oder 15.000 im Hort; ÜB +5)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen
 Einsatz von Zauberwirken ersetzen, um den Zauber
 Gedankendorn (Version des 3. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +11, Reichweite 3 m.
-
 Treffer: 15 (2W8+6) Hiebschaden plus 7 (2W6)
-
 Giftschaden.
 
 **Giftodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 18; jede Kreatur in einem Kegel von 18 Metern.
 Misserfolg: 56 (16W6) Giftschaden. Erfolg: Halber
-
 Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 17):
 
 **Beliebig oft:** Gedankendorn (Version des 3. Grades),
-
 Magie entdecken
 
 **Je 1-mal täglich:** Geas
@@ -42246,19 +41373,14 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Gedankeninvasion:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Gedankendorn (Version des
-
 3. Grades) zu wirken.
 
 **Vergiftendes Miasma:** Konstitutionsrettungswurf: SG 17;
-
 jede Kreatur in einer Kugel mit einem Radius von
 sechs Metern um einen Punkt im Abstand von bis zu
 27 Metern vom Drachen, den er sehen kann. Misserfolg:
@@ -42271,10 +41393,8 @@ erst nach Beginn seines nächsten Zugs erneut ausführen.
 
 Gigantischer Drache (chromatisch), rechtschaffen böse
 
-| RK 21 | Initiative +15 (25) |
-| --- | --- |
-| TP 402 (23W20+161) |  |
-
+RK 21 Initiative +15 (25)
+TP 402 (23W20+161)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -42285,13 +41405,9 @@ Int 20 +5 +5 WeI 17 +3 +10 Cha 22 +6 +6
 
 Fertigkeiten Heimlichkeit +8, Täuschen +13,
 Überzeugen +13, Wahrnehmung +17
-
 Immunitäten Gift; Vergiftet
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 27
-
 Sprachen Drakonisch, Gemeinsprache
 HG 22 (EP 41.000 oder 50.000 im Hort; ÜB +7)
 
@@ -42299,44 +41415,32 @@ HG 22 (EP 41.000 oder 50.000 im Hort; ÜB +7)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen
 Einsatz von Zauberwirken ersetzen, um den Zauber
 Gedankendorn (Version des 5. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +15, Reichweite 4,5 m.
-
 Treffer: 17 (2W8+8) Hiebschaden plus 10 (3W6)
-
 Giftschaden.
 
 **Giftodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 22; jede Kreatur in einem Kegel von 27 Metern.
 Misserfolg: 77 (22W6) Giftschaden. Erfolg: Halber
-
 Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 21):
 
 **Beliebig oft:** Gedankendorn (Version des 5. Grades),
-
 Magie entdecken
 
 **Je 1-mal täglich:** Erinnerung verändern, Geas
@@ -42350,19 +41454,14 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Gedankeninvasion:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Gedankendorn (Version des
-
 5. Grades) zu wirken.
 
 **Vergiftendes Miasma:** Konstitutionsrettungswurf: SG 21;
-
 jede Kreatur in einer Kugel mit einem Radius von
 neun Metern um einen Punkt im Abstand von bis
 zu 27 Metern vom Drachen, den er sehen kann.
@@ -42370,7 +41469,6 @@ Misserfolg: 17 (5W6) Giftschaden, und das Ziel erhält
 bis zum Ende seines nächsten Zugs einen Malus von −2
 auf seine RK. Erfolg oder Misserfolg: Der Drache kann
 diese Aktion erst nach Beginn seines nächsten Zugs
-
 erneut ausführen.
 
 ### Grüne Vettel
@@ -42379,29 +41477,20 @@ erneut ausführen.
 
 Mittelgroßes Feenwesen, neutral böse
 
-| RK 17 | Initiative +1 (11) |
-| --- | --- |
-| TP 82 (11W8+33) |  |
-
+RK 17 Initiative +1 (11)
+TP 82 (11W8+33)
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 18 +4 +4 G 12 +1 +1 K 16 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 18 +4 +4 GeS 12 +1 +1 Kon 16 +3 +3
 Int 13 +1 +1 WeI 14 +2 +2 Cha 14 +2 +2
 
 Fertigkeiten Arkane Kunde +5, Heimlichkeit +3,
-
 Täuschen +4, Wahrnehmung +4
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Elfisch, Gemeinsprache, Sylvanisch
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
@@ -42409,15 +41498,12 @@ HG 3 (EP 700; ÜB +2)
 **Amphibisch:** Die Vettel kann Luft und Wasser atmen.
 
 **Stimmen nachahmen:** Die Vettel kann Tierlaute und
-
 menschliche Stimmen nachahmen. Eine Kreatur, die
 diese Laute hört, erkennt sie nur dann als Imitation,
 wenn sie einen SG-14-Weisheitswurf (Motiv erkennen)
-
 besteht.
 
 **Zirkelmagie:** Wenn die Vettel sich im Abstand
-
 von bis zu neun Metern von mindestens zwei
 Vettel-Verbündeten befindet, kann sie einen der
 folgenden Zauber mit dem normalen Zeitaufwand
@@ -42432,23 +41518,18 @@ verwenden kann, um den Zauber zu wirken.
 ###### Aktionen
 
 **Mehrfachangriff:** Die Vettel führt zwei Klauenangriffe
-
 aus.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 8 (1W8+4) Hiebschaden plus 3 (1W6)
-
 Giftschaden.
 
 **Zauberwirken:** Die Vettel wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 12, +4 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Einfache Illusion, Selbstverkleidung
-
 (Wirkungsdauer: 24 Stunden), Strahl der Übelkeit
 (Version des 3. Grades), Tanzende Lichter,
 Unsichtbarkeit (nur auf sich selbst; die Vettel
@@ -42458,32 +41539,30 @@ hinterlässt keine Spuren, wenn sie unsichtbar ist)
 
 #### Halbdrache
 
-| Mittelgroßer Drache, neutral |  |  |
-| --- | --- | --- |
-| RK 18 TP 105 (14W8+42) Bewegungsrate 12 m | Initiative +5 (15) |  |
+Mittelgroßer Drache, neutral
+
+RK 18 Initiative +5 (15)
+TP 105 (14W8+42)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +4 GeS 14 +2 +5 Kon 16 +3 +3
 Int 10 +0 +0 WeI 15 +2 +5 Cha 14 +2 +2
 
 Fertigkeiten Athletik +7, Heimlichkeit +5,
-
 Wahrnehmung +5
-
 Resistenzen Schaden der Art, die für das Merkmal
 Drakonischer Ursprung (siehe unten) ausgewählt wurde.
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 15
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Drakonischer Ursprung:** Der Halbdrache ist mit einer
-
 Drachenart verwandt, die mit einer der folgenden
 Schadensarten (nach Wahl des SL) assoziiert ist: Blitz,
 Feuer, Gift, Kälte oder Säure. Diese Entscheidung
@@ -42492,28 +41571,22 @@ beeinflusst andere Aspekte des Wertekastens.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Halbdrache führt zwei
-
 Klauenangriffe aus.
 
 **Klauen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 6 (1W4+4) Hiebschaden plus 7 (2W6) Schaden
 der Art, die für das Merkmal Drakonischer Ursprung
-
 ausgewählt wurde.
 
 **Drachenodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 14; jede Kreatur in einem Kegel von
 neun Metern. Misserfolg: 28 (8W6) Schaden der Art,
 die für das Merkmal Drakonischer Ursprung ausgewählt
-
 wurde. Erfolg: Halber Schaden.
 
 ###### Bonusaktionen
 
 **Sprung:** Der Halbdrache springt bis zu neun Meter weit
-
 und verbraucht dabei nur drei Meter Bewegung.
 
 ### Harpyie
@@ -42522,20 +41595,14 @@ und verbraucht dabei nur drei Meter Bewegung.
 
 Mittelgroße Monstrosität, chaotisch böse
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 38 (7W8+7) |  |
-
+RK 11 Initiative +1 (11)
+TP 38 (7W8+7)
 Bewegungsrate 6 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 12 +1 +1 G 13 +1 +1 K 12 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 12 +1 +1 GeS 13 +1 +1 Kon 12 +1 +1
 Int 7 −2 −2 WeI 10 +0 +0 Cha 13 +1 +1
 
 Sinne Passive Wahrnehmung 10
@@ -42545,11 +41612,9 @@ HG 1 (EP 200; ÜB +2)
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 6 (2W4+1) Hiebschaden.
 
 **Verlockender Gesang:** Die Harpyie singt eine magische
-
 Melodie, die erhalten bleibt, bis die Konzentration der
 Harpyie darauf endet. Weisheitsrettungswurf: SG 11;
 alle Humanoiden und Riesen in einer Ausströmung
@@ -42576,62 +41641,50 @@ den Verlockenden Gesang dieser Harpyie immun.
 
 Großer Unhold (Dämon), chaotisch böse
 
-| RK 18 | Initiative +6 (16) |  |
-| --- | --- | --- |
-| TP 157 (15W10+75) Bewegungsrate 9 m |  |  |
+RK 18 Initiative +6 (16)
+TP 157 (15W10+75)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +7 GeS 17 +3 +3 Kon 20 +5 +8
-I 5 −3 −3 W 12 +1 +4 C 13 +1 +1
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 5 −3 −3 WeI 12 +1 +4 Cha 13 +1 +1
 
 Resistenzen Blitz, Feuer, Kälte
-
 Immunitäten Gift; Vergiftet
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 11
 Sprachen Abyssisch; Telepathie auf 36 m
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
 
 **Dämonische Genesung:** Wenn der Hezrou außerhalb
-
 des Abyss stirbt, löst sein Körper sich zu einer
 widerlichen Flüssigkeit auf. Der Hezrou erhält sofort
 einen neuen Körper, der mit allen Trefferpunkten
-
 irgendwo im Abyss aufersteht.
 
 **Gestank:** Konstitutionsrettungswurf: SG 16; jede Kreatur,
-
 die ihren Zug in einer Ausströmung von drei Metern
 beginnt, die vom Hezrou ausgeht. Misserfolg: Das Ziel
 ist bis zum Beginn seines nächsten Zugs vergiftet.
 
 **Magieresistenz:** Der Hezrou ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Hezrou führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 6 (1W4+4) Hiebschaden plus 9 (2W8)
-
 Giftschaden.
 
 ###### Bonusaktionen
 
 **Sprung:** Der Hezrou springt bis zu neun Meter weit
-
 und verbraucht dabei nur drei Meter Bewegung.
 
 ### Hobgoblins
@@ -42640,10 +41693,12 @@ und verbraucht dabei nur drei Meter Bewegung.
 
 Mittelgroßes Feenwesen (Goblinoide), rechtschaffen böse
 
-| RK 18 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 9 m |  |  |
+RK 18 Initiative +3 (13)
+TP 11 (2W8+2)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 12 +1 +1 Kon 12 +1 +1
 Int 10 +0 +0 WeI 10 +0 +0 Cha 9 −1 −1
@@ -42651,39 +41706,35 @@ Int 10 +0 +0 WeI 10 +0 +0 Cha 9 −1 −1
 Ausrüstung Langbogen, Langschwert, Plattenpanzer, Schild
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Gemeinsprache, Goblinisch
-
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Hobgoblin ist beim Angriffswurf
-
 gegen eine Kreatur im Vorteil, wenn sich mindestens
 einer seiner Verbündeten, der nicht kampfunfähig ist,
 im Abstand von bis zu 1,5 Metern von der Kreatur
-
 befindet.
 
 ###### Aktionen
 
 **Langschwert:** Nahkampfangriffswurf: +3,
-
 Reichweite 1,5 m. Treffer: 12 (2W10+1) Hiebschaden.
 
 **Langbogen:** Fernkampfangriffswurf: +3,
-
 Reichweite 45/180 m. Treffer: 5 (1W8+1) Stichschaden
-
 plus 7 (3W4) Giftschaden.
 
 #### Hobgoblin-Hauptmann
 
 Mittelgroßes Feenwesen (Goblinoide), rechtschaffen böse
 
-| RK 17 | Initiative +4 (14) |  |
-| --- | --- | --- |
-| TP 58 (9W8+18) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +4 (14)
+TP 58 (9W8+18)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 15 +2 +2 GeS 14 +2 +2 Kon 14 +2 +2
 Int 12 +1 +1 WeI 10 +0 +0 Cha 13 +1 +1
@@ -42691,37 +41742,28 @@ Int 12 +1 +1 WeI 10 +0 +0 Cha 13 +1 +1
 Ausrüstung Langbogen, Plattenpanzer, Zweihandschwert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Gemeinsprache, Goblinisch
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Aura der Autorität:** In einer Ausströmung von
-
 drei Metern, die vom Hobgoblin ausgeht, sind der
 Hobgoblin und seine Verbündeten bei Angriffswürfen
 und Rettungswürfen im Vorteil, solange der Hobgoblin
-
 nicht kampfunfähig ist.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Hobgoblin führt zwei Angriffe
-
 mit Zweihandschwert oder Langbogen in beliebiger
-
 Kombination aus.
 
 **Zweihandschwert:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 9 (2W6+2) Hiebschaden
-
 plus 3 (1W6) Giftschaden.
 
 **Langbogen:** Fernkampfangriffswurf: +4,
-
 Reichweite 45/180 m. Treffer: 6 (1W8+2) Stichschaden
-
 plus 5 (2W4) Giftschaden.
 
 ### Höllenhund
@@ -42730,28 +41772,25 @@ plus 5 (2W4) Giftschaden.
 
 Mittelgroßer Unhold, rechtschaffen böse
 
-| RK 15 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 58 (9W8+18) Bewegungsrate 15 m |  |  |
+RK 15 Initiative +1 (11)
+TP 58 (9W8+18)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 12 +1 +1 Kon 14 +2 +2
-I 6 −2 −2 W 13 +1 +1 C 6 −2 −2
+Int 6 −2 −2 WeI 13 +1 +1 Cha 6 −2 −2
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +5 |
-| Immunitäten Feuer |
-
+Fertigkeiten Wahrnehmung +5
+Immunitäten Feuer
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
 Sprachen Versteht Infernalisch, kann jedoch nicht sprechen
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Hund ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -42761,11 +41800,9 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 **Mehrfachangriff:** Der Hund führt zwei Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m. Treffer:
-
 7 (1W8+3) Stichschaden plus 3 (1W6) Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits rettungs-
-
 wurf: SG 12; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 17 (5W6) Feuerschaden. Erfolg: Halber Schaden.
 
@@ -42775,10 +41812,8 @@ Misserfolg: 17 (5W6) Feuerschaden. Erfolg: Halber Schaden.
 
 Großer Unhold (Teufel), rechtschaffen böse
 
-| RK 21 | Initiative +14 (24) |
-| --- | --- |
-| TP 337 (27W10+189) |  |
-
+RK 21 Initiative +14 (24)
+TP 337 (27W10+189)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -42788,19 +41823,15 @@ Stä 26 +8 +8 GeS 14 +2 +8 Kon 24 +7 +7
 Int 22 +6 +6 WeI 18 +4 +10 Cha 24 +7 +7
 
 Fertigkeiten Überzeugen +19, Wahrnehmung +10
-
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Vergiftet
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 20
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 20 (EP 25.000; ÜB +6)
 
 ###### Merkmale
 
 **Aura der Furcht:** Vom Höllenschlundteufel geht eine
-
 Aura in einer Ausströmung von sechs Metern aus,
 solange er nicht kampfunfähig ist. Weisheitsrettungswurf:
 SG 21; jeder Gegner, der seinen Zug in der Aura beginnt.
@@ -42809,32 +41840,26 @@ Zugs verängstigt. Erfolg: Das Ziel ist 24 Stunden lang
 gegen die Aura dieses Höllenschlundteufels immun.
 
 **Diabolische Genesung:** Wenn der Höllenschlundteufel
-
 außerhalb der Neun Höllen stirbt, löst sein Körper sich
 in Schwefeldampf auf. Der Höllenschlundteufel erhält
 sofort einen neuen Körper, der mit allen Trefferpunkten
 irgendwo in den Neun Höllen aufersteht.
 
 **Legendäre Resistenz (4-mal täglich):** Wenn der
-
 Höllenschlundteufel bei einem Rettungswurf scheitert,
 kann er beschließen, ihn stattdessen zu bestehen.
 
 **Magieresistenz:** Der Höllenschlundteufel ist bei
-
 Rettungswürfen gegen Zauber und andere magische
-
 Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Höllenschlundteufel führt einen
-
 Bissangriff, einen Feuriger-Streitkolben-Angriff und
 zwei Teuflische-Klauen-Angriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +14, Reichweite 3 m.
-
 Treffer: 18 (3W6+8) Stichschaden. Wenn das Ziel
 eine Kreatur ist, muss es den folgenden Rettungswurf
 ausführen: Konstitutionsrettungswurf: SG 21. Misserfolg:
@@ -42846,17 +41871,13 @@ einem Erfolg endet der Effekt bei ihm. Nach einer
 Minute besteht sie den Rettungswurf automatisch.
 
 **Feuriger Streitkolben:** Nahkampfangriffswurf: +14,
-
 Reichweite 3 m. Treffer: 22 (4W6+8) Energieschaden
-
 plus 21 (6W6) Feuerschaden.
 
 **Teuflische Klauen:** Nahkampfangriffswurf: +14, Reich-
-
 weite 3 m. Treffer: 26 (4W8+8) nekrotischer Schaden.
 
 **Höllenfeuer-Zauberwirken (Aufladung 4–6):**
-
 Der Höllenschlundteufel wirkt zweimal den Zauber
 Feuerball (Version des 5. Grades) mit Charisma als
 Attribut zum Zauberwirken, ohne Material komponenten
@@ -42868,10 +41889,10 @@ des 7. Grades) oder Feuerwand ersetzen.
 
 #### Homunkulus
 
-| Winziges Konstrukt, neutral |  |
-| --- | --- |
-| RK 13 TP 4 (1W4+2) | Initiative +2 (12) |
+Winziges Konstrukt, neutral
 
+RK 13 Initiative +2 (12)
+TP 4 (1W4+2)
 Bewegungsrate 6 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -42884,20 +41905,17 @@ Immunitäten Gift; Bezaubert, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Versteht Gemeinsprache und eine weitere
 Sprache, kann jedoch nicht sprechen
-
 HG 0 (EP 10; ÜB +2)
 
 ###### Merkmale
 
 **Telepathische Bindung:** Wenn sich der Homunkulus auf
-
 derselben Existenzebene wie sein Meister befindet, können
 die beiden telepathisch miteinander kommunizieren.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden, und das Ziel erleidet den
 folgenden Effekt: Konstitutionsrettungswurf: SG 12.
 Misserfolg: Das Ziel ist bis zum Ende des nächsten Zugs
@@ -42912,10 +41930,8 @@ endet frühzeitig, wenn das Ziel Schaden erleidet.
 
 Großer Unhold (Teufel), rechtschaffen böse
 
-| RK 18 | Initiative +7 (17) |
-| --- | --- |
-| TP 199 (19W10+95) |  |
-
+RK 18 Initiative +7 (17)
+TP 199 (19W10+95)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -42925,50 +41941,40 @@ Stä 22 +6 +10 GeS 17 +3 +7 Kon 21 +5 +5
 Int 12 +1 +1 WeI 16 +3 +7 Cha 18 +4 +8
 
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Vergiftet
 Sinne Dunkelsicht 45 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 13
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 11 (EP 7.200; ÜB +4)
 
 ###### Merkmale
 
 **Diabolische Genesung:** Wenn der Teufel außerhalb der
-
 Neun Höllen stirbt, löst sein Körper sich in Schwefeldampf
 auf. Der Teufel erhält sofort einen neuen Körper, der
 mit allen Trefferpunkten irgendwo in den Neun Höllen
-
 aufersteht.
 
 **Magieresistenz:** Der Teufel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Teufel führt drei Angriffe mit
-
 Sengende Forke oder Flamme schleudern in beliebiger
 Kombination aus. Er kann einen Angriff durch einen
 Einsatz von Infernalischer Schwanz ersetzen.
 
 **Sengende Forke:** Nahkampfangriffswurf: +10,
-
 Reichweite 3 m. Treffer: 15 (2W8+6) Stichschaden
-
 plus 9 (2W8) Feuerschaden.
 
 **Flamme schleudern:** Fernkampfangriffswurf: +8,
-
 Reichweite 45 m. Treffer: 26 (5W8+4) Feuerschaden.
 Wenn das Ziel ein brennbarer Gegenstand ist, der nicht
 getragen oder gehalten wird, fängt es Feuer.
 
 **Infernalischer Schwanz:** Geschicklichkeitsrettungswurf:
-
 SG 17; eine Kreatur im Abstand von bis zu drei Metern
 vom Teufel, die er sehen kann. Misserfolg: 10 (1W8+6)
 nekrotischer Schaden, und das Ziel erhält eine
@@ -42986,10 +41992,14 @@ einen SG-17-Weisheitswurf (Heilkunde) besteht).
 
 #### Hügelriese
 
-| Riesiger Riese, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 13 TP 105 (10W12+40) Bewegungsrate 12 m | Initiative +2 (12) |  |
+Riesiger Riese, chaotisch böse
+
+RK 13 Initiative +2 (12)
+TP 105 (10W12+40)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 21 +5 +5 GeS 8 −1 −1 Kon 19 +4 +4
 Int 5 −3 −3 WeI 9 −1 −1 Cha 6 −2 −2
@@ -43002,19 +42012,15 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riese führt zwei Angriffe mit
-
 Baumknüppel oder Müllwurf in beliebiger Kombination
-
 aus.
 
 **Baumknüppel:** Nahkampfangriffswurf: +8, Reich-
-
 weite 3 m. Treffer: 18 (3W8+5) Wuchtschaden. Wenn
 das Ziel eine Kreatur von höchstens großer Größe ist,
 wird es umgestoßen und hat den Zustand Liegend.
 
 **Müllwurf:** Fernkampfangriffswurf: +8, Reichweite
-
 18/72 m. Treffer: 16 (2W10+5) Wuchtschaden, und das
 Ziel ist bis zum Ende seines nächsten Zugs vergiftet.
 
@@ -43024,39 +42030,29 @@ Ziel ist bis zum Ende seines nächsten Zugs vergiftet.
 
 Riesige Monstrosität, gesinnungslos
 
-| RK 15 | Initiative +4 (14) |
-| --- | --- |
-| TP 184 (16W12+80) |  |
-
+RK 15 Initiative +4 (14)
+TP 184 (16W12+80)
 Bewegungsrate 12 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 20 +5 +5 GeS 12 +1 +1 Kon 20 +5 +5
-I 2 −4 −4 W 10 +0 +0 C 7 −2 −2
+Int 2 −4 −4 WeI 10 +0 +0 Cha 7 −2 −2
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +6 |
-
+Fertigkeiten Wahrnehmung +6
 Immunitäten Betäubt, Bewusstlos, Bezaubert, Blind, Taub,
-
 Verängstigt
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 16
-
 Sprachen −
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
 
 **Atem anhalten:** Die Hydra kann eine Stunde lang den
-
 Atem anhalten.
 
 **Mehrere Köpfe:** Die Hydra hat fünf Köpfe. Wann immer
-
 die Hydra mindestens 25 Schaden in einem einzigen
 Zug erleidet, stirbt einer ihrer Köpfe. Sind alle Köpfe tot,
 so stirbt die Hydra. Bis dahin gilt: Am Ende jedes ihrer
@@ -43067,18 +42063,15 @@ hat. Die Hydra erhält zwölf Trefferpunkte zurück, wann
 immer ihr ein neuer Kopf wächst.
 
 **Reaktive Köpfe:** Für jeden Kopf über einen hinaus
-
 bekommt die Hydra eine zusätzliche Reaktion, die sie
 nur zu Gelegenheitsangriffen einsetzen kann.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Hydra führt so viele Bissangriffe
-
 aus, wie sie Köpfe hat.
 
 **Biss:** Nahkampfangriffswurf: +8, Reichweite 3 m.
-
 Treffer: 10 (1W10+5) Stichschaden.
 
 ### Ifrit
@@ -43087,10 +42080,8 @@ Treffer: 10 (1W10+5) Stichschaden.
 
 Großer Elementar (Dschinn), neutral
 
-| RK 17 | Initiative +1 (11) |
-| --- | --- |
-| TP 212 (17W10+119) |  |
-
+RK 17 Initiative +1 (11)
+TP 212 (17W10+119)
 Bewegungsrate 12 m, Fliegen 18 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -43100,27 +42091,22 @@ Stä 22 +6 +6 GeS 12 +1 +1 Kon 24 +7 +7
 Int 16 +3 +3 WeI 15 +2 +6 Cha 19 +4 +8
 
 Immunitäten Feuer
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 12
-
 Sprachen Urtümlich (Ignal)
 HG 11 (EP 7.200; ÜB +4)
 
 ###### Merkmale
 
 **Elementare Genesung:** Wenn der Ifrit außerhalb der
-
 Elementarebene des Feuers stirbt, zerfällt sein Körper
 zu Asche. Der Ifrit erhält nach 1W4 Tagen einen neuen
 Körper, der mit allen Trefferpunkten irgendwo auf der
 Elementarebene des Feuers aufersteht.
 
 **Magieresistenz:** Der Ifrit ist bei Rettungswürfen gegen
-
 Zauber und andere magische Effekte im Vorteil.
 
 **Wünsche:** Der Ifrit kennt mit 30-prozentiger
-
 Wahrscheinlichkeit den Zauber Wunsch. Wenn er ihn
 kennt, kann er ihn nur für eine Kreatur wirken, die
 kein Dschinn ist und die einen Wunsch auf eine Weise
@@ -43132,34 +42118,25 @@ gewirkt hat, kann er dies erst nach 365 Tagen erneut tun.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Ifrit führt drei Angriffe mit
-
 Heiße Klinge oder Flamme schleudern in beliebiger
-
 Kombination aus.
 
 **Heiße Klinge:** Nahkampfangriffswurf: +10,
-
 Reichweite 1,5 m. Treffer: 13 (2W6+6) Hiebschaden
-
 plus 13 (2W12) Feuerschaden.
 
 **Flamme schleudern:** Fernkampfangriffswurf: +8,
-
 Reichweite 36 m. Treffer: 24 (7W6) Feuerschaden.
 
 **Zauberwirken:** Der Ifrit wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 16):
 
 **Beliebig oft:** Elementalismus, Magie entdecken
 
 **Je 1-mal täglich:** Ebenenwechsel, Feuerwand (Version
-
 des 7. Grades), Gasförmige Gestalt, Mächtiges Trugbild,
-
 Unsichtbarkeit, Zungen
 
 ### Inkubus
@@ -43168,10 +42145,8 @@ Unsichtbarkeit, Zungen
 
 Mittelgroßer Unhold, neutral böse
 
-| RK 15 | Initiative +3 (13) |
-| --- | --- |
-| TP 66 (12W8+12) |  |
-
+RK 15 Initiative +3 (13)
+TP 66 (12W8+12)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -43185,14 +42160,12 @@ Täuschen +9, Überzeugen +9, Wahrnehmung +5
 Resistenzen Feuer, Gift, Kälte, Psychisch
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
 Sprachen Abyssisch, Gemeinsprache, Infernalisch;
-
 Telepathie auf 18 m
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Merkmale
 
 **Sukkubus-Gestalt:** Wenn der Inkubus eine lange Rast
-
 beendet, kann er sich in einen Sukkubus verwandeln
 und verwendet dann dessen Wertekasten statt diesen.
 Ausrüstung, die er trägt oder hält, wird nicht verwandelt.
@@ -43200,21 +42173,17 @@ Ausrüstung, die er trägt oder hält, wird nicht verwandelt.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Inkubus führt zwei Angriffe mit
-
 Berührung der Rastlosigkeit aus.
 
 **Berührung der Rastlosigkeit:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 15 (3W6+5) psychischer
 Schaden, und das Ziel ist verflucht, bis 24 Stunden
 vergangen sind oder der Inkubus stirbt. Das verfluchte
 Ziel erhält durch kurze Rasten keinen Vorzug.
 
 **Zauberwirken:** Der Inkubus wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 15):
 
 **Beliebig oft:** Körperlosigkeit, Selbstverkleidung
@@ -43224,7 +42193,6 @@ rettungswurf-SG 15):
 ###### Bonusaktionen
 
 **Albtraum (Aufladung 6):** Weisheitsrettungswurf: SG 15;
-
 eine Kreatur im Abstand von bis zu 18 Metern vom
 Inkubus, die er sehen kann. Misserfolg: Wenn das Ziel
 höchstens 20 Trefferpunkte hat, ist es bewusstlos, bis
@@ -43232,7 +42200,6 @@ eine Stunde vergangen ist, bis es Schaden erleidet oder
 bis eine Kreatur im Abstand von bis zu 1,5 Metern
 von ihm eine Aktion ausführt, um es zu wecken.
 Anderenfalls erleidet das Ziel 18 (4W8) psychischen
-
 Schaden.
 
 ### Irrlicht
@@ -43241,10 +42208,8 @@ Schaden.
 
 Winziger Untoter, chaotisch böse
 
-| RK 19 | Initiative +9 (19) |
-| --- | --- |
-| TP 27 (11W4) |  |
-
+RK 19 Initiative +9 (19)
+TP 27 (11W4)
 Bewegungsrate 1,5 m, Fliegen 15 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -43254,56 +42219,45 @@ Stä 1 −5 −5 GeS 28 +9 +9 Kon 10 +0 +0
 Int 13 +1 +1 WeI 14 +2 +2 Cha 11 +0 +0
 
 Resistenzen Feuer, Hieb, Kälte, Nekrotisch, Säure, Stich,
-
 Wucht
-
 Immunitäten Blitz, Gift; Bewusstlos, Erschöpft, Festgesetzt,
 Gelähmt, Gepackt, Liegend, Vergiftet, Versteinert
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 12
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Beleuchtung:** Das Irrlicht spendet in einem Radius
-
 von sechs Metern helles Licht und in einem Radius
 von weiteren sechs Metern dämmriges Licht.
 
 **Flüchtig:** Das Irrlicht kann nichts tragen oder in der
-
 Hand halten.
 
 **Körperlose Bewegung:** Das Irrlicht kann sich durch
-
 andere Kreaturen und Gegenstände bewegen, als
 wären sie schwieriges Gelände. Es erleidet 5 (1W10)
 Energieschaden, wenn es den Zug in einem Gegenstand
-
 beendet.
 
 ###### Aktionen
 
 **Schock:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 11 (2W8+2) Blitzschaden.
 
 ###### Bonusaktionen
 
 **Leben verzehren:** Konstitutionsrettungswurf: SG 10;
-
 eine lebendige Kreatur im Abstand von bis zu 1,5 Metern
 vom Irrlicht, die 0 Trefferpunkte hat und die vom Irrlicht
 gesehen werden kann. Misserfolg: Das Ziel stirbt, und
 das Irrlicht erhält 10 (3W6) Trefferpunkte zurück.
 
 **Verschwinden:** Das Irrlicht und sein Licht haben den
-
 Zustand Unsichtbar, bis die Konzentration des Irrlichts
 auf diesen Effekt endet. Sie endet unmittelbar, wenn
 das Irrlicht einen Angriffswurf oder Leben verzehren
-
 ausführt.
 
 ### Kettenteufel
@@ -43312,16 +42266,14 @@ ausführt.
 
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
-| RK 15 | Initiative +5 (15) |  |
-| --- | --- | --- |
-| TP 85 (10W8+40) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +5 (15)
+TP 85 (10W8+40)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 18 +4 +4 G 15 +2 +2 K 18 +4 +7
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 18 +4 +4 GeS 15 +2 +2 Kon 18 +4 +7
 Int 11 +0 +0 WeI 12 +1 +4 Cha 14 +2 +2
 
 Resistenzen Hieb, Kälte, Stich, Wucht
@@ -43329,38 +42281,31 @@ Immunitäten Feuer, Gift; Vergiftet
 Sinne Dunkelsicht 36 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 11
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
 
 **Diabolische Genesung:** Wenn der Teufel außerhalb
-
 der Neun Höllen stirbt, löst sein Körper sich in
 Schwefeldampf auf. Der Teufel erhält sofort einen
 neuen Körper, der mit allen Trefferpunkten irgendwo
-
 in den Neun Höllen aufersteht.
 
 **Magieresistenz:** Der Teufel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Teufel führt zwei Kettenangriffe
-
 aus und setzt Infernalische Kette beschwören ein.
 
 **Kette:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Hiebschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist, wird es von
 einer der beiden Ketten gepackt (Flucht-SG 14). Solange
 es gepackt bleibt, ist es außerdem festgesetzt.
 
 **Infernalische Kette beschwören:** Der Teufel beschwört
-
 eine feurige Kette, um eine Kreatur zu fesseln.
 Geschicklichkeitsrettungswurf: SG 15; eine Kreatur im
 Abstand von bis zu 18 Metern vom Teufel, die er sehen
@@ -43374,7 +42319,6 @@ Erfolg: Die Kette verschwindet.
 ###### Reaktionen
 
 **Entnervender Blick:** Auslöser: Eine Kreatur, die der
-
 Teufel sehen kann, beginnt ihren Zug im Abstand von bis
 zu neun Metern vom Teufel und kann den Teufel sehen.
 Antwort – Weisheitsrettungswurf: SG 15; die auslösende
@@ -43388,10 +42332,8 @@ gegen den Entnervenden Blick dieses Teufels immun.
 
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
-| RK 15 | Initiative +3 (13) |
-| --- | --- |
-| TP 110 (13W8+52) |  |
-
+RK 15 Initiative +3 (13)
+TP 110 (13W8+52)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -43401,55 +42343,44 @@ Stä 16 +3 +6 GeS 17 +3 +3 Kon 18 +4 +7
 Int 12 +1 +1 WeI 14 +2 +5 Cha 14 +2 +5
 
 Fertigkeiten Motiv erkennen +5, Täuschen +5,
-
 Wahrnehmung +8
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Vergiftet
 Sinne Dunkelsicht 36 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 18
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Diabolische Genesung:** Wenn der Teufel außerhalb
-
 der Neun Höllen stirbt, löst sein Körper sich in
 Schwefeldampf auf. Der Teufel erhält sofort einen
 neuen Körper, der mit allen Trefferpunkten irgendwo
-
 in den Neun Höllen aufersteht.
 
 **Klingenhaut:** Der Teufel fügt zu Beginn jedes seiner
-
 Züge jeder Kreatur, die er gepackt hält oder die ihn
 gepackt hält, 5 (1W10) Stichschaden zu.
 
 **Magieresistenz:** Der Teufel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Teufel führt einen Klauenangriff
-
 und einen Schwanzangriff aus, oder er führt zwei
 Flamme-schleudern-Angriffe aus.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist, wird es von
 beiden Klauen gepackt (Flucht-SG 13).
 
 **Schwanz:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 14 (2W10+3) Hiebschaden.
 
 **Flamme schleudern:** Fernkampfangriffswurf: +5,
-
 Reichweite 45 m. Treffer: 17 (5W6) Feuerschaden.
 Wenn das Ziel ein brennbarer Gegenstand ist, der
 nicht getragen oder gehalten wird, fängt es Feuer.
@@ -43460,94 +42391,78 @@ nicht getragen oder gehalten wird, fängt es Feuer.
 
 Großer Unhold (Teufel), rechtschaffen böse
 
-| RK 16 | Initiative +7 (17) |
-| --- | --- |
-| TP 161 (17W10+68) |  |
-
+RK 16 Initiative +7 (17)
+TP 161 (17W10+68)
 Bewegungsrate 12 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 18 +4 +8 GeS 16 +3 +3 Kon 18 +4 +4
-I 13 +1 +5 W 14 +2 +6 C 16 +3 +7
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 13 +1 +5 WeI 14 +2 +6 Cha 16 +3 +7
 
 Fertigkeiten Motiv erkennen +6, Täuschen +7
-
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Vergiftet
 Sinne Dunkelsicht 36 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 12
 Sprachen Infernalisch; Telepathie auf 36 m
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Merkmale
 
 **Diabolische Genesung:** Wenn der Teufel außerhalb
-
 der Neun Höllen stirbt, löst sein Körper sich in
 Schwefeldampf auf. Der Teufel erhält sofort einen
 neuen Körper, der mit allen Trefferpunkten irgendwo
-
 in den Neun Höllen aufersteht.
 
 **Magieresistenz:** Der Teufel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Teufel führt einen Infernalischer-
-
 Stachel-Angriff und zwei Klauenangriffe aus.
 
 **Infernalischer Stachel:** Nahkampfangriffswurf: +8,
-
 Reichweite 3 m. Treffer: 15 (2W10+4) Stichschaden
 plus 18 (4W8) Giftschaden, und das Ziel ist bis zum
 Beginn des nächsten Zugs des Teufels vergiftet. Solange
 das Ziel vergiftet ist, kann es keine Trefferpunkte
-
 zurückerhalten.
 
 **Klauen:** Nahkampfangriffswurf: +8, Reichweite 3 m.
-
 Treffer: 13 (2W8+4) Hiebschaden.
 
 ### Kobold
 
 #### Koboldkrieger
 
-| Kleiner Drache, neutral |  |  |
-| --- | --- | --- |
-| RK 14 TP 7 (3W6−3) Bewegungsrate 9 m | Initiative +2 (12) |  |
+Kleiner Drache, neutral
+
+RK 14 Initiative +2 (12)
+TP 7 (3W6−3)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 7 −2 −2 GeS 15 +2 +2 Kon 9 −1 −1
 Int 8 −1 −1 WeI 7 −2 −2 Cha 8 −1 −1
 
 Ausrüstung Dolche (3)
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 8
 Sprachen Drakonisch, Gemeinsprache
-
 HG 1/8 (EP 25; ÜB +2)
 
 ###### Merkmale
 
 **Empfindlich gegenüber Sonnenlicht:** Im Sonnenlicht
-
 ist der Kobold bei Angriffs- und Attributswürfen im
-
 Nachteil.
 
 **Rudeltaktik:** Der Kobold ist beim Angriffswurf gegen
-
 eine Kreatur im Vorteil, wenn sich mindestens einer
 seiner Verbündeten, der nicht kampfunfähig ist, im
 Abstand von bis zu 1,5 Metern von der Kreatur befindet.
@@ -43555,9 +42470,7 @@ Abstand von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Dolch:** Nah- oder Fernkampfangriffswurf: +4,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
-
 4 (1W4+2) Stichschaden.
 
 ### Krabbelnde Klaue
@@ -43566,51 +42479,41 @@ Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
 
 Mittelgroßer Schwarm winziger Untoter, neutral böse
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 49 (11W8) |  |
-
+RK 12 Initiative +2 (12)
+TP 49 (11W8)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 14 +2 +2 GeS 14 +2 +2 Kon 11 +0 +0
-I 5 −3 −3 W 10 +0 +0 C 4 −3 −3
+Int 5 −3 −3 WeI 10 +0 +0 Cha 4 −3 −3
 
-| nt eI ha |
-| --- |
-| Resistenzen Hieb, Stich, Wucht |
-
+Resistenzen Hieb, Stich, Wucht
 Immunitäten Gift, Nekrotisch; Betäubt, Bezaubert,
 Erschöpft, Festgesetzt, Gelähmt, Gepackt, Kampfunfähig,
 Liegend, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 9 m; Passive Wahrnehmung 10
 Sprachen Versteht Gemeinsprache, kann jedoch nicht
-
 sprechen
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann sich
 durch jede Öffnung bewegen, die groß genug für eine
 Kreatur von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 ###### Aktionen
 
 **Greifende-Hände-Schwarm:** Nahkampfangriffswurf:
-
 +4, Reichweite 1,5 m. Treffer: 20 (4W8+2) nekrotischer
 Schaden oder 11 (2W8+2) nekrotischer Schaden, wenn
 der Schwarm blutig ist. Wenn das Ziel eine Kreatur von
 höchstens mittelgroßer Größe ist, wird es umgestoßen
-
 und hat den Zustand Liegend.
 
 ### Krake
@@ -43619,32 +42522,23 @@ und hat den Zustand Liegend.
 
 Gigantische Monstrosität (Titan), chaotisch böse
 
-| RK 18 | Initiative +14 (24) |
-| --- | --- |
-| TP 481 (26W20+208) |  |
-
+RK 18 Initiative +14 (24)
+TP 481 (26W20+208)
 Bewegungsrate 9 m, Schwimmen 36 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 30 +10 +17 GeS 11 +0 +7 Kon 26 +8 +15
-I 22 +6 +6 W 18 +4 +11 C 20 +5 +5
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 22 +6 +6 WeI 18 +4 +11 Cha 20 +5 +5
 
 Fertigkeiten Geschichte +13, Wahrnehmung +11
 Immunitäten Blitz, Kälte; Festgesetzt, Gelähmt, Gepackt,
-
 Verängstigt
-
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 21
 Sprachen Versteht Abyssisch, Celestisch, Infernalisch
 und Urtümlich, kann jedoch nicht sprechen; Telepathie
-
 auf 36 m
-
 HG 23 (EP 50.000 oder 62.000 im Hort; ÜB +7)
 
 ###### Merkmale
@@ -43652,40 +42546,29 @@ HG 23 (EP 50.000 oder 62.000 im Hort; ÜB +7)
 **Amphibisch:** Der Krake kann Luft und Wasser atmen.
 
 **Belagerungsmonster:** Der Krake fügt Gegenständen
-
 und Gebäuden doppelten Schaden zu.
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Krake bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Krake bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Krake führt zwei Tentakelangriffe
-
 aus und setzt Blitzschlag, Schleudern oder
-
 Verschlucken ein.
 
 **Tentakel:** Nahkampfangriffswurf: +17, Reichweite 4,5 m.
-
 Treffer: 24 (4W6+10) Wuchtschaden. Das Ziel wird
 von einem der zehn Tenakel gepackt (Flucht-SG 20).
 Solange es gepackt bleibt, ist es außerdem festgesetzt.
 
 **Blitzschlag:** Geschicklichkeitsrettungswurf: SG 23; eine
-
 Kreatur im Abstand von bis zu 36 Metern vom Kraken,
 die er sehen kann. Misserfolg: 33 (6W10) Blitzschaden.
-
 Erfolg: Halber Schaden.
 
 **Schleudern:** Der Krake schleudert eine Kreatur von
-
 höchstens großer Größe, die er gepackt hält, in einen
 Bereich im Abstand von bis zu 18 Metern von sich, den
 er sehen kann und der sich nicht in der Luft befindet.
@@ -43695,7 +42578,6 @@ Kreatur und jede Kreatur im Zielbereich. Misserfolg:
 und hat den Zustand Liegend. Erfolg: Nur halber Schaden.
 
 **Verschlucken:** Geschicklichkeitsrettungswurf: SG 25;
-
 eine Kreatur, die vom Kraken gepackt wurde (der Krake
 kann bis zu vier Kreaturen verschlucken). Misserfolg:
 23 (3W8+10) Stichschaden. Wenn das Ziel von höchstens
@@ -43704,6 +42586,7 @@ mehr gepackt. Eine verschluckte Kreatur ist festgesetzt,
 hat vollständige Deckung gegen Angriffe sowie andere
 Effekte von außerhalb des Kraken und erleidet zu
 Beginn jedes ihrer Züge 24 (7W6) Säureschaden.
+
 Erleidet der Krake durch eine verschluckte Kreatur
 in einem einzigen Zug mindestens 50 Schaden, so
 muss er am Ende des Zugs einen SG-25-Konstitutions-
@@ -43714,7 +42597,6 @@ den Zustand Liegend. Wenn der Krake stirbt, sind die
 verschluckten Kreaturen nicht mehr festgesetzt und
 können aus dem Kadaver entkommen. Sie verbrauchen
 dabei 4,5 Meter Bewegung und haben danach den
-
 Zustand Liegend.
 
 ###### Legendäre Aktionen
@@ -43726,14 +42608,12 @@ jedes seiner Züge stehen dem Kraken wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Giftige Tinte:** Konstitutionsrettungswurf: SG 23; jede
-
 Kreatur in einer Ausströmung von 4,5 Metern, die vom
 Kraken ausgeht, während er sich unter Wasser befindet.
 Misserfolg: Das Ziel ist bis zum Ende des nächsten Zugs
 des Kraken blind und vergiftet. Der Krake nutzt dann
 seine Bewegungsrate. Erfolg oder Misserfolg: Der Krake
 kann diese Aktion erst nach Beginn seines nächsten
-
 Zugs erneut ausführen.
 
 **Sturmblitz:** Der Krake setzt Blitzschlag ein.
@@ -43744,10 +42624,12 @@ Zugs erneut ausführen.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 13 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 9 (2W8) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +0 (10)
+TP 9 (2W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 11 +0 +0 Kon 11 +0 +0
 Int 8 −1 −1 WeI 11 +0 +0 Cha 8 −1 −1
@@ -43760,7 +42642,6 @@ HG 1/8 (EP 25; ÜB +2)
 ###### Merkmale
 
 **Rudeltaktik:** Der Krieger ist beim Angriffswurf gegen
-
 eine Kreatur im Vorteil, wenn sich mindestens einer
 seiner Verbündeten, der nicht kampfunfähig ist, im
 Abstand von bis zu 1,5 Metern von der Kreatur befindet.
@@ -43768,7 +42649,6 @@ Abstand von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Speer:** Nah- oder Fernkampfangriffswurf: +3,
-
 Reichweite 1,5 m oder Reichweite 6/18 m.
 Treffer: 4 (1W6+1) Stichschaden.
 
@@ -43776,46 +42656,40 @@ Treffer: 4 (1W6+1) Stichschaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 17 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 65 (10W8+20) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +3 (13)
+TP 65 (10W8+20)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 13 +1 +1 Kon 14 +2 +2
 Int 10 +0 +0 WeI 11 +0 +0 Cha 10 +0 +0
 
 Fertigkeiten Athletik +5, Wahrnehmung +2
 Ausrüstung Schienenpanzer, Schwere Armbrust,
-
 Zweihandschwert
 Sinne Passive Wahrnehmung 12
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Krieger führt zwei Angriffe mit
-
 dem Zweihandschwert oder der schweren Armbrust aus.
 
 **Zweihandschwert:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 10 (2W6+3) Hiebschaden.
 
 **Schwere Armbrust:** Fernkampfangriffswurf: +3,
-
 Reichweite 30/120 m. Treffer: 12 (2W10+1) Stichschaden.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Der Krieger wird von einem
-
 Nahkampfangriffswurf getroffen, während er eine
 Waffe hält. Antwort: Der Krieger fügt seiner RK
 gegen diesen Angriff 2 hinzu, sodass der Angriff
-
 möglicherweise misslingt.
 
 ### Kultisten
@@ -43824,17 +42698,18 @@ möglicherweise misslingt.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 12 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 9 (2W8) Bewegungsrate 9 m |  |  |
+RK 12 Initiative +1 (11)
+TP 9 (2W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 12 +1 +1 Kon 10 +0 +0
 Int 10 +0 +0 WeI 11 +0 +2 Cha 10 +0 +0
 
 Fertigkeiten Religion +2, Täuschen +2
 Ausrüstung Lederrüstung, Sichel
-
 Sinne Passive Wahrnehmung 10
 Sprachen Gemeinsprache
 HG 1/8 (EP 25; ÜB +2)
@@ -43842,26 +42717,25 @@ HG 1/8 (EP 25; ÜB +2)
 ###### Aktionen
 
 **Ritualsichel:** Nahkampfangriffswurf: +3,
-
 Reichweite 1,5 m. Treffer: 3 (1W4+1) Hiebschaden
-
 plus 1 nekrotischer Schaden.
 
 #### Kultistenfanatiker
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 13 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 44 (8W8+8) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +2 (12)
+TP 44 (8W8+8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 14 +2 +2 Kon 12 +1 +1
 Int 10 +0 +0 WeI 14 +2 +4 Cha 13 +1 +1
 
 Fertigkeiten Religion +2, Täuschen +3, Überzeugen +3
 Ausrüstung Heiliges Symbol, Lederrüstung
-
 Sinne Passive Wahrnehmung 12
 Sprachen Gemeinsprache
 HG 2 (EP 450; ÜB +2)
@@ -43869,16 +42743,12 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Paktklinge:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Hiebschaden plus 7 (2W6)
-
 nekrotischer Schaden.
 
 **Zauberwirken:** Der Kultist wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken
 (Zauberrettungswurf-SG 12, +4 auf Treffer mit
-
 Zauberangriffen):
 
 **Beliebig oft:** Licht, Thaumaturgie
@@ -43890,10 +42760,8 @@ Zauberangriffen):
 ###### Bonusaktionen
 
 **Waffe des Glaubens (2-mal täglich):** Der Kultist wirkt
-
 den Zauber Waffe des Glaubens. Sein Attribut zum
 Zauberwirken ist dasselbe wie beim Ausführen der
-
 Zauberwirken-Aktion.
 
 ### Kupferdrachen
@@ -43902,10 +42770,8 @@ Zauberwirken-Aktion.
 
 Mittelgroßer Drache (metallisch), chaotisch gut
 
-| RK 16 | Initiative +3 (13) |
-| --- | --- |
-| TP 22 (4W8+4) |  |
-
+RK 16 Initiative +3 (13)
+TP 22 (4W8+4)
 Bewegungsrate 9 m, Fliegen 18 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -43915,11 +42781,8 @@ Stä 15 +2 +2 GeS 12 +1 +3 Kon 13 +1 +1
 Int 14 +2 +2 WeI 11 +0 +2 Cha 13 +1 +1
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +4
-
 Immunitäten Säure
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 1 (EP 200; ÜB +2)
@@ -43927,11 +42790,9 @@ HG 1 (EP 200; ÜB +2)
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (1W10+2) Hiebschaden.
 
 **Bremsender Odem:** Konstitutionsrettungswurf: SG 11;
-
 jede Kreatur in einem Kegel von 4,5 Metern. Misserfolg:
 Das Ziel kann keine Reaktionen ausführen, und
 seine Bewegungsrate ist halbiert. Außerdem kann
@@ -43940,7 +42801,6 @@ Bonusaktion ausführen, aber nicht beides. Dieser Effekt
 bleibt bis zum Ende seines nächsten Zugs bestehen.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 11; jede Kreatur in einer sechs Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 18 (4W8)
 Säureschaden. Erfolg: Halber Schaden.
@@ -43949,48 +42809,34 @@ Säureschaden. Erfolg: Halber Schaden.
 
 Großer Drache (metallisch), chaotisch gut
 
-| RK 17 | Initiative +4 (14) |
-| --- | --- |
-| TP 119 (14W10+42) |  |
-
+RK 17 Initiative +4 (14)
+TP 119 (14W10+42)
 Bewegungsrate 12 m, Fliegen 24 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 19 +4 +4 GeS 12 +1 +4 Kon 17 +3 +3
-I 16 +3 +3 W 13 +1 +4 C 15 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 16 +3 +3 WeI 13 +1 +4 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +4, Täuschen +5,
-
 Wahrnehmung +7
 Immunitäten Säure
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 17
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 7 (EP 2.900; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
-
 von Bremsender Odem ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 15 (2W10+4) Hiebschaden.
 
 **Bremsender Odem:** Konstitutionsrettungswurf: SG 14;
-
 jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: Das Ziel kann keine Reaktionen ausführen,
 und seine Bewegungsrate ist halbiert. Außerdem kann
@@ -43999,7 +42845,6 @@ Bonusaktion ausführen, aber nicht beides. Dieser Effekt
 bleibt bis zum Ende seines nächsten Zugs bestehen.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 14; jede Kreatur in einer 12 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 40 (9W8)
 Säureschaden. Erfolg: Halber Schaden.
@@ -44008,10 +42853,8 @@ Säureschaden. Erfolg: Halber Schaden.
 
 Riesiger Drache (metallisch), chaotisch gut
 
-| RK 18 | Initiative +11 (21) |
-| --- | --- |
-| TP 184 (16W12+80) |  |
-
+RK 18 Initiative +11 (21)
+TP 184 (16W12+80)
 Bewegungsrate 12 m, Fliegen 24 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -44021,45 +42864,32 @@ Stä 23 +6 +6 GeS 12 +1 +6 Kon 21 +5 +5
 Int 18 +4 +4 WeI 15 +2 +7 Cha 18 +4 +4
 
 Fertigkeiten Heimlichkeit +6, Täuschen +9,
-
 Wahrnehmung +12
 Immunitäten Säure
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 22
-
 Sprachen Drakonisch, Gemeinsprache
 HG 14 (EP 11.500 oder 13.000 im Hort; ÜB +5)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Bremsender Odem oder (B) Zauberwirken
 ersetzen, um den Zauber Gedankendorn (Version
-
 des 4. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +11, Reichweite 3 m.
-
 Treffer: 17 (2W10+6) Hiebschaden plus 4 (1W8)
-
 Säureschaden.
 
 **Bremsender Odem:** Konstitutionsrettungswurf: SG 18;
-
 jede Kreatur in einem Kegel von 18 Metern.
 Misserfolg: Das Ziel kann keine Reaktionen ausführen,
 und seine Bewegungsrate ist halbiert. Außerdem kann
@@ -44068,30 +42898,24 @@ Bonusaktion ausführen, aber nicht beides. Dieser Effekt
 bleibt bis zum Ende seines nächsten Zugs bestehen.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 18; jede Kreatur in einer 18 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 54 (12W8)
 Säureschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 17):
 
 **Beliebig oft:** Einfache Illusion, Gedankendorn (Version
-
 des 4. Grades), Gestaltwandel (nur in Tier- oder
 humanoider Gestalt; durch den Zauber werden
 keine temporären Trefferpunkte erhalten, und
 zum Aufrechterhalten des Zaubers sind weder
 Konzentration noch temporäre Trefferpunkte
-
 erforderlich), Magie entdecken
 
 **Je 1-mal täglich:** Mächtiges Trugbild, Vollständige
-
 Genesung
 
 ###### Legendäre Aktionen
@@ -44103,19 +42927,15 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Gedankenruck:** Der Drache setzt Zauberwirken ein,
-
 um den Zauber Gedankendorn (Version des 4. Grades)
 zu wirken. Der Drache kann diese Aktion erst nach
 Beginn seines nächsten Zugs erneut ausführen.
 
 **Kichermagie:** Charismarettungswurf: SG 17; eine Kreatur
-
 im Abstand von bis zu 27 Metern vom Drachen, die er
 sehen kann. Misserfolg: 24 (7W6) psychischer Schaden.
 Das Ziel würfelt bis zum Ende seines nächsten Zugs
@@ -44123,17 +42943,14 @@ mit 1W6, wann immer es einen Attributs wurf oder
 Angriffswurf ausführt, und zieht das Ergebnis von der
 W20-Prüfung ab. Erfolg oder Misserfolg: Der Drache
 kann diese Aktion erst nach Beginn seines nächsten
-
 Zugs erneut ausführen.
 
 #### Uralter Kupferdrache
 
 Gigantischer Drache (metallisch), chaotisch gut
 
-| RK 21 | Initiative +15 (25) |
-| --- | --- |
-| TP 367 (21W20+147) |  |
-
+RK 21 Initiative +15 (25)
+TP 367 (21W20+147)
 Bewegungsrate 12 m, Fliegen 24 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -44143,45 +42960,32 @@ Stä 27 +8 +8 GeS 12 +1 +8 Kon 25 +7 +7
 Int 20 +5 +5 WeI 17 +3 +10 Cha 22 +6 +6
 
 Fertigkeiten Heimlichkeit +8, Täuschen +13,
-
 Wahrnehmung +17
 Immunitäten Säure
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 27
-
 Sprachen Drakonisch, Gemeinsprache
 HG 21 (EP 33.000 oder 41.000 im Hort; ÜB +7)
 
 ###### Merkmale
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Bremsender Odem oder (B) Zauberwirken
 ersetzen, um den Zauber Gedankendorn (Version
-
 des 5. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +15, Reichweite 4,5 m.
-
 Treffer: 19 (2W10+8) Hiebschaden plus 9 (2W8)
-
 Säureschaden.
 
 **Bremsender Odem:** Konstitutionsrettungswurf: SG 22;
-
 jede Kreatur in einem Kegel von 27 Metern.
 Misserfolg: Das Ziel kann keine Reaktionen ausführen,
 und seine Bewegungsrate ist halbiert. Außerdem kann
@@ -44190,30 +42994,24 @@ Bonusaktion ausführen, aber nicht beides. Dieser Effekt
 bleibt bis zum Ende seines nächsten Zugs bestehen.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 22; jede Kreatur in einer 27 Meter
 langen, drei Meter breiten Linie. Misserfolg: 63 (14W8)
 Säureschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 21):
 
 **Beliebig oft:** Einfache Illusion, Gedankendorn (Version
-
 des 5. Grades), Gestaltwandel (nur in Tier- oder
 humanoider Gestalt; durch den Zauber werden
 keine temporären Trefferpunkte erhalten, und
 zum Aufrechterhalten des Zaubers sind weder
 Konzentration noch temporäre Trefferpunkte
-
 erforderlich), Magie entdecken
 
 **Je 1-mal täglich:** Mächtiges Trugbild, Trugbild
-
 projizieren, Vollständige Genesung
 
 ###### Legendäre Aktionen
@@ -44225,19 +43023,15 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Gedankenruck:** Der Drache setzt Zauberwirken ein,
-
 um den Zauber Gedankendorn (Version des 5. Grades)
 zu wirken. Der Drache kann diese Aktion erst nach
 Beginn seines nächsten Zugs erneut ausführen.
 
 **Kichermagie:** Charismarettungswurf: SG 21; eine
-
 Kreatur im Abstand von bis zu 36 Metern, die der
 Drache sehen kann. Misserfolg: 31 (9W6) psychischer
 Schaden. Das Ziel würfelt bis zum Ende seines
@@ -44251,38 +43045,34 @@ Beginn seines nächsten Zugs erneut ausführen.
 
 #### Lamia
 
-| Großer Unhold, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 13 TP 97 (13W10+26) Bewegungsrate 12 m | Initiative +1 (11) |  |
+Großer Unhold, chaotisch böse
+
+RK 13 Initiative +1 (11)
+TP 97 (13W10+26)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 13 +1 +1 Kon 15 +2 +2
 Int 14 +2 +2 WeI 15 +2 +2 Cha 16 +3 +3
-
 Fertigkeiten Heimlichkeit +5, Motiv erkennen +4,
-
 Täuschen +7
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
 Sprachen Abyssisch, Gemeinsprache
-
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Lamia führt zwei Klauenangriffe
-
 aus. Er kann einen Angriff durch einen Einsatz von
 Verderbende Berührung ersetzen.
 
 **Klauen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Hiebschaden plus 7 (2W6)
-
 psychischer Schaden.
 
 **Verderbende Berührung:** Weisheitsrettungswurf: SG 13;
-
 eine Kreatur im Abstand von bis zu 1,5 Metern vom
 Lamia, die von dem Lamia gesehen werden kann.
 Misserfolg: 13 (3W8) psychischer Schaden, und das
@@ -44290,14 +43080,11 @@ Ziel ist eine Stunde lang verflucht. Bis der Fluch endet,
 ist das Ziel bezaubert und vergiftet.
 
 **Zauberwirken:** Der Lamia wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 13):
 
 **Beliebig oft:** Einfache Illusion, Selbstverkleidung (kann
-
 als mittelgroßer oder großer Zweibeiner erscheinen)
 
 **Je 1-mal täglich:** Ausspähung, Geas, Mächtiges Trugbild
@@ -44305,7 +43092,6 @@ als mittelgroßer oder großer Zweibeiner erscheinen)
 ###### Bonusaktionen
 
 **Sprung:** Der Lamia springt bis zu neun Meter weit und
-
 verbraucht dabei nur drei Meter Bewegung.
 
 ### Landhai
@@ -44314,10 +43100,8 @@ verbraucht dabei nur drei Meter Bewegung.
 
 Große Monstrosität, gesinnungslos
 
-| RK 17 | Initiative +0 (10) |
-| --- | --- |
-| TP 94 (9W10+45) |  |
-
+RK 17 Initiative +0 (10)
+TP 94 (9W10+45)
 Bewegungsrate 12 m, Graben 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -44327,9 +43111,7 @@ Stä 19 +4 +4 GeS 11 +0 +0 Kon 21 +5 +5
 Int 2 −4 −4 WeI 10 +0 +0 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +6
-
 Sinne Dunkelsicht 18 m, Erschütterungssinn 36 m;
-
 Passive Wahrnehmung 16
 Sprachen −
 HG 5 (EP 1.800; ÜB +3)
@@ -44337,15 +43119,12 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Landhai führt zwei Bissangriffe
-
 aus.
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 17 (2W12+4) Stichschaden.
 
 **Tödlicher Sprung:** Der Landhai verbraucht 1,5 Meter
-
 Bewegung, um in einen Bereich im Abstand von bis
 zu 4,5 Metern von sich zu springen, in welchem
 sich mindestens eine Kreatur von höchstens großer
@@ -44359,7 +43138,6 @@ gerader Linie vom Landhai weggestoßen.
 ###### Bonusaktionen
 
 **Sprung:** Der Landhai springt bis zu neun Meter weit
-
 und verbraucht dabei nur drei Meter Bewegung.
 
 ### Lehmgolem
@@ -44368,70 +43146,59 @@ und verbraucht dabei nur drei Meter Bewegung.
 
 Großes Konstrukt, gesinnungslos
 
-| RK 14 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 123 (13W10+52) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +3 (13)
+TP 123 (13W10+52)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 20 +5 +5 GeS 9 −1 −1 Kon 18 +4 +4
 Int 3 −4 −4 WeI 8 −1 −1 Cha 1 −5 −5
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Gift, Psychisch, Säure; Bezaubert, Erschöpft,
 Gelähmt, Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Merkmale
 
 **Berserker:** Wann immer der Golem seinen Zug blutig
-
 beginnt, würfle mit 1W6. Bei einer 6 gerät der Golem
 in Kampfrausch. Im Kampfrausch greift der Golem die
 Kreatur an, die ihm am nächsten ist und die er sehen
 kann. Wenn sich keine Kreatur in Angriffsreichweite
 befindet, greift der Golem einen Gegenstand an.
 Der Kampfrausch hält an, bis der Golem zerstört wird
-
 oder nicht mehr blutig ist.
 
 **Magieresistenz:** Der Golem ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Säureabsorption:** Der Golem erleidet keinen Schaden
-
 durch Säure, sondern erhält Trefferpunkte in Höhe des
-
 Säureschadens zurück.
 
 **Unveränderliche Gestalt:** Der Golem kann keine
-
 andere Gestalt annehmen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Golem führt zwei Hiebangriffe
-
 aus. Wenn er in diesem Zug Hast verwendet hat, führt
-
 er drei Hiebangriffe aus.
 
 **Hieb:** Nahkampfangriffswurf: +9, Reichweite 4,5 m.
-
 Treffer: 10 (1W10+5) Wuchtschaden plus 6 (1W12)
 Säureschaden, und das Trefferpunktemaximum des
 Ziels wird um eine Anzahl in Höhe des erlittenen
-
 Säureschadens verringert.
 
 ###### Bonusaktionen
 
 **Hast (Aufladung 5–6):** Der Golem führt die Spurt- und
-
 die Rückzugaktion aus.
 
 ### Lemure
@@ -44440,27 +43207,26 @@ die Rückzugaktion aus.
 
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
-| RK 9 | Initiative −3 (7) |  |
-| --- | --- | --- |
-| TP 9 (2W8) Bewegungsrate 6 m |  |  |
+RK 9 Initiative −3 (7)
+TP 9 (2W8)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 5 −3 −3 Kon 11 +0 +0
 Int 1 −5 −5 WeI 11 +0 +0 Cha 3 −4 −4
 
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Bezaubert, Verängstigt, Vergiftet
 Sinne Dunkelsicht 36 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 10
 Sprachen Versteht Infernalisch, kann jedoch nicht sprechen
-
 HG 0 (EP 10; ÜB +2)
 
 ###### Merkmale
 
 **Höllische Genesung:** Wenn der Lemure in den Neun
-
 Höllen stirbt, ersteht er nach 1W10 Tagen mit allen
 Trefferpunkten wieder auf, sofern er nicht von einer Kreatur
 unter den Effekten des Zaubers Segnen getötet wurde oder
@@ -44469,7 +43235,6 @@ seine Überreste mit Weihwasser besprenkelt wurden.
 ###### Aktionen
 
 **Böser Schleim:** Nahkampfangriffswurf: +2,
-
 Reichweite 1,5 m. Treffer: 2 (1W4) Giftschaden.
 
 ### Lich
@@ -44478,39 +43243,32 @@ Reichweite 1,5 m. Treffer: 2 (1W4) Giftschaden.
 
 Mittelgroßer Untoter (Magier), neutral böse
 
-| RK 20 | Initiative +17 (27) |  |
-| --- | --- | --- |
-| TP 315 (42W8+126) Bewegungsrate 9 m |  |  |
+RK 20 Initiative +17 (27)
+TP 315 (42W8+126)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 16 +3 +10 Kon 16 +3 +10
-I 21 +5 +12 W 14 +2 +9 C 16 +3 +3
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 21 +5 +12 WeI 14 +2 +9 Cha 16 +3 +3
 
 Fertigkeiten Arkane Kunde +19, Geschichte +12, Motiv
-
 erkennen +9, Wahrnehmung +9
 Resistenzen Blitz, Kälte
-
 Immunitäten Gift, Nekrotisch; Bezaubert, Erschöpft,
 Gelähmt, Verängstigt, Vergiftet
 Ausrüstung Materialkomponentenbeutel
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 19
-
 Sprachen Alle
-
 HG 21 (EP 33.000 oder 41.000 im Hort; ÜB +7)
 
 ###### Merkmale
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Lich bei einem Rettungswurf scheitert,
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Lich bei einem Rettungswurf scheitert,
+kann er beschließen, ihn stattdessen zu bestehen.
 
 **Seelengefäß:** Wenn der Lich zerstört wird, ersteht er
-
 nach 1W10 Tagen mit allen Trefferpunkten wieder
 auf, sofern er ein Seelengefäß hat. Der neue Körper
 erscheint in einem freien Bereich im Hort des Lichs.
@@ -44518,48 +43276,36 @@ erscheint in einem freien Bereich im Hort des Lichs.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Lich führt drei Angriffe mit
-
 Lähmende Berührung oder Mystische Explosion in
-
 beliebiger Kombination aus.
 
 **Lähmende Berührung:** Nahkampfangriffswurf: +12,
-
 Reichweite 1,5 m. Treffer: 15 (3W6+5) Kälteschaden,
 und das Ziel ist bis zum Beginn des nächsten Zugs des
-
 Lichs gelähmt.
 
 **Mystische Explosion:** Nah- oder Fernkampfangriffswurf:
-
 +12, Reichweite 1,5 m oder Reichweite 36 m. Treffer:
-
 31 (4W12+5) Energieschaden.
 
 **Zauberwirken:** Der Lich wirkt einen der folgenden
-
 Zauber mit Intelligenz als Attribut zum Zauberwirken
-
 (Zauberrettungswurf-SG 20):
 
 **Beliebig oft:** Blitz (Version des 5. Grades), Feuerball
-
 (Version des 5. Grades), Gedanken wahrnehmen,
 Magie bannen, Magie entdecken, Magierhand,
 Taschenspielerei, Unsichtbarkeit
 
 **Je 2-mal täglich:** Dimensionstür, Ebenenwechsel, Tote
-
 beleben
 
 **Je 1-mal täglich:** Ausspähung, Finger des Todes,
-
 Kettenblitz, Wort der Macht: Tod
 
 ###### Reaktionen
 
 **Schutzmagie:** Der Lich wirkt den Zauber Gegenzauber
-
 oder Schild als Antwort auf den Auslöser des Zaubers.
 Sein Attribut zum Zauberwirken ist dasselbe wie beim
 Ausführen der Zauberwirken-Aktion.
@@ -44573,14 +43319,12 @@ seiner Züge stehen dem Lich wieder alle ausgeführten
 legendären Aktionen zur Verfügung.
 
 **Furchteinflößender Blick:** Der Lich wirkt den Zauber
-
 Furcht. Sein Attribut zum Zauberwirken ist dasselbe
 wie beim Ausführen der Zauberwirken-Aktion. Der
 Lich kann diese Aktion erst nach Beginn seines
 nächsten Zugs erneut ausführen.
 
 **Lebensunterbrechung:** Konstitutionsrettungswurf:
-
 SG 20; jede Kreatur, die kein Untoter ist und die sich
 in einer Ausströmung von sechs Metern befindet, die
 vom Lich ausgeht. Misserfolg: 31 (9W6) nekrotischer
@@ -44589,7 +43333,6 @@ Misserfolg: Der Lich kann diese Aktion erst nach Beginn
 seines nächsten Zugs erneut ausführen.
 
 **Tödliches Teleportieren:** Der Lich teleportiert sich
-
 bis zu 18 Meter weit in einen freien Bereich, den er
 sehen kann, und jede Kreatur im Abstand von bis zu
 drei Metern vom Bereich, den er verlassen hat, erleidet
@@ -44599,60 +43342,48 @@ drei Metern vom Bereich, den er verlassen hat, erleidet
 
 #### Luftelementar
 
-| Großer Elementar, neutral |  |
-| --- | --- |
-| RK 15 TP 90 (12W10+24) | Initiative +5 (15) |
+Großer Elementar, neutral
 
+RK 15 Initiative +5 (15)
+TP 90 (12W10+24)
 Bewegungsrate 3 m, Fliegen 27 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 14 +2 +2 GeS 20 +5 +5 Kon 14 +2 +2
-I 6 −2 −2 W 10 +0 +0 C 6 −2 −2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 6 −2 −2 WeI 10 +0 +0 Cha 6 −2 −2
 
 Resistenzen Blitz, Hieb, Stich, Wucht
 Immunitäten Gift, Schall; Bewusstlos, Erschöpft,
 Festgesetzt, Gelähmt, Gepackt, Liegend, Vergiftet,
-
 Versteinert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Urtümlich (Aural)
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Luftgestalt:** Der Elementar kann in den Bereich einer
-
 anderen Kreatur eindringen und dort stoppen. Er kann
 sich durch enge Bereiche von nur 2,5 Zentimetern
 Durchmesser bewegen, ohne zusätzliche Bewegung
-
 aufzuwenden.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Elementar führt zwei
-
 Donnernder-Hieb-Angriffe aus.
 
 **Donnernder Hieb:** Nahkampfangriffswurf: +8,
-
 Reichweite 3 m. Treffer: 14 (2W8+5) Schallschaden.
 
 **Wirbelwind (Aufladung 4–6):** Stärkerettungswurf:
-
 SG 13; eine Kreatur von höchstens mittelgroßer Größe
 im Bereich des Elementars. Misserfolg: 24 (4W10+2)
 Schallschaden, und das Ziel wird bis zu sechs Meter
 weit in gerader Linie vom Elementar weg- und
 umgestoßen und hat den Zustand Liegend. Erfolg:
-
 Nur halber Schaden.
 
 ### Magier
@@ -44661,51 +43392,40 @@ Nur halber Schaden.
 
 Kleiner oder mittelgroßer Humanoide (Magier), neutral
 
-| RK 15 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 81 (18W8) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +2 (12)
+TP 81 (18W8)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 9 −1 −1 GeS 14 +2 +2 Kon 11 +0 +0
-I 17 +3 +6 W 12 +1 +4 C 11 +0 +0
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 17 +3 +6 WeI 12 +1 +4 Cha 11 +0 +0
 
 Fertigkeiten Arkane Kunde +6, Geschichte +6,
-
 Wahrnehmung +4
 Ausrüstung Zauberstab
 Sinne Passive Wahrnehmung 14
-
 Sprachen Gemeinsprache und drei weitere Sprachen
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Erzmagier führt drei Arkane-
-
 Explosion-Angriffe aus.
 
 **Arkane Explosion:** Nah- oder Fernkampfangriffswurf:
-
 +6, Reichweite 1,5 m oder Reichweite 36 m. Treffer:
-
 16 (3W8+3) Energieschaden.
 
 **Zauberwirken:** Der Magier wirkt einen der folgenden
-
 Zauber mit Intelligenz als Attribut zum Zauberwirken
-
 (Zauberrettungswurf-SG 14):
 
 **Beliebig oft:** Licht, Magie entdecken, Magierhand,
-
 Magierrüstung (in RK enthalten), Taschenspielerei
 
 **Je 2-mal täglich:** Feuerball (Version des 4. Grades),
-
 Unsichtbarkeit
 
 **Je 1-mal täglich:** Fliegen, Kältekegel
@@ -44713,14 +43433,12 @@ Unsichtbarkeit
 ###### Bonusaktionen
 
 **Nebelschritt (3-mal täglich):** Der Magier wirkt den
-
 Zauber Nebelschritt. Sein Attribut zum Zauberwirken ist
 dasselbe wie beim Ausführen der Zauberwirken-Aktion.
 
 ###### Reaktionen
 
 **Schutzmagie (3-mal täglich):** Der Magier wirkt einen
-
 der Zauber Gegenzauber oder Schild als Antwort auf den
 Auslöser des Zaubers. Sein Attribut zum Zauberwirken ist
 dasselbe wie beim Ausführen der Zauberwirken-Aktion.
@@ -44729,85 +43447,66 @@ dasselbe wie beim Ausführen der Zauberwirken-Aktion.
 
 Kleiner oder mittelgroßer Humanoide (Magier), neutral
 
-| RK 17 | Initiative +7 (17) |  |
-| --- | --- | --- |
-| TP 170 (31W8+31) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +7 (17)
+TP 170 (31W8+31)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 14 +2 +2 Kon 12 +1 +1
-I 20 +5 +9 W 15 +2 +6 C 16 +3 +3
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 20 +5 +9 WeI 15 +2 +6 Cha 16 +3 +3
 
 Fertigkeiten Arkane Kunde +13, Geschichte +9,
-
 Wahrnehmung +6
-
 Immunitäten Psychisch; Bezaubert (mit Gedankenleere)
-
 Ausrüstung Zauberstab
 Sinne Passive Wahrnehmung 16
-
 Sprachen Gemeinsprache und fünf weitere Sprachen
-
 HG 12 (EP 8.000; ÜB +4)
 
 ###### Merkmale
 
 **Magieresistenz:** Der Erzmagier ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Erzmagier führt vier Arkane-
-
 Explosion-Angriffe aus.
 
 **Arkane Explosion:** Nah- oder Fernkampfangriffswurf:
-
 +9, Reichweite 1,5 m oder Reichweite 45 m. Treffer:
-
 27 (4W10+5) Energieschaden.
 
 **Zauberwirken:** Der Erzmagier wirkt einen der
-
 folgenden Zauber mit Intelligenz als Attribut zum
 Zauberwirken (Zauberrettungswurf-SG 17):
 
 **Beliebig oft:** Gedanken wahrnehmen, Licht, Magie
-
 entdecken, Magierhand, Magierrüstung (in RK
 enthalten), Selbstverkleidung, Taschenspielerei,
-
 Unsichtbarkeit
 
 **Je 2-mal täglich:** Blitz (Version des 7. Grades), Fliegen
 
 **Je 1-mal täglich:** Ausspähung, Gedankenleere (wird
-
 vor dem Kampf gewirkt), Kältekegel (Version des
-
 9. Grades), Teleportieren
 
 ###### Bonusaktionen
 
 **Nebelschritt (3-mal täglich):** Der Magier wirkt den
-
 Zauber Nebelschritt. Sein Attribut zum Zauberwirken
 ist dasselbe wie beim Ausführen der Zauberwirken-
-
 Aktion.
 
 ###### Reaktionen
 
 **Schutzmagie (3-mal täglich):** Der Erzmagier wirkt
-
 einen der Zauber Gegenzauber oder Schild als Antwort
 auf den Auslöser des Zaubers. Sein Attribut zum
 Zauberwirken ist dasselbe wie beim Ausführen der
-
 Zauberwirken-Aktion.
 
 ### Magmin
@@ -44816,35 +43515,32 @@ Zauberwirken-Aktion.
 
 Kleiner Elementar, chaotisch neutral
 
-| RK 14 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 13 (3W6+3) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +2 (12)
+TP 13 (3W6+3)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 7 −2 −2 GeS 15 +2 +2 Kon 12 +1 +1
 Int 8 −1 −1 WeI 11 +0 +0 Cha 10 +0 +0
 
 Immunitäten Feuer
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Urtümlich (Ignal)
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Todesexplosion:** Der Magmin explodiert, wenn er stirbt.
-
 Geschicklichkeitsrettungswurf: SG 11; jede Kreatur in
 einer Ausströmung von drei Metern, die vom Magmin
 ausgeht. Misserfolg: 7 (2W6) Feuerschaden. Erfolg:
-
 Halber Schaden.
 
 ###### Aktionen
 
 **Berührung:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (2W4+2) Feuerschaden. Wenn das Ziel eine
 Kreatur oder ein brennbarer Gegenstand ist, der nicht
 getragen oder gehalten wird, fängt es Feuer.
@@ -44852,7 +43548,6 @@ getragen oder gehalten wird, fängt es Feuer.
 ###### Bonusaktionen
 
 **Entflammte Beleuchtung:** Der Magmin lässt sich selbst
-
 in Flammen aufgehen, oder er löscht seine Flammen.
 Brennend spendet der Magmin in einem Radius von
 drei Metern helles Licht und in einem Radius von
@@ -44864,10 +43559,8 @@ weiteren drei Metern dämmriges Licht.
 
 Große Monstrosität, rechtschaffen böse
 
-| RK 14 | Initiative +3 (13) |
-| --- | --- |
-| TP 68 (8W10+24) |  |
-
+RK 14 Initiative +3 (13)
+TP 68 (8W10+24)
 Bewegungsrate 9 m, Fliegen 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -44877,24 +43570,19 @@ Stä 17 +3 +3 GeS 16 +3 +3 Kon 17 +3 +3
 Int 7 −2 −2 WeI 12 +1 +1 Cha 8 −1 −1
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
-
 Sprachen Gemeinsprache
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Mantikor führt drei Angriffe
-
 mit Zerfetzen oder Schwanzstacheln in beliebiger
-
 Kombination aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Hiebschaden.
 
 **Schwanzstacheln:** Fernkampfangriffswurf: +5,
-
 Reichweite 30/60 m. Treffer: 7 (1W8+3) Stichschaden.
 
 ### Mantler
@@ -44903,10 +43591,8 @@ Reichweite 30/60 m. Treffer: 7 (1W8+3) Stichschaden.
 
 Große Aberration, chaotisch neutral
 
-| RK 14 | Initiative +5 (15) |
-| --- | --- |
-| TP 91 (14W10+14) |  |
-
+RK 14 Initiative +5 (15)
+TP 91 (14W10+14)
 Bewegungsrate 3 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -44917,26 +43603,21 @@ Int 13 +1 +1 WeI 14 +2 +2 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +5
 Immunitäten Verängstigt
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 12
 Sprachen Gemeinsprache der Unterreiche, Tiefensprache
-
 HG 8 (EP 3.900; ÜB +3)
 
 ###### Merkmale
 
 **Lichtempfindlich:** Der Mantler ist in hellem Licht bei
-
 Angriffswürfen im Nachteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Mantler führt einen Anheften-
-
 Angriff und zwei Schwanzangriffe aus.
 
 **Anheften:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 13 (3W6+3) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist, heftet der
 Mantler sich an es an. Wenn der Mantler angeheftet ist,
@@ -44944,16 +43625,15 @@ ist das Ziel blind, und der Mantler kann keine Anheften-
 Angriffe gegen andere Ziele ausführen. Außerdem halbiert
 der Mantler jeden Schaden, den er erleidet (abgerundet),
 und das Ziel erleidet die gleiche Menge an Schaden.
+
 Der Mantler kann sich lösen, indem er 1,5 Meter
 Bewegung verbraucht. Das Ziel oder eine Kreatur
 im Abstand von bis zu 1,5 Metern von ihm kann eine
 Aktion ausführen und versuchen, den Mantler zu lösen.
 Dies gelingt mit einem erfolgreichen SG-14-Stärkewurf
-
 (Athletik).
 
 **Schwanz:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 8 (1W10+3) Hiebschaden.
 
 ###### Bonusaktionen
@@ -44961,20 +43641,16 @@ Treffer: 8 (1W10+3) Hiebschaden.
 Phantome (Aufladung nach einer kurzen oder langen
 
 **Rast):** Der Mantler wirkt den Zauber Spiegelbilder
-
 mit Weisheit als Attribut zum Zauberwirken, ohne
 Zauberkomponenten zu benötigen. Der Zauber endet
 vorzeitig, wenn der Mantler seinen Zug in hellem Licht
-
 beginnt oder beendet.
 
 **Stöhnen:** Weisheitsrettungswurf: SG 13; jede Kreatur
-
 in einer Ausströmung von 18 Metern, die vom Mantler
 ausgeht. Misserfolg: Das Ziel ist bis zum Ende des
 nächsten Zugs des Mantlers verängstigt. Erfolg: Das Ziel
 ist 24 Stunden lang gegen das Stöhnen dieses Mantlers
-
 immun.
 
 ### Marilith
@@ -44983,86 +43659,65 @@ immun.
 
 Großer Unhold (Dämon), chaotisch böse
 
-| RK 16 | Initiative +10 (20) |
-| --- | --- |
-| TP 220 (21W10+105) |  |
-
+RK 16 Initiative +10 (20)
+TP 220 (21W10+105)
 Bewegungsrate 12 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 18 +4 +9 G 20 +5 +5 K 20 +5 +10
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 18 +4 +9 GeS 20 +5 +5 Kon 20 +5 +10
 Int 18 +4 +4 WeI 16 +3 +8 Cha 20 +5 +10
 
 Fertigkeiten Wahrnehmung +8
-
 Resistenzen Blitz, Feuer, Kälte
-
 Immunitäten Gift; Vergiftet
-
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 18
 Sprachen Abyssisch; Telepathie auf 36 m
-
 HG 16 (EP 15.000; ÜB +5)
 
 ###### Merkmale
 
 **Dämonische Genesung:** Wenn der Marilith außerhalb
-
 des Abyss stirbt, löst sein Körper sich zu einer
 widerlichen Flüssigkeit auf. Der Marilith erhält sofort
 einen neuen Körper, der mit allen Trefferpunkten
-
 irgendwo im Abyss aufersteht.
 
 **Magieresistenz:** Der Marilith ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Reaktiv:** Der Marilith kann im Kampf in jedem Zug
-
 eine Reaktion ausführen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Marilith führt sechs Paktklinge-
-
 Angriffe aus und setzt Umschlingen ein.
 
 **Paktklinge:** Nahkampfangriffswurf: +10,
-
 Reichweite 1,5 m. Treffer: 10 (1W10+5) Hiebschaden
+plus 7 (2W6) nekrotischer Schaden.
 
 **Umschlingen:** Stärkerettungswurf: SG 17; eine Kreatur
-
 von höchstens mittelgroßer Größe im Abstand von
 bis zu 1,5 Metern vom Marilithen, die er sehen kann.
 Misserfolg: 15 (2W10+4) Wuchtschaden. Das Ziel wird
 gepackt (Flucht-SG 14). Solange es gepackt bleibt, ist es
-
 außerdem festgesetzt.
 
 ###### Bonusaktionen
 
 **Teleportieren (Aufladung 5–6):** Der Marilith
-
 teleportiert sich bis zu 36 Meter weit in einen freien
-
 Bereich, den er sehen kann.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Der Marilith wird von einem
-
 Nahkampfangriffswurf getroffen, während er eine Waffe
 hält. Antwort: Der Marilith fügt seiner RK gegen diesen
 Angriff 5 hinzu, sodass der Angriff möglicherweise
-
 misslingt.
 
 ### Medusa
@@ -45071,48 +43726,41 @@ misslingt.
 
 Mittelgroße Monstrosität, rechtschaffen böse
 
-| RK 15 | Initiative +6 (16) |  |
-| --- | --- | --- |
-| TP 127 (17W8+51) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +6 (16)
+TP 127 (17W8+51)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 17 +3 +3 Kon 16 +3 +3
 Int 12 +1 +1 WeI 13 +1 +4 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +6, Täuschen +5,
-
 Wahrnehmung +4
-
 Sinne Dunkelsicht 45 m; Passive Wahrnehmung 14
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Medusa führt entweder zwei
-
 Klauenangriffe und einen Schlangenhaar-Angriff oder
 aber drei Giftstrahl-Angriffe aus.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Hiebschaden.
 
 **Schlangenhaar:** Nahkampfangriffswurf: +6,
-
 Reichweite 1,5 m. Treffer: 5 (1W4+3) Stichschaden
-
 plus 14 (4W6) Giftschaden.
 
 **Giftstrahl:** Fernkampfangriffswurf: +5, Reichweite 45 m.
-
 Treffer: 11 (2W8+2) Giftschaden.
 
 ###### Bonusaktionen
 
 **Versteinernder Blick (Aufladung 5–6):** Konstitutions-
-
 rettungswurf: SG 13; jede Kreatur in einem Kegel von
 neun Metern. Wenn die Medusa im Kegel ihre Reflexion
 sieht, muss sie selbst den Rettungswurf ausführen. Erster
@@ -45120,6 +43768,7 @@ Misserfolg: Das Ziel ist festgesetzt und wiederholt den
 Rettungswurf am Ende seines nächsten Zugs, sofern es
 auch dann noch festgesetzt ist. Bei einem Erfolg endet
 der Effekt bei ihm. Zweiter Misserfolg: Das Ziel ist nicht
+mehr festgesetzt, sondern versteinert.
 
 ### Meervolk
 
@@ -45127,36 +43776,28 @@ der Effekt bei ihm. Zweiter Misserfolg: Das Ziel ist nicht
 
 Mittelgroßer Elementar, neutral
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 11 (2W8+2) |  |
-
+RK 11 Initiative +1 (11)
+TP 11 (2W8+2)
 Bewegungsrate 3 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 10 +0 +0 GeS 13 +1 +1 Kon 12 +1 +1
-I 11 +0 +0 W 14 +2 +2 C 12 +1 +1
+Int 11 +0 +0 WeI 14 +2 +2 Cha 12 +1 +1
 
-| nt eI ha |
-| --- |
-| Sinne Passive Wahrnehmung 12 |
-
+Sinne Passive Wahrnehmung 12
 Sprachen Gemeinsprache, Urtümlich (Aqual)
-
 HG 1/8 (EP 25; ÜB +2)
 
 ###### Merkmale
 
 **Amphibisch:** Der Meervolk-Humanoide kann Luft und
-
 Wasser atmen.
 
 ###### Aktionen
 
 **Ozeanischer Speer:** Nah- oder Fernkampfangriffswurf:
-
 +2, Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
 3 (1W6) Stichschaden plus 2 (1W4) Kälteschaden.
 Ist das Ziel eine Kreatur, so ist seine Bewegungsrate
@@ -45171,48 +43812,41 @@ Art in die Hand des Meervolk-Humanoiden zurück.
 
 Kleiner Elementar, neutral böse
 
-| RK 10 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 17 (5W6) Bewegungsrate 9 m, Fliegen 9 m |  |  |
+RK 10 Initiative +0 (10)
+TP 17 (5W6)
+Bewegungsrate 9 m, Fliegen 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 5 −3 −3 GeS 11 +0 +0 Kon 10 +0 +0
 Int 11 +0 +0 WeI 10 +0 +0 Cha 12 +1 +1
 
 Fertigkeiten Heimlichkeit +2
-
 Immunitäten Feuer, Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Urtümlich (Aqual, Ignal)
-
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Merkmale
 
 **Todesexplosion:** Der Mephit explodiert, wenn er stirbt.
-
 Geschicklichkeitsrettungswurf: SG 10; jede Kreatur in
 einer Ausströmung von 1,5 Metern, die vom Mephiten
 ausgeht. Misserfolg: 5 (2W4) Feuerschaden. Erfolg:
-
 Halber Schaden.
 
 **Verschwommene Gestalt:** Angriffswürfe gegen den
-
 Mephiten sind im Nachteil, sofern der Mephit nicht
-
 kampfunfähig ist.
 
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 2 (1W4) Hiebschaden plus 2 (1W4)
-
 Feuerschaden.
 
 **Dampfodem (Aufladung 6):** Konstitutionsrettungswurf:
-
 SG 10; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 5 (2W4) Feuerschaden, und die Bewegungsrate
 des Ziels ist bis zum Ende des nächsten Zugs des
@@ -45224,28 +43858,26 @@ gewährt keine Resistenz gegen diesen Feuerschaden.
 
 Kleiner Elementar, neutral böse
 
-| RK 11 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 21 (6W6) Bewegungsrate 9 m, Fliegen 9 m |  |  |
+RK 11 Initiative +1 (11)
+TP 21 (6W6)
+Bewegungsrate 9 m, Fliegen 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 7 −2 −2 GeS 13 +1 +1 Kon 10 +0 +0
 Int 9 −1 −1 WeI 11 +0 +0 Cha 12 +1 +1
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +2
-
 Anfälligkeiten Feuer
-
 Immunitäten Gift, Kälte; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
 Sprachen Urtümlich (Aqual, Aural)
-
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Todesexplosion:** Der Mephit explodiert, wenn er stirbt.
-
 Konstitutionsrettungswurf: SG 10; jede Kreatur in einer
 Ausströmung von 1,5 Metern, die vom Mephiten ausgeht.
 Misserfolg: 5 (2W4) Kälteschaden. Erfolg: Halber Schaden.
@@ -45253,122 +43885,99 @@ Misserfolg: 5 (2W4) Kälteschaden. Erfolg: Halber Schaden.
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 3 (1W4+1) Hiebschaden plus 2 (1W4)
-
 Kälteschaden.
 
 **Frostodem (Aufladung 6):** Konstitutionsrettungswurf:
-
 SG 10; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 7 (3W4) Kälteschaden. Erfolg: Halber Schaden.
 
 **Nebelwolke (1-mal täglich):** Der Mephit wirkt
-
 den Zauber Nebelwolke mit Charisma als Attribut
 zum Zauberwirken, ohne Zauberkomponenten zu
-
 benötigen.
 
 #### Magma-Mephit
 
 Kleiner Elementar, neutral böse
 
-| RK 11 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 18 (4W6+4) Bewegungsrate 9 m, Fliegen 9 m |  |  |
+RK 11 Initiative +1 (11)
+TP 18 (4W6+4)
+Bewegungsrate 9 m, Fliegen 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 8 −1 −1 GeS 12 +1 +1 Kon 12 +1 +1
 Int 7 −2 −2 WeI 10 +0 +0 Cha 10 +0 +0
-
 Fertigkeiten Heimlichkeit +3
 Anfälligkeiten Kälte
-
 Immunitäten Feuer, Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Urtümlich (Ignal, Terral)
-
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Todesexplosion:** Der Mephit explodiert, wenn er stirbt.
-
 Geschicklichkeitsrettungswurf: SG 11; jede Kreatur in
 einer Ausströmung von 1,5 Metern, die vom Mephiten
 ausgeht. Misserfolg: 7 (2W6) Feuerschaden. Erfolg:
-
 Halber Schaden.
 
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 3 (1W4+1) Hiebschaden plus 3 (1W6)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 6):** Geschicklichkeits-
-
 rettungswurf: SG 11; jede Kreatur in einem Kegel
 von 4,5 Metern. Misserfolg: 7 (2W6) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 #### Staub-Mephit
 
 Kleiner Elementar, neutral böse
 
-| RK 12 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 17 (5W6) Bewegungsrate 9 m, Fliegen 9 m |  |  |
+RK 12 Initiative +2 (12)
+TP 17 (5W6)
+Bewegungsrate 9 m, Fliegen 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 5 −3 −3 G 14 +2 +2 K 10 +0 +0
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 5 −3 −3 GeS 14 +2 +2 Kon 10 +0 +0
 Int 9 −1 −1 WeI 11 +0 +0 Cha 10 +0 +0
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
-
 Anfälligkeiten Feuer
-
 Immunitäten Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
 Sprachen Urtümlich (Aural, Terral)
-
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Todesexplosion:** Der Mephit explodiert, wenn er stirbt.
-
 Geschicklichkeitsrettungswurf: SG 10; jede Kreatur in
 einer Ausströmung von 1,5 Metern, die vom Mephiten
 ausgeht. Misserfolg: 5 (2W4) Wuchtschaden. Erfolg:
-
 Halber Schaden.
 
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Hiebschaden.
 
 **Blendender Odem (Aufladung 6):** Geschicklichkeits-
-
 rettungswurf: SG 10; jede Kreatur in einem Kegel von
 4,5 Metern. Misserfolg: Das Ziel ist bis zum Ende des
 nächsten Zugs des Mephiten blind.
 
 **Schlaf (1-mal täglich):** Der Mephit wirkt den Zauber
-
 Schlaf mit Charisma als Attribut zum Zauberwirken,
 ohne Zauberkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 10).
 
 ### Messingdrachen
@@ -45377,27 +43986,19 @@ rettungswurf-SG 10).
 
 Mittelgroßer Drache (metallisch), chaotisch gut
 
-| RK 15 | Initiative +2 (12) |
-| --- | --- |
-| TP 22 (4W8+4) |  |
-
+RK 15 Initiative +2 (12)
+TP 22 (4W8+4)
 Bewegungsrate 9 m, Fliegen 18 m, Graben 4,5 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 15 +2 +2 GeS 10 +0 +2 Kon 13 +1 +1
-I 10 +0 +0 W 11 +0 +2 C 13 +1 +1
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 10 +0 +0 WeI 11 +0 +2 Cha 13 +1 +1
 
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
-
 Immunitäten Feuer
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 1 (EP 200; ÜB +2)
@@ -45405,17 +44006,14 @@ HG 1 (EP 200; ÜB +2)
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (1W10+2) Hiebschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 11; jede Kreatur in einer sechs Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 14 (4W6)
 Feuerschaden. Erfolg: Halber Schaden.
 
 **Schlafodem:** Konstitutionsrettungswurf: SG 11; jede
-
 Kreatur in einem Kegel von 4,5 Metern. Misserfolg:
 Das Ziel ist bis zum Ende seines nächsten Zugs
 kampfunfähig. Dann wiederholt es den Rettungswurf.
@@ -45423,17 +44021,14 @@ Zweiter Misserfolg: Das Ziel ist eine Minute lang
 bewusstlos. Dieser Effekt endet beim Ziel, wenn es
 Schaden erleidet oder eine Kreatur im Abstand von
 bis zu 1,5 Metern von ihm eine Aktion ausführt,
-
 um es zu wecken.
 
 #### Junger Messingdrache
 
 Großer Drache (metallisch), chaotisch gut
 
-| RK 17 | Initiative +3 (13) |
-| --- | --- |
-| TP 110 (13W10+39) |  |
-
+RK 17 Initiative +3 (13)
+TP 110 (13W10+39)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -45443,38 +44038,28 @@ Stä 19 +4 +4 GeS 10 +0 +3 Kon 17 +3 +3
 Int 12 +1 +1 WeI 11 +0 +3 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +3, Überzeugen +5,
-
 Wahrnehmung +6
 Immunitäten Feuer
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 16
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann zwei Angriffe durch einen Einsatz
-
 von Schlafodem ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 15 (2W10+4) Hiebschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 14; jede Kreatur in einer 12 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 38 (11W6)
 Feuerschaden. Erfolg: Halber Schaden.
 
 **Schlafodem:** Konstitutionsrettungswurf: SG 14; jede
-
 Kreatur in einem Kegel von neun Metern. Misserfolg:
 Das Ziel ist bis zum Ende seines nächsten Zugs
 kampfunfähig. Dann wiederholt es den Rettungswurf.
@@ -45482,97 +44067,68 @@ Zweiter Misserfolg: Das Ziel ist eine Minute lang
 bewusstlos. Dieser Effekt endet beim Ziel, wenn es
 Schaden erleidet oder eine Kreatur im Abstand von
 bis zu 1,5 Metern von ihm eine Aktion ausführt,
-
 um es zu wecken.
 
 #### Ausgewachsener Messingdrache
 
 Riesiger Drache (metallisch), chaotisch gut
 
-| RK 18 | Initiative +10 (20) |
-| --- | --- |
-| TP 172 (15W12+75) |  |
-
+RK 18 Initiative +10 (20)
+TP 172 (15W12+75)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 23 +6 +6 G 10 +0 +5 K 21 +5 +5
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 23 +6 +6 GeS 10 +0 +5 Kon 21 +5 +5
 Int 14 +2 +2 WeI 13 +1 +6 Cha 17 +3 +3
 
 Fertigkeiten Geschichte +7, Heimlichkeit +5,
-
 Überzeugen +8, Wahrnehmung +11
 Immunitäten Feuer
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 21
-
 Sprachen Drakonisch, Gemeinsprache
 HG 13 (EP 10.000 oder 11.500 im Hort; ÜB +5)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Schlafodem oder (B) Zauberwirken ersetzen,
 um den Zauber Sengender Strahl zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +11, Reichweite 3 m.
-
 Treffer: 17 (2W10+6) Hiebschaden plus 4 (1W8)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 18; jede Kreatur in einer 18 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 45 (10W8)
 Feuerschaden. Erfolg: Halber Schaden.
 
 **Schlafodem:** Konstitutionsrettungswurf: SG 18; jede
-
 Kreatur in einem Kegel von 18 Metern. Misserfolg:
 Das Ziel ist bis zum Ende seines nächsten Zugs
 kampfunfähig. Dann wiederholt es den Rettungswurf.
 Zweiter Misserfolg: Das Ziel ist zehn Minuten lang
+bewusstlos. Dieser Effekt endet beim Ziel, wenn es
 Schaden erleidet oder eine Kreatur im Abstand von bis
 zu 1,5 Metern von ihm eine Aktion ausführt, um es zu
-
 wecken.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
-###### Aktionen
-
-**Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
-Angriffe aus. Er kann einen Angriff durch einen Einsatz
-von (A) Schlafodem oder (B) Zauberwirken ersetzen, um
-
-| Zauber mit Charisma als Attribut zum Zauberwirken, | den Zauber Sengender Strahl (Version des 3. Grades) |
-| --- | --- |
-| ohne Materialkomponenten zu benötigen (Zauberrettungswurf-SG 16): | zu wirken. |
+Zauber mit Charisma als Attribut zum Zauberwirken,
+ohne Materialkomponenten zu benötigen (Zauber-
+rettungswurf-SG 16):
 
 **Beliebig oft:** Einfache Illusion, Gestaltwandel (nur in Tier-
-
 oder humanoider Gestalt; durch den Zauber werden
 keine temporären Trefferpunkte erhalten, und zum
 Aufrechterhalten des Zaubers sind weder Konzentration
@@ -45580,7 +44136,6 @@ noch temporäre Trefferpunkte erforderlich), Magie
 entdecken, Mit Tieren sprechen, Sengender Strahl
 
 **Je 1-mal täglich:** Gedanken wahrnehmen,
-
 Wetterkontrolle
 
 ###### Legendäre Aktionen
@@ -45592,17 +44147,13 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Loderndes Licht:** Der Drache setzt Zauberwirken ein,
-
 um den Zauber Sengender Strahl zu wirken.
 
 **Sengende Sande:** Geschicklichkeitsrettungswurf: SG 16;
-
 eine Kreatur im Abstand von bis zu 36 Metern vom
 Drachen, die er sehen kann. Misserfolg: 27 (6W8)
 Feuerschaden, und die Bewegungsrate des Ziels ist bis
@@ -45614,10 +44165,8 @@ Beginn seines nächsten Zugs erneut ausführen.
 
 Gigantischer Drache (metallisch), chaotisch gut
 
-| RK 20 | Initiative +12 (22) |
-| --- | --- |
-| TP 332 (19W20+133) |  |
-
+RK 20 Initiative +12 (22)
+TP 332 (19W20+133)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -45628,40 +44177,36 @@ Int 16 +3 +3 WeI 15 +2 +8 Cha 22 +6 +6
 
 Fertigkeiten Geschichte +9, Heimlichkeit +6,
 Überzeugen +12, Wahrnehmung +14
-
 Immunitäten Feuer
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 24
-
 Sprachen Drakonisch, Gemeinsprache
 HG 20 (EP 25.000 oder 33.000 im Hort; ÜB +6)
 
 ###### Merkmale
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
+###### Aktionen
+
+**Mehrfachangriff:** Der Drache führt drei Zerfetzen-
+Angriffe aus. Er kann einen Angriff durch einen Einsatz
+von (A) Schlafodem oder (B) Zauberwirken ersetzen, um
+den Zauber Sengender Strahl (Version des 3. Grades)
+zu wirken.
+
 **Zerfetzen:** Nahkampfangriffswurf: +14, Reichweite 4,5 m.
-
 Treffer: 19 (2W10+8) Hiebschaden plus 7 (2W6)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 21; jede Kreatur in einer 27 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 58 (13W8)
 Feuerschaden. Erfolg: Halber Schaden.
 
 **Schlafodem:** Konstitutionsrettungswurf: SG 21; jede
-
 Kreatur in einem Kegel von 27 Metern. Misserfolg:
 Das Ziel ist bis zum Ende seines nächsten Zugs
 kampfunfähig. Dann wiederholt es den Rettungswurf.
@@ -45669,18 +44214,14 @@ Zweiter Misserfolg: Das Ziel ist zehn Minuten lang
 bewusstlos. Dieser Effekt endet beim Ziel, wenn es
 Schaden erleidet oder eine Kreatur im Abstand von bis
 zu 1,5 Metern von ihm eine Aktion ausführt, um es zu
-
 wecken.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 20):
 
 **Beliebig oft:** Einfache Illusion, Gestaltwandel (nur in
-
 Tier- oder humanoider Gestalt; durch den Zauber
 werden keine temporären Trefferpunkte erhalten,
 und zum Aufrechterhalten des Zaubers sind weder
@@ -45689,7 +44230,6 @@ erforderlich), Magie entdecken, Mit Tieren sprechen,
 Sengender Strahl (Version des 3. Grades)
 
 **Je 1-mal täglich:** Gedanken wahrnehmen,
-
 Wetterkontrolle
 
 ###### Legendäre Aktionen
@@ -45701,19 +44241,14 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Loderndes Licht:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Sengender Strahl (Version des
-
 3. Grades) zu wirken.
 
 **Sengende Sande:** Geschicklichkeitsrettungswurf: SG 20;
-
 eine Kreatur im Abstand von bis zu 36 Metern vom
 Drachen, die er sehen kann. Misserfolg: 36 (8W8)
 Feuerschaden, und die Bewegungsrate des Ziels ist bis
@@ -45727,26 +44262,25 @@ Beginn seines nächsten Zugs erneut ausführen.
 
 Mittelgroße Monstrosität, neutral
 
-| RK 12 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 58 (9W8+18) Bewegungsrate 6 m |  |  |
+RK 12 Initiative +3 (13)
+TP 58 (9W8+18)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 12 +1 +1 Kon 15 +2 +2
 Int 5 −3 −3 WeI 13 +1 +1 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +5
 Immunitäten Säure; Liegend
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Haftend (nur in Gegenstandgestalt):** Der Mimik bleibt
-
 an allem haften, was ihn berührt. Bleibt er an einer
 Kreatur von höchstens riesiger Größe haften, so wird
 die Kreatur gepackt (Flucht-SG 13). Attributswürfe zum
@@ -45755,25 +44289,21 @@ Entkommen aus diesem Haltegriff sind im Nachteil.
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5 (im Vorteil, wenn das
-
 Ziel vom Mimik gepackt wurde), Reichweite 1,5 m.
 Treffer: 7 (1W8+3) Stichschaden – oder 12 (2W8+3)
 Stichschaden, wenn das Ziel vom Mimik gepackt
 wurde – plus 4 (1W8) Säureschaden.
 
 **Scheinfuß:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Wuchtschaden plus 4 (1W8) Säure-
 schaden. Wenn das Ziel eine Kreatur von höchstens
 großer Größe ist, wird es gepackt (Flucht-SG 13).
 Attributswürfe zum Entkommen aus diesem Haltegriff
-
 sind im Nachteil.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Mimik nimmt die Gestalt eines
-
 Gegenstands von kleiner oder mittelgroßer Größe an,
 wobei er seine Spielwerte beibehält, oder er nimmt
 wieder seine wahre Gestalt an. Ausrüstung, die er trägt
@@ -45785,46 +44315,43 @@ oder hält, wird nicht verwandelt.
 
 Große Monstrosität, chaotisch böse
 
-| RK 14 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 85 (10W10+30) Bewegungsrate 12 m |  |  |
+RK 14 Initiative +0 (10)
+TP 85 (10W10+30)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 11 +0 +0 Kon 16 +3 +3
 Int 6 −2 −2 WeI 16 +3 +3 Cha 9 −1 −1
-
 Fertigkeiten Überlebenskunst +7, Wahrnehmung +7
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 17
-
 Sprachen Abyssisch
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Abyssische Glefe:** Nahkampfangriffswurf: +6,
-
 Reichweite 3 m. Treffer: 10 (1W12+4) Hiebschaden
 plus 10 (3W6) nekrotischer Schaden.
 
 **Zerfleischen (Aufladung 5–6):** Nahkampfangriffswurf:
-
 +6, Reichweite 1,5 m. Treffer: 18 (4W6+4) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens großer
 Größe ist und der Minotaurus sich unmittelbar vor
 dem Treffer mindestens drei Meter weit in gerader Linie
 auf das Ziel zubewegt hat, erleidet das Ziel zusätzlich
 10 (3W6) Stichschaden, wird umgestoßen und hat den
-
 Zustand Liegend.
 
 ### Modernder Schlurfer
 
 #### Modernder Schlurfer
 
-| Große Pflanze, gesinnungslos |  |
-| --- | --- |
-| RK 15 TP 110 (13W10+39) | Initiative −1 (9) |
+Große Pflanze, gesinnungslos
 
+RK 15 Initiative −1 (9)
+TP 110 (13W10+39)
 Bewegungsrate 9 m, Schwimmen 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -45835,49 +44362,40 @@ Int 5 −3 −3 WeI 10 +0 +0 Cha 5 −3 −3
 
 Fertigkeiten Heimlichkeit +3
 Resistenzen Feuer, Kälte
-
 Immunitäten Blitz; Erschöpft, Taub
 Sinne Blindsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Blitzabsorption:** Der modernde Schlurfer erleidet durch
-
 Blitze keinen Schaden, sondern erhält Trefferpunkte in
-
 Höhe des Blitzschadens zurück.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der modernde Schlurfer führt drei
-
 Geladenes-Tentakel-Angriffe aus. Er kann einen Angriff
 durch einen Einsatz von Einhüllen ersetzen.
 
 **Geladenes Tentakel:** Nahkampfangriffswurf: +7,
-
 Reichweite 3 m. Treffer: 7 (1W6+4) Wuchtschaden plus
 5 (2W4) Blitzschaden. Wenn das Ziel eine Kreatur von
 höchstens mittelgroßer Größe ist, zieht der modernde
 Schlurfer es 1,5 Meter weit in gerader Linie auf sich zu.
 
 **Einhüllen:** Stärkerettungswurf: SG 15; eine Kreatur
-
 von höchstens mittelgroßer Größe im Abstand von
 bis zu 1,5 Metern. Misserfolg: Das Ziel wird in den
 Bereich des modernden Schlurfers gezogen und
 gepackt (Flucht-SG 14). Das gepackte Ziel ist blind und
 festgesetzt und erleidet zu Beginn jedes seiner Züge
-
-| 10 (3W6) Blitzschaden. Bewegt sich der modernde | Fertigkeiten Geschichte +5, Religion +5, Wahrnehmung +9 |
-| --- | --- |
-| Schlurfer, so bewegt sich das gepackte Ziel mit | Anfälligkeiten Feuer |
-| ihm. Dies verbraucht keine zusätzliche Bewegung. | Immunitäten Gift, Nekrotisch; Bezaubert, Erschöpft, |
-| Der modernde Schlurfer kann mit dieser Aktion nur | Gelähmt, Verängstigt, Vergiftet |
-| jeweils eine Kreatur gepackt halten. | Sinne Wahrer Blick 18 m; Passive Wahrnehmung 19 |
+10 (3W6) Blitzschaden. Bewegt sich der modernde
+Schlurfer, so bewegt sich das gepackte Ziel mit
+ihm. Dies verbraucht keine zusätzliche Bewegung.
+Der modernde Schlurfer kann mit dieser Aktion nur
+jeweils eine Kreatur gepackt halten.
 
 ### Mumien
 
@@ -45885,31 +44403,29 @@ festgesetzt und erleidet zu Beginn jedes seiner Züge
 
 Kleiner oder mittelgroßer Untoter, rechtschaffen böse
 
-| RK 11 | Initiative −1 (9) |  |
-| --- | --- | --- |
-| TP 58 (9W8+18) Bewegungsrate 6 m |  |  |
+RK 11 Initiative −1 (9)
+TP 58 (9W8+18)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 8 −1 −1 Kon 15 +2 +2
 Int 6 −2 −2 WeI 12 +1 +3 Cha 12 +1 +1
 
 Anfälligkeiten Feuer
-
 Immunitäten Gift, Nekrotisch; Bezaubert, Erschöpft,
 Gelähmt, Verängstigt, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
 Sprachen Gemeinsprache und zwei weitere Sprachen
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Mumie führt zwei Fäulnisfaust-
-
 Angriffe aus und setzt Fürchterliches Starren ein.
 
 **Fäulnisfaust:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 8 (1W10+3) Wuchtschaden
 plus 10 (3W6) nekrotischer Schaden. Wenn das Ziel
 eine Kreatur ist, wird es verflucht. Das verfluchte
@@ -45918,62 +44434,63 @@ Trefferpunktemaximum normalisiert sich nicht nach
 einer langen Rast und wird alle 24 Stunden um
 10 (3W6) verringert. Wenn die Trefferpunkte einer
 Kreatur durch diesen Angriff auf 0 sinken, stirbt die
-
 Kreatur und zerfällt zu Staub.
 
 **Fürchterliches Starren:** Weisheitsrettungswurf: SG 11;
-
 eine Kreatur im Abstand von bis zu 18 Metern von der
 Mumie, die von der Mumie gesehen werden kann.
 Misserfolg: Das Ziel ist bis zum Ende des nächsten Zugs
 der Mumie verängstigt. Erfolg: Das Ziel ist 24 Stunden
 lang gegen das Fürchterliche Starren dieser Mumie
-
 immun.
 
 #### Mumienfürst
 
 Kleiner oder mittelgroßer Untoter (Kleriker), rechtschaffen
-
 böse
 
+RK 17 Initiative +10 (20)
+TP 187 (25W8+75)
+Bewegungsrate 9 m
+
+| MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
+
+Stä 18 +4 +4 GeS 10 +0 +0 Kon 17 +3 +3
+Int 11 +0 +5 WeI 19 +4 +9 Cha 16 +3 +3
+Fertigkeiten Geschichte +5, Religion +5, Wahrnehmung +9
+Anfälligkeiten Feuer
+Immunitäten Gift, Nekrotisch; Bezaubert, Erschöpft,
+Gelähmt, Verängstigt, Vergiftet
+Sinne Wahrer Blick 18 m; Passive Wahrnehmung 19
 Sprachen Gemeinsprache und drei weitere Sprachen
 HG 15 (EP 13.000 oder 15.000 im Hort; ÜB +5)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn die Mumie bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn die Mumie bei einem Rettungswurf
 scheitert, kann sie beschließen, ihn stattdessen zu
-
 bestehen.
 
 **Magieresistenz:** Die Mumie ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Untote Genesung:** Wenn die Mumie zerstört wird, ihr
-
 Herz jedoch noch intakt ist, erhält sie nach 24 Stunden
 einen neuen Körper, der mit allen Trefferpunkten
 aufersteht. Der neue Körper erscheint in einem freien
 Bereich im Hort der Mumie. Das Herz ist ein winziger
 Gegenstand, besitzt eine RK von 17, 10 Trefferpunkte
 und ist gegen alle Schadensarten bis auf Feuerschaden
-
 immun.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Mumie führt einen Fäulnisfaust-
-
 oder einen Negative-Energie-kanalisieren-Angriff aus
 und setzt Fürchterliches Starren ein.
 
 **Fäulnisfaust:** Nahkampfangriffswurf: +9,
-
 Reichweite 1,5 m. Treffer: 15 (2W10+4) Wuchtschaden
 plus 10 (3W6) nekrotischer Schaden. Wenn das Ziel
 eine Kreatur ist, wird es verflucht. Das verfluchte
@@ -45982,49 +44499,32 @@ erhält durch eine lange Rast keine Vorzüge, und sein
 Trefferpunktemaximum wird alle 24 Stunden um
 10 (3W6) verringert. Wenn die Trefferpunkte einer
 Kreatur durch diesen Angriff auf 0 sinken, stirbt die
-
 Kreatur und zerfällt zu Staub.
 
 **Negative Energie kanalisieren:** Fernkampfangriffswurf:
-
 +9, Reichweite 18 m. Treffer: 25 (6W6+4) nekrotischer
-
 Schaden.
 
 **Fürchterliches Starren:** Weisheitsrettungswurf: SG 17;
-
 eine Kreatur im Abstand von bis zu 18 Metern von der
 Mumie, die von der Mumie gesehen werden kann.
 Misserfolg: 25 (6W6+4) psychischer Schaden, und das
 Ziel ist bis zum Beginn des nächsten Zugs der Mumie
-
 gelähmt.
 
 **Zauberwirken:** Die Mumie wirkt einen der folgenden
-
-| RK 17 | Initiative +10 (20) |  |
-| --- | --- | --- |
-| TP 187 (25W8+75) |  | Zauber mit Weisheit als Attribut zum Zauberwirken, |
-| Bewegungsrate 9 m |  | ohne Materialkomponenten zu benötigen (Zauberrettungswurf-SG 17, +9 auf Treffer mit Zauberangriffen): |
-| MOD RW | MOD RW | MOD RW |
-
-S 18 +4 +4 G 10 +0 +0 K 17 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
-Int 11 +0 +5 WeI 19 +4 +9 Cha 16 +3 +3
+Zauber mit Weisheit als Attribut zum Zauberwirken,
+ohne Materialkomponenten zu benötigen (Zauber-
+rettungswurf-SG 17, +9 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Magie bannen, Thaumaturgie
 
 **Je 1-mal täglich:** Insektenplage (Version des 7. Grades),
-
 Leid, Tote beleben
 
 ###### Reaktionen
 
 **Wirbelwind aus Sand:** Auslöser: Die Mumie wird von
-
 einem Angriffswurf getroffen. Antwort: Die Mumie
 fügt ihrer RK gegen diesen Angriff 2 hinzu, sodass der
 Angriff möglicherweise misslingt, und sie teleportiert
@@ -46032,7 +44532,6 @@ sich bis zu 18 Meter weit in einen freien Bereich, den
 sie sehen kann. Jede Kreatur ihrer Wahl im Abstand von
 bis zu 1,5 Metern von ihrem Zielbereich, die von ihr
 gesehen werden kann, ist bis zum Ende des nächsten
-
 Zugs der Mumie blind.
 
 ###### Legendäre Aktionen
@@ -46044,18 +44543,15 @@ Zu Beginn jedes ihrer Züge stehen der Mumie wieder
 alle ausgeführten legendären Aktionen zur Verfügung.
 
 **Nekrotischer Schlag:** Die Mumie führt einen Fäulnisfaust-
-
 oder einen Negative-Energie-kanalisieren-Angriff aus.
 
 **Schreckensbefehl:** Die Mumie wirkt den Zauber Befehl
-
 (Version des 2. Grades). Ihr Attribut zum Zauberwirken
 ist dasselbe wie beim Ausführen der Zauberwirken-
 Aktion. Die Mumie kann diese Aktion erst nach Beginn
 ihres nächsten Zugs erneut ausführen.
 
 **Starren:** Die Mumie setzt Fürchterliches Starren ein.
-
 Die Mumie kann diese Aktion erst nach Beginn ihres
 nächsten Zugs erneut ausführen.
 
@@ -46063,53 +44559,41 @@ nächsten Zugs erneut ausführen.
 
 #### Nachtmahr
 
-| Großer Unhold, neutral böse |  |
-| --- | --- |
-| RK 13 TP 68 (8W10+24) | Initiative +2 (12) |
+Großer Unhold, neutral böse
 
+RK 13 Initiative +2 (12)
+TP 68 (8W10+24)
 Bewegungsrate 18 m, Fliegen 27 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 18 +4 +4 G 15 +2 +2 K 16 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 18 +4 +4 GeS 15 +2 +2 Kon 16 +3 +3
 Int 10 +0 +0 WeI 13 +1 +1 Cha 15 +2 +2
 
 Immunitäten Feuer
 Sinne Passive Wahrnehmung 11
-
 Sprachen Versteht Abyssisch, Gemeinsprache und
 Infernalisch, kann jedoch nicht sprechen
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Beleuchtung:** Der Nachtmahr spendet in einem Radius
-
 von drei Metern helles Licht und in einem Radius von
 weiteren drei Metern dämmriges Licht.
 
 **Feuerresistenz gewähren:** Der Nachtmahr kann einem
-
 Reiter während des Ritts Resistenz gegen Feuerschaden
-
 gewähren.
 
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+4) Wuchtschaden plus 10 (3W6)
-
 Feuerschaden.
 
 **Ätherischer Schritt:** Der Nachtmahr und bis zu drei
-
 bereitwillige Kreaturen im Abstand von bis zu 1,5 Metern
 von ihm teleportieren sich von der materiellen Ebene
 auf die Ätherebene oder umgekehrt.
@@ -46120,36 +44604,32 @@ auf die Ätherebene oder umgekehrt.
 
 Mittelgroßer Unhold, neutral böse
 
-| RK 17 | Initiative +5 (15) |  |
-| --- | --- | --- |
-| TP 112 (15W8+45) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +5 (15)
+TP 112 (15W8+45)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 15 +2 +2 Kon 16 +3 +3
 Int 16 +3 +3 WeI 14 +2 +2 Cha 16 +3 +3
 
 Fertigkeiten Heimlichkeit +5, Motiv erkennen +5,
-
 Täuschen +6, Wahrnehmung +5
 Resistenzen Feuer, Kälte
 Immunitäten Bezaubert
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 15
 Sprachen Abyssisch, Gemeinsprache, Infernalisch,
-
 Urtümlich
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Magieresistenz:** Die Vettel ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Seelenbeutel:** Die Vettel hat einen Seelenbeutel.
-
 Wenn sie diesen Beutel bei sich hat, kann sie ihre
-
 Albtraumspuk-Aktion ausführen.
 
 Der Beutel besitzt eine RK von 15, 20 TP und ist gegen
@@ -46157,11 +44637,9 @@ alle Schadensarten resistent. Wenn seine Trefferpunkte
 auf 0 sinken, zerfällt der Beutel zu Staub. Wird der Beutel
 zerstört, so werden alle Seelen befreit, die er enthält.
 Die Vettel kann nach sieben Tagen einen neuen Beutel
-
 erzeugen.
 
 **Zirkelmagie:** Wenn die Vettel sich im Abstand von bis
-
 zu neun Metern von mindestens zwei Vettel-Verbündeten
 befindet, kann sie einen der folgenden Zauber mit dem
 normalen Zeitaufwand und Intelligenz als Attribut zum
@@ -46175,15 +44653,12 @@ erneut verwenden kann, um den Zauber zu wirken.
 ###### Aktionen
 
 **Mehrfachangriff:** Die Vettel führt zwei Klauenangriffe
-
 aus.
 
 **Klauen:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+5) Hiebschaden.
 
 **Albtraumspuk (1-mal täglich; Seelenbeutel erforderlich):**
-
 Auf der Ätherebene wirkt die Vettel den Zauber Traum.
 Ihr Attribut zum Zauberwirken ist dasselbe wie beim
 Ausführen der Zauberwirken-Aktion. Nur die Vettel
@@ -46192,7 +44667,6 @@ eine Kreatur auf der materiellen Ebene sein, die von
 der Vettel gesehen werden kann. Der Zauber misslingt
 und ist vergeudet, wenn das Ziel unter dem Effekt eines
 der Zauber Schutz vor Gut und Böse oder Schutzkreis
-
 steht.
 
 Wenn das Ziel durch den Zauber Traum Schaden
@@ -46201,33 +44675,26 @@ um eine Anzahl in Höhe dieses Schadens verringert.
 Tötet der Zauber das Ziel, so wird dessen Seele im
 Seelenbeutel der Vettel gefangen, und das Ziel kann
 erst von den Toten auferweckt werden, wenn seine
-
 Seele befreit wird.
 
 **Zauberwirken:** Die Vettel wirkt einen der folgenden
-
 Zauber mit Intelligenz als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 14):
 
 **Beliebig oft:** Körperlosigkeit, Magie entdecken,
-
 Magisches Geschoss (Version des 4. Grades)
 
 **Je 2-mal täglich:** Ebenenwechsel (nur auf sich selbst),
-
 Tödliches Phantom
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Die Vettel nimmt die Gestalt eines
-
 Humanoiden von höchstens mittelgroßer Größe
 oder wieder ihre wahre Gestalt an. Seine Spielwerte
 sind abgesehen von der Größe in allen Gestalten
 gleich. Ausrüstung, die er trägt oder hält, wird nicht
-
 verwandelt.
 
 ### Nalfeshnee
@@ -46236,10 +44703,12 @@ verwandelt.
 
 Großer Unhold (Dämon), chaotisch böse
 
-| RK 18 | Initiative +5 (15) |  |
-| --- | --- | --- |
-| TP 184 (16W10+96) Bewegungsrate 6 m, Fliegen 9 m |  |  |
+RK 18 Initiative +5 (15)
+TP 184 (16W10+96)
+Bewegungsrate 6 m, Fliegen 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 21 +5 +5 GeS 10 +0 +0 Kon 22 +6 +11
 Int 19 +4 +9 WeI 12 +1 +6 Cha 15 +2 +7
@@ -46248,43 +44717,34 @@ Resistenzen Blitz, Feuer, Kälte
 Immunitäten Gift; Verängstigt, Vergiftet
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 11
 Sprachen Abyssisch; Telepathie auf 36 m
-
 HG 13 (EP 10.000; ÜB +5)
 
 ###### Merkmale
 
 **Dämonische Genesung:** Wenn der Nalfeshnee
-
 außerhalb des Abyss stirbt, löst sein Körper sich zu
 einer widerlichen Flüssigkeit auf. Der Nalfeshnee erhält
 sofort einen neuen Körper, der mit allen Trefferpunkten
-
 irgendwo im Abyss aufersteht.
 
 **Magieresistenz:** Der Nalfeshnee ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Nalfeshnee führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 16 (2W10+5) Hiebschaden plus 11 (2W10)
-
 Energieschaden.
 
 **Teleportieren:** Der Nalfeshnee teleportiert sich bis zu
-
 36 Meter weit in einen freien Bereich, den er sehen kann.
 
 ###### Bonusaktionen
 
 **Schreckensnimbus (Aufladung 5–6):** Weisheitsrettungs-
-
 wurf: SG 15; jede Kreatur in einer Ausströmung von
 4,5 Metern, die vom Nalfeshnee ausgeht. Misserfolg:
 28 (8W6) psychischer Schaden, und das Ziel ist
@@ -46292,13 +44752,11 @@ verängstigt, bis eine Minute vergangen ist, bis das Ziel
 Schaden erleidet oder bis es seinen Zug beendet, ohne
 dass der Nalfeshnee in seiner Sichtlinie ist. Erfolg: Das
 Ziel ist 24 Stunden lang gegen den Schreckensnimbus
-
 dieses Nalfeshnees immun.
 
 ###### Reaktionen
 
 **Verfolgung:** Auslöser: Eine andere Kreatur, die der
-
 Nalfeshnee sehen kann, beendet im Abstand von bis
 zu 36 Metern vom Nalfeshnee ihren Zug. Antwort:
 Der Nalfeshnee setzt Teleportieren ein, doch der
@@ -46309,10 +44767,10 @@ Metern von der auslösenden Kreatur befinden.
 
 #### Ockergallerte
 
-| Großer Schlick, gesinnungslos |  |
-| --- | --- |
-| RK 8 TP 52 (7W10+14) | Initiative −2 (8) |
+Großer Schlick, gesinnungslos
 
+RK 8 Initiative −2 (8)
+TP 52 (7W10+14)
 Bewegungsrate 6 m, Klettern 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -46322,37 +44780,30 @@ Stä 15 +2 +2 GeS 6 −2 −2 Kon 14 +2 +2
 Int 2 −4 −4 WeI 6 −2 −2 Cha 1 −5 −5
 
 Resistenzen Säure
-
 Immunitäten Blitz, Hieb; Bezaubert, Erschöpft,
 Festgesetzt, Gepackt, Liegend, Taub, Verängstigt
 Sinne Blindsicht 36 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Amorph:** Die Gallerte kann sich durch enge Bereiche
-
 von nur 2,5 Zentimetern Durchmesser bewegen, ohne
 zusätzliche Bewegung aufzuwenden.
 
 **Spinnenklettern:** Die Gallerte kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Scheinfuß:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 12 (3W6+2) Säureschaden.
 
 ###### Reaktionen
 
 **Zerteilen:** Auslöser: Die Gallerte ist von mittelgroßer
-
 oder großer Größe, hat mindestens 10 Trefferpunkte
 und wird blutig oder erleidet Blitz- oder Hiebschaden.
 Antwort: Die Gallerte teilt sich in zwei neue
@@ -46366,10 +44817,14 @@ neuen Gallerten verteilt (abgerundet).
 
 #### Oger
 
-| Großer Riese, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 11 TP 68 (8W10+24) Bewegungsrate 12 m | Initiative −1 (9) |  |
+Großer Riese, chaotisch böse
+
+RK 11 Initiative −1 (9)
+TP 68 (8W10+24)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +4 GeS 8 −1 −1 Kon 16 +3 +3
 Int 5 −3 −3 WeI 7 −2 −2 Cha 7 −2 −2
@@ -46377,19 +44832,15 @@ Int 5 −3 −3 WeI 7 −2 −2 Cha 7 −2 −2
 Ausrüstung Wurfspeere (3), Zweihandknüppel
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 8
 Sprachen Gemeinsprache, Riesisch
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Wurfspeer:** Nah- oder Fernkampfangriffswurf: +6,
-
 Reichweite 1,5 m oder Reichweite 9/36 m. Treffer:
-
 11 (2W6+4) Stichschaden.
 
 **Zweihandknüppel:** Nahkampfangriffswurf: +6,
-
 Reichweite 1,5 m. Treffer: 13 (2W8+4) Wuchtschaden.
 
 ### Oni
@@ -46398,10 +44849,8 @@ Reichweite 1,5 m. Treffer: 13 (2W8+4) Wuchtschaden.
 
 Großer Unhold, rechtschaffen böse
 
-| RK 17 | Initiative +0 (10) |
-| --- | --- |
-| TP 119 (14W10+42) |  |
-
+RK 17 Initiative +0 (10)
+TP 119 (14W10+42)
 Bewegungsrate 9 m, Fliegen 9 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -46411,45 +44860,34 @@ Stä 19 +4 +4 GeS 11 +0 +3 Kon 16 +3 +6
 Int 14 +2 +2 WeI 12 +1 +4 Cha 15 +2 +5
 
 Fertigkeiten Arkane Kunde +5, Täuschen +8,
-
 Wahrnehmung +4
 Resistenzen Kälte
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Gemeinsprache, Riesisch
-
 HG 7 (EP 2.900; ÜB +3)
 
 ###### Merkmale
 
 **Regeneration:** Der Oni erhält zu Beginn jedes
-
 seiner Züge 10 Trefferpunkte zurück, wenn er noch
-
 mindestens 1 Trefferpunkt hat.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Oni führt zwei Klauen- oder
-
 Albtraumstrahl-Angriffe aus. Er kann einen Angriff
 durch einen Einsatz von Zauberwirken ersetzen.
 
 **Klauen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 10 (1W12+4) Hiebschaden plus 9 (2W8)
-
 nekrotischer Schaden.
 
 **Albtraumstrahl:** Fernkampfangriffswurf: +5,
-
 Reichweite 18 m. Treffer: 9 (2W6+2) psychischer
 Schaden, und das Ziel ist bis zum Beginn des nächsten
-
 Zugs des Onis verängstigt.
 
 **Gestaltwandeln:** Der Oni nimmt die Gestalt eines
-
 Humanoiden von höchstens mittelgroßer Größe, die
 Gestalt eines großen Riesen oder wieder seine wahre
 Gestalt an. Seine Spielwerte sind abgesehen von der
@@ -46457,20 +44895,16 @@ Größe in allen Gestalten gleich. Ausrüstung, die er trägt
 oder hält, wird nicht verwandelt.
 
 **Zauberwirken:** Der Oni wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 13):
 
 **Je 1-mal täglich:** Dunkelheit, Gasförmige Gestalt,
-
 Person bezaubern (Version des 2. Grades), Schlaf
 
 ###### Bonusaktionen
 
 **Unsichtbarkeit:** Der Oni wirkt den Zauber Unsichtbar-
-
 keit auf sich selbst, ohne Zauberkomponenten zu
 benötigen. Sein Attribut zum Zauberwirken ist dasselbe
 wie beim Ausführen der Zauberwirken-Aktion.
@@ -46479,10 +44913,14 @@ wie beim Ausführen der Zauberwirken-Aktion.
 
 #### Otyugh
 
-| Große Aberration, neutral |  |  |
-| --- | --- | --- |
-| RK 14 TP 104 (11W10+44) Bewegungsrate 9 m | Initiative +0 (10) |  |
+Große Aberration, neutral
+
+RK 14 Initiative +0 (10)
+TP 104 (11W10+44)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 11 +0 +0 Kon 19 +4 +7
 Int 6 −2 −2 WeI 13 +1 +1 Cha 6 −2 −2
@@ -46490,17 +44928,14 @@ Int 6 −2 −2 WeI 13 +1 +1 Cha 6 −2 −2
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 11
 Sprachen Otyughisch; Telepathie auf 36 m
 (die Empfängerkreatur kann nicht telepathisch antworten)
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Otyugh führt einen Bissangriff
-
 und zwei Tentakelangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 12 (2W8+3) Stichschaden, und das Ziel
 ist vergiftet. Wann immer das vergiftete Ziel eine
 lange Rast beendet, erleidet es den folgenden
@@ -46508,21 +44943,17 @@ Effekt: Konstitutionsrettungswurf: SG 15.
 Misserfolg: Das Trefferpunktemaximum des Ziels wird
 um 5 (1W10) verringert und normalisiert sich nicht,
 solange das Ziel vergiftet ist. Erfolg: Das Ziel ist nicht
-
 mehr vergiftet.
 
 **Tentakel:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 12 (2W8+3) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 von einem der beiden Tentakel gepackt (Flucht-SG 13).
 
 **Tentakelhieb:** Konstitutionsrettungswurf: SG 14; jede
-
 Kreatur, die vom Otyugh gepackt wurde. Misserfolg:
 16 (3W8+3) Wuchtschaden, und das Ziel ist bis zum
 Beginn des nächsten Zugs des Otyughs betäubt. Erfolg:
-
 Nur halber Schaden.
 
 ### Pegasus
@@ -46531,34 +44962,26 @@ Nur halber Schaden.
 
 Großes celestisches Wesen, chaotisch gut
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 59 (7W10+21) |  |
-
+RK 12 Initiative +2 (12)
+TP 59 (7W10+21)
 Bewegungsrate 18 m, Fliegen 27 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 18 +4 +4 GeS 15 +2 +4 Kon 16 +3 +5
-I 10 +0 +0 W 15 +2 +4 C 13 +1 +3
+Int 10 +0 +0 WeI 15 +2 +4 Cha 13 +1 +3
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +6 |
-| Sinne Passive Wahrnehmung 16 |
-
+Fertigkeiten Wahrnehmung +6
+Sinne Passive Wahrnehmung 16
 Sprachen Versteht Celestisch, Elfisch, Gemeinsprache und
 Sylvanisch, kann jedoch nicht sprechen
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 7 (1W6+4) Wuchtschaden plus 5 (2W4)
-
 gleißender Schaden.
 
 ### Pferdegreif
@@ -46567,41 +44990,33 @@ gleißender Schaden.
 
 Große Monstrosität, gesinnungslos
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 26 (4W10+4) |  |
-
+RK 11 Initiative +1 (11)
+TP 26 (4W10+4)
 Bewegungsrate 12 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 17 +3 +3 GeS 13 +1 +1 Kon 13 +1 +1
-I 2 −4 −4 W 12 +1 +1 C 8 −1 −1
+Int 2 −4 −4 WeI 12 +1 +1 Cha 8 −1 −1
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +5 |
-| Sinne Passive Wahrnehmung 15 |
-| Sprachen − |
-| HG 1 (EP 200; ÜB +2) |
+Fertigkeiten Wahrnehmung +5
+Sinne Passive Wahrnehmung 15
+Sprachen −
+HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Vorbeifliegen:** Der Pferdegreif provoziert keine
-
 Gelegenheitsangriffe, wenn er aus der Reichweite
-
 eines Gegners fliegt.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Pferdegreif führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Hiebschaden.
 
 ### Phasenspinne
@@ -46610,10 +45025,8 @@ Treffer: 7 (1W8+3) Hiebschaden.
 
 Große Monstrosität, gesinnungslos
 
-| RK 14 | Initiative +3 (13) |
-| --- | --- |
-| TP 45 (7W10+7) |  |
-
+RK 14 Initiative +3 (13)
+TP 45 (7W10+7)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -46623,30 +45036,23 @@ Stä 15 +2 +2 GeS 16 +3 +3 Kon 12 +1 +1
 Int 6 −2 −2 WeI 10 +0 +0 Cha 6 −2 −2
 
 Fertigkeiten Heimlichkeit +7
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Ätherische Sicht:** Die Spinne kann 18 Meter weit in die
-
 Ätherebene blicken, wenn sie sich auf der materiellen
 Ebene befindet, sowie umgekehrt.
 
 **Netzwandler:** Die Spinne ignoriert Bewegungsein-
-
 schränkungen durch Netze und weiß genau, wo sich
 andere Kreaturen aufhalten, die in Kontakt mit demsel-
-
 ben Netz sind.
 
 **Spinnenklettern:** Die Spinne kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
@@ -46654,20 +45060,16 @@ entlang bewegen.
 **Mehrfachangriff:** Die Spinne führt zwei Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 8 (1W10+3) Stichschaden plus 9 (2W8)
 Giftschaden. Wenn die Trefferpunkte des Ziels durch
 diesen Schaden auf 0 sinken, wird das Ziel stabil und ist
 eine Stunde lang vergiftet. Solange das Ziel vergiftet ist,
-
 ist es außerdem gelähmt.
 
 ###### Bonusaktionen
 
 **Ätherische Bewegung:** Die Spinne teleportiert sich
-
 von der materiellen Ebene aus auf die Ätherebene oder
-
 umgekehrt.
 
 ### Pilze
@@ -46676,27 +45078,24 @@ umgekehrt.
 
 Mittelgroße Pflanze, gesinnungslos
 
-| RK 5 | Initiative −5 (5) |  |
-| --- | --- | --- |
-| TP 13 (3W8) Bewegungsrate 1,5 m |  |  |
+RK 5 Initiative −5 (5)
+TP 13 (3W8)
+Bewegungsrate 1,5 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 1 −5 −5 GeS 1 −5 −5 Kon 10 +0 +0
-I 1 −5 −5 W 3 −4 −4 C 1 −5 −5
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 1 −5 −5 WeI 3 −4 −4 Cha 1 −5 −5
 
 Immunitäten Bezaubert, Blind, Taub, Verängstigt
 Sinne Blindsicht 9 m; Passive Wahrnehmung 6
-
 Sprachen −
 HG 0 (EP 0; ÜB +2)
 
 ###### Reaktionen
 
 **Kreischen:** Auslöser: Eine Kreatur oder eine Quelle
-
 hellen Lichts gelangt in den Bereich im Abstand von bis
 zu neun Metern vom Kreischer. Antwort: Der Kreischer
 stößt einen Schrei aus, der im Abstand von bis zu
@@ -46707,28 +45106,27 @@ Minute vergangen ist oder der Kreischer stirbt.
 
 Mittelgroße Pflanze, gesinnungslos
 
-| RK 5 | Initiative −5 (5) |  |
-| --- | --- | --- |
-| TP 18 (4W8) Bewegungsrate 1,5 m |  |  |
+RK 5 Initiative −5 (5)
+TP 18 (4W8)
+Bewegungsrate 1,5 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 3 −4 −4 GeS 1 −5 −5 Kon 10 +0 +0
 Int 1 −5 −5 WeI 3 −4 −4 Cha 1 −5 −5
 
 Immunitäten Bezaubert, Blind, Taub, Verängstigt
 Sinne Blindsicht 9 m; Passive Wahrnehmung 6
-
 Sprachen −
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Pilz führt zwei Fäulnisberührung-
-
 Angriffe aus.
 
 **Fäulnisberührung:** Nahkampfangriffswurf: +2,
-
 Reichweite 3 m. Treffer: 4 (1W8) nekrotischer Schaden.
 
 ### Piraten
@@ -46737,42 +45135,31 @@ Reichweite 3 m. Treffer: 4 (1W8) nekrotischer Schaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 14 | Initiative +5 (15) |  |
-| --- | --- | --- |
-| TP 33 (6W8+6) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +5 (15)
+TP 33 (6W8+6)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 10 +0 +0 G 16 +3 +5 K 12 +1 +1
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 10 +0 +0 GeS 16 +3 +5 Kon 12 +1 +1
 Int 8 −1 −1 WeI 12 +1 +1 Cha 14 +2 +4
-
 Ausrüstung Dolche (6), Lederrüstung
-
 Sinne Passive Wahrnehmung 11
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Pirat führt zwei Dolchangriffe
-
 aus. Er kann einen Angriff durch einen Einsatz von
-
 Packender Elan ersetzen.
 
 **Dolch:** Nah- oder Fernkampfangriffswurf: +5,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
-
 5 (1W4+3) Stichschaden.
 
 **Packender Elan:** Weisheitsrettungswurf: SG 12; eine
-
 Kreatur im Abstand von bis zu neun Metern vom
 Piraten, die er sehen kann. Misserfolg: Das Ziel ist bis
 zum Beginn des nächsten Zugs des Piraten bezaubert.
@@ -46781,48 +45168,38 @@ zum Beginn des nächsten Zugs des Piraten bezaubert.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 17 | Initiative +7 (17) |  |
-| --- | --- | --- |
-| TP 84 (13W8+26) Bewegungsrate 9 m |  |  |
+RK 17 Initiative +7 (17)
+TP 84 (13W8+26)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 10 +0 +3 G 18 +4 +7 K 14 +2 +2
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 10 +0 +3 GeS 18 +4 +7 Kon 14 +2 +2
 Int 10 +0 +0 WeI 14 +2 +5 Cha 17 +3 +6
 
 Fertigkeiten Akrobatik +7, Wahrnehmung +5
-
 Ausrüstung Pistole, Rapier
 Sinne Passive Wahrnehmung 15
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Pirat führt drei Angriffe mit dem
-
 Rapier oder der Pistole in beliebiger Kombination aus.
 
 **Rapier:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+4) Stichschaden, und der Pirat ist bei
 seinem nächsten Angriffswurf vor Ende dieses Zugs im
-
 Vorteil.
 
 **Pistole:** Fernkampfangriffswurf: +7, Reichweite 9/27 m.
-
 Treffer: 15 (2W10+4) Stichschaden.
 
 ###### Bonusaktionen
 
 **Charme des Kapitäns:** Weisheitsrettungswurf: SG 14;
-
 eine Kreatur im Abstand von bis zu neun Metern vom
 Piraten, die er sehen kann. Misserfolg: Das Ziel ist bis
 zum Beginn des nächsten Zugs des Piraten bezaubert.
@@ -46830,13 +45207,11 @@ zum Beginn des nächsten Zugs des Piraten bezaubert.
 ###### Reaktionen
 
 **Riposte:** Auslöser: Der Pirat wird von einem Nahkampf-
-
 angriffswurf getroffen, während er eine Waffe hält.
 Antwort: Der Pirat fügt seiner RK gegen diesen Angriff
 3 hinzu, sodass der Angriff möglicherweise misslingt.
 Bei einem Misserfolg führt der Pirat einen Rapier-Angriff
 gegen die auslösende Kreatur aus, sofern diese sich in
-
 Reichweite befindet.
 
 ### Planetar
@@ -46845,87 +45220,68 @@ Reichweite befindet.
 
 Großes celestisches Wesen (Engel), rechtschaffen gut
 
-| RK 19 | Initiative +10 (20) |
-| --- | --- |
-| TP 262 (21W10+147) |  |
-
+RK 19 Initiative +10 (20)
+TP 262 (21W10+147)
 Bewegungsrate 12 m, Fliegen 36 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 24 +7 +12 GeS 20 +5 +5 Kon 24 +7 +12
-I 19 +4 +4 W 22 +6 +11 C 25 +7 +12
+Int 19 +4 +4 WeI 22 +6 +11 Cha 25 +7 +12
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +11 |
-| Resistenzen Gleißend |
-
+Fertigkeiten Wahrnehmung +11
+Resistenzen Gleißend
 Immunitäten Bezaubert, Erschöpft, Verängstigt
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 21
 Sprachen Alle; Telepathie auf 36 m
-
 HG 16 (EP 15.000; ÜB +5)
 
 ###### Merkmale
 
 **Erhabene Genesung:** Wenn der Planetar außerhalb
-
 des Bergs Celestia stirbt, verschwindet sein Körper. Der
 Planetar erhält sofort einen neuen Körper, der mit allen
 Trefferpunkten irgendwo am Berg Celestia aufersteht.
 
 **Göttliches Bewusstsein:** Der Planetar erkennt, wenn er
-
 eine Lüge hört.
 
 **Magieresistenz:** Der Planetar ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Planetar führt drei Gleißendes-
-
 Schwert-Angriffe aus oder setzt zweimal Heilige
-
 Explosion ein.
 
 **Gleißendes Schwert:** Nahkampfangriffswurf: +12,
-
 Reichweite 3 m. Treffer: 14 (2W6+7) Hiebschaden plus
-
 18 (4W8) gleißender Schaden.
 
 **Heilige Explosion:** Geschicklichkeitsrettungswurf: SG 20;
-
 jeder Gegner in einer Kugel mit einem Radius von
 sechs Metern um einen Punkt im Abstand von bis zu
 36 Metern vom Planetar, den er sehen kann. Misserfolg:
 24 (7W6) gleißender Schaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Planetar wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 20):
 
 **Beliebig oft:** Gutes und Böses entdecken
 
 **Je 1-mal täglich:** Gutes und Böses bannen, Heiliges
-
 Gespräch, Tote erwecken, Wetterkontrolle
 
 ###### Bonusaktionen
 
 **Göttlicher Beistand (2-mal täglich):** Der Planetar wirkt
-
 einen der Zauber Fluch brechen, Schwache Genesung,
 Unsichtbarkeit oder Wunden heilen. Sein Attribut zum
 Zauberwirken ist dasselbe wie beim Ausführen der
-
 Zauberwirken-Aktion.
 
 ### Plapperndes Hundertmaul
@@ -46934,37 +45290,28 @@ Zauberwirken-Aktion.
 
 Mittelgroße Aberration, chaotisch neutral
 
-| RK 9 | Initiative −1 (9) |
-| --- | --- |
-| TP 52 (7W8+21) |  |
-
+RK 9 Initiative −1 (9)
+TP 52 (7W8+21)
 Bewegungsrate 6 m, Schwimmen 6 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 10 +0 +0 GeS 8 −1 −1 Kon 16 +3 +3
-I 3 −4 −4 W 10 +0 +0 C 6 −2 −2
+Int 3 −4 −4 WeI 10 +0 +0 Cha 6 −2 −2
 
-| nt eI ha |
-| --- |
-| Immunitäten Liegend |
-
+Immunitäten Liegend
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Aberranter Boden:** Der Boden ist in einer Ausströmung
-
 von drei Metern, die vom Hundertmaul ausgeht,
-
 schwieriges Gelände.
 
 **Plappern:** Das Hundertmaul plappert unzusammen-
-
 hängend, solange es nicht kampfunfähig ist. Weisheits-
 rettungswurf: SG 10; jede Kreatur, die ihren Zug im
 Abstand von bis zu sechs Metern vom Hundertmaul
@@ -46974,32 +45321,26 @@ ermittelt mit 1W8, was es im aktuellen Zug tut:
 **1–4:** Das Ziel tut nichts.
 
 **5–6:** Das Ziel führt weder eine Aktion noch eine
-
 Bonusaktion aus und verwendet seine gesamte
 Bewegungsrate, um sich in eine zufällige Richtung
-
 zu bewegen.
 
 **7–8:** Das Ziel führt einen Nahkampfangriff gegen eine
-
 zufällig ermittelte Kreatur in Reichweite aus. Ist ein
 solcher Angriff nicht möglich, so tut das Ziel nichts.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 7 (2W6) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird
 es umgestoßen und hat den Zustand Liegend. Wenn
 die Trefferpunkte des Ziels durch diesen Angriff
 auf 0 sinken, stirbt das Ziel. Seine Leiche wird vom
 Hundertmaul absorbiert, und nur die Ausrüstung bleibt
-
 zurück.
 
 **Blendender Speichel (Aufladung 5–6):** Geschicklich-
-
 keits rettungswurf: SG 10; jede Kreatur in einer Kugel
 mit einem Radius von drei Metern um einen Punkt im
 Abstand von bis zu neun Metern. Misserfolg: 7 (2W6)
@@ -47012,17 +45353,18 @@ des nächsten Zugs des Hundertmauls blind.
 
 Kleiner oder mittelgroßer Humanoide (Kleriker), neutral
 
-| RK 13 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +0 (10)
+TP 11 (2W8+2)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 10 +0 +0 Kon 12 +1 +1
 Int 10 +0 +0 WeI 14 +2 +2 Cha 11 +0 +0
 
 Fertigkeiten Heilkunde +4, Religion +2
 Ausrüstung Heiliges Symbol, Kettenhemd, Streitkolben
-
 Sinne Passive Wahrnehmung 12
 Sprachen Gemeinsprache
 HG 1/4 (EP 50; ÜB +2)
@@ -47030,16 +45372,13 @@ HG 1/4 (EP 50; ÜB +2)
 ###### Aktionen
 
 **Streitkolben:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) Wuchtschaden
 plus 2 (1W4) gleißender Schaden.
 
 **Gleißende Flamme:** Fernkampfangriffswurf: +4,
-
 Reichweite 18 m. Treffer: 7 (2W6) gleißender Schaden.
 
 **Zauberwirken:** Der Priester wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken:
 
 **Beliebig oft:** Licht, Thaumaturgie
@@ -47047,7 +45386,6 @@ Zauber mit Weisheit als Attribut zum Zauberwirken:
 ###### Bonusaktionen
 
 **Göttlicher Beistand (1-mal täglich):** Der Priester wirkt
-
 einen der Zauber Heilendes Wort, Heiligtum oder
 Segnen. Sein Attribut zum Zauberwirken ist dasselbe
 wie beim Ausführen der Zauberwirken-Aktion.
@@ -47056,50 +45394,38 @@ wie beim Ausführen der Zauberwirken-Aktion.
 
 Kleiner oder mittelgroßer Humanoide (Kleriker), neutral
 
-| RK 13 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 38 (7W8+7) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +0 (10)
+TP 38 (7W8+7)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 16 +3 +3 G 10 +0 +0 K 12 +1 +1
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 16 +3 +3 GeS 10 +0 +0 Kon 12 +1 +1
 Int 13 +1 +1 WeI 16 +3 +3 Cha 13 +1 +1
 
 Fertigkeiten Heilkunde +7, Religion +5, Wahrnehmung +5
 Ausrüstung Heiliges Symbol, Kettenhemd, Streitkolben
-
 Sinne Passive Wahrnehmung 15
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Priester führt zwei Angriffe
-
 mit Streitkolben oder Gleißende Flamme in beliebiger
-
 Kombination aus.
 
 **Streitkolben:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 6 (1W6+3) Wuchtschaden
 plus 5 (2W4) gleißender Schaden.
 
 **Gleißende Flamme:** Fernkampfangriffswurf: +5,
-
 Reichweite 18 m. Treffer: 11 (2W10) gleißender
-
 Schaden.
 
 **Zauberwirken:** Der Priester wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken
-
 (Zauberrettungswurf-SG 13):
 
 **Beliebig oft:** Licht, Thaumaturgie
@@ -47109,70 +45435,55 @@ Zauber mit Weisheit als Attribut zum Zauberwirken
 ###### Bonusaktionen
 
 **Göttlicher Beistand (3-mal täglich):** Der Priester wirkt
-
 einen der Zauber Heilendes Wort, Magie bannen,
 Schwache Genesung oder Segnen. Sein Attribut zum
 Zauberwirken ist dasselbe wie beim Ausführen der
-
 Zauberwirken-Aktion.
 
 ### Pseudodrache
 
 #### Pseudodrache
 
-| Winziger Drache, neutral gut |  |
-| --- | --- |
-| RK 14 TP 10 (3W4+3) | Initiative +2 (12) |
+Winziger Drache, neutral gut
 
+RK 14 Initiative +2 (12)
+TP 10 (3W4+3)
 Bewegungsrate 4,5 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 6 −2 −2 G 15 +2 +2 K 13 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 6 −2 −2 GeS 15 +2 +2 Kon 13 +1 +1
 Int 10 +0 +0 WeI 12 +1 +1 Cha 10 +0 +0
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 15
-
 Sprachen Versteht Drakonisch und Gemeinsprache, kann
-
 jedoch nicht sprechen
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Der Pseudodrache ist bei
-
 Rettungswürfen gegen Zauber und andere magische
-
 Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Pseudodrache führt zwei
-
 Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Stichschaden.
 
 **Stachel:** Konstitutionsrettungswurf: SG 12; eine Kreatur
-
 im Abstand von bis zu 1,5 Metern vom Pseudodrachen,
 die er sehen kann. Misserfolg: 5 (2W4) Giftschaden,
 und das Ziel ist eine Stunde lang vergiftet. Misserfolg
 um mindestens 5: Das vergiftete Ziel ist auch
 bewusstlos, bis es Schaden erleidet oder eine Kreatur
 im Abstand von bis zu 1,5 Metern von ihm eine Aktion
-
 ausführt, um es zu wecken.
 
 ### Purpurwurm
@@ -47181,10 +45492,8 @@ ausführt, um es zu wecken.
 
 Gigantische Monstrosität, gesinnungslos
 
-| RK 18 | Initiative +3 (13) |
-| --- | --- |
-| TP 247 (15W20+90) |  |
-
+RK 18 Initiative +3 (13)
+TP 247 (15W20+90)
 Bewegungsrate 15 m, Graben 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -47194,7 +45503,6 @@ Stä 28 +9 +9 GeS 7 −2 −2 Kon 22 +6 +11
 Int 1 −5 −5 WeI 8 −1 +4 Cha 4 −3 −3
 
 Sinne Blindsicht 9 m, Erschütterungssinn 18 m;
-
 Passive Wahrnehmung 9
 Sprachen −
 HG 15 (EP 13.000; ÜB +5)
@@ -47202,36 +45510,28 @@ HG 15 (EP 13.000; ÜB +5)
 ###### Merkmale
 
 **Tunnelbauer:** Der Wurm kann sich mit halber
-
 Grabbewegungsrate durch massiven Fels graben.
 Dabei hinterlässt er einen Tunnel mit drei Metern
-
 Durchmesser.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Wurm führt einen Bissangriff
-
 und einen Schwanzstachelangriff aus.
 
 **Biss:** Nahkampfangriffswurf: +14, Reichweite 3 m.
-
 Treffer: 22 (3W8+9) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es gepackt (Flucht-SG 19). Solange es gepackt bleibt,
-
 ist es außerdem festgesetzt.
 
 **Schwanzstachel:** Nahkampfangriffswurf: +14,
-
 Reichweite 3 m. Treffer: 16 (2W6+9) Stichschaden
-
 plus 35 (10W6) Giftschaden.
 
 ###### Bonusaktionen
 
 **Verschlucken:** Stärkerettungswurf: SG 19; eine
-
 Kreatur von höchstens großer Größe, die vom Wurm
 gepackt wurde (der Wurm kann bis zu drei Kreaturen
 verschlucken). Misserfolg: Das Ziel wird vom Wurm
@@ -47240,6 +45540,7 @@ verschluckte Kreatur ist blind und festgesetzt, hat
 vollständige Deckung gegen Angriffe und andere
 Effekte von außerhalb des Wurms und erleidet zu
 Beginn jedes Zugs des Wurms 17 (5W6) Säureschaden.
+
 Erleidet der Wurm durch eine verschluckte Kreatur in
 einem einzigen Zug mindestens 30 Schaden, so muss er
 am Ende des Zugs einen SG-21-Konstitutionsrettungswurf
@@ -47250,7 +45551,6 @@ Liegend. Wenn der Wurm stirbt, sind die verschluckten
 Kreaturen nicht mehr festgesetzt und können aus dem
 Kadaver entkommen. Sie verbrauchen dabei sechs
 Meter Bewegung und haben danach den Zustand
-
 Liegend.
 
 ### Quasit
@@ -47259,57 +45559,48 @@ Liegend.
 
 Winziger Unhold (Dämon), chaotisch böse
 
-| RK 13 Initiative +3 (13) |  |  |
-| --- | --- | --- |
-| TP 25 (10W4) Bewegungsrate 12 m |  |  |
+RK 13 Initiative +3 (13)
+TP 25 (10W4)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 5 −3 −3 GeS 17 +3 +3 Kon 10 +0 +0
 Int 7 −2 −2 WeI 10 +0 +0 Cha 10 +0 +0
 
 Fertigkeiten Heimlichkeit +5
-
 Resistenzen Blitz, Feuer, Kälte
-
 Immunitäten Gift, Vergiftet
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 10
 Sprachen Abyssisch, Gemeinsprache
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Der Quasit ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Hiebschaden, und das Ziel ist bis
 zum Beginn des nächsten Zugs des Quasiten vergiftet.
 
 **Gestaltwandeln:** Der Quasit nimmt die Gestalt einer
-
 Fledermaus (Bewegungsrate 3 m, Fliegen 12 m), einer
 Kröte (12 m, Schwimmen 12 m), eines Tausendfüßlers
 (12 m, Klettern 12 m) oder wieder seine wahre Gestalt
 an. Seine Spielwerte sind bis auf die Bewegungsrate in
 allen Formen gleich. Ausrüstung, die er trägt oder hält,
-
 wird nicht verwandelt.
 
 **Unsichtbarkeit:** Der Quasit wirkt den Zauber
-
 Unsichtbarkeit auf sich selbst mit Charisma als Attribut
 zum Zauberwirken, ohne Zauberkomponenten zu
-
 benötigen.
 
 **Verängstigen (1-mal täglich):** Weisheitsrettungswurf:
-
 SG 10; eine Kreatur im Abstand von bis zu sechs
 Metern. Misserfolg: Das Ziel ist verängstigt. Das Ziel
 wiederholt den Rettungswurf am Ende jedes seiner
@@ -47322,43 +45613,37 @@ Minute besteht es den Rettungswurf automatisch.
 
 Mittelgroßer Unhold, rechtschaffen böse
 
-| RK 17 | Initiative +8 (18) |  |
-| --- | --- | --- |
-| TP 221 (26W8+104) Bewegungsrate 12 m |  |  |
+RK 17 Initiative +8 (18)
+TP 221 (26W8+104)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 17 +3 +3 Kon 18 +4 +4
 Int 13 +1 +1 WeI 16 +3 +3 Cha 20 +5 +5
 
 Fertigkeiten Motiv erkennen +8, Täuschen +10,
-
 Wahrnehmung +8
-
 Anfälligkeiten Stichschaden durch Waffen, die von
 Kreaturen geführt werden, die unter dem Effekt des
-
 Zaubers Segnen stehen
-
 Immunitäten Bezaubert, Verängstigt
 Sinne Wahrer Blick 18 m; Passive Wahrnehmung 18
 Sprachen Gemeinsprache, Infernalisch
-
 HG 13 (EP 10.000; ÜB +5)
 
 ###### Merkmale
 
 **Mächtige Magieresistenz:** Der Rakshasa besteht
-
 Rettungswürfe gegen Zauber und andere magische
 Effekte automatisch, und die Angriffswürfe von Zaubern
 verfehlen ihn automatisch. Ohne seine Erlaubnis kann
 kein Zauber den Rakshasa aus der Ferne beobachten
 oder seine Gedanken, seinen Kreaturentyp und seine
-
 Gesinnung erkennen.
 
 **Unholdische Genesung:** Wenn der Rakshasa außerhalb
-
 der Neun Höllen stirbt, löst sein Körper sich zu einer
 widerlichen Flüssigkeit auf. Der Rakshasa erhält sofort
 einen neuen Körper, der mit allen Trefferpunkten
@@ -47367,38 +45652,30 @@ irgendwo in den Neun Höllen aufersteht.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Rakshasa führt drei Verfluchte-
-
 Berührung-Angriffe aus.
 
 **Verfluchte Berührung:** Nahkampfangriffswurf: +10,
-
 Reichweite 1,5 m. Treffer: 12 (2W6+5) Hiebschaden
 plus 19 (3W12) nekrotischer Schaden. Wenn das Ziel
 eine Kreatur ist, wird es verflucht. Das verfluchte Ziel
 erhält durch kurze oder lange Rasten keinen Vorzug.
 
 **Unheilvoller Befehl (Aufladung 5–6):** Weisheitsrettungs-
-
 wurf: SG 18; jeder Gegner in einer Ausströmung von
 neun Metern, die vom Rakshasa ausgeht. Misserfolg:
 28 (8W6) psychischer Schaden, und das Ziel ist bis zum
 Beginn des nächsten Zugs des Rakshasas kampfunfähig
-
 und verängstigt.
 
 **Zauberwirken:** Der Rakshasa wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 18):
 
 **Beliebig oft:** Einfache Illusion, Gedanken wahrnehmen,
-
 Magie entdecken, Magierhand, Selbstverkleidung
 
 **Je 1-mal täglich:** Ebenenwechsel, Fliegen, Mächtiges
-
 Trugbild, Unsichtbarkeit
 
 ### Remorhaz
@@ -47407,18 +45684,18 @@ Trugbild, Unsichtbarkeit
 
 Riesige Monstrosität, gesinnungslos
 
-| RK 17 | Initiative +5 (15) |  |
-| --- | --- | --- |
-| TP 195 (17W12+85) Bewegungsrate 12 m, Graben 9 m |  |  |
+RK 17 Initiative +5 (15)
+TP 195 (17W12+85)
+Bewegungsrate 12 m, Graben 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 24 +7 +7 GeS 13 +1 +1 Kon 21 +5 +5
 Int 4 −3 −3 WeI 10 +0 +0 Cha 5 −3 −3
 
 Immunitäten Feuer, Kälte
-
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m;
-
 Passive Wahrnehmung 10
 Sprachen −
 HG 11 (EP 7.200; ÜB +4)
@@ -47426,25 +45703,21 @@ HG 11 (EP 7.200; ÜB +4)
 ###### Merkmale
 
 **Hitzeaura:** Am Ende jedes Zugs des Remorhaz erleidet
-
 jede Kreatur in einer Ausströmung von 1,5 Metern, die
 vom Remorhaz ausgeht, 16 (3W10) Feuerschaden.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +11, Reichweite 3 m.
-
 Treffer: 18 (2W10+7) Stichschaden plus 14 (4W6)
 Feuerschaden. Wenn das Ziel eine Kreatur von
 höchstens großer Größe ist, wird es gepackt
 (Flucht-SG 17). Solange es gepackt bleibt, ist es
-
 außerdem festgesetzt.
 
 ###### Bonusaktionen
 
 **Verschlucken:** Stärkerettungswurf: SG 19; eine Kreatur
-
 von höchstens großer Größe, die vom Remorhaz
 gepackt wurde (der Remorhaz kann bis zu zwei
 Kreaturen verschlucken). Misserfolg: Das Ziel wird
@@ -47454,6 +45727,7 @@ festgesetzt, hat vollständige Deckung gegen Angriffe
 und andere Effekte von außerhalb des Remorhaz und
 erleidet zu Beginn jedes Zugs des Remorhaz 10 (3W6)
 Säureschaden plus 10 (3W6) Feuerschaden.
+
 Erleidet der Remorhaz durch eine verschluckte Kreatur
 in einem einzigen Zug mindestens 30 Schaden, so
 muss er am Ende des Zugs einen SG-15-Konstitutions-
@@ -47464,7 +45738,6 @@ haben den Zustand Liegend. Wenn der Remorhaz
 stirbt, sind die verschluckten Kreaturen nicht mehr
 festgesetzt und können aus dem Kadaver entkommen.
 Sie verbrauchen dabei 4,5 Meter Bewegung und haben
-
 danach den Zustand Liegend.
 
 ### Ritter
@@ -47473,51 +45746,43 @@ danach den Zustand Liegend.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 18 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 52 (8W8+16) Bewegungsrate 9 m |  |  |
+RK 18 Initiative +0 (10)
+TP 52 (8W8+16)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 11 +0 +0 Kon 14 +2 +4
 Int 11 +0 +0 WeI 11 +0 +2 Cha 15 +2 +2
 
 Immunitäten Verängstigt
-
 Ausrüstung Ritterrüstung, Schwere Armbrust,
-
 Zweihandschwert
 Sinne Passive Wahrnehmung 10
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Ritter führt zwei Angriffe mit
-
 Zweihandschwert oder schwerer Armbrust in beliebiger
-
 Kombination aus.
 
 **Zweihandschwert:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 10 (2W6+3) Hiebschaden
 plus 4 (1W8) gleißender Schaden.
 
 **Schwere Armbrust:** Fernkampfangriffswurf: +2,
-
 Reichweite 30/120 m. Treffer: 11 (2W10) Stichschaden
 plus 4 (1W8) gleißender Schaden.
 
 ###### Reaktionen
 
 **Parieren:** Auslöser: Der Ritter wird von einem
-
 Nahkampf angriffswurf getroffen, während er eine
 Waffe hält. Antwort: Der Ritter fügt seiner RK
 gegen diesen Angriff 2 hinzu, sodass der Angriff
-
 möglicherweise misslingt.
 
 ### Roch
@@ -47526,10 +45791,8 @@ möglicherweise misslingt.
 
 Gigantische Monstrosität, gesinnungslos
 
-| RK 15 | Initiative +8 (18) |
-| --- | --- |
-| TP 248 (16W20+80) |  |
-
+RK 15 Initiative +8 (18)
+TP 248 (16W20+80)
 Bewegungsrate 6 m, Fliegen 36 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -47546,26 +45809,21 @@ HG 11 (EP 7.200; ÜB +4)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Roch führt zwei Schnabelangriffe
-
 aus. Er kann einen Angriff durch einen Krallenangriff
-
 ersetzen.
 
 **Krallen:** Nahkampfangriffswurf: +13, Reichweite 1,5 m.
-
 Treffer: 23 (4W6+9) Hiebschaden. Wenn das Ziel eine
 Kreatur von höchstens riesiger Größe ist, wird es von
 beiden Krallen gepackt (Flucht-SG 19). Solange es
 gepackt bleibt, ist es außerdem festgesetzt.
 
 **Schnabel:** Nahkampfangriffswurf: +13, Reichweite 3 m.
-
 Treffer: 28 (3W12+9) Stichschaden.
 
 ###### Bonusaktionen
 
 **Herabstoßen (Aufladung 5–6):** Wenn der Roch eine
-
 Kreatur gepackt hat, legt er bis zur Hälfte seiner
 Flugbewegungsrate zurück, ohne Gelegenheitsangriffe
 zu provozieren, und lässt die Kreatur dann fallen.
@@ -47576,43 +45834,35 @@ zu provozieren, und lässt die Kreatur dann fallen.
 
 Mittelgroße Monstrosität, gesinnungslos
 
-| RK 14 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 33 (6W8+6) Bewegungsrate 12 m |  |  |
+RK 14 Initiative +1 (11)
+TP 33 (6W8+6)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 13 +1 +1 G 12 +1 +1 K 13 +1 +1
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 13 +1 +1 GeS 12 +1 +1 Kon 13 +1 +1
 Int 2 −4 −4 WeI 13 +1 +1 Cha 6 −2 −2
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Eisenwitterung:** Das Rostmonster kann eisenartiges
-
 Metall im Abstand von bis zu neun Metern von sich
-
 wittern und lokalisieren.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Das Rostmonster führt einen
-
 Bissangriff aus und setzt zweimal Antennen ein.
 
 **Biss:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 5 (1W8+1) Stichschaden.
 
 **Antennen:** Das Rostmonster zielt auf einen nicht-
-
 magischen metallischen Gegenstand – eine Rüstung
 oder eine Waffe – der von einer Kreatur im Abstand
 von bis zu 1,5 Metern von ihm getragen oder gehalten
@@ -47627,7 +45877,6 @@ aufgehoben werden, indem der Zauber Ausbessern
 auf die Rüstung oder die Waffe gewirkt wird.
 
 **Metall zerstören:** Das Rostmonster berührt einen
-
 nichtmagischen metallischen Gegenstand im Abstand
 von bis zu 1,5 Metern von sich, der weder getragen noch
 gehalten wird. Die Berührung zerstört einen Würfel von
@@ -47636,7 +45885,6 @@ gehalten wird. Die Berührung zerstört einen Würfel von
 ###### Reaktionen
 
 **Reflexive Antennen:** Auslöser: Das Rostmonster
-
 wird von einem Angriffswurf getroffen. Antwort:
 Das Rostmonster setzt Antennen ein.
 
@@ -47646,28 +45894,19 @@ Das Rostmonster setzt Antennen ein.
 
 Mittelgroßer Drache (chromatisch), chaotisch böse
 
-| RK 17 | Initiative +2 (12) |
-| --- | --- |
-| TP 75 (10W8+30) |  |
-
+RK 17 Initiative +2 (12)
+TP 75 (10W8+30)
 Bewegungsrate 9 m, Fliegen 18 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 19 +4 +4 G 10 +0 +2 K 17 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 19 +4 +4 GeS 10 +0 +2 Kon 17 +3 +3
 Int 12 +1 +1 WeI 11 +0 +2 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
-
 Immunitäten Feuer
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 4 (EP 1.100; ÜB +2)
@@ -47675,80 +45914,58 @@ HG 4 (EP 1.100; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 9 (1W10+4) Hiebschaden plus 3 (1W6)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 13; jede Kreatur in einem Kegel
 von 4,5 Metern. Misserfolg: 24 (7W6) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 #### Junger roter Drache
 
 Großer Drache (chromatisch), chaotisch böse
 
-| RK 18 | Initiative +4 (14) |
-| --- | --- |
-| TP 178 (17W10+85) |  |
-
+RK 18 Initiative +4 (14)
+TP 178 (17W10+85)
 Bewegungsrate 12 m, Fliegen 24 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 23 +6 +6 GeS 10 +0 +4 Kon 21 +5 +5
-I 14 +2 +2 W 11 +0 +4 C 19 +4 +4
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 14 +2 +2 WeI 11 +0 +4 Cha 19 +4 +4
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +8
-
 Immunitäten Feuer
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 18
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 10 (EP 5.900; ÜB +4)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 13 (2W6+6) Hiebschaden plus 3 (1W6)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 17; jede Kreatur in einem Kegel von
 neun Metern. Misserfolg: 56 (16W6) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 #### Ausgewachsener roter Drache
 
 Riesiger Drache (chromatisch), chaotisch böse
 
-| RK 19 | Initiative +12 (22) |
-| --- | --- |
-| TP 256 (19W12+133) |  |
-
+RK 19 Initiative +12 (22)
+TP 256 (19W12+133)
 Bewegungsrate 12 m, Fliegen 24 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -47758,56 +45975,40 @@ Stä 27 +8 +8 GeS 10 +0 +6 Kon 25 +7 +7
 Int 16 +3 +3 WeI 13 +1 +7 Cha 23 +6 +6
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +13
-
 Immunitäten Feuer
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 23
-
 Sprachen Drakonisch, Gemeinsprache
 HG 17 (EP 18.000 oder 20.000 im Hort; ÜB +6)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Zauberwirken ersetzen, um den Zauber Sengender
-
 Strahl zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +14, Reichweite 3 m.
-
 Treffer: 13 (1W10+8) Hiebschaden plus 5 (2W4)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 21; jede Kreatur in einem Kegel
 von 18 Metern. Misserfolg: 59 (17W6) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 20, +12 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Befehl (Version des 2. Grades), Magie
-
 entdecken, Sengender Strahl
 
 **Je 1-mal täglich:** Feuerball
@@ -47821,19 +46022,15 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Feurige Strahlen:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Sengender Strahl zu wirken.
 Der Drache kann diese Aktion erst nach Beginn seines
 nächsten Zugs erneut ausführen.
 
 **Gebieterische Erscheinung:** Der Drache setzt
-
 Zauberwirken ein, um den Zauber Befehl (Version des
 2. Grades) zu wirken. Der Drache kann diese Aktion erst
 nach Beginn seines nächsten Zugs erneut ausführen.
@@ -47842,10 +46039,8 @@ nach Beginn seines nächsten Zugs erneut ausführen.
 
 Gigantischer Drache (chromatisch), chaotisch böse
 
-| RK 22 | Initiative +14 (24) |
-| --- | --- |
-| TP 507 (26W20+234) |  |
-
+RK 22 Initiative +14 (24)
+TP 507 (26W20+234)
 Bewegungsrate 12 m, Fliegen 24 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -47855,59 +46050,43 @@ Stä 30 +10 +10 GeS 10 +0 +7 Kon 29 +9 +9
 Int 18 +4 +4 WeI 15 +2 +9 Cha 27 +8 +8
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +16
-
 Immunitäten Feuer
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 26
-
 Sprachen Drakonisch, Gemeinsprache
 HG 24 (EP 62.000 oder 75.000 im Hort; ÜB +7)
 
 ###### Merkmale
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Zauberwirken ersetzen, um den Zauber Sengender
 Strahl (Version des 3. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +17, Reichweite 4,5 m.
-
 Treffer: 19 (2W8+10) Hiebschaden plus 10 (3W6)
-
 Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 24; jede Kreatur in einem Kegel
 von 27 Metern. Misserfolg: 91 (26W6) Feuerschaden.
-
 Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 23, +15 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Befehl (Version des 2. Grades), Magie
-
 entdecken, Sengender Strahl (Version des 3. Grades)
 
 **Je 1-mal täglich:** Ausspähung, Feuerball (Version des
-
 6. Grades)
 
 ###### Legendäre Aktionen
@@ -47919,25 +46098,19 @@ Zu Beginn jedes seiner Züge stehen dem Drachen wieder
 alle ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Feurige Strahlen:** Der Drache setzt Zauberwirken
-
 ein, um den Zauber Sengender Strahl (Version
 des 3. Grades) zu wirken. Der Drache kann diese
 Aktion erst nach Beginn seines nächsten Zugs erneut
-
 ausführen.
 
 **Gebieterische Erscheinung:** Der Drache setzt
-
 Zauberwirken ein, um den Zauber Befehl (Version
 des 2. Grades) zu wirken. Der Drache kann diese
 Aktion erst nach Beginn seines nächsten Zugs erneut
-
 ausführen.
 
 ### Sahuagin
@@ -47946,10 +46119,8 @@ ausführen.
 
 Mittelgroßer Unhold, rechtschaffen böse
 
-| RK 12 | Initiative +0 (10) |
-| --- | --- |
-| TP 22 (4W8+4) |  |
-
+RK 12 Initiative +0 (10)
+TP 22 (4W8+4)
 Bewegungsrate 9 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -47960,46 +46131,36 @@ Int 12 +1 +1 WeI 13 +1 +1 Cha 9 −1 −1
 
 Fertigkeiten Wahrnehmung +5
 Resistenzen Kälte, Säure
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 15
-
 Sprachen Sahuaginisch
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Begrenzt amphibisch:** Der Sahuagin kann Luft und
-
 Wasser atmen, doch er muss sich mindestens einmal
 alle vier Stunden ganz im Wasser befinden, um nicht
-
 zu ersticken.
 
 **Blutrausch:** Der Sahuagin ist bei Angriffswürfen gegen
-
 jede Kreatur im Vorteil, die nicht alle Trefferpunkte hat.
 
 **Haifischtelepathie:** Der Sahuagin kann auf magische
-
 Art Haie im Abstand von bis zu 36 Metern von sich
 kontrollieren, wozu er spezielle Form von Telepathie
-
 nutzt.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Sahuagin führt zwei Klauen-
-
 angriffe aus.
 
 **Klauen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 4 (1W6+1) Hiebschaden.
 
 ###### Bonusaktionen
 
 **Aquatischer Sturmangriff:** Der Sahuagin nutzt seine
-
 Schwimmbewegungsrate und bewegt sich in gerader
 Linie auf einen Gegner zu, den er sehen kann.
 
@@ -48007,10 +46168,10 @@ Linie auf einen Gegner zu, den er sehen kann.
 
 #### Salamander
 
-| Großer Elementar, neutral böse |  |
-| --- | --- |
-| RK 15 TP 90 (12W10+24) | Initiative +2 (12) |
+Großer Elementar, neutral böse
 
+RK 15 Initiative +2 (12)
+TP 90 (12W10+24)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48021,30 +46182,24 @@ Int 11 +0 +0 WeI 10 +0 +0 Cha 12 +1 +1
 
 Anfälligkeiten Kälte
 Immunitäten Feuer
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Urtümlich (Ignal)
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Feueraura:** Am Ende jedes Zugs des Salamanders
-
 erleidet jede Kreatur seiner Wahl in einer Ausströmung
 von 1,5 Metern, die vom Salamander ausgeht, 7 (2W6)
-
 Feuerschaden.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Salamander führt zwei
-
 Flammenspeer-Angriffe aus. Er kann einen Angriff
 durch einen Einsatz von Umschlingen ersetzen.
 
 **Flammenspeer:** Nah- oder Fernkampfangriffswurf: +7,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
 13 (2W8+4) Stichschaden plus 7 (2W6) Feuerschaden.
 Treffer oder Fehlschlag: Unmittelbar nach einem
@@ -48052,7 +46207,6 @@ Fernkampfangriff kehrt der Speer auf magische Art in
 die Hand des Salamanders zurück.
 
 **Umschlingen:** Stärkerettungswurf: SG 15; eine Kreatur
-
 von höchstens großer Größe im Abstand von bis zu
 drei Metern vom Salamander, die er sehen kann.
 Misserfolg: 11 (2W6+4) Wuchtschaden plus 7 (2W6)
@@ -48065,41 +46219,36 @@ Solange es gepackt bleibt, ist es außerdem festgesetzt.
 
 Mittelgroßes Feenwesen, chaotisch neutral
 
-| RK 13 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 31 (7W8) Bewegungsrate 12 m |  |  |
+RK 13 Initiative +3 (13)
+TP 31 (7W8)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 12 +1 +1 GeS 16 +3 +3 Kon 11 +0 +0
 Int 12 +1 +1 WeI 10 +0 +0 Cha 14 +2 +2
 
 Fertigkeiten Auftreten +6, Heimlichkeit +5,
-
 Wahrnehmung +2
 Sinne Passive Wahrnehmung 12
-
 Sprachen Elfisch, Gemeinsprache, Sylvanisch
-
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Der Satyr ist bei Rettungswürfen gegen
-
 Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, stößt
 der Satyr es bis zu drei Meter weit in gerader Linie
-
 von sich weg.
 
 **Verspotten:** Weisheitsrettungswurf: SG 12; eine Kreatur
-
 im Abstand von bis zu 27 Metern vom Satyr, die er sehen
 kann. Misserfolg: 5 (1W6+2) psychischer Schaden.
 
@@ -48109,43 +46258,38 @@ kann. Misserfolg: 5 (1W6+2) psychischer Schaden.
 
 Mittelgroßer Untoter, chaotisch böse
 
-| RK 12 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 27 (5W8+5) Bewegungsrate 12 m |  |  |
+RK 12 Initiative +2 (12)
+TP 27 (5W8+5)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 6 −2 −2 GeS 14 +2 +2 Kon 13 +1 +1
 Int 6 −2 −2 WeI 10 +0 +0 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +6
 Anfälligkeiten Gleißend
-
 Resistenzen Blitz, Feuer, Kälte, Säure, Schall
 Immunitäten Gift, Nekrotisch; Bewusstlos, Erschöpft,
 Festgesetzt, Gelähmt, Gepackt, Liegend, Verängstigt,
-
 Vergiftet, Versteinert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1/2 (EP 100, ÜB +2)
 
 ###### Merkmale
 
 **Amorph:** Der Schatten kann sich durch enge Bereiche
-
 von nur 2,5 Zentimetern Durchmesser bewegen, ohne
 zusätzliche Bewegung aufzuwenden.
 
 **Schwach im Sonnenlicht:** Im Sonnenlicht ist der
-
 Schatten bei W20-Prüfungen im Nachteil.
 
 ###### Aktionen
 
 **Zehrender Streich:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) nekrotischer
 Schaden, und der Stärkewert des Ziels wird um 1W4
 verringert. Wenn sein Stärkewert dadurch auf 0
@@ -48156,9 +46300,7 @@ später ein Schatten aus dem Leichnam.
 ###### Bonusaktionen
 
 **Heimlicher Schatten:** In dämmrigem Licht oder
-
 Dunkelheit führt der Schatten die Verstecken-Aktion
-
 aus.
 
 ### Schildwächter
@@ -48167,32 +46309,27 @@ aus.
 
 Großes Konstrukt, gesinnungslos
 
-| RK 17 | Initiative –1 (9) |  |
-| --- | --- | --- |
-| TP 142 (15W10+60) Bewegungsrate 9 m |  |  |
+RK 17 Initiative –1 (9)
+TP 142 (15W10+60)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 8 −1 −1 Kon 18 +4 +4
-I 7 −2 −2 W 10 +0 +0 C 3 −4 −4
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 7 −2 −2 WeI 10 +0 +0 Cha 3 −4 −4
 
 Immunitäten Gift; Bezaubert, Erschöpft, Gelähmt,
 Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 10
-
 Sprachen Versteht Befehle in allen Sprachen, kann jedoch
-
 nicht sprechen
 HG 7 (EP 2.900; ÜB +3)
 
 ###### Merkmale
 
 **Gebunden:** Der Wächter ist auf magische Art an ein
-
 Amulett gebunden. Solange der Wächter und sein
 Amulett sich auf derselben Existenzebene befinden,
 kann der Träger des Amuletts den Wächter telepathisch
@@ -48203,13 +46340,10 @@ befindet, wird die Hälfte des Schadens, den der Träger
 erleidet (aufgerundet), an den Wächter übertragen.
 
 **Regeneration:** Der Wächter erhält zu Beginn jedes
-
 seiner Züge 10 Trefferpunkte zurück, wenn er noch
-
 mindestens 1 Trefferpunkt hat.
 
 **Zauberspeicher:** Ein Zauberwirker, der das Amulett des
-
 Schildwächters trägt, kann einen Zauber des höchstens
 4. Grades im Wächter speichern. Dazu muss der Träger
 den Zauber auf den Wächter wirken, während er sich im
@@ -48226,19 +46360,15 @@ gespeicherte Zauber verbraucht.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Wächter führt zwei Faustangriffe
-
 aus.
 
 **Faust:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Wuchtschaden plus 7 (2W6)
-
 Energieschaden.
 
 ###### Reaktionen
 
 **Schutz:** Auslöser: Ein Angriffswurf trifft den Träger des
-
 Amuletts des Wächters, während der Träger sich im
 Abstand von bis zu 1,5 Metern vom Wächter befindet.
 Antwort: Der Träger erhält bis zum Beginn des
@@ -48252,10 +46382,8 @@ dieser möglicherweise misslingt.
 
 Mittelgroßer Untoter, chaotisch böse
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 22 (5W8) |  |
-
+RK 12 Initiative +2 (12)
+TP 22 (5W8)
 Bewegungsrate 9 m, Fliegen 15 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -48265,40 +46393,30 @@ Stä 1 −5 −5 GeS 14 +2 +2 Kon 11 +0 +0
 Int 10 +0 +0 WeI 10 +0 +0 Cha 11 +0 +0
 
 Resistenzen Blitz, Feuer, Hieb, Kälte, Säure, Schall, Stich,
-
 Wucht
-
 Immunitäten Gift, Nekrotisch; Bewusstlos, Bezaubert,
 Erschöpft, Festgesetzt, Gelähmt, Gepackt, Liegend,
-
 Vergiftet, Versteinert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Versteht Gemeinsprache und eine weitere
 Sprache, kann jedoch nicht sprechen
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Empfindlich gegenüber Sonnenlicht:** Im Sonnenlicht ist
-
 das Schreckgespenst bei Angriffs- und Attributswürfen
-
 im Nachteil.
 
 **Körperlose Bewegung:** Das Schreckgespenst kann sich
-
 durch andere Kreaturen und Gegenstände bewegen,
 als wären sie schwieriges Gelände. Es erleidet
 5 (1W10) Energieschaden, wenn es den Zug in einem
-
 Gegenstand beendet.
 
 ###### Aktionen
 
 **Lebensentzug:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 7 (2W6) nekrotischer
 Schaden. Wenn das Ziel eine Kreatur ist, wird sein
 Trefferpunktemaximum um einen Betrag in Höhe
@@ -48310,10 +46428,8 @@ des erlittenen Schadens verringert.
 
 Kleine Monstrosität, gesinnungslos
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 22 (5W6+5) |  |
-
+RK 11 Initiative +1 (11)
+TP 22 (5W6+5)
 Bewegungsrate 6 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48323,16 +46439,13 @@ Stä 6 −2 −2 GeS 12 +1 +1 Kon 12 +1 +1
 Int 2 −4 −4 WeI 13 +1 +1 Cha 5 −3 −3
 
 Immunitäten Versteinert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Aktionen
 
 **Versteinernder Biss:** Nahkampfangriffswurf: +3,
-
 Reichweite 1,5 m. Treffer: 3 (1W4+1) Stichschaden.
 Wenn das Ziel eine Kreatur ist, erleidet es den folgenden
 Effekt: Konstitutionsrettungswurf: SG 11. Erster Misserfolg:
@@ -48348,28 +46461,19 @@ festgesetzt, sondern 24 Stunden lang versteinert.
 
 Mittelgroßer Drache (chromatisch), chaotisch böse
 
-| RK 17 | Initiative +4 (14) |
-| --- | --- |
-| TP 33 (6W8+6) |  |
-
+RK 17 Initiative +4 (14)
+TP 33 (6W8+6)
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 15 +2 +2 G 14 +2 +4 K 13 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 15 +2 +2 GeS 14 +2 +4 Kon 13 +1 +1
 Int 10 +0 +0 WeI 11 +0 +2 Cha 13 +1 +1
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +4
-
 Immunitäten Säure
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 2 (EP 450; ÜB +2)
@@ -48381,17 +46485,13 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Hiebschaden plus 2 (1W4)
-
 Säureschaden.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 11; jede Kreatur in einer 4,5 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 22 (5W8)
 Säureschaden. Erfolg: Halber Schaden.
@@ -48400,32 +46500,21 @@ Säureschaden. Erfolg: Halber Schaden.
 
 Großer Drache (chromatisch), chaotisch böse
 
-| RK 18 | Initiative +5 (15) |
-| --- | --- |
-| TP 127 (15W10+45) |  |
-
+RK 18 Initiative +5 (15)
+TP 127 (15W10+45)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 19 +4 +4 G 14 +2 +5 K 17 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 19 +4 +4 GeS 14 +2 +5 Kon 17 +3 +3
 Int 12 +1 +1 WeI 11 +0 +3 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +6
-
 Immunitäten Säure
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 16
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 7 (EP 2.900; ÜB +3)
 
 ###### Merkmale
@@ -48435,17 +46524,13 @@ HG 7 (EP 2.900; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 9 (2W4+4) Hiebschaden plus 3 (1W6)
-
 Säureschaden.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 14; jede Kreatur in einer neun Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 49 (14W6)
 Säureschaden. Erfolg: Halber Schaden.
@@ -48454,10 +46539,8 @@ Säureschaden. Erfolg: Halber Schaden.
 
 Riesiger Drache (chromatisch), chaotisch böse
 
-| RK 19 | Initiative +12 (22) |
-| --- | --- |
-| TP 195 (17W12+85) |  |
-
+RK 19 Initiative +12 (22)
+TP 195 (17W12+85)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48467,13 +46550,9 @@ Stä 23 +6 +6 GeS 14 +2 +7 Kon 21 +5 +5
 Int 14 +2 +2 WeI 13 +1 +6 Cha 19 +4 +4
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +11
-
 Immunitäten Säure
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 21
-
 Sprachen Drakonisch, Gemeinsprache
 HG 14 (EP 11.500 oder 13.000 im Hort; ÜB +5)
 
@@ -48481,44 +46560,33 @@ HG 14 (EP 11.500 oder 13.000 im Hort; ÜB +5)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Zauberwirken ersetzen, um den Zauber Säurepfeil
 (Version des 3. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +11, Reichweite 3 m.
-
 Treffer: 13 (2W6+6) Hiebschaden plus 4 (1W8)
-
 Säureschaden.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 18; jede Kreatur in einer 18 Meter
 langen, 1,5 Meter breiten Linie. Misserfolg: 54 (12W8)
 Säureschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der
-
 folgenden Zauber mit Charisma als Attribut zum
 Zauberwirken, ohne Materialkomponenten zu
 benötigen (Zauber rettungswurf-SG 17, +9 auf Treffer
-
 mit Zauberangriffen):
 
 **Beliebig oft:** Furcht, Magie entdecken, Säurepfeil
-
 (Version des 3. Grades)
 
 **Je 1-mal täglich:** Ätzkugel, Mit Toten sprechen
@@ -48532,19 +46600,15 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Furchterregende Präsenz:** Der Drache setzt
-
 Zauberwirken ein, um den Zauber Furcht zu wirken.
 Der Drache kann diese Aktion erst nach Beginn seines
 nächsten Zugs erneut ausführen.
 
 **Insektenwolke:** Geschicklichkeitsrettungswurf: SG 17;
-
 eine Kreatur im Abstand von bis zu 36 Metern vom
 Drachen, die er sehen kann. Misserfolg: 22 (4W10)
 Giftschaden, und das Ziel ist bis zum Ende seines
@@ -48557,29 +46621,20 @@ nächsten Zugs erneut ausführen.
 
 Gigantischer Drache (chromatisch), chaotisch böse
 
-| RK 22 | Initiative +16 (26) |
-| --- | --- |
-| TP 367 (21W20+147) |  |
-
+RK 22 Initiative +16 (26)
+TP 367 (21W20+147)
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 27 +8 +8 GeS 14 +2 +9 Kon 25 +7 +7
-I 16 +3 +3 W 15 +2 +9 C 22 +6 +6
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 16 +3 +3 WeI 15 +2 +9 Cha 22 +6 +6
 
 Fertigkeiten Heimlichkeit +9, Wahrnehmung +16
-
 Immunitäten Säure
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 26
-
 Sprachen Drakonisch, Gemeinsprache
 HG 21 (EP 33.000 oder 41.000 im Hort; ÜB +7)
 
@@ -48587,48 +46642,36 @@ HG 21 (EP 33.000 oder 41.000 im Hort; ÜB +7)
 
 **Amphibisch:** Der Drache kann Luft und Wasser atmen.
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von Zauberwirken ersetzen, um den Zauber Säurepfeil
 (Version des 4. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +15, Reichweite 4,5 m.
-
 Treffer: 17 (2W8+8) Hiebschaden plus 9 (2W8)
-
 Säureschaden.
 
 **Säureodem (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 22; jede Kreatur in einer 27 Meter
 langen, drei Meter breiten Linie. Misserfolg: 67 (15W8)
 Säureschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen
 (Zauber rettungswurf-SG 21, +13 auf Treffer mit
-
 Zauberangriffen):
 
 **Beliebig oft:** Furcht, Magie entdecken, Säurepfeil
-
 (Version des 4. Grades)
 
 **Je 1-mal täglich:** Ätzkugel (Version des 5. Grades),
-
 Mit Toten sprechen, Untote erschaffen
 
 ###### Legendäre Aktionen
@@ -48640,36 +46683,31 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Furchterregende Präsenz:** Der Drache setzt
-
 Zauberwirken ein, um den Zauber Furcht zu wirken.
 Der Drache kann diese Aktion erst nach Beginn seines
 nächsten Zugs erneut ausführen.
 
 **Insektenwolke:** Geschicklichkeitsrettungswurf: SG 21;
-
 eine Kreatur im Abstand von bis zu 36 Metern, die der
 Drache sehen kann. Misserfolg: 33 (6W10) Giftschaden,
 und das Ziel ist bis zum Ende seines nächsten Zugs bei
 Rettungswürfen zum Aufrechterhalten der Konzentration
 im Nachteil. Erfolg oder Misserfolg: Der Drache kann
 diese Aktion erst nach Beginn seines nächsten Zugs
-
 erneut ausführen.
 
 ### Schwarzer Blob
 
 #### Schwarzer Blob
 
-| Großer Schlick, gesinnungslos |  |
-| --- | --- |
-| RK 7 TP 68 (8W10+24) | Initiative −3 (7) |
+Großer Schlick, gesinnungslos
 
+RK 7 Initiative −3 (7)
+TP 68 (8W10+24)
 Bewegungsrate 6 m, Klettern 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48680,23 +46718,18 @@ Int 1 −5 −5 WeI 6 −2 −2 Cha 1 −5 −5
 
 Immunitäten Blitz, Hieb, Kälte, Säure; Bezaubert,
 Erschöpft, Festgesetzt, Gepackt, Liegend, Taub,
-
 Verängstigt
-
 Sinne Blindsicht 18 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Merkmale
 
 **Amorph:** Der Blob kann sich durch enge Bereiche
-
 von nur 2,5 Zentimetern Durchmesser bewegen, ohne
 zusätzliche Bewegung aufzuwenden.
 
 **Korrosive Form:** Eine Kreatur, die den Blob mit
-
 einem Nahkampfangriffswurf trifft, erleidet 4 (1W8)
 Säureschaden. Nichtmagische Geschosse werden
 zerstört, sobald sie den Blob getroffen und Schaden
@@ -48706,37 +46739,30 @@ dem Blob Schaden zugefügt hat und in Kontakt mit ihm
 gekommen ist. Wenn der Malus −5 erreicht, wird die
 Waffe zerstört. Der Malus kann aufgehoben werden,
 indem der Zauber Ausbessern auf die Waffe gewirkt
-
 wird.
 
 Der Blob kann sich binnen einer Minute durch
 60 Zentimeter starkes nichtmagisches Holz oder Metall
-
 fressen.
 
 **Spinnenklettern:** Der Blob kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Auflösender Scheinfuß:** Nahkampfangriffswurf: +5,
-
 Reichweite 3 m. Treffer: 17 (4W6+3) Säureschaden.
 Nichtmagische Rüstung, die vom Ziel getragen wird,
 erhält einen Malus von −1 auf die RK, die sie bietet.
 Die Rüstung wird zerstört, wenn der Malus ihre RK
 auf 10 verringert. Der Malus kann aufgehoben werden,
 indem der Zauber Ausbessern auf die Rüstung gewirkt
-
 wird.
 
 ###### Reaktionen
 
 **Zerteilen:** Auslöser: Der Blob ist von mittelgroßer
-
 oder großer Größe, hat mindestens 10 Trefferpunkte
 und wird blutig oder erleidet Blitz- oder Hiebschaden.
 Antwort: Der Blob teilt sich in zwei neue schwarze
@@ -48744,7 +46770,6 @@ Blobs auf. Jeder neue Blob ist um eine Größenkategorie
 kleiner als der ursprüngliche Blob und handelt bei
 seiner Initiative. Die Trefferpunkte des ursprünglichen
 Blobs werden gleichmäßig auf die neuen Blobs verteilt
-
 (abgerundet).
 
 ### Seeoger
@@ -48753,10 +46778,8 @@ Blobs werden gleichmäßig auf die neuen Blobs verteilt
 
 Große Monstrosität, chaotisch böse
 
-| RK 13 | Initiative +2 (12) |
-| --- | --- |
-| TP 45 (6W10+12) |  |
-
+RK 13 Initiative +2 (12)
+TP 45 (6W10+12)
 Bewegungsrate 3 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48767,7 +46790,6 @@ Int 8 −1 −1 WeI 10 +0 +0 Cha 9 −1 −1
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
 Sprachen Abyssisch, Urtümlich (Aqual)
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
@@ -48777,25 +46799,20 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Seeoger führt zwei Angriffe mit
-
 Biss, Harpune und Klauen in beliebiger Kombination
-
 aus.
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 6 (1W4+4) Stichschaden, und das Ziel ist bis
 zum Beginn des nächsten Zugs des Seeogers vergiftet.
 
 **Harpune:** Nah- oder Fernkampfangriffswurf: +6,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
 11 (2W6+4) Stichschaden. Wenn das Ziel eine Kreatur
 von höchstens großer Größe ist, zieht der Seeoger es
 bis zu 4,5 Meter weit in gerader Linie auf sich zu.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 9 (2W4+4) Hiebschaden.
 
 ### Seevettel
@@ -48804,10 +46821,8 @@ Treffer: 9 (2W4+4) Hiebschaden.
 
 Mittelgroßes Feenwesen, chaotisch böse
 
-| RK 14 | Initiative +1 (11) |
-| --- | --- |
-| TP 52 (7W8+21) |  |
-
+RK 14 Initiative +1 (11)
+TP 52 (7W8+21)
 Bewegungsrate 9 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48818,7 +46833,6 @@ Int 12 +1 +1 WeI 12 +1 +1 Cha 13 +1 +1
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
 Sprachen Gemeinsprache, Riesisch, Urtümlich (Aqual)
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
@@ -48826,7 +46840,6 @@ HG 2 (EP 450; ÜB +2)
 **Amphibisch:** Die Vettel kann Luft und Wasser atmen.
 
 **Böses Erscheinungsbild:** Weisheitsrettungswurf: SG 11;
-
 alle Tiere und Humanoiden, die ihren Zug im Abstand
 von bis zu neun Metern von der Vettel beginnen und
 die wahre Gestalt der Vettel sehen können. Misserfolg:
@@ -48835,7 +46848,6 @@ verängstigt. Erfolg: Das Ziel ist 24 Stunden lang gegen
 das Böse Erscheinungsbild dieser Vettel immun.
 
 **Zirkelmagie:** Wenn die Vettel sich im Abstand von bis
-
 zu neun Metern von mindestens zwei Vettel-Verbündeten
 befindet, kann sie einen der folgenden Zauber mit dem
 normalen Zeitaufwand und Intelligenz als Attribut zum
@@ -48849,33 +46861,29 @@ erneut verwenden kann, um den Zauber zu wirken.
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Hiebschaden.
 
 **Illusionäres Erscheinungsbild:** Die Vettel wirkt den
-
 Zauber Selbstverkleidung mit Konstitution als Attribut
 zum Zauberwirken (Zauberrettungswurf-SG 13).
 Die Wirkungsdauer des Zaubers beträgt 24 Stunden.
 
 **Todesstarren (Aufladung 5–6):** Weisheitsrettungswurf:
-
 SG 11; eine verängstigte Kreatur im Abstand von bis zu
 neun Metern von der Vettel, die von der Vettel gesehen
 werden kann. Misserfolg: Wenn das Ziel höchstens
 20 Trefferpunkte hat, sinken seine Trefferpunkte auf 0.
 Anderenfalls erleidet das Ziel 13 (3W8) psychischen
-
 Schaden.
 
 ### Seiler
 
 #### Seiler
 
-| Große Aberration, neutral böse |  |
-| --- | --- |
-| RK 20 TP 93 (11W10+33) | Initiative +5 (15) |
+Große Aberration, neutral böse
 
+RK 20 Initiative +5 (15)
+TP 93 (11W10+33)
 Bewegungsrate 3 m, Klettern 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -48886,33 +46894,26 @@ Int 7 −2 −2 WeI 16 +3 +3 Cha 6 −2 −2
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +6
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 16
-
 Sprachen −
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Spinnenklettern:** Der Seiler kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Seiler führt zwei Tentakelangriffe
-
 aus, setzt Einholen ein und führt zwei Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 17 (3W8+4) Stichschaden.
 
 **Tentakel:** Nahkampfangriffswurf: +7, Reichweite 18 m.
-
 Treffer: Das Ziel wird von einem der sechs Tentakel
 gepackt (Flucht-SG 14). Solange es gepackt bleibt,
-
 ist es außerdem vergiftet.
 
 Das Tentakel kann beschädigt werden (er besitzt eine
@@ -48924,9 +46925,7 @@ Schaden. Ein zerstörtes Tentakel wächst zu Beginn
 des nächsten Zugs des Seilers nach.
 
 **Einholen:** Der Seiler zieht jede Kreatur, die er gepackt
-
 hält, bis zu neun Meter weit in gerader Linie auf
-
 sich zu.
 
 ### Silberdrachen
@@ -48935,27 +46934,19 @@ sich zu.
 
 Mittelgroßer Drache (metallisch), rechtschaffen gut
 
-| RK 17 | Initiative +2 (12) |
-| --- | --- |
-| TP 45 (6W8+18) |  |
-
+RK 17 Initiative +2 (12)
+TP 45 (6W8+18)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 19 +4 +4 GeS 10 +0 +2 Kon 17 +3 +3
-I 12 +1 +1 W 11 +0 +2 C 15 +2 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 12 +1 +1 WeI 11 +0 +2 Cha 15 +2 +2
 
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
-
 Immunitäten Kälte
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 2 (450 EP; ÜB +2)
@@ -48963,22 +46954,17 @@ HG 2 (450 EP; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 9 (1W10+4) Stichschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 13; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 18 (4W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 **Lähmender Odem:** Konstitutionsrettungswurf: SG 13;
-
 jede Kreatur in einem Kegel von 4,5 Metern. Erster
 Misserfolg: Das Ziel ist bis zum Ende seines nächsten
 Zugs kampfunfähig. Dann wiederholt es den
@@ -48991,10 +46977,8 @@ einer Minute besteht es den Rettungswurf automatisch.
 
 Großer Drache (metallisch), rechtschaffen gut
 
-| RK 18 | Initiative +4 (14) |
-| --- | --- |
-| TP 168 (16W10+80) |  |
-
+RK 18 Initiative +4 (14)
+TP 168 (16W10+80)
 Bewegungsrate 12 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -49004,39 +46988,28 @@ Stä 23 +6 +6 GeS 10 +0 +4 Kon 21 +5 +5
 Int 14 +2 +2 WeI 11 +0 +4 Cha 19 +4 +4
 
 Fertigkeiten Geschichte +6, Wahrnehmung +8,
-
 Heimlichkeit +4
 Immunitäten Kälte
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 18
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
-
 von Lähmender Odem ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 15 (2W8+6) Hiebschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 17; jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: 49 (11W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 **Lähmender Odem:** Konstitutionsrettungswurf: SG 17;
-
 jede Kreatur in einem Kegel von neun Metern.
 Erster Misserfolg: Das Ziel ist bis zum Ende seines
 nächsten Zugs kampfunfähig. Dann wiederholt es den
@@ -49049,10 +47022,8 @@ einer Minute besteht es den Rettungswurf automatisch.
 
 Riesiger Drache (metallisch), rechtschaffen gut
 
-| RK 19 | Initiative +10 (20) |
-| --- | --- |
-| TP 216 (16W12+112) |  |
-
+RK 19 Initiative +10 (20)
+TP 216 (16W12+112)
 Bewegungsrate 12 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -49062,50 +47033,36 @@ Stä 27 +8 +8 GeS 10 +0 +5 Kon 25 +7 +7
 Int 16 +3 +3 WeI 13 +1 +6 Cha 22 +6 +6
 
 Fertigkeiten Geschichte +8, Heimlichkeit +5,
-
 Wahrnehmung +11
 Immunitäten Kälte
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 21
-
 Sprachen Drakonisch, Gemeinsprache
 HG 16 (EP 15.000 oder 18.000 im Hort; ÜB +5)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Lähmender Odem oder (B) Zauberwirken
 ersetzen, um den Zauber Eismesser zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +13, Reichweite 3 m.
-
 Treffer: 17 (2W8+8) Hiebschaden plus 4 (1W8)
-
 Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 20; jede Kreatur in einem Kegel von 18 Metern.
 Misserfolg: 54 (12W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 **Lähmender Odem:** Konstitutionsrettungswurf: SG 20;
-
 jede Kreatur in einem Kegel von 18 Metern.
 Erster Misserfolg: Das Ziel ist bis zum Ende seines
 nächsten Zugs kampfunfähig. Dann wiederholt es den
@@ -49115,13 +47072,11 @@ Züge. Bei einem Erfolg endet der Effekt bei ihm. Nach
 einer Minute besteht es den Rettungswurf automatisch.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 19, +11 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Eismesser, Gestaltwandel (nur in
-
 Tier- oder humanoider Gestalt; durch den Zauber
 werden keine temporären Trefferpunkte erhalten,
 und zum Aufrechterhalten des Zaubers sind weder
@@ -49129,7 +47084,6 @@ Konzentration noch temporäre Trefferpunkte
 erforderlich), Magie entdecken, Monster festhalten
 
 **Je 1-mal täglich:** Eissturm (Version des 5. Grades),
-
 Zone der Wahrheit
 
 ###### Legendäre Aktionen
@@ -49141,20 +47095,15 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Kälte:** Der Drache setzt Zauberwirken ein, um den
-
 Zauber Monster festhalten zu wirken. Der Drache kann
 diese Aktion erst nach Beginn seines nächsten Zugs
-
 erneut ausführen.
 
 **Kältesturm:** Geschicklichkeitsrettungswurf: SG 19;
-
 jede Kreatur in einer 18 Meter langen, drei Meter
 breiten Linie. Misserfolg: 14 (4W6) Kälteschaden, und
 das Ziel wird bis zu neun Meter weit in gerader Linie
@@ -49166,10 +47115,8 @@ erst nach Beginn seines nächsten Zugs erneut ausführen.
 
 Gigantischer Drache (metallisch), rechtschaffen gut
 
-| RK 22 | Initiative +14 (24) |
-| --- | --- |
-| TP 468 (24W20+216) |  |
-
+RK 22 Initiative +14 (24)
+TP 468 (24W20+216)
 Bewegungsrate 12 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -49179,51 +47126,37 @@ Stä 30 +10 +10 GeS 10 +0 +7 Kon 29 +9 +9
 Int 18 +4 +4 WeI 15 +2 +9 Cha 26 +8 +8
 
 Fertigkeiten Geschichte +11, Heimlichkeit +7,
-
 Wahrnehmung +16
 Immunitäten Kälte
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 26
-
 Sprachen Drakonisch, Gemeinsprache
+HG 23 (EP 50.000 oder 62.000 im Hort; ÜB +7)
 
 ###### Merkmale
 
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
-
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
 von (A) Lähmender Odem oder (B) Zauberwirken
 ersetzen, um den Zauber Eismesser (Version des
-
 2. Grades) zu wirken.
 
 **Zerfetzen:** Nahkampfangriffswurf: +17, Reichweite 4,5 m.
-
 Treffer: 19 (2W8+10) Hiebschaden plus 9 (2W8)
-
 Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 24; jede Kreatur in einem Kegel von 27 Metern.
 Misserfolg: 67 (15W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 **Lähmender Odem:** Konstitutionsrettungswurf: SG 24;
-
 jede Kreatur in einem Kegel von 27 Metern. Erster
 Misserfolg: Das Ziel ist bis zum Ende seines nächsten
 Zugs kampfunfähig. Dann wiederholt es den
@@ -49233,23 +47166,19 @@ Züge. Bei einem Erfolg endet der Effekt bei ihm. Nach
 einer Minute besteht es den Rettungswurf automatisch.
 
 **Zauberwirken:** Der Drache wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
 rettungswurf-SG 23, +15 auf Treffer mit Zauberangriffen):
 
 **Beliebig oft:** Eismesser (Version des 2. Grades),
-
 Gestaltwandel (nur in Tier- oder humanoider
 Gestalt; durch den Zauber werden keine temporären
 Trefferpunkte erhalten, und zum Aufrechterhalten des
 Zaubers sind weder Konzentration noch temporäre
 Trefferpunkte erforderlich), Magie entdecken, Monster
-
 festhalten
 
 **Je 1-mal täglich:** Eissturm (Version des 7. Grades),
-
 Teleportieren, Wetterkontrolle, Zone der Wahrheit
 
 ###### Legendäre Aktionen
@@ -49261,27 +47190,21 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Kälte:** Der Drache setzt Zauberwirken ein, um den
-
 Zauber Monster festhalten zu wirken. Der Drache kann
 diese Aktion erst nach Beginn seines nächsten Zugs
-
 erneut ausführen.
 
 **Kältesturm:** Geschicklichkeitsrettungswurf: SG 23;
-
 jede Kreatur in einer 18 Meter langen, drei Meter
 breiten Linie. Misserfolg: 14 (4W6) Kälteschaden,
 und das Ziel wird bis zu neun Meter weit in gerader
 Linie vom Drachen weggestoßen. Erfolg: Nur halber
 Schaden. Erfolg oder Misserfolg: Der Drache kann diese
 Aktion erst nach Beginn seines nächsten Zugs erneut
-
 ausführen.
 
 ### Skelette
@@ -49290,103 +47213,143 @@ ausführen.
 
 Mittelgroßer Untoter, rechtschaffen böse
 
-| RK 14 Initiative +3 (13) |  |  |
-| --- | --- | --- |
-| TP 13 (2W8+4) Bewegungsrate 9 m |  |  |
+RK 14 Initiative +3 (13)
+TP 13 (2W8+4)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 10 +0 +0 GeS 16 +3 +3 Kon 15 +2 +2
 Int 6 −2 −2 WeI 8 −1 −1 Cha 5 −3 −3
 
 Anfälligkeiten Wucht
-
 Immunitäten Gift; Erschöpft, Vergiftet
 Ausrüstung Kurzbogen, Kurzschwert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Versteht Gemeinsprache und eine weitere
 Sprache, kann jedoch nicht sprechen
-
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Kurzschwert:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 6 (1W6+3) Stichschaden.
 
 **Kurzbogen:** Fernkampfangriffswurf: +5,
-
 Reichweite 24/96 m. Treffer: 6 (1W6+3) Stichschaden.
 
 #### Streitross-Skelett
 
 Großer Untoter, rechtschaffen böse
 
-| RK 13 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 22 (3W10+6) Bewegungsrate 18 m |  |  |
+RK 13 Initiative +1 (11)
+TP 22 (3W10+6)
+Bewegungsrate 18 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 12 +1 +1 Kon 15 +2 +2
 Int 2 −4 −4 WeI 8 −1 −1 Cha 5 −3 −3
 
 Anfälligkeiten Wucht
-
 Immunitäten Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 7 (1W6+4) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist und das
 Skelett sich unmittelbar vor dem Treffer mindestens
 sechs Meter weit in gerader Linie auf das Ziel zubewegt
 hat, wird das Ziel umgestoßen und hat den Zustand
-
 Liegend.
 
 #### Minotaurus-Skelett
 
 Großer Untoter, rechtschaffen böse
 
-**Magieresistenz:** Der Solar ist bei Rettungswürfen gegen
+RK 12 Initiative +0 (10)
+TP 45 (6W10+12)
+Bewegungsrate 12 m
 
-Zauber und andere magische Effekte im Vorteil.
-
-###### Aktionen
-
-| RK 12 | Initiative +0 (10) |  |  |
-| --- | --- | --- | --- |
-| TP 45 (6W10+12) |  |  | Mehrfachangriff: Der Solar führt zwei Fliegendes- |
-| Bewegungsrate 12 m |  |  | Schwert-Angriffe aus. Er kann einen Angriff durch |
-| MOD RW | MOD RW | MOD RW | einen Einsatz von Bogen des Tötens ersetzen. |
+| MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 11 +0 +0 Kon 15 +2 +2
 Int 6 −2 −2 WeI 8 −1 −1 Cha 5 −3 −3
 
 Anfälligkeiten Wucht
-
 Immunitäten Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
 Sprachen Versteht Abyssisch, kann jedoch nicht sprechen
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Hieb:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 15 (2W10+4) Wuchtschaden.
 
 **Zerfleischen:** Nahkampfangriffswurf: +6,
+Reichweite 1,5 m. Treffer: 11 (2W6+4) Stichschaden.
+Wenn das Ziel eine Kreatur von höchstens großer
+Größe ist und das Skelett sich unmittelbar vor dem
+Treffer mindestens sechs Meter weit in gerader Linie
+auf das Ziel zubewegt hat, erleidet das Ziel zusätzlich
+9 (2W8) Stichschaden, wird umgestoßen und hat den
+Zustand Liegend.
+
+### Solar
+
+#### Solar
+
+Großes celestisches Wesen (Engel), rechtschaffen gut
+
+RK 21 Initiative +20 (30)
+TP 297 (22W10+176)
+Bewegungsrate 15 m, Fliegen 45 m (Schweben)
+
+| MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
+
+Stä 26 +8 +8 GeS 22 +6 +6 Kon 26 +8 +8
+Int 25 +7 +7 WeI 25 +7 +7 Cha 30 +10 +10
+
+Fertigkeiten Wahrnehmung +14
+Immunitäten Gift, Gleißend; Bezaubert, Erschöpft,
+Verängstigt, Vergiftet
+Sinne Wahrer Blick 36 m; Passive Wahrnehmung 24
+Sprachen Alle; Telepathie auf 36 m
+HG 21 (EP 33.000; ÜB +7)
+
+###### Merkmale
+
+**Göttliches Bewusstsein:** Der Solar erkennt, wenn er
+eine Lüge hört.
+
+**Erhabene Genesung:** Wenn der Solar außerhalb des
+Bergs Celestia stirbt, verschwindet sein Körper. Der
+Solar erhält sofort einen neuen Körper, der mit allen
+Trefferpunkten irgendwo am Berg Celestia aufersteht.
+
+**Legendäre Resistenz (4-mal täglich):** Wenn der Solar
+bei einem Rettungswurf scheitert, kann er beschließen,
+ihn stattdessen zu bestehen.
+
+**Magieresistenz:** Der Solar ist bei Rettungswürfen gegen
+Zauber und andere magische Effekte im Vorteil.
+
+###### Aktionen
+
+**Mehrfachangriff:** Der Solar führt zwei Fliegendes-
+Schwert-Angriffe aus. Er kann einen Angriff durch
+einen Einsatz von Bogen des Tötens ersetzen.
 
 **Fliegendes Schwert:** Nah- oder Fernkampfangriffswurf:
-
 +15, Reichweite 3 m oder Reichweite 36 m. Treffer:
 22 (4W6+8) Hiebschaden plus 36 (8W8) gleißender
 Schaden. Treffer oder Fehlschlag: Unmittelbar nach
@@ -49395,48 +47358,25 @@ Art in die Hand des Solars zurück oder schwebt im
 Abstand von bis zu 1,5 Metern von ihm.
 
 **Bogen des Tötens:** Geschicklichkeitsrettungswurf: SG 21;
-
 eine Kreatur im Abstand von bis zu 180 Metern vom
 Solar, die er sehen kann. Misserfolg: Wenn die Kreatur
 höchstens 100 Trefferpunkte hat, stirbt sie. Anderenfalls
 erleidet das Ziel 24 (4W8+6) Stichschaden plus
-
 36 (8W8) gleißenden Schaden.
 
-Reichweite 1,5 m. Treffer: 11 (2W6+4) Stichschaden.
+**Zauberwirken:** Der Solar wirkt einen der folgenden
+Zauber mit Charisma als Attribut zum Zauberwirken,
+ohne Materialkomponenten zu benötigen (Zauber-
+rettungswurf-SG 25):
 
-| Wenn das Ziel eine Kreatur von höchstens großer | Zauberwirken: Der Solar wirkt einen der folgenden |
-| --- | --- |
-| Größe ist und das Skelett sich unmittelbar vor dem | Zauber mit Charisma als Attribut zum Zauberwirken, |
-| Treffer mindestens sechs Meter weit in gerader Linie | ohne Materialkomponenten zu benötigen (Zauber- |
-| auf das Ziel zubewegt hat, erleidet das Ziel zusätzlich | rettungswurf-SG 25): |
-| 9 (2W8) Stichschaden, wird umgestoßen und hat den | Beliebig oft: Gutes und Böses entdecken |
-| Zustand Liegend. | Je 1-mal täglich: Auferstehung, Gutes und Böses |
+**Beliebig oft:** Gutes und Böses entdecken
 
-### Solar
-
-#### Solar
-
-Großes celestisches Wesen (Engel), rechtschaffen gut
-
-| RK 21 | Initiative +20 (30) |
-| --- | --- |
-| TP 297 (22W10+176) |  |
-
-Bewegungsrate 15 m, Fliegen 45 m (Schweben)
-
-| MOD RW | MOD RW | MOD RW |
-| --- | --- | --- |
-
-Stä 26 +8 +8 GeS 22 +6 +6 Kon 26 +8 +8
-I 25 +7 +7 W 25 +7 +7 C 30 +10 +10
-
+**Je 1-mal täglich:** Auferstehung, Gutes und Böses
 bannen, Heiliges Gespräch, Wetterkontrolle
 
 ###### Bonusaktionen
 
 **Göttlicher Beistand (3-mal täglich):** Der Solar wirkt
-
 einen der Zauber Fluch brechen, Schwache Genesung
 oder Wunden heilen (Version des 2. Grades). Sein
 Attribut zum Zauberwirken ist dasselbe wie beim
@@ -49446,45 +47386,23 @@ Ausführen der Zauberwirken-Aktion.
 
 Anwendungen legendärer Aktionen: 3. Unmittelbar
 nach dem Zug einer anderen Kreatur kann der Solar eine
+legendäre Aktion ausführen. Zu Beginn jedes seiner Züge
+stehen dem Solar wieder alle ausgeführten legendären
+Aktionen zur Verfügung.
 
-| nt eI ha |  |
-| --- | --- |
-|  | legendäre Aktion ausführen. Zu Beginn jedes seiner Züge |
-| Fertigkeiten Wahrnehmung +14 | stehen dem Solar wieder alle ausgeführten legendären Aktionen zur Verfügung. |
-
-Immunitäten Gift, Gleißend; Bezaubert, Erschöpft,
-
-| Verängstigt, Vergiftet | Blendender Blick: Konstitutionsrettungswurf: SG 25; |
-| --- | --- |
-| Sinne Wahrer Blick 36 m; Passive Wahrnehmung 24 | eine Kreatur im Abstand von bis zu 36 Metern vom |
-| Sprachen Alle; Telepathie auf 36 m | Solar, die er sehen kann. Misserfolg: Das Ziel ist eine |
-| HG 21 (EP 33.000; ÜB +7) | Minute lang blind. Erfolg oder Misserfolg: Der Solar kann diese Aktion erst nach Beginn seines nächsten |
-
-###### Merkmale
-
-**Göttliches Bewusstsein:** Der Solar erkennt, wenn er
-
-eine Lüge hört.
-
-**Erhabene Genesung:** Wenn der Solar außerhalb des
-
+**Blendender Blick:** Konstitutionsrettungswurf: SG 25;
+eine Kreatur im Abstand von bis zu 36 Metern vom
+Solar, die er sehen kann. Misserfolg: Das Ziel ist eine
+Minute lang blind. Erfolg oder Misserfolg: Der Solar
+kann diese Aktion erst nach Beginn seines nächsten
 Zugs erneut ausführen.
 
 **Gleißendes Teleportieren:** Der Solar teleportiert
-
 sich bis zu 18 Meter weit in einen freien Bereich,
 den er sehen kann. Geschicklichkeitsrettungswurf:
-
-| Bergs Celestia stirbt, verschwindet sein Körper. Der | SG 25; jede Kreatur in einer Ausströmung von drei |
-| --- | --- |
-| Solar erhält sofort einen neuen Körper, der mit allen | Metern, die vom Solar an seinem Zielbereich ausgeht. |
-| Trefferpunkten irgendwo am Berg Celestia aufersteht. | Misserfolg: 11 (2W10) gleißender Schaden. Erfolg: |
-
-**Legendäre Resistenz (4-mal täglich):** Wenn der Solar
-
-bei einem Rettungswurf scheitert, kann er beschließen,
-
-ihn stattdessen zu bestehen.
+SG 25; jede Kreatur in einer Ausströmung von drei
+Metern, die vom Solar an seinem Zielbereich ausgeht.
+Misserfolg: 11 (2W10) gleißender Schaden. Erfolg:
 Halber Schaden.
 
 ### Späher
@@ -49493,10 +47411,12 @@ Halber Schaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 13 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 16 (3W8+3) Bewegungsrate 9 m |  |  |
+RK 13 Initiative +2 (12)
+TP 16 (3W8+3)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 14 +2 +2 Kon 12 +1 +1
 Int 11 +0 +0 WeI 13 +1 +1 Cha 11 +0 +0
@@ -49504,27 +47424,20 @@ Int 11 +0 +0 WeI 13 +1 +1 Cha 11 +0 +0
 Fertigkeiten Heimlichkeit +6, Naturkunde +4,
 Überlebenskunst +5, Wahrnehmung +5
 Ausrüstung Kurzschwert, Langbogen, Lederrüstung
-
 Sinne Passive Wahrnehmung 15
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 1/2 (EP 100, ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Späher führt zwei Angriffe
-
 mit Kurzschwert oder Langbogen in beliebiger
-
 Kombination aus.
 
 **Kurzschwert:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) Stichschaden.
 
 **Langbogen:** Fernkampfangriffswurf: +4,
-
 Reichweite 45/180 m. Treffer: 6 (1W8+2) Stichschaden.
 
 ### Sphinxe
@@ -49535,7 +47448,6 @@ Winziges celestisches Wesen, rechtschaffen gut
 
 RK 13 Initiative +3 (13)
 TP 24 (7W4+7)
-
 Bewegungsrate 6 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -49545,47 +47457,37 @@ Stä 6 −2 −2 GeS 17 +3 +3 Kon 13 +1 +1
 Int 15 +2 +2 WeI 12 +1 +1 Cha 11 +0 +0
 
 Fertigkeiten Arkane Kunde +4, Heimlichkeit +5,
-
 Religion +4
-
 Resistenzen Gleißend, Nekrotisch, Psychisch
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 11
 Sprachen Celestisch, Gemeinsprache
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Die Sphinx ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Hiebschaden plus 7 (2W6)
-
 gleißender Schaden.
 
 ###### Reaktionen
 
 **Ausbruch der Genialität (2-mal täglich):** Auslöser:
-
 Die Sphinx oder eine andere Kreatur im Abstand von
 bis zu neun Metern führt einen Attributswurf oder
 einen Rettungswurf aus. Antwort: Die Sphinx fügt dem
-
 Wurf 2 hinzu.
 
 #### Sphinx der Tapferkeit
 
 Großes celestisches Wesen, rechtschaffen neutral
 
-| RK 17 | Initiative +12 (22) |
-| --- | --- |
-| TP 199 (19W10+95) |  |
-
+RK 17 Initiative +12 (22)
+TP 199 (19W10+95)
 Bewegungsrate 12 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -49595,9 +47497,7 @@ Stä 22 +6 +6 GeS 10 +0 +6 Kon 20 +5 +11
 Int 16 +3 +9 WeI 23 +6 +12 Cha 18 +4 +4
 
 Fertigkeiten Arkane Kunde +9, Religion +15,
-
 Wahrnehmung +12
-
 Resistenzen Gleißend, Nekrotisch
 Immunitäten Psychisch; Bezaubert, Verängstigt
 Sinne Wahrer Blick 36 m; Passive Wahrnehmung 22
@@ -49606,75 +47506,58 @@ HG 17 (EP 18.000 oder 20.000 im Hort; ÜB +6)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn die Sphinx bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn die Sphinx bei einem Rettungswurf
 scheitert, kann sie beschließen, ihn stattdessen zu
-
 bestehen.
 
 **Undurchschaubar:** Ohne ihre Erlaubnis kann keine
-
 Magie die Sphinx aus der Ferne beobachten oder ihre
 Gedanken erkennen. Weisheitswürfe (Motiv erkennen)
 zum Ermitteln ihrer Absichten oder ihrer Aufrichtigkeit
-
 sind im Nachteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Sphinx führt zwei Klauenangriffe
-
 aus und setzt Brüllen ein.
 
 **Klauen:** Nahkampfangriffswurf: +12, Reichweite 1,5 m.
-
 Treffer: 20 (4W6+6) Hiebschaden.
 
 **Brüllen (3-mal täglich):** Die Sphinx stößt ein magisches
-
 Brüllen aus. Wann immer sie brüllt, hat das Brüllen
 einen anderen Effekt, wie unten beschrieben (die
 Sequenz wird nach einer langen Rast zurückgesetzt):
 
 **Erstes Brüllen:** Weisheitsrettungswurf: SG 20; jeder
-
 Gegner in einer Ausströmung von 150 Metern, die
 von der Sphinx ausgeht. Misserfolg: Das Ziel ist eine
-
 Minute lang verängstigt.
 
 **Zweites Brüllen:** Weisheitsrettungswurf: SG 20; jeder
-
 Gegner in einer Ausströmung von 150 Metern,
 die von der Sphinx ausgeht. Misserfolg: Das Ziel
 ist gelähmt und wiederholt den Rettungswurf am
 Ende jedes seiner Züge. Bei einem Erfolg endet der
 Effekt bei ihm. Nach einer Minute besteht es den
-
 Rettungswurf automatisch.
 
 **Drittes Brüllen:** Konstitutionsrettungswurf: SG 20;
-
 jeder Gegner in einer Ausströmung von 150 Metern,
 die von der Sphinx ausgeht. Misserfolg: 44 (8W10)
+
 Schallschaden, und das Ziel wird umgestoßen und
 hat den Zustand Liegend. Erfolg: Nur halber Schaden.
 
 **Zauberwirken:** Die Sphinx wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 20):
 
 **Beliebig oft:** Gutes und Böses entdecken, Thaumaturgie
 
 **Je 1-mal täglich:** Heldenmahl, Magie bannen, Magie
-
 entdecken, Vollständige Genesung, Zone der
-
 Wahrheit
 
 ###### Legendäre Aktionen
@@ -49686,91 +47569,78 @@ ihrer Züge stehen der Sphinx wieder alle ausgeführten
 legendären Aktionen zur Verfügung.
 
 **Arkanes Umherstreifen:** Die Sphinx kann sich bis zu
-
 neun Meter weit in einen freien Bereich teleportieren,
 den sie sehen kann, und dort einen Klauenangriff
-
 ausführen.
 
 **Gewicht der Jahre:** Konstitutionsrettungswurf: SG 16;
-
 eine Kreatur im Abstand von bis zu 36 Metern von
 der Sphinx, die von der Sphinx gesehen werden kann.
 Misserfolg: Das Ziel erhält eine Erschöpfungsstufe.
 Solange das Ziel Erschöpfungsstufen hat, erscheint es
 3W10 Jahre älter. Erfolg oder Misserfolg: Die Sphinx
 kann diese Aktion erst nach Beginn ihres nächsten Zugs
-
 erneut ausführen.
 
 #### Sphinx des Wissens
 
 Großes celestisches Wesen, rechtschaffen neutral
 
-| RK 17 | Initiative +10 (20) |
-| --- | --- |
-| TP 170 (20W10+60) |  |
-
+RK 17 Initiative +10 (20)
+TP 170 (20W10+60)
 Bewegungsrate 12 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 18 +4 +4 GeS 15 +2 +2 Kon 16 +3 +3
-I 18 +4 +4 W 18 +4 +4 C 18 +4 +4
+Int 18 +4 +4 WeI 18 +4 +4 Cha 18 +4 +4
+
+Fertigkeiten Arkane Kunde +12, Geschichte +12,
+Religion +12, Wahrnehmung +8
+Resistenzen Gleißend, Nekrotisch
+Immunitäten Psychisch; Bezaubert, Verängstigt
+Sinne Wahrer Blick 36 m; Passive Wahrnehmung 18
+Sprachen Celestisch, Gemeinsprache
+HG 11 (EP 7.200 oder 8.400 im Hort; ÜB +4)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn die Sphinx bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn die Sphinx bei einem Rettungswurf
 scheitert, kann sie beschließen, ihn stattdessen zu
-
 bestehen.
 
 **Undurchschaubar:** Ohne ihre Erlaubnis kann keine
-
 Magie die Sphinx aus der Ferne beobachten oder ihre
 Gedanken erkennen. Weisheitswürfe (Motiv erkennen)
 zum Ermitteln ihrer Absichten oder ihrer Aufrichtigkeit
-
 sind im Nachteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Sphinx führt drei Klauenangriffe
-
 aus.
 
 **Klauen:** Nahkampfangriffswurf: +8, Reichweite 1,5 m.
-
 Treffer: 14 (3W6+4) Hiebschaden.
 
 **Verstand zerfetzendes Brüllen (Aufladung 5–6):**
-
 Weisheitsrettungswurf: SG 16; jeder Gegner in einer
 Ausströmung von 90 Metern, die von der Sphinx
 ausgeht. Misserfolg: 35 (10W6) psychischer Schaden,
 und das Ziel ist bis zum Beginn des nächsten Zugs der
-
 Sphinx kampfunfähig.
 
 **Zauberwirken:** Die Sphinx wirkt einen der folgenden
-
 Zauber mit Intelligenz als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 16):
 
 **Beliebig oft:** Einfache Illusion, Identifizieren, Magie
-
 entdecken, Magierhand, Taschenspielerei
 
 **Je 1-mal täglich:** Ebenenwechsel, Fluch brechen,
-
 Gegenstand aufspüren, Magie bannen, Sagenkunde,
-
 Zungen
 
 ###### Legendäre Aktionen
@@ -49782,22 +47652,18 @@ ihrer Züge stehen der Sphinx wieder alle ausgeführten
 legendären Aktionen zur Verfügung.
 
 **Arkanes Umherstreifen:** Die Sphinx kann sich bis zu
-
 neun Meter weit in einen freien Bereich teleportieren,
+den sie sehen kann, und dort einen Klauenangriff
+ausführen.
 
-| nt | eI | ha | den sie sehen kann, und dort einen Klauenangriff |
-| --- | --- | --- | --- |
-|  |  |  | ausführen. |
-
-Fertigkeiten Arkane Kunde +12, Geschichte +12,
-
-| Religion +12, Wahrnehmung +8 | Gewicht der Jahre: Konstitutionsrettungswurf: SG 16; |
-| --- | --- |
-| Resistenzen Gleißend, Nekrotisch | eine Kreatur im Abstand von bis zu 36 Metern von |
-| Immunitäten Psychisch; Bezaubert, Verängstigt | der Sphinx, die von der Sphinx gesehen werden kann. |
-| Sinne Wahrer Blick 36 m; Passive Wahrnehmung 18 | Misserfolg: Das Ziel erhält eine Erschöpfungsstufe. |
-| Sprachen Celestisch, Gemeinsprache | Solange das Ziel Erschöpfungsstufen hat, erscheint es |
-| HG 11 (EP 7.200 oder 8.400 im Hort; ÜB +4) | 3W10 Jahre älter. Erfolg oder Misserfolg: Die Sphinx kann diese Aktion erst nach Beginn ihres nächsten Zugs erneut ausführen. |
+**Gewicht der Jahre:** Konstitutionsrettungswurf: SG 16;
+eine Kreatur im Abstand von bis zu 36 Metern von
+der Sphinx, die von der Sphinx gesehen werden kann.
+Misserfolg: Das Ziel erhält eine Erschöpfungsstufe.
+Solange das Ziel Erschöpfungsstufen hat, erscheint es
+3W10 Jahre älter. Erfolg oder Misserfolg: Die Sphinx
+kann diese Aktion erst nach Beginn ihres nächsten Zugs
+erneut ausführen.
 
 ### Spion
 
@@ -49805,10 +47671,8 @@ Fertigkeiten Arkane Kunde +12, Geschichte +12,
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 12 | Initiative +4 (14) |
-| --- | --- |
-| TP 27 (6W8) |  |
-
+RK 12 Initiative +4 (14)
+TP 27 (6W8)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -49819,35 +47683,25 @@ Int 12 +1 +1 WeI 14 +2 +2 Cha 16 +3 +3
 
 Fertigkeiten Fingerfertigkeit +4, Heimlichkeit +6,
 Motiv erkennen +4, Nachforschungen +5, Täuschen +5,
-
 Wahrnehmung +6
-
 Ausrüstung Diebeswerkzeug, Handarmbrust, Kurzschwert
-
 Sinne Passive Wahrnehmung 16
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Aktionen
 
 **Kurzschwert:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) Stichschaden
-
 plus 7 (2W6) Giftschaden.
 
 **Handarmbrust:** Fernkampfangriffswurf: +4,
-
 Reichweite 9/36 m. Treffer: 5 (1W6+2) Stichschaden
-
 plus 7 (2W6) Giftschaden.
 
 ###### Bonusaktionen
 
 **Raffinierte Aktion:** Der Spion führt die Rückzug-,
-
 die Spurt- oder die Verstecken-Aktion aus.
 
 ### Steingolem
@@ -49856,10 +47710,12 @@ die Spurt- oder die Verstecken-Aktion aus.
 
 Großes Konstrukt, gesinnungslos
 
-| RK 18 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 220 (21W10+105) Bewegungsrate 9 m |  |  |
+RK 18 Initiative +3 (13)
+TP 220 (21W10+105)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 22 +6 +6 GeS 9 −1 −1 Kon 20 +5 +5
 Int 3 −4 −4 WeI 11 +0 +0 Cha 1 −5 −5
@@ -49869,85 +47725,68 @@ Gelähmt, Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 10
 Sprachen Versteht Gemeinsprache und zwei weitere
 Sprachen, kann jedoch nicht sprechen
-
 HG 10 (EP 5.900; ÜB +4)
 
 ###### Merkmale
 
 **Magieresistenz:** Der Golem ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Unveränderliche Gestalt:** Der Golem kann keine
-
 andere Gestalt annehmen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Golem führt zwei Angriffe mit
-
 Hieb oder Energiegeschoss in beliebiger Kombination
-
 aus.
 
 **Hieb:** Nahkampfangriffswurf: +10, Reichweite 1,5 m.
-
 Treffer: 15 (2W8+6) Wuchtschaden plus 9 (2W8)
-
 Energieschaden.
 
 **Energiegeschoss:** Fernkampfangriffswurf: +9,
-
 Reichweite 36 m. Treffer: 22 (4W10) Energieschaden.
 
 ###### Bonusaktionen
 
 **Verlangsamen (Aufladung 5–6):** Der Golem wirkt den
-
 Zauber Verlangsamen mit Konstitution als Attribut zum
 Zauberwirken, ohne Zauberkomponenten zu benötigen
-
 (Zauberrettungswurf-SG 17).
 
 ### Steinriese
 
 #### Steinriese
 
-| Riesiger Riese, neutral |  |  |
-| --- | --- | --- |
-| RK 17 TP 126 (11W12+55) Bewegungsrate 12 m | Initiative +5 (15) |  |
+Riesiger Riese, neutral
+
+RK 17 Initiative +5 (15)
+TP 126 (11W12+55)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 23 +6 +6 G 15 +2 +5 K 20 +5 +8
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 23 +6 +6 GeS 15 +2 +5 Kon 20 +5 +8
 Int 10 +0 +0 WeI 12 +1 +4 Cha 9 −1 −1
 
 Fertigkeiten Athletik +12, Heimlichkeit +5,
-
 Wahrnehmung +4
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen Riesisch
 HG 7 (EP 2.900; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riese führt zwei Angriffe
-
 mit Steinknüppel oder Felswurf in beliebiger
-
 Kombination aus.
 
 **Steinknüppel:** Nahkampfangriffswurf: +9,
-
 Reichweite 4,5 m. Treffer: 22 (3W10+6) Wuchtschaden.
 
 **Felswurf:** Fernkampfangriffswurf: +9, Reichweite
-
 18/72 m. Treffer: 15 (2W8+6) Wuchtschaden. Wenn
 das Ziel eine Kreatur von höchstens großer Größe ist,
 wird es umgestoßen und hat den Zustand Liegend.
@@ -49955,7 +47794,6 @@ wird es umgestoßen und hat den Zustand Liegend.
 ###### Reaktionen
 
 **Geschoss umleiten (Aufladung 5–6):** Auslöser: Der
-
 Riese wird von einem Fernkampfangriffswurf getroffen,
 durch den er Hieb-, Stich- oder Wuchtschaden
 erleidet. Antwort: Der Riese verringert den Schaden,
@@ -49970,31 +47808,26 @@ sehen kann. Misserfolg: 11 (1W10+6) Energieschaden.
 
 #### Sturmriese
 
-| Riesiger Riese, chaotisch gut |  |
-| --- | --- |
-| RK 16 TP 230 (20W12+100) | Initiative +7 (17) |
+Riesiger Riese, chaotisch gut
 
+RK 16 Initiative +7 (17)
+TP 230 (20W12+100)
 Bewegungsrate 15 m, Fliegen 7,5 m (Schweben),
+Schwimmen 15 m
 
-| Schwimmen 15 m |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 29 +9 +14 GeS 14 +2 +2 Kon 20 +5 +10
 Int 16 +3 +3 WeI 20 +5 +10 Cha 18 +4 +9
 
 Fertigkeiten Arkane Kunde +8, Athletik +14,
-
 Geschichte +8, Wahrnehmung +10
 Resistenzen Kälte
 Immunitäten Blitz, Schall
-
 Sinne Dunkelsicht 36 m, Wahrer Blick 9 m;
-
 Passive Wahrnehmung 20
-
 Sprachen Gemeinsprache, Riesisch
-
 HG 13 (EP 10.000; ÜB +5)
 
 ###### Merkmale
@@ -50004,26 +47837,19 @@ HG 13 (EP 10.000; ÜB +5)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riese führt zwei Angriffe
-
 mit Sturmschwert oder Donnerkeil in beliebiger
-
 Kombination aus.
 
 **Sturmschwert:** Nahkampfangriffswurf: +14,
-
 Reichweite 3 m. Treffer: 23 (4W6+9) Hiebschaden
-
 plus 13 (3W8) Blitzschaden.
 
 **Donnerkeil:** Fernkampfangriffswurf: +14,
-
 Reichweite 150 m. Treffer: 22 (2W12+9) Blitzschaden,
 und das Ziel ist bis zum Beginn des nächsten Zugs des
-
 Riesen blind und taub.
 
 **Gewittersturm (Aufladung 5–6):** Geschicklichkeits-
-
 rettungswurf: SG 18, jede Kreatur in einem 12 Meter
 hohen Zylinder mit einem Radius von drei Metern um
 einen Punkt im Abstand von bis zu 150 Metern vom
@@ -50031,10 +47857,8 @@ Riesen, den er sehen kann. Misserfolg: 55 (10W10)
 Blitzschaden. Erfolg: Halber Schaden.
 
 **Zauberwirken:** Der Riese wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 18):
 
 **Beliebig oft:** Licht, Magie entdecken
@@ -50047,76 +47871,61 @@ rettungswurf-SG 18):
 
 Mittelgroßer Unhold, neutral böse
 
-| RK 15 | Initiative +3 (13) |
-| --- | --- |
-| TP 71 (13W8+13) |  |
-
+RK 15 Initiative +3 (13)
+TP 71 (13W8+13)
 Bewegungsrate 9 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 8 −1 −1 GeS 17 +3 +3 Kon 13 +1 +1
-I 15 +2 +2 W 12 +1 +1 C 20 +5 +5
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 15 +2 +2 WeI 12 +1 +1 Cha 20 +5 +5
 
 Fertigkeiten Heimlichkeit +7, Motiv erkennen +5,
 Täuschen +9, Überzeugen +9, Wahrnehmung +5
 Resistenzen Feuer, Gift, Kälte, Psychisch
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
 Sprachen Abyssisch, Gemeinsprache, Infernalisch;
-
 Telepathie auf 18 m
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Merkmale
 
 **Inkubus-Gestalt:** Wenn der Sukkubus eine lange Rast
-
 beendet, kann er sich in einen Inkubus verwandeln
 und verwendet dann dessen Wertekasten statt diesen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Sukkubus führt einen
-
 Unholdische-Berührung-Angriff aus und setzt
 Bezaubern oder Schwächender Kuss ein.
 
 **Unholdische Berührung:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 16 (2W10+5) psychischer
-
 Schaden.
 
 **Bezaubern:** Der Sukkubus wirkt den Zauber Person
-
 beherrschen (Version des 8. Grades) mit Charisma als
 Attribut zum Zauberwirken, ohne Zauberkomponenten
 zu benötigen (Zauberrettungswurf-SG 15).
 
 **Schwächender Kuss:** Konstitutionsrettungswurf: SG 15;
-
 eine vom Sukkubus bezauberte Kreatur im Abstand von
 bis zu 1,5 Metern vom Sukkubus. Misserfolg: 13 (3W8)
 psychischer Schaden. Erfolg: Halber Schaden. Erfolg
 oder Misserfolg: Das Trefferpunktemaximum des Ziels
 wird um eine Anzahl in Höhe des erlittenen Schadens
-
 verringert.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Sukkubus nimmt die Gestalt
-
 eines Humanoiden von höchstens mittelgroßer
 Größe oder wieder seine wahre Gestalt an. Seine
 Spielwerte sind in allen Formen gleich, allerdings
 hat er die Flugbewegungsrate nur in seiner wahren
 Gestalt. Ausrüstung, die er trägt oder hält, wird nicht
-
 verwandelt.
 
 ### Tarraske
@@ -50125,58 +47934,37 @@ verwandelt.
 
 Gigantische Monstrosität (Titan), gesinnungslos
 
-| RK 25 | Initiative +18 (28) |
-| --- | --- |
-| TP 697 (34W20+340) |  |
-
+RK 25 Initiative +18 (28)
+TP 697 (34W20+340)
 Bewegungsrate 18 m, Graben 12 m, Klettern 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 30 +10 +10 GeS 11 +0 +9 Kon 30 +10 +10
-I 3 −4 +5 W 11 +0 +9 C 11 +0 +9
+Int 3 −4 +5 WeI 11 +0 +9 Cha 11 +0 +9
 
-###### Bonusaktionen
-
-**Verschlucken:** Stärkerettungswurf: SG 27; eine Kreatur
-
-von höchstens großer Größe, die von der Tarraske
-gepackt wurde (die Tarraske kann bis zu sechs Kreaturen
-verschlucken). Misserfolg: Das Ziel wird verschluckt und
-ist dann nicht mehr gepackt. Eine verschluckte Kreatur
-ist blind und festgesetzt und kann nicht teleportieren.
-Sie hat vollständige Deckung gegen Angriffe und andere
-Effekte von außerhalb der Tarraske und erleidet zu Beginn
-jedes Zugs der Tarraske 56 (16W6) Säureschaden.
-
-| nt | eI | ha | Erleidet die Tarraske durch eine verschluckte Kreatur |
-| --- | --- | --- | --- |
-| Fertigkeiten Wahrnehmung +9 |  |  | in einem einzigen Zug mindestens 60 Schaden, so |
-| Resistenzen Hieb, Stich, Wucht |  |  | muss sie am Ende des Zugs einen SG-20-Konstitutions- |
-| Immunitäten Feuer, Gift; Bezaubert, Gelähmt, Taub, |  |  | rettungswurf bestehen, oder sie würgt alle verschluckten |
-| Verängstigt, Vergiftet |  |  | Kreaturen wieder aus. Diese fallen in Bereiche im |
-| Sinne Blindsicht 36 m; Passive Wahrnehmung 19 |  |  | Abstand von bis zu drei Metern von der Tarraske |
-| Sprachen − |  |  | und haben den Zustand Liegend. Wenn die Tarraske |
-| HG 30 (EP 155.000; ÜB +9) |  |  | stirbt, sind die verschluckten Kreaturen nicht mehr festgesetzt und können aus dem Kadaver entkommen. |
+Fertigkeiten Wahrnehmung +9
+Resistenzen Hieb, Stich, Wucht
+Immunitäten Feuer, Gift; Bezaubert, Gelähmt, Taub,
+Verängstigt, Vergiftet
+Sinne Blindsicht 36 m; Passive Wahrnehmung 19
+Sprachen −
+HG 30 (EP 155.000; ÜB +9)
 
 ###### Merkmale
 
 **Belagerungsmonster:** Die Tarraske fügt Gegenständen
-
 und Gebäuden doppelten Schaden zu.
 
 **Legendäre Resistenz (6-mal täglich):** Wenn die
-
 Tarraske bei einem Rettungswurf scheitert, kann sie
 beschließen, ihn stattdessen zu bestehen.
 
 **Magieresistenz:** Die Tarraske ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 **Reflektierender Panzer:** Wenn die Tarraske Ziel des
-
 Zaubers Magisches Geschoss oder eines Zaubers wird,
 der einen Fernkampfangriffswurf erfordert, würfle mit
 1W6. Bei einer 1–5 ist die Tarraske nicht betroffen. Bei
@@ -50186,33 +47974,50 @@ Zauber zurück, sodass der Zauberwirker zum Ziel wird.
 ###### Aktionen
 
 **Mehrfachangriff:** Die Tarraske führt einen Bissangriff
-
 oder drei andere Angriffe aus, wobei sie Klauen oder
 Schwanz in beliebiger Kombination einsetzt.
 
 **Biss:** Nahkampfangriffswurf: +19, Reichweite 4,5 m.
-
 Treffer: 36 (4W12+10) Stichschaden, und das Ziel wird
 gepackt (Flucht-SG 20). Das gepackte Ziel ist festgesetzt
 und kann sich nicht teleportieren.
 
 **Klauen:** Nahkampfangriffswurf: +19, Reichweite 4,5 m.
-
 Treffer: 28 (4W8+10) Hiebschaden.
 
 **Schwanz:** Nahkampfangriffswurf: +19, Reichweite 9 m.
-
 Treffer: 23 (3W8+10) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens riesiger Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
 
 **Donnerndes Brüllen (Aufladung 5–6):** Konstitutions-
-
 rettungswurf: SG 27; alle Kreaturen sowie Gegenstände,
 die nicht getragen oder gehalten werden, in einem Kegel
 von 45 Metern. Misserfolg: 78 (12W12) Schallschaden,
 und das Ziel ist bis zum Ende seines nächsten Zugs
 taub und verängstigt. Erfolg: Nur halber Schaden.
+
+###### Bonusaktionen
+
+**Verschlucken:** Stärkerettungswurf: SG 27; eine Kreatur
+von höchstens großer Größe, die von der Tarraske
+gepackt wurde (die Tarraske kann bis zu sechs Kreaturen
+verschlucken). Misserfolg: Das Ziel wird verschluckt und
+ist dann nicht mehr gepackt. Eine verschluckte Kreatur
+ist blind und festgesetzt und kann nicht teleportieren.
+Sie hat vollständige Deckung gegen Angriffe und andere
+Effekte von außerhalb der Tarraske und erleidet zu Beginn
+jedes Zugs der Tarraske 56 (16W6) Säureschaden.
+
+Erleidet die Tarraske durch eine verschluckte Kreatur
+in einem einzigen Zug mindestens 60 Schaden, so
+muss sie am Ende des Zugs einen SG-20-Konstitutions-
+rettungswurf bestehen, oder sie würgt alle verschluckten
+Kreaturen wieder aus. Diese fallen in Bereiche im
+Abstand von bis zu drei Metern von der Tarraske
+und haben den Zustand Liegend. Wenn die Tarraske
+stirbt, sind die verschluckten Kreaturen nicht mehr
+festgesetzt und können aus dem Kadaver entkommen.
 Sie verbrauchen dabei sechs Meter Bewegung und
 haben danach den Zustand Liegend.
 
@@ -50225,13 +48030,10 @@ Züge stehen der Tarraske wieder alle ausgeführten
 legendären Aktionen zur Verfügung.
 
 **Ansturm:** Die Tarraske legt bis zur Hälfte ihrer
-
 Bewegungsrate zurück und führt einen Klauen- oder
-
 einen Schwanzangriff aus.
 
 **Weltenerschütternde Bewegung:** Die Tarraske nutzt
-
 ihre Bewegungsrate. Am Ende dieser Bewegung erzeugt
 die Tarraske in einer Ausströmung von 18 Metern,
 die von ihr ausgeht, eine unmittelbare Schockwelle.
@@ -50249,7 +48051,6 @@ Winziger Unhold (Teufel), rechtschaffen böse
 
 RK 13 Initiative +3 (13)
 TP 21 (6W4+6)
-
 Bewegungsrate 6 m, Fliegen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -50259,46 +48060,36 @@ Stä 6 −2 −2 GeS 17 +3 +3 Kon 13 +1 +1
 Int 11 +0 +0 WeI 12 +1 +1 Cha 14 +2 +2
 
 Fertigkeiten Heimlichkeit +5, Motiv erkennen +3,
-
 Täuschen +4
 Resistenzen Kälte
-
 Immunitäten Feuer, Gift; Vergiftet
 Sinne Dunkelsicht 36 m (wird nicht durch magische
 Dunkelheit beeinträchtigt); Passive Wahrnehmung 11
 Sprachen Gemeinsprache, Infernalisch
-
 HG 1 (EP 200; ÜB +2)
 
 ###### Merkmale
 
 **Magieresistenz:** Das Teufelchen ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Stachel:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Stichschaden plus 7 (2W6)
-
 Giftschaden.
 
 **Gestaltwandeln:** Das Teufelchen nimmt die Gestalt
-
 eines Raben (6 m, Fliegen 18 m), einer Ratte
 (Bewegungsrate 6 m), einer Spinne (6 m, Klettern 6 m)
 oder wieder seine wahre Gestalt an. Seine Spielwerte
 sind bis auf die Bewegungsrate in allen Formen
 gleich. Ausrüstung, die er trägt oder hält, wird nicht
-
 verwandelt.
 
 **Unsichtbarkeit:** Das Teufelchen wirkt den Zauber
-
 Unsichtbarkeit auf sich selbst mit Charisma als Attribut
 zum Zauberwirken, ohne Zauberkomponenten zu
-
 benötigen.
 
 ### Todesalb
@@ -50307,10 +48098,8 @@ benötigen.
 
 Kleiner oder mittelgroßer Untoter, neutral böse
 
-| RK 13 | Initiative +3 (13) |
-| --- | --- |
-| TP 67 (9W8+27) |  |
-
+RK 13 Initiative +3 (13)
+TP 67 (9W8+27)
 Bewegungsrate 1,5 m, Fliegen 18 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -50318,45 +48107,35 @@ Bewegungsrate 1,5 m, Fliegen 18 m (Schweben)
 
 Stä 6 −2 −2 GeS 16 +3 +3 Kon 16 +3 +3
 Int 12 +1 +1 WeI 14 +2 +2 Cha 15 +2 +2
-
 Resistenzen Feuer, Hieb, Kälte, Säure, Stich, Wucht
 Immunitäten Gift, Nekrotisch; Bewusstlos, Bezaubert,
 Erschöpft, Festgesetzt, Gelähmt, Gepackt, Liegend,
-
 Vergiftet, Versteinert
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
 Sprachen Gemeinsprache und zwei weitere Sprachen
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Empfindlich gegenüber Sonnenlicht:** Im Sonnenlicht
-
 ist der Todesalb bei Angriffs- und Attributswürfen im
-
 Nachteil.
 
 **Körperlose Bewegung:** Der Todesalb kann sich
-
 durch andere Kreaturen und Gegenstände bewegen,
 als wären sie schwieriges Gelände. Er erleidet 5 (1W10)
 Energieschaden, wenn er den Zug in einem Gegenstand
-
 beendet.
 
 ###### Aktionen
 
 **Lebensentzug:** Nahkampfangriffswurf: +6,
-
 Reichweite 1,5 m. Treffer: 21 (4W8+3) nekrotischer
 Schaden. Wenn das Ziel eine Kreatur ist, wird sein
 Trefferpunktemaximum um einen Betrag in Höhe
 des erlittenen Schadens verringert.
 
 **Schreckgespenst erschaffen:** Der Todesalb zielt auf
-
 einen Humanoiden im Abstand von bis zu drei Metern
 von ihm, der seit höchstens einer Minute tot ist. Der
 Geist des Ziels erhebt sich im Bereich seiner Leiche
@@ -50364,7 +48143,6 @@ oder im nächsten freien Bereich als Schreckgespenst,
 Das Schreckgespenst steht unter der Kontrolle des
 Todesalbs. Der Todesalb kann höchstens sieben
 Schreckgespenster zugleich unter seiner Kontrolle
-
 haben.
 
 ### Todeshund
@@ -50373,32 +48151,29 @@ haben.
 
 Mittelgroße Monstrosität, neutral böse
 
-| RK 12 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 39 (6W8+12) Bewegungsrate 12 m |  |  |
+RK 12 Initiative +2 (12)
+TP 39 (6W8+12)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 15 +2 +2 GeS 14 +2 +2 Kon 14 +2 +2
 Int 3 −4 −4 WeI 13 +1 +1 Cha 6 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Immunitäten Betäubt, Bewusstlos, Bezaubert, Blind, Taub,
-
 Verängstigt
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 1 (EP 200; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Todeshund führt zwei
-
 Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Stichschaden. Wenn das Ziel eine
 Kreatur ist, erleidet es den folgenden Effekt: Konstitutions-
 rettungswurf: SG 12. Erster Misserfolg: Das Ziel ist
@@ -50413,25 +48188,26 @@ des vergifteten Ziels wird um 5 (1W10) verringert.
 
 #### Troll
 
-| Großer Riese, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 15 TP 94 (9W10+45) Bewegungsrate 9 m | Initiative +1 (11) |  |
+Großer Riese, chaotisch böse
+
+RK 15 Initiative +1 (11)
+TP 94 (9W10+45)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 13 +1 +1 Kon 20 +5 +5
 Int 7 −2 −2 WeI 9 −1 −1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +5
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen Riesisch
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Grässliche Gliedmaßen (4-mal täglich):** Wenn der
-
 Troll einen Zug blutig beendet und in diesem Zug
 mindestens 15 Hiebschaden erlitten hat, wird eine
 seiner Gliedmaßen abgetrennt, fällt in seinen Bereich
@@ -50442,59 +48218,54 @@ Erschöpfungsstufe, und ihm wachsen Ersatzgliedmaßen,
 wenn er das nächste Mal Trefferpunkte zurückerhält.
 
 **Regeneration:** Der Troll erhält zu Beginn jedes seiner
-
 Züge 15 Trefferpunkte zurück. Wenn der Troll Feuer-
 oder Säureschaden erleidet, wirkt dieses Merkmal in
 seinem nächsten Zug nicht. Der Troll stirbt nur, wenn er
 seinen Zug mit 0 Trefferpunkten beginnt und sich nicht
-
 regeneriert.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Troll führt drei Zerfetzen-Angriffe
-
 aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Hiebschaden.
 
 ###### Bonusaktionen
 
 **Sturmangriff:** Der Troll legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und bewegt sich in gerader Linie
 auf einen Gegner zu, den er sehen kann.
 
 #### Trollgliedmaße
 
-| Kleiner Riese, chaotisch böse |  |  |
-| --- | --- | --- |
-| RK 13 TP 14 (4W6) Bewegungsrate 6 m | Initiative +1 (11) |  |
+Kleiner Riese, chaotisch böse
+
+RK 13 Initiative +1 (11)
+TP 14 (4W6)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 12 +1 +1 Kon 10 +0 +0
 Int 1 −5 −5 WeI 9 −1 −1 Cha 1 −5 −5
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Merkmale
 
 **Regeneration:** Die Gliedmaße erhält zu Beginn jedes
-
 ihrer Züge 5 Trefferpunkte zurück. Wenn die Gliedmaße
 Feuer- oder Säureschaden erleidet, wirkt dieses Merkmal
 in ihrem nächsten Zug nicht. Die Gliedmaße stirbt nur,
 wenn sie ihren Zug mit 0 Trefferpunkten beginnt und
-
 sich nicht regeneriert.
 
 **Trollbrut:** Die Gliedmaße hat auf unheimliche Art
-
 dieselben Sinne wie der ganze Troll. Wenn sie nicht
 binnen 24 Stunden zerstört wird, würfle mit 1W12. Bei
 einer 12 verwandelt die Gliedmaße sich in einen Troll.
@@ -50503,48 +48274,38 @@ Anderenfalls verdorrt die Gliedmaße.
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 9 (2W4+4) Hiebschaden.
 
 ### Unsichtbarer Pirscher
 
 #### Unsichtbarer Pirscher
 
-| Großer Elementar, neutral |  |
-| --- | --- |
-| RK 14 TP 97 (13W10+26) | Initiative +7 (22) |
+Großer Elementar, neutral
 
+RK 14 Initiative +7 (22)
+TP 97 (13W10+26)
 Bewegungsrate 15 m, Fliegen 15 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 16 +3 +3 G 19 +4 +4 K 14 +2 +2
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 16 +3 +3 GeS 19 +4 +4 Kon 14 +2 +2
 Int 10 +0 +0 WeI 15 +2 +2 Cha 11 +0 +0
 
 Fertigkeiten Heimlichkeit +10, Wahrnehmung +8
-
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Gift; Bewusstlos, Erschöpft, Festgesetzt,
 Gelähmt, Gepackt, Liegend, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 18
 Sprachen Gemeinsprache, Urtümlich (Aural)
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Merkmale
 
 **Luftgestalt:** Der Pirscher kann in den Bereich eines
-
 Gegners eindringen und dort stoppen. Er kann
 sich durch enge Bereiche von nur 2,5 Zentimetern
 Durchmesser bewegen, ohne zusätzliche Bewegung
-
 aufzuwenden.
 
 **Unsichtbarkeit:** Der Pirscher ist unsichtbar.
@@ -50552,17 +48313,13 @@ aufzuwenden.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Pirscher führt drei Windstreich-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
-
 von Wirbel ersetzen.
 
 **Windstreich:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 11 (2W6+4) Energieschaden.
 
 **Wirbel:** Konstitutionsrettungswurf: SG 14; eine Kreatur
-
 von höchstens großer Größe im Bereich des Pirschers.
 Misserfolg: 7 (1W8+3) Schallschaden, und das Ziel wird
 gepackt (Flucht-SG 13). Das gepackte Ziel kann keine
@@ -50575,54 +48332,39 @@ Beginn jedes Zugs des Pirschers 7 (2W6) Schallschaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral böse
 
-| RK 15 | Initiative +5 (15) |
-| --- | --- |
-| TP 65 (10W8+30) |  |
-
+RK 15 Initiative +5 (15)
+TP 65 (10W8+30)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 17 +3 +3 G 16 +3 +5 K 15 +2 +2
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 17 +3 +3 GeS 16 +3 +5 Kon 15 +2 +2
 Int 10 +0 +0 WeI 10 +0 +2 Cha 14 +2 +2
 
 Fertigkeiten Heimlichkeit +7, Überzeugen +4,
-
 Wahrnehmung +4
 Resistenzen Nekrotisch
-
 Immunitäten Bezaubert (außer durch Vampirmeister)
-
 Ausrüstung Dolche (10)
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Vampirische Verbindung:** Solange der Vertraute und
-
 sein Vampirmeister sich auf derselben Existenzebene
 befinden, kann der Vampirmeister telepathisch mit dem
 Vertrauten kommunizieren und durch dessen Sinne
-
 wahrnehmen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Vertraute führt zwei
-
 Schattendolch-Angriffe aus.
 
 **Schattendolch:** Nah- oder Fernkampfangriffswurf: +5,
-
 Reichweite 1,5 m oder Reichweite 6/18 m. Treffer:
 5 (1W4+3) Stichschaden plus 7 (3W4) nekrotischer
 Schaden. Wenn die Trefferpunkte des Ziels durch
@@ -50633,80 +48375,66 @@ ist, ist das Ziel außerdem gelähmt.
 ###### Bonusaktionen
 
 **Untote Wendigkeit:** Der Vertraute führt die Spurt- oder
-
 die Rückzug-Aktion aus.
 
 #### Vampirbrut
 
 Kleiner oder mittelgroßer Untoter, neutral böse
 
-| RK 16 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 90 (12W8+36) Bewegungsrate 9 m |  |  |
+RK 16 Initiative +3 (13)
+TP 90 (12W8+36)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 16 +3 +6 Kon 16 +3 +3
 Int 11 +0 +0 WeI 10 +0 +3 Cha 12 +1 +1
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +3
-
 Resistenzen Nekrotisch
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Spinnenklettern:** Der Vampir kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 **Vampirschwächen:** Der Vampir hat folgende
-
 Schwächen:
 
 **Zutritt verwehren:** Der Vampir kann keine Behausung
-
 betreten, ohne von einem der Bewohner eingeladen
-
 worden zu sein.
 
 **Fließendes Wasser:** Der Vampir erleidet 20
-
 Säureschaden, wenn er seinen Zug in fließendem
-
 Wasser beendet.
 
 **Holzpflock ins Herz:** Der Vampir wird zerstört, wenn
-
 ihm eine Waffe, die Stichschaden bewirkt, ins Herz
 getrieben wird, während er kampfunfähig ist.
 
 **Sonnenlicht:** Der Vampir erleidet 20 gleißenden
-
 Schaden, wenn er seinen Zug im Sonnenlicht beginnt.
-Im Sonnenlicht ist er bei Angriffs- und Attributswürfen
 
+Im Sonnenlicht ist er bei Angriffs- und Attributswürfen
 im Nachteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Vampir führt zwei Klauenangriffe
-
 aus und setzt Biss ein.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 8 (2W4+3) Hiebschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 von einer der beiden Klauen gepackt (Flucht-SG 13).
 
 **Biss:** Konstitutionsrettungswurf: SG 14; eine Kreatur
-
 im Abstand von bis zu 1,5 Metern, die bereitwillig,
 festgesetzt, gepackt oder kampfunfähig ist. Misserfolg:
 5 (1W4+3) Stichschaden plus 10 (3W6) nekrotischer
@@ -50718,47 +48446,88 @@ Trefferpunkte in Höhe dieses Betrags zurück.
 ###### Bonusaktionen
 
 **Untote Wendigkeit:** Der Vampir führt die Spurt- oder
-
 die Rückzug-Aktion aus.
 
 #### Vampir
 
-**Grabesschlag (nur Vampirgestalt):** Nahkampf-
-
-angriffswurf: +9, Reichweite 1,5 m. Treffer: 8 (1W8+4)
-
 Kleiner oder mittelgroßer Untoter, rechtschaffen böse
 
-|  |  |  | Wuchtschaden plus 7 (2W6) nekrotischer Schaden. |
-| --- | --- | --- | --- |
-| RK 16 | Initiative +14 (24) |  | Wenn das Ziel eine Kreatur von höchstens großer |
-| TP 195 (23W8+92) |  |  | Größe ist, wird es von einer der beiden Hände |
-| Bewegungsrate 12 m, Klettern 12 m |  |  | gepackt (Flucht-SG 14). |
-| MOD RW | MOD RW | MOD RW | Biss (nur Fledermaus- oder Vampirgestalt): |
+RK 16 Initiative +14 (24)
+TP 195 (23W8+92)
+Bewegungsrate 12 m, Klettern 12 m
+
+| MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 18 +4 +9 Kon 18 +4 +9
 Int 17 +3 +3 WeI 15 +2 +7 Cha 18 +4 +9
 
 Fertigkeiten Heimlichkeit +9, Wahrnehmung +7
-
 Resistenzen Nekrotisch
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 17
 Sprachen Gemeinsprache und zwei weitere Sprachen
 HG 13 (EP 10.000 oder 11.500 im Hort; ÜB +5)
 
 ###### Merkmale
 
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
-
-**täglich):** Wenn der Vampir bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Vampir bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 **Neblige Flucht:** Wenn die Trefferpunkte des Vampirs
+außerhalb seines Ruheplatzes auf 0 sinken, nutzt der
+Vampir Gestaltwandeln, um zu Nebel zu werden (keine
+Aktion erforderlich). Wenn er sich nicht verwandeln
+kann, wird er zerstört.
 
+Mit 0 Trefferpunkten in Nebelgestalt kann er sich
+nicht in seine Vampirgestalt zurückverwandeln und
+muss innerhalb der nächsten zwei Stunden seinen
+Ruheplatz erreichen, oder er wird zerstört. Nach der
+Rückkehr an seinen Ruheplatz verwandelt er sich in
+seine Vampirgestalt und ist gelähmt, bis er Trefferpunkte
+zurückerhält, und nachdem er eine Stunde dort
+verbracht hat, erhält er 1 Trefferpunkt zurück.
+
+**Spinnenklettern:** Der Vampir kann ohne Attributswürfe
+schwierige Oberflächen erklimmen und sich an Decken
+entlang bewegen.
+
+**Vampirschwächen:** Der Vampir hat folgende
+Schwächen:
+
+**Zutritt verwehren:** Der Vampir kann keine Behausung
+betreten, ohne von einem der Bewohner eingeladen
+worden zu sein.
+
+**Fließendes Wasser:** Der Vampir erleidet 20
+Säureschaden, wenn er seinen Zug in fließendem
+Wasser beendet.
+
+**Holzpflock ins Herz:** Wird dem Vampir eine Waffe ins
+Herz getrieben, die Stichschaden bewirkt, während
+er kampfunfähig ist und sich an seinem Ruheplatz
+aufhält, ist er gelähmt, bis die Waffe entfernt wird.
+
+**Sonnenlicht:** Der Vampir erleidet 20 gleißenden
+Schaden, wenn er seinen Zug im Sonnenlicht beginnt.
+
+Im Sonnenlicht ist er bei Angriffs- und Attributswürfen
+im Nachteil.
+
+###### Aktionen
+
+**Mehrfachangriff (nur Vampirgestalt):** Der Vampir führt
+zwei Grabesschlag-Angriffe aus und setzt Biss ein.
+
+**Grabesschlag (nur Vampirgestalt):** Nahkampf-
+angriffswurf: +9, Reichweite 1,5 m. Treffer: 8 (1W8+4)
+Wuchtschaden plus 7 (2W6) nekrotischer Schaden.
+Wenn das Ziel eine Kreatur von höchstens großer
+Größe ist, wird es von einer der beiden Hände
+gepackt (Flucht-SG 14).
+
+**Biss (nur Fledermaus- oder Vampirgestalt):**
 Konstitutions rettungswurf: SG 17; eine Kreatur im
 Abstand von bis zu 1,5 Metern, die bereitwillig,
 festgesetzt, gepackt oder kampfunfähig ist.
@@ -50775,62 +48544,24 @@ Vampirbrut und untersteht der Kontrolle des Vampirs.
 ###### Bonusaktionen
 
 **Bezaubern (Aufladung 5–6):** Der Vampir wirkt den
-
-| außerhalb seines Ruheplatzes auf 0 sinken, nutzt der | Zauber Person bezaubern mit Charisma als Attribut |
-| --- | --- |
-| Vampir Gestaltwandeln, um zu Nebel zu werden (keine | zum Zauberwirken, ohne Zauberkomponenten zu |
-| Aktion erforderlich). Wenn er sich nicht verwandeln | benötigen (Zauberrettungswurf-SG 17). Der Zauber |
-| kann, wird er zerstört. | wirkt 24 Stunden lang. Das bezauberte Ziel lässt sich |
-| Mit 0 Trefferpunkten in Nebelgestalt kann er sich | bereitwillig vom Vampir beißen, der Schaden beendet |
-| nicht in seine Vampirgestalt zurückverwandeln und | denn Zauber nicht. Nach Ende des Zaubers weiß das |
-| muss innerhalb der nächsten zwei Stunden seinen | Ziel, dass es vom Vampir bezaubert wurde. |
-
-Ruheplatz erreichen, oder er wird zerstört. Nach der
-Rückkehr an seinen Ruheplatz verwandelt er sich in
-seine Vampirgestalt und ist gelähmt, bis er Trefferpunkte
-zurückerhält, und nachdem er eine Stunde dort
-verbracht hat, erhält er 1 Trefferpunkt zurück.
-
-**Spinnenklettern:** Der Vampir kann ohne Attributswürfe
+Zauber Person bezaubern mit Charisma als Attribut
+zum Zauberwirken, ohne Zauberkomponenten zu
+benötigen (Zauberrettungswurf-SG 17). Der Zauber
+wirkt 24 Stunden lang. Das bezauberte Ziel lässt sich
+bereitwillig vom Vampir beißen, der Schaden beendet
+denn Zauber nicht. Nach Ende des Zaubers weiß das
+Ziel, dass es vom Vampir bezaubert wurde.
 
 **Gestaltwandeln:** Wenn der Vampir sich nicht im
-
 Sonnenlicht oder in fließendem Wasser befindet, kann
 er sich in eine winzige Fledermaus (Bewegungsrate
 1,5 m, Flugbewegungsrate 9 m) oder eine mittelgroße
 Nebelwolke (Bewegungsrate 1,5 m, Flugbewegungsrate
 6 m (Schweben)) verwandeln oder seine Vampirgestalt
+annehmen. Alles, was er trägt, verwandelt sich mit ihm.
 
-| schwierige Oberflächen erklimmen und sich an Decken | annehmen. Alles, was er trägt, verwandelt sich mit ihm. |
-| --- | --- |
-| entlang bewegen. | In Fledermausgestalt kann der Vampir nicht sprechen. |
-
-**Vampirschwächen:** Der Vampir hat folgende
-
-Schwächen:
-
-**Zutritt verwehren:** Der Vampir kann keine Behausung
-
-betreten, ohne von einem der Bewohner eingeladen
-
-worden zu sein.
-
-**Fließendes Wasser:** Der Vampir erleidet 20
-
-Säureschaden, wenn er seinen Zug in fließendem
-
-Wasser beendet.
-
-**Holzpflock ins Herz:** Wird dem Vampir eine Waffe ins
-
-Herz getrieben, die Stichschaden bewirkt, während
-er kampfunfähig ist und sich an seinem Ruheplatz
-aufhält, ist er gelähmt, bis die Waffe entfernt wird.
-
-**Sonnenlicht:** Der Vampir erleidet 20 gleißenden
-
+In Fledermausgestalt kann der Vampir nicht sprechen.
 Seine Spielwerte sind abgesehen von Größe und
-
 Bewegungsrate unverändert.
 
 In Nebelgestalt kann der Vampir keine Aktionen
@@ -50846,28 +48577,19 @@ Sonnenlicht erlittenen Schaden.
 ###### Legendäre Aktionen
 
 Anwendungen legendärer Aktionen: 3 (4 im Hort).
-
-| Schaden, wenn er seinen Zug im Sonnenlicht beginnt. | Unmittelbar nach dem Zug einer anderen Kreatur kann |
-| --- | --- |
-| Im Sonnenlicht ist er bei Angriffs- und Attributswürfen im Nachteil. | der Vampir eine legendäre Aktion ausführen. Zu Beginn jedes seiner Züge stehen dem Vampir wieder alle ausgeführten legendären Aktionen zur Verfügung. |
-
-###### Aktionen
-
-**Mehrfachangriff (nur Vampirgestalt):** Der Vampir führt
-
-zwei Grabesschlag-Angriffe aus und setzt Biss ein.
+Unmittelbar nach dem Zug einer anderen Kreatur kann
+der Vampir eine legendäre Aktion ausführen. Zu Beginn
+jedes seiner Züge stehen dem Vampir wieder alle
+ausgeführten legendären Aktionen zur Verfügung.
 
 **Betören:** Der Vampir wirkt den Zauber Befehl mit
-
 Charisma als Attribut zum Zauberwirken, ohne Zauber-
 komponenten zu benötigen (Zauber rettungswurf-SG 17).
 Der Vampir kann diese Aktion erst nach Beginn seines
 nächsten Zugs erneut ausführen.
 
 **Untoter Schlag:** Der Vampir legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Grabesschlag-
-
 Angriff aus.
 
 ### Vrock
@@ -50876,10 +48598,8 @@ Angriff aus.
 
 Großer Unhold (Dämon), chaotisch böse
 
-| RK 15 | Initiative +2 (12) |
-| --- | --- |
-| TP 152 (16W10+64) |  |
-
+RK 15 Initiative +2 (12)
+TP 152 (16W10+64)
 Bewegungsrate 12 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -50889,42 +48609,32 @@ Stä 17 +3 +3 GeS 15 +2 +5 Kon 18 +4 +4
 Int 8 −1 −1 WeI 13 +1 +4 Cha 8 −1 +2
 
 Resistenzen Blitz, Feuer, Kälte
-
 Immunitäten Gift; Vergiftet
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 11
 Sprachen Abyssisch; Telepathie auf 36 m
-
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Merkmale
 
 **Dämonische Genesung:** Wenn der Vrock außerhalb
-
 des Abyss stirbt, löst sein Körper sich zu einer
 widerlichen Flüssigkeit auf. Der Vrock erhält sofort
 einen neuen Körper, der mit allen Trefferpunkten
-
 irgendwo im Abyss aufersteht.
 
 **Magieresistenz:** Der Vrock ist bei Rettungswürfen
-
 gegen Zauber und andere magische Effekte im Vorteil.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Vrock führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Stichschaden plus 10 (3W6)
-
 Giftschaden.
 
 **Betäubendes Kreischen (1-mal täglich):** Konstitutions-
-
 rettungswurf: SG 15; jede Kreatur in einer Ausströmung
 von sechs Metern, die vom Vrock ausgeht (Dämonen
 bestehen automatisch). Misserfolg: 10 (3W6)
@@ -50932,7 +48642,6 @@ Schallschaden, und das Ziel ist bis zum Ende
 des nächsten Zugs des Vrocks betäubt.
 
 **Sporen (Aufladung 6):** Konstitutionsrettungswurf:
-
 SG 15; jede Kreatur in einer Ausströmung von sechs
 Metern, die vom Vrock ausgeht. Misserfolg: Das Ziel
 ist vergiftet und wiederholt den Rettungswurf am Ende
@@ -50948,20 +48657,18 @@ Flasche mit Weihwasser beendet.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 16 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 9 m |  |  |
+RK 16 Initiative +1 (11)
+TP 11 (2W8+2)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 12 +1 +1 Kon 12 +1 +1
-I 10 +0 +0 W 11 +0 +0 C 10 +0 +0
+Int 10 +0 +0 WeI 11 +0 +0 Cha 10 +0 +0
 
-| nt eI ha |
-| --- |
-| Fertigkeiten Wahrnehmung +2 |
-
+Fertigkeiten Wahrnehmung +2
 Ausrüstung Kettenhemd, Schild, Speer
-
 Sinne Passive Wahrnehmung 12
 Sprachen Gemeinsprache
 HG 1/8 (EP 25; ÜB +2)
@@ -50969,7 +48676,6 @@ HG 1/8 (EP 25; ÜB +2)
 ###### Aktionen
 
 **Speer:** Nah- oder Fernkampfangriffswurf: +3,
-
 Reichweite 1,5 m oder Reichweite 6/18 m.
 Treffer: 4 (1W6+1) Stichschaden.
 
@@ -50977,20 +48683,18 @@ Treffer: 4 (1W6+1) Stichschaden.
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 18 | Initiative +4 (14) |  |
-| --- | --- | --- |
-| TP 75 (10W8+30) Bewegungsrate 9 m |  |  |
+RK 18 Initiative +4 (14)
+TP 75 (10W8+30)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 14 +2 +2 Kon 16 +3 +3
-I 12 +1 +1 W 14 +2 +2 C 13 +1 +1
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 12 +1 +1 WeI 14 +2 +2 Cha 13 +1 +1
 
 Fertigkeiten Athletik +6, Wahrnehmung +4
 Ausrüstung Brustplatte, Langschwert, Schild,
-
 Wurfspeere (6)
 Sinne Passive Wahrnehmung 14
 Sprachen Gemeinsprache
@@ -50999,17 +48703,13 @@ HG 4 (EP 1.100; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Die Wache führt zwei Angriffe mit
-
 Langschwert oder Wurfspeer in beliebiger Kombination
-
 aus.
 
 **Langschwert:** Nahkampfangriffswurf: +6,
-
 Reichweite 1,5 m. Treffer: 15 (2W10+4) Hiebschaden.
 
 **Wurfspeer:** Nah- oder Fernkampfangriffswurf: +6,
-
 Reichweite 1,5 m oder Reichweite 9/36 m.
 Treffer: 14 (3W6+4) Stichschaden.
 
@@ -51019,10 +48719,8 @@ Treffer: 14 (3W6+4) Stichschaden.
 
 Großes celestisches Wesen, rechtschaffen gut
 
-| RK 18 | Initiative +4 (14) |
-| --- | --- |
-| TP 136 (16W10+48) |  |
-
+RK 18 Initiative +4 (14)
+TP 136 (16W10+48)
 Bewegungsrate 12 m, Klettern 12 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -51032,22 +48730,16 @@ Stä 19 +4 +4 GeS 18 +4 +8 Kon 16 +3 +7
 Int 16 +3 +7 WeI 19 +4 +8 Cha 18 +4 +8
 
 Fertigkeiten Arkane Kunde +11, Geschichte +11,
-
 Religion +11
-
 Immunitäten Gift; Bezaubert, Festgesetzt, Gelähmt,
-
 Vergiftet
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Celestisch, Gemeinsprache
-
 HG 10 (EP 5.900; ÜB +4)
 
 ###### Merkmale
 
 **Celestische Genesung:** Wenn der Naga stirbt, wird er
-
 nach 1W6 Tagen wieder lebendig und erhält all seine
 Trefferpunkte zurück, sofern nicht der Zauber Gutes
 und Böses bannen auf seine Überreste gewirkt wird.
@@ -51055,48 +48747,39 @@ und Böses bannen auf seine Überreste gewirkt wird.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Naga führt zwei Bissangriffe
-
 aus. Er kann beliebige Angriffe durch einen Einsatz
 von Giftiger Speichel ersetzen.
 
 **Biss:** Nahkampfangriffswurf: +8, Reichweite 1,5 m.
-
 Treffer: 17 (2W12+4) Stichschaden plus 22 (4W10)
-
 Giftschaden.
 
 **Giftiger Speichel:** Konstitutionsrettungswurf: SG 16;
-
 eine Kreatur im Abstand von bis zu 18 Metern vom
 Naga, die er sehen kann. Misserfolg: 31 (7W8)
 Giftschaden, und das Ziel ist bis zum Beginn des
 nächsten Zugs des Nagas blind. Erfolg: Nur halber
-
 Schaden.
 
 **Zauberwirken:** Der Naga wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken,
 ohne Gesten- oder Materialkomponenten zu benötigen
-
 (Zauberrettungswurf-SG 16):
 
 **Beliebig oft:** Thaumaturgie
 
 **Je 1-mal täglich:** Flammenschlag (Version des
-
 6. Grades), Geas, Hellsehen, Wahrer Blick, Wunden
-
 heilen (Version des 6. Grades)
 
 ### Wasserelementar
 
 #### Wasserelementar
 
-| Großer Elementar, neutral |  |
-| --- | --- |
-| RK 14 TP 114 (12W10+48) | Initiative +2 (12) |
+Großer Elementar, neutral
 
+RK 14 Initiative +2 (12)
+TP 114 (12W10+48)
 Bewegungsrate 9 m, Schwimmen 27 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -51106,43 +48789,35 @@ Stä 18 +4 +4 GeS 14 +2 +2 Kon 18 +4 +4
 Int 5 −3 −3 WeI 10 +0 +0 Cha 8 −1 −1
 
 Resistenzen Feuer, Säure
-
 Immunitäten Gift; Bewusstlos, Erschöpft, Festgesetzt,
 Gelähmt, Gepackt, Liegend, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen Urtümlich (Aqual)
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Merkmale
 
 **Einfrieren:** Wenn der Elementar Kälteschaden erleidet,
-
 so ist seine Bewegungsrate bis zum Ende seines
 nächsten Zugs um sechs Meter verringert.
 
 **Wassergestalt:** Der Elementar kann in den Bereich
-
 eines Gegners eindringen und dort stoppen. Er kann
 sich durch enge Bereiche von nur 2,5 Zentimetern
 Durchmesser bewegen, ohne zusätzliche Bewegung
-
 aufzuwenden.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Elementar führt zwei
-
 Hiebangriffe aus.
 
 **Hieb:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+4) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens mittelgroßer Größe ist,
 wird es umgestoßen und hat den Zustand Liegend.
 
 **Überschutt (Aufladung 4–6):** Stärkerettungswurf:
-
 SG 15; jede Kreatur im Bereich des Elementars.
 Misserfolg: 22 (4W8+4) Wuchtschaden. Wenn das
 Ziel eine Kreatur von höchstens großer Größe ist,
@@ -51163,28 +48838,20 @@ herausziehen, sofern sie einen SG-14-Stärkewurf
 
 Mittelgroßer Drache (chromatisch), chaotisch böse
 
-| RK 16 | Initiative +2 (12) |
-| --- | --- |
-| TP 32 (5W8+10) |  |
-
+RK 16 Initiative +2 (12)
+TP 32 (5W8+10)
 Bewegungsrate 9 m, Fliegen 18 m, Graben 4,5 m,
+Schwimmen 9 m
 
-| Schwimmen 9 m |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 10 +0 +2 Kon 14 +2 +2
-I 5 −3 −3 W 10 +0 +2 C 11 +0 +0
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 5 −3 −3 WeI 10 +0 +2 Cha 11 +0 +0
 
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
-
 Immunitäten Kälte
-
 Sinne Blindsicht 3 m, Dunkelsicht 18 m;
-
 Passive Wahrnehmung 14
 Sprachen Drakonisch
 HG 2 (450 EP; ÜB +2)
@@ -51192,159 +48859,115 @@ HG 2 (450 EP; ÜB +2)
 ###### Merkmale
 
 **Eisschritt:** Der Drache kann sich über vereiste Flächen
-
 bewegen und sie erklimmen, ohne einen Attributswurf
 ausführen zu müssen. Außerdem kostet ihn schwieriges
 Gelände, das aus Eis oder Schnee besteht, keine
-
 zusätzliche Bewegung.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Hiebschaden plus 2 (1W4)
-
 Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 12; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 22 (5W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 #### Junger weißer Drache
 
 Großer Drache (chromatisch), chaotisch böse
 
-| RK 17 | Initiative +3 (13) |
-| --- | --- |
-| TP 123 (13W10+52) |  |
-
+RK 17 Initiative +3 (13)
+TP 123 (13W10+52)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 6 m,
+Schwimmen 12 m
 
-| Schwimmen 12 m |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 10 +0 +3 Kon 18 +4 +4
-I 6 −2 2 W 11 +0 +3 C 12 +1 +1
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 6 −2 2 WeI 11 +0 +3 Cha 12 +1 +1
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +6
-
 Immunitäten Kälte
-
 Sinne Blindsicht 9 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 16
-
 Sprachen Drakonisch, Gemeinsprache
-
 HG 6 (2.300 EP; ÜB +3)
 
 ###### Merkmale
 
 **Eisschritt:** Der Drache kann sich über vereiste Flächen
-
 bewegen und sie erklimmen, ohne einen Attributswurf
 ausführen zu müssen. Außerdem kostet ihn schwieriges
 Gelände, das aus Eis oder Schnee besteht, keine
-
 zusätzliche Bewegung.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 9 (2W4+4) Hiebschaden plus 2 (1W4)
-
 Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 15; jede Kreatur in einem Kegel von neun Metern.
 Misserfolg: 40 (9W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 #### Ausgewachsener weißer Drache
 
 Riesiger Drache (chromatisch), chaotisch böse
 
-| RK 18 | Initiative +10 (20) |
-| --- | --- |
-| TP 200 (16W12+96) |  |
-
+RK 18 Initiative +10 (20)
+TP 200 (16W12+96)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 9 m,
+Schwimmen 12 m
 
-| Schwimmen 12 m |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
-S 22 +6 +6 G 10 +0 +5 Kon 22 +6 +6
-
-| tä | eS |
-| --- | --- |
-
+Stä 22 +6 +6 GeS 10 +0 +5 Kon 22 +6 +6
 Int 8 −1 −1 WeI 12 +1 +6 Cha 12 +1 +1
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +11
-
 Immunitäten Kälte
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 21
-
 Sprachen Drakonisch, Gemeinsprache
 HG 13 (EP 10.000 oder 11.500 im Hort; ÜB +5)
 
 ###### Merkmale
 
 **Eisschritt:** Der Drache kann sich über vereiste Flächen
-
 bewegen und sie erklimmen, ohne einen Attributswurf
 ausführen zu müssen. Außerdem kostet ihn schwieriges
 Gelände, das aus Eis oder Schnee besteht, keine
-
 zusätzliche Bewegung.
-Legendäre Resistenz (3-mal täglich, im Hort 4-mal
 
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (3-mal täglich, im Hort 4-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +11, Reichweite 3 m.
-
 Treffer: 13 (2W6+6) Hiebschaden plus 4 (1W8)
-
 Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 19; jede Kreatur in einem Kegel von 18 Metern.
 Misserfolg: 54 (12W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 ###### Legendäre Aktionen
@@ -51356,13 +48979,10 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Eisige Explosion:** Konstitutionsrettungswurf: SG 14;
-
 jede Kreatur in einer Kugel mit einem Radius von
 neun Metern um einen Punkt im Abstand von bis
 zu 36 Metern vom Drachen, den er sehen kann.
@@ -51372,76 +48992,58 @@ Erfolg oder Misserfolg: Der Drache kann diese Aktion
 erst nach Beginn seines nächsten Zugs erneut ausführen.
 
 **Furchterregende Präsenz:** Der Drache wirkt den
-
 Zauber Furcht mit Charisma als Attribut zum Zauber-
 wirken, ohne Materialkomponenten zu benötigen
 (Zauberrettungswurf-SG 14). Der Drache kann diese
 Aktion erst nach Beginn seines nächsten Zugs erneut
-
 ausführen.
 
 #### Uralter weißer Drache
 
 Gigantischer Drache (chromatisch), chaotisch böse
 
-| RK 20 | Initiative +12 (22) |
-| --- | --- |
-| TP 333 (18W20+144) |  |
-
+RK 20 Initiative +12 (22)
+TP 333 (18W20+144)
 Bewegungsrate 12 m, Fliegen 24 m, Graben 12 m,
+Schwimmen 12 m
 
-| Schwimmen 12 m |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 26 +8 +8 GeS 10 +0 +6 Kon 26 +8 +8
 Int 10 +0 +0 WeI 13 +1 +7 Cha 18 +4 +4
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +13
-
 Immunitäten Kälte
-
 Sinne Blindsicht 18 m, Dunkelsicht 36 m;
-
 Passive Wahrnehmung 23
-
 Sprachen Drakonisch, Gemeinsprache
 HG 20 (EP 25.000 oder 33.000 im Hort; ÜB +6)
 
 ###### Merkmale
 
 **Eisschritt:** Der Drache kann sich über vereiste Flächen
-
 bewegen und sie erklimmen, ohne einen Attributswurf
 ausführen zu müssen. Außerdem kostet ihn schwieriges
 Gelände, das aus Eis oder Schnee besteht, keine
-
 zusätzliche Bewegung.
-Legendäre Resistenz (4-mal täglich, im Hort 5-mal
 
-**täglich):** Wenn der Drache bei einem Rettungswurf
-
+**Legendäre Resistenz (4-mal täglich, im Hort 5-mal täglich):** Wenn der Drache bei einem Rettungswurf
 scheitert, kann er beschließen, ihn stattdessen zu
-
 bestehen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Drache führt drei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +14, Reichweite 4,5 m.
-
 Treffer: 17 (2W8+8) Hiebschaden plus 7 (2W6)
-
 Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 22; jede Kreatur in einem Kegel von 27 Metern.
 Misserfolg: 63 (14W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 ###### Legendäre Aktionen
@@ -51453,13 +49055,10 @@ jedes seiner Züge stehen dem Drachen wieder alle
 ausgeführten legendären Aktionen zur Verfügung.
 
 **Anspringen:** Der Drache legt bis zur Hälfte seiner
-
 Bewegungsrate zurück und führt einen Zerfetzen-
-
 Angriff aus.
 
 **Eisige Explosion:** Konstitutionsrettungswurf: SG 20;
-
 jede Kreatur in einer Kugel mit einem Radius von
 neun Metern um einen Punkt im Abstand von
 bis zu 36 Metern vom Drachen, den er sehen
@@ -51467,16 +49066,13 @@ kann. Misserfolg: 14 (4W6) Kälteschaden, und die
 Bewegungsrate des Ziels beträgt bis zum Ende seines
 nächsten Zugs 0. Erfolg oder Misserfolg: Der Drache
 kann diese Aktion erst nach Beginn seines nächsten
-
 Zugs erneut ausführen.
 
 **Furchterregende Präsenz:** Der Drache wirkt den
-
 Zauber Furcht mit Charisma als Attribut zum Zauber-
 wirken, ohne Materialkomponenten zu benötigen
 (Zauberrettungswurf-SG 18). Der Drache kann diese
 Aktion erst nach Beginn seines nächsten Zugs erneut
-
 ausführen.
 
 ### Werbär
@@ -51484,47 +49080,37 @@ ausführen.
 #### Werbär
 
 Kleine oder mittelgroße Monstrosität (Lykanthrop), neutral
+gut
 
-| gut |  |
-| --- | --- |
-| RK 15 TP 135 (18W8+54) | Initiative +3 (13) |
-
+RK 15 Initiative +3 (13)
+TP 135 (18W8+54)
 Bewegungsrate 9 m, 12 m (nur in Bärengestalt), Klettern
+9 m (nur in Bärengestalt)
 
-| 9 m (nur in Bärengestalt) |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
-
-S 19 +4 +4 G 10 +0 +0 K 17 +3 +3
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 19 +4 +4 GeS 10 +0 +0 Kon 17 +3 +3
 Int 11 +0 +0 WeI 12 +1 +1 Cha 12 +1 +1
 
 Fertigkeiten Wahrnehmung +7
 Ausrüstung Beile (4)
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 17
 Sprachen Gemeinsprache (kann in Bärengestalt nicht
-
 sprechen)
 HG 5 (EP 1.800; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Werbär führt zwei Angriffe mit
-
 Beil oder Zerfetzen in beliebiger Kombination aus.
 Er kann einen Angriff durch einen Bissangriff ersetzen.
 
 **Beil (nur humanoide oder hybride Gestalt):** Nah- oder
-
 Fernkampfangriffswurf: +7, Reichweite 1,5 m oder
 Reichweite 6/18 m. Treffer: 14 (3W6+4) Hiebschaden.
 
 **Biss (nur Bären- oder hybride Gestalt):** Nahkampf-
-
 angriffswurf: +7, Reichweite 1,5 m. Treffer: 17 (2W12+4)
 Stichschaden. Wenn das Ziel ein Humanoide ist, erleidet
 es den folgenden Effekt: Konstitutions rettungswurf:
@@ -51533,24 +49119,19 @@ Trefferpunkte des verfluchten Ziels auf 0 sinken, wird
 es stattdessen zu einem Werbären unter der Kontrolle
 des SL und hat 10 Trefferpunkte. Erfolg: Das Ziel ist
 24 Stunden lang gegen den Fluch dieses Werbären
-
 immun.
 
 **Zerfetzen (nur Bären- oder hybride Gestalt):**
-
 Nahkampfangriffswurf: +7, Reichweite 1,5 m. Treffer:
-
 13 (2W8+4) Hiebschaden.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Werbär nimmt die Gestalt eines
-
 großen Bär-Humanoiden-Hybriden, eines großen Bären
 oder wieder seine wahre humanoide Gestalt an. Seine
 Spielwerte sind abgesehen von der Größe in jeder
 Gestalt gleich. Ausrüstung, die er trägt oder hält, wird
-
 nicht verwandelt.
 
 ### Wereber
@@ -51558,11 +49139,10 @@ nicht verwandelt.
 #### Wereber
 
 Kleine oder mittelgroße Monstrosität (Lykanthrop), neutral
+böse
 
-| böse |  |
-| --- | --- |
-| RK 15 TP 97 (15W8+30) | Initiative +2 (12) |
-
+RK 15 Initiative +2 (12)
+TP 97 (15W8+30)
 Bewegungsrate 9 m, 12 m (nur in Ebergestalt)
 
 | MOD RW | MOD RW | MOD RW |
@@ -51574,23 +49154,18 @@ Int 10 +0 +0 WeI 11 +0 +0 Cha 8 −1 −1
 Fertigkeiten Wahrnehmung +2
 Ausrüstung Wurfspeere (6)
 Sinne Passive Wahrnehmung 12
-
 Sprachen Gemeinsprache (kann in Ebergestalt nicht
-
 sprechen)
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Wereber führt zwei Angriffe mit
-
 Hauer und Wurfspeer in beliebiger Kombination aus.
 Er kann einen Angriff durch einen Zerfleischen-Angriff
-
 ersetzen.
 
 **Hauer (nur Eber- oder hybride Gestalt):** Nahkampf-
-
 angriffswurf: +5, Reichweite 1,5 m. Treffer: 10 (2W6+3)
 Stichschaden. Wenn das Ziel eine Kreatur von
 höchstens mittelgroßer Größe ist und der Wereber
@@ -51600,14 +49175,11 @@ erleidet das Ziel zusätzlich 7 (2W6) Stichschaden, wird
 umgestoßen und hat den Zustand Liegend.
 
 **Wurfspeer (nur humanoide oder hybride Gestalt):**
-
 Nah- oder Fernkampfangriffswurf: +5, Reichweite 1,5 m
 oder Reichweite 9/36 m. Treffer: 13 (3W6+3)
-
 Stichschaden.
 
 **Zerfleischen (nur Eber- oder hybride Gestalt):**
-
 Nahkampfangriffswurf: +5, Reichweite 1,5 m.
 Treffer: 12 (2W8+3) Stichschaden. Wenn das Ziel
 ein Humanoide ist, erleidet es den folgenden Effekt:
@@ -51621,7 +49193,6 @@ gegen den Fluch dieses Werebers immun.
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Wereber nimmt die Gestalt
-
 eines mittelgroßen Eber-Humanoiden-Hybriden, eines
 kleinen Ebers oder wieder seine wahre humanoide
 Gestalt an. Seine Spielwerte sind abgesehen von der
@@ -51633,11 +49204,10 @@ oder hält, wird nicht verwandelt.
 #### Werratte
 
 Kleine oder mittelgroße Monstrosität (Lykanthrop),
+rechtschaffen böse
 
-| rechtschaffen böse |  |
-| --- | --- |
-| RK 13 TP 60 (11W8+11) | Initiative +3 (13) |
-
+RK 13 Initiative +3 (13)
+TP 60 (11W8+11)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -51647,26 +49217,20 @@ Stä 10 +0 +0 GeS 16 +3 +3 Kon 12 +1 +1
 Int 11 +0 +0 WeI 10 +0 +0 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +4
-
 Ausrüstung Handarmbrust
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Gemeinsprache (kann in Rattengestalt nicht
-
 sprechen)
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Werratte führt zwei Kratzen-
-
 oder Handarmbrust-Angriffe in beliebiger Kombination
 aus. Sie kann einen Angriff durch einen Bissangriff
-
 ersetzen.
 
 **Biss (nur Ratten- oder hybride Gestalt):** Nahkampf-
-
 angriffswurf: +5, Reichweite 1,5 m. Treffer: 8 (2W4+3)
 Stichschaden. Wenn das Ziel ein Humanoide ist, erleidet
 es den folgenden Effekt: Konstitutionsrettungswurf: SG 11.
@@ -51677,19 +49241,15 @@ und hat 10 Trefferpunkte. Erfolg: Das Ziel ist 24 Stunden
 lang gegen den Fluch dieser Werratte immun.
 
 **Kratzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Hiebschaden.
 
 **Handarmbrust (nur humanoide oder hybride Gestalt):**
-
 Fernkampfangriffswurf: +5, Reichweite 9/36 m. Treffer:
-
 6 (1W6+3) Stichschaden.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Die Werratte nimmt die Gestalt eines
-
 mittelgroßen Ratte-Humanoiden-Hybriden, einer
 kleinen Ratte oder wieder ihre wahre humanoide
 Gestalt an. Ihre Spielwerte sind abgesehen von der
@@ -51702,10 +49262,8 @@ oder hält, wird nicht verwandelt.
 
 Kleine oder mittelgroße Monstrosität (Lykanthrop), neutral
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 120 (16W8+48) |  |
-
+RK 12 Initiative +2 (12)
+TP 120 (16W8+48)
 Bewegungsrate 9 m, 12 m (nur in Tigergestalt)
 
 | MOD RW | MOD RW | MOD RW |
@@ -51715,24 +49273,19 @@ Stä 17 +3 +3 GeS 15 +2 +2 Kon 16 +3 +3
 Int 10 +0 +0 WeI 13 +1 +1 Cha 11 +0 +0
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
-
 Ausrüstung Langbogen
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
 Sprachen Gemeinsprache (kann in Tigergestalt nicht
-
 sprechen)
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Wertiger führt zwei Angriffe mit
-
 Kratzen oder Langbogen in beliebiger Kombination aus.
 Er kann einen Angriff durch einen Bissangriff ersetzen.
 
 **Biss (nur Tiger- oder hybride Gestalt):** Nahkampf-
-
 angriffswurf: +5, Reichweite 1,5 m. Treffer: 12 (2W8+3)
 Stichschaden. Wenn das Ziel ein Humanoide ist, erleidet
 es den folgenden Effekt: Konstitutionsrettungswurf:
@@ -51741,31 +49294,25 @@ Trefferpunkte des verfluchten Ziels auf 0 sinken, wird
 es stattdessen zu einem Wertiger unter der Kontrolle
 des SL und hat 10 Trefferpunkte. Erfolg: Das Ziel ist
 24 Stunden lang gegen den Fluch dieses Wertigers
-
 immun.
 
 **Kratzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Hiebschaden.
 
 **Langbogen (nur humanoide oder hybride Gestalt):**
-
 Fernkampfangriffswurf: +4, Reichweite 45/180 m.
 Treffer: 11 (2W8+2) Stichschaden.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Wertiger nimmt die Gestalt eines
-
 großen Tiger-Humanoiden-Hybriden, eines großen
 Tigers oder wieder seine wahre humanoide Gestalt
 an. Seine Spielwerte sind abgesehen von der Größe in
 jeder Gestalt gleich. Ausrüstung, die er trägt oder hält,
-
 wird nicht verwandelt.
 
 **Umherstreifen (nur Tiger- oder hybride Gestalt):**
-
 Der Wertiger nutzt seine Bewegungsrate, ohne Gelegen-
 heitsangriffe zu provozieren. Am Ende dieser Bewegung
 kann der Wertiger die Verstecken-Aktion ausführen.
@@ -51775,11 +49322,10 @@ kann der Wertiger die Verstecken-Aktion ausführen.
 #### Werwolf
 
 Kleine oder mittelgroße Monstrosität (Lykanthrop),
+chaotisch böse
 
-| chaotisch böse |  |
-| --- | --- |
-| RK 15 TP 71 (11W8+22) | Initiative +4 (14) |
-
+RK 15 Initiative +4 (14)
+TP 71 (11W8+22)
 Bewegungsrate 9 m, 12 m (nur in Wolfsgestalt)
 
 | MOD RW | MOD RW | MOD RW |
@@ -51789,19 +49335,15 @@ Stä 16 +3 +3 GeS 14 +2 +2 Kon 14 +2 +2
 Int 10 +0 +0 WeI 11 +0 +0 Cha 10 +0 +0
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +4
-
 Ausrüstung Langbogen
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
 Sprachen Gemeinsprache (kann in Wolfsgestalt nicht
-
 sprechen)
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Werwolf ist beim Angriffswurf gegen
-
 eine Kreatur im Vorteil, wenn sich mindestens einer
 seiner Verbündeten, der nicht kampfunfähig ist, im
 Abstand von bis zu 1,5 Metern von der Kreatur befindet.
@@ -51809,12 +49351,10 @@ Abstand von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Werwolf führt zwei Angriffe mit
-
 Kratzen oder Langbogen in beliebiger Kombination aus.
 Er kann einen Angriff durch einen Bissangriff ersetzen.
 
 **Biss (nur Wolfs- oder hybride Gestalt):** Nahkampf-
-
 angriffswurf: +5, Reichweite 1,5 m. Treffer: 12 (2W8+3)
 Stichschaden. Wenn das Ziel ein Humanoide ist, erleidet
 es den folgenden Effekt: Konstitutionsrettungswurf:
@@ -51823,22 +49363,18 @@ Trefferpunkte des verfluchten Ziels auf 0 sinken, wird
 es stattdessen zu einem Werwolf unter der Kontrolle
 des SL und hat 10 Trefferpunkte. Erfolg: Das Ziel ist
 24 Stunden lang gegen den Fluch dieses Werwolfs
-
 immun.
 
 **Kratzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Hiebschaden.
 
 **Langbogen (nur humanoide oder hybride Gestalt):**
-
 Fernkampfangriffswurf: +4, Reichweite 45/180 m.
 Treffer: 11 (2W8+2) Stichschaden.
 
 ###### Bonusaktionen
 
 **Gestaltwandeln:** Der Werwolf nimmt die Gestalt
-
 eines großen Wolf-Humanoiden-Hybriden, eines
 mittelgroßen Wolfs oder wieder seine wahre humanoide
 Gestalt an. Seine Spielwerte sind abgesehen von der
@@ -51851,27 +49387,25 @@ oder hält, wird nicht verwandelt.
 
 Große Monstrosität, neutral böse
 
-| RK 13 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 75 (10W10+20) Bewegungsrate 15 m |  |  |
+RK 13 Initiative +1 (11)
+TP 75 (10W10+20)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 13 +1 +1 Kon 14 +2 +2
 Int 7 −2 −2 WeI 12 +1 +1 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +5
-
 Immunitäten Kälte
 Sinne Passive Wahrnehmung 15
-
 Sprachen Gemeinsprache, Riesisch
-
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Wolf ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -51879,26 +49413,23 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 11 (2W6+4) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
 
 **Kälteodem (Aufladung 5–6):** Konstitutionsrettungswurf:
-
 SG 12; jede Kreatur in einem Kegel von 4,5 Metern.
 Misserfolg: 18 (4W8) Kälteschaden. Erfolg: Halber
-
 Schaden.
 
 ### Wolkenriese
 
 #### Wolkenriese
 
-| Riesiger Riese, neutral |  |
-| --- | --- |
-| RK 14 TP 200 (16W12+96) | Initiative +4 (14) |
+Riesiger Riese, neutral
 
+RK 14 Initiative +4 (14)
+TP 200 (16W12+96)
 Bewegungsrate 12 m, Fliegen 6 m (Schweben)
 
 | MOD RW | MOD RW | MOD RW |
@@ -51908,52 +49439,40 @@ Stä 27 +8 +8 GeS 10 +0 +0 Kon 22 +6 +10
 Int 12 +1 +1 WeI 16 +3 +7 Cha 16 +3 +3
 
 Fertigkeiten Motiv erkennen +7, Wahrnehmung +11
-
 Sinne Passive Wahrnehmung 21
-
 Sprachen Gemeinsprache, Riesisch
-
 HG 9 (EP 5.000; ÜB +4)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riese führt zwei Angriffe
-
 mit Donnernder Streitkolben oder Gewitterwolke
 in beliebiger Kombination aus. Er kann einen Angriff
 durch einen Einsatz von Zauberwirken ersetzen,
 um den Zauber Nebelwolke zu wirken.
 
 **Donnernder Streitkolben:** Nahkampfangriffswurf: +12,
-
 Reichweite 3 m. Treffer: 21 (3W8+8) Wuchtschaden
-
 plus 7 (2W6) Schallschaden.
 
 **Gewitterwolke:** Fernkampfangriffswurf: +12,
-
 Reichweite 72 m. Treffer: 18 (3W6+8) Schallschaden,
 und das Ziel ist bis zum Ende seines nächsten Zugs
-
 kampfunfähig.
 
 **Zauberwirken:** Der Riese wirkt einen der folgenden
-
 Zauber mit Charisma als Attribut zum Zauberwirken,
 ohne Materialkomponenten zu benötigen (Zauber-
-
 rettungswurf-SG 15):
 
 **Beliebig oft:** Licht, Magie entdecken, Nebelwolke
 
 **Je 1-mal täglich:** Gasförmige Gestalt, Telekinese,
-
 Wetterkontrolle
 
 ###### Bonusaktionen
 
 **Nebelschritt:** Der Riese wirkt den Zauber Nebelschritt.
-
 Sein Attribut zum Zauberwirken ist dasselbe wie beim
 Ausführen der Zauberwirken-Aktion.
 
@@ -51961,38 +49480,38 @@ Ausführen der Zauberwirken-Aktion.
 
 #### Worg
 
-| Großes Feenwesen, neutral böse |  |  |
-| --- | --- | --- |
-| RK 13 TP 26 (4W10+4) Bewegungsrate 15 m | Initiative +1 (11) |  |
+Großes Feenwesen, neutral böse
+
+RK 13 Initiative +1 (11)
+TP 26 (4W10+4)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 13 +1 +1 Kon 13 +1 +1
 Int 7 −2 −2 WeI 11 +0 +0 Cha 8 −1 −1
 
 Fertigkeiten Wahrnehmung +4
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen Goblinisch, Worgisch
 HG 1/2 (EP 100; ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Stichschaden, und der nächste
 Angriffswurf gegen das Ziel vor Beginn des nächsten
-
 Zugs des Worgs ist im Vorteil.
 
 ### Wyvern
 
 #### Wyvern
 
-| Großer Drache, gesinnungslos |  |
-| --- | --- |
-| RK 14 TP 127 (15W10+45) | Initiative +0 (10) |
+Großer Drache, gesinnungslos
 
+RK 14 Initiative +0 (10)
+TP 127 (15W10+45)
 Bewegungsrate 9 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52002,24 +49521,19 @@ Stä 19 +4 +4 GeS 10 +0 +0 Kon 16 +3 +3
 Int 5 −3 −3 WeI 12 +1 +1 Cha 6 −2 −2
 
 Fertigkeiten Wahrnehmung +4
-
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 14
-
 Sprachen −
 HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Wyvern führt einen Bissangriff
-
 und einen Stachelangriff aus.
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+4) Stichschaden.
 
 **Stachel:** Nahkampfangriffswurf: +7, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Stichschaden plus 24 (7W6)
 Giftschaden, und das Ziel ist bis zum Beginn des
 nächsten Zugs des Wyvern vergiftet.
@@ -52030,10 +49544,12 @@ nächsten Zugs des Wyvern vergiftet.
 
 Mittelgroßer Elementar, neutral
 
-| RK 19 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 84 (8W8+48) Bewegungsrate 6 m, Graben 6 m |  |  |
+RK 19 Initiative +0 (10)
+TP 84 (8W8+48)
+Bewegungsrate 6 m, Graben 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 10 +0 +0 Kon 22 +6 +6
 Int 11 +0 +0 WeI 10 +0 +0 Cha 11 +0 +0
@@ -52041,7 +49557,6 @@ Int 11 +0 +0 WeI 10 +0 +0 Cha 11 +0 +0
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +6
 Immunitäten Gift; Gelähmt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m;
-
 Passive Wahrnehmung 16
 Sprachen Urtümlich (Terral)
 HG 5 (EP 1.800; ÜB +3)
@@ -52049,36 +49564,28 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Merkmale
 
 **Erdgleiten:** Der Xorn kann sich durch nichtmagisches,
-
 unbearbeitetes Erd- und Steinmaterial graben. Dabei
 beeinträchtigt er das Material nicht, durch das er sich
-
 bewegt.
 
 **Schatzgespür:** Der Xorn kann Edelmetalle und
-
 Edelsteine im Abstand von bis zu 18 Metern von ihm
-
 lokalisieren.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Xorn führt einen Bissangriff und
-
 drei Klauenangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 17 (4W6+3) Stichschaden.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 8 (1W10+3) Hiebschaden.
 
 ###### Bonusaktionen
 
 **Sturmangriff:** Der Xorn nutzt seine Bewegungsrate
-
 oder Grabbewegungsrate und bewegt sich in gerader
 Linie auf einen Gegner zu, den er sehen kann
 
@@ -52088,20 +49595,17 @@ Linie auf einen Gegner zu, den er sehen kann
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 12 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 32 (5W8+10) Bewegungsrate 9 m |  |  |
+RK 12 Initiative +1 (11)
+TP 32 (5W8+10)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 15 +2 +2 G 12 +1 +1 K 14 +2 +2
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 15 +2 +2 GeS 12 +1 +1 Kon 14 +2 +2
 Int 10 +0 +0 WeI 10 +0 +0 Cha 11 +0 +0
 
 Ausrüstung Lederrüstung, Schwere Armbrust, Streitkolben
-
 Sinne Passive Wahrnehmung 10
 Sprachen Gemeinsprache
 HG 1/2 (EP 100; ÜB +2)
@@ -52109,7 +49613,6 @@ HG 1/2 (EP 100; ÜB +2)
 ###### Merkmale
 
 **Rudeltaktik:** Der Zähe ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -52117,45 +49620,34 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Streitkolben:** Nahkampfangriffswurf: +4,
-
 Reichweite 1,5 m. Treffer: 5 (1W6+2) Wuchtschaden.
 
 **Schwere Armbrust:** Fernkampfangriffswurf: +3,
-
 Reichweite 30/120 m. Treffer: 6 (1W10+1) Stichschaden.
 
 #### Zäher-Boss
 
 Kleiner oder mittelgroßer Humanoide, neutral
 
-| RK 16 | Initiative +2 (12) |  |
-| --- | --- | --- |
-| TP 82 (11W8+33) Bewegungsrate 9 m |  |  |
+RK 16 Initiative +2 (12)
+TP 82 (11W8+33)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 17 +3 +5 G 14 +2 +2 K 16 +3 +5
-
-| tä | eS | on |
 | --- | --- | --- |
 
-I 11 +0 +0 W 10 +0 +0 C 11 +0 +2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Stä 17 +3 +5 GeS 14 +2 +2 Kon 16 +3 +5
+Int 11 +0 +0 WeI 10 +0 +0 Cha 11 +0 +2
 
 Ausrüstung Kettenpanzer, Kriegshammer, Schwere
-
 Armbrust
 Sinne Passive Wahrnehmung 10
-
 Sprachen Gemeinsprache und eine weitere Sprache
-
 HG 4 (EP 1.100; ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Zähe ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -52163,40 +49655,37 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Mehrfachangriff:** Der Zähe führt zwei Angriffe mit
-
 Kriegshammer oder schwerer Armbrust in beliebiger
-
 Kombination aus.
 
 **Kriegshammer:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 12 (2W8+3) Wuchtschaden.
 Wenn das Ziel eine Kreatur von höchstens großer
 Größe ist, stößt der Zähe es bis zu drei Meter weit
-
 in gerader Linie von sich weg.
 
 **Schwere Armbrust:** Fernkampfangriffswurf: +4,
-
 Reichweite 30/120 m. Treffer: 13 (2W10+2)
-
 Stichschaden.
 
 ### Zentaur
 
 #### Zentaurensoldat
 
-| Großes Feenwesen, neutral gut |  |  |
-| --- | --- | --- |
-| RK 16 TP 45 (6W10+12) Bewegungsrate 15 m | Initiative +2 (12) |  |
+Großes Feenwesen, neutral gut
+
+RK 16 Initiative +2 (12)
+TP 45 (6W10+12)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 14 +2 +2 Kon 14 +2 +2
 Int 9 −1 −1 WeI 13 +1 +1 Cha 11 +0 +0
 
 Fertigkeiten Athletik +6, Wahrnehmung +3
 Ausrüstung Brustplatte, Langbogen, Pike
-
 Sinne Passive Wahrnehmung 13
 Sprachen Elfisch, Sylvanisch
 HG 2 (EP 450; ÜB +2)
@@ -52204,21 +49693,17 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Zentaur führt zwei Angriffe mit
-
 Pike oder Langbogen in beliebiger Kombination aus.
 
 **Pike:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 9 (1W10+4) Stichschaden.
 
 **Langbogen:** Fernkampfangriffswurf: +4,
-
 Reichweite 45/180 m. Treffer: 6 (1W8+2) Stichschaden.
 
 ###### Bonusaktionen
 
 **Trampel-Sturmangriff (Aufladung 5–6):** Der Zentaur
-
 nutzt seine Bewegungsrate, ohne Gelegenheitsangriffe
 zu provozieren, und kann sich durch die Bereiche
 von Kreaturen und Gegenständen von höchstens
@@ -52234,10 +49719,12 @@ wird umgestoßen und hat den Zustand Liegend.
 
 Mittelgroßer Untoter, neutral böse
 
-| RK 8 Initiative –2 (8) |  |  |
-| --- | --- | --- |
-| TP 15 (2W8+6) Bewegungsrate 6 m |  |  |
+RK 8 Initiative –2 (8)
+TP 15 (2W8+6)
+Bewegungsrate 6 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 6 −2 −2 Kon 16 +3 +3
 Int 3 −4 −4 WeI 6 −2 +0 Cha 5 −3 −3
@@ -52246,33 +49733,33 @@ Immunitäten Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 8
 Sprachen Versteht Gemeinsprache und eine weitere
 Sprache, kann jedoch nicht sprechen
-
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Merkmale
 
 **Untote Ausdauer:** Wenn seine Trefferpunkte durch
-
 Schaden auf 0 sinken, führt der Zombie einen
 Konstitutionsrettungswurf aus (SG 5 plus der erlittene
 Schaden), sofern der Schaden nicht gleißend ist oder
 von einem kritischen Treffer stammt. Bei einem
 erfolgreichen Rettungswurf behält der Zombie
-
 1 Trefferpunkt.
 
 ###### Aktionen
 
 **Hieb:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 5 (1W8+1) Wuchtschaden.
 
 #### Ogerzombie
 
-| Großer Untoter, neutral böse |  |  |
-| --- | --- | --- |
-| RK 8 TP 85 (9W10+36) Bewegungsrate 9 m | Initiative −2 (8) |  |
+Großer Untoter, neutral böse
+
+RK 8 Initiative −2 (8)
+TP 85 (9W10+36)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +4 GeS 6 −2 −2 Kon 18 +4 +4
 Int 3 −4 −4 WeI 6 −2 +0 Cha 5 −3 −3
@@ -52280,26 +49767,22 @@ Int 3 −4 −4 WeI 6 −2 +0 Cha 5 −3 −3
 Immunitäten Gift; Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 8
 Sprachen Versteht Gemeinsprache und Riesisch,
-
 kann jedoch nicht sprechen
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Untote Ausdauer:** Wenn seine Trefferpunkte durch
-
 Schaden auf 0 sinken, führt der Zombie einen
 Konstitutionsrettungswurf aus (SG 5 plus der erlittene
 Schaden), sofern der Schaden nicht gleißend ist oder
 von einem kritischen Treffer stammt. Bei einem
 erfolgreichen Rettungswurf behält der Zombie
-
 1 Trefferpunkt.
 
 ###### Aktionen
 
 **Hieb:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 13 (2W8+4) Wuchtschaden.
 
 # Tiere
@@ -52307,19 +49790,15 @@ Treffer: 13 (2W8+4) Wuchtschaden.
 #### Adler
 
 Kleines Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 4 (1W6+1)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 6 −2 −2 G 15 +2 +2 K 12 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 6 −2 −2 GeS 15 +2 +2 Kon 12 +1 +1
 Int 2 −4 −4 WeI 14 +2 +2 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +6
@@ -52330,17 +49809,18 @@ HG 0 (EP 10, ÜB +2)
 ###### Aktionen
 
 **Krallen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Hiebschaden.
 
 #### Allosaurus
 
 Großes Tier (Dinosaurier), gesinnungslos
 
-| RK 13 | Initiative +1 (11) |  |
-| --- | --- | --- |
-| TP 51 (6W10+18) Bewegungsrate 18 m |  |  |
+RK 13 Initiative +1 (11)
+TP 51 (6W10+18)
+Bewegungsrate 18 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +4 GeS 13 +1 +1 Kon 17 +3 +3
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
@@ -52353,28 +49833,27 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 15 (2W10+4) Stichschaden.
 
 **Klauen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 8 (1W8+4) Hiebschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist und der
 Allosaurus sich unmittelbar vor dem Treffer mindestens
 neun Meter weit in gerader Linie auf das Ziel zubewegt
 hat, wird das Ziel umgestoßen und hat den Zustand
 Liegend, und der Allosaurus kann einen Bissangriff
-
 gegen es ausführen.
 
 #### Ankylosaurus
 
 Riesiges Tier (Dinosaurier), gesinnungslos
 
-| RK 15 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 68 (8W12+16) Bewegungsrate 9 m |  |  |
+RK 15 Initiative +0 (10)
+TP 68 (8W12+16)
+Bewegungsrate 9 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +6 GeS 11 +0 +0 Kon 15 +2 +2
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
@@ -52386,11 +49865,9 @@ HG 3 (EP 700; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Ankylosaurus führt zwei
-
 Schwanzangriffe aus.
 
 **Schwanz:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 9 (1W10+4) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens riesiger Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
@@ -52399,10 +49876,8 @@ es umgestoßen und hat den Zustand Liegend.
 
 Riesiges Tier (Dinosaurier), gesinnungslos
 
-| RK 17 | Initiative +3 (13) |
-| --- | --- |
-| TP 90 (12W12+12) |  |
-
+RK 17 Initiative +3 (13)
+TP 90 (12W12+12)
 Bewegungsrate 6 m, Schwimmen 24 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52423,19 +49898,17 @@ HG 4 (EP 1.100; ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Archelon führt zwei Bissangriffe
-
 aus.
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 14 (3W6+4) Stichschaden.
 
 #### Blutfalke
 
 Kleines Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 7 (2W6)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52452,7 +49925,6 @@ HG 1/8 (EP 25, ÜB +2)
 ###### Merkmale
 
 **Rudeltaktik:** Der Falke ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -52460,16 +49932,15 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Schnabel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Stichschaden oder 6 (1W8+2)
 Stichschaden, wenn das Ziel blutig ist.
 
 #### Braunbär
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 11 TP 22 (3W10+6) | Initiative +1 (11) |
+Großes Tier, gesinnungslos
 
+RK 11 Initiative +1 (11)
+TP 22 (3W10+6)
 Bewegungsrate 12 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52479,83 +49950,70 @@ Stä 17 +3 +3 GeS 12 +1 +1 Kon 15 +2 +2
 Int 2 −4 −4 WeI 13 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Bär führt einen Bissangriff und
-
 einen Klauenangriff aus.
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Stichschaden.
 
 **Klauen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Hiebschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist, wird es
 umgestoßen und hat den Zustand Liegend.
 
 #### Dachs
 
-| Winziges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 11 TP 5 (1W4+3) | Initiative +0 (10) |
+Winziges Tier, gesinnungslos
 
+RK 11 Initiative +0 (10)
+TP 5 (1W4+3)
 Bewegungsrate 6 m, Graben 1,5 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 10 +0 +0 G 11 +0 +0 K 16 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 10 +0 +0 GeS 11 +0 +0 Kon 16 +3 +3
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +3
 Resistenzen Gift
-
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Dogge
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 12 Initiative +2 (12) |  |  |
-| --- | --- | --- |
-| TP 5 (1W8+1) Bewegungsrate 12 m |  |  |
+RK 12 Initiative +2 (12)
+TP 5 (1W8+1)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 14 +2 +2 Kon 12 +1 +1
 Int 3 −4 −4 WeI 12 +1 +3 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +5
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 1/8 (EP 25, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 4 (1W6+2) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 umgestoßen und hat den Zustand Liegend.
@@ -52564,10 +50022,12 @@ umgestoßen und hat den Zustand Liegend.
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 11 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 13 (2W8+4) Bewegungsrate 12 m |  |  |
+RK 11 Initiative +0 (10)
+TP 13 (2W8+4)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 11 +0 +0 Kon 14 +2 +2
 Int 2 −4 −4 WeI 9 −1 −1 Cha 5 −3 −3
@@ -52579,13 +50039,11 @@ HG 1/4 (EP 50, ÜB +2)
 ###### Merkmale
 
 **Blutdurst:** Wenn der Eber blutig ist, ist er bei
-
 Angriffswürfen im Vorteil.
 
 ###### Aktionen
 
 **Zerfleischen:** Nahkampfangriffswurf: +3, Reichweite
-
 1,5 m. Treffer: 4 (1W6+2) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens mittelgroßer Größe ist und
 der Eber sich unmittelbar vor dem Treffer mindestens
@@ -52596,9 +50054,9 @@ wird umgestoßen und hat den Zustand Liegend.
 #### Eidechse
 
 Winziges Tier, gesinnungslos
+
 RK 10 Initiative +0 (10)
 TP 2 (1W4)
-
 Bewegungsrate 6 m, Klettern 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52608,29 +50066,26 @@ Stä 2 −4 −4 GeS 11 +0 +0 Kon 10 +0 +0
 Int 1 −5 −5 WeI 8 −1 −1 Cha 3 −4 −4
 
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 9
-
 Sprachen −
+HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Spinnenklettern:** Die Eidechse kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Eisbär
 
 Großes Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 42 (5W10+15)
-
 Bewegungsrate 12 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52640,45 +50095,41 @@ Stä 20 +5 +5 GeS 14 +2 +2 Kon 16 +3 +3
 Int 2 −4 −4 WeI 13 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
-
 Resistenzen Kälte
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Bär führt zwei Zerfetzen-Angriffe
-
 aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 9 (1W8+5) Hiebschaden.
 
 #### Elch
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 10 Initiative +0 (10) TP 11 (2W10) Bewegungsrate 15 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 10 Initiative +0 (10)
+TP 11 (2W10)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 10 +0 +0 Kon 11 +0 +0
 Int 2 −4 −4 WeI 10 +0 +0 Cha 6 −2 −2
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Rammen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist und der Elch
 sich unmittelbar vor dem Treffer mindestens sechs
@@ -52688,10 +50139,14 @@ wird umgestoßen und hat den Zustand Liegend.
 
 #### Elefant
 
-| Riesiges Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 12 TP 76 (8W12+24) Bewegungsrate 12 m | Initiative –1 (9) |  |
+Riesiges Tier, gesinnungslos
+
+RK 12 Initiative –1 (9)
+TP 76 (8W12+24)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 22 +6 +6 GeS 9 −1 −1 Kon 17 +3 +3
 Int 3 −4 −4 WeI 11 +0 +0 Cha 6 −2 −2
@@ -52703,23 +50158,19 @@ HG 4 (EP 1.100, ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Elefant führt zwei Zerfleischen-
-
 Angriffe aus.
 
 **Zerfleischen:** Nahkampfangriffswurf: +8,
-
 Reichweite 1,5 m. Treffer: 15 (2W8+6) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens riesiger
 Größe ist und der Elefant sich unmittelbar vor dem
 Treffer mindestens sechs Meter weit in gerader Linie
 auf das Ziel zubewegt hat, wird das Ziel umgestoßen
-
 und hat den Zustand Liegend.
 
 ###### Bonusaktionen
 
 **Zertrampeln:** Geschicklichkeitsrettungswurf: SG 16;
-
 eine Kreatur im Abstand von bis zu 1,5 Metern, die
 den Zustand Liegend hat. Misserfolg: 17 (2W10+6)
 Wuchtschaden. Erfolg: Halber Schaden.
@@ -52727,9 +50178,9 @@ Wuchtschaden. Erfolg: Halber Schaden.
 #### Eule
 
 Winziges Tier, gesinnungslos
+
 RK 11 Initiative +1 (11)
 TP 1 (1W4−1)
-
 Bewegungsrate 1,5 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52740,30 +50191,26 @@ Int 2 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +5
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Vorbeifliegen:** Die Eule provoziert keine Gelegenheits-
-
 angriffe, wenn sie aus der Reichweite eines Gegners
-
 fliegt.
 
 ###### Aktionen
 
 **Krallen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 1 Hiebschaden.
 
 #### Falke
 
 Winziges Tier, gesinnungslos
+
 RK 13 Initiative +3 (13)
 TP 1 (1W4−1)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52780,15 +50227,14 @@ HG 0 (EP 10, ÜB +2)
 ###### Aktionen
 
 **Krallen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 1 Hiebschaden.
 
 #### Fledermaus
 
-| Winziges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 1 (1W4−1) | Initiative +2 (12) |
+Winziges Tier, gesinnungslos
 
+RK 12 Initiative +2 (12)
+TP 1 (1W4−1)
 Bewegungsrate 1,5 m, Fliegen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52798,24 +50244,20 @@ Stä 2 −4 −4 GeS 15 +2 +2 Kon 8 −1 −1
 Int 2 −4 −4 WeI 12 +1 +1 Cha 4 −3 −3
 
 Sinne Blindsicht 18 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Fledermausschwarm
 
 Großer Schwarm winziger Tiere, gesinnungslos
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 11 (2W10) |  |
-
+RK 12 Initiative +2 (12)
+TP 11 (2W10)
 Bewegungsrate 1,5 m, Fliegen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52825,31 +50267,25 @@ Stä 5 −3 −3 GeS 15 +2 +2 Kon 10 +0 +0
 Int 2 −4 −4 WeI 12 +1 +1 Cha 4 −3 −3
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Betäubt, Bezaubert, Festgesetzt, Gelähmt,
 Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Blindsicht 18 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann sich
 durch jede Öffnung bewegen, die groß genug für eine
 Fledermaus von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 ###### Aktionen
 
 **Bisse:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (2W4) Stichschaden oder 2 (1W4) Stichschaden,
-
 wenn der Schwarm blutig ist.
 
 #### Fliegende Schlange
@@ -52858,7 +50294,6 @@ Winzige Monstrosität, gesinnungslos
 
 RK 14 Initiative +2 (12)
 TP 5 (2W4)
-
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52868,30 +50303,26 @@ Stä 4 −3 −3 GeS 15 +2 +2 Kon 11 +0 +0
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
 
 Sinne Blindsicht 3 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 1/8 (EP 25, ÜB +2)
 
 ###### Merkmale
 
 **Vorbeifliegen:** Die Schlange provoziert keine
-
 Gelegenheitsangriffe, wenn sie aus der Reichweite
-
 eines Gegners fliegt.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden plus 5 (2W4) Giftschaden.
 
 #### Flusspferd
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 14 TP 82 (11W10+22) | Initiative −2 (8) |
+Großes Tier, gesinnungslos
 
+RK 14 Initiative −2 (8)
+TP 82 (11W10+22)
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52908,25 +50339,22 @@ HG 4 (EP 1.100; ÜB +2)
 ###### Merkmale
 
 **Atem anhalten:** Das Flusspferd kann zehn Minuten lang
-
 den Atem anhalten.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Das Flusspferd führt zwei Bissangriffe
-
 aus.
 
 **Biss:** Nahkampfangriffswurf: +7, Reichweite 1,5 m.
-
 Treffer: 16 (2W10+5) Stichschaden.
 
 #### Frosch
 
 Winziges Tier, gesinnungslos
+
 RK 11 Initiative +1 (11)
 TP 1 (1W4−1)
-
 Bewegungsrate 6 m, Schwimmen 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52937,7 +50365,6 @@ Int 1 −5 −5 WeI 8 −1 −1 Cha 3 −4 −4
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +1
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
@@ -52946,15 +50373,12 @@ HG 0 (EP 10, ÜB +2)
 **Amphibisch:** Der Frosch kann Luft und Wasser atmen.
 
 **Stehender Sprung:** Der Frosch kann mit oder ohne
-
 Anlauf bis zu drei Meter weit und bis zu 1,5 Meter
-
 hoch springen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Geier
@@ -52963,7 +50387,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 10 Initiative +0 (10)
 TP 5 (1W8+1)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -52980,7 +50403,6 @@ HG 0 (EP 10, ÜB +2)
 ###### Merkmale
 
 **Rudeltaktik:** Der Geier ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -52988,15 +50410,14 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Schnabel:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 2 (1W4) Stichschaden.
 
 #### Giftschlange
 
 Winziges Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 5 (2W4)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53004,26 +50425,21 @@ Bewegungsrate 9 m, Schwimmen 9 m
 
 Stä 2 −4 −4 GeS 15 +2 +2 Kon 11 +0 +0
 Int 1 −5 −5 WeI 10 +0 +0 Cha 3 −4 −4
-
 Sinne Blindsicht 3 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1/8 (EP 25, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Stichschaden plus 3 (1W6) Giftschaden.
 
 #### Giftschlangenschwarm
 
 Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
-| RK 14 | Initiative +4 (14) |
-| --- | --- |
-| TP 36 (8W8) |  |
-
+RK 14 Initiative +4 (14)
+TP 36 (8W8)
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53033,130 +50449,108 @@ Stä 8 −1 −1 GeS 18 +4 +4 Kon 11 +0 +0
 Int 1 −5 −5 WeI 10 +0 +0 Cha 3 −4 −4
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Betäubt, Bezaubert, Festgesetzt, Gelähmt,
 Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Blindsicht 3 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann sich
 durch jede Öffnung bewegen, die groß genug für eine
 Schlange von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 ###### Aktionen
 
 **Bisse:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 8 (1W8+4) Stichschaden – oder 6 (1W4+4)
 Stichschaden, wenn der Schwarm blutig ist – plus
-
 10 (3W6) Giftschaden.
 
 #### Hyäne
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 11 Initiative +1 (11) |  |  |
-| --- | --- | --- |
-| TP 5 (1W8+1) Bewegungsrate 15 m |  |  |
+RK 11 Initiative +1 (11)
+TP 5 (1W8+1)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 13 +1 +1 Kon 12 +1 +1
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Die Hyäne ist beim Angriffswurf gegen
-
 eine Kreatur im Vorteil, wenn sich mindestens ein
 Verbündeter der Hyäne, der nicht kampfunfähig ist,
 im Abstand von bis zu 1,5 Metern von der Kreatur
-
 befindet.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 3 (1W6) Stichschaden.
 
 #### Insektenschwarm
 
 Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 19 (3W8+6) |  |
-
+RK 11 Initiative +1 (11)
+TP 19 (3W8+6)
 Bewegungsrate 6 m, Fliegen oder Klettern 6 m (nach
+Wahl des SL)
 
-| Wahl des SL) |  |  |
-| --- | --- | --- |
 | MOD RW | MOD RW | MOD RW |
-
-S 3 −4 −4 G 13 +1 +1 K 14 +2 +2
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 3 −4 −4 GeS 13 +1 +1 Kon 14 +2 +2
 Int 1 −5 −5 WeI 7 −2 −2 Cha 1 −5 −5
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Betäubt, Bezaubert, Festgesetzt, Gelähmt,
 Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Blindsicht 9 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 1/2 (EP 100, ÜB +2)
 
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann
 sich durch jede Öffnung bewegen, die groß genug für
 ein Insekt von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 **Spinnenklettern:** Wenn der Schwarm über eine Kletter-
-
 bewegungsrate verfügt, kann er ohne Attributswürfe
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Bisse:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 6 (2W4+1) Giftschaden oder 3 (1W4+1)
 Giftschaden, wenn der Schwarm blutig ist.
 
 #### Jagdhai
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 45 (6W10+12) | Initiative +2 (12) |
+Großes Tier, gesinnungslos
 
+RK 12 Initiative +2 (12)
+TP 45 (6W10+12)
 Bewegungsrate 1,5 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53166,9 +50560,7 @@ Stä 18 +4 +4 GeS 14 +2 +2 Kon 15 +2 +2
 Int 1 −5 −5 WeI 10 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Blindsicht 18 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
@@ -53179,41 +50571,38 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +6 (im Vorteil, wenn
-
 die Trefferpunkte des Ziels nicht vollständig sind),
 Reichweite 1,5 m. Treffer: 14 (3W6+4) Stichschaden.
 
 #### Kamel
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 10 TP 17 (2W10+6) Bewegungsrate 15 m | Initiative –1 (9) |  |
+Großes Tier, gesinnungslos
+
+RK 10 Initiative –1 (9)
+TP 17 (2W10+6)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 15 +2 +2 G 8 −1 −1 K 17 +3 +5
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 15 +2 +2 GeS 8 −1 −1 Kon 17 +3 +5
 Int 2 −4 −4 WeI 11 +0 +0 Cha 5 −3 −3
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1/8 (EP 25, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Wuchtschaden.
 
 #### Katze
 
 Winziges Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 2 (1W4)
-
 Bewegungsrate 12 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53224,44 +50613,35 @@ Int 3 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Springer:** Die Sprungdistanz der Katze wird anhand
-
 ihrer Geschicklichkeit statt anhand ihrer Stärke bestimmt.
 
 ###### Aktionen
 
 **Kratzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 1 Hiebschaden.
 
 #### Krabbe
 
-| Winziges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 11 TP 3 (1W4+1) | Initiative +0 (10) |
+Winziges Tier, gesinnungslos
 
+RK 11 Initiative +0 (10)
+TP 3 (1W4+1)
 Bewegungsrate 6 m, Schwimmen 6 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 6 −2 −2 G 11 +0 +0 K 12 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 6 −2 −2 GeS 11 +0 +0 Kon 12 +1 +1
 Int 1 −5 −5 WeI 8 −1 −1 Cha 2 −4 −4
 
 Fertigkeiten Heimlichkeit +2
-
 Sinne Blindsicht 9 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
@@ -53272,15 +50652,14 @@ HG 0 (EP 10, ÜB +2)
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 1 Wuchtschaden.
 
 #### Krokodil
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 13 (2W10+2) | Initiative +0 (10) |
+Großes Tier, gesinnungslos
 
+RK 12 Initiative +0 (10)
+TP 13 (2W10+2)
 Bewegungsrate 6 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53297,102 +50676,93 @@ HG 1/2 (EP 100, ÜB +2)
 ###### Merkmale
 
 **Atem anhalten:** Das Krokodil kann eine Stunde lang
-
 den Atem anhalten.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 gepackt (Flucht-SG 12). Das gepackte Ziel ist außerdem
-
 festgesetzt.
 
 #### Löwe
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 12 Initiative +2 (12) TP 22 (4W10) Bewegungsrate 15 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 12 Initiative +2 (12)
+TP 22 (4W10)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 15 +2 +2 Kon 11 +0 +0
 Int 3 −4 −4 WeI 12 +1 +1 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Löwe ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
 
 **Sprung aus dem Lauf:** Nach drei Metern Anlauf kann
-
 der Löwe bis zu 7,5 Meter weit springen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Löwe führt zwei Zerfetzen-
-
 Angriffe aus. Er kann einen Angriff durch einen Einsatz
-
 von Brüllen ersetzen.
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Hiebschaden.
 
 **Brüllen:** Weisheitsrettungswurf: SG 11; eine Kreatur im
-
 Abstand von bis zu 4,5 Metern. Misserfolg: Das Ziel
 ist bis zum Beginn des nächsten Zugs des Löwen
-
 verängstigt.
 
 #### Mammut
 
-| Riesiges Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 13 TP 126 (11W12+55) Bewegungsrate 15 m | Initiative +2 (12) |  |
+Riesiges Tier, gesinnungslos
+
+RK 13 Initiative +2 (12)
+TP 126 (11W12+55)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 24 +7 +10 GeS 9 −1 −1 Kon 21 +5 +8
-I 3 −4 −4 W 11 +0 +0 C 6 −2 −2
+Int 3 −4 −4 WeI 11 +0 +0 Cha 6 −2 −2
 
-| nt eI ha |
-| --- |
-| Sinne Passive Wahrnehmung 10 |
-| Sprachen − |
-| HG 6 (EP 2.300; ÜB +3) |
+Sinne Passive Wahrnehmung 10
+Sprachen −
+HG 6 (EP 2.300; ÜB +3)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Das Mammut führt zwei
-
 Zerfleischen-Angriffe aus.
 
 **Zerfleischen:** Nahkampfangriffswurf: +10,
-
 Reichweite 3 m. Treffer: 18 (2W10+7) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens riesiger
 Größe ist und das Mammut sich unmittelbar vor dem
 Treffer mindestens sechs Meter weit in gerader Linie
 auf das Ziel zubewegt hat, wird das Ziel umgestoßen
-
 und hat den Zustand Liegend.
 
 ###### Bonusaktionen
 
 **Zertrampeln:** Geschicklichkeitsrettungswurf: SG 18;
-
 eine Kreatur im Abstand von bis zu 1,5 Metern, die
 den Zustand Liegend hat. Misserfolg: 29 (4W10+7)
 Wuchtschaden. Erfolg: Halber Schaden.
@@ -53401,10 +50771,12 @@ Wuchtschaden. Erfolg: Halber Schaden.
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 10 Initiative +0 (10) |  |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 12 m |  |  |
+RK 10 Initiative +0 (10)
+TP 11 (2W8+2)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +4 GeS 10 +0 +0 Kon 13 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 5 −3 −3
@@ -53416,23 +50788,19 @@ HG 1/8 (EP 25, ÜB +2)
 ###### Merkmale
 
 **Lasttier:** Das Maultier gilt hinsichtlich seiner Traglast als
-
 eine Größe größer.
 
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Wuchtschaden.
 
 #### Menschenaffe
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 19 (3W8+6) |  |
-
+RK 12 Initiative +2 (12)
+TP 19 (3W8+6)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53442,7 +50810,6 @@ Stä 16 +3 +3 GeS 14 +2 +2 Kon 14 +2 +2
 Int 6 −2 −2 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Athletik +5, Wahrnehmung +3
-
 Sinne Passive Wahrnehmung 13
 Sprachen −
 HG 1/2 (EP 100, ÜB +2)
@@ -53450,29 +50817,26 @@ HG 1/2 (EP 100, ÜB +2)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Menschenaffe führt zwei
-
 Faustangriffe aus.
 
 **Faust:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Wuchtschaden.
 
 **Felsblock (Aufladung 6):** Fernkampfangriffswurf: +5,
-
 Reichweite 7,5/15 m. Treffer: 10 (2W6+3) Wuchtschaden.
 
 #### Nashorn
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 13 Initiative –1 (9) TP 45 (6W10+12) Bewegungsrate 12 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 13 Initiative –1 (9)
+TP 45 (6W10+12)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
-
-S 21 +5 +5 G 8 −1 −1 K 15 +2 +2
-
-| tä | eS | on |
 | --- | --- | --- |
 
+Stä 21 +5 +5 GeS 8 −1 −1 Kon 15 +2 +2
 Int 2 −4 −4 WeI 12 +1 +1 Cha 6 −2 −2
 
 Sinne Passive Wahrnehmung 11
@@ -53482,22 +50846,20 @@ HG 2 (EP 450; ÜB +2)
 ###### Aktionen
 
 **Zerfleischen:** Nahkampfangriffswurf: +7,
-
 Reichweite 1,5 m. Treffer: 14 (2W8+5) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens großer
 Größe ist und das Nashorn sich unmittelbar vor dem
 Treffer mindestens sechs Meter weit in gerader Linie
 auf das Ziel zubewegt hat, erleidet das Ziel zusätzlich
 9 (2W8) Stichschaden, wird umgestoßen und hat den
-
 Zustand Liegend.
 
 #### Oktopus
 
 Kleines Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 3 (1W6)
-
 Bewegungsrate 1,5 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53508,31 +50870,26 @@ Int 3 −4 −4 WeI 10 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +2
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Kompression:** Der Oktopus kann sich durch enge
-
 Bereiche von nur 2,5 Zentimetern Durchmesser
 bewegen, ohne zusätzliche Bewegung aufzuwenden.
 
 **Wasser atmen:** Der Oktopus kann nur unter Wasser
-
 atmen.
 
 ###### Aktionen
 
 **Tentakel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 1 Wuchtschaden.
 
 ###### Reaktionen
 
 **Tintenwolke (1-mal täglich):** Auslöser: Eine Kreatur
-
 beendet ihren Zug unter Wasser im Abstand von bis zu
 1,5 Metern vom Oktopus. Antwort: Der Oktopus stößt
 Tinte in einem Würfel von 1,5 Metern Kantenlänge um
@@ -53548,7 +50905,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 13 Initiative +3 (13)
 TP 13 (3W8)
-
 Bewegungsrate 15 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53559,28 +50915,25 @@ Int 3 −4 −4 WeI 14 +2 +2 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +4
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Hiebschaden.
 
 ###### Bonusaktionen
 
 **Behändes Entkommen:** Der Panther führt die Rückzug-
-
 oder die Verstecken-Aktion aus.
 
 #### Pavian
 
 Kleines Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 3 (1W6)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53596,25 +50949,22 @@ HG 0 (EP 10, ÜB +2)
 ###### Merkmale
 
 **Rudeltaktik:** Der Pavian ist beim Angriffswurf gegen
-
 eine Kreatur im Vorteil, wenn sich mindestens einer
 seiner Verbündeten, der nicht kampfunfähig ist,
 im Abstand von bis zu 1,5 Metern von der Kreatur
-
 befindet.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +1, Reichweite 1,5 m.
-
 Treffer: 1 (1W4−1) Stichschaden.
 
 #### Piranha
 
 Winziges Tier, gesinnungslos
+
 RK 13 Initiative +3 (13)
 TP 1 (1W4−1)
-
 Bewegungsrate 1,5 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53624,20 +50974,17 @@ Stä 2 −4 −4 GeS 16 +3 +3 Kon 9 −1 −1
 Int 1 −5 −5 WeI 7 −2 −2 Cha 2 −4 −4
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Wasser atmen:** Der Piranha kann nur unter Wasser
-
 atmen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5 (im Vorteil, wenn
-
 die Trefferpunkte des Ziels nicht vollständig sind),
 Reichweite 1,5 m. Treffer: 1 Stichschaden.
 
@@ -53645,47 +50992,37 @@ Reichweite 1,5 m. Treffer: 1 Stichschaden.
 
 Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
-| RK 13 | Initiative +3 (13) |
-| --- | --- |
-| TP 28 (8W8−8) |  |
-
+RK 13 Initiative +3 (13)
+TP 28 (8W8−8)
 Bewegungsrate 1,5 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
 Stä 13 +1 +1 GeS 16 +3 +3 Kon 9 −1 −1
-I 1 −5 −5 W 7 −2 −2 C 2 −4 −4
-
-| nt | eI | ha |
-| --- | --- | --- |
-
+Int 1 −5 −5 WeI 7 −2 −2 Cha 2 −4 −4
+Resistenzen Hieb, Stich, Wucht
 Immunitäten Betäubt, Bezaubert, Festgesetzt, Gelähmt,
 Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann sich
 durch jede Öffnung bewegen, die groß genug für einen
 Piranha von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 **Wasser atmen:** Der Schwarm kann nur unter Wasser
-
 atmen.
 
 ###### Aktionen
 
 **Bisse:** Nahkampfangriffswurf: +5 (im Vorteil, wenn
-
 die Trefferpunkte des Ziels nicht vollständig sind),
 Reichweite 1,5 m. Treffer: 8 (2W4+3) Stichschaden oder
 5 (1W4+3) Stichschaden, wenn der Schwarm blutig ist.
@@ -53694,24 +51031,17 @@ Reichweite 1,5 m. Treffer: 8 (2W4+3) Stichschaden oder
 
 Großes Tier (Dinosaurier), gesinnungslos
 
-| RK 13 | Initiative +2 (12) |
-| --- | --- |
-| TP 68 (8W10+24) |  |
-
+RK 13 Initiative +2 (12)
+TP 68 (8W10+24)
 Bewegungsrate 6 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 18 +4 +4 G 15 +2 +2 K 16 +3 +3
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 18 +4 +4 GeS 15 +2 +2 Kon 16 +3 +3
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
-
 Sinne Passive Wahrnehmung 13
 Sprachen −
 HG 2 (EP 450; ÜB +2)
@@ -53719,23 +51049,23 @@ HG 2 (EP 450; ÜB +2)
 ###### Merkmale
 
 **Atem anhalten:** Der Plesiosaurus kann eine Stunde lang
-
 den Atem anhalten.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Stichschaden.
 
 #### Pony
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 10 Initiative +0 (10) |  |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 12 m |  |  |
+RK 10 Initiative +0 (10)
+TP 11 (2W8+2)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 15 +2 +4 GeS 10 +0 +0 Kon 13 +1 +1
 Int 2 −4 −4 WeI 11 +0 +0 Cha 7 −2 −2
@@ -53747,27 +51077,20 @@ HG 1/8 (EP 25, ÜB +2)
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Wuchtschaden.
 
 #### Pteranodon
 
 Mittelgroßes Tier (Dinosaurier), gesinnungslos
 
-| RK 13 | Initiative +2 (12) |
-| --- | --- |
-| TP 13 (3W8) |  |
-
+RK 13 Initiative +2 (12)
+TP 13 (3W8)
 Bewegungsrate 3 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 12 +1 +1 G 15 +2 +2 K 10 +0 +0
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 12 +1 +1 GeS 15 +2 +2 Kon 10 +0 +0
 Int 2 −4 −4 WeI 9 −1 −1 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +1
@@ -53778,23 +51101,20 @@ HG 1/4 (EP 50; ÜB +2)
 ###### Merkmale
 
 **Vorbeifliegen:** Der Pteranodon provoziert keine
-
 Gelegenheitsangriffe, wenn er aus der Reichweite
-
 eines Gegners fliegt.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Stichschaden.
 
 #### Rabe
 
 Winziges Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 2 (1W4)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53811,7 +51131,6 @@ HG 0 (EP 10, ÜB +2)
 ###### Merkmale
 
 **Stimmen nachahmen:** Der Rabe kann einfache
-
 Geräusche imitieren, die er gehört hat, beispielsweise
 Geflüster oder Tierlaute. Wer die Geräusche hört,
 kann sie mit einem erfolgreichen SG-10-Weisheitswurf
@@ -53820,17 +51139,14 @@ kann sie mit einem erfolgreichen SG-10-Weisheitswurf
 ###### Aktionen
 
 **Schnabel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Rabenschwarm
 
 Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 11 (2W8+2) |  |
-
+RK 12 Initiative +2 (12)
+TP 11 (2W8+2)
 Bewegungsrate 3 m, Fliegen 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53841,10 +51157,8 @@ Int 5 −3 −3 WeI 12 +1 +1 Cha 6 −2 −2
 
 Fertigkeiten Wahrnehmung +5
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Betäubt, Bezaubert, Festgesetzt, Gelähmt,
 Gepackt, Liegend, Verängstigt, Versteinert
-
 Sinne Passive Wahrnehmung 15
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
@@ -53852,35 +51166,30 @@ HG 1/4 (EP 50, ÜB +2)
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann sich
 durch jede Öffnung bewegen, die groß genug für einen
 Raben von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 ###### Aktionen
 
 **Schnäbel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden oder 2 (1W4)
 Stichschaden, wenn der Schwarm blutig ist.
 
 **Kakofonie (Aufladung 6):** Weisheitsrettungswurf: SG 10;
-
 eine Kreatur im Bereich des Schwarms. Misserfolg:
 Das Ziel ist bis zum Beginn des nächsten Zugs des
 Schwarms taub. Das taube Ziel ist bei Angriffs- und
-
 Attributswürfen im Nachteil.
 
 #### Ratte
 
 Winziges Tier, gesinnungslos
+
 RK 10 Initiative +0 (10)
 TP 1 (1W4−1)
-
 Bewegungsrate 6 m, Klettern 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53890,32 +51199,26 @@ Stä 2 −4 −4 GeS 11 +0 +0 Kon 9 −1 −1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Flink:** Die Ratte provoziert keine Gelegenheitsangriffe,
-
 wenn sie die Reichweite eines Gegners verlässt.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Rattenschwarm
 
 Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
-| RK 10 | Initiative +0 (10) |
-| --- | --- |
-| TP 14 (4W8−4) |  |
-
+RK 10 Initiative +0 (10)
+TP 14 (4W8−4)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -53925,29 +51228,24 @@ Stä 9 −1 −1 GeS 11 +0 +2 Kon 9 −1 −1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 3 −4 −4
 
 Resistenzen Hieb, Stich, Wucht
-
 Immunitäten Betäubt, Bezaubert, Festgesetzt, Gelähmt,
 Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Merkmale
 
 **Schwarm:** Der Schwarm kann den Bereich einer
-
 anderen Kreatur besetzen und umgekehrt. Er kann
 sich durch jede Öffnung bewegen, die groß genug für
 eine Ratte von winziger Größe ist. Der Schwarm kann
 weder Trefferpunkte zurückerhalten noch temporäre
-
 Trefferpunkte erhalten.
 
 ###### Aktionen
 
 **Bisse:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 5 (2W4) Stichschaden oder 2 (1W4)
 Stichschaden, wenn der Schwarm blutig ist.
 
@@ -53955,39 +51253,41 @@ Stichschaden, wenn der Schwarm blutig ist.
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 13 Initiative +3 (13) |  |  |
-| --- | --- | --- |
-| TP 4 (1W8) Bewegungsrate 15 m |  |  |
+RK 13 Initiative +3 (13)
+TP 4 (1W8)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 11 +0 +0 GeS 16 +3 +3 Kon 11 +0 +0
 Int 2 −4 −4 WeI 14 +2 +2 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +4
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Flink:** Das Reh provoziert keine Gelegenheitsangriffe,
-
 wenn es die Reichweite eines Gegners verlässt.
 
 ###### Aktionen
 
 **Rammen:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 2 (1W4) Wuchtschaden.
 
 #### Reitpferd
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 11 Initiative +1 (11) TP 13 (2W10+2) Bewegungsrate 18 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 11 Initiative +1 (11)
+TP 13 (2W10+2)
+Bewegungsrate 18 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 13 +1 +1 Kon 12 +1 +1
 Int 2 −4 −4 WeI 11 +0 +0 Cha 7 −2 −2
@@ -53999,17 +51299,14 @@ HG 1/4 (EP 50, ÜB +2)
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Wuchtschaden.
 
 #### Riesenadler
 
 Großes celestisches Wesen, neutral gut
 
-| RK 13 | Initiative +3 (13) |
-| --- | --- |
-| TP 26 (4W10+4) |  |
-
+RK 13 Initiative +3 (13)
+TP 26 (4W10+4)
 Bewegungsrate 3 m, Fliegen 24 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54019,34 +51316,27 @@ Stä 16 +3 +3 GeS 17 +3 +3 Kon 13 +1 +1
 Int 8 −1 −1 WeI 14 +2 +2 Cha 10 +0 +0
 
 Fertigkeiten Wahrnehmung +6
-
 Resistenzen Gleißend, Nekrotisch
-
 Sinne Passive Wahrnehmung 16
-
 Sprachen Celestisch; versteht Gemeinsprache und
 Urtümlich (Aural), kann sie jedoch nicht sprechen
-
 HG 1 (EP 200, ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Adler führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Hiebschaden plus 3 (1W6)
-
 gleißender Schaden.
 
 #### Riesenaffe
 
-| Riesiges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 168 (16W12+64) | Initiative +5 (15) |
+Riesiges Tier, gesinnungslos
 
+RK 12 Initiative +5 (15)
+TP 168 (16W12+64)
 Bewegungsrate 12 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54056,7 +51346,6 @@ Stä 23 +6 +6 GeS 14 +2 +2 Kon 18 +4 +4
 Int 5 −3 −3 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Athletik +9, Überlebenskunst +4,
-
 Wahrnehmung +4
 Sinne Passive Wahrnehmung 14
 Sprachen −
@@ -54065,15 +51354,12 @@ HG 7 (EP 2.900; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Riesenaffe führt zwei
-
 Faustangriffe aus.
 
 **Faust:** Nahkampfangriffswurf: +9, Reichweite 3 m.
-
 Treffer: 22 (3W10+6) Wuchtschaden.
 
 **Felsbrockenwurf (Aufladung 6):** Der Riesenaffe
-
 schleudert einen Felsbrocken auf einen Punkt im
 Abstand von bis zu 27 Metern, den er sehen kann.
 Geschicklichkeitsrettungswurf: SG 17; jede Kreatur
@@ -54086,41 +51372,43 @@ Liegend. Erfolg: Nur halber Schaden.
 ###### Bonusaktionen
 
 **Sprung:** Der Riesenaffe springt bis zu neun Meter weit
-
 und verbraucht dabei nur drei Meter Bewegung.
 
 #### Riesendachs
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 13 | Initiative +0 (10) |  |
-| --- | --- | --- |
-| TP 15 (2W8+6) Bewegungsrate 9 m, Graben 3 m |  |  |
+RK 13 Initiative +0 (10)
+TP 15 (2W8+6)
+Bewegungsrate 9 m, Graben 3 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 13 +1 +1 GeS 10 +0 +0 Kon 17 +3 +3
 Int 2 −4 −4 WeI 12 +1 +1 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +3
 Resistenzen Gift
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 6 (2W4+1) Stichschaden.
 
 #### Rieseneber
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 13 TP 42 (5W10+15) Bewegungsrate 12 m | Initiative +0 (10) |  |
+Großes Tier, gesinnungslos
+
+RK 13 Initiative +0 (10)
+TP 42 (5W10+15)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +5 GeS 10 +0 +0 Kon 16 +3 +3
 Int 2 −4 −4 WeI 7 −2 −2 Cha 5 −3 −3
@@ -54132,28 +51420,25 @@ HG 2 (EP 450; ÜB +2)
 ###### Merkmale
 
 **Blutdurst:** Der Eber ist bei Nahkampfangriffswürfen
-
 im Vorteil, wenn er blutig ist.
 
 ###### Aktionen
 
 **Zerfleischen:** Nahkampfangriffswurf: +5,
-
 Reichweite 1,5 m. Treffer: 10 (2W6+4) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens großer
 Größe ist und der Eber sich unmittelbar vor dem Treffer
 mindestens sechs Meter weit in gerader Linie auf das
 Ziel zubewegt hat, erleidet das Ziel zusätzlich 7 (2W6)
 Stichschaden, wird umgestoßen und hat den Zustand
-
 Liegend.
 
 #### Rieseneidechse
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 19 (3W10+3) | Initiative +1 (11) |
+Großes Tier, gesinnungslos
 
+RK 12 Initiative +1 (11)
+TP 19 (3W10+3)
 Bewegungsrate 12 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54163,48 +51448,44 @@ Stä 15 +2 +2 GeS 12 +1 +3 Kon 13 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 5 −3 −3
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Merkmale
 
 **Spinnenklettern:** Die Eidechse kann ohne
-
 Attributswürfe schwierige Oberflächen erklimmen und
 sich an Decken entlang bewegen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Stichschaden.
 
 #### Riesenelch
 
 Riesiges celestisches Wesen, neutral gut
 
-| RK 14 | Initiative +6 (16) |  |
-| --- | --- | --- |
-| TP 42 (5W12+10) Bewegungsrate 18 m |  |  |
+RK 14 Initiative +6 (16)
+TP 42 (5W12+10)
+Bewegungsrate 18 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 19 +4 +6 GeS 18 +4 +6 Kon 14 +2 +2
 Int 7 −2 −2 WeI 14 +2 +2 Cha 10 +0 +0
 
 Fertigkeiten Wahrnehmung +4
-
 Resistenzen Gleißend, Nekrotisch
 Sinne Dunkelsicht 27 m; Passive Wahrnehmung 14
 Sprachen Celestisch; versteht Elfisch, Gemeinsprache und
 Sylvanisch, kann sie jedoch nicht sprechen
-
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Rammen:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Wuchtschaden plus 5 (2W4)
 gleißender Schaden. Wenn das Ziel eine Kreatur
 von höchstens riesiger Größe ist und der Elch sich
@@ -54217,10 +51498,8 @@ wird umgestoßen und hat den Zustand Liegend.
 
 Großes celestisches Wesen, neutral
 
-| RK 12 | Initiative +2 (12) |
-| --- | --- |
-| TP 19 (3W10+3) |  |
-
+RK 12 Initiative +2 (12)
+TP 19 (3W10+3)
 Bewegungsrate 1,5 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54234,40 +51513,34 @@ Resistenzen Gleißend, Nekrotisch
 Sinne Dunkelsicht 36 m; Passive Wahrnehmung 16
 Sprachen Celestisch; versteht Elfisch, Gemeinsprache und
 Sylvanisch, kann sie jedoch nicht sprechen
-
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Merkmale
 
 **Vorbeifliegen:** Die Eule provoziert keine Gelegenheits-
-
 angriffe, wenn sie aus der Reichweite eines Gegners
-
 fliegt.
 
 ###### Aktionen
 
 **Krallen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (1W10+2) Hiebschaden.
 
 **Zauberwirken:** Die Eule wirkt einen der folgenden
-
 Zauber mit Weisheit als Attribut zum Zauberwirken,
 ohne Zauberkomponenten zu benötigen:
 
 **Beliebig oft:** Gutes und Böses entdecken, Magie
-
 entdecken
 
 **Je 1-mal täglich:** Hellsehen
 
 #### Riesenfeuerkäfer
 
-| Kleines Tier, gesinnungslos |  |
-| --- | --- |
-| RK 13 TP 4 (1W6+1) | Initiative +0 (10) |
+Kleines Tier, gesinnungslos
 
+RK 13 Initiative +0 (10)
+TP 4 (1W6+1)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54277,31 +51550,27 @@ Stä 8 −1 −1 GeS 10 +0 +0 Kon 12 +1 +1
 Int 1 −5 −5 WeI 7 −2 −2 Cha 3 −4 −4
 
 Resistenzen Feuer
-
 Sinne Blindsicht 9 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Beleuchtung:** Der Käfer spendet in einem Radius
-
 von drei Metern helles Licht und in einem Radius
 von weiteren drei Metern dämmriges Licht.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +1, Reichweite 1,5 m.
-
 Treffer: 1 Feuerschaden.
 
 #### Riesenfledermaus
 
 Großes Tier, gesinnungslos
+
 RK 13 Initiative +3 (13)
 TP 22 (4W10)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54311,24 +51580,20 @@ Stä 15 +2 +2 GeS 16 +3 +3 Kon 11 +0 +0
 Int 2 −4 −4 WeI 12 +1 +1 Cha 6 −2 −2
 
 Sinne Blindsicht 36 m; Passive Wahrnehmung 11
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Stichschaden.
 
 #### Riesenfrosch
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 18 (4W8) |  |
-
+RK 11 Initiative +1 (11)
+TP 18 (4W8)
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54339,7 +51604,6 @@ Int 2 −4 −4 WeI 10 +0 +0 Cha 3 −4 −4
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
@@ -54348,22 +51612,17 @@ HG 1/4 (EP 50, ÜB +2)
 **Amphibisch:** Der Frosch kann Luft und Wasser atmen.
 
 **Stehender Sprung:** Der Frosch kann mit oder ohne
-
 Anlauf bis zu sechs Meter weit und bis zu drei Meter
-
 hoch springen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird
-
 es gepackt (Flucht-SG 11).
 
 **Verschlucken:** Der Frosch verschluckt ein Ziel
-
 von höchstens kleiner Größe, das er gepackt hält.
 Das verschluckte Ziel ist nicht mehr gepackt, jedoch
 blind und festgesetzt. Es hat vollständige Deckung
@@ -54373,7 +51632,6 @@ kann er keine Bissangriffe ausführen. Wenn der Frosch
 stirbt, ist die verschluckte Kreatur nicht mehr festgesetzt
 und kann aus dem Kadaver entkommen. Sie verbraucht
 dabei 1,5 Meter Bewegung und hat danach den
-
 Zustand Liegend.
 
 Am Ende des nächsten Zugs des Froschs erleidet
@@ -54385,10 +51643,8 @@ Danach hat es den Zustand Liegend.
 
 Große Monstrosität, neutral böse
 
-| RK 10 | Initiative +0 (10) |
-| --- | --- |
-| TP 25 (3W10+9) |  |
-
+RK 10 Initiative +0 (10)
+TP 25 (3W10+9)
 Bewegungsrate 3 m, Fliegen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54399,17 +51655,14 @@ Int 6 −2 −2 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +3
 Resistenzen Nekrotisch
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
 Sprachen Versteht Gemeinsprache, kann jedoch nicht
-
 sprechen
 HG 1 (EP 200, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Geier ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -54417,7 +51670,6 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Stechen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 9 (2W6+2) Stichschaden, und das Ziel ist bis
 zum Ende seines nächsten Zugs vergiftet.
 
@@ -54427,7 +51679,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 14 Initiative +4 (14)
 TP 11 (2W8+2)
-
 Bewegungsrate 12 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54437,26 +51688,22 @@ Stä 10 +0 +0 GeS 18 +4 +4 Kon 13 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 3 −4 −4
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Blindsicht 3 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 6 (1W4+4) Stichschaden plus 4 (1W8)
-
 Giftschaden.
 
 #### Riesenhai
 
-| Riesiges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 13 TP 92 (8W12+40) | Initiative +3 (13) |
+Riesiges Tier, gesinnungslos
 
+RK 13 Initiative +3 (13)
+TP 92 (8W12+40)
 Bewegungsrate 1,5 m, Schwimmen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54464,11 +51711,8 @@ Bewegungsrate 1,5 m, Schwimmen 18 m
 
 Stä 23 +6 +6 GeS 11 +0 +0 Kon 21 +5 +5
 Int 1 −5 −5 WeI 10 +0 +0 Cha 5 −3 −3
-
 Fertigkeiten Wahrnehmung +3
-
 Sinne Blindsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 5 (EP 1.800; ÜB +3)
 
@@ -54481,37 +51725,36 @@ HG 5 (EP 1.800; ÜB +3)
 **Mehrfachangriff:** Der Hai führt zwei Bissangriffe aus.
 
 **Biss:** Nahkampfangriffswurf: +9 (im Vorteil, wenn
-
 die Trefferpunkte des Ziels nicht vollständig sind),
 Reichweite 1,5 m. Treffer: 22 (3W10+6) Stichschaden.
 
 #### Riesenhyäne
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 12 TP 45 (6W10+12) Bewegungsrate 15 m | Initiative +2 (12) |  |
+Großes Tier, gesinnungslos
+
+RK 12 Initiative +2 (12)
+TP 45 (6W10+12)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 14 +2 +2 Kon 14 +2 +2
 Int 2 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+4) Stichschaden.
 
 ###### Bonusaktionen
 
 **Wüten (1-mal täglich):** Unmittelbar nachdem die
-
 Hyäne einer bereits blutigen Kreatur Schaden zugefügt
 hat, legt sie bis zur Hälfte ihrer Bewegungsrate zurück
 und führt einen Bissangriff aus.
@@ -54520,10 +51763,8 @@ und führt einen Bissangriff aus.
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 15 | Initiative +1 (11) |
-| --- | --- |
-| TP 13 (3W8) |  |
-
+RK 15 Initiative +1 (11)
+TP 13 (3W8)
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54533,9 +51774,7 @@ Stä 13 +1 +1 GeS 13 +1 +1 Kon 11 +0 +0
 Int 1 −5 −5 WeI 9 −1 −1 Cha 3 −4 −4
 
 Fertigkeiten Heimlichkeit +3
-
 Sinne Blindsicht 9 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 1/8 (EP 25; ÜB +2)
 
@@ -54546,17 +51785,16 @@ HG 1/8 (EP 25; ÜB +2)
 ###### Aktionen
 
 **Klauen:** Nahkampfangriffswurf: +3, Reichweite 1,5 m.
-
 Treffer: 4 (1W6+1) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 von einer der beiden Klauen gepackt (Flucht-SG 11).
 
 #### Riesenkrokodil
 
-| Riesiges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 14 TP 85 (9W12+27) | Initiative –1 (9) |
+Riesiges Tier, gesinnungslos
 
+RK 14 Initiative –1 (9)
+TP 85 (9W12+27)
 Bewegungsrate 9 m, Schwimmen 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54573,17 +51811,14 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Merkmale
 
 **Atem anhalten:** Das Krokodil kann eine Stunde lang
-
 den Atem anhalten.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Das Krokodil führt einen Bissangriff
-
 und einen Schwanzangriff aus.
 
 **Biss:** Nahkampfangriffswurf: +8, Reichweite 1,5 m.
-
 Treffer: 21 (3W10+5) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es gepackt (Flucht-SG 15). Das gepackte Ziel ist
@@ -54591,7 +51826,6 @@ außerdem festgesetzt und kann nicht zum Ziel vom
 Schwanzangriff des Krokodils werden.
 
 **Schwanz:** Nahkampfangriffswurf: +8, Reichweite 3 m.
-
 Treffer: 18 (3W8+5) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
@@ -54599,9 +51833,9 @@ es umgestoßen und hat den Zustand Liegend.
 #### Riesenkröte
 
 Großes Tier, gesinnungslos
+
 RK 11 Initiative +1 (11)
 TP 39 (6W10+6)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54611,7 +51845,6 @@ Stä 15 +2 +2 GeS 13 +1 +1 Kon 13 +1 +1
 Int 2 −4 −4 WeI 10 +0 +0 Cha 3 −4 −4
 
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
@@ -54620,21 +51853,17 @@ HG 1 (EP 200, ÜB +2)
 **Amphibisch:** Die Kröte kann Luft und Wasser atmen.
 
 **Stehender Sprung:** Die Kröte kann mit oder ohne
-
 Anlauf bis zu sechs Meter weit und bis zu drei Meter
-
 hoch springen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden plus 5 (2W4) Giftschaden.
 Wenn das Ziel eine Kreatur von höchstens mittelgroßer
 Größe ist, wird es gepackt (Flucht-SG 12).
 
 **Verschlucken:** Die Kröte verschluckt ein Ziel von
-
 höchstens mittelgroßer Größe, das sie gepackt hält.
 Das verschluckte Ziel ist nicht mehr gepackt, jedoch
 blind und festgesetzt. Es hat vollständige Deckung
@@ -54646,15 +51875,14 @@ ausführen, solange sie ein Ziel verschluckt hat. Wenn
 die Kröte stirbt, ist die verschluckte Kreatur nicht mehr
 festgesetzt und kann aus dem Kadaver entkommen.
 Sie verbraucht dabei 1,5 Meter Bewegung und hat
-
 danach den Zustand Liegend.
 
 #### Riesenoktopus
 
 Großes Tier, gesinnungslos
+
 RK 11 Initiative +1 (11)
 TP 45 (7W10+7)
-
 Bewegungsrate 3 m, Schwimmen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54665,22 +51893,18 @@ Int 5 −3 −3 WeI 10 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +4
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Merkmale
 
 **Wasser atmen:** Der Oktopus kann nur unter Wasser
-
 atmen. Er kann außerhalb des Wassers eine Stunde lang
-
 den Atem anhalten.
 
 ###### Aktionen
 
 **Tentakel:** Nahkampfangriffswurf: +5, Reichweite 3 m.
-
 Treffer: 10 (2W6+3) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 von allen acht Tentakeln gepackt (Flucht-SG 13):
@@ -54689,7 +51913,6 @@ Das gepackte Ziel ist außerdem festgesetzt.
 ###### Reaktionen
 
 **Tintenwolke (1-mal täglich):** Auslöser: Der Oktopus
-
 befindet sich unter Wasser und erleidet Schaden.
 Antwort: Der Oktopus stößt Tinte in einem Würfel
 von drei Metern Kantenlänge um sich selbst aus
@@ -54702,9 +51925,9 @@ ein ähnlicher Effekt die Tinte verwirbelt.
 #### Riesenratte
 
 Kleines Tier, gesinnungslos
+
 RK 13 Initiative +3 (13)
 TP 7 (2W6)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54714,34 +51937,29 @@ Stä 7 −2 −2 GeS 16 +3 +5 Kon 11 +0 +0
 Int 2 −4 −4 WeI 10 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 1/8 (EP 25, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Die Ratte ist beim Angriffswurf gegen
-
 eine Kreatur im Vorteil, wenn sich mindestens ein
 Verbündeter der Ratte, der nicht kampfunfähig ist,
 im Abstand von bis zu 1,5 Metern von der Kreatur
-
 befindet.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Stichschaden.
 
 #### Riesenseepferdchen
 
 Großes Tier, gesinnungslos
+
 RK 14 Initiative +1 (11)
 TP 16 (3W10)
-
 Bewegungsrate 1,5 m, Schwimmen 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54757,13 +51975,11 @@ HG 1/2 (EP 100, ÜB +2)
 ###### Merkmale
 
 **Wasser atmen:** Das Seepferdchen kann nur unter
-
 Wasser atmen.
 
 ###### Aktionen
 
 **Rammen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 9 (2W6+2) Wuchtschaden oder 11 (2W8+2)
 Wuchtschaden, wenn das Seepferdchen sich unmittelbar
 vor dem Treffer mindestens sechs Meter weit in gerader
@@ -54772,92 +51988,78 @@ Linie auf das Ziel zubewegt hat.
 ###### Bonusaktionen
 
 **Blasenspurt:** Solange das Seepferdchen sich unter
-
 Wasser befindet, legt es bis zur Hälfte seiner Schwimm-
 bewegungsrate zurück, ohne Gelegenheitsangriffe zu
-
 provozieren.
 
 #### Riesenskorpion
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 15 TP 52 (7W10+14) Bewegungsrate 12 m | Initiative +1 (11) |  |
+Großes Tier, gesinnungslos
+
+RK 15 Initiative +1 (11)
+TP 52 (7W10+14)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 16 +3 +3 GeS 13 +1 +1 Kon 15 +2 +2
 Int 1 −5 −5 WeI 9 −1 −1 Cha 3 −4 −4
 
 Sinne Blindsicht 18 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 3 (EP 700; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Skorpion führt zwei Klauenangriffe
-
 und einen Stachelangriff aus.
 
 **Klauen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird es
 von einer der beiden Klauen gepackt (Flucht-SG 13).
 
 **Stachel:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Stichschaden plus 11 (2W10)
-
 Giftschaden.
 
 #### Riesenspinne
 
-| Großes Tier, gesinnungslos |  |
-| --- | --- |
-| RK 14 TP 26 (4W10+4) | Initiative +3 (13) |
+Großes Tier, gesinnungslos
 
+RK 14 Initiative +3 (13)
+TP 26 (4W10+4)
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
 | --- | --- | --- |
 
-S 14 +2 +2 G 16 +3 +3 K 12 +1 +1
-
-| tä | eS | on |
-| --- | --- | --- |
-
+Stä 14 +2 +2 GeS 16 +3 +3 Kon 12 +1 +1
 Int 2 −4 −4 WeI 11 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +4
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 14
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Merkmale
 
 **Netzwandler:** Die Spinne ignoriert Bewegungsein-
-
 schränkungen durch Netze und weiß genau, wo sich
 andere Kreaturen aufhalten, die in Kontakt mit
-
 demselben Netz sind.
 
 **Spinnenklettern:** Die Spinne kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 7 (1W8+3) Stichschaden plus 7 (2W6) Giftschaden.
 
 **Spinnennetz (Aufladung 5–6):** Geschicklichkeits-
-
 rettungs wurf: SG 13; eine Kreatur im Abstand von bis
 zu 18 Metern von der Spinne, die von der Spinne gesehen
 werden kann. Misserfolg: Das Ziel ist festgesetzt, bis das
@@ -54867,9 +52069,9 @@ gegen Gift- und psychischen Schaden immun).
 #### Riesentausendfüßler
 
 Kleines Tier, gesinnungslos
+
 RK 14 Initiative +2 (12)
 TP 9 (2W6+2)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54879,17 +52081,14 @@ Stä5 −3 −3 GeS 14 +2 +2 Kon 12 +1 +1
 Int 1 −5 −5 WeI 7 −2 −2 Cha 3 −4 −4
 
 Sinne Blindsicht 9 m; Passive Wahrnehmung 8
-
 Sprachen −
 HG 1/4 (EP 50; ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 4 (1W4+2) Stichschaden, und das Ziel ist bis
 zum Beginn des nächsten Zugs des Tausendfüßlers
-
 vergiftet.
 
 #### Riesenwespe
@@ -54898,7 +52097,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 13 Initiative +2 (12)
 TP 22 (5W8)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54914,17 +52112,13 @@ HG 1/2 (EP 100, ÜB +2)
 ###### Merkmale
 
 **Vorbeifliegen:** Die Wespe provoziert keine
-
 Gelegenheitsangriffe, wenn sie aus der Reichweite
-
 eines Gegners fliegt.
 
 ###### Aktionen
 
 **Stachel:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden plus 5 (2W4)
-
 Giftschaden.
 
 #### Riesenwiesel
@@ -54933,7 +52127,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 13 Initiative +3 (13)
 TP 9 (2W8)
-
 Bewegungsrate 12 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54943,18 +52136,14 @@ Stä 11 +0 +0 GeS 17 +3 +3 Kon 10 +0 +0
 Int 4 −3 −3 WeI 12 +1 +1 Cha 5 −3 −3
 
 Fertigkeiten Akrobatik +5, Heimlichkeit +5,
-
 Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1/8 (EP 25, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Stichschaden.
 
 #### Riesenwolfsspinne
@@ -54963,7 +52152,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 13 Initiative +3 (13)
 TP 11 (2W8+2)
-
 Bewegungsrate 12 m, Klettern 12 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -54974,7 +52162,6 @@ Int 3 −4 −4 WeI 12 +1 +1 Cha 4 −3 −3
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +3
 Sinne Blindsicht 3 m, Dunkelsicht 18 m; Passive
-
 Wahrnehmung 13
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
@@ -54982,25 +52169,21 @@ HG 1/4 (EP 50, ÜB +2)
 ###### Merkmale
 
 **Spinnenklettern:** Die Spinne kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 5 (1W4+3) Stichschaden plus 5 (2W4)
-
 Giftschaden.
 
 #### Riesenwürgeschlange
 
 Riesiges Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 60 (8W12+8)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55010,24 +52193,19 @@ Stä 19 +4 +4 GeS 14 +2 +2 Kon 12 +1 +1
 Int 1 −5 −5 WeI 10 +0 +0 Cha 3 −4 −4
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Blindsicht 3 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Die Schlange führt einen Bissangriff
-
 aus und setzt Umschlingen ein.
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 3 m.
-
 Treffer: 11 (2W6+4) Stichschaden.
 
 **Umschlingen:** Stärkerettungswurf: SG 14; eine Kreatur
-
 von höchstens großer Größe im Abstand von bis zu drei
 Metern von der Schlange, die von der Schlange gesehen
 werden kann. Misserfolg: 13 (2W8+4) Wuchtschaden,
@@ -55036,9 +52214,9 @@ und das Ziel wird gepackt (Flucht-SG 14).
 #### Riesenziege
 
 Großes Tier, gesinnungslos
+
 RK 11 Initiative +1 (11)
 TP 19 (3W10+3)
-
 Bewegungsrate 12 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55048,16 +52226,13 @@ Stä 17 +3 +5 GeS 13 +1 +1 Kon 12 +1 +1
 Int 3 −4 −4 WeI 12 +1 +1 Cha 6 −2 −2
 
 Fertigkeiten Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1/2 (EP 100, ÜB +2)
 
 ###### Aktionen
 
 **Rammen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 6 (1W6+3) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist und die Ziege
 sich unmittelbar vor dem Treffer mindestens sechs
@@ -55071,7 +52246,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 12 Initiative +2 (12)
 TP 22 (4W8+4)
-
 Bewegungsrate 1,5 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55081,16 +52255,13 @@ Stä 14 +2 +2 GeS 15 +2 +2 Kon 13 +1 +1
 Int 1 −5 −5 WeI 10 +0 +0 Cha 4 −3 −3
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Blindsicht 9 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 1/2 (EP 100, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Hai ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -55100,92 +52271,90 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 7 (2W4+2) Stichschaden.
 
 #### Säbelzahntiger
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 13 Initiative +3 (13) TP 52 (7W10+14) Bewegungsrate 12 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 13 Initiative +3 (13)
+TP 52 (7W10+14)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +6 GeS 17 +3 +5 Kon 15 +2 +2
 Int 3 −4 −4 WeI 12 +1 +1 Cha 8 −1 −1
-
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +5
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 2 (EP 450; ÜB +2)
 
 ###### Merkmale
 
 **Sprung aus dem Lauf:** Nach drei Metern Anlauf kann
-
 der Tiger bis zu 7,5 Meter weit springen.
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Tiger führt zwei Zerfetzen-
-
 Angriffe aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 11 (2W6+4) Hiebschaden.
 
 ###### Bonusaktionen
 
 **Behändes Entkommen:** Der Tiger führt die Rückzug- oder
-
 die Verstecken-Aktion aus.
 
 #### Schakal
 
-| Kleines Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 12 Initiative +2 (12) TP 3 (1W6) Bewegungsrate 12 m |  |  |
+Kleines Tier, gesinnungslos
+
+RK 12 Initiative +2 (12)
+TP 3 (1W6)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 8 −1 −1 GeS 15 +2 +2 Kon 11 +0 +0
 Int 3 −4 −4 WeI 12 +1 +1 Cha 6 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Sinne Dunkelsicht 27 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +1, Reichweite 1,5 m.
-
 Treffer: 1 (1W4−1) Stichschaden.
 
 #### Schreckenswolf
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 14 TP 22 (3W10+6) Bewegungsrate 15 m | Initiative +2 (12) |  |
+Großes Tier, gesinnungslos
+
+RK 14 Initiative +2 (12)
+TP 22 (3W10+6)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 15 +2 +2 Kon 15 +2 +2
-I 3 −4 −4 W 12 +1 +1 C 7 −2 −2
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 3 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Wolf ist beim Angriffswurf gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -55193,7 +52362,6 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 8 (1W10+3) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
@@ -55202,10 +52370,8 @@ es umgestoßen und hat den Zustand Liegend.
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 11 | Initiative +1 (11) |
-| --- | --- |
-| TP 19 (3W8+6) |  |
-
+RK 11 Initiative +1 (11)
+TP 19 (3W8+6)
 Bewegungsrate 9 m, Klettern 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55215,28 +52381,24 @@ Stä 15 +2 +2 GeS 12 +1 +1 Kon 14 +2 +2
 Int 2 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Wahrnehmung +5
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 1/2 (EP 100, ÜB +2)
 
 ###### Aktionen
 
 **Mehrfachangriff:** Der Bär führt zwei Zerfetzen-Angriffe
-
 aus.
 
 **Zerfetzen:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Hiebschaden.
 
 #### Schwertwal
 
-| Riesiges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 90 (12W12+12) | Initiative +2 (12) |
+Riesiges Tier, gesinnungslos
 
+RK 12 Initiative +2 (12)
+TP 90 (12W12+12)
 Bewegungsrate 1,5 m, Schwimmen 18 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55247,28 +52409,25 @@ Int 3 −4 −4 WeI 12 +1 +1 Cha 7 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
 Sinne Blindsicht 36 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 3 (EP 700; ÜB +2)
 
 ###### Merkmale
 
 **Atem anhalten:** Der Wal kann 30 Minuten lang den
-
 Atem anhalten.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 21 (5W6+4) Stichschaden.
 
 #### Seepferdchen
 
-| Winziges Tier, gesinnungslos |  |
-| --- | --- |
-| RK 12 TP 1 (1W4−1) | Initiative +1 (11) |
+Winziges Tier, gesinnungslos
 
+RK 12 Initiative +1 (11)
+TP 1 (1W4−1)
 Bewegungsrate 1,5 m, Schwimmen 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55276,9 +52435,7 @@ Bewegungsrate 1,5 m, Schwimmen 6 m
 
 Stä 1 −5 −5 GeS 12 +1 +1 Kon 8 −1 −1
 Int 1 −5 −5 WeI 10 +0 +0 Cha 2 −4 −4
-
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +2
-
 Sinne Passive Wahrnehmung 12
 Sprachen −
 HG 0 (EP 0; ÜB +2)
@@ -55286,48 +52443,44 @@ HG 0 (EP 0; ÜB +2)
 ###### Merkmale
 
 **Wasser atmen:** Das Seepferdchen kann nur unter
-
 Wasser atmen.
 
 ###### Aktionen
 
 **Blasenspurt:** Solange das Seepferdchen sich unter
-
 Wasser befindet, legt es bis zu seiner Schwimm-
 bewegungsrate zurück, ohne Gelegenheitsangriffe
-
 zu provozieren.
 
 #### Skorpion
 
-| Winziges Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 11 TP 1 (1W4−1) Bewegungsrate 3 m | Initiative +0 (10) |  |
+Winziges Tier, gesinnungslos
+
+RK 11 Initiative +0 (10)
+TP 1 (1W4−1)
+Bewegungsrate 3 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 2 −4 −4 GeS 11 +0 +0 Kon 8 −1 −1
-I 1 −5 −5 W 8 −1 −1 C 2 −4 −4
-
-| nt | eI | ha |
-| --- | --- | --- |
+Int 1 −5 −5 WeI 8 −1 −1 Cha 2 −4 −4
 
 Sinne Blindsicht 3 m; Passive Wahrnehmung 9
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Stachel:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden plus 3 (1W6) Giftschaden.
 
 #### Spinne
 
 Winziges Tier, gesinnungslos
+
 RK 12 Initiative +2 (12)
 TP 1 (1W4−1)
-
 Bewegungsrate 6 m, Klettern 6 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55337,37 +52490,36 @@ Stä 2 −4 −4 GeS 14 +2 +2 Kon 8 −1 −1
 Int 1 −5 −5 WeI 10 +0 +0 Cha 2 −4 −4
 
 Fertigkeiten Heimlichkeit +4
-
 Sinne Dunkelsicht 9 m; Passive Wahrnehmung 10
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Merkmale
 
 **Netzwandler:** Die Spinne ignoriert Bewegungsein-
-
 schränkungen durch Netze und weiß genau, wo sich
 andere Kreaturen aufhalten, die in Kontakt mit
-
 demselben Netz sind.
 
 **Spinnenklettern:** Die Spinne kann ohne Attributswürfe
-
 schwierige Oberflächen erklimmen und sich an Decken
-
 entlang bewegen.
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
+Treffer: 1 Stichschaden plus 2 (1W4) Giftschaden.
 
 #### Streitross
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 11 Initiative +1 (11) TP 19 (3W10+3) Bewegungsrate 18 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 11 Initiative +1 (11)
+TP 19 (3W10+3)
+Bewegungsrate 18 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 12 +1 +1 Kon 13 +1 +1
 Int 2 −4 −4 WeI 12 +1 +3 Cha 7 −2 −2
@@ -55379,7 +52531,6 @@ HG 1/2 (EP 100, ÜB +2)
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 9 (2W4+4) Wuchtschaden. Wenn das Ziel eine
 Kreatur von höchstens großer Größe ist und das Pferd
 sich unmittelbar vor dem Treffer mindestens sechs
@@ -55389,24 +52540,26 @@ wird umgestoßen und hat den Zustand Liegend.
 
 #### Tiger
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 13 Initiative +3 (13) TP 30 (4W10+8) Bewegungsrate 12 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 13 Initiative +3 (13)
+TP 30 (4W10+8)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 17 +3 +3 GeS 16 +3 +3 Kon 14 +2 +2
 Int 3 −4 −4 WeI 12 +1 +1 Cha 8 −1 −1
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +3
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 1 (EP 200, ÜB +2)
 
 ###### Aktionen
 
 **Zerfetzen:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 10 (2W6+3) Hiebschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
@@ -55414,17 +52567,18 @@ es umgestoßen und hat den Zustand Liegend.
 ###### Bonusaktionen
 
 **Behändes Entkommen:** Der Tiger führt die Rückzug-
-
 oder die Verstecken-Aktion aus.
 
 #### Triceratops
 
 Riesiges Tier (Dinosaurier), gesinnungslos
 
-| RK 14 | Initiative –1 (9) |  |
-| --- | --- | --- |
-| TP 114 (12W12+36) Bewegungsrate 15 m |  |  |
+RK 14 Initiative –1 (9)
+TP 114 (12W12+36)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 22 +6 +6 GeS 9 −1 −1 Kon 17 +3 +3
 Int 2 −4 −4 WeI 11 +0 +0 Cha 5 −3 −3
@@ -55436,28 +52590,27 @@ HG 5 (EP 1.800; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Triceratops führt zwei
-
 Zerfleischen-Angriffe aus.
 
 **Zerfleischen:** Nahkampfangriffswurf: +9,
-
 Reichweite 1,5 m. Treffer: 19 (2W12+6) Stichschaden.
 Wenn das Ziel eine Kreatur von höchstens riesiger
 Größe ist und der Triceratops sich unmittelbar vor dem
 Treffer mindestens sechs Meter weit in gerader Linie
 auf das Ziel zubewegt hat, erleidet das Ziel zusätzlich
 9 (2W8) Stichschaden, wird umgestoßen und hat den
-
 Zustand Liegend.
 
 #### Tyrannosaurus Rex
 
 Riesiges Tier (Dinosaurier), gesinnungslos
 
-| RK 13 | Initiative +3 (13) |  |
-| --- | --- | --- |
-| TP 136 (13W12+52) Bewegungsrate 15 m |  |  |
+RK 13 Initiative +3 (13)
+TP 136 (13W12+52)
+Bewegungsrate 15 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 25 +7 +10 GeS 10 +0 +0 Kon 19 +4 +4
 Int 2 −4 −4 WeI 12 +1 +4 Cha 9 −1 −1
@@ -55470,11 +52623,9 @@ HG 8 (EP 3.900; ÜB +3)
 ###### Aktionen
 
 **Mehrfachangriff:** Der Tyrannosaurus führt einen
-
 Bissangriff und einen Schwanzangriff aus.
 
 **Biss:** Nahkampfangriffswurf: +10, Reichweite 3 m.
-
 Treffer: 33 (4W12+7) Stichschaden. Wenn das Ziel
 eine Kreatur von höchstens großer Größe ist, wird
 es gepackt (Flucht-SG 17). Das gepackte Ziel ist
@@ -55482,7 +52633,6 @@ außerdem festgesetzt und kann nicht zum Ziel vom
 Schwanzangriff des Tyrannosaurus werden.
 
 **Schwanz:** Nahkampfangriffswurf: +10, Reichweite 4,5 m.
-
 Treffer: 25 (4W8+7) Wuchtschaden. Wenn das Ziel
 eine Kreatur von höchstens riesiger Größe ist, wird
 es umgestoßen und hat den Zustand Liegend.
@@ -55490,9 +52640,9 @@ es umgestoßen und hat den Zustand Liegend.
 #### Wiesel
 
 Winziges Tier, gesinnungslos
+
 RK 13 Initiative +3 (13)
 TP 1 (1W4−1)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55502,42 +52652,38 @@ Stä 3 −4 −4 GeS 16 +3 +3 Kon 8 −1 −1
 Int 2 −4 −4 WeI 12 +1 +1 Cha 3 −4 −4
 
 Fertigkeiten Akrobatik +5, Heimlichkeit +5,
-
 Wahrnehmung +3
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 13
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +5, Reichweite 1,5 m.
-
 Treffer: 1 Stichschaden.
 
 #### Wolf
 
 Mittelgroßes Tier, gesinnungslos
 
-| RK 12 Initiative +2 (12) |  |  |
-| --- | --- | --- |
-| TP 11 (2W8+2) Bewegungsrate 12 m |  |  |
+RK 12 Initiative +2 (12)
+TP 11 (2W8+2)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 14 +2 +2 GeS 15 +2 +2 Kon 12 +1 +1
 Int 3 −4 −4 WeI 12 +1 +1 Cha 6 −2 −2
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 15
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Merkmale
 
 **Rudeltaktik:** Der Wolf ist bei Angriffswürfen gegen eine
-
 Kreatur im Vorteil, wenn sich mindestens einer seiner
 Verbündeten, der nicht kampfunfähig ist, im Abstand
 von bis zu 1,5 Metern von der Kreatur befindet.
@@ -55545,7 +52691,6 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 5 (1W6+2) Stichschaden. Wenn das Ziel eine
 Kreatur von höchstens mittelgroßer Größe ist, wird es
 umgestoßen und hat den Zustand Liegend.
@@ -55553,9 +52698,9 @@ umgestoßen und hat den Zustand Liegend.
 #### Würgeschlange
 
 Großes Tier, gesinnungslos
+
 RK 13 Initiative +2 (12)
 TP 13 (2W10+2)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55563,26 +52708,21 @@ Bewegungsrate 9 m, Schwimmen 9 m
 
 Stä 15 +2 +2 GeS 14 +2 +2 Kon 12 +1 +1
 Int 1 −5 −5 WeI 10 +0 +0 Cha 3 −4 −4
-
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
 Sinne Blindsicht 3 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Biss:** Nahkampfangriffswurf: +4, Reichweite 1,5 m.
-
 Treffer: 6 (1W8+2) Stichschaden.
 
 **Umschlingen:** Stärkerettungswurf: SG 12; eine Kreatur
-
 von höchstens mittelgroßer Größe im Abstand
 von bis zu 1,5 Metern von der Schlange, die von
 der Schlange gesehen werden kann. Misserfolg:
 7 (3W4) Wuchtschaden, und das Ziel wird gepackt
-
 (Flucht-SG 12).
 
 #### Ziege
@@ -55591,7 +52731,6 @@ Mittelgroßes Tier, gesinnungslos
 
 RK 10 Initiative +0 (10)
 TP 4 (1W8)
-
 Bewegungsrate 12 m, Klettern 9 m
 
 | MOD RW | MOD RW | MOD RW |
@@ -55601,40 +52740,37 @@ Stä 11 +0 +2 GeS 10 +0 +0 Kon 11 +0 +0
 Int 2 −4 −4 WeI 10 +0 +0 Cha 5 −3 −3
 
 Fertigkeiten Wahrnehmung +2
-
 Sinne Dunkelsicht 18 m; Passive Wahrnehmung 12
-
 Sprachen −
 HG 0 (EP 10, ÜB +2)
 
 ###### Aktionen
 
 **Rammen:** Nahkampfangriffswurf: +2, Reichweite 1,5 m.
-
 Treffer: 1 Wuchtschaden oder 2 (1W4) Wuchtschaden,
 wenn die Ziege sich unmittelbar vor dem Treffer
 mindestens sechs Meter weit in gerader Linie auf das
-
 Ziel zubewegt hat.
 
 #### Zugpferd
 
-| Großes Tier, gesinnungslos |  |  |
-| --- | --- | --- |
-| RK 10 Initiative +0 (10) TP 15 (2W10+4) Bewegungsrate 12 m |  |  |
+Großes Tier, gesinnungslos
+
+RK 10 Initiative +0 (10)
+TP 15 (2W10+4)
+Bewegungsrate 12 m
+
 | MOD RW | MOD RW | MOD RW |
+| --- | --- | --- |
 
 Stä 18 +4 +4 GeS 10 +0 +0 Kon 15 +2 +2
-I 2 −4 −4 W 11 +0 +0 C 7 −2 −2
+Int 2 −4 −4 WeI 11 +0 +0 Cha 7 −2 −2
 
-| nt eI ha |
-| --- |
-| Sinne Passive Wahrnehmung 10 |
-| Sprachen − |
-| HG 1/4 (EP 50, ÜB +2) |
+Sinne Passive Wahrnehmung 10
+Sprachen −
+HG 1/4 (EP 50, ÜB +2)
 
 ###### Aktionen
 
 **Hufe:** Nahkampfangriffswurf: +6, Reichweite 1,5 m.
-
 Treffer: 6 (1W4+4) Wuchtschaden.

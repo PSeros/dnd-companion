@@ -259,4 +259,79 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
       expect(item('Entdeckerausrüstung')?.weight).toBe(29.5);
     });
   });
+
+  describe('Monster', () => {
+    const monster = (name: string) => compendium.monsters.find((candidate) => candidate.name === name);
+
+    it('enthält Monster, sonstige Kreaturen und NSCs mit eindeutigen Kennungen', () => {
+      expect(compendium.monsters).toHaveLength(317);
+      expect(new Set(compendium.monsters.map((candidate) => candidate.id)).size).toBe(317);
+    });
+
+    it('liest den Wertekasten des Wolfs', () => {
+      expect(monster('Wolf')).toMatchObject({
+        id: 'srd51:wolf',
+        edition: '2014',
+        sizes: ['medium'],
+        type: 'beast',
+        alignment: 'gesinnungslos',
+        armorClass: 13,
+        armorClassNote: '(natürliche Rüstung)',
+        hitPoints: 11,
+        hitDice: '2W8+2',
+        speeds: { walk: 12 },
+        abilities: { strength: 12, dexterity: 15, constitution: 12, intelligence: 3, wisdom: 12, charisma: 6 },
+        skills: [
+          { skill: 'stealth', bonus: 4 },
+          { skill: 'perception', bonus: 3 },
+        ],
+        initiative: 2,
+        passivePerception: 13,
+        languages: null,
+        challengeRating: 0.25,
+        experience: 50,
+        proficiencyBonus: 2,
+      });
+      expect(monster('Wolf')?.actions).toEqual([
+        {
+          name: 'Biss',
+          description:
+            'Nahkampfwaffenangriff: +4 auf Treffer, Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2) Stichschaden. Wenn das Ziel eine Kreatur ist, muss es einen SG-11-Stärkerettungswurf bestehen, oder es wird umgestoßen.',
+          attack: {
+            kind: 'melee',
+            attackBonus: 4,
+            reach: '1,5 m',
+            damage: [{ average: 7, dice: '2W4+2', type: 'piercing' }],
+          },
+        },
+      ]);
+    });
+
+    it('ergänzt die Rettungswürfe ohne Übung um den Attributsmodifikator', () => {
+      expect(monster('Aboleth')?.savingThrows).toEqual({
+        strength: 5,
+        dexterity: -1,
+        constitution: 6,
+        intelligence: 8,
+        wisdom: 6,
+        charisma: 4,
+      });
+    });
+
+    it('trennt den Hintergrund vom Wertekasten', () => {
+      expect(monster('Blutfalke')?.actions.map((action) => action.name)).toEqual(['Schnabel']);
+      expect(monster('Blutfalke')?.description).toMatch(/^Der Blutfalke wurde nach seinem tiefroten Gefieder/);
+    });
+
+    it('setzt Zauberlisten als Aufzählung ins Zauberwirken', () => {
+      expect(monster('Lich')?.traits.find((trait) => trait.name === 'Zauberwirken')?.description).toContain(
+        '- **1. Grad (4 Plätze):** Donnerwoge, Magie entdecken, Magisches Geschoss, Schild',
+      );
+    });
+
+    it('liest legendäre Aktionen mit ihrer Einleitung', () => {
+      expect(monster('Lich')?.legendaryActionsIntro).toMatch(/^Der Lich kann drei legendäre Aktionen/);
+      expect(monster('Lich')?.legendaryActions.map((action) => action.name)).toContain('Zaubertrick');
+    });
+  });
 });

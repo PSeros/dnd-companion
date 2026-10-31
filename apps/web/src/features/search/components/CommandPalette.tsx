@@ -11,6 +11,7 @@ import {
   PersonStanding,
   Search,
   Shield,
+  Skull,
   Sparkles,
   Wand,
 } from 'lucide-react';
@@ -76,6 +77,7 @@ const HIT_GROUPS: readonly { kind: CompendiumHitKind; heading: string; icon: Luc
   { kind: 'species', heading: 'species', icon: PersonStanding },
   { kind: 'background', heading: 'backgrounds', icon: Compass },
   { kind: 'item', heading: 'items', icon: Gem },
+  { kind: 'monster', heading: 'monsters', icon: Skull },
 ];
 
 function ResultGroups(props: {

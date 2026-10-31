@@ -5,6 +5,7 @@ import type {
   ContentPack,
   Feature,
   Item,
+  Monster,
   Species,
   Spell,
 } from '@dnd/domain';
@@ -22,5 +23,7 @@ export interface CompendiumCatalog {
   backgrounds(): Promise<readonly Background[]>;
   /** Ausrüstung und magische Gegenstände (Schatzkammer) */
   items(): Promise<readonly Item[]>;
+  /** Bestiarium: Monster, Tiere und Nichtspielercharaktere */
+  monsters(): Promise<readonly Monster[]>;
   packs(): Promise<readonly ContentPack[]>;
 }

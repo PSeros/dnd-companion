@@ -6,6 +6,7 @@ import type {
   ContentPack,
   Feature,
   Item,
+  Monster,
   Species,
   Spell,
 } from '@dnd/domain';
@@ -18,6 +19,7 @@ export interface CatalogContent {
   readonly species?: readonly Species[];
   readonly backgrounds?: readonly Background[];
   readonly items?: readonly Item[];
+  readonly monsters?: readonly Monster[];
   readonly packs?: readonly ContentPack[];
 }
 
@@ -50,6 +52,10 @@ export class InMemoryCompendiumCatalog implements CompendiumCatalog {
 
   async items(): Promise<readonly Item[]> {
     return this.content.items ?? [];
+  }
+
+  async monsters(): Promise<readonly Monster[]> {
+    return this.content.monsters ?? [];
   }
 
   async packs(): Promise<readonly ContentPack[]> {

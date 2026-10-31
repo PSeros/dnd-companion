@@ -16,7 +16,7 @@ const BULLET = '•';
 export function structuredText(pages: readonly PdfPage[]): string {
   const style = documentStyle(pages);
   const lines = absorbCellContinuations(
-    pages.flatMap((page) => pageLines(page, style)).filter((line) => plainText(line) !== ''),
+    joinWrappedRunIns(pages.flatMap((page) => pageLines(page, style)).filter((line) => plainText(line) !== '')),
   );
   return `${renderTables(renderLines(lines))
     .join('\n')
@@ -24,29 +24,79 @@ export function structuredText(pages: readonly PdfPage[]): string {
     .trim()}\n`;
 }
 
-/** Zeilen als Text mit Leerzeilen zwischen Absätzen; Tabellenzeilen bleiben vorerst Rohdaten (siehe renderTables). */
+/**
+ * Zeilen als Text mit Leerzeilen zwischen Absätzen; Tabellenzeilen bleiben vorerst Rohdaten (siehe renderTables).
+ * Folgt auf einen Werteblock ohne Überschrift dazwischen Fließtext, trennt ihn `---` davon ab.
+ */
 function renderLines(lines: readonly PdfLine[]): string[] {
   const geometry = flowGeometry(lines);
-  const output: string[] = [];
-  let paragraphStart: PdfLine | undefined;
+  const state: RenderState = { output: [], paragraphStart: undefined, statBlock: 'none' };
   lines.forEach((line, index) => {
     const previous = lines[index - 1];
     if (line.cells !== null) {
-      output.push(
+      state.output.push(
         ...(previous === undefined || previous.cells === null ? ['', TABLE_START] : []),
         JSON.stringify({ flow: line.flow, cells: line.cells }),
       );
     } else if (previous !== undefined && mergesIntoHeading(previous, line)) {
-      output[output.length - 1] = `${output.at(-1)} ${plainText(line)}`;
+      state.output[state.output.length - 1] = `${state.output.at(-1)} ${plainText(line)}`;
     } else {
-      if (previous === undefined || startsParagraph({ previous, line, paragraphStart, geometry })) {
-        output.push('');
-        paragraphStart = line;
-      }
-      output.push(render(line));
+      renderTextLine(state, { previous, line, geometry });
     }
   });
-  return output;
+  return state.output;
+}
+
+interface RenderState {
+  readonly output: string[];
+  paragraphStart: PdfLine | undefined;
+  statBlock: StatBlockState;
+}
+
+function renderTextLine(
+  state: RenderState,
+  context: { previous: PdfLine | undefined; line: PdfLine; geometry: ReadonlyMap<string, FlowGeometry> },
+): void {
+  const { previous, line, geometry } = context;
+  const endsStatBlock = state.statBlock === 'open' && isPlainLine(line) && line.statBlock === null;
+  if (endsStatBlock) {
+    state.output.push('', STAT_BLOCK_END);
+  }
+  const paragraphStart = state.paragraphStart;
+  if (previous === undefined || endsStatBlock || startsParagraph({ previous, line, paragraphStart, geometry })) {
+    state.output.push('');
+    state.paragraphStart = line;
+  }
+  state.output.push(render(line));
+  state.statBlock = nextStatBlockState(state.statBlock, line);
+}
+
+/** Weder Tabelle noch Überschrift noch Titel */
+function isPlainLine(line: PdfLine): boolean {
+  return line.cells === null && line.heading === null && !line.caption;
+}
+
+const STAT_BLOCK_END = '---';
+
+/** `heading` nach einer Überschrift, `first` nach der ersten Zeile in Werteblockschrift, `open` im Werteblock */
+type StatBlockState = 'none' | 'heading' | 'first' | 'open';
+
+/**
+ * Ein Werteblock beginnt direkt nach seiner Überschrift (dem Namen der Kreatur) und hat mehr als eine Zeile; dieselbe
+ * Schrift kommt auch in Kästen im Fließtext und vereinzelt in Typzeilen vor. Zwischenüberschriften und -titel
+ * („Aktionen“) unterbrechen ihn nicht.
+ */
+function nextStatBlockState(state: StatBlockState, line: PdfLine): StatBlockState {
+  if (line.heading !== null) {
+    return 'heading';
+  }
+  if (line.caption) {
+    return state;
+  }
+  if (line.statBlock === null || state === 'none') {
+    return 'none';
+  }
+  return state === 'heading' ? 'first' : 'open';
 }
 
 const TABLE_START = '\u0000table';
@@ -75,6 +125,48 @@ function continuesCell(previous: PdfLine, line: PdfLine): boolean {
     line.left > tableLeft + CELL_CONTINUATION_INDENT &&
     isPlainBodyLine(line)
   );
+}
+
+/**
+ * Lange fette Einleitungen brechen um („Legendäre Resistenz (3-mal täglich, im Hort 4-mal“ + „täglich):“). Eine ganz
+ * fette Zeile ohne Doppelpunkt gehört dann zur Einleitung der nächsten Zeile.
+ */
+function joinWrappedRunIns(lines: readonly PdfLine[]): PdfLine[] {
+  const result: PdfLine[] = [];
+  for (const line of lines) {
+    const previous = result.at(-1);
+    if (previous !== undefined && continuesRunIn(previous, line)) {
+      result[result.length - 1] = withLabelStart(previous, line);
+    } else {
+      result.push(line);
+    }
+  }
+  return result;
+}
+
+function continuesRunIn(previous: PdfLine, line: PdfLine): boolean {
+  return previous.flow === line.flow && isUnfinishedLabel(previous) && startsWithLowercaseRunIn(line);
+}
+
+/** Ganz fett und ohne abschließenden Doppelpunkt oder Punkt */
+function isUnfinishedLabel(line: PdfLine): boolean {
+  return (
+    isPlainLine(line) &&
+    line.segments.every((segment) => segment.bold || segment.text.trim() === '') &&
+    !/[:.]$/.test(plainText(line))
+  );
+}
+
+function startsWithLowercaseRunIn(line: PdfLine): boolean {
+  return (
+    line.heading === null && startsWithRunIn(line.segments) && /^\p{Ll}/u.test(line.segments[0]?.text.trim() ?? '')
+  );
+}
+
+function withLabelStart(start: PdfLine, line: PdfLine): PdfLine {
+  const [label, ...rest] = line.segments;
+  const text = `${plainText(start)} ${label?.text.trim() ?? ''} `;
+  return { ...line, segments: [{ text, bold: true }, ...rest] };
 }
 
 function isPlainBodyLine(line: PdfLine): boolean {
@@ -226,10 +318,20 @@ function structuralBreak(previous: PdfLine, line: PdfLine): boolean {
   );
 }
 
-/** Im Fließtext verraten Abstand, kurze Zeilen und Einzug den Absatzwechsel. */
+/**
+ * Im Fließtext verraten Abstand, kurze Zeilen und Einzug den Absatzwechsel. Werteblöcke stehen im Flattersatz, dort
+ * zählen kurze Zeilen nicht. Eingerückt sind dort Folgezeilen der Kopfangaben und Zauberlisten; ein neuer Absatz
+ * ist ein Einzug nur nach einem Satzende.
+ */
 function layoutBreak(transition: Transition): boolean {
-  const { previous, line } = transition;
+  const { previous, line, geometry } = transition;
   const gap = previous.flow === line.flow && line.top - previous.top > PARAGRAPH_GAP * previous.size;
+  if (line.statBlock === 'fields') {
+    return gap;
+  }
+  if (line.statBlock === 'text') {
+    return gap || (isIndented(line, geometry) && PARAGRAPH_END.test(plainText(previous)));
+  }
   return gap || endsShort(transition) || startsIndented(transition);
 }
 

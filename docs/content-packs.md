@@ -297,3 +297,4 @@ Update, das ein Feld strenger prüft), überspringt sie nur die betroffenen Date
 Neue Klassen (z. B. Magieschmied) können Pakete noch nicht enthalten, weil die App bisher nur die zwölf Klassen des SRD
 kennt. Unterklassen, Optionen, Völker/Spezies samt Unterarten, Hintergründe, Talente und Gegenstände gehen bereits.
 Regelwirkung magischer Gegenstände (etwa +1 auf Rettungswürfe) lesen Pakete noch nicht; nur `bonus` wirkt auf den Bogen.
+Monster (Wertekästen) kennt das Format noch nicht; das Bestiarium zeigt bisher nur die Monster und Tiere des SRD.

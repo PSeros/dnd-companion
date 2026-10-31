@@ -5,6 +5,7 @@ import {
   contentId,
   type Feature,
   type Item,
+  type Monster,
   type Species,
   type Spell,
   slugify,
@@ -20,6 +21,7 @@ import { SRD521_CURATED_RANGES } from './curatedTables';
 import { parseSrd521Classes } from './srd521Classes';
 import { parseSrd521Features } from './srd521Features';
 import { parseSrd521Items } from './srd521Items';
+import { parseSrd521Monsters } from './srd521Monsters';
 import { parseSrd521Backgrounds, parseSrd521Species } from './srd521Origins';
 
 export interface Srd521Compendium {
@@ -30,6 +32,7 @@ export interface Srd521Compendium {
   readonly species: readonly Species[];
   readonly backgrounds: readonly Background[];
   readonly items: readonly Item[];
+  readonly monsters: readonly Monster[];
 }
 
 const SOURCE = 'srd521';
@@ -47,6 +50,7 @@ export function buildSrd521Compendium(sourceText: string): Srd521Compendium {
     species: parseSrd521Species(document),
     backgrounds: parseSrd521Backgrounds(document),
     items: parseSrd521Items(document),
+    monsters: parseSrd521Monsters(document),
   };
 }
 

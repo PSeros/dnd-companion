@@ -213,4 +213,79 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
       expect(item('Entdeckerausrüstung')?.weight).toBe(27.5);
     });
   });
+
+  describe('Monster', () => {
+    const monster = (name: string) => compendium.monsters.find((candidate) => candidate.name === name);
+
+    it('enthält Monster und Tiere mit eindeutigen Kennungen', () => {
+      expect(compendium.monsters).toHaveLength(330);
+      expect(new Set(compendium.monsters.map((candidate) => candidate.id)).size).toBe(330);
+    });
+
+    it('liest den Wertekasten des Wolfs mit Initiative und Übungsbonus', () => {
+      expect(monster('Wolf')).toMatchObject({
+        id: 'srd521:wolf',
+        edition: '2024',
+        armorClass: 12,
+        armorClassNote: null,
+        hitPoints: 11,
+        initiative: 2,
+        abilities: { strength: 14, dexterity: 15, constitution: 12, intelligence: 3, wisdom: 12, charisma: 6 },
+        senses: 'Dunkelsicht 18 m',
+        passivePerception: 15,
+        challengeRating: 0.25,
+        experience: 50,
+        proficiencyBonus: 2,
+      });
+      expect(monster('Wolf')?.traits.map((trait) => trait.name)).toEqual(['Rudeltaktik']);
+    });
+
+    it('liest Rettungswürfe aus der Attributstabelle und EP im Hort', () => {
+      expect(monster('Aboleth')).toMatchObject({
+        savingThrows: { strength: 5, dexterity: 3, constitution: 6, intelligence: 8, wisdom: 6, charisma: 4 },
+        experience: 5900,
+        lairExperience: 7200,
+        proficiencyBonus: 4,
+      });
+    });
+
+    it('teilt Immunitäten in Schadensarten und Zustände', () => {
+      expect(monster('Solar')).toMatchObject({
+        immunities: 'Gift, Gleißend',
+        conditionImmunities: 'Bezaubert, Erschöpft, Verängstigt, Vergiftet',
+        hover: true,
+        speeds: { walk: 15, fly: 45 },
+      });
+    });
+
+    it('liest Angriffe mit mehreren Schadensarten', () => {
+      expect(monster('Solar')?.actions.find((action) => action.name === 'Fliegendes Schwert')?.attack).toEqual({
+        kind: 'meleeOrRanged',
+        attackBonus: 15,
+        reach: '3 m oder Reichweite 36 m',
+        damage: [
+          { average: 22, dice: '4W6+8', type: 'slashing' },
+          { average: 36, dice: '8W8', type: 'radiant' },
+        ],
+      });
+    });
+
+    it('hängt fett eingeleitete Zauberlisten an das Zauberwirken an', () => {
+      expect(monster('Solar')?.actions.map((action) => action.name)).toEqual([
+        'Mehrfachangriff',
+        'Fliegendes Schwert',
+        'Bogen des Tötens',
+        'Zauberwirken',
+      ]);
+      expect(monster('Solar')?.actions.at(-1)?.description).toContain('- **Beliebig oft:** Gutes und Böses entdecken');
+    });
+
+    it('liest Schwärme mit der Größe ihrer Kreaturen', () => {
+      expect(monster('Rattenschwarm')).toMatchObject({ sizes: ['medium'], swarmOf: 'tiny', hitDice: '4W8-4' });
+    });
+
+    it('ergänzt das fehlende Vorzeichen beim jungen weißen Drachen', () => {
+      expect(monster('Junger weißer Drache')?.savingThrows.intelligence).toBe(-2);
+    });
+  });
 });

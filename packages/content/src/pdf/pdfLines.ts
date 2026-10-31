@@ -16,6 +16,8 @@ export interface PdfLine {
   readonly cells: readonly TableCell[] | null;
   /** Fette, schwarze Zeile in größerer Schrift: Tabellen- oder Kastentitel */
   readonly caption: boolean;
+  /** Zeile eines Werteblocks: Kopfangaben (RK, TP, Attribute …) oder Text der Merkmale und Aktionen */
+  readonly statBlock: 'fields' | 'text' | null;
 }
 
 export interface TableCell {
@@ -30,10 +32,11 @@ export interface DocumentStyle {
   readonly headingLevels: ReadonlyMap<number, number>;
 }
 
-/** Fußzeilen (Seitenzahl, Dokumenttitel) stehen im unteren Seitenrand. */
-const FOOTER_ZONE = 0.93;
+/** Fußzeilen (Seitenzahl, Dokumenttitel) stehen im unteren Seitenrand; Text reicht im SRD 5.2.1 bis 94 % hinab. */
+const FOOTER_ZONE = 0.945;
 const ROW_TOLERANCE = 4;
 const BLACK = '#000000';
+const STAT_BLOCK_RED = '#540000';
 
 export function contentRuns(page: PdfPage): TextRun[] {
   return page.runs.filter((run) => run.top < page.height * FOOTER_ZONE && segmentsOf(run.html).length > 0);
@@ -79,13 +82,23 @@ function groupByTop(runs: readonly TextRun[]): TextRun[][] {
   const rows: TextRun[][] = [];
   for (const run of [...runs].sort((a, b) => a.top - b.top || a.left - b.left)) {
     const row = rows.at(-1);
-    if (row !== undefined && run.top - (row[0]?.top ?? 0) <= ROW_TOLERANCE) {
+    const first = row?.[0];
+    if (
+      row !== undefined &&
+      first !== undefined &&
+      (run.top - first.top <= ROW_TOLERANCE || row.some((other) => isSmallCaps(run, other)))
+    ) {
       row.push(run);
     } else {
       rows.push([run]);
     }
   }
   return rows;
+}
+
+/** Kapitälchen („S“ + „tä“) stehen in kleinerer Schrift tiefer, enden aber auf derselben Grundlinie. */
+function isSmallCaps(run: TextRun, capital: TextRun): boolean {
+  return run.font.size < capital.font.size && Math.abs(run.top + run.height - (capital.top + capital.height)) <= 1;
 }
 
 /** Wie weit eine Tabelle vom Textrand ihrer Spalte eingerückt sein darf */
@@ -180,9 +193,29 @@ function isTableRow(row: readonly TextRun[], bodySize: number): boolean {
   const first = [...row].sort((a, b) => a.left - b.left)[0];
   return (
     first !== undefined &&
+    !row.some((run) => isStatBlockRun(run, bodySize)) &&
     row.every((run) => run.font.size < bodySize) &&
     (!startsWithRunIn(segmentsOf(first.html)) || isBoldHeader(row))
   );
+}
+
+/**
+ * Werteblöcke haben eine eigene Schrift: im SRD 5.2.1 Optima und Dunkelrot, kleiner als Fließtext (aber keine
+ * Tabelle), im SRD 5.1 schwarze Calibri in genau der Größe des Fließtexts.
+ */
+function isStatBlockRun(run: TextRun, bodySize: number): boolean {
+  return (
+    run.font.family.includes('Optima') ||
+    run.font.color === STAT_BLOCK_RED ||
+    (run.font.family.includes('Calibri') && run.font.color === BLACK && run.font.size === bodySize)
+  );
+}
+
+function statBlockOf(runs: readonly TextRun[], bodySize: number): PdfLine['statBlock'] {
+  if (runs.some((run) => run.font.color === STAT_BLOCK_RED)) {
+    return 'fields';
+  }
+  return runs.some((run) => isStatBlockRun(run, bodySize)) ? 'text' : null;
 }
 
 function isBoldHeader(row: readonly TextRun[]): boolean {
@@ -250,6 +283,7 @@ function toLine(
       !table &&
       size > style.bodySize &&
       segments.every((segment) => segment.bold || segment.text.trim() === ''),
+    statBlock: statBlockOf(runs, style.bodySize),
   };
 }
 

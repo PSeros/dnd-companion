@@ -61,6 +61,11 @@ export function firstAbilityIn(text: string): Ability | null {
   return positions.filter(({ at }) => at >= 0).sort((a, b) => a.at - b.at)[0]?.ability ?? null;
 }
 
+/** „Motiv erkennen“ → insight; null, wenn es keine Fertigkeit dieses Namens gibt */
+export function skillNamed(name: string): Skill | null {
+  return SKILLS.find((skill) => SKILL_NAMES[skill].includes(name.trim())) ?? null;
+}
+
 export function skillsIn(text: string): Skill[] {
   return SKILLS.filter((skill) => SKILL_NAMES[skill].some((name) => text.includes(name)));
 }

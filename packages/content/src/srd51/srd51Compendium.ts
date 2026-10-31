@@ -5,6 +5,7 @@ import {
   contentId,
   type Feature,
   type Item,
+  type Monster,
   type Species,
   type Spell,
   slugify,
@@ -21,6 +22,7 @@ import { parseSrd51Backgrounds } from './srd51Backgrounds';
 import { parseSrd51Classes } from './srd51Classes';
 import { parseSrd51Features } from './srd51Features';
 import { parseSrd51Items } from './srd51Items';
+import { parseSrd51Monsters } from './srd51Monsters';
 import { parseSrd51Species } from './srd51Species';
 import { parseSpellLists } from './spellListParser';
 
@@ -32,6 +34,7 @@ export interface Srd51Compendium {
   readonly species: readonly Species[];
   readonly backgrounds: readonly Background[];
   readonly items: readonly Item[];
+  readonly monsters: readonly Monster[];
   /** Namen aus den Zauberlisten ohne passende Beschreibung – sollte leer sein. */
   readonly unmatchedSpellListNames: readonly string[];
 }
@@ -53,6 +56,7 @@ export function buildSrd51Compendium(sourceText: string): Srd51Compendium {
     species: parseSrd51Species(document),
     backgrounds: parseSrd51Backgrounds(document),
     items: parseSrd51Items(document),
+    monsters: parseSrd51Monsters(document),
     unmatchedSpellListNames: [...classesBySpell.keys()].filter((name) => !spellNames.has(name)),
   };
 }

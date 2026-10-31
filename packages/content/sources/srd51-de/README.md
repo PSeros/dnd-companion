@@ -12,5 +12,6 @@ pnpm content:generate
 ```
 
 Format: Überschriften als `#`-Zeilen (Ebene nach Schriftgröße), fett gesetzte Einleitungen als `**Name:**`,
-Tabellen als Markdown, Absätze durch Leerzeilen getrennt. Die Parser in `packages/content/src/srd51` lesen diese
-Datei; Tabellen, die der Extraktor nicht sauber zerlegt, stehen kuratiert in `src/srd51/curatedTables.ts`.
+Tabellen als Markdown, Absätze durch Leerzeilen getrennt. Werteblöcke (Monster) erkennt der Extraktor an ihrer Schrift;
+folgt auf einen Werteblock Hintergrundtext, trennt ihn eine Zeile `---` ab. Die Parser in `packages/content/src/srd51`
+lesen diese Datei; Tabellen, die der Extraktor nicht sauber zerlegt, stehen kuratiert in `src/srd51/curatedTables.ts`.

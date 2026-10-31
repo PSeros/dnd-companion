@@ -135,29 +135,34 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 
 ## Kompendium
 
-| UI (Deutsch)                           | Code (Englisch)                      |
-| -------------------------------------- | ------------------------------------ |
-| Kompendium                             | `Compendium`                         |
-| Kompendium-Eintrag                     | `ContentEntry`                       |
-| Monster / Bestiarium                   | `Monster` / `bestiary`               |
-| Schatzkammer (alle Gegenstände)        | `Item`, Filter `ItemFilter`          |
-| Seltenheit                             | `ItemRarity`                         |
-| Ausrüstungspaket (Entdeckerausrüstung) | `Item.contents`                      |
-| Meisterschaft (Waffe, 2024)            | `WeaponStats.mastery`                |
-| Homebrew                               | `homebrew` (Quelle), `HomebrewEntry` |
-| Fähigkeit (Merkmal, Talent …)          | `Feature`                            |
-| Talentkategorie                        | `FeatCategory`                       |
-| Gruppe (Unterklasse, Optionsliste …)   | `Feature.origin`, Filter `origins`   |
-| Volk/Spezies einer Fähigkeit           | `Feature.species`                    |
-| Klasse (Eintrag mit Klassentabelle)    | `ClassDescription`                   |
-| Hauptmerkmale einer Klasse             | Felder von `ClassDescription`        |
-| Klassentabelle                         | `ClassTable`                         |
-| Volk (2014) / Spezies (2024)           | `Species`                            |
-| Unterart (Hochelf)                     | `Species` mit `parent`               |
-| Attributswerterhöhung (Volk, 2014)     | `AbilityScoreIncrease`               |
-| Hintergrund                            | `Background`                         |
-| Herkunftstalent (Hintergrund, 2024)    | `Background.feat`                    |
-| Größe (Klein, Mittelgroß …)            | `CreatureSize`                       |
-| Inhaltspaket                           | `ContentPack`, Quelle `pack:<id>`    |
-| Charakterbogen (berechnet)             | `DerivedSheet`                       |
-| SRD 5.1 / SRD 5.2.1                    | Quellen `srd51` / `srd521`           |
+| UI (Deutsch)                            | Code (Englisch)                      |
+| --------------------------------------- | ------------------------------------ |
+| Kompendium                              | `Compendium`                         |
+| Kompendium-Eintrag                      | `ContentEntry`                       |
+| Monster / Bestiarium                    | `Monster` / `bestiary`               |
+| Wertekasten (Werteblock eines Monsters) | `Monster`                            |
+| Herausforderungsgrad (HG)               | `challengeRating`                    |
+| Kreaturentyp (Tier, Untoter …)          | `CreatureType`                       |
+| Merkmal / Aktion eines Monsters         | `MonsterTrait`                       |
+| Weitere Bewegung (Fliegen, Schwimmen …) | `MovementMode` außer `walk`          |
+| Schatzkammer (alle Gegenstände)         | `Item`, Filter `ItemFilter`          |
+| Seltenheit                              | `ItemRarity`                         |
+| Ausrüstungspaket (Entdeckerausrüstung)  | `Item.contents`                      |
+| Meisterschaft (Waffe, 2024)             | `WeaponStats.mastery`                |
+| Homebrew                                | `homebrew` (Quelle), `HomebrewEntry` |
+| Fähigkeit (Merkmal, Talent …)           | `Feature`                            |
+| Talentkategorie                         | `FeatCategory`                       |
+| Gruppe (Unterklasse, Optionsliste …)    | `Feature.origin`, Filter `origins`   |
+| Volk/Spezies einer Fähigkeit            | `Feature.species`                    |
+| Klasse (Eintrag mit Klassentabelle)     | `ClassDescription`                   |
+| Hauptmerkmale einer Klasse              | Felder von `ClassDescription`        |
+| Klassentabelle                          | `ClassTable`                         |
+| Volk (2014) / Spezies (2024)            | `Species`                            |
+| Unterart (Hochelf)                      | `Species` mit `parent`               |
+| Attributswerterhöhung (Volk, 2014)      | `AbilityScoreIncrease`               |
+| Hintergrund                             | `Background`                         |
+| Herkunftstalent (Hintergrund, 2024)     | `Background.feat`                    |
+| Größe (Klein, Mittelgroß …)             | `CreatureSize`                       |
+| Inhaltspaket                            | `ContentPack`, Quelle `pack:<id>`    |
+| Charakterbogen (berechnet)              | `DerivedSheet`                       |
+| SRD 5.1 / SRD 5.2.1                     | Quellen `srd51` / `srd521`           |

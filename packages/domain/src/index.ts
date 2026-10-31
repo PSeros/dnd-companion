@@ -43,6 +43,8 @@ export * from './compendium/feature';
 export * from './compendium/featureFilter';
 export * from './compendium/item';
 export * from './compendium/itemFilter';
+export * from './compendium/monster';
+export * from './compendium/monsterFilter';
 export * from './compendium/searchText';
 export * from './compendium/slug';
 export * from './compendium/species';

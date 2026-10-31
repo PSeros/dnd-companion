@@ -286,7 +286,7 @@
       },
       "monsters": {
         "title": "Bestiarium",
-        "description": "Monster mit vollständigem Statblock."
+        "description": "Monster, Tiere und Nichtspielercharaktere mit vollständigem Wertekasten."
       }
     },
     "source": "Quelle: {source} · CC-BY-4.0",
@@ -380,7 +380,8 @@
       "classes": "Klassen",
       "species": "Völker & Spezies",
       "backgrounds": "Hintergründe",
-      "items": "Schatzkammer"
+      "items": "Schatzkammer",
+      "monsters": "Bestiarium"
     }
   },
   "abilities": {
@@ -665,6 +666,87 @@
       "homebrew": "Homebrew",
       "pack": "Inhaltspaket"
     }
+  },
+  "monsters": {
+    "title": "Bestiarium",
+    "searchLabel": "Monster suchen",
+    "searchPlaceholder": "Monster suchen …",
+    "count": "{count, plural, =0 {Keine Monster gefunden} other {# Monster}}",
+    "empty": "Kein Monster passt zu diesen Filtern.",
+    "reset": "Filter zurücksetzen",
+    "filters": {
+      "edition": "Regelversion",
+      "types": "Typ",
+      "sizes": "Größe",
+      "challenge": "HG"
+    },
+    "challengeFrom": "ab",
+    "challengeTo": "bis",
+    "anyChallenge": "beliebig",
+    "challenge": "HG {value}",
+    "types": {
+      "aberration": "Aberration",
+      "beast": "Tier",
+      "celestial": "Celestisches Wesen",
+      "construct": "Konstrukt",
+      "dragon": "Drache",
+      "elemental": "Elementar",
+      "fey": "Feenwesen",
+      "fiend": "Unhold",
+      "giant": "Riese",
+      "humanoid": "Humanoide",
+      "monstrosity": "Monstrosität",
+      "ooze": "Schlick",
+      "plant": "Pflanze",
+      "undead": "Untoter"
+    },
+    "movement": {
+      "walk": "Bewegungsrate",
+      "burrow": "Graben",
+      "climb": "Klettern",
+      "fly": "Fliegen",
+      "swim": "Schwimmen"
+    },
+    "hover": "schwebt",
+    "columns": {
+      "challenge": "HG",
+      "armorClass": "RK",
+      "hitPoints": "TP",
+      "speed": "Bewegung",
+      "specialSpeed": "Weitere Bewegung"
+    },
+    "armorClass": "Rüstungsklasse",
+    "hitPoints": "Trefferpunkte",
+    "initiative": "Initiative",
+    "experience": "{value} EP",
+    "lairExperience": "{value} EP im Hort",
+    "proficiencyBonus": "ÜB {value}",
+    "savingThrow": "RW {value}",
+    "proficientSave": "geübt",
+    "fields": {
+      "skills": "Fertigkeiten",
+      "vulnerabilities": "Anfälligkeiten",
+      "resistances": "Resistenzen",
+      "immunities": "Immunitäten",
+      "conditionImmunities": "Zustandsimmunitäten",
+      "senses": "Sinne",
+      "languages": "Sprachen",
+      "gear": "Ausrüstung"
+    },
+    "passivePerception": "Passive Wahrnehmung {value}",
+    "noLanguages": "keine",
+    "sections": {
+      "traits": "Merkmale",
+      "actions": "Aktionen",
+      "bonusActions": "Bonusaktionen",
+      "reactions": "Reaktionen",
+      "legendaryActions": "Legendäre Aktionen"
+    },
+    "attackBonus": "Angriffsbonus",
+    "reach": "Reichweite",
+    "damage": "Schaden",
+    "description": "Hintergrund",
+    "card": "Wertekasten"
   },
   "characters": {
     "title": "Meine Charaktere",

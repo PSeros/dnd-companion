@@ -26825,15 +26825,15 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 13 (+1) 13 (+1) 2 (−4) 10 (+0) 3 (−4)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen −
+
+---
 
 **Elfenbein-Ziegen (selten):** Diese kleinen
 Ziegenstatuen aus Elfenbein werden immer zu dritt
@@ -29443,20 +29443,16 @@ Mittelgroßer Untoter, neutral böse
 
 Rüstungsklasse 20
 Trefferpunkte Halbes Trefferpunktemaximum seines
-
 Beschwörers
 Bewegungsrate 18 m, Fliegen 18 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3)
 
 Schadensimmunitäten Gift, Nekrotisch
 Zustandsimmunitäten Bewusstlos, Bezaubert, Gelähmt,
-
 Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Wahrer Blick 18 m, Passive
-
 Wahrnehmung 13
 Sprachen Alle Sprachen seines Beschwörers
 Herausforderungsgrad − (0 EP)
@@ -29476,6 +29472,8 @@ Gegenstand beendet.
 Sense durch eine Kreatur im Abstand von bis zu
 1,5 Metern von ihm und verursacht dabei 7 (1W8+3)
 Hiebschaden und 4 (1W8) nekrotischen Schaden.
+
+---
 
 **Turm:** Du verschwindest und wirst in einem
 scheintoten Zustand in einer extradimensionalen
@@ -33217,13 +33215,10 @@ im Lauf der Zeit, wenn eine legendäre Kreatur stirbt.
 Große Aberration, rechtschaffen böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 135 (18W10+36)
-
 Bewegungsrate 3 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 9 (−1) 15 (+2) 18 (+4) 15 (+2) 18 (+4)
 
 Rettungswürfe Kon +6, Int +8, Wei +6
@@ -33241,7 +33236,6 @@ trifft, während sie sich im Abstand von bis zu
 1,5 Metern von ihm befindet, muss einen SG-14-
 Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, so ist die Kreatur 1W4 Stunden lang krank.
-
 Die kranke Kreatur kann nur unter Wasser atmen.
 
 **Sondierende Telepathie:** Wenn eine Kreatur telepathisch
@@ -33256,12 +33250,10 @@ Tentakelangriffe aus.
 
 **Schwanz:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (3W6+5)
-
 Wuchtschaden.
 
 **Tentakel:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Wuchtschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-14-Konstitutionsrettungswurf bestehen,
 oder es wird krank. Die Krankheit hat eine Minute
@@ -33304,6 +33296,7 @@ am Anfang seines Zugs zurück.
 
 **Psychische Absaugung (kostet 2 Aktionen):** Eine vom
 Abolethen bezauberte Kreatur erleidet 10 (3W6)
+
 psychischen Schaden, und der Aboleth erhält
 Trefferpunkte in Höhe des Schadens zurück,
 den die Kreatur erleidet.
@@ -33319,18 +33312,14 @@ Schwanzangriff aus.
 Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung), 11 in liegender
-
 Position
 Trefferpunkte 39 (6W10+6)
-
 Bewegungsrate 9 m, Graben 3 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 11 (+0) 13 (+1) 1 (−5) 13 (+1) 6 (−2)
 
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m,
-
 Passive Wahrnehmung 11
 Sprachen −
 Herausforderungsgrad 2 (450 EP)
@@ -33339,7 +33328,6 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Hiebschaden plus 3 (1W6) Säureschaden. Ist das Ziel
 eine höchstens große Kreatur, so wird sie gepackt
 (Rettungswurf-SG 13). Solange der Ankheg eine Kreatur
@@ -33351,7 +33339,6 @@ Säure in einem neun Meter langen und 1,5 Meter
 breiten Bereich, sofern er gerade keine Kreatur
 gepackt hat. Jede Kreatur in dieser Linie muss einen
 SG-13-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 10 (3W6) Säureschaden,
 anderenfalls die Hälfte.
 
@@ -33360,17 +33347,13 @@ anderenfalls die Hälfte.
 Mittelgroße Monstrosität, neutral böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 44 (8W8+8)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 15 (+2) 13 (+1) 7 (−2) 12 (+1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +4, Überlebenskunst +3,
-
 Wahrnehmung +3
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 13
 Sprachen −
@@ -33403,7 +33386,6 @@ wiederholen und den Effekt bei einem Erfolg beenden.
 
 **Klauen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Hiebschaden.
 
 **Netz (Aufladung 5–6):** Fernkampfwaffenangriff: +4
@@ -33421,13 +33403,10 @@ und gegen Gift-, psychischen und Wuchtschaden immun.
 Mittelgroßer Elementar, rechtschaffen neutral
 
 Rüstungsklasse 17 (natürliche Rüstung, Schild)
-
 Trefferpunkte 39 (6W8+12)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 12 (+1) 15 (+2) 12 (+1) 13 (+1) 10 (+0)
 
 Rettungswürfe Kon +4
@@ -33454,7 +33433,6 @@ erleidet 5 (1W10) Feuerschaden.
 
 **Kriegshammer:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Wuchtschaden oder 8 (1W10+3) Wuchtschaden bei
 zweihändiger Führung und Nahkampfangriff, plus
 3 (1W6) Feuerschaden.
@@ -33466,13 +33444,10 @@ zweihändiger Führung und Nahkampfangriff, plus
 Mittelgroße Monstrosität, gesinnungslos
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 52 (8W8+16)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 8 (−1) 15 (+2) 2 (−4) 8 (−1) 7 (−2)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 9
@@ -33491,16 +33466,13 @@ Zugs wiederholen. Bei einem Erfolg endet der Effekt.
 Scheitert der Wurf, so bleibt die Kreatur versteinert,
 bis sie durch den Zauber Vollständige Genesung oder
 andere Magie befreit wird.
-
 Wenn die Kreatur nicht überrascht wird, kann sie
 die Augen abwenden, um den Rettungswurf zu Beginn
 ihres Zugs zu vermeiden. In diesem Fall kann sie den
 Basilisken bis zum Beginn ihres nächsten Zugs, wenn
 sie die Augen erneut abwenden kann, nicht sehen.
-
 Schaut sie den Basilisken in der Zwischenzeit an,
 so muss sie den Rettungswurf sofort ausführen.
-
 Wenn der Basilisk im Abstand von bis zu neun
 Metern von sich in hellem Licht sein Spiegelbild sieht,
 hält er sich selbst für einen Rivalen und zielt mit
@@ -33510,7 +33482,6 @@ seinem Blick auf sich.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Stichschaden plus 7 (2W6) Giftschaden.
 
 ###### Baumhirte
@@ -33518,13 +33489,10 @@ Stichschaden plus 7 (2W6) Giftschaden.
 Riesige Pflanze, chaotisch gut
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 138 (12W12+60)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 8 (−1) 21 (+5) 12 (+1) 16 (+3) 12 (+1)
 
 Schadensresistenzen Stichschaden, Wuchtschaden
@@ -33547,12 +33515,10 @@ Hiebangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 16 (3W6+6)
-
 Wuchtschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +10 auf Treffer,
 Reichweite 18/54 m, ein Ziel. Treffer: 28 (4W10+6)
-
 Wuchtschaden.
 
 **Bäume beleben (1-mal täglich):** Der Baumhirte belebt
@@ -33563,7 +33529,6 @@ mit folgenden Abweichungen: Sie haben einen Intelligenz-
 und einen Charismawert von 1, können nicht sprechen
 und haben nur die Hieb-Aktionsmöglichkeit. Belebte
 Bäume agieren als Verbündete des Baumhirten.
-
 Sie bleiben einen Tag lang belebt oder bis sie sterben,
 der Baumhirte stirbt, er sich weiter als 36 Meter von
 ihnen entfernt oder sie als Bonusaktion wieder in
@@ -33575,13 +33540,10 @@ sie, sich wieder zu verwurzeln.
 Riesige Monstrosität, neutral böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 168 (16W12+64)
-
 Bewegungsrate 15 m, Klettern 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 16 (+3) 18 (+4) 7 (−2) 14 (+2) 12 (+1)
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +6
@@ -33597,12 +33559,10 @@ einen Biss- und einen Umschlingen-Angriff.
 
 **Biss:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 22 (3W10+6)
-
 Stichschaden.
 
 **Umschlingen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, eine höchstens große Kreatur.
-
 Treffer: 17 (2W10+6) Wuchtschaden plus 17 (2W10+6)
 Hiebschaden. Das Ziel wird gepackt (Rettungswurf-SG 16),
 sofern der Behir nicht schon eine Kreatur umschlingt,
@@ -33624,7 +33584,6 @@ Deckung gegen Angriffe und andere Effekte von
 außerhalb des Behirs und erleiden zu Beginn jedes Zugs
 des Behirs 21 (6W6) Säureschaden. Der Behir kann nur
 jeweils eine Kreatur verschlucken.
-
 Erleidet der Behir durch die verschluckte Kreatur in
 einem einzigen Zug mindestens 30 Schaden, so muss er
 am Ende der Runde einen SG-16-Konstitutionsrettungswurf
@@ -33643,21 +33602,16 @@ Anschließend ist sie liegend.
 Mittelgroßes Konstrukt, gesinnungslos
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 33 (6W8+6)
-
 Bewegungsrate 7,5 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 11 (+0) 13 (+1) 1 (−5) 3 (−4) 1 (−5)
 
 Schadensimmunitäten Gift, Psychisch
 Zustandsimmunitäten Bezaubert, Blind, Erschöpft,
-
 Gelähmt, Taub, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 6
 Sprachen −
 Herausforderungsgrad 1 (200 EP)
@@ -33680,7 +33634,6 @@ Nahkampfangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Wuchtschaden.
 
 ###### Fliegendes Schwert
@@ -33688,22 +33641,17 @@ Wuchtschaden.
 Kleines Konstrukt, gesinnungslos
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 17 (5W6)
-
 Bewegungsrate 0 m, Fliegen 15 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 12 (+1) 15 (+2) 11 (+0) 1 (−5) 5 (−3) 1 (−5)
 
 Rettungswürfe Ges +4
 Schadensimmunitäten Gift, Psychisch
 Zustandsimmunitäten Bezaubert, Blind, Gelähmt,
-
 Liegend, Taub, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 7
 Sprachen −
 Herausforderungsgrad 1/4 (50 EP)
@@ -33723,7 +33671,6 @@ gewöhnlichen Schwert zu unterscheiden.
 
 **Langschwert:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W8+1)
-
 Hiebschaden.
 
 ###### Teppich des Erstickens
@@ -33732,26 +33679,21 @@ Großes Konstrukt, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 33 (6W10)
-
 Bewegungsrate 3 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 14 (+2) 10 (+0) 1 (−5) 3 (−4) 1 (−5)
 
 Schadensimmunitäten Gift, Psychisch
 Zustandsimmunitäten Bezaubert, Blind, Gelähmt,
-
 Liegend, Taub, Verängstigt, Vergiftet, Versteinert
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 6
 Sprachen −
 Herausforderungsgrad 2 (450 EP)
 
 **Antimagische Empfindlichkeit:** Der Teppich ist im
 Bereich eines antimagischen Felds kampfunfähig.
-
 Wird er Ziel des Zaubers Magie bannen, muss der
 Teppich einen Konstitutionsrettungswurf gegen den
 Zauberrettungswurf-SG des Zauberwirkers bestehen,
@@ -33781,13 +33723,10 @@ Beginn jedes seiner Züge 10 (2W6+3) Wuchtschaden.
 Winziges Tier, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 2 (1W4)
-
 Bewegungsrate 3 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 4 (−3) 16 (+3) 11 (+0) 2 (−4) 8 (−1) 6 (−2)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 9
@@ -33798,14 +33737,11 @@ Herausforderungsgrad 1/8 (25 EP)
 
 **Blutabsaugung:** Nahkampfwaffenangriff: +5 auf
 Treffer, Reichweite 1,5 m, eine Kreatur. Treffer:
-
 5 (1W4+3) Stichschaden, und die Blutmücke heftet
 sich an das Ziel an. Während sie angeheftet ist, greift
 die Blutmücke nicht an. Stattdessen verliert das Ziel
 zu Beginn jedes Zugs der Blutmücke 5 (1W4+3)
-
 Trefferpunkte aufgrund des Blutverlusts.
-
 Die Blutmücke kann sich lösen, indem sie 1,5 Meter
 ihrer Bewegungsrate verwendet. Das tut sie, nachdem
 sie 10 Trefferpunkte an Blut ausgesaugt hat oder wenn
@@ -33819,19 +33755,15 @@ Aktion verwenden, um die Blutmücke zu entfernen.
 Große Monstrosität, chaotisch böse
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 114 (12W10+48)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 11 (+0) 19 (+4) 3 (−4) 14 (+2) 10 (+0)
 
 Fertigkeiten Wahrnehmung +8
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 18
 Sprachen Versteht Drakonisch, aber kann nicht
-
 sprechen
 Herausforderungsgrad 6 (2.300 EP)
 
@@ -33844,22 +33776,18 @@ Odem anstatt Biss oder Hörner einsetzen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Stichschaden.
 
 **Hörner:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (1W12+4)
-
 Wuchtschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Drachenkopf
 atmet Feuer in einem Kegel von 4,5 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-15-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 31 (7W8) Feuerschaden,
@@ -33870,13 +33798,10 @@ anderenfalls die Hälfte.
 Große Aberration, chaotisch böse
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 93 (11W10+33)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 16 (+3) 5 (−3) 11 (+0) 5 (−3)
 
 Fertigkeiten Wahrnehmung +4
@@ -33884,7 +33809,6 @@ Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 14
 Sprachen Versteht Tiefensprache, aber kann nicht
-
 sprechen
 Herausforderungsgrad 4 (1.100 EP)
 
@@ -33903,7 +33827,6 @@ er auch einmal seine Tentakel einsetzen.
 
 **Zange:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden. Das Ziel wird gepackt (Rettungswurf-
 SG 14), sofern es sich um eine höchstens große
 Kreatur handelt und der Chuul nicht schon zwei
@@ -33921,19 +33844,15 @@ bei einem Erfolg beenden.
 Mittelgroßes celestisches Wesen, rechtschaffen gut
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 97 (13W8+39)
-
 Bewegungsrate 9 m, Fliegen 27 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 20 (+5) 17 (+3) 18 (+4) 20 (+5) 18 (+4)
 
 Rettungswürfe Kon +5, Wei +7, Cha +6
 Schadensresistenzen Gleißend
 Schadensimmunitäten Psychisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Sinne Wahrer Blick 36 m, Passive Wahrnehmung 15
 Sprachen Alle, Telepathie auf 36 m
@@ -33949,17 +33868,12 @@ zum Zauberwirken des Couatls ist Charisma
 (Zauberrettungswurf-SG 14). Er kann folgende
 angeborene Zauber wirken, wobei er nur verbale
 Komponenten braucht:
-
 Beliebig oft: Gedanken wahrnehmen, Gutes und Böses
-
 entdecken, Magie entdecken
 Je 3-mal täglich: Heiligtum, Nahrung und Wasser
-
 erschaffen, Schild, Schutz vor Gift, Schwache
-
 Genesung, Segnen, Wunden heilen
 Je 1-mal täglich: Ausspähung, Traum, Vollständige
-
 Genesung
 
 **Magische Waffen:** Die Waffenangriffe des Couatls
@@ -33969,7 +33883,6 @@ sind magisch.
 
 **Biss:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 8 (1W6+5)
-
 Stichschaden, und das Ziel muss einen SG-13-
 Konstitutionsrettungswurf bestehen, oder es ist
 24 Stunden lang vergiftet. Bis zum Ende der Vergiftung
@@ -33991,7 +33904,6 @@ wahre Gestalt. Wenn er stirbt, nimmt er seine wahre
 Gestalt an. Ausrüstung, die er trägt oder hält, wird von
 der neuen Gestalt absorbiert oder getragen (nach Wahl
 des Couatls).
-
 In anderer Gestalt behält der Couatl seine
 Spielwerte und seine Sprechfähigkeit bei, seine RK,
 Bewegungsmodi, Stärke, Geschicklichkeit und andere
@@ -34012,18 +33924,14 @@ dieser Gestalt einsetzen.
 Riesiger Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 262 (21W12+126)
-
 Bewegungsrate 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 26 (+8) 15 (+2) 22 (+6) 20 (+5) 16 (+3) 22 (+6)
 
 Rettungswürfe Str +14, Kon +12, Wei +9, Cha +12
 Schadensresistenzen Blitz, Kälte; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -34063,14 +33971,12 @@ Peitsche.
 
 **Langschwert:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 21 (3W8+8)
-
 Hiebschaden plus 13 (3W8) Blitzschaden. Wenn der
 Balor einen kritischen Treffer landet, kann er die
 Schadenswürfel dreimal statt zweimal werfen.
 
 **Peitsche:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 9 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden plus 10 (3W6) Feuerschaden, und das
 Ziel muss einen SG-20-Stärkerettungswurf bestehen,
 oder es wird bis zu 7,5 Meter zum Balor gezogen.
@@ -34084,13 +33990,10 @@ Ausrüstung, die er trägt oder hält, magisch bis zu
 Kleiner Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 18 (4W6+4)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 11 (+0) 12 (+1) 5 (−3) 8 (−1) 3 (−4)
 
 Schadensresistenzen Blitz, Feuer, Kälte
@@ -34098,9 +34001,7 @@ Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 9
 Sprachen Abyssisch, Telepathie auf 18 m (nur mit
-
 Kreaturen, die Abyssisch verstehen)
-
 Herausforderungsgrad 1/4 (50 EP)
 
 **Aktionen**
@@ -34110,24 +34011,20 @@ einen Biss- und einen Klauenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W6)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (2W4)
-
 Hiebschaden.
 
 **Stinkwolke (1-mal täglich):** Widerliches grünes Gas
 geht im Radius von drei Metern vom Dretch aus.
-
 Es breitet sich um Ecken aus, und sein Bereich ist leicht
 verschleiert. Das Gas bleibt eine Minute lang bestehen,
 oder bis ein starker Wind es verteilt. Alle Kreaturen,
 die ihren Zug in dem Bereich beginnen, müssen einen
 SG-11-Konstitutionsrettungswurf bestehen, oder sie
 sind bis zum Beginn ihres nächsten Zugs vergiftet.
-
 Auf diese Art vergiftete Ziele können keine Reaktionen
 ausführen, und sie können in ihrem Zug entweder
 eine Aktion oder eine Bonusaktion, aber nicht beides
@@ -34138,18 +34035,14 @@ ausführen.
 Großer Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 157 (15W10+75)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 20 (+5) 15 (+2) 21 (+5) 19 (+4) 17 (+3) 16 (+3)
 
 Rettungswürfe Str +9, Kon +9, Wei +7, Cha +7
 Schadensresistenzen Blitz, Feuer, Kälte; Hieb, Stich
-
 und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
@@ -34162,9 +34055,7 @@ Zauberwirken des Glabrezus ist Intelligenz
 (Zauberrettungswurf-SG 16). Der Glabrezu kann
 folgende angeborene Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Dunkelheit, Magie bannen, Magie
-
 entdecken
 Je 1-mal täglich: Fliegen, Verwirrung, Wort der Macht:
 
@@ -34182,12 +34073,10 @@ aus und wirkt einen Zauber.
 
 **Faust:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Wuchtschaden.
 
 **Zange:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 16 (2W10+5)
-
 Wuchtschaden. Wenn das Ziel eine höchstens
 mittelgroße Kreatur ist, wird es gepackt (Rettungswurf-
 SG 15). Der Glabrezu hat zwei Zangen, die jeweils
@@ -34198,18 +34087,14 @@ ein Ziel packen können.
 Großer Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 136 (13W10+65)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 17 (+3) 20 (+5) 5 (−3) 12 (+1) 13 (+1)
 
 Rettungswürfe Str +7, Kon +8, Wei +4
 Schadensresistenzen Blitz, Feuer, Kälte; Hieb, Stich
-
 und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
@@ -34234,12 +34119,10 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 ###### Marilith
@@ -34247,18 +34130,14 @@ Hiebschaden.
 Großer Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 189 (18W10+90)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 20 (+5) 20 (+5) 18 (+4) 16 (+3) 20 (+5)
 
 Rettungswürfe Str +9, Kon +10, Wei +8, Cha +10
 Schadensresistenzen Blitz, Feuer, Kälte; Hieb, Stich
-
 und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
@@ -34283,12 +34162,10 @@ Schwanzangriff.
 
 **Langschwert:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 15 (2W10+4)
-
 Wuchtschaden. Wenn das Ziel höchstens mittelgroß ist,
 wird es gepackt (Rettungswurf-SG 19). Solange es
 gepackt bleibt, ist es festgesetzt. Der Marilith kann es
@@ -34312,18 +34189,14 @@ eine Nahkampfwaffe führen.
 Großer Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 184 (16W10+96)
-
 Bewegungsrate 6 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 10 (+0) 22 (+6) 19 (+4) 12 (+1) 15 (+2)
 
 Rettungswürfe Kon +11, Int +9, Wei +6, Cha +7
 Schadensresistenzen Blitz, Feuer, Kälte; Hieb, Stich
-
 und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
@@ -34342,12 +34215,10 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 32 (5W10+5)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (3W6+5)
-
 Hiebschaden.
 
 **Schreckensnimbus (Aufladung 5–6):** Der Nalfeshnee
@@ -34374,16 +34245,13 @@ chaotisch böse
 
 Rüstungsklasse 13
 Trefferpunkte 7 (3W4)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 5 (−3) 17 (+3) 10 (+0) 7 (−2) 10 (+0) 10 (+0)
 
 Fertigkeiten Heimlichkeit +5
 Schadensresistenzen Blitz, Feuer, Kälte; Hieb, Stich
-
 und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
@@ -34409,7 +34277,6 @@ gegen Zauber und andere magische Effekte im Vorteil.
 
 **Klauen (Biss in Tiergestalt):** Nahkampfwaffenangriff:
 +4 auf Treffer, Reichweite 1,5 m, ein Ziel. Treffer:
-
 5 (1W4+3) Stichschaden, und das Ziel muss einen
 SG-10-Konstitutionsrettungswurf bestehen, oder es
 erleidet 5 (2W4) Giftschaden und ist eine Minute lang
@@ -34436,18 +34303,14 @@ endet der Effekt.
 Großer Unhold (Dämon), chaotisch böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 104 (11W10+44)
-
 Bewegungsrate 12 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 15 (+2) 18 (+4) 8 (−1) 13 (+1) 8 (−1)
 
 Rettungswürfe Ges +5, Wei +4, Cha +2
 Schadensresistenzen Blitz, Feuer, Kälte; Hieb, Stich
-
 und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
@@ -34465,12 +34328,10 @@ einen Schnabel- und einen Klauenangriff.
 
 **Krallen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W10+3)
-
 Hiebschaden.
 
 **Schnabel:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Stichschaden.
 
 **Betäubendes Kreischen (1-mal täglich):** Der Vrock
@@ -34498,13 +34359,10 @@ den Konsum einer Phiole mit Weihwasser beendet.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 68 (8W10+24)
-
 Bewegungsrate 6 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 2 (−4) 12 (+1) 5 (−3)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
@@ -34519,7 +34377,6 @@ lang den Atem anhalten.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 14 (3W6+4)
-
 Stichschaden.
 
 ###### Triceratops
@@ -34527,13 +34384,10 @@ Stichschaden.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 95 (10W12+30)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 9 (−1) 17 (+3) 2 (−4) 11 (+0) 5 (−3)
 
 Sinne Passive Wahrnehmung 10
@@ -34553,12 +34407,10 @@ ausführen.
 
 **Stampfen:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, eine liegende Kreatur. Treffer:
-
 22 (3W10+6) Wuchtschaden.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 24 (4W8+6)
-
 Stichschaden.
 
 ###### Tyrannosaurus Rex
@@ -34566,13 +34418,10 @@ Stichschaden.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 136 (13W12+52)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 25 (+7) 10 (+0) 19 (+4) 2 (−4) 12 (+1) 9 (−1)
 
 Fertigkeiten Wahrnehmung +4
@@ -34584,7 +34433,6 @@ Herausforderungsgrad 8 (3.900 EP)
 
 **Mehrfachangriff:** Der Tyrannosaurus führt zwei
 Angriffe aus: einen Biss- und einen Schwanzangriff.
-
 Er kann nicht beide Angriffe gegen dasselbe Ziel
 ausführen.
 
@@ -34597,7 +34445,6 @@ weiteres Ziel beißen.
 
 **Schwanz:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 20 (3W8+7)
-
 Wuchtschaden.
 
 ###### Doppelgänger
@@ -34606,11 +34453,9 @@ Mittelgroße Monstrosität (Gestaltwandler), neutral
 
 Rüstungsklasse 14
 Trefferpunkte 52 (8W8+16)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 18 (+4) 14 (+2) 11 (+0) 12 (+1) 14 (+2)
 
 Fertigkeiten Motiv erkennen +3, Täuschen +6
@@ -34643,7 +34488,6 @@ Nahkampfangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W6+4)
-
 Wuchtschaden.
 
 **Gedanken lesen:** Der Doppelgänger liest magisch die
@@ -34670,20 +34514,16 @@ Vorteil.
 Gigantischer Drache, rechtschaffen böse
 
 Rüstungsklasse 22 (natürliche Rüstung)
-
 Trefferpunkte 481 (26W20+208)
-
 Bewegungsrate 12 m, Graben 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 29 (+9) 10 (+0) 27 (+8) 18 (+4) 17 (+3) 21 (+5)
 
 Rettungswürfe Ges +7, Kon +15, Wei +10, Cha +12
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +17
 Schadensimmunitäten Blitz
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 27
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 23 (50.000 EP)
@@ -34700,24 +34540,20 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +16 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 20 (2W10+9)
-
 Stichschaden plus 11 (2W10) Blitzschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +16 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 16 (2W6+9)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +16 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 18 (2W8+9)
-
 Wuchtschaden.
 
 **Blitzodem (Aufladung 5–6):** Der Drache atmet einen
 Blitzstrahl in einer 36 Meter langen, drei Meter breiten
 Linie aus. Jede Kreatur in dieser Linie muss einen
 SG-23-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 88 (16W10) Blitzschaden,
 anderenfalls die Hälfte.
 
@@ -34760,20 +34596,16 @@ Schwanzangriff aus.
 Riesiger Drache, rechtschaffen böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 225 (18W12+108)
-
 Bewegungsrate 12 m, Fliegen 24 m, Graben 9 m
 
 STR GES KON INT WEI CHA
-
 25 (+7) 10 (+0) 23 (+6) 16 (+3) 15 (+2) 19 (+4)
 
 Rettungswürfe Ges +5, Kon +11, Wei +7, Cha +9
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +12
 Schadensimmunitäten Blitz
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 22
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 16 (15.000 EP)
@@ -34790,17 +34622,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 18 (2W10+7)
-
 Stichschaden plus 5 (1W10) Blitzschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W6+7)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 16 (2W8+7)
-
 Wuchtschaden.
 
 **Blitzodem (Aufladung 5–6):** Der Drache atmet einen
@@ -34849,20 +34678,16 @@ Schwanzangriff aus.
 Großer Drache, rechtschaffen böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 152 (16W10+64)
-
 Bewegungsrate 12 m, Graben 6 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 10 (+0) 19 (+4) 14 (+2) 13 (+1) 17 (+3)
 
 Rettungswürfe Ges +4, Kon +8, Wei +5, Cha +7
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +9
 Schadensimmunitäten Blitz
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 19
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 9 (5.000 EP)
@@ -34874,21 +34699,17 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 16 (2W10+5)
-
 Stichschaden plus 5 (1W10) Blitzschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Hiebschaden.
 
 **Blitzodem (Aufladung 5–6):** Der Drache atmet einen
 Blitzstrahl in an 18 Meter langen, 1,5 Meter breiten
 Linie aus. Jede Kreatur in dieser Linie muss einen
 SG-16-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 55 (10W10)
-
 Blitzschaden, anderenfalls die Hälfte.
 
 ###### Blauer Drachennestling
@@ -34896,20 +34717,16 @@ Blitzschaden, anderenfalls die Hälfte.
 Mittelgroßer Drache, rechtschaffen böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 52 (8W8+16)
-
 Bewegungsrate 9 m, Fliegen 18 m, Graben 4,5 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 10 (+0) 15 (+2) 12 (+1) 11 (+0) 15 (+2)
 
 Rettungswürfe Ges +2, Kon +4, Wei +2, Cha +4
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
 Schadensimmunitäten Blitz
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 3 (700 EP)
@@ -34918,7 +34735,6 @@ Herausforderungsgrad 3 (700 EP)
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W10+3)
-
 Stichschaden plus 3 (1W6) Blitzschaden.
 
 **Blitzodem (Aufladung 5–6):** Der Drache atmet einen
@@ -34935,23 +34751,18 @@ anderenfalls die Hälfte.
 Gigantischer Drache, rechtschaffen böse
 
 Rüstungsklasse 21 (natürliche Rüstung)
-
 Trefferpunkte 385 (22W20+154)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 12 (+1) 25 (+7) 20 (+5) 17 (+3) 19 (+4)
 
 Rettungswürfe Ges +8, Kon +14, Wei +10, Cha +11
 Fertigkeiten Heimlichkeit +8, Motiv erkennen +10,
-
 Täuschen +11, Überzeugen +11, Wahrnehmung +17
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 27
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 22 (41.000 EP)
@@ -34970,17 +34781,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden plus 10 (3W6) Giftschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 22 (4W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -34996,7 +34804,6 @@ Präsenz des Drachen immun.
 
 **Giftodem (Aufladung 5–6):** Der Drache atmet
 giftiges Gas in einem Kegel von 27 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-22-
 Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, erleidet sie 77 (22W6) Giftschaden, anderenfalls
@@ -35030,23 +34837,18 @@ Schwanzangriff aus.
 Riesiger Drache, rechtschaffen böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 207 (18W12+90)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 12 (+1) 21 (+5) 18 (+4) 15 (+2) 17 (+3)
 
 Rettungswürfe Ges +6, Kon +10, Wei +7, Cha +8
 Fertigkeiten Heimlichkeit +6, Motiv erkennen +7,
-
 Täuschen +8, Überzeugen +8, Wahrnehmung +12
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 22
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 15 (13.000 EP)
@@ -35065,17 +34867,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden plus 7 (2W6) Giftschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 15 (2W8+6)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35091,7 +34890,6 @@ Präsenz des Drachen immun.
 
 **Giftodem (Aufladung 5–6):** Der Drache atmet
 giftiges Gas in einem Kegel von 18 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-18-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 56 (16W6) Giftschaden,
@@ -35125,23 +34923,18 @@ Schwanzangriff aus.
 Großer Drache, rechtschaffen böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 136 (16W10+48)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 12 (+1) 17 (+3) 16 (+3) 13 (+1) 15 (+2)
 
 Rettungswürfe Ges +4, Kon +6, Wei +4, Cha +5
 Fertigkeiten Heimlichkeit +4, Täuschen +5,
-
 Wahrnehmung +7
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 17
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 8 (3.900 EP)
@@ -35155,12 +34948,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden plus 7 (2W6) Giftschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Giftodem (Aufladung 5–6):** Der Drache atmet giftiges
@@ -35175,13 +34966,10 @@ anderenfalls die Hälfte.
 Mittelgroßer Drache, rechtschaffen böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 38 (7W8+7)
-
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 12 (+1) 13 (+1) 14 (+2) 11 (+0) 13 (+1)
 
 Rettungswürfe Ges +3, Kon +3, Wei +2, Cha +3
@@ -35189,7 +34977,6 @@ Fertigkeiten Heimlichkeit +3, Wahrnehmung +4
 Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 2 (450 EP)
@@ -35200,12 +34987,10 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W10+2)
-
 Stichschaden plus 3 (1W6) Giftschaden.
 
 **Giftodem (Aufladung 5–6):** Der Drache atmet
 giftiges Gas in einem Kegel von 4,5 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-11-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 21 (6W6) Giftschaden,
@@ -35218,20 +35003,16 @@ anderenfalls die Hälfte.
 Gigantischer Drache, chaotisch böse
 
 Rüstungsklasse 22 (natürliche Rüstung)
-
 Trefferpunkte 546 (28W20+252)
-
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 30 (+10) 10 (+0) 29 (+9) 18 (+4) 15 (+2) 23 (+6)
 
 Rettungswürfe Ges +7, Kon +16, Wei +9, Cha +13
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +16
 Schadensimmunitäten Feuer
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 26
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 24 (62.000 EP)
@@ -35248,27 +35029,21 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 21 (2W10+10)
-
 Stichschaden plus 14 (4W6) Feuerschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W6+10)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 19 (2W8+10)
-
 Wuchtschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Drache atmet
 Feuer in einem Kegel von 27 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen
 SG-24-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 91 (26W6)
-
 Feuerschaden, anderenfalls die Hälfte.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35310,20 +35085,16 @@ Schwanzangriff aus.
 Riesiger Drache, chaotisch böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 256 (19W12+133)
-
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 10 (+0) 25 (+7) 16 (+3) 13 (+1) 21 (+5)
 
 Rettungswürfe Ges +6, Kon +13, Wei +7, Cha +11
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +13
 Schadensimmunitäten Feuer
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 23
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 17 (18.000 EP)
@@ -35340,27 +35111,21 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden plus 7 (2W6) Feuerschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Drache atmet
 Feuer in einem Kegel von 18 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen
 SG-21-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 63 (18W6)
-
 Feuerschaden, anderenfalls die Hälfte.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35402,20 +35167,16 @@ Schwanzangriff aus.
 Großer Drache, chaotisch böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 178 (17W10+85)
-
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 10 (+0) 21 (+5) 14 (+2) 11 (+0) 19 (+4)
 
 Rettungswürfe Ges +4, Kon +9, Wei +4, Cha +8
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +8
 Schadensimmunitäten Feuer
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 18
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 10 (5.900 EP)
@@ -35427,17 +35188,14 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden plus 3 (1W6) Feuerschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Drache atmet
 Feuer in einem Kegel von neun Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-17-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 56 (16W6) Feuerschaden,
@@ -35448,20 +35206,16 @@ anderenfalls die Hälfte.
 Mittelgroßer Drache, chaotisch böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 75 (10W8+30)
-
 Bewegungsrate 9 m, Klettern 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 17 (+3) 12 (+1) 11 (+0) 15 (+2)
 
 Rettungswürfe Ges +2, Kon +5, Wei +2, Cha +4
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
 Schadensimmunitäten Feuer
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 4 (1.100 EP)
@@ -35470,7 +35224,6 @@ Herausforderungsgrad 4 (1.100 EP)
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (1W10+4)
-
 Stichschaden plus 3 (1W6) Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Drache atmet Feuer in
@@ -35486,20 +35239,16 @@ Feuerschaden, anderenfalls die Hälfte.
 Gigantischer Drache, chaotisch böse
 
 Rüstungsklasse 22 (natürliche Rüstung)
-
 Trefferpunkte 367 (21W20+147)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 14 (+2) 25 (+7) 16 (+3) 15 (+2) 19 (+4)
 
 Rettungswürfe Ges +9, Kon +14, Wei +9, Cha +11
 Fertigkeiten Heimlichkeit +9, Wahrnehmung +16
 Schadensimmunitäten Säure
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 26
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 21 (33.000 EP)
@@ -35518,17 +35267,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden plus 9 (2W8) Säureschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35577,20 +35323,16 @@ Schwanzangriff aus.
 Riesiger Drache, chaotisch böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 195 (17W12+85)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 14 (+2) 21 (+5) 14 (+2) 13 (+1) 17 (+3)
 
 Rettungswürfe Ges +7, Kon +10, Wei +6, Cha +8
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +11
 Schadensimmunitäten Säure
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 21
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 14 (11.500 EP)
@@ -35609,17 +35351,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden plus 4 (1W8) Säureschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 15 (2W8+6)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35637,7 +35376,6 @@ Präsenz des Drachen immun.
 Säure in einer 18 Meter langen, 1,5 Meter breiten
 Linie aus. Jede Kreatur in dieser Linie muss einen
 SG-18-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 54 (12W8) Säureschaden,
 anderenfalls die Hälfte.
 
@@ -35669,20 +35407,16 @@ Schwanzangriff aus.
 Großer Drache, chaotisch böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 127 (15W10+45)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 14 (+2) 17 (+3) 12 (+1) 11 (+0) 15 (+2)
 
 Rettungswürfe Ges +5, Kon +6, Wei +3, Cha +5
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +6
 Schadensimmunitäten Säure
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 16
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 7 (2.900 EP)
@@ -35696,12 +35430,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden plus 4 (1W8) Säureschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Säureodem (Aufladung 5–6):** Der Drache atmet Säure
@@ -35716,20 +35448,16 @@ anderenfalls die Hälfte.
 Mittelgroßer Drache, chaotisch böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 33 (6W8+6)
-
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 14 (+2) 13 (+1) 10 (+0) 11 (+0) 13 (+1)
 
 Rettungswürfe Ges +4, Kon +3, Wei +2, Cha +3
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +4
 Schadensimmunitäten Säure
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 2 (450 EP)
@@ -35740,14 +35468,12 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W10+2)
-
 Stichschaden plus 2 (1W4) Säureschaden.
 
 **Säureodem (Aufladung 5–6):** Der Drache atmet
 Säure in einer 4,5 Meter langen, 1,5 Meter breiten
 Linie aus. Jede Kreatur in dieser Linie muss einen
 SG-11-Geschicklichkeitsrettungswurf ausführen.
-
 Scheitert der Wurf, erleidet sie 22 (5W8) Säureschaden,
 anderenfalls die Hälfte.
 
@@ -35758,22 +35484,17 @@ anderenfalls die Hälfte.
 Gigantischer Drache, chaotisch böse
 
 Rüstungsklasse 20 (natürliche Rüstung)
-
 Trefferpunkte 333 (18W20+144)
-
 Bewegungsrate 12 m, Fliegen 24 m, Graben 12 m,
-
 Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 26 (+8) 10 (+0) 26 (+8) 10 (+0) 13 (+1) 14 (+2)
 
 Rettungswürfe Ges +6, Kon +14, Wei +7, Cha +8
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +13
 Schadensimmunitäten Kälte
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 23
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 20 (25.000 EP)
@@ -35796,17 +35517,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden plus 9 (2W8) Kälteschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35822,7 +35540,6 @@ Furchterregende Präsenz des Drachen immun.
 
 **Kälteodem (Aufladung 5–6):** Der Drache atmet einen
 eisigen Stoß in einem Kegel von 27 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-22-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 72 (16W8) Kälteschaden,
@@ -35856,22 +35573,17 @@ Schwanzangriff aus.
 Riesiger Drache, chaotisch böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 200 (16W12+96)
-
 Bewegungsrate 12 m, Fliegen 24 m, Graben 9 m,
-
 Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 10 (+0) 22 (+6) 8 (−1) 12 (+1) 12 (+1)
 
 Rettungswürfe Ges +5, Kon +11, Wei +6, Cha +6
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +11
 Schadensimmunitäten Kälte
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 21
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 13 (10.000 EP)
@@ -35894,17 +35606,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden plus 4 (1W8) Kälteschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 15 (2W8+6)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -35953,22 +35662,16 @@ Schwanzangriff aus.
 Großer Drache, chaotisch böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 133 (14W8+56)
-
 Bewegungsrate 12 m, Graben 6 m, Fliegen 24 m,
-
 Schwimmen 12 m
-
 STR GES KON INT WEI CHA
-
 18 (+4) 10 (+0) 18 (+4) 6 (−2) 11 (+0) 12 (+1)
 
 Rettungswürfe Ges +3, Kon +7, Wei +3, Cha +4
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +6
 Schadensimmunitäten Kälte
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 16
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 6 (2.300 EP)
@@ -35986,12 +35689,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden plus 4 (1W8) Kälteschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Kälteodem (Aufladung 5–6):** Der Drache atmet
@@ -36006,22 +35707,17 @@ anderenfalls die Hälfte.
 Mittelgroßer Drache, chaotisch böse
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 32 (5W8+10)
-
 Bewegungsrate 9 m, Fliegen 18 m, Graben 4,5 m,
-
 Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 10 (+0) 14 (+2) 5 (−3) 10 (+0) 11 (+0)
 
 Rettungswürfe Ges +2, Kon +4, Wei +2, Cha +2
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
 Schadensimmunitäten Kälte
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 2 (450 EP)
@@ -36030,12 +35726,10 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W10+2)
-
 Stichschaden plus 2 (1W4) Kälteschaden.
 
 **Kälteodem (Aufladung 5–6):** Der Drache atmet einen
 eisigen Stoß in einem Kegel von 4,5 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-12-
 Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, erleidet sie 22 (5W8) Kälteschaden, anderenfalls
@@ -36050,22 +35744,17 @@ die Hälfte.
 Gigantischer Drache, rechtschaffen gut
 
 Rüstungsklasse 22 (natürliche Rüstung)
-
 Trefferpunkte 444 (24W20+192)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 29 (+9) 10 (+0) 27 (+8) 18 (+4) 17 (+3) 21 (+5)
 
 Rettungswürfe Ges +7, Kon +15, Wei +10, Cha +12
 Fertigkeiten Heimlichkeit +10, Motiv erkennen +17,
-
 Wahrnehmung +7
 Schadensimmunitäten Blitz
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 27
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 22 (41.000 EP)
@@ -36084,17 +35773,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +16 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 20 (2W10+9)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +16 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 16 (2W6+9)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +16 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 18 (2W8+9)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -36113,11 +35799,9 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des
 Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -36141,11 +35825,8 @@ anderenfalls die Hälfte.
 Energie in einem Kegel von neun Metern aus.
 
 Jede Kreatur in diesem Bereich muss einen SG-23-
-
 Stärkerettungswurf bestehen. Scheitert der Wurf,
-
 wird die Kreatur bis zu 18 Meter weit vom Drachen
-
 weggestoßen.
 
 **Legendäre Aktionen**
@@ -36176,22 +35857,17 @@ Schwanzangriff aus.
 Riesiger Drache, rechtschaffen gut
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 212 (17W12+102)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 25 (+7) 10 (+0) 23 (+6) 16 (+3) 15 (+2) 19 (+4)
 
 Rettungswürfe Ges +5, Kon +11, Wei +7, Cha +9
 Fertigkeiten Heimlichkeit +7, Motiv erkennen +12,
-
 Wahrnehmung +5
 Schadensimmunitäten Blitz
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 22
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 15 (13.000 EP)
@@ -36210,17 +35886,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 18 (2W10+7)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W6+7)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 16 (2W8+7)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -36239,11 +35912,9 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des
 Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -36258,6 +35929,7 @@ der folgenden Odemwaffen ein:
 
 **Blitzodem:** Der Drache atmet einen Blitzstrahl in
 einer 27 Meter langen, 1,5 Meter breiten Linie aus.
+
 Jede Kreatur in der Linie muss einen SG-19-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 66 (12W10) Blitzschaden,
@@ -36267,11 +35939,8 @@ anderenfalls die Hälfte.
 Energie in einem Kegel von neun Metern aus.
 
 Jede Kreatur in diesem Bereich muss einen SG-19-
-
 Stärkerettungswurf bestehen. Scheitert der Wurf,
-
 wird die Kreatur bis zu 18 Meter weit vom Drachen
-
 weggestoßen.
 
 **Legendäre Aktionen**
@@ -36302,22 +35971,17 @@ Schwanzangriff aus.
 Großer Drache, rechtschaffen gut
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 142 (15W10+60)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 10 (+0) 19 (+4) 14 (+2) 13 (+1) 17 (+3)
 
 Rettungswürfe Ges +3, Kon +7, Wei +4, Cha +6
 Fertigkeiten Heimlichkeit +4, Motiv erkennen +7,
-
 Wahrnehmung +3
 Schadensimmunitäten Blitz
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 17
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 8 (3.900 EP)
@@ -36331,12 +35995,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 16 (2W10+5)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Hiebschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -36344,6 +36006,7 @@ der folgenden Odemwaffen ein:
 
 **Blitzodem:** Der Drache atmet einen Blitzstrahl in
 einer 18 Meter langen, 1,5 Meter breiten Linie aus.
+
 Jede Kreatur in dieser Linie muss einen SG-15-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 55 (10W10) Blitzschaden,
@@ -36353,11 +36016,8 @@ anderenfalls die Hälfte.
 Energie in einem Kegel von neun Metern aus.
 
 Jede Kreatur in diesem Bereich muss einen SG-15-
-
 Stärkerettungswurf bestehen. Scheitert der Wurf,
-
 wird die Kreatur bis zu zwölf Meter weit vom
-
 Drachen weggestoßen.
 
 ###### Bronzedrachennestling
@@ -36365,20 +36025,16 @@ Drachen weggestoßen.
 Mittelgroßer Drache, rechtschaffen gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 32 (5W8+10)
-
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 10 (+0) 15 (+2) 12 (+1) 11 (+0) 15 (+2)
 
 Rettungswürfe Ges +2, Kon +4, Wei +2, Cha +4
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
 Schadensimmunitäten Blitz
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 2 (450 EP)
@@ -36389,7 +36045,6 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W10+3)
-
 Stichschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -36397,6 +36052,7 @@ der folgenden Odemwaffen ein:
 
 **Blitzodem:** Der Drache atmet einen Blitzstrahl in einer
 zwölf Meter langen, 1,5 Meter breiten Linie aus.
+
 Jede Kreatur in der Linie muss einen SG-12-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 16 (3W10) Blitzschaden,
@@ -36406,11 +36062,8 @@ anderenfalls die Hälfte.
 Energie in einem Kegel von neun Metern aus.
 
 Jede Kreatur in diesem Bereich muss einen SG-12-
-
 Stärkerettungswurf bestehen. Scheitert der Wurf,
-
 wird die Kreatur bis zu neun Meter weit vom
-
 Drachen weggestoßen.
 
 ###### Golddrache
@@ -36420,22 +36073,17 @@ Drachen weggestoßen.
 Gigantischer Drache, rechtschaffen gut
 
 Rüstungsklasse 22 (natürliche Rüstung)
-
 Trefferpunkte 546 (28W20+252)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 30 (+10) 14 (+2) 29 (+9) 18 (+4) 17 (+3) 28 (+9)
 
 Rettungswürfe Ges +9, Kon +16, Wei +10, Cha +16
 Fertigkeiten Heimlichkeit +10, Motiv erkennen +17,
-
 Überzeugen +16, Wahrnehmung +9
 Schadensimmunitäten Feuer
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 27
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 24 (62.000 EP)
@@ -36454,17 +36102,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 21 (2W10+10)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W6+10)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 19 (2W8+10)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -36483,11 +36128,9 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des
 Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -36504,6 +36147,7 @@ der folgenden Odemwaffen ein:
 von 27 Metern aus. Jede Kreatur in diesem Bereich
 muss einen SG-24-Geschicklichkeitsrettungswurf
 ausführen. Scheitert der Wurf, erleidet sie 71 (13W10)
+
 Feuerschaden, anderenfalls die Hälfte.
 
 **Schwächender Odem:** Der Drache atmet Gas in einem
@@ -36511,6 +36155,7 @@ Kegel von 27 Metern aus. Jede Kreatur in diesem Bereich
 muss einen SG-24-Stärkerettungswurf bestehen, oder sie
 ist eine Minute lang bei stärkebasierten Angriffswürfen,
 bei Stärkewürfen und Stärkerettungswürfen im Nachteil.
+
 Eine Kreatur kann den Rettungswurf am Ende jedes
 ihrer Züge wiederholen und den Effekt bei einem
 Erfolg beenden.
@@ -36543,22 +36188,17 @@ Schwanzangriff aus.
 Riesiger Drache, rechtschaffen gut
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 256 (19W12+133)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 14 (+2) 25 (+7) 16 (+3) 15 (+2) 24 (+7)
 
 Rettungswürfe Ges +8, Kon +13, Wei +8, Cha +13
 Fertigkeiten Heimlichkeit +8, Motiv erkennen +8,
-
 Überzeugen +13, Wahrnehmung +14
 Schadensimmunitäten Feuer
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 24
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 17 (18.000 EP)
@@ -36577,17 +36217,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -36606,10 +36243,8 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -36626,6 +36261,7 @@ der folgenden Odemwaffen ein:
 von 18 Metern aus. Jede Kreatur in diesem Bereich
 muss einen SG-21-Geschicklichkeitsrettungswurf
 ausführen. Scheitert der Wurf, erleidet sie 66 (12W10)
+
 Feuerschaden, anderenfalls die Hälfte.
 
 **Schwächender Odem:** Der Drache atmet Gas in einem
@@ -36665,22 +36301,17 @@ Schwanzangriff aus.
 Großer Drache, rechtschaffen gut
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 178 (17W10+85)
-
 Bewegungsrate 12 m, Fliegen 24 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 14 (+2) 21 (+5) 16 (+3) 13 (+1) 20 (+5)
 
 Rettungswürfe Ges +6, Kon +9, Wei +5, Cha +9
 Fertigkeiten Heimlichkeit +6, Motiv erkennen +5,
-
 Überzeugen +9, Wahrnehmung +9
 Schadensimmunitäten Feuer
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 19
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 10 (5.900 EP)
@@ -36694,12 +36325,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -36708,6 +36337,7 @@ der folgenden Odemwaffen ein:
 **Feuerodem:** Der Drache atmet Feuer in einem Kegel von
 neun Metern aus. Jede Kreatur in diesem Bereich muss
 einen SG-17-Geschicklichkeitsrettungswurf ausführen.
+
 Scheitert der Wurf, erleidet sie 55 (10W10)
 
 Feuerschaden, anderenfalls die Hälfte.
@@ -36726,20 +36356,16 @@ wiederholen und den Effekt bei einem Erfolg beenden.
 Mittelgroßer Drache, rechtschaffen gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 60 (8W8+24)
-
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 14 (+2) 17 (+3) 14 (+2) 11 (+0) 16 (+3)
 
 Rettungswürfe Ges +4, Kon +5, Wei +2, Cha +5
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +4
 Schadensimmunitäten Feuer
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 3 (700 EP)
@@ -36750,7 +36376,6 @@ Herausforderungsgrad 3 (700 EP)
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (1W10+4)
-
 Stichschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -36760,6 +36385,7 @@ der folgenden Odemwaffen ein:
 von 4,5 Metern aus. Jede Kreatur in diesem Bereich
 muss einen SG-13-Geschicklichkeitsrettungswurf
 ausführen. Scheitert der Wurf, erleidet sie 22 (4W10)
+
 Feuerschaden, anderenfalls die Hälfte.
 
 **Schwächender Odem:** Der Drache atmet Gas in einem
@@ -36778,22 +36404,17 @@ wiederholen und den Effekt bei einem Erfolg beenden.
 Gigantischer Drache, chaotisch gut
 
 Rüstungsklasse 21 (natürliche Rüstung)
-
 Trefferpunkte 350 (20W20+140)
-
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 12 (+1) 25 (+7) 20 (+5) 17 (+3) 19 (+4)
 
 Rettungswürfe Ges +8, Kon +14, Wei +10, Cha +11
 Fertigkeiten Heimlichkeit +8, Täuschen +11,
-
 Wahrnehmung +17
 Schadensimmunitäten Säure
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 27
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 21 (33.000 EP)
@@ -36810,17 +36431,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +15 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -36839,11 +36457,9 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des
 Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -36903,22 +36519,17 @@ Schwanzangriff aus.
 Riesiger Drache, chaotisch gut
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 184 (16W12+80)
-
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 12 (+1) 21 (+5) 18 (+4) 15 (+2) 17 (+3)
 
 Rettungswürfe Ges +6, Kon +10, Wei +7, Cha +8
 Fertigkeiten Heimlichkeit +6, Täuschen +8,
-
 Wahrnehmung +12
 Schadensimmunitäten Säure
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 22
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 14 (11.500 EP)
@@ -36935,17 +36546,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 15 (2W8+6)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -37010,22 +36618,17 @@ Schwanzangriff aus.
 Großer Drache, chaotisch gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 119 (14W10+42)
-
 Bewegungsrate 12 m, Klettern 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 12 (+1) 17 (+3) 16 (+3) 13 (+1) 15 (+2)
 
 Rettungswürfe Ges +4, Kon +6, Wei +4, Cha +5
 Fertigkeiten Heimlichkeit +4, Täuschen +5,
-
 Wahrnehmung +7
 Schadensimmunitäten Säure
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 17
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 7 (2.900 EP)
@@ -37037,12 +36640,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -37050,6 +36651,7 @@ der folgenden Odemwaffen ein:
 
 **Säureodem:** Der Drache atmet Säure in einer
 zwölf Meter langen, 1,5 Meter breiten Linie aus.
+
 Jede Kreatur in dieser Linie muss einen SG-14-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 40 (9W8) Säureschaden,
@@ -37073,20 +36675,16 @@ Effekt bei einem Erfolg beenden.
 Mittelgroßer Drache, chaotisch gut
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 22 (4W8+4)
-
 Bewegungsrate 9 m, Klettern 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 12 (+1) 13 (+1) 14 (+2) 11 (+0) 13 (+1)
 
 Rettungswürfe Ges +3, Kon +3, Wei +2, Cha +3
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +4
 Schadensimmunitäten Säure
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 1 (200 EP)
@@ -37095,7 +36693,6 @@ Herausforderungsgrad 1 (200 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W10+2)
-
 Stichschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -37105,11 +36702,8 @@ der folgenden Odemwaffen ein:
 sechs Meter langen, 1,5 Meter breiten Linie aus.
 
 Jede Kreatur in dieser Linie muss einen SG-11-
-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
-
 der Wurf, erleidet sie 18 (4W8) Säureschaden,
-
 anderenfalls die Hälfte.
 
 **Bremsender Odem:** Der Drache atmet Gas in einem
@@ -37132,22 +36726,17 @@ Effekt bei einem Erfolg beenden.
 Gigantischer Drache, chaotisch gut
 
 Rüstungsklasse 20 (natürliche Rüstung)
-
 Trefferpunkte 297 (17W20+119)
-
 Bewegungsrate 12 m, Graben 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 10 (+0) 25 (+7) 16 (+3) 15 (+2) 19 (+4)
 
 Rettungswürfe Ges +6, Kon +13, Wei +8, Cha +10
 Fertigkeiten Geschichte +9, Heimlichkeit +6,
-
 Überzeugen +10, Wahrnehmung +14
 Schadensimmunitäten Feuer
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 24
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 20 (25.000 EP)
@@ -37164,17 +36753,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -37193,10 +36779,8 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -37219,6 +36803,7 @@ sie 56 (16W6) Feuerschaden, anderenfalls die Hälfte.
 Kegel von 27 Metern aus. Jede Kreatur in dem
 Bereich muss einen SG-21-Konstitutionsrettungswurf
 bestehen, oder sie ist zehn Minuten lang bewusstlos.
+
 Dieser Effekt endet bei einer Kreatur, wenn sie Schaden
 erleidet oder jemand sie mit einer Aktion aufweckt.
 
@@ -37250,22 +36835,17 @@ Schwanzangriff aus.
 Riesiger Drache, chaotisch gut
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 172 (15W12+75)
-
 Bewegungsrate 12 m, Fliegen 24 m, Graben 9 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 10 (+0) 21 (+5) 14 (+2) 13 (+1) 17 (+3)
 
 Rettungswürfe Ges +5, Kon +10, Wei +6, Cha +8
 Fertigkeiten Geschichte +7, Heimlichkeit +5,
-
 Überzeugen +8, Wahrnehmung +11
 Schadensimmunitäten Feuer
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 21
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 13 (10.000 EP)
@@ -37282,17 +36862,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 15 (2W8+6)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -37350,22 +36927,17 @@ Schwanzangriff aus.
 Großer Drache, chaotisch gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 110 (13W10+39)
-
 Bewegungsrate 12 m, Graben 6 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 17 (+3) 12 (+1) 11 (+0) 15 (+2)
 
 Rettungswürfe Ges +3, Kon +6, Wei +3, Cha +5
 Fertigkeiten Heimlichkeit +3, Überzeugen +5,
-
 Wahrnehmung +6
 Schadensimmunitäten Feuer
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 16
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 6 (2.300 EP)
@@ -37377,12 +36949,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -37392,17 +36962,15 @@ der folgenden Odemwaffen ein:
 zwölf Meter langen, 1,5 Meter breiten Linie aus.
 
 Jede Kreatur in dieser Linie muss einen SG-14-
-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
-
 der Wurf, erleidet sie 42 (12W6) Feuerschaden,
-
 anderenfalls die Hälfte.
 
 **Schlafodem:** Der Drache atmet Schlafgas in einem
 Kegel von neun Metern aus. Jede Kreatur in diesem
 Bereich muss einen SG-14-Konstitutionsrettungswurf
 bestehen, oder sie ist fünf Minuten lang bewusstlos.
+
 Dieser Effekt endet bei einer Kreatur, wenn sie Schaden
 erleidet oder jemand sie mit einer Aktion aufweckt.
 
@@ -37411,20 +36979,16 @@ erleidet oder jemand sie mit einer Aktion aufweckt.
 Mittelgroßer Drache, chaotisch gut
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 16 (3W8+3)
-
 Bewegungsrate 9 m, Fliegen 18 m, Graben 4,5 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 10 (+0) 13 (+1) 10 (+0) 11 (+0) 13 (+1)
 
 Rettungswürfe Ges +2, Kon +3, Wei +2, Cha +3
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
 Schadensimmunitäten Feuer
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 1 (200 EP)
@@ -37433,7 +36997,6 @@ Herausforderungsgrad 1 (200 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W10+2)
-
 Stichschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -37443,17 +37006,15 @@ der folgenden Odemwaffen ein:
 sechs Meter langen, 1,5 Meter breiten Linie aus.
 
 Jede Kreatur in dieser Linie muss einen SG-11-
-
 Geschicklichkeitsrettungswurf ausführen. Scheitert
-
 der Wurf, erleidet sie 14 (4W6) Feuerschaden,
-
 anderenfalls die Hälfte.
 
 **Schlafodem:** Der Drache atmet Schlafgas in einem
 Kegel von 4,5 Metern aus. Jede Kreatur in diesem
 Bereich muss einen SG-11-Konstitutionsrettungswurf
 bestehen, oder sie ist eine Minute lang bewusstlos.
+
 Dieser Effekt endet bei einer Kreatur, wenn sie Schaden
 erleidet oder jemand sie mit einer Aktion aufweckt.
 
@@ -37464,22 +37025,17 @@ erleidet oder jemand sie mit einer Aktion aufweckt.
 Gigantischer Drache, rechtschaffen gut
 
 Rüstungsklasse 22 (natürliche Rüstung)
-
 Trefferpunkte 487 (25W20+225)
-
 Bewegungsrate 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 30 (+10) 10 (+0) 29 (+9) 18 (+4) 15 (+2) 23 (+6)
 
 Rettungswürfe Ges +7, Kon +16, Wei +9, Cha +13
 Fertigkeiten Arkane Kunde +11, Geschichte +11,
-
 Heimlichkeit +7, Wahrnehmung +16
 Schadensimmunitäten Kälte
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 26
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 23 (50.000 EP)
@@ -37496,17 +37052,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 21 (2W10+10)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W6+10)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 19 (2W8+10)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl
@@ -37525,11 +37078,9 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des
 Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -37546,12 +37097,14 @@ der folgenden Odemwaffen ein:
 Kegel von 27 Metern aus. Jede Kreatur in diesem
 Bereich muss einen SG-24-Konstitutionsrettungswurf
 ausführen. Scheitert der Wurf, erleidet sie 67 (15W8)
+
 Kälteschaden, anderenfalls die Hälfte.
 
 **Lähmender Odem:** Der Drache atmet lähmendes Gas in
 einem Kegel von 27 Metern aus. Jede Kreatur in diesem
 Bereich muss einen SG-24-Konstitutionsrettungswurf
 bestehen, oder sie ist eine Minute lang gelähmt.
+
 Eine Kreatur kann den Rettungswurf am Ende jedes
 ihrer Züge wiederholen und den Effekt bei einem
 Erfolg beenden.
@@ -37584,22 +37137,17 @@ Schwanzangriff aus.
 Riesiger Drache, rechtschaffen gut
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 243 (18W12+126)
-
 Bewegungsrate 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 10 (+0) 25 (+7) 16 (+3) 13 (+1) 21 (+5)
 
 Rettungswürfe Ges +5, Kon +12, Wei +6, Cha +10
 Fertigkeiten Arkane Kunde +8, Geschichte +8,
-
 Heimlichkeit +5, Wahrnehmung +11
 Schadensimmunitäten Kälte
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 21
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 16 (15.000 EP)
@@ -37616,17 +37164,14 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 19 (2W10+8)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Wuchtschaden.
 
 **Furchterregende Präsenz:** Jede Kreatur nach Wahl des
@@ -37645,11 +37190,9 @@ Gestalt eines Humanoiden oder Tieres an, dessen
 Herausforderungsgrad nicht höher ist als sein eigener,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des
 Drachen).
-
 In der neuen Gestalt behält der Drache Gesinnung,
 Trefferpunkte, Trefferwürfel, Sprechfähigkeit, Übung,
 legendäre Resistenzen, Hortaktionen, Intelligenz-,
@@ -37664,7 +37207,6 @@ eine der folgenden Odemwaffen ein:
 
 **Kälteodem:** Der Drache atmet einen eisigen
 Stoß in einem Kegel von 18 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-20-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet sie 58 (13W8) Kälteschaden,
@@ -37672,7 +37214,6 @@ anderenfalls die Hälfte.
 
 **Lähmender Odem:** Der Drache atmet lähmendes
 Gas in einem Kegel von 18 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen
 SG-20-Konstitutionsrettungswurf bestehen,
 oder sie ist eine Minute lang gelähmt. Eine Kreatur
@@ -37708,13 +37249,10 @@ Schwanzangriff aus.
 Großer Drache, rechtschaffen gut
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 168 (16W10+80)
-
 Bewegungsrate 12 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 10 (+0) 21 (+5) 14 (+2) 11 (+0) 19 (+4)
 
 Rettungswürfe Ges +4, Kon +9, Wei +4, Cha +8
@@ -37722,7 +37260,6 @@ Fertigkeiten Arkane Kunde +6, Geschichte +6,
 Heimlichkeit +4, Wahrnehmung +8
 Schadensimmunitäten Kälte
 Sinne Blindsicht 9 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 18
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 9 (5.000 EP)
@@ -37734,12 +37271,10 @@ einen mit seinem Biss und zwei mit seinen Klauen.
 
 **Biss:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -37749,21 +37284,17 @@ der folgenden Odemwaffen ein:
 Metern Länge eisige Luft aus. Jede Kreatur in diesem
 Bereich muss einen SG-17-Konstitutionsrettungswurf
 ausführen. Scheitert der Wurf, erleidet sie 54 (12W8)
+
 Kälteschaden, anderenfalls die Hälfte.
 
 **Lähmender Odem:** Der Drache atmet lähmendes
 Gas in einem Kegel von neun Metern aus.
 
 Jede Kreatur in diesem Bereich muss einen SG-17-
-
 Konstitutionsrettungswurf bestehen, oder sie ist
-
 eine Minute lang gelähmt. Eine Kreatur kann
-
 den Rettungswurf am Ende jedes ihrer Züge
-
 wiederholen und den Effekt bei einem Erfolg
-
 beenden.
 
 ###### Silberdrachennestling
@@ -37771,20 +37302,16 @@ beenden.
 Mittelgroßer Drache, rechtschaffen gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 45 (6W8+18)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 17 (+3) 12 (+1) 11 (+0) 15 (+2)
 
 Rettungswürfe Ges +2, Kon +5, Wei +2, Cha +4
 Fertigkeiten Heimlichkeit +2, Wahrnehmung +4
 Schadensimmunitäten Kälte
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 14
 Sprachen Drakonisch
 Herausforderungsgrad 2 (450 EP)
@@ -37793,7 +37320,6 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (1W10+4)
-
 Stichschaden.
 
 **Odemwaffen (Aufladung 5–6):** Der Drache setzt eine
@@ -37819,13 +37345,10 @@ und den Effekt bei einem Erfolg beenden.
 Gigantischer Drache, neutral
 
 Rüstungsklasse 20 (natürliche Rüstung)
-
 Trefferpunkte 341 (22W20+110)
-
 Bewegungsrate 6 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 25 (+7) 10 (+0) 20 (+5) 10 (+0) 12 (+1) 12 (+1)
 
 Rettungswürfe Ges +6, Kon +11, Wei +7
@@ -37841,23 +37364,19 @@ Wasser atmen.
 
 **Mehrfachangriff:** Die Drachenschildkröte führt drei
 Angriffe aus: einen Biss- und zwei Klauenangriffe.
-
 Anstelle ihrer zwei Klauenangriffe kann sie einen
 Schwanzangriff ausführen.
 
 **Biss:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 26 (3W12+7)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 16 (2W8+7)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 26 (3W12+7)
-
 Wuchtschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-20-Stärkerettungswurf bestehen, oder es
 wird bis zu drei Meter weit von der Drachenschildkröte
@@ -37876,13 +37395,10 @@ gegen diesen Schaden.
 Große Monstrosität, chaotisch böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 123 (13W10+52)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 16 (+3) 18 (+4) 13 (+1) 14 (+2) 12 (+1)
 
 Fertigkeiten Heimlichkeit +9, Wahrnehmung +5
@@ -37895,7 +37411,6 @@ angeborenen Zauberwirken der Drinne ist Weisheit
 (Zauberrettungswurf-SG 13): Der Drinne kann
 folgende angeborene Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Tanzende Lichter
 Je 1-mal täglich: Dunkelheit, Feenfeuer
 
@@ -37923,18 +37438,15 @@ ersetzen.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 2 (1W4)
-
 Stichschaden plus 9 (2W8) Giftschaden.
 
 **Langschwert:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Hiebschaden oder 8 (1W10+3) Hiebschaden bei
 zweihändiger Führung.
 
 **Langbogen:** Fernkampfwaffenangriff: +6 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Stichschaden plus 4 (1W8) Giftschaden.
 
 ###### Drow (Elf)
@@ -37942,13 +37454,10 @@ Stichschaden plus 4 (1W8) Giftschaden.
 Mittelgroßer Humanoide (Elf), neutral böse
 
 Rüstungsklasse 15 (Kettenhemd)
-
 Trefferpunkte 13 (3W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 14 (+2) 10 (+0) 11 (+0) 11 (+0) 12 (+1)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
@@ -37961,7 +37470,6 @@ zum Zauberwirken des Drow ist Charisma
 (Zauberrettungswurf-SG 11). Er kann die folgenden
 Zauber wirken, ohne Materialkomponenten zu
 benötigen:
-
 Beliebig oft: Tanzende Lichter
 Je 1-mal täglich: Dunkelheit, Feenfeuer
 
@@ -37977,18 +37485,15 @@ zum Einschlafen gebracht werden.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Handarmbrust:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 9/36 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden, und das Ziel muss einen SG-13-
 Konstitutionsrettungswurf bestehen, oder es ist eine
 Stunde lang vergiftet. Wenn der Rettungswurf um
 mindestens 5 Punkte scheitert, ist das Ziel außerdem
 bewusstlos, solange es auf diese Art vergiftet ist.
-
 Das Ziel erwacht, wenn es Schaden erleidet oder von
 einer anderen Kreatur als Aktion wachgerüttelt wird.
 
@@ -37997,13 +37502,10 @@ einer anderen Kreatur als Aktion wachgerüttelt wird.
 Mittelgroßes Feenwesen, neutral
 
 Rüstungsklasse 11 (16 mit Rindenhaut)
-
 Trefferpunkte 22 (5W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 12 (+1) 11 (+0) 14 (+2) 15 (+2) 18 (+4)
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +4
@@ -38016,11 +37518,9 @@ angeborenen Zauberwirken der Dryade ist Charisma
 (Zauberrettungswurf-SG 14). Die Dryade kann folgende
 angeborene Zauber wirken, ohne Materialkomponenten
 zu benötigen:
-
 Beliebig oft: Druidenkunst
 Je 3-mal täglich: Gute Beeren, Verstricken
 Je 1-mal täglich: Rindenhaut, Shillelagh, Spurloses
-
 Gehen
 
 **Baumwandeln:** Einmal in jedem ihrer Züge kann die
@@ -38044,7 +37544,6 @@ sie ihre Sprache.
 **Knüppel:** Nahkampfwaffenangriff: +2 auf Treffer
 (+6 auf Treffer mit Shillelagh), Reichweite 1,5 m, ein Ziel.
 Treffer: 2 (1W4) Wuchtschaden oder 8 (1W8+4)
-
 Wuchtschaden mit Shillelagh.
 
 **Feenbezauberung:** Die Dryade zielt auf einen
@@ -38066,7 +37565,6 @@ als die des Ziels begibt oder den Effekt als Bonusaktion
 beendet. Bei einem erfolgreichen Rettungswurf des Ziels
 ist dieses 24 Stunden lang gegen die Feenbezauberung
 der Dryade immun.
-
 Die Dryade kann höchstens einen Humanoiden und
 bis zu drei Tiere zugleich bezaubern.
 
@@ -38077,13 +37575,10 @@ bis zu drei Tiere zugleich bezaubern.
 Großer Elementar, chaotisch gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 161 (14W10+84)
-
 Bewegungsrate 9 m, Fliegen 27 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 15 (+2) 22 (+6) 15 (+2) 16 (+3) 20 (+5)
 
 Rettungswürfe Ges +6, Wei +7, Cha +9
@@ -38119,7 +37614,6 @@ dem Krummsäbel aus.
 
 **Krummsäbel:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Hiebschaden plus 3 (1W6) Blitz- oder Schallschaden
 (nach Wahl des Dschinnis).
 
@@ -38136,12 +37630,10 @@ den Wirbelwind bis zu 18 Meter weit bewegen. Vom
 Wirbelwind festgesetzte Kreaturen bewegen sich mit
 diesem. Der Wirbelwind endet, sobald der Dschinni
 ihn nicht mehr sehen kann.
-
 Eine Kreatur kann ihre Aktion verwenden, um zu
 versuchen, eine vom Wirbelwind festgesetzte Kreatur
 einschließlich sich selbst zu befreien. Dazu ist
 ein erfolgreicher SG-18-Stärkewurf erforderlich.
-
 Die Kreatur ist dann nicht mehr festgesetzt und
 bewegt sich an die dem Wirbelwind nächste Stelle.
 
@@ -38150,13 +37642,10 @@ bewegt sich an die dem Wirbelwind nächste Stelle.
 Großer Elementar, rechtschaffen böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 200 (16W10+112)
-
 Bewegungsrate 12 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 12 (+1) 24 (+7) 16 (+3) 15 (+2) 16 (+3)
 
 Rettungswürfe Int +7, Wei +6, Cha +7
@@ -38190,12 +37679,10 @@ schleudern-Angriff ein.
 
 **Krummsäbel:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W6+6)
-
 Hiebschaden plus 7 (2W6) Feuerschaden.
 
 **Flamme schleudern:** Fernkampf-Zauberangriff: +7 auf
 Treffer, Reichweite 36 m, ein Ziel. Treffer: 17 (5W6)
-
 Feuerschaden.
 
 ###### Duergar
@@ -38203,13 +37690,10 @@ Feuerschaden.
 Mittelgroßer Humanoide (Zwerg), rechtschaffen böse
 
 Rüstungsklasse 16 (Schuppenpanzer, Schild)
-
 Trefferpunkte 26 (4W8+8)
-
 Bewegungsrate 7,5 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 11 (+0) 14 (+2) 11 (+0) 10 (+0) 9 (−1)
 
 Schadensresistenzen Gift
@@ -38228,9 +37712,7 @@ ist der Duergar bei Angriffs-, und Weisheitswürfen
 
 **Aktionen**
 
-Vergrößern (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Der Duergar wächst auf magische Art
+**Vergrößern (wird nach kurzer oder langer Rast aufgeladen):** Der Duergar wächst auf magische Art
 und bleibt eine Minute lang groß, ebenso alles, was er
 trägt oder hält. Vergrößert ist der Duergar groß, sein
 Schadenswürfel bei stärkebasierten Waffenangriffen
@@ -38241,7 +37723,6 @@ zu werden, nimmt er die maximal mögliche Größe an.
 
 **Kriegspicke:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden oder 11 (2W8+2) Stichschaden,
 wenn vergrößert.
 
@@ -38250,9 +37731,7 @@ Treffer, Reichweite 1,5 m oder Reichweite 9/36 m, ein
 Ziel. Treffer: 5 (1W6+2) Stichschaden oder 9 (2W6+2)
 Stichschaden, wenn vergrößert.
 
-Unsichtbarkeit (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Der Duergar ist bis zu eine Stunde lang
+**Unsichtbarkeit (wird nach kurzer oder langer Rast aufgeladen):** Der Duergar ist bis zu eine Stunde lang
 auf magische Art unsichtbar, bis er angreift, einen
 Zauber wirkt, Vergrößern einsetzt, oder bis seine
 Konzentration unterbrochen wird (wie bei einem
@@ -38265,11 +37744,9 @@ Kleine Monstrosität, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 22 (5W6+5)
-
 Bewegungsrate 3 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 12 (+1) 13 (+1) 2 (−4) 10 (+0) 5 (−3)
 
 Fertigkeiten Heimlichkeit +3
@@ -38289,22 +37766,18 @@ Stalagmiten zu unterscheiden.
 
 **Zermalmen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 6 (1W6+3)
-
 Wuchtschaden, und der Düstermantel heftet sich an
 das Ziel an. Wenn das Ziel höchstens mittelgroß und
 der Düstermantel beim Angriffswurf im Vorteil ist,
 umgibt er beim Anheften dessen Kopf. Das Ziel ist blind
 und kann nicht atmen, solange der Düstermantel auf
 diese Art angeheftet ist.
-
 Solange der Düstermantel an das Ziel angeheftet ist,
 kann er keine andere Kreatur als das Ziel angreifen,
 ist jedoch bei seinen Angriffswürfen im Vorteil.
-
 Die Bewegungsrate des angehefteten Düstermantels
 wird zu 0. Er bewegt sich mit dem Ziel und kann keine
 Boni auf seine Bewegungsrate nutzen.
-
 Die Kreatur kann den Düstermantel mit einem
 erfolgreichen SG-13-Stärkewurf als Aktion abschütteln.
 In seinem Zug kann der Düstermantel sich vom Ziel
@@ -38314,7 +37787,6 @@ verwendet.
 **Aura der Dunkelheit (1-mal täglich):** Magische Dunkelheit
 geht im Radius von 4,5 Metern vom Düstermantel aus.
 Sie bewegt sich mit ihm und reicht auch um Ecken.
-
 Die Dunkelheit bleibt bis zu zehn Minuten bestehen,
 solange der Düstermantel sich konzentriert (wie auf
 einen Zauber). Dunkelsicht kann diese Dunkelheit nicht
@@ -38331,17 +37803,13 @@ lichterzeugende Zauber gebannt.
 Mittelgroßer Humanoide (Echsenmensch), neutral
 
 Rüstungsklasse 15 (natürliche Rüstung, Schild)
-
 Trefferpunkte 22 (4W8+4)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 10 (+0) 13 (+1) 7 (−2) 12 (+1) 7 (−2)
 
 Fertigkeiten Heimlichkeit +4, Überlebenskunst +5,
-
 Wahrnehmung +3
 Sinne Passive Wahrnehmung 13
 Sprachen Drakonisch
@@ -38357,12 +37825,10 @@ Nahkampfangriffe aus, jeden mit einer anderen Waffe.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Dornenschild:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Schwerer Knüppel:** Nahkampfwaffenangriff: +4 auf
@@ -38379,18 +37845,15 @@ Großes celestisches Wesen, rechtschaffen gut
 
 Rüstungsklasse 12
 Trefferpunkte 67 (9W10+18)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 14 (+2) 15 (+2) 11 (+0) 17 (+3) 16 (+3)
 
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bezaubert, Gelähmt, Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 13
 Sprachen Celestisch, Elfisch, Sylvanisch, Telepathie
-
 auf 18 m
 Herausforderungsgrad 5 (1.800 EP)
 
@@ -38399,12 +37862,9 @@ angeborenen Zauberwirken des Einhorns ist Charisma
 (Zauberrettungswurf-SG 14). Es kann folgende
 angeborene Zauber wirken, ohne Komponenten
 zu benötigen:
-
 Beliebig oft: Druidenkunst, Gutes und Böses entdecken,
-
 Spurloses Gehen
 Je 1-mal täglich: Gefühle besänftigen, Gutes und Böses
-
 bannen, Verstricken
 
 **Magieresistenz:** Das Einhorn ist bei Rettungswürfen
@@ -38427,18 +37887,15 @@ einen Huf- und einen Hornangriff.
 
 **Horn:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4)
-
 Stichschaden.
 
 **Hufe:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
 
 **Heilende Berührung (3-mal täglich):** Das Einhorn
 berührt eine andere Kreatur mit seinem Horn. Das Ziel
 erhält magisch 11 (2W8+2) Trefferpunkte zurück.
-
 Außerdem entfernt die Berührung alle Krankheiten
 und neutralisiert alle Gifte, die auf das Ziel wirken.
 
@@ -38478,25 +37935,19 @@ Hufen aus.
 Großer Elementar, neutral
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 126 (12W10+60)
-
 Bewegungsrate 9 m, Graben 9 m
 
 STR GES KON INT WEI CHA
-
 20 (+5) 8 (−1) 20 (+5) 5 (−3) 10 (+0) 5 (−3)
 
 Schadensanfälligkeiten Schall
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bewusstlos, Erschöpft, Gelähmt,
-
 Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m,
-
 Passive Wahrnehmung 10
 Sprachen Terral
 Herausforderungsgrad 5 (1.800 EP)
@@ -38516,7 +37967,6 @@ Hiebangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 14 (2W8+5)
-
 Wuchtschaden.
 
 ###### Feuerelementar
@@ -38525,21 +37975,16 @@ Großer Elementar, neutral
 
 Rüstungsklasse 13
 Trefferpunkte 102 (12W10+36)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 17 (+3) 16 (+3) 6 (−2) 10 (+0) 7 (−2)
 
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Bewusstlos, Erschöpft,
-
 Festgesetzt, Gelähmt, Gepackt, Liegend, Vergiftet,
-
 Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Ignal
@@ -38552,7 +37997,6 @@ neun Metern dämmriges Licht.
 **Feuergestalt:** Der Elementar kann sich durch enge
 Bereiche mit einer Breite von nur 2,5 Zentimetern
 bewegen, ohne sich quetschen zu müssen.
-
 Eine Kreatur, die den Elementar berührt oder mit
 einem Nahkampfangriff trifft, während sie sich im
 Abstand von bis zu 1,5 Metern von ihm befindet,
@@ -38562,7 +38006,6 @@ Kreatur eindringen und dort stoppen. Wenn er in
 seinem Zug erstmals in den Bereich der Kreatur gelangt,
 erleidet diese 5 (1W10) Feuerschaden und fängt Feuer.
 Sie erleidet zu Beginn jedes ihrer Züge 5 (1W10)
-
 Feuerschaden, bis eine Kreatur eine Aktion verwendet,
 um das Feuer zu löschen.
 
@@ -38578,7 +38021,6 @@ Berührungsangriffe aus.
 
 **Berührung:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Feuerschaden. Wenn das Ziel eine Kreatur oder ein
 brennbares Objekt ist, fängt es Feuer. Es erleidet
 zu Beginn jedes seiner Züge 5 (1W10) Feuerschaden,
@@ -38591,19 +38033,15 @@ Großer Elementar, neutral
 
 Rüstungsklasse 15
 Trefferpunkte 90 (12W10+24)
-
 Bewegungsrate 0 m, Fliegen 27 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 14 (+2) 20 (+5) 14 (+2) 6 (−2) 10 (+0) 6 (−2)
 
 Schadensresistenzen Blitz, Schall; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bewusstlos, Erschöpft, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Aural
@@ -38622,7 +38060,6 @@ Hiebangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W8+5)
-
 Wuchtschaden.
 
 **Wirbelwind (Aufladung 4–6):** Jede Kreatur im Bereich
@@ -38638,7 +38075,6 @@ wurde. Kollidiert das Ziel mit einer anderen Kreatur,
 muss diese einen SG-13-Geschicklichkeitsrettungswurf
 bestehen, oder sie erleidet den gleichen Schaden und
 wird umgestoßen.
-
 Ist der Rettungswurf erfolgreich, erleidet das Ziel
 den halben Wuchtschaden und wird weder weg- noch
 umgestoßen.
@@ -38648,23 +38084,17 @@ umgestoßen.
 Großer Elementar, neutral
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 114 (12W10+48)
-
 Bewegungsrate 9 m, Schwimmen 27 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 14 (+2) 18 (+4) 5 (−3) 10 (+0) 8 (−1)
 
 Schadensresistenzen Säure; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bewusstlos, Erschöpft,
-
 Festgesetzt, Gelähmt, Gepackt, Liegend, Vergiftet,
-
 Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Aqual
@@ -38687,9 +38117,7 @@ Hiebangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Wuchtschaden.
-
 Überschutt (Aufladung 4–6): Jede Kreatur im Bereich
 des Elementars muss einen SG-15-Stärkerettungswurf
 ausführen. Scheitert der Wurf, so erleidet das Ziel
@@ -38700,7 +38128,6 @@ ist es festgesetzt und kann nicht atmen, es sei denn,
 es verfügt über Wasseratmung. Wenn der Rettungswurf
 erfolgreich ist, wird das Ziel aus dem Bereich des
 Elementars gestoßen.
-
 Der Elementar kann eine große Kreatur oder bis zu
 zwei höchstens mittelgroße Kreaturen zugleich gepackt
 halten. Zu Beginn jedes Zugs des Elementars erleidet
@@ -38718,22 +38145,17 @@ sein muss.
 Mittelgroßes celestisches Wesen, rechtschaffen gut
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 136 (16W8+64)
-
 Bewegungsrate 9 m, Fliegen 27 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 18 (+4) 18 (+4) 17 (+3) 20 (+5) 20 (+5)
 
 Rettungswürfe Wei +9, Cha +9
 Fertigkeiten Motiv erkennen +9, Wahrnehmung +9
 Schadensresistenzen Gleißend; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe
 Zustandsimmunitäten Bezaubert, Erschöpft,
-
 Verängstigt
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 19
 Sprachen Alle, Telepathie auf 36 m
@@ -38744,7 +38166,6 @@ Zauberwirken des Devas ist Charisma
 (Zauberrettungswurf-SG 17). Der Deva kann folgende
 angeborene Zauber wirken, wobei er nur verbale
 Komponenten braucht:
-
 Beliebig oft: Gutes und Böses entdecken
 Je 1-mal täglich: Heiliges Gespräch, Tote erwecken
 
@@ -38763,7 +38184,6 @@ Nahkampfangriffe aus.
 
 **Streitkolben:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W6+4)
-
 Wuchtschaden plus 18 (4W8) gleißender Schaden.
 
 **Gestalt ändern:** Der Deva nimmt magisch die Gestalt
@@ -38771,10 +38191,8 @@ eines Humanoiden eines oder Tieres an, dessen
 Herausforderungsgrad seinen eigenen nicht überschreitet,
 oder er verwandelt sich wieder in seine wahre Gestalt.
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
-
 Ausrüstung, die er trägt oder hält, wird von der neuen
 Gestalt absorbiert oder getragen (nach Wahl des Devas).
-
 In anderer Gestalt behält der Deva seine Spielwerte
 und seine Sprechfähigkeit bei, seine RK, Bewegungsmodi,
 Stärke, Geschicklichkeit und Spezialsinne werden durch
@@ -38794,22 +38212,17 @@ Taubheit befreit.
 Großes celestisches Wesen, rechtschaffen gut
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 200 (16W10+112)
-
 Bewegungsrate 12 m, Fliegen 36 m
 
 STR GES KON INT WEI CHA
-
 24 (+7) 20 (+5) 24 (+7) 19 (+4) 22 (+6) 25 (+7)
 
 Rettungswürfe Kon +12, Wei +11, Cha +12
 Fertigkeiten Wahrnehmung +11
 Schadensresistenzen Gleißend; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe
 Zustandsimmunitäten Bezaubert, Erschöpft,
-
 Verängstigt
 Sinne Wahrer Blick 36 m, Passive Wahrnehmung 21
 Sprachen Alle, Telepathie auf 36 m
@@ -38820,16 +38233,11 @@ zum Zauberwirken des Planetars ist Charisma
 (Zauberrettungswurf-SG 20). Der Planetar kann
 folgende angeborene Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Gutes und Böses entdecken,
-
 Unsichtbarkeit (nur auf sich selbst)
-
 Je 3-mal täglich: Flammenschlag, Gutes und Böses
-
 bannen, Klingenbarriere, Tote erwecken
 Je 1-mal täglich: Heiliges Gespräch, Insektenplage,
-
 Wetterkontrolle
 
 **Engelswaffen:** Die Waffenangriffe des Planetars sind
@@ -38863,23 +38271,18 @@ und Taubheit befreit.
 Großes celestisches Wesen, rechtschaffen gut
 
 Rüstungsklasse 21 (natürliche Rüstung)
-
 Trefferpunkte 243 (18W10+144)
-
 Bewegungsrate 15 m, Fliegen 45 m
 
 STR GES KON INT WEI CHA
-
 26 (+8) 22 (+6) 26 (+8) 25 (+7) 25 (+7) 30 (+10)
 
 Rettungswürfe Int +14, Wei +14, Cha +17
 Fertigkeiten Wahrnehmung +14
 Schadensresistenzen Gleißend; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe
 Schadensimmunitäten Gift, Nekrotisch
 Zustandsimmunitäten Bezaubert, Erschöpft,
-
 Verängstigt, Vergiftet
 Sinne Wahrer Blick 36 m, Passive Wahrnehmung 24
 Sprachen Alle, Telepathie auf 36 m
@@ -38890,13 +38293,9 @@ zum Zauberwirken des Solars ist Charisma
 (Zauberrettungswurf-SG 25). Der Solar kann
 folgende angeborenen Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Gutes und Böses entdecken,
-
 Unsichtbarkeit (nur auf sich selbst)
-
 Je 3-mal täglich: Auferstehung, Gutes und Böses
-
 bannen, Klingenbarriere
 Je 1-mal täglich: Heiliges Gespräch, Wetterkontrolle
 
@@ -38921,9 +38320,7 @@ Treffer, Reichweite 1,5 m, ein Ziel. Treffer: 22 (4W6+8)
 Hiebschaden plus 27 (6W8) gleißender Schaden.
 
 **Langbogen des Tötens:** Fernkampfwaffenangriff:
-
 +13 auf Treffer, Reichweite 45/180 m, ein Ziel.
-
 Treffer: 15 (2W8+6) Stichschaden plus 27 (6W8)
 gleißender Schaden. Wenn das Ziel eine Kreatur ist,
 die höchstens 100 Trefferpunkte hat, muss es einen
@@ -38952,7 +38349,6 @@ Der Solar kann drei legendäre Aktionen entsprechend
 den unten aufgeführten Optionen ausführen. Er kann
 jeweils nur eine legendäre Aktionsmöglichkeit und nur
 am Ende des Zugs einer anderen Kreatur ausführen.
-
 Der Solar erhält verbrauchte legendäre Aktionen am
 Anfang seines Zugs zurück.
 
@@ -38962,9 +38358,7 @@ seiner Wahl im Radius von drei Metern muss einen
 SG-23-Geschicklichkeitsrettungswurf ausführen.
 
 Scheitert dieser, erleidet sie 14 (4W6) Feuerschaden
-
 plus 14 (4W6) gleißenden Schaden, anderenfalls die
-
 Hälfte.
 
 **Blendender Blick (kostet 3 Aktionen):** Der Solar zielt
@@ -38983,13 +38377,10 @@ Ausrüstung, die er trägt oder hält, magisch bis zu
 Großer Riese, chaotisch böse
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 85 (10W10+30)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 8 (−1) 17 (+3) 6 (−2) 10 (+0) 8 (−1)
 
 Fertigkeiten Wahrnehmung +4
@@ -39013,12 +38404,10 @@ Morgenstern.
 
 **Morgenstern:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W8+5)
-
 Stichschaden.
 
 **Streitaxt:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W8+5)
-
 Hiebschaden.
 
 ###### Eulenbär
@@ -39026,13 +38415,10 @@ Hiebschaden.
 Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 59 (7W10+21)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 20 (+5) 12 (+1) 17 (+3) 3 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -39051,7 +38437,6 @@ einen Schnabel- und einen Klauenangriff.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W8+5)
-
 Hiebschaden.
 
 **Schnabel:** Nahkampfwaffenangriff: +7 auf Treffer,
@@ -39065,13 +38450,10 @@ Stichschaden.
 Winziges Feenwesen, neutral gut
 
 Rüstungsklasse 15 (Lederrüstung)
-
 Trefferpunkte 2 (1W4)
-
 Bewegungsrate 3 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 3 (−4) 18 (+4) 10 (+0) 14 (+2) 13 (+1) 11 (+0)
 
 Fertigkeiten Heimlichkeit +8, Wahrnehmung +3
@@ -39103,7 +38485,6 @@ scheitert der Rettungswurf automatisch.
 **Unsichtbarkeit:** Der Feengeist wird magisch unsichtbar,
 bis er angreift, einen Zauber wirkt oder seine
 Konzentration endet (wie bei einem Zauber).
-
 Ausrüstung, die der Feengeist trägt oder hält,
 ist ebenfalls unsichtbar.
 
@@ -39114,17 +38495,13 @@ ist ebenfalls unsichtbar.
 Mittelgroßer Elementar, chaotisch böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 52 (7W8+21)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 11 (+0) 16 (+3) 6 (−2) 11 (+0) 7 (−2)
 
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe ohne Adamant
 Schadensimmunitäten Gift
 Zustandsimmunitäten Erschöpft, Vergiftet, Versteinert
@@ -39143,12 +38520,10 @@ einen Biss- und einen Klauenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Hiebschaden.
 
 ###### Geist
@@ -39157,21 +38532,16 @@ Mittelgroßer Untoter, jede Gesinnung
 
 Rüstungsklasse 11
 Trefferpunkte 45 (10W8)
-
 Bewegungsrate 0 m, Fliegen 12 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 7 (−2) 13 (+1) 10 (+0) 10 (+0) 12 (+1) 17 (+3)
 
 Schadensresistenzen Blitz, Feuer, Säure, Schall; Hieb,
-
 Stich und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift, Kälte, Nekrotisch
 Zustandsimmunitäten Bezaubert, Erschöpft, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Vergiftet,
-
 Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 11
 Sprachen Alle zu Lebzeiten bekannten Sprachen
@@ -39189,9 +38559,7 @@ wenn er seinen Zug in einem Gegenstand beendet.
 **Aktionen**
 
 **Vernichtende Berührung:** Nahkampfwaffenangriff:
-
 +5 auf Treffer, Reichweite 1,5 m, ein Ziel.
-
 Treffer: 17 (4W6+3) nekrotischer Schaden.
 
 **Ätherische Gestalten:** Der Geist begibt sich von
@@ -39232,10 +38600,8 @@ außer solchen, die Untote vertreiben. Er behält
 Gesinnung, Intelligenz, Weisheit und Charisma sowie
 seine Immunität gegen Bezaubert und Verängstigt bei.
 Ansonsten gelten die Werte des besessenen Ziels.
-
 Wissen, Klassenmerkmale und Übungen des Ziels
 sind jedoch nicht verfügbar.
-
 Die Inbesitznahme bleibt bestehen, bis die
 Trefferpunkte des besessenen Körpers auf 0 sinken,
 der Geist die Inbesitznahme als Bonusaktion beendet
@@ -39256,11 +38622,9 @@ Mittelgroßer Untoter, chaotisch böse
 
 Rüstungsklasse 12
 Trefferpunkte 22 (5W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 15 (+2) 10 (+0) 7 (−2) 10 (+0) 6 (−2)
 
 Schadensimmunitäten Gift
@@ -39277,7 +38641,6 @@ Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Hiebschaden. Falls das Ziel eine Kreatur ist,
 aber kein Elf oder Untoter, muss es einen SG-10-
 Konstitutionsrettungswurf bestehen, um nicht eine
@@ -39291,11 +38654,9 @@ Mittelgroßer Untoter, chaotisch böse
 
 Rüstungsklasse 13
 Trefferpunkte 36 (8W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 17 (+3) 10 (+0) 11 (+0) 10 (+0) 8 (−1)
 
 Schadensresistenzen Nekrotisch
@@ -39325,7 +38686,6 @@ Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Hiebschaden. Wenn das Ziel kein Untoter ist, muss
 es einen SG-10-Konstitutionsrettungswurf bestehen,
 oder es ist eine Minute lang gelähmt. Das Ziel kann den
@@ -39337,13 +38697,10 @@ und den Effekt bei einem Erfolg beenden.
 Mittelgroßer Humanoide (Gnoll), chaotisch böse
 
 Rüstungsklasse 15 (Fellrüstung, Schild)
-
 Trefferpunkte 22 (5W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 12 (+1) 11 (+0) 6 (−2) 10 (+0) 7 (−2)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
@@ -39360,19 +38717,16 @@ Bissangriff auszuführen.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 4 (1W4+2)
-
 Stichschaden.
 
 **Speer:** Nah- oder Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m oder Reichweite 6/18 m, ein Ziel.
 Treffer: 5 (1W6+2) Stichschaden oder 6 (1W8+2)
-
 Stichschaden bei zweihändiger Führung und
 Nahkampfangriff.
 
 **Langbogen:** Fernkampfwaffenangriff: +3 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 5 (1W8+1)
-
 Stichschaden.
 
 ###### Gnom, Tiefengnom (Svirfneblin)
@@ -39380,21 +38734,16 @@ Stichschaden.
 Kleiner Humanoide (Gnom), neutral gut
 
 Rüstungsklasse 15 (Kettenhemd)
-
 Trefferpunkte 16 (3W6+6)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 14 (+2) 14 (+2) 12 (+1) 10 (+0) 9 (−1)
 
 Fertigkeiten Heimlichkeit +4, Nachforschungen +3,
-
 Wahrnehmung +2
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 12
 Sprachen Gemeinsprache der Unterreiche, Gnomisch,
-
 Terral
 Herausforderungsgrad 1/2 (100 EP)
 
@@ -39403,11 +38752,8 @@ angeborenen Zauberwirken des Gnoms ist
 Intelligenz (Zauberrettungswurf-SG 11). Der Gnom
 kann folgende angeborene Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Unauffindbarkeit (nur auf sich selbst)
-
 Je 1-mal täglich: Blindheit/Taubheit, Selbstverkleidung,
-
 Verschwimmen
 
 **Gnomische Gerissenheit:** Der Gnom ist bei Intelligenz-,
@@ -39422,13 +38768,10 @@ Gelände zu verstecken, im Vorteil.
 
 **Kriegspicke:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden.
 
 **Vergifteter Wurfpfeil:** Fernkampfwaffenangriff:
-
 +4 auf Treffer, Reichweite 9/36 m, eine Kreatur.
-
 Treffer: 4 (1W4+2) Stichschaden, und das Ziel muss
 einen SG-12-Konstitutionsrettungswurf bestehen,
 oder es ist eine Minute lang vergiftet. Das Ziel kann den
@@ -39440,13 +38783,10 @@ und den Effekt bei einem Erfolg beenden.
 Kleiner Humanoide (Goblinoide), neutral böse
 
 Rüstungsklasse 15 (Lederrüstung, Schild)
-
 Trefferpunkte 7 (2W6)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 14 (+2) 10 (+0) 10 (+0) 8 (−1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +6
@@ -39465,7 +38805,6 @@ Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2) Hiebschaden.
 
 **Kurzbogen:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 24/96 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 #### Golems
@@ -39475,26 +38814,19 @@ Stichschaden.
 Großes Konstrukt, gesinnungslos
 
 Rüstungsklasse 20 (natürliche Rüstung)
-
 Trefferpunkte 210 (20W10+100)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 24 (+7) 9 (−1) 20 (+5) 3 (−4) 11 (+0) 1 (−5)
 
 Schadensimmunitäten Feuer, Gift, Psychisch; Hieb,
-
 Stich und Wucht durch nichtmagische Angriffe
-
 ohne Adamant
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 10
 Sprachen Versteht die Sprache seines Schöpfers,
-
 aber kann nicht sprechen
 Herausforderungsgrad 16 (15.000 EP)
 
@@ -39518,17 +38850,14 @@ Nahkampfangriffe aus.
 
 **Hieb:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 20 (3W8+7)
-
 Wuchtschaden.
 
 **Schwert:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 23 (3W10+7)
-
 Hiebschaden.
 
 **Giftodem (Aufladung 6):** Der Golem atmet
 giftiges Gas in einem Kegel von 4,5 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-19-
 Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, erleidet sie 45 (10W8) Giftschaden, anderenfalls
@@ -39540,22 +38869,17 @@ Mittelgroßes Konstrukt, neutral
 
 Rüstungsklasse 9
 Trefferpunkte 93 (11W8+44)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 9 (−1) 18 (+4) 6 (−2) 10 (+0) 5 (−3)
 
 Schadensimmunitäten Blitz, Gift; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe ohne Adamant
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Versteht die Sprache seines Schöpfers,
-
 aber kann nicht sprechen
 Herausforderungsgrad 5 (1.800 EP)
 
@@ -39565,18 +38889,14 @@ Angriffswürfen und Attributswürfen im Nachteil.
 
 **Berserker:** Wenn der Golem seinen Zug mit höchstens
 40 Trefferpunkten beginnt, würfle mit einem W6.
-
 Bei einer 6 gerät der Golem in Kampfrausch.
-
 Im Kampfrausch greift der Golem die Kreatur an,
 die ihm am nächsten ist und die er sehen kann.
-
 Befindet sich keine Kreatur in Angriffsreichweite,
 greift der Golem ein Objekt an, vorzugsweise eines,
 das kleiner ist als er selbst. Der Kampfrausch hält an,
 bis der Golem zerstört wird oder alle Trefferpunkte
 zurückgewinnt.
-
 Der Schöpfer des Golems kann versuchen, ihn durch
 strenges, überzeugendes Zureden aus dem Kampfrausch
 zu holen, sofern er sich höchstens 18 Meter vom Golem
@@ -39584,11 +38904,9 @@ entfernt befindet. Der Golem muss seinen Schöpfer
 dazu hören können, und dieser muss eine Aktion einen
 SG-15-Charismawurf (Überzeugen) ausführen. Bei einem
 Erfolg ist der Kampfrausch des Golems beendet.
-
 Erleidet der Golem Schaden, solange er höchstens
 40 Trefferpunkte hat, kann er wieder in Kampfrausch
 geraten.
-
 Blitzabsorption: Der Golem erleidet durch Blitze keinen
 Schaden, sondern gewinnt Trefferpunkte in Höhe des
 Blitzschadens zurück.
@@ -39609,7 +38927,6 @@ immun.
 
 **Hieb:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Wuchtschaden.
 
 ###### Lehmgolem
@@ -39617,37 +38934,27 @@ Wuchtschaden.
 Großes Konstrukt, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 133 (14W8+56)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 20 (+5) 9 (−1) 18 (+4) 3 (−4) 8 (−1) 1 (−5)
 
 Schadensimmunitäten Gift, Psychisch, Säure; Hieb,
-
 Stich und Wucht durch nichtmagische Angriffe
-
 ohne Adamant
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 9
 Sprachen Versteht die Sprache seines Schöpfers,
-
 aber kann nicht sprechen
 Herausforderungsgrad 9 (5.000 EP)
 
 **Berserker:** Wenn der Golem seinen Zug mit höchstens
 60 Trefferpunkten beginnt, würfle mit einem W6.
-
 Bei einer 6 gerät der Golem in Kampfrausch.
-
 Im Kampfrausch greift der Golem die Kreatur an,
 die ihm am nächsten ist und die er sehen kann.
-
 Befindet sich keine Kreatur in Angriffsreichweite,
 greift der Golem ein Objekt an, vorzugsweise eines,
 das kleiner ist als er selbst. Der Kampfrausch hält an,
@@ -39675,7 +38982,6 @@ aus.
 
 **Hieb:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 16 (2W10+5)
-
 Wuchtschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-15-Konstitutionsrettungswurf bestehen,
 oder sein Trefferpunktemaximum wird um den
@@ -39696,24 +39002,18 @@ ausführen.
 Großes Konstrukt, gesinnungslos
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 178 (17W10+85)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 9 (−1) 20 (+5) 3 (−4) 11 (+0) 1 (−5)
 
 Schadensimmunitäten Gift, Psychisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe ohne Adamant
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 10
 Sprachen Versteht die Sprache seines Schöpfers,
-
 aber kann nicht sprechen
 Herausforderungsgrad 10 (5.900 EP)
 
@@ -39732,7 +39032,6 @@ und Effekte, die seine Gestalt ändern würden, immun.
 
 **Hieb:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 19 (3W8+6)
-
 Wuchtschaden.
 
 **Verlangsamen (Aufladung 5–6):** Der Golem zielt auf
@@ -39754,13 +39053,10 @@ bei einem Erfolg beenden.
 Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 114 (12W10+48)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 20 (+5) 11 (+0) 18 (+4) 2 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +4
@@ -39782,12 +39078,10 @@ Hufen ausführen.
 
 **Hufe:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 16 (2W10+5)
-
 Wuchtschaden.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 18 (2W12+5)
-
 Stichschaden.
 
 **Versteinernder Odem (Aufladung 5–6):** Der Gorgone
@@ -39807,11 +39101,9 @@ Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 59 (7W10+21)
-
 Bewegungsrate 9 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 2 (−4) 13 (+1) 8 (−1)
 
 Fertigkeiten Wahrnehmung +5
@@ -39829,12 +39121,10 @@ einen Schnabel- und einen Klauenangriff.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 **Schnabel:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4)
-
 Stichschaden.
 
 ###### Grick
@@ -39842,17 +39132,13 @@ Stichschaden.
 Mittelgroße Monstrosität, neutral
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 27 (6W8)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 14 (+2) 11 (+0) 3 (−4) 14 (+2) 5 (−3)
 
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 12
 Sprachen −
@@ -39870,12 +39156,10 @@ Angriff mit dem Schnabel gegen dasselbe Ziel ausführen.
 
 **Schnabel:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Tentakel:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (2W6+2)
-
 Hiebschaden.
 
 ###### Grimlock
@@ -39884,19 +39168,15 @@ Mittelgroßer Humanoide (Grimlock), neutral böse
 
 Rüstungsklasse 11
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 12 (+1) 12 (+1) 9 (−1) 8 (−1) 6 (−2)
 
 Fertigkeiten Athletik +5, Heimlichkeit +3,
-
 Wahrnehmung +3
 Zustandsimmunitäten Blind
 Sinne Blindsicht 9 m oder 3 m bei Taubheit (blind
-
 außerhalb des Radius), Passive Wahrnehmung 13
 Sprachen Gemeinsprache der Unterreiche
 Herausforderungsgrad 1/4 (50 EP)
@@ -39916,9 +39196,7 @@ Gelände zu verstecken, im Vorteil.
 
 **Knöcherner Dornenknüppel:** Nahkampfwaffenangriff:
 +5 auf Treffer, Reichweite 1,5 m, ein Ziel.
-
 Treffer: 5 (1W4+3) Wuchtschaden plus 2 (1W4)
-
 Stichschaden.
 
 ###### Grottenschrat
@@ -39926,13 +39204,10 @@ Stichschaden.
 Mittelgroßer Humanoide (Goblinoide), chaotisch böse
 
 Rüstungsklasse 16 (Fellrüstung, Schild)
-
 Trefferpunkte 27 (5W8+5)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 14 (+2) 13 (+1) 8 (−1) 11 (+0) 9 (−1)
 
 Fertigkeiten Heimlichkeit +6, Überlebenskunst +2
@@ -39953,7 +39228,6 @@ mit einem Angriff trifft, erleidet das Ziel zusätzlich
 
 **Morgenstern:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W8+2)
-
 Stichschaden.
 
 **Wurfspeer:** Nah- oder Fernkampfwaffenangriff: +4 auf
@@ -39966,18 +39240,14 @@ oder 5 (1W6+2) Stichschaden im Fernkampf.
 Mittelgroßer Untoter, neutral böse
 
 Rüstungsklasse 14 (beschlagenes Leder)
-
 Trefferpunkte 45 (6W8+18)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 14 (+2) 16 (+3) 10 (+0) 13 (+1) 15 (+2)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
 Schadensresistenzen Nekrotisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Gift
 Zustandsimmunitäten Erschöpft, Vergiftet
@@ -39994,13 +39264,11 @@ im Nachteil.
 
 **Mehrfachangriff:** Der Gruftschrecken führt zwei
 Langschwert- oder zwei Langbogenangriffe aus.
-
 Anstelle eines Langschwertangriffs kann er
 Lebensentzug einsetzen.
 
 **Langschwert:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Hiebschaden oder 7 (1W10+2) Hiebschaden bei
 zweihändiger Führung.
 
@@ -40013,18 +39281,15 @@ erlittenen Schadens verringert. Es bleibt verringert,
 bis das Ziel eine lange Rast beendet. Wenn das
 Trefferpunktemaximum durch diesen Effekt auf
 0 sinkt, stirbt das Ziel.
-
 Humanoide, die durch diesen Angriff getötet werden,
 erheben sich 24 Stunden später als Zombies unter
 Kontrolle des Gruftschreckens, sofern sie nicht zuvor
 wiederbelebt oder ihre Leichen zerstört werden.
-
 Der Gruftschrecken kann höchstens zwölf Zombies
 zugleich unter seiner Kontrolle haben.
 
 **Langbogen:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden.
 
 ### Monster (H)
@@ -40078,19 +39343,15 @@ funktioniert.
 Mittelgroßer Humanoide (Mensch), jede Gesinnung
 
 Rüstungsklasse 18 (Ritterrüstung)
-
 Trefferpunkte 65 (10W8+20)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 13 (+1) 14 (+2) 10 (+0) 11 (+0) 10 (+0)
 
 Fertigkeiten Athletik +5, Wahrnehmung +2
 Schadensresistenzen Feuer
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 12
 Sprachen Drakonisch, Gemeinsprache
 Herausforderungsgrad 5 (1.800 EP)
@@ -40104,18 +39365,15 @@ ausführen.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden.
 
 **Langschwert:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Hiebschaden oder 8 (1W10+3) Hiebschaden bei
 zweihändiger Führung.
 
 **Schwere Armbrust:** Fernkampfwaffenangriff: +3
 auf Treffer, Reichweite 30/120 m, ein Ziel.
-
 Treffer: 6 (1W10+1) Stichschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Veteran atmet Feuer in
@@ -40130,11 +39388,9 @@ Mittelgroße Monstrosität, chaotisch böse
 
 Rüstungsklasse 11
 Trefferpunkte 38 (7W8+7)
-
 Bewegungsrate 6 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 13 (+1) 12 (+1) 7 (−2) 10 (+0) 13 (+1)
 
 Sinne Passive Wahrnehmung 10
@@ -40148,12 +39404,10 @@ einen Klauenangriff und einen mit dem Knüppel.
 
 **Klauen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (2W4+1)
-
 Hiebschaden.
 
 **Knüppel:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W4+1)
-
 Wuchtschaden.
 
 **Verlockender Gesang:** Die Harpyie singt eine magische
@@ -40165,7 +39419,6 @@ zu sein. Die Harpyie muss in folgenden Zügen eine
 Bonusaktion verwenden, um weiterzusingen. Sie kann
 den Gesang jederzeit beenden. Der Gesang endet,
 wenn die Harpyie kampfunfähig ist.
-
 Solange ein Ziel von der Harpyie bezaubert ist,
 ist es kampfunfähig und ignoriert die Lieder anderer
 Harpyien. Wenn das bezauberte Ziel mehr als 1,5 Meter
@@ -40180,7 +39433,6 @@ das Ziel den Rettungswurf wiederholen. Das bezauberte
 Ziel kann den Rettungswurf am Ende eines jeden seiner
 Züge wiederholen. Wenn der Rettungswurf erfolgreich
 ist, endet der Effekt für das Ziel.
-
 Ein Ziel, dem ein Rettungswurf gelingt, ist 24 Stunden
 lang gegen den Gesang der Harpyie immun.
 
@@ -40190,13 +39442,10 @@ Mittelgroßer Humanoide (Goblinoide), rechtschaffen
 böse
 
 Rüstungsklasse 18 (Kettenpanzer, Schild)
-
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 12 (+1) 12 (+1) 10 (+0) 10 (+0) 9 (−1)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
@@ -40214,13 +39463,11 @@ Hobgoblins befindet, der nicht kampfunfähig ist.
 
 **Langschwert:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W8+1)
-
 Hiebschaden oder 6 (1W10+1) Hiebschaden bei
 zweihändiger Führung.
 
 **Langbogen:** Fernkampfwaffenangriff: +3 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 5 (1W8+1)
-
 Stichschaden.
 
 ###### Höllenhund
@@ -40228,20 +39475,16 @@ Stichschaden.
 Mittelgroßer Unhold, rechtschaffen böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 45 (7W8+14)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 12 (+1) 14 (+2) 6 (−2) 13 (+1) 6 (−2)
 
 Fertigkeiten Wahrnehmung +5
 Schadensimmunitäten Feuer
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 15
 Sprachen Versteht Infernalisch, aber kann nicht
-
 sprechen
 Herausforderungsgrad 3 (700 EP)
 
@@ -40259,7 +39502,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Stichschaden plus 7 (2W6) Feuerschaden.
 
 **Feuerodem (Aufladung 5–6):** Der Hund atmet Feuer in
@@ -40273,20 +39515,16 @@ Feuerschaden, anderenfalls die Hälfte.
 Winziges Konstrukt, neutral
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 5 (2W4)
-
 Bewegungsrate 6 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 4 (−3) 15 (+2) 11 (+0) 10 (+0) 10 (+0) 7 (−2)
 
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bezaubert, Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Versteht die Sprache seines Schöpfers,
-
 aber kann nicht sprechen
 Herausforderungsgrad 0 (10 EP)
 
@@ -40311,13 +39549,9 @@ und bewusstlos, solange es auf diese Art vergiftet ist.
 Riesige Monstrosität, gesinnungslos
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 172 (15W12+75)
-
 Bewegungsrate 9 m, Schwimmen 9 m
-
 STR GES KON INT WEI CHA
-
 20 (+5) 12 (+1) 20 (+5) 2 (−4) 10 (+0) 7 (−2)
 
 Fertigkeiten Wahrnehmung +6
@@ -40332,11 +39566,9 @@ Atem anhalten.
 mehr als einen Kopf hat, ist die Hydra bei Rettungswürfen
 gegen die Zustände Betäubt, Bewusstlos, Bezaubert,
 Blind, Taub und Verängstigt im Vorteil.
-
 Wann immer die Hydra mindestens 25 Schaden in
 einem einzigen Zug erleidet, stirbt einer ihrer Köpfe.
 Sind alle Köpfe tot, so stirbt die Hydra.
-
 Am Ende ihres Zugs wachsen der Hydra für jeden
 Kopf, der seit ihrem letzten Zug zerstört wurde, jeweils
 zwei Köpfe nach, sofern die Hydra seitdem keinen
@@ -40358,7 +39590,6 @@ aus, wie sie Köpfe hat
 
 **Biss:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 10 (1W10+5)
-
 Stichschaden.
 
 ### Monster (I)
@@ -40369,21 +39600,16 @@ Winziger Untoter, chaotisch böse
 
 Rüstungsklasse 19
 Trefferpunkte 22 (9W4)
-
 Bewegungsrate 0 m, Fliegen 15 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 1 (−5) 28 (+9) 10 (+0) 13 (+1) 14 (+2) 11 (+0)
 
 Schadensimmunitäten Blitz, Gift
 Schadensresistenzen Feuer, Kälte, Nekrotisch, Säure,
-
 Schall; Wucht-, Stich- und Hiebschaden durch
-
 nichtmagische Angriffe
 Zustandsimmunitäten Bewusstlos, Erschöpft,
-
 Festgesetzt, Gelähmt, Gepackt, Liegend, Vergiftet
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 12
 Sprachen Die zu Lebzeiten bekannten Sprachen
@@ -40401,7 +39627,6 @@ Gegenstand beendet.
 eine Kreatur im Abstand von bis zu 1,5 Metern von
 ihm auswählen, die es sehen kann, solange die Kreatur
 zwar 0 Trefferpunkte hat, aber noch am Leben ist.
-
 Das Ziel muss gegen diese Magie einen SG-10-
 Konstitutionsrettungswurf bestehen, um nicht zu
 sterben. Wenn das Ziel stirbt, erhält das Irrlicht
@@ -40417,7 +39642,6 @@ als Bonusaktion anpassen.
 
 **Schock:** Nahkampf-Zauberangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 9 (2W8)
-
 Blitzschaden.
 
 **Unsichtbarkeit:** Das Irrlicht und sein Licht werden auf
@@ -40433,11 +39657,9 @@ Kleiner Humanoide (Kobold), rechtschaffen böse
 
 Rüstungsklasse 12
 Trefferpunkte 5 (2W6−2)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 7 (−2) 15 (+2) 9 (−1) 8 (−1) 7 (−2) 8 (−1)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 8
@@ -40458,12 +39680,10 @@ befindet.
 
 **Dolch:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Stichschaden.
 
 **Schleuder:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 9/36 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Wuchtschaden.
 
 ###### Kraken
@@ -40471,27 +39691,20 @@ Wuchtschaden.
 Gigantische Monstrosität (Titan), chaotisch böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 472 (27W20+189)
-
 Bewegungsrate 6 m, Schwimmen 18 m
 
 STR GES KON INT WEI CHA
-
 30 (+10) 11 (+0) 25 (+7) 22 (+6) 18 (+4) 20 (+5)
 
 Rettungswürfe Str +17, Ges +7, Kon +14, Int +13,
-
 Wei +11
 Schadensimmunitäten Blitz; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe
 Zustandsimmunitäten Verängstigt, Gelähmt
 Sinne Wahrer Blick 36 m, Passive Wahrnehmung 14
 Sprachen Versteht Abyssisch, Celestisch, Infernalisch
-
 und Urtümlich, aber kann nicht sprechen, Telepathie
-
 auf 36 m
 Herausforderungsgrad 23 (50.000 EP)
 
@@ -40516,16 +39729,13 @@ ersetzen kann.
 
 **Biss:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 23 (3W8+10)
-
 Stichschaden. Wenn das Ziel eine höchstens große
 Kreatur ist, die vom Kraken gepackt wurde, wird sie
 von ihm verschluckt und ist nicht mehr gepackt.
-
 Verschluckte Kreaturen sind blind und festgesetzt,
 haben vollständige Deckung gegen Angriffe und andere
 Effekte von außerhalb des Kraken und erleiden zu
 Beginn jedes Zugs des Kraken 42 (12W6) Säureschaden.
-
 Erleidet der Kraken durch eine verschluckte Kreatur in
 einem einzigen Zug mindestens 50 Schaden, so muss er
 am Ende des Zugs einen SG-25-Konstitutionsrettungswurf
@@ -40539,7 +39749,6 @@ Anschließend ist sie liegend.
 
 **Tentakel:** Nahkampfwaffenangriff: +17 auf Treffer,
 Reichweite 9 m, ein Ziel. Treffer: 20 (3W6+10)
-
 Wuchtschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 18). Solange das Ziel gepackt bleibt, ist es festgesetzt.
 Der Kraken hat zehn Tentakel, die jeweils ein Ziel packen
@@ -40583,6 +39792,7 @@ aus und verschleiert den Bereich für Kreaturen
 außer dem Kraken komplett. Jede Kreatur außer
 dem Kraken, die ihren Zug dort beendet, muss
 einen SG-23-Konstitutionsrettungswurf ausführen.
+
 Scheitert der Wurf, erleidet sie 16 (3W10) Giftschaden,
 anderenfalls die Hälfte. Eine starke Strömung kann
 die Wolke auflösen. Anderenfalls verschwindet sie
@@ -40598,17 +39808,13 @@ einen Tentakelangriff aus oder setzt Schleudern ein.
 Große Monstrosität, chaotisch böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 97 (13W10+26)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 13 (+1) 15 (+2) 14 (+2) 15 (+2) 16 (+3)
 
 Fertigkeiten Heimlichkeit +3, Motiv erkennen +4,
-
 Täuschen +7
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 12
 Sprachen Abyssisch, Gemeinsprache
@@ -40619,13 +39825,9 @@ angeborenen Zauberwirken der Lamia ist Charisma
 (Zauberrettungswurf-SG 13). Sie kann folgende
 angeborene Zauber wirken, ohne Materialkomponenten
 zu benötigen:
-
 Beliebig oft: Mächtiges Trugbild, Selbstverkleidung
-
 (jede humanoide Gestalt)
-
 Je 3-mal täglich: Ausspähung, Einflüsterung, Person
-
 bezaubern, Spiegelbilder
 1-mal täglich: Geas
 
@@ -40637,17 +39839,14 @@ oder Vergiftende Berührung.
 
 **Dolch:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W4+3)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W10+3)
-
 Hiebschaden.
 
 **Vergiftende Berührung:** Nahkampf-Zauberangriff:
 +5 auf Treffer, Reichweite 1,5 m, eine Kreatur.
-
 Treffer: Das Ziel ist eine Stunde lang magisch
 verflucht. Bis der Fluch endet, ist das Ziel bei
 Weisheitsrettungswürfen und allen Attributswürfen
@@ -40658,18 +39857,14 @@ im Nachteil.
 Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 94 (9W10+45)
-
 Bewegungsrate 12 m, Graben 12 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 11 (+0) 21 (+5) 2 (−4) 10 (+0) 5 (−3)
 
 Fertigkeiten Wahrnehmung +6
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m,
-
 Passive Wahrnehmung 16
 Sprachen −
 Herausforderungsgrad 5 (1.800 EP)
@@ -40682,7 +39877,6 @@ hoch springen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 30 (4W12+4)
-
 Stichschaden.
 
 **Tödlicher Sprung:** Wenn der Landhai als Teil seiner
@@ -40706,29 +39900,22 @@ stattdessen im Bereich des Landhais liegend.
 Mittelgroßer Untoter, jede böse Gesinnung
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 135 (18W8+54)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 16 (+3) 16 (+3) 20 (+5) 14 (+2) 16 (+3)
 
 Rettungswürfe Kon +10, Int +12, Wei +9
 Fertigkeiten Arkane Kunde +18, Geschichte +12,
-
 Motiv erkennen +9, Wahrnehmung +9
 Schadensresistenzen Blitz, Kälte, Nekrotisch
 Schadensimmunitäten Gift; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet
 Sinne Wahrer Blick 36 m, Passive Wahrnehmung 19
 Sprachen Gemeinsprache und bis zu fünf weitere
-
 Sprachen
 Herausforderungsgrad 21 (33.000 EP)
 
@@ -40751,34 +39938,26 @@ der 18. Stufe. Sein Attribut zum Zauberwirken ist
 Intelligenz (Zauberrettungswurf-SG 20, +12 auf
 Treffer mit Zauberangriffen). Der Lich hat folgende
 Magierzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Kältestrahl, Magierhand,
-
 Taschenspielerei
 1. Grad (4 Plätze): Donnerwoge, Magie entdecken,
-
 Magisches Geschoss, Schild
 2. Grad (3 Plätze): Gedanken wahrnehmen, Säurepfeil,
-
 Spiegelbilder, Unsichtbarkeit
 3. Grad (3 Plätze): Feuerball, Gegenzauber, Magie
-
 bannen, Tote beleben
 4. Grad (3 Plätze): Dimensionstür, Plage
 5. Grad (3 Plätze): Ausspähung, Todeswolke
 6. Grad (1 Platz): Auflösung, Kugel der Unverwundbarkeit
 7. Grad (1 Platz): Ebenenwechsel, Finger des Todes
 8. Grad (1 Platz): Monster beherrschen, Wort der
-
 Macht: Betäubung
 9. Grad (1 Platz): Wort der Macht: Tod
 
 **Aktionen**
 
 **Lähmende Berührung:** Nahkampf-Zauberangriff:
-
 +12 auf Treffer, Reichweite 1,5 m, eine Kreatur.
-
 Treffer: 10 (3W6) Kälteschaden. Das Ziel muss einen
 SG-18-Konstitutionsrettungswurf bestehen, oder es
 ist eine Minute lang gelähmt. Das Ziel kann den
@@ -40799,6 +39978,7 @@ blickt eine Kreatur im Abstand von bis zu drei Metern
 von ihm an, die er sehen kann. Das Ziel muss einen
 SG-18-Weisheitsrettungswurf gegen diese Magie
 bestehen, oder es ist eine Minute lang verängstigt.
+
 Ein verängstigtes Ziel kann den Rettungswurf am
 Ende jedes seiner Züge wiederholen und den Effekt
 bei einem Erfolg beenden. Wenn der Rettungswurf
@@ -40813,6 +39993,7 @@ Kreatur im Abstand von bis zu sechs Metern
 vom Lich, die kein Untoter ist, muss einen SG-18-
 Konstitutionsrettungswurf gegen diese Magie
 ausführen. Scheitert der Wurf, erleidet sie 21 (6W6)
+
 nekrotischen Schaden, anderenfalls die Hälfte.
 
 **Zaubertrick:** Der Lich wirkt einen Zaubertrick.
@@ -40825,27 +40006,20 @@ Mittelgroßer Humanoide (Mensch, Gestaltwandler),
 neutral gut
 
 Rüstungsklasse 10 in humanoider Gestalt, 11
-
 (natürliche Rüstung) in Bären- und hybrider Gestalt
 Trefferpunkte 135 (18W8+54)
-
 Bewegungsrate 9 m (12 m, Klettern 9 m in Bären- oder
-
 hybrider Gestalt)
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 17 (+3) 11 (+0) 12 (+1) 12 (+1)
 
 Fertigkeiten Wahrnehmung +7
 Schadensimmunitäten Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe von Waffen ohne Silber
 Sinne Passive Wahrnehmung 17
 Sprachen Gemeinsprache (kann in Bärengestalt nicht
-
 sprechen)
-
 Herausforderungsgrad 5 (1.800 EP)
 
 **Gestaltwandler:** Der Werbär kann seine Aktion
@@ -40855,7 +40029,6 @@ oder um wieder seine wahre, humanoide Gestalt
 anzunehmen. Seine Spielwerte sind abgesehen von
 Größe und RK in beiden Gestalten gleich. Ausrüstung,
 die er trägt oder hält, wird nicht verwandelt.
-
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
 
 **Scharfer Geruchssinn:** Der Werbär ist bei
@@ -40871,17 +40044,14 @@ Gestalt kann er wie ein Bär oder wie ein Humanoide
 angreifen.
 
 **Biss (nur Bären- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Stichschaden. Wenn das Ziel ein Humanoide ist,
 muss es einen SG-14-Konstitutionsrettungswurf
 bestehen, um nicht mit Werbär-Lykanthropie
 verflucht zu werden.
 
 **Klauen (nur Bären- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +7 auf Treffer, Reichweite 1,5 m,
 ein Ziel. Treffer: 13 (2W8+4) Hiebschaden.
 
@@ -40895,27 +40065,20 @@ Mittelgroßer Humanoide (Mensch, Gestaltwandler),
 neutral böse
 
 Rüstungsklasse 10 in humanoider Gestalt,
-
 11 (natürliche Rüstung) in Eber- und hybrider
-
 Gestalt
 Trefferpunkte 78 (12W8+24)
-
 Bewegungsrate 9 m (12 m in Ebergestalt)
 
 STR GES KON INT WEI CHA
-
 17 (+3) 10 (+0) 15 (+2) 10 (+0) 11 (+0) 8 (−1)
 
 Fertigkeiten Wahrnehmung +2
 Schadensimmunitäten Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe von Waffen ohne Silber
 Sinne Passive Wahrnehmung 12
 Sprachen Gemeinsprache (kann in Ebergestalt nicht
-
 sprechen)
-
 Herausforderungsgrad 4 (1.100 EP)
 
 **Gestaltwandler:** Der Wereber kann seine Aktion
@@ -40935,9 +40098,7 @@ Hiebschaden. Wenn das Ziel eine Kreatur ist, muss es
 einen SG-13-Stärkerettungswurf bestehen, oder es
 wird umgestoßen.
 
-Unermüdlich (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Wenn der Wereber maximal 14 Schaden
+**Unermüdlich (wird nach kurzer oder langer Rast aufgeladen):** Wenn der Wereber maximal 14 Schaden
 erleidet und seine Trefferpunkte dadurch auf 0 sinken
 würden, hat er stattdessen noch 1 Trefferpunkt.
 
@@ -40948,10 +40109,8 @@ Der Wereber führt zwei Angriffe aus, von denen nur
 einer mit den Hauern erfolgen kann.
 
 **Hauer (nur Eber- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +5 auf Treffer, Reichweite
 1,5 m, ein Ziel. Treffer: 10 (2W6+3) Hiebschaden.
-
 Wenn das Ziel ein Humanoide ist, muss es einen
 SG-12-Konstitutionsrettungswurf bestehen, um nicht
 mit Wereber-Lykanthropie verflucht zu werden.
@@ -40967,24 +40126,18 @@ rechtschaffen böse
 
 Rüstungsklasse 12
 Trefferpunkte 33 (6W8+6)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 15 (+2) 12 (+1) 11 (+0) 10 (+0) 8 (−1)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
 Schadensimmunitäten Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe von Waffen ohne Silber
 Sinne Dunkelsicht 18 m (nur in Rattengestalt), Passive
-
 Wahrnehmung 12
 Sprachen Gemeinsprache (kann in Rattengestalt nicht
-
 sprechen)
-
 Herausforderungsgrad 2 (450 EP)
 
 **Gestaltwandler:** Die Werratte kann ihre Aktion
@@ -41008,10 +40161,8 @@ Mehrfachangriff (nur humanoide oder hybride
 von denen nur einer ein Biss sein darf.
 
 **Biss (nur Ratten- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Stichschaden. Wenn das Ziel ein Humanoide ist, muss
 es einen SG-11-Konstitutionsrettungswurf bestehen,
 um nicht mit Werratten-Lykanthropie verflucht zu
@@ -41032,22 +40183,17 @@ neutral
 
 Rüstungsklasse 12
 Trefferpunkte 120 (16W8+48)
-
 Bewegungsrate 9 m (12 m in Tigergestalt)
 
 STR GES KON INT WEI CHA
-
 17 (+3) 15 (+2) 16 (+3) 10 (+0) 13 (+1) 11 (+0)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Schadensimmunitäten Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe von Waffen ohne Silber
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 15
 Sprachen Gemeinsprache (kann in Tigergestalt nicht
-
 sprechen)
-
 Herausforderungsgrad 4 (1.100 EP)
 
 **Gestaltwandler:** Der Wertiger kann seine Aktion
@@ -41057,7 +40203,6 @@ oder um wieder seine wahre, humanoide Gestalt
 anzunehmen. Seine Spielwerte sind abgesehen von
 der Größe in beiden Gestalten gleich. Ausrüstung,
 die sie trägt oder hält, wird nicht verwandelt.
-
 Wenn er stirbt, nimmt er seine wahre Gestalt an.
 
 **Anspringen (nur Tiger- oder hybride Gestalt):** Wenn
@@ -41082,17 +40227,14 @@ Humanoide angreifen oder zwei Klauenangriffe
 ausführen.
 
 **Biss (nur Tiger- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W10+3)
-
 Stichschaden. Wenn das Ziel ein Humanoide ist,
 muss es einen SG-13-Konstitutionsrettungswurf
 bestehen, um nicht mit Wertiger-Lykanthropie
 verflucht zu werden.
 
 **Klauen (nur Tiger- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +5 auf Treffer, Reichweite 1,5 m,
 ein Ziel. Treffer: 7 (1W8+3) Hiebschaden.
 
@@ -41101,7 +40243,6 @@ Nahkampfwaffenangriff: +5 auf Treffer, Reichweite
 1,5 m, ein Ziel. Treffer: 6 (1W6+3) Hiebschaden.
 
 **Langbogen (nur humanoide oder hybride Gestalt):**
-
 Fernkampfwaffenangriff: +4 auf Treffer, Reichweite
 45/180 m, ein Ziel. Treffer: 6 (1W8+2) Stichschaden.
 
@@ -41111,25 +40252,19 @@ Mittelgroßer Humanoide (Mensch, Gestaltwandler),
 chaotisch böse
 
 Rüstungsklasse 11 in humanoider Gestalt, 12
-
 (natürliche Rüstung) in Wolfs- und hybrider Gestalt
 Trefferpunkte 58 (9W8+18)
-
 Bewegungsrate 9 m (12 m in Wolfsgestalt)
 
 STR GES KON INT WEI CHA
-
 15 (+2) 13 (+1) 14 (+2) 10 (+0) 11 (+0) 10 (+0)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +4
 Schadensimmunitäten Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe von Waffen ohne Silber
 Sinne Passive Wahrnehmung 14
 Sprachen Gemeinsprache (kann in Wolfsgestalt nicht
-
 sprechen)
-
 Herausforderungsgrad 3 (700 EP)
 
 **Gestaltwandler:** Der Werwolf kann seine Aktion
@@ -41142,7 +40277,6 @@ trägt oder hält, wird nicht verwandelt. Wenn er stirbt,
 nimmt er seine wahre Gestalt an.
 
 **Scharfes Gehör und scharfer Geruchssinn:**
-
 Der Werwolf ist bei Weisheitswürfen (Wahrnehmung),
 die auf Gehör oder Geruchssinn basieren, im Vorteil.
 
@@ -41153,16 +40287,13 @@ Der Werwolf führt zwei Angriffe aus: einen Biss- und
 einen Klauen- oder Speerangriff.
 
 **Biss (nur Wolfs- oder hybride Gestalt):**
-
 Nahkampfwaffenangriff: +4 auf Treffer, Reichweite
 1,5 m, ein Ziel. Treffer: 6 (1W8+2) Stichschaden.
-
 Wenn das Ziel ein Humanoide ist, muss es einen SG-12-
 Konstitutionsrettungswurf bestehen, um nicht mit
 Werwolf-Lykanthropie verflucht zu werden.
 
 **Klauen (nur hybrider Gestalt):**
-
 Nahkampfwaffenangriff: +4 auf Treffer, Reichweite
 1,5 m, eine Kreatur. Treffer: 7 (2W4+2) Hiebschaden.
 
@@ -41179,17 +40310,13 @@ zweihändiger Führung und Nahkampfangriff.
 Kleiner Elementar, chaotisch neutral
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 9 (2W6+2)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 7 (−2) 15 (+2) 12 (+1) 8 (−1) 11 (+0) 10 (+0)
 
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Feuer
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
@@ -41204,11 +40331,9 @@ im Radius von weiteren drei Metern dämmriges Licht.
 
 **Todesexplosion:** Wenn der Magmin stirbt, explodiert
 er mit einem Ausbruch von Feuer und Magma.
-
 Jede Kreatur im Abstand von bis zu drei Metern von
 ihm muss einen SG-11-Geschicklichkeitsrettungswurf
 ausführen. Scheitert der Wurf, erleidet sie 7 (2W6)
-
 Feuerschaden, anderenfalls die Hälfte. Brennbare
 Objekte in dem Bereich, die nicht getragen oder
 gehalten werden, fangen Feuer.
@@ -41227,13 +40352,10 @@ Aktion verwendet, um das Feuer zu löschen.
 Große Monstrosität, rechtschaffen böse
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 68 (8W10+24)
-
 Bewegungsrate 9 m, Fliegen 15 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 16 (+3) 17 (+3) 7 (−2) 12 (+1) 8 (−1)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 11
@@ -41252,18 +40374,14 @@ drei mit seinen Schwanzstacheln.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Hiebschaden.
 
 **Schwanzstacheln:** Fernkampfwaffenangriff:
-
 +5 auf Treffer, Reichweite 30/60 m, ein Ziel.
-
 Treffer: 7 (1W8+3) Stichschaden.
 
 ###### Mantler
@@ -41271,19 +40389,15 @@ Treffer: 7 (1W8+3) Stichschaden.
 Große Aberration, chaotisch neutral
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 78 (12W10+12)
-
 Bewegungsrate 3 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 15 (+2) 12 (+1) 13 (+1) 12 (+1) 14 (+2)
 
 Fertigkeiten Heimlichkeit +5
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 11
 Sprachen Gemeinsprache der Unterreiche,
-
 Tiefensprache
 Herausforderungsgrad 8 (3.900 EP)
 
@@ -41321,21 +40435,16 @@ einem erfolgreichen SG-16-Stärkewurf zu entfernen.
 
 **Schwanz:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 7 (1W8+3)
-
 Hiebschaden.
 
-Phantome (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Der Mantler erzeugt magisch drei
+**Phantome (wird nach kurzer oder langer Rast aufgeladen):** Der Mantler erzeugt magisch drei
 illusorische Duplikate von sich selbst, sofern er sich
 nicht in hellem Licht befindet. Die Duplikate bewegen
 sich mit ihm und imitieren seine Aktionen. Dabei
 tauschen sie die Positionen so, dass es unmöglich
 ist nachzuverfolgen, welcher Mantler der reale ist.
-
 Wenn der Mantler sich in einen Bereich mit hellem
 Licht begibt, verschwinden die Duplikate.
-
 Wenn eine Kreatur mit einem Angriff oder
 Schadenszauber auf den Mantler zielt, solange noch
 mindestens ein Duplikat vorhanden ist, bestimmt sie
@@ -41343,7 +40452,6 @@ durch einen Zufallswurf, ob sie auf den Mantler oder auf
 ein Duplikat zielt. Die Kreatur ist von diesem magischen
 Effekt nicht betroffen, wenn sie nicht sehen kann oder
 sich auf andere Sinne als Sicht verlässt.
-
 Duplikate haben die RK des Mantlers und verwenden
 seine Rettungswürfe. Wenn ein Duplikat von einem
 Angriff getroffen wird oder sein Rettungswurf gegen
@@ -41355,7 +40463,6 @@ Duplikat.
 kann und keine Aberration ist, muss einen SG-13-
 Weisheitsrettungswurf bestehen, oder sie ist bis zum
 Ende des nächsten Zugs des Mantlers verängstigt.
-
 Wenn eine Kreatur ihren Rettungswurf besteht,
 ist sie 24 Stunden lang gegen das Stöhnen des
 Mantlers immun.
@@ -41365,17 +40472,13 @@ Mantlers immun.
 Mittelgroße Monstrosität, rechtschaffen böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 127 (17W8+51)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 15 (+2) 16 (+3) 12 (+1) 13 (+1) 15 (+2)
 
 Fertigkeiten Heimlichkeit +5, Motiv erkennen +4,
-
 Täuschen +5, Wahrnehmung +4
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 14
 Sprachen Gemeinsprache
@@ -41403,7 +40506,6 @@ Medusa bis zum Beginn ihres nächsten Zugs, wenn sie
 die Augen erneut abwenden kann, nicht sehen. Schaut
 sie die Medusa in der Zwischenzeit an, so muss sie den
 Rettungswurf sofort ausführen.
-
 Wenn die Medusa sich in einem Bereich mit hellem
 Licht auf einer polierten Oberfläche im Abstand von bis
 zu neun Metern von ihr reflektiert sieht, erleidet sie
@@ -41418,17 +40520,14 @@ Fernkampfangriffe mit ihrem Langbogen aus.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Schlangenhaar:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 4 (1W4+2)
-
 Stichschaden plus 14 (4W6) Giftschaden.
 
 **Langbogen:** Fernkampfwaffenangriff: +5 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden plus 7 (2W6) Giftschaden.
 
 ###### Meervolk
@@ -41437,11 +40536,9 @@ Mittelgroßer Humanoide (Meervolk), neutral
 
 Rüstungsklasse 11
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 3 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 13 (+1) 12 (+1) 11 (+0) 11 (+0) 12 (+1)
 
 Fertigkeiten Wahrnehmung +2
@@ -41457,7 +40554,6 @@ Wasser atmen.
 **Speer:** Nah- oder Fernkampfwaffenangriff: +2 auf
 Treffer, Reichweite 1,5 m oder Reichweite 6/18 m,
 ein Ziel. Treffer: 3 (1W6) Stichschaden oder 4 (1W8)
-
 Stichschaden bei zweihändiger Führung und
 Nahkampfangriff.
 
@@ -41469,11 +40565,9 @@ Kleiner Elementar, neutral böse
 
 Rüstungsklasse 10
 Trefferpunkte 21 (6W6)
-
 Bewegungsrate 9 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 5 (−3) 11 (+0) 10 (+0) 11 (+0) 10 (+0) 12 (+1)
 
 Schadensimmunitäten Feuer, Gift
@@ -41497,7 +40591,6 @@ erleidet 4 (1W8) Feuerschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 2 (1W4)
-
 Hiebschaden plus 2 (1W4) Feuerschaden.
 
 **Dampfodem (Aufladung 6):** Der Mephit atmet
@@ -41513,11 +40606,9 @@ Kleiner Elementar, neutral böse
 
 Rüstungsklasse 11
 Trefferpunkte 21 (6W6)
-
 Bewegungsrate 9 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 7 (−2) 13 (+1) 10 (+0) 9 (−1) 11 (+0) 12 (+1)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +2
@@ -41552,7 +40643,6 @@ Hiebschaden plus 2 (1W4) Kälteschaden.
 
 **Frostodem (Aufladung 6):** Der Mephit atmet
 eisige Luft in einem Kegel von 4,5 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-10-
 Geschicklichkeitsrettungswurf ausführen. Scheitert der
 Wurf, erleidet sie 5 (2W4) Kälteschaden, anderenfalls
@@ -41564,11 +40654,9 @@ Kleiner Elementar, neutral böse
 
 Rüstungsklasse 11
 Trefferpunkte 22 (5W6+5)
-
 Bewegungsrate 9 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 12 (+1) 12 (+1) 7 (−2) 10 (+0) 10 (+0)
 
 Fertigkeiten Heimlichkeit +3
@@ -41580,7 +40668,6 @@ Sprachen Ignal, Terral
 Herausforderungsgrad 1/2 (100 EP)
 
 **Angeborenes Zauberwirken (1-mal täglich):**
-
 Der Mephit kann den angeborenen Zauber Metall
 erhitzen (Zauberrettungswurf-SG 10) wirken, ohne
 Materialkomponenten zu benötigen. Sein Attribut
@@ -41601,7 +40688,6 @@ die Hälfte.
 
 **Klauen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 3 (1W4+1)
-
 Hiebschaden plus 2 (1W4) Feuerschaden.
 
 **Feuerodem (Aufladung 6):** Der Mephit atmet Feuer in
@@ -41616,11 +40702,9 @@ Kleiner Elementar, neutral böse
 
 Rüstungsklasse 12
 Trefferpunkte 17 (5W6)
-
 Bewegungsrate 9 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 5 (−3) 14 (+2) 10 (+0) 9 (−1) 11 (+0) 10 (+0)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
@@ -41663,13 +40747,10 @@ und den Effekt bei einem Erfolg beenden.
 Mittelgroße Monstrosität (Gestaltwandler), neutral
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 58 (9W8+18)
-
 Bewegungsrate 4,5 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 12 (+1) 15 (+2) 5 (−3) 13 (+1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +5
@@ -41687,7 +40768,6 @@ hält, wird nicht verwandelt. Wenn er stirbt, nimmt
 er seine wahre Gestalt an.
 
 **Falsches Erscheinungsbild (nur in Objektgestalt):**
-
 Solange der Mimik sich nicht bewegt, ist er nicht
 von einem gewöhnlichen Objekt zu unterscheiden.
 
@@ -41704,12 +40784,10 @@ um diesem Haltegriff zu entkommen, sind im Nachteil.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Stichschaden plus 4 (1W8) Säureschaden.
 
 **Scheinfuß:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Wuchtschaden. Wenn der Mimik sich in Objektgestalt
 befindet, wird das Ziel Opfer seines Haftend-Merkmals.
 
@@ -41718,13 +40796,10 @@ befindet, wird das Ziel Opfer seines Haftend-Merkmals.
 Große Monstrosität, chaotisch böse
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 76 (9W10+27)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 11 (+0) 16 (+3) 6 (−2) 16 (+3) 9 (−1)
 
 Fertigkeiten Wahrnehmung +7
@@ -41753,12 +40828,10 @@ nächsten Zugs ebenfalls im Vorteil.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Stichschaden.
 
 **Zweihandaxt:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 17 (2W12+4)
-
 Hiebschaden.
 
 ###### Modernder Schlurfer
@@ -41766,13 +40839,10 @@ Hiebschaden.
 Große Pflanze, gesinnungslos
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 136 (16W10+48)
-
 Bewegungsrate 6 m, Schwimmen 6 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 8 (−1) 16 (+3) 5 (−3) 10 (+0) 5 (−3)
 
 Fertigkeiten Heimlichkeit +2
@@ -41780,7 +40850,6 @@ Schadensresistenzen Feuer, Kälte
 Schadensimmunitäten Blitz
 Zustandsimmunitäten Blind, Erschöpft, Taub
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 10
 Sprachen −
 Herausforderungsgrad 5 (1.800 EP)
@@ -41799,7 +40868,6 @@ setzt bei ihm Einhüllen ein.
 
 **Hieb:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Wuchtschaden.
 
 **Einhüllen:** Der modernde Schlurfer hüllt eine
@@ -41819,23 +40887,18 @@ kann nur jeweils eine Kreatur einhüllen.
 Mittelgroßer Untoter, rechtschaffen böse
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 58 (9W8+18)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 8 (−1) 15 (+2) 6 (−2) 10 (+0) 12 (+1)
 
 Rettungswürfe Wei +2
 Schadensanfälligkeiten Feuer
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Gift, Nekrotisch
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Die zu Lebzeiten bekannten Sprachen
@@ -41850,7 +40913,6 @@ Verrottenden Faust aus.
 **Verrottende Faust:** Nahkampfwaffenangriff: +5 auf
 Treffer, Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
 Wuchtschaden plus 10 (3W6) nekrotischer Schaden.
-
 Wenn das Ziel eine Kreatur ist, muss es einen
 SG-12-Konstitutionsrettungswurf bestehen, oder
 es wird mit Mumienfäule verflucht. Das verfluchte
@@ -41879,23 +40941,18 @@ nicht Mumienfürsten) immun.
 Mittelgroßer Untoter, rechtschaffen böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 97 (13W8+39)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 10 (+0) 17 (+3) 11 (+0) 18 (+4) 16 (+3)
 
 Rettungswürfe Kon +8, Int +5, Wei +9, Cha +8
 Fertigkeiten Geschichte +5, Religion +5
 Schadensanfälligkeiten Feuer
 Schadensimmunitäten Gift, Nekrotisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 14
 Sprachen Die zu Lebzeiten bekannten Sprachen
@@ -41915,15 +40972,11 @@ der 10. Stufe. Sein Attribut zum Zauberwirken ist
 Weisheit (Zauberrettungswurf-SG 17, +9 auf Treffer
 mit Zauberangriffen). Der Mumienfürst hat folgende
 Klerikerzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Heilige Flamme,
-
 Thaumaturgie
 1. Grad (4 Plätze): Befehl, Lenkendes Geschoss,
-
 Schild des Glaubens
 2. Grad (3 Plätze): Person festhalten, Stille, Waffe
-
 des Glaubens
 3. Grad (3 Plätze): Magie bannen, Tote beleben
 4. Grad (3 Plätze): Hüter des Glaubens, Weissagung
@@ -41956,7 +41009,6 @@ das er sehen kann. Wenn das Ziel den Mumienfürsten
 sehen kann, muss es einen SG-16-Weisheitsrettungswurf
 gegen diese Magie ausführen, oder es ist bis zum Ende
 des nächsten Zugs des Mumienfürsten verängstigt.
-
 Wenn der Rettungswurf um mindestens fünf Punkte
 scheitert, ist das Ziel außerdem ebenso lange gelähmt.
 Bei einem erfolgreichen Rettungswurf ist das Ziel
@@ -42005,7 +41057,6 @@ Starren ein.
 
 **Blendender Staub:** Der Mumienfürst wird magisch
 von blendendem Staub und Sand umwirbelt.
-
 Jede Kreatur im Abstand von bis zu 1,5 Metern
 vom Mumienfürsten muss einen SG-16-
 Konstitutionsrettungswurf bestehen, oder sie
@@ -42018,19 +41069,15 @@ ist bis zum Ende ihres nächsten Zugs blind.
 Großer Unhold, neutral böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 68 (8W10+24)
-
 Bewegungsrate 18 m, Fliegen 27 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 10 (+0) 13 (+1) 15 (+2)
 
 Schadensimmunitäten Feuer
 Sinne Passive Wahrnehmung 11
 Sprachen Versteht Abyssisch, Gemeinsprache und
-
 Infernalisch, aber kann nicht sprechen
 Herausforderungsgrad 3 (700 EP)
 
@@ -42045,7 +41092,6 @@ der ihn reitet, Resistenz gegen Feuerschaden gewähren.
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Wuchtschaden plus 7 (2W6) Feuerschaden.
 
 **Ätherischer Schritt:** Der Nachtmahr und bis zu drei
@@ -42060,13 +41106,10 @@ Ebene aus magisch die Ätherebene oder umgekehrt.
 Große Monstrosität, chaotisch böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 75 (10W10+20)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 17 (+3) 14 (+2) 16 (+3) 15 (+2) 16 (+3)
 
 Rettungswürfe Ges +6, Kon +5, Wei +5, Cha +6
@@ -42087,15 +41130,11 @@ Intelligenz (Zauberrettungswurf-SG 14, +6 auf Treffer
 mit Zauberangriffen), und er braucht nur verbale
 Komponenten, um seine Zauber zu wirken. Er hat
 die folgenden Magierzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Einfache Illusion, Kältestrahl,
-
 Magierhand
 1. Grad (4 Plätze): Magie entdecken, Person bezaubern,
-
 Schlaf
 2. Grad (3 Plätze): Gedanken wahrnehmen, Person
-
 festhalten
 3. Grad (3 Plätze): Blitz, Wasser atmen
 4. Grad (3 Plätze): Dimensionstür, Plage
@@ -42105,7 +41144,6 @@ festhalten
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 7 (1W6+4)
-
 Stichschaden, und das Ziel muss einen SG-13-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet es 31 (7W8) Giftschaden,
@@ -42116,13 +41154,10 @@ anderenfalls die Hälfte.
 Große Monstrosität, rechtschaffen gut
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 127 (15W10+45)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 18 (+4) 16 (+3) 16 (+3) 19 (+4) 18 (+4)
 
 Rettungswürfe Ges +8, Kon +7, Int +7, Wei +8, Cha +8
@@ -42143,15 +41178,11 @@ Weisheit (Zauberrettungswurf-SG 16, +8 auf Treffer
 mit Zauberangriffen), und er braucht nur verbale
 Komponenten, um seine Zauber zu wirken. Er hat
 folgende Klerikerzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Ausbessern, Heilige Flamme,
-
 Thaumaturgie
 1. Grad (4 Plätze): Befehl, Schild des Glaubens,
-
 Wunden heilen
 2. Grad (3 Plätze): Gefühle besänftigen,
-
 Person festhalten
 3. Grad (3 Plätze): Fluch, Hellsehen
 4. Grad (3 Plätze): Bewegungsfreiheit, Verbannung
@@ -42162,7 +41193,6 @@ Person festhalten
 
 **Biss:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 8 (1W8+4)
-
 Stichschaden, und das Ziel muss einen SG-15-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet es 45 (10W8) Giftschaden,
@@ -42181,13 +41211,9 @@ anderenfalls die Hälfte.
 Großer Riese, chaotisch böse
 
 Rüstungsklasse 11 (Fellrüstung)
-
 Trefferpunkte 59 (7W10+21)
-
 Bewegungsrate 12 m
-
 STR GES KON INT WEI CHA
-
 19 (+4) 8 (−1) 16 (+3) 5 (−3) 7 (−2) 7 (−2)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 8
@@ -42209,18 +41235,14 @@ ein Ziel. Treffer: 11 (2W6+4) Stichschaden.
 Großer Riese, rechtschaffen böse
 
 Rüstungsklasse 16 (Kettenpanzer)
-
 Trefferpunkte 110 (13W10+39)
-
 Bewegungsrate 9 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 11 (+0) 16 (+3) 14 (+2) 12 (+1) 15 (+2)
 
 Rettungswürfe Ges +3, Kon +6, Wei +4, Cha +5
 Fertigkeiten Arkane Kunde +5, Täuschen +8,
-
 Wahrnehmung +4
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 14
 Sprachen Gemeinsprache, Riesisch
@@ -42231,10 +41253,8 @@ angeborenen Zauberwirken des Onis ist Charisma
 (Zauberrettungswurf-SG 13). Der Oni kann folgende
 angeborene Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Dunkelheit, Unsichtbarkeit
 Je 1-mal täglich: Gasförmige Gestalt, Kältekegel,
-
 Person bezaubern, Schlaf
 
 **Magische Waffen:** Die Waffenangriffe des Onis sind
@@ -42251,12 +41271,10 @@ entweder mit seinen Klauen oder mit seiner Glefe.
 
 **Klauen (nur Oni-Gestalt):** Nahkampfwaffenangriff:
 +7 auf Treffer, Reichweite 1,5 m, ein Ziel.
-
 Treffer: 8 (1W8+4) Hiebschaden.
 
 **Glefe:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W10+4)
-
 Hiebschaden oder 9 (1W10+4) Hiebschaden in
 kleiner oder mittelgroßer Gestalt.
 
@@ -42275,13 +41293,10 @@ und seine Glefe nimmt wieder ihre normale Größe an.
 Mittelgroßer Humanoide (Ork), chaotisch böse
 
 Rüstungsklasse 13 (Fellrüstung)
-
 Trefferpunkte 15 (2W8+6)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 12 (+1) 16 (+3) 7 (−2) 11 (+0) 10 (+0)
 
 Fertigkeiten Einschüchtern +2
@@ -42297,7 +41312,6 @@ Kreatur zubewegen, die er sehen kann.
 
 **Zweihandaxt:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (1W12+3)
-
 Hiebschaden.
 
 **Wurfspeer:** Nah- oder Fernkampfwaffenangriff: +5 auf
@@ -42309,13 +41323,10 @@ ein Ziel. Treffer: 6 (1W6+3) Stichschaden.
 Große Aberration, neutral
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 114 (12W10+48)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 11 (+0) 19 (+4) 6 (−2) 13 (+1) 6 (−2)
 
 Rettungswürfe Kon +7
@@ -42337,7 +41348,6 @@ einen Biss- und zwei Tentakelangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W8+3)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-15-Konstitutionsrettungswurf gegen
 die Krankheit bestehen, oder es ist vergiftet, bis die
@@ -42351,7 +41361,6 @@ des Ziels bleibt verringert, bis die Krankheit geheilt wird.
 
 **Tentakel:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Wuchtschaden plus 4 (1W8) Stichschaden. Wenn
 das Ziel höchstens mittelgroß ist, wird es gepackt
 (Rettungswurf-SG 13) und ist festgesetzt, bis es befreit
@@ -42374,18 +41383,15 @@ Großes celestisches Wesen, chaotisch gut
 
 Rüstungsklasse 12
 Trefferpunkte 59 (7W10+21)
-
 Bewegungsrate 18 m, Fliegen 27 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 10 (+0) 15 (+2) 13 (+1)
 
 Rettungswürfe Ges +4, Wei +4, Cha +3
 Fertigkeiten Wahrnehmung +6
 Sinne Passive Wahrnehmung 16
 Sprachen Versteht Celestisch, Elfisch, Gemeinsprache
-
 und Sylvanisch, aber kann nicht sprechen
 Herausforderungsgrad 2 (450 EP)
 
@@ -42393,7 +41399,6 @@ Herausforderungsgrad 2 (450 EP)
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
 
 ###### Pferdegreif
@@ -42402,11 +41407,9 @@ Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 12 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 13 (+1) 13 (+1) 2 (−4) 12 (+1) 8 (−1)
 
 Fertigkeiten Wahrnehmung +5
@@ -42424,12 +41427,10 @@ aus: einen Schnabel- und einen Klauenangriff.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Hiebschaden.
 
 **Schnabel:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W10+3)
-
 Stichschaden.
 
 #### Pilze
@@ -42440,16 +41441,13 @@ Mittelgroße Pflanze, gesinnungslos
 
 Rüstungsklasse 5
 Trefferpunkte 13 (3W8)
-
 Bewegungsrate 0 m
 
 STR GES KON INT WEI CHA
-
 1 (−5) 1 (−5) 10 (+0) 1 (−5) 3 (−4) 1 (−5)
 
 Zustandsimmunitäten Blind, Taub, Verängstigt
 Sinne Blindsicht 9 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 6
 Sprachen −
 Herausforderungsgrad 0 (10 EP)
@@ -42473,16 +41471,12 @@ Mittelgroße Pflanze, gesinnungslos
 
 Rüstungsklasse 5
 Trefferpunkte 18 (4W8)
-
 Bewegungsrate 1,5 m
-
 STR GES KON INT WEI CHA
-
 3 (−4) 1 (−5) 10 (+0) 1 (−5) 3 (−4) 1 (−5)
 
 Zustandsimmunitäten Blind, Taub, Verängstigt
 Sinne Blindsicht 9 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 6
 Sprachen −
 Herausforderungsgrad 1/4 (50 EP)
@@ -42506,11 +41500,9 @@ Mittelgroße Aberration, neutral
 
 Rüstungsklasse 9
 Trefferpunkte 67 (9W8+27)
-
 Bewegungsrate 3 m, Schwimmen 3 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 8 (−1) 16 (+3) 3 (−4) 10 (+0) 6 (−2)
 
 Zustandsimmunitäten Liegend
@@ -42528,7 +41520,6 @@ der Wurf, so kann die Kreatur bis zum Beginn ihres
 nächsten Zugs keine Reaktionen ausführen und würfelt
 mit einem W8, um ihre Handlungen in ihrem Zug
 zu bestimmen: Von 1 bis 4 tut die Kreatur nichts.
-
 Bei 5 oder 6 führt die Kreatur weder Aktionen noch
 Bonusaktionen aus und verwendet ihre gesamte
 Bewegungsrate, um sich in eine zufällig bestimmte
@@ -42552,7 +41543,6 @@ sofern möglich.
 
 **Bisse:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 17 (5W6)
-
 Stichschaden. Wenn das Ziel höchstens mittelgroß ist,
 muss es einen SG-10-Stärkerettungswurf bestehen,
 oder es wird umgestoßen. Wird das Ziel durch diesen
@@ -42572,21 +41562,16 @@ zum Ende des nächsten Zugs des Hundertmauls blind.
 Winziger Drache, neutral gut
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 7 (2W4+2)
-
 Bewegungsrate 4,5 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 15 (+2) 13 (+1) 10 (+0) 12 (+1) 10 (+0)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 13
 Sprachen Versteht Drakonisch und Gemeinsprache,
-
 aber kann nicht sprechen
 Herausforderungsgrad 1/4 (50 EP)
 
@@ -42608,7 +41593,6 @@ Gehör oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Stichschaden.
 
 **Stachel:** Nahkampfwaffenangriff: +4 auf Treffer,
@@ -42626,18 +41610,14 @@ wachzurütteln.
 Gigantische Monstrosität, gesinnungslos
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 247 (15W20+90)
-
 Bewegungsrate 15 m, Graben 9 m
 
 STR GES KON INT WEI CHA
-
 28 (+9) 7 (−2) 22 (+6) 1 (−5) 8 (−1) 4 (−3)
 
 Rettungswürfe Kon +11, Wei +4
 Sinne Blindsicht 9 m, Erschütterungssinn 18 m,
-
 Passive Wahrnehmung 9
 Sprachen −
 Herausforderungsgrad 15 (13.000 EP)
@@ -42661,7 +41641,6 @@ blind und festgesetzt, haben vollständige Deckung gegen
 Angriffe und andere Effekte von außerhalb des Wurms
 und erleiden zu Beginn jedes Zugs des Wurms 21 (6W6)
 Säureschaden.
-
 Erleidet der Wurm durch eine verschluckte Kreatur in
 einem einzigen Zug mindestens 30 Schaden, so muss er
 am Ende des Zugs einen SG-21-Konstitutionsrettungswurf
@@ -42687,23 +41666,17 @@ die Hälfte.
 Mittelgroßer Unhold, rechtschaffen böse
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 110 (13W8+52)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 17 (+3) 18 (+4) 13 (+1) 16 (+3) 20 (+5)
 
 Fertigkeiten Motiv erkennen +8, Täuschen +10
 Schadensanfälligkeiten Stich durch magische Waffen,
-
 die von Kreaturen mit guter Gesinnung geführt
-
 werden
 Schadensimmunitäten Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 13
 Sprachen Gemeinsprache, Infernalisch
@@ -42715,15 +41688,11 @@ Charisma (Zauberrettungswurf-SG 18, +10 auf Treffer
 mit Zauberangriffen). Der Rakshasa kann folgende
 angeborene Zauber wirken, ohne Materialkomponenten
 zu benötigen:
-
 Beliebig oft: Einfache Illusion, Gedanken wahrnehmen,
-
 Magierhand, Selbstverkleidung
 Je 3-mal täglich: Einflüsterung, Mächtiges Trugbild,
-
 Magie entdecken, Person bezaubern, Unsichtbarkeit
 Je 1-mal täglich: Ebenenwechsel, Fliegen, Person
-
 beherrschen, Wahrer Blick
 
 **Beschränkte Magieimmunität:** Der Rakshasa kann
@@ -42739,7 +41708,6 @@ Klauenangriffe aus.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (2W6+2)
-
 Hiebschaden, und das Ziel ist verflucht, wenn es sich
 um eine Kreatur handelt. Der magische Fluch wirkt,
 wann immer das Ziel eine kurze oder lange Rast einlegt,
@@ -42753,18 +41721,14 @@ Zauber Fluch brechen oder ähnliche Magie entfernt wird.
 Riesige Monstrosität, gesinnungslos
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 195 (17W12+85)
-
 Bewegungsrate 9 m, Graben 6 m
 
 STR GES KON INT WEI CHA
-
 24 (+7) 13 (+1) 21 (+5) 4 (−3) 10 (+0) 5 (−3)
 
 Schadensimmunitäten Feuer, Kälte
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m,
-
 Passive Wahrnehmung 10
 Sprachen −
 Herausforderungsgrad 11 (7.200 EP)
@@ -42778,7 +41742,6 @@ erleidet 10 (3W6) Feuerschaden.
 
 **Biss:** Nahkampfwaffenangriff: +11 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 40 (6W10+7)
-
 Stichschaden plus 10 (3W6) Feuerschaden. Wenn das
 Ziel eine Kreatur ist, wird es gepackt (Rettungswurf-
 SG 17). Ein gepacktes Ziel ist festgesetzt. Der Remorhaz
@@ -42811,13 +41774,10 @@ verwendet. Anschließend ist sie liegend.
 Riesiger Riese, rechtschaffen böse
 
 Rüstungsklasse 18 (Ritterrüstung)
-
 Trefferpunkte 162 (13W12+78)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 25 (+7) 9 (−1) 23 (+6) 10 (+0) 14 (+2) 13 (+1)
 
 Rettungswürfe Ges +3, Kon +10, Cha +5
@@ -42838,7 +41798,6 @@ Hiebschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +11 auf Treffer,
 Reichweite 18/72 m, ein Ziel. Treffer: 29 (4W10+7)
-
 Wuchtschaden.
 
 ###### Frostriese
@@ -42846,13 +41805,10 @@ Wuchtschaden.
 Riesiger Riese, neutral böse
 
 Rüstungsklasse 15 (zusammengewürfelte Rüstung)
-
 Trefferpunkte 138 (12W12+60)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 9 (−1) 21 (+5) 9 (−1) 10 (+0) 12 (+1)
 
 Rettungswürfe Kon +8, Wei +3, Cha +4
@@ -42872,7 +41828,6 @@ Reichweite 3 m, ein Ziel. Treffer: 25 (3W12+6) Hiebschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +9 auf Treffer,
 Reichweite 18/72 m, ein Ziel. Treffer: 28 (4W10+6)
-
 Wuchtschaden.
 
 ###### Hügelriese
@@ -42880,13 +41835,10 @@ Wuchtschaden.
 Riesiger Riese, chaotisch böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 105 (10W12+40)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 8 (−1) 19 (+4) 5 (−3) 9 (−1) 6 (−2)
 
 Fertigkeiten Wahrnehmung +2
@@ -42905,7 +41857,6 @@ Wuchtschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +8 auf Treffer,
 Reichweite 18/72 m, ein Ziel. Treffer: 21 (3W10+5)
-
 Wuchtschaden.
 
 ###### Steinriese
@@ -42913,13 +41864,10 @@ Wuchtschaden.
 Riesiger Riese, neutral
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 126 (11W12+55)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 15 (+2) 20 (+5) 10 (+0) 12 (+1) 9 (−1)
 
 Rettungswürfe Ges +5, Kon +8, Wei +4
@@ -42943,7 +41891,6 @@ Wuchtschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +9 auf Treffer,
 Reichweite 18/72 m, ein Ziel. Treffer: 28 (4W10+6)
-
 Wuchtschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-17-Stärkerettungswurf bestehen, oder es
 wird umgestoßen.
@@ -42960,18 +41907,14 @@ Geschoss fangen, ohne Wuchtschaden zu erleiden.
 Riesiger Riese, chaotisch gut
 
 Rüstungsklasse 16 (Schuppenpanzer)
-
 Trefferpunkte 230 (20W12+100)
-
 Bewegungsrate 15 m, Schwimmen 15 m
 
 STR GES KON INT WEI CHA
-
 29 (+9) 14 (+2) 20 (+5) 16 (+3) 18 (+4) 18 (+4)
 
 Rettungswürfe Str +14, Kon +10, Wei +9, Cha +9
 Fertigkeiten Arkane Kunde +8, Athletik +14,
-
 Geschichte +8, Wahrnehmung +9
 Schadensresistenzen Kälte
 Schadensimmunitäten Blitz, Schall
@@ -42986,9 +41929,7 @@ angeborenen Zauberwirken des Riesen ist Charisma
 (Zauberrettungswurf-SG 17). Der Riese kann folgende
 angeborene Zauber wirken, ohne Materialkomponenten
 zu benötigen:
-
 Beliebig oft: Federfall, Licht, Magie entdecken,
-
 Schweben
 Je 3-mal täglich: Wasser atmen, Wetterkontrolle
 
@@ -43003,7 +41944,6 @@ Hiebschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +14 auf Treffer,
 Reichweite 18/72 m, ein Ziel. Treffer: 35 (4W12+9)
-
 Wuchtschaden.
 
 **Blitzschlag (Aufladung 5–6):** Der Riese schleudert
@@ -43020,13 +41960,10 @@ Riesiger Riese, neutral gut (50 %) oder neutral
 böse (50 %)
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 200 (16W12+96)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 27 (+8) 10 (+0) 22 (+6) 12 (+1) 16 (+3) 16 (+3)
 
 Rettungswürfe Kon +10, Wei +7, Cha +7
@@ -43039,10 +41976,8 @@ Herausforderungsgrad 9 (5.000 EP)
 angeborenen Zauberwirken des Riesen ist Charisma.
 Der Riese kann folgende angeborene Zauber wirken,
 ohne Materialkomponenten zu benötigen:
-
 Beliebig oft: Licht, Magie entdecken, Nebelwolke
 Je 3-mal täglich: Federfall, Fliegen, Nebelschritt,
-
 Telekinese
 Je 1-mal täglich: Gasförmige Gestalt, Wetterkontrolle
 
@@ -43057,12 +41992,10 @@ dem Morgenstern aus.
 
 **Morgenstern:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 21 (3W8+8)
-
 Stichschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +12 auf Treffer,
 Reichweite 18/72 m, ein Ziel. Treffer: 30 (4W10+8)
-
 Wuchtschaden.
 
 ###### Roch
@@ -43070,13 +42003,10 @@ Wuchtschaden.
 Gigantische Monstrosität, gesinnungslos
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 248 (16W20+80)
-
 Bewegungsrate 6 m, Fliegen 36 m
 
 STR GES KON INT WEI CHA
-
 28 (+9) 10 (+0) 20 (+5) 3 (−4) 10 (+0) 9 (−1)
 
 Rettungswürfe Ges +4, Kon +9, Wei +4, Cha +3
@@ -43095,14 +42025,12 @@ einen Schnabel- und einen Klauenangriff.
 
 **Krallen:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 23 (4W6+9)
-
 Hiebschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 19). Ein gepacktes Ziel ist festgesetzt. Der Roch
 kann seine Krallen nicht gegen andere Ziele einsetzen.
 
 **Schnabel:** Nahkampfwaffenangriff: +13 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 27 (4W8+9)
-
 Stichschaden.
 
 ###### Rostmonster
@@ -43110,13 +42038,10 @@ Stichschaden.
 Mittelgroße Monstrosität, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 27 (5W8+5)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 12 (+1) 13 (+1) 2 (−4) 13 (+1) 6 (−2)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 11
@@ -43139,7 +42064,6 @@ zerstört, nachdem sie Schaden bewirkt hat.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W8+1)
-
 Stichschaden.
 
 **Antennen:** Das Rostmonster korrodiert ein Objekt aus
@@ -43151,7 +42075,6 @@ Kantenlänge davon. Wenn das Objekt von einer
 Kreatur getragen oder gehalten wird, kann diese
 einen SG-11-Geschicklichkeitsrettungswurf ausführen,
 um die Berührung des Rostmonsters zu vermeiden.
-
 Wenn das getragene oder gehaltene berührte Objekt
 entweder eine Metallrüstung oder ein Metallschild ist,
 erleidet es einen permanenten und kumulativen Malus
@@ -43169,13 +42092,10 @@ Mittelgroßer Humanoide (Sahuagin),
 rechtschaffen böse
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 22 (4W8+4)
-
 Bewegungsrate 9 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 11 (+0) 12 (+1) 12 (+1) 13 (+1) 9 (−1)
 
 Fertigkeiten Wahrnehmung +5
@@ -43204,12 +42124,10 @@ Klauen- oder Speerangriff.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W4+1)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W4+1)
-
 Hiebschaden.
 
 **Speer:** Nah- oder Fernkampfwaffenangriff: +3 auf
@@ -43223,18 +42141,14 @@ um einen Nahkampfangriff auszuführen.
 Großer Elementar, neutral böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 90 (12W10+24)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 14 (+2) 15 (+2) 11 (+0) 10 (+0) 12 (+1)
 
 Schadensanfälligkeiten Kälte
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Feuer
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
@@ -43257,7 +42171,6 @@ aus: einen Speer- und einen Schwanzangriff.
 
 **Schwanz:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden plus 7 (2W6) Feuerschaden, und das
 Ziel wird gepackt (Rettungswurf-SG 14). Solange es
 gepackt bleibt, ist es festgesetzt. Der Salamander
@@ -43275,17 +42188,13 @@ und Nahkampfangriff, plus 3 (1W6) Feuerschaden.
 Mittelgroßes Feenwesen, chaotisch neutral
 
 Rüstungsklasse 14 (Lederrüstung)
-
 Trefferpunkte 31 (7W8)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 16 (+3) 11 (+0) 12 (+1) 10 (+0) 14 (+2)
 
 Fertigkeiten Auftreten +6, Heimlichkeit +5,
-
 Wahrnehmung +2
 Sinne Passive Wahrnehmung 12
 Sprachen Elfisch, Gemeinsprache, Sylvanisch
@@ -43298,17 +42207,14 @@ gegen Zauber und andere magische Effekte im Vorteil.
 
 **Kurzbogen:** Fernkampfwaffenangriff: +5 auf Treffer,
 Reichweite 24/96 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden.
 
 **Rammbock:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (2W4+1)
-
 Wuchtschaden.
 
 ###### Schatten
@@ -43317,24 +42223,18 @@ Mittelgroßer Untoter, chaotisch böse
 
 Rüstungsklasse 12
 Trefferpunkte 16 (3W8+3)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 14 (+2) 13 (+1) 6 (−2) 10 (+0) 8 (−1)
 
 Fertigkeiten Heimlichkeit +4 (+6 in dämmrigem Licht
-
 oder Dunkelheit)
-
 Schadensanfälligkeiten Gleißend
 Schadensresistenzen Blitz, Feuer, Kälte, Säure, Schall;
-
 Hieb, Stich und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift, Nekrotisch
 Zustandsimmunitäten Erschöpft, Festgesetzt, Gelähmt,
-
 Gepackt, Liegend, Verängstigt, Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen −
@@ -43361,7 +42261,6 @@ ist um 1W4 verringert. Wenn die Stärke dadurch auf
 0 sinkt, stirbt das Ziel. Anderenfalls bleibt die Stärke
 verringert, bis das Ziel eine kurze oder lange Rast
 beendet.
-
 Wenn ein Humanoide, der keine böse Gesinnung hat,
 durch diesen Angriff stirbt, erhebt sich 1W4 Stunden
 später ein neuer Schatten aus der Leiche.
@@ -43371,24 +42270,18 @@ später ein neuer Schatten aus der Leiche.
 Großes Konstrukt, gesinnungslos
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 142 (15W10+60)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 8 (−1) 18 (+4) 7 (−2) 10 (+0) 3 (−4)
 
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 10
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bezaubert, Erschöpft, Gelähmt,
-
 Verängstigt, Vergiftet
 Sprachen Versteht Befehle in allen Sprachen,
-
 aber kann nicht sprechen
 Herausforderungsgrad 7 (2.900 EP)
 
@@ -43427,7 +42320,6 @@ aus.
 
 **Faust:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
 
 **Reaktionen**
@@ -43446,18 +42338,14 @@ Großer Schlick, gesinnungslos
 
 Rüstungsklasse 6
 Trefferpunkte 84 (8W10+40)
-
 Bewegungsrate 4,5 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 3 (−4) 20 (+5) 1 (−5) 6 (−2) 1 (−5)
 
 Zustandsimmunitäten Bezaubert, Blind, Erschöpft,
-
 Liegend, Taub, Verängstigt
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 8
 Sprachen −
 Herausforderungsgrad 2 (450 EP)
@@ -43466,16 +42354,13 @@ Herausforderungsgrad 2 (450 EP)
 Bereich ein. Andere Kreaturen können in den Bereich
 gelangen, werden dabei jedoch vom Würfel eingehüllt
 und sind beim Rettungswurf im Nachteil.
-
 Kreaturen im Würfel sind sichtbar, haben jedoch
 vollständige Deckung.
-
 Eine Kreatur im Abstand von bis zu 1,5 Metern vom
 Würfel kann eine Aktion verwenden, um eine Kreatur
 oder ein Objekt aus dem Würfel herauszuziehen. Dazu
 muss sie einen SG-12-Stärkewurf bestehen. Die Kreatur,
 die den Versuch wagt, erleidet 10 (3W6) Säureschaden.
-
 Der Würfel kann nur entweder eine große Kreatur
 oder bis zu vier höchstens mittelgroße Kreaturen
 zugleich enthalten.
@@ -43491,31 +42376,24 @@ wird vom Würfel überrascht.
 
 **Scheinfuß:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 10 (3W6)
-
 Säureschaden.
 
 **Einhüllen:** Der Würfel nutzt seine Bewegungsrate.
-
 Dabei kann er in den Bereich von höchstens großen
 Kreaturen gelangen. In diesem Fall muss die betroffene
 Kreatur einen SG-12-Geschicklichkeitsrettungswurf
 ausführen.
-
 Bei einem erfolgreichen Rettungswurf kann die
 Kreatur wählen, 1,5 Meter zurück oder neben den
 Würfel geschoben zu werden. Wählt sie, nicht geschoben
 zu werden, gilt der Rettungswurf als gescheitert.
-
 Scheitert der Wurf, so gelangt der Würfel in
 den Bereich der Kreatur. Diese erleidet 10 (3W6)
-
 Säureschaden und wird eingehüllt. Die eingehüllte
 Kreatur kann nicht atmen, ist festgesetzt und
 erleidet zu Beginn jedes Zugs des Würfels 21 (6W6)
-
 Säureschaden. Bewegt sich der Würfel, so bewegt
 die eingehüllte Kreatur sich mit ihm.
-
 Eine eingehüllte Kreatur kann sich mit einer Aktion
 und einem SG-12-Stärkewurf zu befreien versuchen.
 Bei einem Erfolg entkommt die Kreatur und gelangt
@@ -43528,20 +42406,16 @@ Mittelgroßer Schlick, gesinnungslos
 
 Rüstungsklasse 8
 Trefferpunkte 22 (3W8+9)
-
 Bewegungsrate 3 m, Klettern 3 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 6 (−2) 16 (+3) 1 (−5) 6 (−2) 2 (−4)
 
 Fertigkeiten Heimlichkeit +2
 Schadensresistenzen Feuer, Kälte, Säure
 Zustandsimmunitäten Bezaubert, Blind, Erschöpft,
-
 Liegend, Taub, Verängstigt
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 8
 Sprachen −
 Herausforderungsgrad 1/2 (100 EP)
@@ -43562,7 +42436,6 @@ Schadenswürfe. Sinkt ihr Malus auf −5, wird die Waffe
 zerstört. Nichtmagische Munition aus Metall, die den
 Schlick trifft, wird zerstört, nachdem sie Schaden
 bewirkt hat.
-
 Der Schlick kann sich in einer Runde durch fünf
 Zentimeter starkes nichtmagisches Metall fressen.
 
@@ -43570,7 +42443,6 @@ Zentimeter starkes nichtmagisches Metall fressen.
 
 **Scheinfuß:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Wuchtschaden plus 7 (2W6) Säureschaden, und wenn
 das Ziel eine nichtmagische Metallrüstung trägt, verrostet
 diese teilweise und erleidet einen permanenten und
@@ -43584,20 +42456,16 @@ Großer Schlick, gesinnungslos
 
 Rüstungsklasse 8
 Trefferpunkte 45 (6W10+12)
-
 Bewegungsrate 3 m, Klettern 3 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 6 (−2) 14 (+2) 2 (−4) 6 (−2) 1 (−5)
 
 Schadensresistenzen Säure
 Schadensimmunitäten Blitz, Hieb
 Zustandsimmunitäten Bezaubert, Blind, Erschöpft,
-
 Liegend, Taub, Verängstigt
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 8
 Sprachen −
 Herausforderungsgrad 2 (450 EP)
@@ -43614,7 +42482,6 @@ ohne einen Attributswurf ausführen zu müssen.
 
 **Scheinfuß:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (2W6+2)
-
 Wuchtschaden plus 3 (1W6) Säureschaden.
 
 **Reaktionen**
@@ -43633,19 +42500,14 @@ Großer Schlick, gesinnungslos
 
 Rüstungsklasse 7
 Trefferpunkte 85 (10W10+30)
-
 Bewegungsrate 6 m, Klettern 6 m
-
 STR GES KON INT WEI CHA
-
 16 (+3) 5 (−3) 16 (+3) 1 (−5) 6 (−2) 1 (−5)
 
 Schadensimmunitäten Blitz, Hieb, Kälte, Säure
 Zustandsimmunitäten Bezaubert, Blind, Erschöpft,
-
 Liegend, Taub, Verängstigt
 Sinne Blindsicht 18 m (blind außerhalb des Radius),
-
 Passive Wahrnehmung 8
 Sprachen −
 Herausforderungsgrad 4 (1.100 EP)
@@ -43665,7 +42527,6 @@ auf Schadenswürfe. Sinkt ihr Malus auf −5, wird die
 Waffe zerstört. Nichtmagische Munition aus Metall
 oder Holz, die den Blob trifft, wird zerstört, nachdem
 sie Schaden bewirkt hat.
-
 Der Blob kann sich in einer Runde durch fünf
 Zentimeter starkes nichtmagisches Holz oder Metall
 fressen.
@@ -43678,9 +42539,7 @@ an Decken entlang bewegen.
 
 **Scheinfuß:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Wuchtschaden plus 18 (4W8) Säureschaden.
-
 Außerdem wird nichtmagische Rüstung, die vom Ziel
 getragen wird, teilweise zersetzt und erleidet einen
 permanenten und kumulativen Malus von −1 auf die RK,
@@ -43692,7 +42551,6 @@ Malus ihre RK auf 10 verringert.
 **Teilen:** Wenn ein mindestens mittelgroßer Blob Blitz-
 oder Hiebschaden erleidet, teilt er sich in zwei neue
 Blobs, sofern er mindestens 10 Trefferpunkte hat.
-
 Jeder neue Blob hat halb so viele Trefferpunkte wie der
 ursprüngliche Blob (abgerundet). Neue Blobs sind eine
 Größenkategorie kleiner als der ursprüngliche Blob.
@@ -43703,25 +42561,19 @@ Mittelgroßer Untoter, chaotisch böse
 
 Rüstungsklasse 12
 Trefferpunkte 22 (5W8)
-
 Bewegungsrate 0 m, Fliegen 15 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 1 (−5) 14 (+2) 11 (+0) 10 (+0) 10 (+0) 11 (+0)
 
 Schadensresistenzen Blitz, Feuer, Kälte, Säure, Schall;
-
 Hieb, Stich und Wucht durch nichtmagische Angriffe
 Schadensimmunitäten Gift, Nekrotisch
 Zustandsimmunitäten Bezaubert, Bewusstlos,
-
 Erschöpft, Festgesetzt, Gelähmt, Gepackt, Liegend,
-
 Vergiftet, Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
 Sprachen Versteht alle zu Lebzeiten bekannten
-
 Sprachen, kann aber nicht sprechen
 Herausforderungsgrad 1 (200 EP)
 
@@ -43754,11 +42606,9 @@ Kleine Monstrosität, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 27 (6W6+6)
-
 Bewegungsrate 6 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 12 (+1) 12 (+1) 2 (−4) 13 (+1) 5 (−3)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 11
@@ -43769,7 +42619,6 @@ Herausforderungsgrad 1/2 (100 EP)
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 3 (1W4+1)
-
 Stichschaden, und das Ziel muss einen SG-11-
 Konstitutionsrettungswurf gegen magische
 Versteinerung ausführen. Scheitert der Wurf,
@@ -43784,13 +42633,10 @@ endet der Effekt. Bei einem Misserfolg ist die Kreatur
 Große Monstrosität, chaotisch böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 45 (6W10+12)
-
 Bewegungsrate 3 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 10 (+0) 15 (+2) 8 (−1) 10 (+0) 9 (−1)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
@@ -43806,12 +42652,10 @@ einen Biss- und einen Klauen- oder Harpunenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (2W4+4)
-
 Hiebschaden.
 
 **Harpune:** Nah- oder Fernkampfwaffenangriff: +6 auf
@@ -43826,13 +42670,10 @@ wird bis zu sechs Meter auf den Seeoger zugezogen.
 Große Monstrosität, neutral böse
 
 Rüstungsklasse 20 (natürliche Rüstung)
-
 Trefferpunkte 93 (11W10+33)
-
 Bewegungsrate 3 m, Klettern 3 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 8 (−1) 17 (+3) 7 (−2) 16 (+3) 6 (−2)
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +6
@@ -43867,7 +42708,6 @@ einen Bissangriff aus.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 22 (4W8+4)
-
 Stichschaden.
 
 **Tentakel:** Nahkampfwaffenangriff: +7 auf Treffer,
@@ -43888,13 +42728,10 @@ zu 7,5 Meter weit direkt auf sich zu.
 Großer Untoter, rechtschaffen böse
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 67 (9W10+18)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 11 (+0) 15 (+2) 6 (−2) 8 (−1) 5 (−3)
 
 Schadensanfälligkeiten Wucht
@@ -43908,7 +42745,6 @@ Herausforderungsgrad 2 (450 EP)
 Meter weit direkt auf ein Ziel zubewegt und es dann
 im selben Zug mit einem Zerfleischen-Angriff trifft,
 erleidet das Ziel zusätzlich 9 (2W8) Stichschaden.
-
 Wenn das Ziel eine Kreatur ist, muss es einen SG-14-
 Stärkerettungswurf bestehen, oder es wird bis zu drei
 Meter weit weg- und umgestoßen.
@@ -43917,12 +42753,10 @@ Meter weit weg- und umgestoßen.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Stichschaden.
 
 **Zweihandaxt:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 17 (2W12+4)
-
 Hiebschaden.
 
 ###### Skelett
@@ -43930,13 +42764,10 @@ Hiebschaden.
 Mittelgroßer Untoter, rechtschaffen böse
 
 Rüstungsklasse 13 (Rüstungsteile)
-
 Trefferpunkte 13 (2W8+4)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 14 (+2) 15 (+2) 6 (−2) 8 (−1) 5 (−3)
 
 Schadensanfälligkeiten Wucht
@@ -43944,7 +42775,6 @@ Schadensimmunitäten Gift
 Zustandsimmunitäten Erschöpft, Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 9
 Sprachen Versteht alle zu Lebzeiten bekannten
-
 Sprachen, kann aber nicht sprechen
 Herausforderungsgrad 1/4 (50 EP)
 
@@ -43952,12 +42782,10 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Kurzschwert:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Kurzbogen:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 24/96 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 ###### Streitross-Skelett
@@ -43965,13 +42793,10 @@ Stichschaden.
 Großer Untoter, rechtschaffen böse
 
 Rüstungsklasse 13 (Rossharnisch-Teile)
-
 Trefferpunkte 22 (3W10+6)
-
 Bewegungsrate 18 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 12 (+1) 15 (+2) 2 (−4) 8 (−1) 5 (−3)
 
 Schadensanfälligkeiten Wucht
@@ -43985,7 +42810,6 @@ Herausforderungsgrad 1/2 (100 EP)
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
 
 #### Sphinxen
@@ -43995,21 +42819,16 @@ Wuchtschaden.
 Große Monstrosität, rechtschaffen neutral
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 199 (19W10+95)
-
 Bewegungsrate 12 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 10 (+0) 20 (+5) 16 (+3) 18 (+4) 23 (+6)
 
 Rettungswürfe Ges +6, Kon +11, Int +9, Wei +10
 Fertigkeiten Arkane Kunde +9, Religion +15,
-
 Wahrnehmung +10
 Schadensimmunitäten Psychisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Zustandsimmunitäten Bezaubert, Verängstigt
 Sinne Wahrer Blick 36 m, Passive Wahrnehmung 20
@@ -44050,7 +42869,6 @@ Genesung
 
 **Klauen:** Nahkampfwaffenangriff: +12 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 17 (2W10+6)
-
 Hiebschaden.
 
 **Brüllen (3-mal täglich):** Die Sphinx stößt ein magisches
@@ -44086,16 +42904,11 @@ Die Sphinx kann drei legendäre Aktionen entsprechend
 den unten aufgeführten Optionen ausführen. Sie kann
 jeweils nur eine legendäre Aktionsmöglichkeit und nur
 am Ende des Zugs einer anderen Kreatur ausführen.
-
 Die Sphinx erhält verbrauchte legendäre Aktionen am
 Anfang ihres Zugs zurück.
-
 Teleportieren (kostet 2 Aktionen): Die Sphinx
-
 teleportiert sich und sämtliche Ausrüstung, die sie
-
 trägt oder hält, magisch bis zu 36 Meter weit an eine
-
 freie Stelle, die sie sehen kann.
 
 **Zauber wirken (kostet 3 Aktionen):** Die Sphinx wirkt
@@ -44110,20 +42923,15 @@ verwendet.
 Große Monstrosität, rechtschaffen neutral
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 136 (16W10+48)
-
 Bewegungsrate 12 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 18 (+4) 18 (+4) 18 (+4)
 
 Fertigkeiten Arkane Kunde +12, Geschichte +12,
-
 Religion +8, Wahrnehmung +8
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Psychisch
 Zustandsimmunitäten Bezaubert, Verängstigt
@@ -44166,7 +42974,6 @@ aus.
 
 **Klauen:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Hiebschaden.
 
 **Legendäre Aktionen**
@@ -44175,16 +42982,11 @@ Die Sphinx kann drei legendäre Aktionen entsprechend
 den unten aufgeführten Optionen ausführen. Sie kann
 jeweils nur eine legendäre Aktionsmöglichkeit und nur
 am Ende des Zugs einer anderen Kreatur ausführen.
-
 Die Sphinx erhält verbrauchte legendäre Aktionen am
 Anfang ihres Zugs zurück.
-
 Teleportieren (kostet 2 Aktionen): Die Sphinx
-
 teleportiert sich und sämtliche Ausrüstung, die sie
-
 trägt oder hält, magisch bis zu 36 Meter weit an eine
-
 freie Stelle, die sie sehen kann.
 
 **Zauber wirken (kostet 3 Aktionen):** Die Sphinx wirkt
@@ -44199,24 +43001,18 @@ verwendet.
 Mittelgroßer Unhold (Gestaltwandler), neutral böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 66 (12W8+12)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 17 (+3) 13 (+1) 15 (+2) 12 (+1) 20 (+5)
 
 Fertigkeiten Heimlichkeit +7, Motiv erkennen +5,
-
 Täuschen +9, Überzeugen +9, Wahrnehmung +5
 Schadensresistenzen Blitz, Feuer, Gift, Kälte; Hieb,
-
 Stich und Wucht durch nichtmagische Angriffe
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 15
 Sprachen Abyssisch, Gemeinsprache, Infernalisch,
-
 Telepathie auf 18 m
 Herausforderungsgrad 4 (1.100 EP)
 
@@ -44240,7 +43036,6 @@ Existenzebene befinden.
 
 **Klauen (nur Unhold-Gestalt):** Nahkampfwaffenangriff:
 +5 auf Treffer, Reichweite 1,5 m, ein Ziel.
-
 Treffer: 6 (1W6+3) Hiebschaden.
 
 **Ätherische Gestalten:** Der Unhold begibt sich von
@@ -44259,15 +43054,12 @@ einem Erfolg beenden. Wenn der Rettungswurf des
 Ziels gegen den Effekt erfolgreich ist oder der Effekt
 auf es endet, ist das Ziel 24 Stunden lang gegen die
 Bezauberung des Unholds immun.
-
 Der Unhold kann nur jeweils ein Ziel bezaubern.
-
 Bezaubert er ein anderes Ziel, so endet der Effekt
 auf das vorige Ziel.
 
 **Schwächender Kuss:** Der Unhold küsst eine Kreatur,
 die bereitwillig ist oder von ihm bezaubert wurde.
-
 Das Ziel muss einen SG-15-Konstitutionsrettungswurf
 gegen diese Magie ausführen. Scheitert der Wurf,
 erleidet es 32 (5W10+5) psychischen Schaden,
@@ -44284,21 +43076,16 @@ durch diesen Effekt auf 0 sinkt, stirbt das Ziel.
 Gigantische Monstrosität (Titan), gesinnungslos
 
 Rüstungsklasse 25 (natürliche Rüstung)
-
 Trefferpunkte 676 (33W20+330)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 30 (+10) 11 (+0) 30 (+10) 3 (−4) 11 (+0) 11 (+0)
 
 Rettungswürfe Int +5, Wei +9, Cha +9
 Schadensimmunitäten Feuer, Gift; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Zustandsimmunitäten Bezaubert, Gelähmt,
-
 Verängstigt, Vergiftet
 Sinne Blindsicht 36 m, Passive Wahrnehmung 10
 Sprachen −
@@ -44334,7 +43121,6 @@ Verschlucken einsetzen.
 
 **Biss:** Nahkampfwaffenangriff: +19 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 36 (4W12+10)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, wird
 es gepackt (Rettungswurf-SG 20). Ein gepacktes Ziel
 ist festgesetzt. Die Tarraske kann solange kein weiteres
@@ -44342,17 +43128,14 @@ Ziel beißen.
 
 **Hörner:** Nahkampfwaffenangriff: +19 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 32 (4W10+10)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +19 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 28 (4W8+10)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +19 auf Treffer,
 Reichweite 6 m, ein Ziel. Treffer: 24 (4W6+10)
-
 Wuchtschaden. Wenn das Ziel eine Kreatur ist,
 muss es einen SG-20-Stärkerettungswurf bestehen,
 oder es wird umgestoßen.
@@ -44378,7 +43161,6 @@ blind und festgesetzt, haben vollständige Deckung
 gegen Angriffe und andere Effekte von außerhalb
 der Tarraske und erleiden zu Beginn jedes Zugs der
 Tarraske 56 (16W6) Säureschaden.
-
 Erleidet die Tarraske durch eine verschluckte Kreatur in
 einem einzigen Zug mindestens 60 Schaden, so muss sie
 am Ende des Zugs einen SG-20-Konstitutionsrettungswurf
@@ -44415,18 +43197,14 @@ Bewegungsrate.
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 52 (8W8+16)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 15 (+2) 15 (+2) 9 (−1) 11 (+0) 11 (+0)
 
 Rettungswürfe Str +5, Kon +4, Wei +2
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44451,7 +43229,6 @@ einen mit seinem Bart und einen mit seiner Glefe.
 
 **Bart:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 6 (1W8+2)
-
 Stichschaden, und das Ziel muss einen SG-12-
 Konstitutionsrettungswurf bestehen, oder es ist eine
 Minute lang vergiftet. Auf diese Art vergiftete Ziele
@@ -44478,23 +43255,18 @@ schließt sich auch, wenn das Ziel magisch geheilt wird.
 Großer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 180 (19W10+76)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 14 (+2) 18 (+4) 18 (+4) 15 (+2) 18 (+4)
 
 Rettungswürfe Ges +7, Kon +9, Wei +7, Cha +9
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift, Kälte
 Zustandsimmunitäten Vergiftet
 Sinne Blindsicht 18 m, Dunkelsicht 36 m, Passive
-
 Wahrnehmung 12
 Sprachen Infernalisch, Telepathie auf 36 m
 Herausforderungsgrad 14 (11.500 EP)
@@ -44512,17 +43284,14 @@ einen Biss-, einen Klauen- und einen Schwanzangriff.
 
 **Biss:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Stichschaden plus 10 (3W6) Kälteschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W4+5)
-
 Hiebschaden plus 10 (3W6) Kälteschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Wuchtschaden plus 10 (3W6) Kälteschaden.
 
 **Eiswand (Aufladung 6):** Der Teufel bildet auf einer
@@ -44532,7 +43301,6 @@ Eiswand. Die Wand ist 30 Zentimeter dick, bis zu neun
 Meter lang und drei Meter hoch, oder sie bildet eine
 halbkugelförmige Glocke von bis zu sechs Metern
 Durchmesser.
-
 Wenn die Wand erscheint, wird jede Kreatur
 in ihrem Bereich auf dem kürzesten Weg aus ihr
 herausgeschoben. Die Kreatur kann auswählen,
@@ -44541,7 +43309,6 @@ sofern sie nicht kampfunfähig ist. Dann führt die
 Kreatur einen SG-17-Geschicklichkeitsrettungswurf aus.
 Scheitert der Wurf, erleidet sie 35 (10W6) Kälteschaden,
 anderenfalls die Hälfte.
-
 Die Wand bleibt eine Minute lang bestehen, oder
 bis der Teufel kampfunfähig wird oder stirbt. Sie kann
 beschädigt und durchbrochen werden. Jeder Abschnitt
@@ -44563,18 +43330,14 @@ Rest der Eiswand verschwindet.
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 18 (Ritterrüstung)
-
 Trefferpunkte 153 (18W8+72)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 16 (+3) 18 (+4) 14 (+2) 14 (+2) 18 (+4)
 
 Rettungswürfe Ges +7, Kon +8, Wei +6, Cha +8
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44595,7 +43358,6 @@ gegen Zauber und andere magische Effekte im Vorteil.
 
 **Langschwert:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4)
-
 Hiebschaden oder 9 (1W10+4) Hiebschaden bei
 zweihändiger Führung, plus 13 (3W8) Giftschaden.
 
@@ -44611,18 +43373,14 @@ eine Nahkampfwaffe führen.
 Großer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 300 (24W10+168)
-
 Bewegungsrate 9 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 26 (+8) 14 (+2) 24 (+7) 22 (+6) 18 (+4) 24 (+7)
 
 Rettungswürfe Ges +8, Kon +13, Wei +10
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44635,7 +43393,6 @@ Zauberwirken des Höllenschlundteufels ist Charisma
 (Zauberrettungswurf-SG 21). Der Höllenschlundteufel
 kann folgende angeborene Zauber wirken, ohne
 Materialkomponenten zu benötigen:
-
 Beliebig oft: Feuerball, Magie entdecken
 Je 3-mal täglich: Feuerwand, Monster festhalten
 
@@ -44668,24 +43425,20 @@ muss einen SG-21-Konstitutionsrettungswurf bestehen,
 oder es ist vergiftet. Während es auf diese Art vergiftet ist,
 kann es keine Trefferpunkte zurückerhalten und erleidet
 zu Beginn jedes seiner Züge 21 (6W6) Giftschaden.
-
 Das vergiftete Ziel kann den Rettungswurf am Ende jedes
 seiner Züge wiederholen und den Effekt bei einem Erfolg
 beenden.
 
 **Klauen:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 17 (2W8+8)
-
 Hiebschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 24 (3W10+8)
-
 Wuchtschaden.
 
 **Streitkolben:** Nahkampfwaffenangriff: +14 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W6+8)
-
 Wuchtschaden plus 21 (6W6) Feuerschaden.
 
 ###### Hornteufel
@@ -44693,18 +43446,14 @@ Wuchtschaden plus 21 (6W6) Feuerschaden.
 Großer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 18 (natürliche Rüstung)
-
 Trefferpunkte 178 (17W10+85)
-
 Bewegungsrate 6 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 17 (+3) 21 (+5) 12 (+1) 16 (+3) 17 (+3)
 
 Rettungswürfe Str +10, Ges +7, Wei +7, Cha +7
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44727,7 +43476,6 @@ Flamme schleudern einsetzen.
 
 **Gabel:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 15 (2W8+6)
-
 Stichschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +10 auf Treffer,
@@ -44745,7 +43493,6 @@ schließt sich auch, wenn das Ziel magisch geheilt wird.
 
 **Flamme schleudern:** Fernkampf-Zauberangriff: +7 auf
 Treffer, Reichweite 45 m, ein Ziel. Treffer: 14 (4W6)
-
 Feuerschaden. Wenn das Ziel ein brennbares Objekt ist,
 das nicht getragen oder gehalten wird, fängt es Feuer.
 
@@ -44754,18 +43501,14 @@ das nicht getragen oder gehalten wird, fängt es Feuer.
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 85 (10W8+40)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 18 (+4) 11 (+0) 12 (+1) 14 (+2)
 
 Rettungswürfe Kon +7, Wei +4, Cha +5
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44786,27 +43529,22 @@ seinen Ketten aus.
 
 **Kette:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden. Das Ziel wird gepackt (Rettungswurf-SG 14),
 sofern der Teufel nicht schon eine Kreatur gepackt hält.
 Ein gepacktes Ziel ist festgesetzt und erleidet zu Beginn
 jedes seiner Züge 7 (2W6) Stichschaden.
 
-Ketten beleben (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Bis zu vier Ketten im Abstand von bis zu
+**Ketten beleben (wird nach kurzer oder langer Rast aufgeladen):** Bis zu vier Ketten im Abstand von bis zu
 18 Metern vom Teufel, die er sehen kann, bekommen
 magisch rasiermesserscharfe Stacheln und werden
 unter der Kontrolle des Teufels belebt, sofern sie nicht
 getragen oder gehalten werden.
-
 Jede belebte Kette ist ein Objekt, besitzt eine RK von
 20, 20 Trefferpunkte, ist gegen Stichschaden resistent
 und gegen psychischen Schaden sowie Schallschaden
 immun. Wenn der Teufel in seinem Zug Mehrfachangriff
 einsetzt, kann er jede belebte Kette verwenden,
 um einen zusätzlichen Kettenangriff auszuführen.
-
 Eine belebte Kette kann eine Kreatur packen, aber
 keine Angriffe ausführen, solange sie eine Kreatur
 gepackt hält. Sie kehrt zum unbelebten Zustand zurück,
@@ -44830,21 +43568,16 @@ zum Ende ihres Zugs verängstigt.
 Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 110 (13W8+52)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 17 (+3) 18 (+4) 12 (+1) 14 (+2) 14 (+2)
 
 Rettungswürfe Str +6, Kon +7, Wei +5, Cha +5
 Fertigkeiten Motiv erkennen +5, Täuschen +5,
-
 Wahrnehmung +8
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44870,17 +43603,14 @@ kann er zweimal Flamme schleudern einsetzen.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden.
 
 **Schwanz:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Stichschaden.
 
 **Flamme schleudern:** Fernkampf-Zauberangriff: +5 auf
 Treffer, Reichweite 45 m, ein Ziel. Treffer: 10 (3W6)
-
 Feuerschaden. Wenn das Ziel ein brennbares Objekt ist,
 das nicht getragen oder gehalten wird, fängt es Feuer.
 
@@ -44889,19 +43619,15 @@ das nicht getragen oder gehalten wird, fängt es Feuer.
 Großer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 142 (15W10+60)
-
 Bewegungsrate 12 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 16 (+3) 18 (+4) 13 (+1) 14 (+2) 16 (+3)
 
 Rettungswürfe Int +5, Wei +6, Cha +7
 Fertigkeiten Motiv erkennen +6, Täuschen +7
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
-
 durch nichtmagische Angriffe ohne Silber
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Vergiftet
@@ -44922,12 +43648,10 @@ zwei Klauen- und einen Stachelangriff.
 
 **Klauen:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 8 (1W8+4)
-
 Hiebschaden.
 
 **Stachel:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Stichschaden plus 17 (5W6) Giftschaden, und das
 Ziel muss einen SG-14-Konstitutionsrettungswurf
 ausführen, oder es ist eine Minute lang vergiftet.
@@ -44941,21 +43665,17 @@ Mittelgroßer Unhold (Teufel), rechtschaffen böse
 
 Rüstungsklasse 7
 Trefferpunkte 13 (3W8)
-
 Bewegungsrate 4,5 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 5 (−3) 11 (+0) 1 (−5) 11 (+0) 3 (−4)
 
 Schadensresistenzen Kälte
 Schadensimmunitäten Feuer, Gift
 Zustandsimmunitäten Bezaubert, Verängstigt,
-
 Vergiftet
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 10
 Sprachen Versteht Diabolisch, aber kann nicht
-
 sprechen
 Herausforderungsgrad 0 (10 EP)
 
@@ -44973,7 +43693,6 @@ durch magische Dunkelheit beeinträchtigt.
 
 **Faust:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W4)
-
 Wuchtschaden.
 
 ###### Teufelchen
@@ -44983,15 +43702,12 @@ rechtschaffen böse
 
 Rüstungsklasse 13
 Trefferpunkte 10 (3W4+3)
-
 Bewegungsrate 6 m, Fliegen 12 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 17 (+3) 13 (+1) 11 (+0) 12 (+1) 14 (+2)
 
 Fertigkeiten Heimlichkeit +5, Motiv erkennen +3,
-
 Täuschen +4, Überzeugen +4
 Schadensresistenzen Kälte; Hieb, Stich und Wucht
 durch nichtmagische Angriffe ohne Silber
@@ -45021,7 +43737,6 @@ nicht durch magische Dunkelheit beeinträchtigt.
 
 **Stachel (Biss in Tiergestalt):** Nahkampfwaffenangriff:
 +5 auf Treffer, Reichweite 1,5 m, ein Ziel. Treffer:
-
 5 (1W4+3) Stichschaden, und das Ziel muss einen
 SG-11-Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet es 10 (3W6) Giftschaden, anderenfalls
@@ -45038,23 +43753,17 @@ Mittelgroßer Untoter, neutral böse
 
 Rüstungsklasse 13
 Trefferpunkte 67 (9W8+27)
-
 Bewegungsrate 0 m, Fliegen 18 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 6 (−2) 16 (+3) 16 (+3) 12 (+1) 14 (+2) 15 (+2)
 
 Schadensresistenzen Blitz, Feuer, Kälte, Säure, Schall;
-
 Hieb, Stich und Wucht durch nichtmagische Angriffe
-
 ohne Silber
 Schadensimmunitäten Gift, Nekrotisch
 Zustandsimmunitäten Bezaubert, Erschöpft,
-
 Festgesetzt, Gelähmt, Gepackt, Liegend, Vergiftet,
-
 Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 12
 Sprachen Die zu Lebzeiten bekannten Sprachen
@@ -45098,13 +43807,10 @@ seiner Kontrolle haben.
 Großer Riese, chaotisch böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 84 (8W10+40)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 13 (+1) 20 (+5) 7 (−2) 9 (−1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +2
@@ -45130,12 +43836,10 @@ einen Biss- und zwei Klauenangriffe.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W6+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 ### Monster (U)
@@ -45146,26 +43850,20 @@ Mittelgroßer Elementar, neutral
 
 Rüstungsklasse 14
 Trefferpunkte 104 (16W8+32)
-
 Bewegungsrate 15 m, Fliegen 15 m (Schweben)
 
 STR GES KON INT WEI CHA
-
 16 (+3) 19 (+4) 14 (+2) 10 (+0) 15 (+2) 11 (+0)
 
 Fertigkeiten Heimlichkeit +10, Wahrnehmung +8
 Schadensresistenzen Hieb, Stich und Wucht durch
-
 nichtmagische Angriffe
 Schadensimmunitäten Gift
 Zustandsimmunitäten Bewusstlos, Erschöpft,
-
 Festgesetzt, Gelähmt, Gepackt, Liegend, Vergiftet,
-
 Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 18
 Sprachen Aural, versteht die Gemeinsprache,
-
 aber kann sie nicht sprechen
 Herausforderungsgrad 6 (2.300 EP)
 
@@ -45185,7 +43883,6 @@ aus.
 
 **Hieb:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Wuchtschaden.
 
 ### Monster (V)
@@ -45198,19 +43895,15 @@ Mittelgroßer Untoter (Gestaltwandler),
 rechtschaffen böse
 
 Rüstungsklasse 16 (natürliche Rüstung)
-
 Trefferpunkte 144 (17W8+68)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 18 (+4) 18 (+4) 17 (+3) 15 (+2) 18 (+4)
 
 Rettungswürfe Ges +9, Wei +7, Cha +9
 Fertigkeiten Heimlichkeit +9, Wahrnehmung +7
 Schadensresistenzen Nekrotisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 17
 Sprachen Die zu Lebzeiten bekannten Sprachen
@@ -45252,7 +43945,6 @@ Merkmal), anstatt bewusstlos zu werden, sofern er
 sich weder im Sonnenlicht noch in fließendem Wasser
 befindet. Wenn er sich nicht verwandeln kann, wird er
 zerstört.
-
 Mit 0 Trefferpunkten in Nebelgestalt kann er sich
 nicht in seine Vampirgestalt zurückverwandeln und
 muss im Abstand von zwei Stunden seinen Ruheplatz
@@ -45276,10 +43968,12 @@ schwierige Oberflächen erklimmen und sich kopfüber
 an Decken entlang bewegen.
 
 **Vampirschwächen:** Der Vampir hat folgende Makel:
+
 Holzpflock ins Herz: Wenn dem Vampir eine
 Stichwaffe aus Holz ins Herz getrieben wird, während
 er sich kampfunfähig an seinem Ruheplatz befindet,
 ist der Vampir gelähmt, bis die Waffe entfernt wird.
+
 Hyperempfindlich gegenüber Sonnenlicht: Der Vampir
 erleidet 20 gleißenden Schaden, wenn er seinen Zug im
 Sonnenlicht beginnt. Im Sonnenlicht ist er bei Angriffs-
@@ -45300,11 +43994,9 @@ führt zwei Angriffe aus, von denen nur einer ein
 Bissangriff sein kann.
 
 **Biss (nur in Fledermaus- oder Vampirgestalt):**
-
 Nahkampfwaffenangriff: +9 auf Treffer, Reichweite
 1,5 m, eine bereitwillige oder vom Vampir gepackte
 oder kampfunfähige oder festgesetzte Kreatur.
-
 Treffer: 7 (1W6+4) Stichschaden plus 10 (3W6)
 nekrotischer Schaden. Das Trefferpunktemaximum
 des Ziels wird um den Betrag des erlittenen nekrotischen
@@ -45318,7 +44010,6 @@ folgenden Nacht als Vampirbrut unter der Kontrolle
 des Vampirs.
 
 **Waffenloser Angriff (nur in Vampirgestalt):**
-
 Nahkampfwaffenangriff: +9 auf Treffer, Reichweite
 1,5 m, eine Kreatur. Treffer: 8 (1W8+4) Wuchtschaden.
 Anstatt Schaden zu bewirken, kann der Vampir das Ziel
@@ -45336,7 +44027,6 @@ kontrolliert wird, steht es dessen Forderungen und
 Aktionen so entgegenkommend wie möglich gegenüber
 und ist ein bereitwilliges Ziel für den Bissangriff des
 Vampirs.
-
 Jedes Mal, wenn der Vampir oder seine Verbündeten
 dem Ziel Schaden zufügen, kann es den Rettungswurf
 wiederholen und den Effekt bei einem Erfolg beenden.
@@ -45379,19 +44069,15 @@ waffenlosen Angriff aus.
 Mittelgroßer Untoter, neutral böse
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 82 (11W8+33)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 16 (+3) 16 (+3) 11 (+0) 10 (+0) 12 (+1)
 
 Rettungswürfe Ges +6, Wei +3
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +3
 Schadensresistenzen Nekrotisch; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 13
 Sprachen Die zu Lebzeiten bekannten Sprachen
@@ -45410,6 +44096,7 @@ schwierige Oberflächen erklimmen und sich kopfüber
 an Decken entlang bewegen.
 
 **Vampirschwächen:** Der Vampir hat folgende Makel:
+
 Holzpflock ins Herz: Der Vampir wird zerstört, wenn
 ihm eine Stichwaffe aus Holz ins Herz getrieben wird,
 während er sich kampfunfähig an seinem Ruheplatz
@@ -45446,7 +44133,6 @@ auf 0 sinkt, stirbt das Ziel.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 8 (2W4+3)
-
 Hiebschaden. Anstatt Schaden zu bewirken, kann
 der Vampir das Ziel packen (Rettungswurf-SG 13).
 
@@ -45457,17 +44143,13 @@ der Vampir das Ziel packen (Rettungswurf-SG 13).
 Mittelgroßes Feenwesen, neutral böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 82 (11W8+33)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 12 (+1) 16 (+3) 13 (+1) 14 (+2) 14 (+2)
 
 Fertigkeiten Arkane Kunde +3, Heimlichkeit +3,
-
 Täuschen +4, Wahrnehmung +4
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 14
 Sprachen Drakonisch, Gemeinsprache, Sylvanisch
@@ -45480,9 +44162,7 @@ angeborenen Zauberwirken der Vettel ist Charisma
 (Zauberrettungswurf-SG 12). Die Vettel kann folgende
 angeborene Zauber wirken, ohne Materialkomponenten
 zu benötigen:
-
 Beliebig oft: Einfache Illusion, Gehässiger Spott,
-
 Tanzende Lichter
 
 **Stimmen nachahmen:** Die Vettel kann Tierlaute
@@ -45495,7 +44175,6 @@ besteht.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Hiebschaden.
 
 **Illusionäres Erscheinungsbild:** Die Vettel hüllt sich und
@@ -45505,7 +44184,6 @@ Größe sowie von humanoider Gestalt erscheinen lässt.
 Die Illusion endet, wenn die Vettel sie mit einer
 Bonusaktion beendet oder ihre Trefferpunkte auf
 0 sinken.
-
 Die Veränderungen durch diese Illusion halten
 einer genauen körperlichen Untersuchung nicht stand.
 Beispiel: Die Vettel könnte sich illusionär glatte Haut
@@ -45528,25 +44206,19 @@ die sie trägt oder hält, ist ebenfalls unsichtbar.
 Mittelgroßer Unhold, neutral böse
 
 Rüstungsklasse 17 (natürliche Rüstung)
-
 Trefferpunkte 112 (15W8+45)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 16 (+3) 14 (+2) 16 (+3)
 
 Fertigkeiten Heimlichkeit +6, Motiv erkennen +6,
-
 Täuschen +7, Wahrnehmung +6
 Schadensresistenzen Feuer, Kälte; Hieb, Stich und
-
 Wucht durch nichtmagische Angriffe ohne Silber
 Zustandsimmunitäten Bezaubert
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 16
 Sprachen Abyssisch, Gemeinsprache, Infernalisch,
-
 Urtümlich
 Herausforderungsgrad 5 (1.800 EP)
 
@@ -45565,9 +44237,7 @@ gegen Zauber und andere magische Effekte im Vorteil.
 **Aktionen**
 
 **Klauen (nur Vettel-Gestalt):** Nahkampfwaffenangriff:
-
 +7 auf Treffer, Reichweite 1,5 m, ein Ziel.
-
 Treffer: 13 (2W8+4) Hiebschaden.
 
 **Albtraumspuk (1-mal täglich):** Von der Ätherebene
@@ -45583,7 +44253,6 @@ Vorzüge, und sein Trefferpunktemaximum ist um
 Trefferpunktemaximum des Ziels auf 0, so stirbt
 das Ziel, und sofern es böser Gesinnung war, ist
 seine Seele im Seelenbeutel der Vettel gefangen.
-
 Das Trefferpunktemaximum des Ziels bleibt verringert,
 bis der Zauber Vollständige Genesung oder ähnliche
 Magie auf das Ziel gewirkt wird.
@@ -45605,13 +44274,10 @@ wieder ihre wahre Gestalt an.
 Mittelgroßes Feenwesen, chaotisch böse
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 52 (7W8+21)
-
 Bewegungsrate 9 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 13 (+1) 16 (+3) 12 (+1) 12 (+1) 13 (+1)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 11
@@ -45632,7 +44298,6 @@ im Nachteil. Bei einem Erfolg endet der Effekt. Wenn
 eine Kreatur ihren Rettungswurf besteht oder der
 Effekt auf sie endet, ist sie 24 Stunden lang gegen
 das grässliche Erscheinungsbild der Vettel immun.
-
 Sofern das Ziel nicht überrascht wird oder die
 Enthüllung der wahren Gestalt der Vettel plötzlich
 erfolgt, kann das Ziel den Blick abwenden und den
@@ -45644,7 +44309,6 @@ Zugs bei Angriffswürfen gegen die Vettel im Nachteil.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Hiebschaden.
 
 **Illusionäres Erscheinungsbild:** Die Vettel hüllt sich und
@@ -45654,7 +44318,6 @@ Größe sowie von humanoider Gestalt erscheinen lässt.
 Der Effekt endet, wenn die Vettel ihn mit einer
 Bonusaktion beendet oder ihre Trefferpunkte auf
 0 sinken.
-
 Die Veränderungen durch diese Illusion halten
 einer genauen körperlichen Untersuchung nicht stand.
 Beispiel: Die Vettel könnte erscheinen, als hätte sie
@@ -45679,13 +44342,10 @@ sinken auf 0.
 Großer Drache, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 110 (13W10+39)
-
 Bewegungsrate 6 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 16 (+3) 5 (−3) 12 (+1) 6 (−2)
 
 Fertigkeiten Wahrnehmung +4
@@ -45701,17 +44361,14 @@ anstelle eines anderen Angriffs seine Klauen einsetzen.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 11 (2W6+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Hiebschaden.
 
 **Stachel:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 11 (2W6+4)
-
 Stichschaden. Das Ziel muss einen SG-15-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet es 24 (7W6) Giftschaden,
@@ -45724,21 +44381,16 @@ anderenfalls die Hälfte.
 Mittelgroßer Elementar, neutral
 
 Rüstungsklasse 19 (natürliche Rüstung)
-
 Trefferpunkte 73 (7W8+42)
-
 Bewegungsrate 6 m, Graben 6 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 10 (+0) 22 (+6) 11 (+0) 10 (+0) 11 (+0)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +6
 Schadensresistenzen Hieb und Stich durch
-
 nichtmagische Angriffe ohne Adamant
 Sinne Dunkelsicht 18 m, Erschütterungssinn 18 m,
-
 Passive Wahrnehmung 16
 Sprachen Terral
 Herausforderungsgrad 5 (1.800 EP)
@@ -45763,12 +44415,10 @@ und einen Bissangriff aus.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (3W6+3)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Hiebschaden.
 
 ### Monster (Z)
@@ -45779,15 +44429,12 @@ Große Monstrosität, neutral gut
 
 Rüstungsklasse 12
 Trefferpunkte 45 (6W10+12)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 14 (+2) 14 (+2) 9 (−1) 13 (+1) 11 (+0)
 
 Fertigkeiten Athletik +6, Überlebenskunst +3,
-
 Wahrnehmung +3
 Sinne Passive Wahrnehmung 13
 Sprachen Elfisch, Sylvanisch
@@ -45806,17 +44453,14 @@ oder zwei mit dem Langbogen.
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
 
 **Pike:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 9 (1W10+4)
-
 Stichschaden.
 
 **Langbogen:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden.
 
 #### Zombies
@@ -45827,11 +44471,9 @@ Großer Untoter, neutral böse
 
 Rüstungsklasse 8
 Trefferpunkte 85 (9W10+36)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 6 (−2) 18 (+4) 3 (−4) 6 (−2) 5 (−3)
 
 Rettungswürfe Wei +0
@@ -45839,7 +44481,6 @@ Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 8
 Sprachen Versteht Gemeinsprache und Riesisch,
-
 aber kann nicht sprechen
 Herausforderungsgrad 2 (450 EP)
 
@@ -45854,7 +44495,6 @@ Erfolg behält der Zombie 1 Trefferpunkt.
 
 **Morgenstern:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Wuchtschaden.
 
 ###### Zombie
@@ -45863,11 +44503,9 @@ Mittelgroßer Untoter, neutral böse
 
 Rüstungsklasse 8
 Trefferpunkte 22 (3W8+9)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 6 (−2) 16 (+3) 3 (−4) 6 (−2) 5 (−3)
 
 Rettungswürfe Wei +0
@@ -45875,7 +44513,6 @@ Schadensimmunitäten Gift
 Zustandsimmunitäten Vergiftet
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 8
 Sprachen Versteht alle zu Lebzeiten bekannten
-
 Sprachen, aber kann nicht sprechen
 Herausforderungsgrad 1/4 (50 EP)
 
@@ -45890,7 +44527,6 @@ behält der Zombie 1 Trefferpunkt.
 
 **Hieb:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Wuchtschaden.
 
 ## Anhang PH-A: Zustände
@@ -46584,11 +45220,9 @@ Kleines Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 3 (1W6)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 15 (+2) 10 (+0) 2 (−4) 14 (+2) 7 (−2)
 
 Fertigkeiten Wahrnehmung +4
@@ -46603,7 +45237,6 @@ Herausforderungsgrad 0 (10 EP)
 
 **Krallen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Hiebschaden.
 
 ###### Axtschnabel
@@ -46612,11 +45245,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 12 (+1) 12 (+1) 2 (−4) 10 (+0) 5 (−3)
 
 Sinne Passive Wahrnehmung 10
@@ -46627,8 +45258,9 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Schnabel:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Hiebschaden.
+
+---
 
 Ein Axtschnabel ist ein großer flugunfähiger Vogel mit
 starken Beinen und schwerem keilförmigen Schnabel.
@@ -46641,11 +45273,9 @@ Kleines Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 7 (2W6)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 14 (+2) 10 (+0) 3 (−4) 14 (+2) 5 (−3)
 
 Fertigkeiten Wahrnehmung +4
@@ -46666,8 +45296,9 @@ befindet.
 
 **Schnabel:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Stichschaden.
+
+---
 
 Der Blutfalke wurde nach seinem tiefroten Gefieder
 und seiner aggressiven Natur benannt. Er greift fast
@@ -46680,13 +45311,10 @@ Schwärmen an, um ihre Beute zu erlegen.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 34 (4W10+12)
-
 Bewegungsrate 12 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 16 (+3) 2 (−4) 13 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -46704,12 +45332,10 @@ einen Biss- und einen Klauenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Hiebschaden.
 
 ###### Dachs
@@ -46718,11 +45344,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 3 (1W4+1)
-
 Bewegungsrate 6 m, Graben 1,5 m
 
 STR GES KON INT WEI CHA
-
 4 (−3) 11 (+0) 12 (+1) 2 (−4) 12 (+1) 5 (−3)
 
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 11
@@ -46744,11 +45368,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 5 (1W8+1)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 14 (+2) 12 (+1) 3 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -46764,10 +45386,11 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-11-Stärkerettungswurf bestehen, oder
 es wird umgestoßen.
+
+---
 
 Doggen sind beeindruckende Hunde, die von
 Humanoiden wegen ihrer Loyalität und ihren
@@ -46781,13 +45404,9 @@ auch als Reittiere.
 Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 12 m
-
 STR GES KON INT WEI CHA
-
 13 (+1) 11 (+0) 12 (+1) 2 (−4) 9 (−1) 5 (−3)
 
 Sinne Passive Wahrnehmung 9
@@ -46802,9 +45421,7 @@ das Ziel eine Kreatur ist, muss es einen SG-11-
 Stärkerettungswurf bestehen, oder es wird
 umgestoßen.
 
-Unermüdlich (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Wenn der Eber maximal 7 Schaden
+**Unermüdlich (wird nach kurzer oder langer Rast aufgeladen):** Wenn der Eber maximal 7 Schaden
 erleidet und seine Trefferpunkte dadurch auf 0 sinken
 würden, hat er stattdessen noch 1 Trefferpunkt.
 
@@ -46812,7 +45429,6 @@ würden, hat er stattdessen noch 1 Trefferpunkt.
 
 **Hauer:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Hiebschaden.
 
 ###### Eidechse
@@ -46821,11 +45437,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 2 (1W4)
-
 Bewegungsrate 6 m, Klettern 6 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 11 (+0) 10 (+0) 1 (−5) 8 (−1) 3 (−4)
 
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 9
@@ -46842,13 +45456,9 @@ Reichweite 1,5 m, ein Ziel. Treffer: 1 Stichschaden.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 42 (5W10+15)
-
 Bewegungsrate 12 m, Schwimmen 9 m
-
 STR GES KON INT WEI CHA
-
 20 (+5) 10 (+0) 16 (+3) 2 (−4) 13 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -46866,12 +45476,10 @@ einen Biss- und einen Klauenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (1W8+5)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Hiebschaden.
 
 ###### Elch
@@ -46880,11 +45488,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 13 (2W10+2)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 10 (+0) 12 (+1) 2 (−4) 10 (+0) 6 (−2)
 
 Sinne Passive Wahrnehmung 10
@@ -46902,12 +45508,10 @@ bestehen, oder es wird umgestoßen.
 
 **Hufe:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, eine liegende Kreatur.
-
 Treffer: 8 (2W4+3) Wuchtschaden.
 
 **Rammbock:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Wuchtschaden.
 
 ###### Elefant
@@ -46915,13 +45519,10 @@ Wuchtschaden.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 76 (8W12+24)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 22 (+6) 9 (−1) 17 (+3) 3 (−4) 11 (+0) 6 (−2)
 
 Sinne Passive Wahrnehmung 10
@@ -46940,12 +45541,10 @@ als Bonusaktion einen Stampfen-Angriff ausführen.
 
 **Stampfen:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, eine liegende Kreatur.
-
 Treffer: 22 (3W10+6) Wuchtschaden.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 19 (3W8+6)
-
 Stichschaden.
 
 ###### Erwachter Baum
@@ -46953,13 +45552,10 @@ Stichschaden.
 Riesige Pflanze, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 59 (6W12+14)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 6 (−2) 15 (+2) 10 (+0) 10 (+0) 7 (−2)
 
 Schadensanfälligkeiten Feuer
@@ -46976,8 +45572,9 @@ unterscheiden.
 
 **Hieb:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 14 (3W6+4)
-
 Wuchtschaden.
+
+---
 
 Ein erwachter Baum ist ein gewöhnlicher Baum,
 der durch den Zauber Erwecken oder ähnliche Magie
@@ -46989,11 +45586,9 @@ Kleine Pflanze, gesinnungslos
 
 Rüstungsklasse 9
 Trefferpunkte 10 (3W6)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 3 (−4) 8 (−1) 11 (+0) 10 (+0) 10 (+0) 6 (−2)
 
 Schadensanfälligkeiten Feuer
@@ -47010,8 +45605,9 @@ Busch zu unterscheiden.
 
 **Harken:** Nahkampfwaffenangriff: +1 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 1 (1W4−1)
-
 Hiebschaden.
+
+---
 
 Ein erwachter Busch ist ein gewöhnlicher Busch,
 der durch den Zauber Erwecken oder ähnliche Magie
@@ -47023,11 +45619,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 1,5 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 3 (−4) 13 (+1) 8 (−1) 2 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +3
@@ -47054,11 +45648,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 5 (−3) 16 (+3) 8 (−1) 2 (−4) 14 (+2) 6 (−2)
 
 Fertigkeiten Wahrnehmung +4
@@ -47080,11 +45672,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 1,5 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 15 (+2) 8 (−1) 2 (−4) 12 (+1) 4 (−3)
 
 Sinne Blindsicht 18 m, Passive Wahrnehmung 11
@@ -47108,16 +45698,13 @@ Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 22 (5W8)
-
 Bewegungsrate 0 m, Fliegen 9 m
 
 STR GES KON INT WEI CHA
-
 5 (−3) 15 (+2) 10 (+0) 2 (−4) 12 (+1) 4 (−3)
 
 Schadensresistenzen Hieb, Stich, Wucht
 Zustandsimmunitäten Betäubt, Bezaubert, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Blindsicht 18 m, Passive Wahrnehmung 11
 Sprachen −
@@ -47150,11 +45737,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 14
 Trefferpunkte 5 (2W4)
-
 Bewegungsrate 9 m, Fliegen 18 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 4 (−3) 18 (+4) 11 (+0) 2 (−4) 12 (+1) 5 (−3)
 
 Sinne Blindsicht 3 m, Passive Wahrnehmung 11
@@ -47171,6 +45756,8 @@ Feindes verlässt.
 Reichweite 1,5 m, ein Ziel. Treffer: 1 Stichschaden
 plus 7 (3W4) Giftschaden.
 
+---
+
 Eine fliegende Schlange ist eine bunte geflügelte
 Schlange, die in abgelegenen Dschungelgegenden
 lebt. Eingeborenenstämme und Kultisten zähmen
@@ -47184,17 +45771,14 @@ Mittelgroßes Feenwesen, rechtschaffen gut
 
 Rüstungsklasse 13
 Trefferpunkte 22 (4W8+4)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 17 (+3) 12 (+1) 10 (+0) 13 (+1) 11 (+0)
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +3
 Sinne Passive Wahrnehmung 13
 Sprachen Flimmerhundisch, versteht Sylvanisch,
-
 aber kann es nicht sprechen
 Herausforderungsgrad 1/4 (50 EP)
 
@@ -47206,7 +45790,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Stichschaden.
 
 **Teleportieren (Aufladung 4–6):** Der Hund teleportiert
@@ -47214,6 +45797,8 @@ sich und alle Ausrüstung, die er trägt oder hält, magisch
 bis zu zwölf Meter weit an eine freie Stelle, die er sehen
 kann. Vor oder nach dem Teleportieren kann der Hund
 einen Bissangriff ausführen.
+
+---
 
 Der Flimmerhund verdankt den Namen seiner
 Fähigkeit, nur „flimmernd“ − mit Unterbrechungen −
@@ -47226,11 +45811,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 6 m, Schwimmen 6 m
 
 STR GES KON INT WEI CHA
-
 1 (−5) 13 (+1) 8 (−1) 1 (−5) 8 (−1) 3 (−4)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +1
@@ -47244,6 +45827,8 @@ Herausforderungsgrad 0 (0 EP)
 Anlauf bis zu drei Meter weit und bis zu 1,5 Meter
 hoch springen.
 
+---
+
 Frösche haben keine wirksamen Angriffe. Sie fressen
 kleine Insekten und leben normalerweise in der
 Nähe von Wasser, in Bäumen oder unterirdisch.
@@ -47256,11 +45841,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 5 (1W8+1)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 STR GES KON INT WEI CHA
-
 7 (−2) 10 (+0) 13 (+1) 2 (−4) 12 (+1) 4 (−3)
 
 Fertigkeiten Wahrnehmung +3
@@ -47282,7 +45865,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Schnabel:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W4)
-
 Stichschaden.
 
 ###### Giftschlange
@@ -47291,11 +45873,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 2 (1W4)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 16 (+3) 11 (+0) 1 (−5) 10 (+0) 3 (−4)
 
 Sinne Blindsicht 3 m, Passive Wahrnehmung 10
@@ -47308,7 +45888,6 @@ Herausforderungsgrad 1/8 (25 EP)
 Reichweite 1,5 m, ein Ziel. Treffer: 1 Stichschaden, und
 das Ziel muss einen SG-10-Konstitutionsrettungswurf
 ausführen. Scheitert der Wurf, erleidet es 5 (2W4)
-
 Giftschaden, anderenfalls die Hälfte.
 
 ###### Giftschlangenschwarm
@@ -47317,16 +45896,13 @@ Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
 Rüstungsklasse 14
 Trefferpunkte 36 (8W8)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 18 (+4) 11 (+0) 1 (−5) 10 (+0) 3 (−4)
 
 Schadensresistenzen Hieb, Stich, Wucht
 Zustandsimmunitäten Betäubt, Bezaubert, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Blindsicht 3 m, Passive Wahrnehmung 10
 Sprachen −
@@ -47355,11 +45931,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 5 (1W8+1)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 13 (+1) 12 (+1) 2 (−4) 12 (+1) 5 (−3)
 
 Fertigkeiten Wahrnehmung +3
@@ -47377,7 +45951,6 @@ befindet.
 
 **Biss:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W6)
-
 Stichschaden.
 
 ###### Insektenschwarm
@@ -47385,18 +45958,14 @@ Stichschaden.
 Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 22 (5W8)
-
 Bewegungsrate 6 m, Klettern 6 m
 
 STR GES KON INT WEI CHA
-
 3 (−4) 13 (+1) 10 (+0) 1 (−5) 7 (−2) 1 (−5)
 
 Schadensresistenzen Hieb, Stich, Wucht
 Zustandsimmunitäten Betäubt, Bezaubert, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Blindsicht 3 m, Passive Wahrnehmung 8
 Sprachen −
@@ -47413,7 +45982,6 @@ erhalten.
 
 **Bisse:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 0 m, ein Ziel im Bereich des Schwarms.
-
 Treffer: 10 (4W4) Stichschaden oder 5 (2W4) Stichschaden,
 wenn der Schwarm höchstens die Hälfte seiner
 Trefferpunkte hat.
@@ -47423,13 +45991,10 @@ Trefferpunkte hat.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 45 (6W10+12)
-
 Bewegungsrate 0 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 13 (+1) 15 (+2) 1 (−5) 10 (+0) 4 (−3)
 
 Fertigkeiten Wahrnehmung +2
@@ -47447,8 +46012,9 @@ im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 13 (2W8+4)
-
 Stichschaden.
+
+---
 
 Jagdhaie sind kleiner als Riesenhaie, aber größer
 und wilder als Riffhaie. Sie jagen in tiefen Gewässern.
@@ -47463,11 +46029,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 9
 Trefferpunkte 15 (2W10+4)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 8 (−1) 14 (+2) 2 (−4) 8 (−1) 5 (−3)
 
 Sinne Passive Wahrnehmung 9
@@ -47478,7 +46042,6 @@ Herausforderungsgrad 1/8 (25 EP)
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W4)
-
 Wuchtschaden.
 
 ###### Katze
@@ -47487,11 +46050,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 2 (1W4)
-
 Bewegungsrate 12 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 3 (−4) 15 (+2) 10 (+0) 3 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
@@ -47513,13 +46074,10 @@ Reichweite 1,5 m, ein Ziel. Treffer: 1 Hiebschaden.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 90 (12W12+12)
-
 Bewegungsrate 0 m, Schwimmen 18 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 10 (+0) 13 (+1) 3 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -47540,7 +46098,6 @@ verwenden, solange er taub ist.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 21 (5W6+4)
-
 Stichschaden.
 
 ###### Krabbe
@@ -47548,13 +46105,10 @@ Stichschaden.
 Winziges Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 2 (1W4)
-
 Bewegungsrate 6 m, Schwimmen 6 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 11 (+0) 10 (+0) 1 (−5) 8 (−1) 2 (−4)
 
 Fertigkeiten Heimlichkeit +2
@@ -47574,13 +46128,10 @@ Reichweite 1,5 m, ein Ziel. Treffer: 1 Wuchtschaden.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 6 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 10 (+0) 13 (+1) 2 (−4) 10 (+0) 5 (−3)
 
 Fertigkeiten Heimlichkeit +2
@@ -47605,11 +46156,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 26 (4W10+4)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 15 (+2) 13 (+1) 3 (−4) 12 (+1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +3
@@ -47641,12 +46190,10 @@ der Löwe bis zu 7,5 Meter weit springen.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Hiebschaden.
 
 ###### Mammut
@@ -47654,13 +46201,10 @@ Hiebschaden.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 126 (11W12+55)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 24 (+7) 9 (−1) 21 (+5) 3 (−4) 11 (+0) 6 (−2)
 
 Sinne Passive Wahrnehmung 10
@@ -47680,13 +46224,13 @@ ausführen.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 25 (4W8+7)
-
 Stichschaden.
 
 **Stampfen:** Nahkampfwaffenangriff: +10 auf Treffer,
 Reichweite 1,5 m, eine liegende Kreatur.
-
 Treffer: 29 (4W10+7) Wuchtschaden.
+
+---
 
 Ein Mammut ist an eine Elefantenkreatur mit dickem
 Fell und langen Stoßzähnen. Es ist gedrungener und
@@ -47700,11 +46244,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 10 (+0) 13 (+1) 2 (−4) 10 (+0) 5 (−3)
 
 Sinne Passive Wahrnehmung 10
@@ -47722,7 +46264,6 @@ die es umstoßen würden, im Vorteil.
 
 **Hufe:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Wuchtschaden.
 
 ###### Menschenaffe
@@ -47731,11 +46272,8 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 19 (3W8+6)
-
 Bewegungsrate 9 m, Klettern 9 m
-
 STR GES KON INT WEI CHA
-
 16 (+3) 14 (+2) 14 (+2) 6 (−2) 12 (+1) 7 (−2)
 
 Fertigkeiten Athletik +5, Wahrnehmung +3
@@ -47750,12 +46288,10 @@ Faustangriffe aus.
 
 **Faust:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Wuchtschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +5 auf Treffer,
 Reichweite 7,5/15 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Wuchtschaden.
 
 ###### Nashorn
@@ -47763,13 +46299,10 @@ Wuchtschaden.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 45 (6W10+12)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 8 (−1) 15 (+2) 2 (−4) 12 (+1) 6 (−2)
 
 Sinne Passive Wahrnehmung 11
@@ -47787,7 +46320,6 @@ Stärkerettungswurf bestehen, oder es wird umgestoßen.
 
 **Zerfleischen:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 14 (2W8+5)
-
 Wuchtschaden.
 
 ###### Oktopus
@@ -47796,11 +46328,9 @@ Kleines Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 3 (1W6)
-
 Bewegungsrate 1,5 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 4 (−3) 15 (+2) 11 (+0) 3 (−4) 10 (+0) 4 (−3)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +2
@@ -47823,13 +46353,10 @@ Wasser atmen.
 **Tentakel:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 1 Wuchtschaden,
 und das Ziel wird gepackt (Rettungswurf-SG 10).
-
 Der Oktopus kann seine Tentakel nicht gegen andere
 Ziele einsetzen, solange er ein Ziel gepackt hält.
 
-Tintenwolke (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Eine Tintenwolke mit 1,5 Metern Radius
+**Tintenwolke (wird nach kurzer oder langer Rast aufgeladen):** Eine Tintenwolke mit 1,5 Metern Radius
 breitet sich um den Oktopus aus, wenn dieser sich
 unter Wasser befindet. Der Bereich ist eine Minute
 lang komplett verschleiert, wobei eine starke Strömung
@@ -47843,11 +46370,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 13 (3W8)
-
 Bewegungsrate 15 m, Klettern 12 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 15 (+2) 10 (+0) 3 (−4) 14 (+2) 7 (−2)
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +4
@@ -47870,12 +46395,10 @@ es ausführen.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Hiebschaden.
 
 ###### Pavian
@@ -47884,11 +46407,9 @@ Kleines Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 3 (1W6)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 14 (+2) 11 (+0) 4 (−3) 12 (+1) 6 (−2)
 
 Sinne Passive Wahrnehmung 11
@@ -47905,7 +46426,6 @@ befindet.
 
 **Biss:** Nahkampfwaffenangriff: +1 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 1 (1W4−1)
-
 Stichschaden.
 
 ###### Phasenspinne
@@ -47913,13 +46433,10 @@ Stichschaden.
 Große Monstrosität, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 32 (5W10+5)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 15 (+2) 12 (+1) 6 (−2) 10 (+0) 6 (−2)
 
 Fertigkeiten Heimlichkeit +6
@@ -47951,6 +46468,8 @@ den Giftschaden auf 0 sinken, ist das Ziel stabil,
 aber eine Stunde lang vergiftet sowie gelähmt,
 selbst wenn es Trefferpunkte zurückgewinnt.
 
+---
+
 Eine Phasenspinne hat die magische Fähigkeit,
 sich in die Ätherebene und wieder aus ihr heraus zu
 begeben. Sie scheint aus dem Nichts aufzutauchen
@@ -47965,11 +46484,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 10 (+0) 13 (+1) 2 (−4) 11 (+0) 7 (−2)
 
 Sinne Passive Wahrnehmung 10
@@ -47980,7 +46497,6 @@ Herausforderungsgrad 1/8 (25 EP)
 
 **Hufe:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Wuchtschaden.
 
 ###### Quipper
@@ -47989,11 +46505,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 0 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 16 (+3) 9 (−1) 1 (−5) 7 (−2) 2 (−4)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 8
@@ -48012,6 +46526,8 @@ atmen.
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 1 Stichschaden.
 
+---
+
 Ein Quipper ist ein Raubfisch mit scharfen Zähnen.
 Er kann sich an jede aquatische Umgebung anpassen,
 auch an eisige unterirdische Seen. Quipper bilden häufig
@@ -48024,16 +46540,13 @@ Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 28 (8W8−8)
-
 Bewegungsrate 0 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 16 (+3) 9 (−1) 1 (−5) 7 (−2) 2 (−4)
 
 Schadensresistenzen Hieb, Stich, Wucht
 Zustandsimmunitäten Betäubt, Bezaubert, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 8
 Sprachen −
@@ -48067,11 +46580,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 14 (+2) 8 (−1) 2 (−4) 12 (+1) 6 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -48097,17 +46608,14 @@ Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 24 (7W8−7)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 STR GES KON INT WEI CHA
-
 6 (−2) 14 (+2) 8 (−1) 3 (−4) 12 (+1) 6 (−2)
 
 Fertigkeiten Wahrnehmung +5
 Schadensresistenzen Hieb, Stich, Wucht
 Zustandsimmunitäten Betäubt, Bezaubert, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Passive Wahrnehmung 15
 Sprachen −
@@ -48127,6 +46635,8 @@ Reichweite 1,5 m, ein Ziel im Bereich des Schwarms.
 Treffer: 7 (2W6) Stichschaden oder 3 (1W6) Stichschaden,
 wenn der Schwarm höchstens die Hälfte seiner
 Trefferpunkte hat.
+
+---
 
 Variante: Insektenschwarm
 
@@ -48174,11 +46684,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 6 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 11 (+0) 9 (−1) 2 (−4) 10 (+0) 4 (−3)
 
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 10
@@ -48199,16 +46707,13 @@ Mittelgroßer Schwarm winziger Tiere, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 24 (7W8−7)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 9 (−1) 11 (+0) 9 (−1) 2 (−4) 10 (+0) 3 (−4)
 
 Schadensresistenzen Hieb, Stich, Wucht
 Zustandsimmunitäten Betäubt, Bezaubert, Festgesetzt,
-
 Gelähmt, Gepackt, Liegend, Verängstigt, Versteinert
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 10
 Sprachen −
@@ -48229,7 +46734,6 @@ erhalten.
 
 **Bisse:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 0 m, ein Ziel im Bereich des Schwarms.
-
 Treffer: 7 (2W6) Stichschaden oder 3 (1W6) Stichschaden,
 wenn der Schwarm höchstens die Hälfte seiner
 Trefferpunkte hat.
@@ -48240,11 +46744,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 4 (1W8)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 16 (+3) 11 (+0) 2 (−4) 14 (+2) 5 (−3)
 
 Sinne Passive Wahrnehmung 12
@@ -48255,7 +46757,6 @@ Herausforderungsgrad 0 (10 EP)
 
 **Biss:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W4)
-
 Stichschaden.
 
 ###### Reitpferd
@@ -48264,11 +46765,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 13 (2W10+2)
-
 Bewegungsrate 18 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 10 (+0) 12 (+1) 2 (−4) 11 (+0) 7 (−2)
 
 Sinne Passive Wahrnehmung 10
@@ -48279,7 +46778,6 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Hufe:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (2W4+3)
-
 Wuchtschaden.
 
 ###### Riesenadler
@@ -48288,17 +46786,14 @@ Großes Tier, neutral gut
 
 Rüstungsklasse 13
 Trefferpunkte 26 (4W10+4)
-
 Bewegungsrate 3 m, Fliegen 24 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 17 (+3) 13 (+1) 8 (−1) 14 (+2) 10 (+0)
 
 Fertigkeiten Wahrnehmung +4
 Sinne Passive Wahrnehmung 14
 Sprachen Riesenadlerisch, versteht Aural und
-
 Gemeinsprache, aber kann sie nicht sprechen
 Herausforderungsgrad 1 (200 EP)
 
@@ -48312,13 +46807,13 @@ einen Schnabel- und einen Klauenangriff.
 
 **Krallen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Hiebschaden.
 
 **Schnabel:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden.
+
+---
 
 Der Riesenadler ist eine edle Kreatur, die
 ihre eigene Sprache spricht und gesprochene
@@ -48332,11 +46827,9 @@ Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 157 (15W12+60)
-
 Bewegungsrate 12 m, Klettern 12 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 14 (+2) 18 (+4) 7 (−2) 12 (+1) 7 (−2)
 
 Fertigkeiten Athletik +9, Wahrnehmung +4
@@ -48351,12 +46844,10 @@ Faustangriffe aus.
 
 **Faust:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 22 (3W10+6)
-
 Wuchtschaden.
 
 **Felsblock:** Fernkampfwaffenangriff: +9 auf Treffer,
 Reichweite 15/30 m, ein Ziel. Treffer: 30 (7W6+6)
-
 Wuchtschaden.
 
 ###### Riesendachs
@@ -48365,11 +46856,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 13 (2W8+4)
-
 Bewegungsrate 9 m, Graben 3 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 10 (+0) 15 (+2) 2 (−4) 12 (+1) 5 (−3)
 
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 11
@@ -48386,12 +46875,10 @@ einen Biss- und einen Klauenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (2W4+1)
-
 Hiebschaden.
 
 ###### Rieseneber
@@ -48399,13 +46886,10 @@ Hiebschaden.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 42 (5W10+15)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 10 (+0) 16 (+3) 2 (−4) 7 (−2) 5 (−3)
 
 Sinne Passive Wahrnehmung 8
@@ -48419,9 +46903,7 @@ das Ziel zusätzlich 7 (2W6) Hiebschaden. Wenn das Ziel
 eine Kreatur ist, muss es einen SG-13-Stärkerettungswurf
 bestehen, oder es wird umgestoßen.
 
-Unermüdlich (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Wenn der Eber maximal 10 Schaden
+**Unermüdlich (wird nach kurzer oder langer Rast aufgeladen):** Wenn der Eber maximal 10 Schaden
 erleidet und seine Trefferpunkte dadurch auf 0 sinken
 würden, hat er stattdessen noch 1 Trefferpunkt.
 
@@ -48429,7 +46911,6 @@ würden, hat er stattdessen noch 1 Trefferpunkt.
 
 **Hauer:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Hiebschaden.
 
 ###### Rieseneidechse
@@ -48437,13 +46918,9 @@ Hiebschaden.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 9 m, Klettern 9 m
-
 STR GES KON INT WEI CHA
-
 15 (+2) 12 (+1) 13 (+1) 2 (−4) 10 (+0) 5 (−3)
 
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 10
@@ -48454,8 +46931,9 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden.
+
+---
 
 Rieseneidechsen können als Reit- oder Zugtiere
 dienen. Von Echsenmenschen werden sie auch als
@@ -48468,21 +46946,16 @@ Reit- und Packtiere genutzt.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 42 (5W12+10)
-
 Bewegungsrate 18 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 16 (+3) 14 (+2) 7 (−2) 14 (+2) 10 (+0)
 
 Fertigkeiten Wahrnehmung +4
 Sinne Passive Wahrnehmung 14
 Sprachen Riesenelchisch, versteht Elfisch,
-
 Gemeinsprache und Sylvanisch, aber kann sie nicht
-
 sprechen
 Herausforderungsgrad 2 (450 EP)
 
@@ -48497,13 +46970,13 @@ bestehen, oder es wird umgestoßen.
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, eine liegende Kreatur.
-
 Treffer: 22 (4W8+4) Wuchtschaden.
 
 **Rammbock:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
+
+---
 
 Der majestätische Riesenelch ist so selten, dass sein
 Erscheinen oft als Ankündigung eines wichtigen
@@ -48520,17 +46993,14 @@ Großes Tier, neutral
 
 Rüstungsklasse 12
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 1,5 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 15 (+2) 12 (+1) 8 (−1) 13 (+1) 10 (+0)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
 Sinne Dunkelsicht 36 m, Passive Wahrnehmung 15
 Sprachen Rieseneulisch, versteht Elfisch, Gemeinsprache
-
 und Sylvanisch, aber kann sie nicht sprechen
 Herausforderungsgrad 1/4 (50 EP)
 
@@ -48546,8 +47016,9 @@ eines Feindes verlässt.
 
 **Krallen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (2W6+1)
-
 Hiebschaden.
+
+---
 
 Rieseneulen freunden sich oft mit Feenwesen und
 anderen sylvanischen Kreaturen an und fungieren
@@ -48558,13 +47029,10 @@ in deren Wäldern als Wächter.
 Kleines Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 4 (1W6+1)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 10 (+0) 12 (+1) 1 (−5) 7 (−2) 3 (−4)
 
 Sinne Blindsicht 9 m, Passive Wahrnehmung 8
@@ -48579,8 +47047,9 @@ Metern dämmriges Licht.
 
 **Biss:** Nahkampfwaffenangriff: +1 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W6−1)
-
 Hiebschaden.
+
+---
 
 Ein Riesenfeuerkäfer ist eine nachtaktive Kreatur,
 die ihren Namen zwei Leuchtdrüsen verdankt.
@@ -48595,11 +47064,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 22 (4W10)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 16 (+3) 11 (+0) 2 (−4) 12 (+1) 6 (−2)
 
 Sinne Blindsicht 18 m, Passive Wahrnehmung 11
@@ -48616,7 +47083,6 @@ verwenden, solange sie taub ist.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 ###### Riesenfrosch
@@ -48625,11 +47091,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 18 (4W8)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 13 (+1) 11 (+0) 2 (−4) 10 (+0) 3 (−4)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +2
@@ -48647,23 +47111,19 @@ hoch springen.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Stichschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 11). Ein gepacktes Ziel ist festgesetzt. Der Frosch kann
 solange kein weiteres Ziel beißen.
 
 **Verschlucken:** Der Frosch führt einen Bissangriff gegen
 ein höchstens kleines Ziel aus, das er gepackt hält.
-
 Wenn der Angriff trifft, wird das Ziel verschluckt, und
 der Haltegriff endet. Ein verschlucktes Ziel ist blind und
 festgesetzt, hat vollständige Deckung gegen Angriffe
 und andere Effekte von außerhalb des Froschs und
 erleidet zu Beginn jedes Zugs des Froschs 5 (2W4)
-
 Säureschaden. Der Frosch kann jeweils nur ein Ziel
 verschlucken.
-
 Stirbt der Frosch, so ist die verschluckte Kreatur
 nicht mehr festgesetzt und kann aus dem Kadaver
 entkommen, indem sie 1,5 Meter ihrer Bewegungsrate
@@ -48675,17 +47135,14 @@ Großes Tier, neutral böse
 
 Rüstungsklasse 10
 Trefferpunkte 22 (3W10+6)
-
 Bewegungsrate 3 m, Fliegen 18 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 10 (+0) 15 (+2) 6 (−2) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
 Sinne Passive Wahrnehmung 13
 Sprachen Versteht Gemeinsprache, aber kann nicht
-
 sprechen
 Herausforderungsgrad 1 (200 EP)
 
@@ -48706,13 +47163,13 @@ einen Schnabel- und einen Klauenangriff.
 
 **Krallen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (2W6+2)
-
 Hiebschaden.
 
 **Schnabel:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Stichschaden.
+
+---
 
 Ein Riesengeier hat fortgeschrittene Intelligenz und
 eine Neigung zum Bösen. Im Gegensatz zu seinen
@@ -48727,11 +47184,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 14
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 18 (+4) 13 (+1) 2 (−4) 10 (+0) 3 (−4)
 
 Fertigkeiten Wahrnehmung +2
@@ -48743,7 +47198,6 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, ein Ziel. Treffer: 6 (1W4+4)
-
 Stichschaden, und das Ziel muss einen SG-11-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet es 10 (3W6) Giftschaden,
@@ -48754,13 +47208,10 @@ anderenfalls die Hälfte.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 126 (11W12+55)
-
 Bewegungsrate 0 m, Schwimmen 15 m
 
 STR GES KON INT WEI CHA
-
 23 (+6) 11 (+0) 21 (+5) 1 (−5) 10 (+0) 5 (−3)
 
 Fertigkeiten Wahrnehmung +3
@@ -48778,8 +47229,9 @@ im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +9 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 22 (3W10+6)
-
 Stichschaden.
+
+---
 
 Riesenhaie sind neun Metern lang und leben
 normalerweise in ozeanischen Tiefengewässern.
@@ -48792,11 +47244,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 45 (6W10+12)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 14 (+2) 14 (+2) 2 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -48814,7 +47264,6 @@ Bissangriff auszuführen.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Stichschaden.
 
 ###### Riesenkrabbe
@@ -48822,13 +47271,10 @@ Stichschaden.
 Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 13 (3W8)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 15 (+2) 11 (+0) 1 (−5) 9 (−1) 3 (−4)
 
 Fertigkeiten Heimlichkeit +4
@@ -48842,7 +47288,6 @@ Herausforderungsgrad 1/8 (25 EP)
 
 **Klauen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Wuchtschaden, und das Ziel wird gepackt
 (Rettungswurf-SG 11). Die Krabbe hat zwei Scheren,
 von denen jede jeweils ein Ziel packen kann.
@@ -48852,13 +47297,10 @@ von denen jede jeweils ein Ziel packen kann.
 Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 85 (9W12+27)
-
 Bewegungsrate 9 m, Schwimmen 15 m
 
 STR GES KON INT WEI CHA
-
 21 (+5) 9 (−1) 17 (+3) 2 (−4) 10 (+0) 7 (−2)
 
 Fertigkeiten Heimlichkeit +5
@@ -48876,7 +47318,6 @@ einen Biss- und einen Schwanzangriff.
 
 **Biss:** Nahkampfwaffenangriff: +8 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 21 (3W10+5)
-
 Stichschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 16). Ein gepacktes Ziel ist festgesetzt. Das Krokodil
 kann solange kein weiteres Ziel beißen.
@@ -48894,11 +47335,8 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 39 (6W10+6)
-
 Bewegungsrate 6 m, Schwimmen 12 m
-
 STR GES KON INT WEI CHA
-
 15 (+2) 13 (+1) 13 (+1) 2 (−4) 10 (+0) 3 (−4)
 
 Sinne Dunkelsicht 9 m, Passive Wahrnehmung 10
@@ -48915,7 +47353,6 @@ hoch springen.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W10+2)
-
 Stichschaden plus 5 (1W10) Giftschaden, und das
 Ziel wird gepackt (Rettungswurf-SG 13). Ein gepacktes
 Ziel ist festgesetzt. Die Kröte kann solange kein
@@ -48930,7 +47367,6 @@ Angriffe und andere Effekte von außerhalb der Kröte
 und erleidet zu Beginn jedes Zugs der Kröte 10 (3W6)
 Säureschaden. Die Kröte kann jeweils nur ein Ziel
 verschlucken.
-
 Stirbt die Kröte, so ist die verschluckte Kreatur
 nicht mehr festgesetzt und kann aus dem Kadaver
 entkommen, indem sie 1,5 Meter ihrer Bewegungsrate
@@ -48942,11 +47378,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 52 (8W10+8)
-
 Bewegungsrate 3 m, Schwimmen 18 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 13 (+1) 13 (+1) 4 (−3) 10 (+0) 4 (−3)
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +4
@@ -48968,15 +47402,12 @@ atmen.
 
 **Tentakel:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 4,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Wuchtschaden. Wenn das Ziel eine Kreatur ist, wird
 es gepackt (Rettungswurf-SG 16). Ein gepacktes Ziel
 ist festgesetzt. Der Oktopus kann seine Tentakel nicht
 gegen andere Ziele einsetzen.
 
-Tintenwolke (wird nach kurzer oder langer Rast
-
-**aufgeladen):** Eine Tintenwolke mit sechs Metern
+**Tintenwolke (wird nach kurzer oder langer Rast aufgeladen):** Eine Tintenwolke mit sechs Metern
 Radius breitet sich um den Oktopus aus, wenn dieser
 sich unter Wasser befindet. Der Bereich ist eine Minute
 lang komplett verschleiert, wobei eine starke Strömung
@@ -48990,11 +47421,9 @@ Kleines Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 7 (2W6)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 7 (−2) 15 (+2) 11 (+0) 2 (−4) 10 (+0) 4 (−3)
 
 Sinne Dunkelsicht 18 m, Passive Wahrnehmung 10
@@ -49014,8 +47443,9 @@ befindet.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2)
-
 Stichschaden.
+
+---
 
 Variante: Kranke Riesenratte
 
@@ -49041,13 +47471,10 @@ stirbt das Ziel.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 16 (3W10)
-
 Bewegungsrate 0 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 15 (+2) 11 (+0) 2 (−4) 12 (+1) 5 (−3)
 
 Sinne Passive Wahrnehmung 11
@@ -49068,8 +47495,9 @@ Wasser atmen.
 
 **Rammbock:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Wuchtschaden.
+
+---
 
 Wie ihre kleineren Verwandten sind auch
 Riesenseepferdchen scheue bunte Fische mit
@@ -49081,13 +47509,10 @@ bilden sie oft zu Reittieren aus.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 15 (natürliche Rüstung)
-
 Trefferpunkte 52 (7W10+14)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 13 (+1) 15 (+2) 1 (−5) 9 (−1) 3 (−4)
 
 Sinne Blindsicht 18 m, Passive Wahrnehmung 9
@@ -49101,7 +47526,6 @@ zwei Klauen- und einen Stachelangriff.
 
 **Klauen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Wuchtschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 12). Der Skorpion hat zwei Klauen, die jeweils
 ein Ziel packen können.
@@ -49118,18 +47542,14 @@ anderenfalls die Hälfte.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 26 (4W10+4)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 16 (+3) 12 (+1) 2 (−4) 11 (+0) 4 (−3)
 
 Fertigkeiten Heimlichkeit +7
 Sinne Blindsicht 3 m, Dunkelsicht 18 m,
-
 Passive Wahrnehmung 10
 Sprachen −
 Herausforderungsgrad 1 (200 EP)
@@ -49151,7 +47571,6 @@ ohne Attributswürfe ausführen zu müssen.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 7 (1W8+3)
-
 Stichschaden, und das Ziel muss einen SG-11-
 Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, erleidet es 9 (2W8) Giftschaden, anderenfalls
@@ -49162,14 +47581,14 @@ Trefferpunkte zurückgewinnt.
 
 **Netz (Aufladung 5–6):** Fernkampfwaffenangriff: +5 auf
 Treffer, Reichweite 9/18 m, eine Kreatur. Treffer:
-
 Das Ziel ist durch das Netz festgesetzt. Als Aktion kann
 das festgesetzte Ziel einen SG-12-Stärkewurf ausführen.
 Bei einem Erfolg befreit es sich aus den Netzen.
-
 Das Netz kann auch angegriffen und zerstört werden
 (RK 10, 5 Trefferpunkte, anfällig für Feuerschaden,
 immun gegen Gift-, psychischen und Wuchtschaden).
+
+---
 
 Um ihre Beute zu fangen, weben Riesenspinnen
 komplexe Netze oder schießen klebrige Stränge
@@ -49185,13 +47604,10 @@ eingesponnen sind.
 Kleines Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 4 (1W6+1)
-
 Bewegungsrate 9 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 5 (−3) 14 (+2) 12 (+1) 1 (−5) 7 (−2) 3 (−4)
 
 Sinne Blindsicht 9 m, Passive Wahrnehmung 8
@@ -49215,11 +47631,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 13 (3W8)
-
 Bewegungsrate 3 m, Fliegen 15 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 14 (+2) 10 (+0) 1 (−5) 10 (+0) 3 (−4)
 
 Sinne Passive Wahrnehmung 10
@@ -49244,11 +47658,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 9 (2W8)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 16 (+3) 10 (+0) 4 (−3) 12 (+1) 5 (−3)
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +3
@@ -49264,7 +47676,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W4+3)
-
 Stichschaden.
 
 ###### Riesenwolfsspinne
@@ -49273,16 +47684,13 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 12 m, Klettern 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 16 (+3) 13 (+1) 3 (−4) 12 (+1) 4 (−3)
 
 Fertigkeiten Heimlichkeit +7, Wahrnehmung +3
 Sinne Blindsicht 3 m, Dunkelsicht 18 m, Passive
-
 Wahrnehmung 13
 Sprachen −
 Herausforderungsgrad 1/4 (50 EP)
@@ -49304,7 +47712,6 @@ ohne Attributswürfe ausführen zu müssen.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 4 (1W6+1)
-
 Stichschaden, und das Ziel muss einen SG-11-
 Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, erleidet es 7 (2W6) Giftschaden, anderenfalls
@@ -49312,6 +47719,8 @@ die Hälfte. Wenn die Trefferpunkte des Ziels durch
 den Giftschaden auf 0 sinken, ist das Ziel stabil, aber
 eine Stunde lang vergiftet sowie gelähmt, selbst wenn
 es Trefferpunkte zurückgewinnt.
+
+---
 
 Riesenwolfsspinnen sind kleiner als Riesenspinnen.
 Sie jagen ihre Beute auf freier Fläche oder lauern
@@ -49323,11 +47732,9 @@ Riesiges Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 60 (8W12+8)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 19 (+4) 14 (+2) 12 (+1) 1 (−5) 10 (+0) 3 (−4)
 
 Fertigkeiten Wahrnehmung +2
@@ -49339,12 +47746,10 @@ Herausforderungsgrad 2 (450 EP)
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 3 m, eine Kreatur. Treffer: 11 (2W6+4)
-
 Stichschaden.
 
 **Umschlingen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 13 (2W8+4)
-
 Wuchtschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 16). Eine gepackte Kreatur ist festgesetzt. Die Schlange
 kann solange kein weiteres Ziel umschlingen.
@@ -49354,13 +47759,10 @@ kann solange kein weiteres Ziel umschlingen.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 11 (+0) 12 (+1) 3 (−4) 12 (+1) 6 (−2)
 
 Sinne Passive Wahrnehmung 11
@@ -49382,7 +47784,6 @@ die sie umstoßen würden, im Vorteil.
 
 **Rammbock:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (2W4+3)
-
 Wuchtschaden.
 
 ###### Riffhai
@@ -49390,13 +47791,10 @@ Wuchtschaden.
 Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 12 (natürliche Rüstung)
-
 Trefferpunkte 22 (4W8+4)
-
 Bewegungsrate 0 m, Schwimmen 12 m
 
 STR GES KON INT WEI CHA
-
 14 (+2) 13 (+1) 13 (+1) 1 (−5) 10 (+0) 4 (−3)
 
 Fertigkeiten Wahrnehmung +2
@@ -49416,6 +47814,8 @@ von bis zu 1,5 Metern von der Kreatur befindet.
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer, Reichweite
 1,5 m, ein Ziel. Treffer: 6 (1W8+2) Stichschaden.
 
+---
+
 Riffhaie sind kleiner als Riesenhaie und Jagdhaie.
 Sie bewohnen flache Gewässer und Korallenriffe
 und jagen oft in kleinen Gruppen. Ausgewachsene
@@ -49427,11 +47827,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 52 (7W10+14)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 14 (+2) 15 (+2) 3 (−4) 12 (+1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +3
@@ -49455,12 +47853,10 @@ im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (1W10+5)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 12 (2W6+5)
-
 Hiebschaden.
 
 ###### Schakal
@@ -49469,11 +47865,9 @@ Kleines Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 3 (1W6)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 8 (−1) 15 (+2) 11 (+0) 3 (−4) 12 (+1) 6 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -49495,7 +47889,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +1 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 1 (1W4−1)
-
 Stichschaden.
 
 ###### Schreckenswolf
@@ -49503,13 +47896,10 @@ Stichschaden.
 Großes Tier, gesinnungslos
 
 Rüstungsklasse 14 (natürliche Rüstung)
-
 Trefferpunkte 37 (5W10+10)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 15 (+2) 15 (+2) 3 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
@@ -49530,7 +47920,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-13-Stärkerettungswurf bestehen, oder
 es wird umgestoßen.
@@ -49540,13 +47929,10 @@ es wird umgestoßen.
 Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 19 (3W8+6)
-
 Bewegungsrate 12 m, Klettern 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 10 (+0) 14 (+2) 2 (−4) 12 (+1) 7 (−2)
 
 Fertigkeiten Wahrnehmung +3
@@ -49564,12 +47950,10 @@ einen Biss- und einen Klauenangriff.
 
 **Biss:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Hiebschaden.
 
 ###### Seepferdchen
@@ -49578,11 +47962,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 0 m, Schwimmen 6 m
 
 STR GES KON INT WEI CHA
-
 1 (−5) 12 (+1) 8 (−1) 1 (−5) 10 (+0) 2 (−4)
 
 Sinne Passive Wahrnehmung 10
@@ -49597,13 +47979,10 @@ Wasser atmen.
 Winziges Tier, gesinnungslos
 
 Rüstungsklasse 11 (natürliche Rüstung)
-
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 3 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 11 (+0) 8 (−1) 1 (−5) 8 (−1) 2 (−4)
 
 Sinne Blindsicht 3 m, Passive Wahrnehmung 9
@@ -49624,11 +48003,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 6 m, Klettern 6 m
 
 STR GES KON INT WEI CHA
-
 2 (−4) 14 (+2) 8 (−1) 1 (−5) 10 (+0) 2 (−4)
 
 Fertigkeiten Heimlichkeit +4
@@ -49662,11 +48039,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 11
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 18 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 12 (+1) 13 (+1) 2 (−4) 12 (+1) 7 (−2)
 
 Sinne Passive Wahrnehmung 11
@@ -49685,7 +48060,6 @@ weiteren Angriff mit seinen Hufen ausführen.
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Wuchtschaden.
 
 ###### Tiger
@@ -49694,11 +48068,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 37 (5W10+10)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 17 (+3) 15 (+2) 14 (+2) 3 (−4) 12 (+1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +6, Wahrnehmung +3
@@ -49722,12 +48094,10 @@ im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W10+3)
-
 Stichschaden.
 
 **Klauen:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Hiebschaden.
 
 ###### Todeshund
@@ -49736,11 +48106,9 @@ Mittelgroße Monstrosität, neutral böse
 
 Rüstungsklasse 12
 Trefferpunkte 39 (6W8+12)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 14 (+2) 14 (+2) 3 (−4) 13 (+1) 6 (−2)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +5
@@ -49759,7 +48127,6 @@ Taub und Verängstigt im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-12-Konstitutionsrettungswurf gegen
 die Krankheit bestehen, oder es ist vergiftet, bis die
@@ -49769,6 +48136,8 @@ Wurf, wird ihr Trefferpunktemaximum um 5 (1W10)
 verringert. Es bleibt verringert, bis die Krankheit
 geheilt ist. Wenn das Trefferpunktemaximum durch
 die Krankheit auf 0 sinkt, stirbt die Kreatur.
+
+---
 
 Ein Todeshund ist ein hässlicher zweiköpfiger
 Hund, der durch Ebenen und Wüsten streift.
@@ -49786,11 +48155,9 @@ Winziges Tier, gesinnungslos
 
 Rüstungsklasse 13
 Trefferpunkte 1 (1W4−1)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 3 (−4) 16 (+3) 8 (−1) 2 (−4) 12 (+1) 3 (−4)
 
 Fertigkeiten Heimlichkeit +5, Wahrnehmung +3
@@ -49812,13 +48179,10 @@ Reichweite 1,5 m, ein Ziel. Treffer: 1 Stichschaden.
 Große Monstrosität, neutral böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 75 (10W10+20)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 13 (+1) 14 (+2) 7 (−2) 12 (+1) 8 (−1)
 
 Fertigkeiten Heimlichkeit +3, Wahrnehmung +5
@@ -49844,18 +48208,18 @@ Gelände zu verstecken, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 11 (2W6+4)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss es
 einen SG-14-Stärkerettungswurf bestehen, oder es
 wird umgestoßen.
 
 **Kälteodem (Aufladung 5–6):** Der Wolf atmet
 eisigen Wind in einem Kegel von 4,5 Metern aus.
-
 Jede Kreatur in diesem Bereich muss einen SG-12-
 Geschicklichkeitsrettungswurf ausführen. Scheitert der
 Wurf, erleidet sie 18 (4W8) Kälteschaden, anderenfalls
 die Hälfte.
+
+---
 
 Der arktische Winterwolf ist so groß wie ein
 Schreckenswolf, hat jedoch schneeweißes Fell und
@@ -49872,13 +48236,10 @@ folgen zu können.
 Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 15 (+2) 12 (+1) 3 (−4) 12 (+1) 6 (−2)
 
 Fertigkeiten Heimlichkeit +4, Wahrnehmung +3
@@ -49899,7 +48260,6 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (2W4+2)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-11-Stärkerettungswurf bestehen, oder
 es wird umgestoßen.
@@ -49909,13 +48269,10 @@ es wird umgestoßen.
 Große Monstrosität, neutral böse
 
 Rüstungsklasse 13 (natürliche Rüstung)
-
 Trefferpunkte 26 (4W10+4)
-
 Bewegungsrate 15 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 13 (+1) 13 (+1) 7 (−2) 11 (+0) 8 (−1)
 
 Fertigkeiten Wahrnehmung +4
@@ -49931,10 +48288,11 @@ oder Geruchssinn basieren, im Vorteil.
 
 **Biss:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 10 (2W6+3)
-
 Stichschaden. Wenn das Ziel eine Kreatur ist, muss
 es einen SG-13-Stärkerettungswurf bestehen, oder
 es wird umgestoßen.
+
+---
 
 Ein Worg ist ein böses Raubtier, das gerne
 Kreaturen jagt und frisst, die schwächer sind als er
@@ -49953,11 +48311,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 12
 Trefferpunkte 13 (2W10+2)
-
 Bewegungsrate 9 m, Schwimmen 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 14 (+2) 12 (+1) 1 (−5) 10 (+0) 3 (−4)
 
 Sinne Blindsicht 3 m, Passive Wahrnehmung 10
@@ -49968,12 +48324,10 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Biss:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Umschlingen:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 6 (1W8+2)
-
 Wuchtschaden, und das Ziel wird gepackt (Rettungswurf-
 SG 14). Eine gepackte Kreatur ist festgesetzt. Die Schlange
 kann solange kein weiteres Ziel umschlingen.
@@ -49984,11 +48338,9 @@ Mittelgroßes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 4 (1W8)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 12 (+1) 10 (+0) 11 (+0) 2 (−4) 10 (+0) 5 (−3)
 
 Sinne Passive Wahrnehmung 10
@@ -50010,7 +48362,6 @@ bestehen, oder es wird umgestoßen.
 
 **Rammbock:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W4+1)
-
 Wuchtschaden.
 
 ###### Zugpferd
@@ -50019,11 +48370,9 @@ Großes Tier, gesinnungslos
 
 Rüstungsklasse 10
 Trefferpunkte 19 (3W10+3)
-
 Bewegungsrate 12 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 10 (+0) 12 (+1) 2 (−4) 11 (+0) 7 (−2)
 
 Sinne Passive Wahrnehmung 10
@@ -50034,7 +48383,6 @@ Herausforderungsgrad 1/4 (50 EP)
 
 **Hufe:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (2W4+4)
-
 Wuchtschaden.
 
 ## Anhang MM-B: Nicht-Spieler- Charaktere
@@ -50090,17 +48438,13 @@ der Herausforderungsgrad des NSCs ändern.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 15 (Brustplatte)
-
 Trefferpunkte 9 (2W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 12 (+1) 11 (+0) 12 (+1) 14 (+2) 16 (+3)
 
 Fertigkeiten Motiv erkennen +4, Täuschen +5,
-
 Überzeugen +5
 Sinne Passive Wahrnehmung 12
 Sprachen Zwei beliebige Sprachen
@@ -50110,7 +48454,6 @@ Herausforderungsgrad 1/8 (25 EP)
 
 **Rapier:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W8+1)
-
 Stichschaden.
 
 **Reaktionen**
@@ -50119,6 +48462,8 @@ Stichschaden.
 Nahkampfangriff, der treffen würde, um 2. Dazu muss
 der Adelige den Angreifer sehen können und eine
 Nahkampfwaffe führen.
+
+---
 
 Adelige gebieten als Angehörige der Oberklasse
 über große Autorität, erheblichen Einfluss, über
@@ -50138,19 +48483,15 @@ Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 10
 Trefferpunkte 9 (2W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 10 (+0) 10 (+0) 10 (+0) 14 (+2) 11 (+0)
 
 Fertigkeiten Heilkunde +4, Religion +2
 Sinne Passive Wahrnehmung 12
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 1/4 (50 EP)
 
 **Zauberwirken:** Der Akolyth ist ein Zauberwirker
@@ -50158,9 +48499,7 @@ der 1. Stufe. Sein Attribut zum Zauberwirken ist
 Weisheit (Zauberrettungswurf-SG 12, +4 auf Treffer
 mit Zauberangriffen). Der Akolyth hat folgende
 Klerikerzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Heilige Flamme, Licht,
-
 Thaumaturgie
 1. Grad (3 Plätze): Heiligtum, Segnen, Wunden heilen
 
@@ -50168,8 +48507,9 @@ Thaumaturgie
 
 **Knüppel:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W4)
-
 Wuchtschaden.
+
+---
 
 Akolythen sind Juniormitglieder religiöser Orden,
 die üblicherweise einem Priester unterstehen.
@@ -50183,23 +48523,18 @@ Mittelgroßer Humanoide (jedes Volk), jede nichtgute
 Gesinnung
 
 Rüstungsklasse 15 (beschlagenes Leder)
-
 Trefferpunkte 78 (12W8+24)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 16 (+3) 14 (+2) 13 (+1) 11 (+0) 10 (+0)
 
 Rettungswürfe Ges +6, Int +4
 Fertigkeiten Akrobatik +6, Heimlichkeit +9,
-
 Täuschen +3, Wahrnehmung +3
 Schadensresistenzen Gift
 Sinne Passive Wahrnehmung 13
 Sprachen Diebessprache und zwei weitere beliebige
-
 Sprachen
 Herausforderungsgrad 8 (3.900 EP)
 
@@ -50229,7 +48564,6 @@ dem Kurzschwert aus.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +6 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden, und das Ziel muss einen SG-15-
 Konstitutionsrettungswurf ausführen. Scheitert
 der Wurf, erleidet es 24 (7W6) Giftschaden,
@@ -50242,6 +48576,8 @@ Konstitutionsrettungswurf ausführen. Scheitert der
 Wurf, erleidet es 24 (7W6) Giftschaden, anderenfalls
 die Hälfte.
 
+---
+
 Assassinen sind im Umgang mit Giften versiert
 und ruchlose Mörder, die im Auftrag von Adeligen,
 Gildenmeistern, Herrschern und allen anderen
@@ -50253,34 +48589,28 @@ Mittelgroßer Humanoide (jedes Volk), jede nicht-
 rechtschaffene Gesinnung
 
 Rüstungsklasse 12 (Lederrüstung)
-
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 12 (+1) 12 (+1) 10 (+0) 10 (+0) 10 (+0)
 
 Sinne Passive Wahrnehmung 10
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 1/8 (25 EP)
 
 **Aktionen**
 
 **Krummsäbel:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 4 (1W6+1)
-
 Hiebschaden.
 
 **Leichte Armbrust:** Fernkampfwaffenangriff:
-
 +3 auf Treffer, Reichweite 24/96 m, ein Ziel.
-
 Treffer: 5 (1W8+1) Stichschaden.
+
+---
 
 Banditen schließen sich zusammen und werden
 manchmal von Schlägern, Veteranen oder
@@ -50303,13 +48633,10 @@ Mittelgroßer Humanoide (jedes Volk), jede
 nichtrechtschaffene Gesinnung
 
 Rüstungsklasse 15 (beschlagenes Leder)
-
 Trefferpunkte 65 (10W8+20)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 16 (+3) 14 (+2) 14 (+2) 11 (+0) 14 (+2)
 
 Rettungswürfe Str +4, Ges +5, Wei +2
@@ -50327,7 +48654,6 @@ Fernkampfangriffe mit seinen Dolchen ausführen.
 
 **Krummsäbel:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Hiebschaden.
 
 **Dolch:** Nah- oder Fernkampfwaffenangriff: +5 auf
@@ -50340,6 +48666,8 @@ ein Ziel. Treffer: 5 (1W4+3) Stichschaden.
 Nahkampfangriff, der ihn treffen würde, um 2. Dazu muss
 der Hauptmann den Angreifer sehen können und eine
 Nahkampfwaffe führen.
+
+---
 
 Es braucht eine starke Persönlichkeit, ruchlose
 Verschlagenheit und eine flinke Zunge,
@@ -50371,20 +48699,15 @@ Mittelgroßer Humanoide (jedes Volk), jede chaotische
 Gesinnung
 
 Rüstungsklasse 13 (Fellrüstung)
-
 Trefferpunkte 67 (9W8+27)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 12 (+1) 17 (+3) 9 (−1) 11 (+0) 9 (−1)
 
 Sinne Passive Wahrnehmung 10
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 2 (450 EP)
 
 **Unvorsichtig:** Ab Beginn seines Zugs ist der Berserker
@@ -50396,8 +48719,9 @@ Dies gilt bis zum Beginn seines nächsten Zugs.
 
 **Zweihandaxt:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 9 (1W12+3)
-
 Hiebschaden.
+
+---
 
 Die unberechenbaren Berserker stammen aus
 unzivilisierten Landstrichen. Sie tun sich zu
@@ -50409,21 +48733,16 @@ den sie finden können.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 11 (16 mit Rindenhaut)
-
 Trefferpunkte 27 (5W8+5)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 12 (+1) 13 (+1) 12 (+1) 15 (+2) 11 (+0)
 
 Fertigkeiten Heilkunde +4, Naturkunde +3,
-
 Wahrnehmung +4
 Sinne Passive Wahrnehmung 14
 Sprachen Druidisch und zwei weitere beliebige
-
 Sprachen
 Herausforderungsgrad 2 (450 EP)
 
@@ -50432,12 +48751,9 @@ Herausforderungsgrad 2 (450 EP)
 (Zauberrettungswurf-SG 12, +4 auf Treffer mit
 Zauberangriffen). Er hat folgende Druidenzauber
 vorbereitet:
-
 Zaubertricks (beliebig oft): Druidenkunst, Flammen
-
 erzeugen, Shillelagh
 1. Grad (4 Plätze): Donnerwoge, Lange Schritte,
-
 Mit Tieren sprechen, Verstricken
 2. Grad (3 Plätze): Rindenhaut, Tierbote
 
@@ -50446,9 +48762,10 @@ Mit Tieren sprechen, Verstricken
 **Kampfstab:** Nahkampfwaffenangriff: +2 auf Treffer
 (+4 auf Treffer mit Shillelagh), Reichweite 1,5 m,
 ein Ziel. Treffer: 3 (1W6) Wuchtschaden, 4 (1W8)
-
 Wuchtschaden bei zweihändiger Führung oder
 6 (1W8+2) Wuchtschaden mit Shillelagh.
+
+---
 
 Druiden leben in Wäldern und an anderen
 abgeschiedenen Orten, wo sie die Natur vor Monstern
@@ -50461,23 +48778,17 @@ beten zu Tiergeistern und bieten göttliche Führung.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 12 (15 mit Magierrüstung)
-
 Trefferpunkte 99 (18W8+18)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 14 (+2) 12 (+1) 20 (+5) 15 (+2) 16 (+3)
 
 Rettungswürfe Int +9, Wei +6
 Fertigkeiten Arkane Kunde +13, Geschichte +13
 Schadensresistenzen Schaden durch Zauber; Hieb,
-
 Stich und Wucht durch nichtmagische Angriffe
-
 (durch Steinhaut)
-
 Sinne Passive Wahrnehmung 12
 Sprachen Sechs beliebige Sprachen
 Herausforderungsgrad 12 (8.400 EP)
@@ -50491,27 +48802,21 @@ Intelligenz (Zauberrettungswurf-SG 17, +9 auf Treffer
 mit Zauberangriffen). Der Erzmagier kann beliebig oft
 Selbstverkleidung und Unsichtbarkeit wirken und hat
 folgende Magierzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Feuerpfeil, Licht,
-
 Magierhand, Schockgriff, Taschenspielerei
 1. Grad (4 Plätze): Identifizieren, Magie entdecken,
-
 Magierrüstung*, Magisches Geschoss
 2. Grad (3 Plätze): Gedanken wahrnehmen, Nebelschritt,
-
 Spiegelbilder
 3. Grad (3 Plätze): Blitz, Fliegen, Gegenzauber
 4. Grad (3 Plätze): Feuerschild, Steinhaut*, Verbannung
 5. Grad (3 Plätze): Ausspähung, Energiewand,
-
 Kältekegel
 6. Grad (1 Platz): Kugel der Unverwundbarkeit
 7. Grad (1 Platz): Teleportieren
 8. Grad (1 Platz): Gedankenleere*
 9. Grad (1 Platz): Zeitstopp
 *Der Erzmagier wirkt diese Zauber vor dem Kampf auf
-
 sich selbst.
 
 **Aktionen**
@@ -50519,6 +48824,8 @@ sich selbst.
 **Dolch:** Nah- oder Fernkampfwaffenangriff: +6 auf
 Treffer, Reichweite 1,5 m oder Reichweite 6/18 m,
 ein Ziel. Treffer: 4 (1W4+2) Stichschaden.
+
+---
 
 Erzmagier sind mächtige (und normalerweise
 ziemlich alte) Zauberwirker, die sich dem Studium
@@ -50540,26 +48847,23 @@ Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 10
 Trefferpunkte 4 (1W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 10 (+0) 10 (+0) 10 (+0) 10 (+0) 10 (+0)
 
 Sinne Passive Wahrnehmung 10
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 0 (10 EP)
 
 **Aktionen**
 
 **Knüppel:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 2 (1W4)
-
 Wuchtschaden.
+
+---
 
 Gemeine sind Bauern, Leibeigene, Diener, Sklaven,
 Pilger, Händler, Künstler und Einsiedler.
@@ -50569,22 +48873,17 @@ Pilger, Händler, Künstler und Einsiedler.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 16 (beschlagenes Leder, Schild)
-
 Trefferpunkte 112 (15W8+45)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 18 (+4) 15 (+2) 16 (+3) 10 (+0) 12 (+1) 15 (+2)
 
 Rettungswürfe Str +7, Ges +5, Kon +6
 Fertigkeiten Athletik +10, Einschüchtern +5
 Sinne Passive Wahrnehmung 11
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 5 (1.800 EP)
 
 **Rohling:** Eine Nahkampfwaffe bewirkt einen zusätzlichen
@@ -50601,14 +48900,12 @@ Nahkampfangriffe oder zwei Fernkampfangriffe aus.
 
 **Schildstoß:** Nahkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 9 (2W4+4)
-
 Wuchtschaden. Wenn das Ziel eine höchstens mittelgroße
 Kreatur ist, muss es einen SG-15-Stärkerettungswurf
 bestehen, oder es wird umgestoßen.
 
 **Speer:** Nah- oder Fernkampfwaffenangriff: +7 auf Treffer,
 Reichweite 1,5 m und Reichweite 6/18 m, ein Ziel.
-
 Treffer: 11 (2W6+4) Stichschaden oder 13 (2W8+4)
 Stichschaden bei zweihändiger Führung und
 Nahkampfangriff.
@@ -50619,6 +48916,8 @@ Nahkampfangriff.
 Nahkampfangriff, der ihn treffen würde, um 3. Dazu
 muss der Gladiator den Angreifer sehen können und
 eine Nahkampfwaffe führen.
+
+---
 
 Gladiatoren kämpfen zur Unterhaltung lärmender
 Massen. Einige Gladiatoren sind brutale Arenenkämpfer,
@@ -50632,21 +48931,16 @@ Mittelgroßer Humanoide (jedes Volk), jede nichtgute
 Gesinnung
 
 Rüstungsklasse 13 (Lederrüstung)
-
 Trefferpunkte 33 (6W8+6)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 14 (+2) 12 (+1) 10 (+0) 13 (+1) 14 (+2)
 
 Fertigkeiten Religion +2, Täuschen +4, Überzeugen +4
 Sinne Passive Wahrnehmung 11
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 2 (450 EP)
 
 **Dunkle Hingabe:** Der Fanatiker ist bei Rettungswürfen
@@ -50657,15 +48951,11 @@ gegen die Zustände Bezaubert und Verängstigt im Vorteil.
 (Zauberrettungswurf-SG 11, +3 auf Treffer mit
 Zauberangriffen). Der Fanatiker hat folgende
 Klerikerzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Heilige Flamme, Licht,
-
 Thaumaturgie
 1. Grad (4 Plätze): Befehl, Schild des Glaubens, Wunden
-
 verursachen
 2. Grad (3 Plätze): Person festhalten, Waffe des
-
 Glaubens
 
 **Aktionen**
@@ -50676,6 +48966,8 @@ Nahkampfangriffe aus.
 **Dolch:** Nah- oder Fernkampfwaffenangriff: +4 auf
 Treffer, Reichweite 1,5 m oder Reichweite 6/18 m,
 eine Kreatur. Treffer: 4 (1W4+2) Stichschaden.
+
+---
 
 Fanatiker sind oft Teil der Führungsriege von
 Kulten. Sie nutzen ihr Charisma und ihre Glaubenssätze,
@@ -50689,21 +48981,16 @@ Mittelgroßer Humanoide (jedes Volk), jede nichtgute
 Gesinnung
 
 Rüstungsklasse 12 (Lederrüstung)
-
 Trefferpunkte 9 (2W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 12 (+1) 10 (+0) 10 (+0) 11 (+0) 10 (+0)
 
 Fertigkeiten Religion +2, Täuschen +2
 Sinne Passive Wahrnehmung 10
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 1/8 (25 EP)
 
 **Dunkle Hingabe:** Der Kultist ist bei Rettungswürfen
@@ -50714,8 +49001,9 @@ im Vorteil.
 
 **Krummsäbel:** Nahkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 4 (1W6+1)
-
 Hiebschaden.
+
+---
 
 Kultisten geloben dunklen Kräften wie
 Elementarprinzen, Dämonenfürsten oder Erzteufeln
@@ -50730,13 +49018,10 @@ Wahnsinn in ihrem Glauben und ihren Praktiken auf.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 12 (15 mit Magierrüstung)
-
 Trefferpunkte 40 (9W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 9 (−1) 14 (+2) 11 (+0) 17 (+3) 12 (+1) 11 (+0)
 
 Rettungswürfe Int +6, Wei +4
@@ -50750,12 +49035,9 @@ Herausforderungsgrad 6 (2.300 EP)
 (Zauberrettungswurf-SG 14, +6 auf Treffer mit
 Zauberangriffen). Der Magier hat folgende
 Magierzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Feuerpfeil, Licht,
-
 Magierhand, Taschenspielerei
 1. Grad (4 Plätze): Magie entdecken, Magierrüstung,
-
 Magisches Geschoss, Schild
 2. Grad (3 Plätze): Einflüsterung, Nebelschritt
 3. Grad (3 Plätze): Feuerball, Fliegen, Gegenzauber
@@ -50767,6 +49049,8 @@ Magisches Geschoss, Schild
 **Dolch:** Nah- oder Fernkampfwaffenangriff: +5 auf
 Treffer, Reichweite 1,5 m oder Reichweite 6/18 m,
 ein Ziel. Treffer: 4 (1W4+2) Stichschaden.
+
+---
 
 Magier verbringen ihr Leben damit, die Magie
 zu studieren und zu wirken. Magier mit guter
@@ -50780,13 +49064,10 @@ unaussprechlichen Experimenten nachzugehen.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 13 (Kettenhemd)
-
 Trefferpunkte 27 (5W8+5)
-
 Bewegungsrate 7,5 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 10 (+0) 12 (+1) 13 (+1) 16 (+3) 13 (+1)
 
 Fertigkeiten Heilkunde +7, Religion +4, Überzeugen +3
@@ -50808,15 +49089,11 @@ Grad über dem ersten um 1W6 erhöht.
 (Zauberrettungswurf-SG 13, +5 auf Treffer mit
 Zauberangriffen). Der Priester hat folgende
 Klerikerzauber vorbereitet:
-
 Zaubertricks (beliebig oft): Heilige Flamme, Licht,
-
 Thaumaturgie
 1. Grad (4 Plätze): Heiligtum, Lenkendes Geschoss,
-
 Wunden heilen
 2. Grad (3 Plätze): Schwache Genesung, Waffe des
-
 Glaubens
 3. Grad (2 Plätze): Magie bannen, Schutzgeister
 
@@ -50824,8 +49101,9 @@ Glaubens
 
 **Streitkolben:** Nahkampfwaffenangriff: +2 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 3 (1W6)
-
 Wuchtschaden.
+
+---
 
 Priester bringen die Lehren ihrer Götter unter das
 gemeine Volk. Sie sind die spirituellen Anführer
@@ -50844,21 +49122,16 @@ vollziehen und andere heilige Pflichten zu versehen.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 18 (Ritterrüstung)
-
 Trefferpunkte 52 (8W8+16)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 11 (+0) 14 (+2) 11 (+0) 11 (+0) 15 (+2)
 
 Rettungswürfe Kon +4, Wei +2
 Sinne Passive Wahrnehmung 10
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 3 (700 EP)
 
 **Tapferkeit:** Der Ritter ist bei Rettungswürfen gegen
@@ -50876,7 +49149,6 @@ Hiebschaden.
 **Schwere Armbrust:** Fernkampfwaffenangriff: +2 auf
 Treffer, Reichweite 30/120 m, ein Ziel. Treffer: 5 (1W10)
 Stichschaden.
-
 Führungsqualitäten (wird nach kurzer oder langer
 
 **Rast aufgeladen):** Der Ritter kann eine Minute lang
@@ -50894,9 +49166,10 @@ Effekt endet, wenn der Ritter kampfunfähig ist.
 
 **Parieren:** Der Ritter erhöht seine RK gegen einen
 Nahkampfangriff, der ihn treffen würde, um 2.
-
 Dazu muss der Ritter den Angreifer sehen können
 und eine Nahkampfwaffe führen.
+
+---
 
 Ritter sind Krieger in den Diensten von Herrschern,
 religiösen Orden und edlen Zwecken. Ihre Gesinnung
@@ -50911,21 +49184,16 @@ Mittelgroßer Humanoide (jedes Volk), jede nichtgute
 Gesinnung
 
 Rüstungsklasse 11 (Lederrüstung)
-
 Trefferpunkte 32 (5W8+10)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 15 (+2) 11 (+0) 14 (+2) 10 (+0) 10 (+0) 11 (+0)
 
 Fertigkeiten Einschüchtern +2
 Sinne Passive Wahrnehmung 10
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 1/2 (100 EP)
 
 **Rudeltaktik:** Der Schläger ist bei Angriffswürfen gegen
@@ -50941,13 +49209,13 @@ Nahkampfangriffe aus.
 
 **Streitkolben:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, eine Kreatur. Treffer: 5 (1W6+2)
-
 Wuchtschaden.
 
 **Schwere Armbrust:** Fernkampfwaffenangriff: +2 auf
 Treffer, Reichweite 30/120 m, ein Ziel.
-
 Treffer: 5 (1W10) Stichschaden.
+
+---
 
 Schläger bedienen sich ruchloser Methoden wie
 Einschüchterung und Gewalt. Sie arbeiten gegen
@@ -50958,23 +49226,17 @@ Geld und haben wenig Skrupel.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 13 (Lederrüstung)
-
 Trefferpunkte 16 (3W8+3)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 11 (+0) 14 (+2) 12 (+1) 11 (+0) 13 (+1) 11 (+0)
 
 Fertigkeiten Heimlichkeit +6, Naturkunde +4,
-
 Überlebenskunst +5, Wahrnehmung +5
 Sinne Passive Wahrnehmung 15
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 1/2 (100 EP)
 
 **Scharfes Gehör und scharfer Geruchssinn:** Der Späher
@@ -50988,13 +49250,13 @@ Nahkampfangriffe oder zwei Fernkampfangriffe aus.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Langbogen:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 45/180 m, ein Ziel. Treffer: 6 (1W8+2)
-
 Stichschaden.
+
+---
 
 Späher sind fähige Jäger und Fährtenleser, die ihre
 Sachkunde gegen Geld anbieten. Die meisten jagen
@@ -51008,17 +49270,13 @@ Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 12
 Trefferpunkte 27 (6W8)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 10 (+0) 15 (+2) 10 (+0) 12 (+1) 14 (+2) 16 (+3)
 
 Fertigkeiten Fingerfertigkeit +4, Heimlichkeit +4, Motiv
-
 erkennen +4, Nachforschungen +5, Täuschen +5,
-
 Überzeugen +5, Wahrnehmung +6
 Sinne Passive Wahrnehmung 16
 Sprachen Zwei beliebige Sprachen
@@ -51043,13 +49301,13 @@ Nahkampfangriffe aus.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +4 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
 
 **Handarmbrust:** Fernkampfwaffenangriff: +4 auf Treffer,
 Reichweite 9/36 m, ein Ziel. Treffer: 5 (1W6+2)
-
 Stichschaden.
+
+---
 
 Herrscher, Adelige, Kaufleute, Gildenmeister und
 andere reiche Personen setzen Spione ein, um in
@@ -51065,13 +49323,9 @@ würden.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 12 (Fellrüstung)
-
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 9 m
-
 STR GES KON INT WEI CHA
-
 13 (+1) 11 (+0) 12 (+1) 8 (−1) 11 (+0) 8 (−1)
 
 Sinne Passive Wahrnehmung 10
@@ -51089,9 +49343,10 @@ befindet.
 **Speer:** Nah- oder Fernkampfwaffenangriff: +3 auf Treffer,
 Reichweite 1,5 m oder Reichweite 6/18 m, ein Ziel.
 Treffer: 4 (1W6+1) Stichschaden oder 5 (1W8+1)
-
 Stichschaden, wenn beidhändig geführt, um einen
 Nahkampfangriff auszuführen.
+
+---
 
 Stammeskrieger leben jenseits der Zivilisation, meist
 vom Fischfang und der Jagd. Jeder Stamm handelt nach
@@ -51104,21 +49359,16 @@ gesegnetes Stammesmitglied ist.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 17 (Schienenpanzer)
-
 Trefferpunkte 58 (9W8+18)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 16 (+3) 13 (+1) 14 (+2) 10 (+0) 11 (+0) 10 (+0)
 
 Fertigkeiten Athletik +5, Wahrnehmung +2
 Sinne Passive Wahrnehmung 12
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 3 (700 EP)
 
 **Aktionen**
@@ -51130,19 +49380,18 @@ ausführen.
 
 **Kurzschwert:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 6 (1W6+3)
-
 Stichschaden.
 
 **Langschwert:** Nahkampfwaffenangriff: +5 auf Treffer,
 Reichweite 1,5 m, ein Ziel. Treffer: 7 (1W8+3)
-
 Hiebschaden oder 8 (1W10+3) Hiebschaden bei
 zweihändiger Führung.
 
 **Schwere Armbrust:** Fernkampfwaffenangriff: +3 auf
 Treffer, Reichweite 30/120 m, ein Ziel.
-
 Treffer: 6 (1W10+1) Stichschaden.
+
+---
 
 Veteranen sind professionelle Kämpfer, die gegen
 Bezahlung zu den Waffen greifen − oder um etwas
@@ -51156,21 +49405,16 @@ nur sich selbst gedient haben.
 Mittelgroßer Humanoide (jedes Volk), jede Gesinnung
 
 Rüstungsklasse 16 (Kettenhemd, Schild)
-
 Trefferpunkte 11 (2W8+2)
-
 Bewegungsrate 9 m
 
 STR GES KON INT WEI CHA
-
 13 (+1) 12 (+1) 12 (+1) 10 (+0) 11 (+0) 10 (+0)
 
 Fertigkeiten Wahrnehmung +2
 Sinne Passive Wahrnehmung 12
 Sprachen Eine beliebige Sprache (normalerweise
-
 Gemeinsprache)
-
 Herausforderungsgrad 1/8 (25 EP)
 
 **Aktionen**
@@ -51180,6 +49424,8 @@ Treffer, Reichweite 1,5 m oder Reichweite 6/18 m,
 ein Ziel. Treffer: 4 (1W6+1) Stichschaden oder 5 (1W8+1)
 Stichschaden, wenn beidhändig geführt, um einen
 Nahkampfangriff auszuführen.
+
+---
 
 Wachen können Stadtwachen, Zitadellen- oder
 Festungswächter sowie Leibwachen von Kaufleuten

@@ -31,6 +31,7 @@ export { type BackgroundView, GetBackground } from './compendium/getBackground';
 export { type ClassView, GetClass } from './compendium/getClass';
 export { GetFeature } from './compendium/getFeature';
 export { GetItem, type ItemView } from './compendium/getItem';
+export { GetMonster } from './compendium/getMonster';
 export { GetSpecies, type SpeciesView, type SpeciesWithTraits } from './compendium/getSpecies';
 export { GetSpell } from './compendium/getSpell';
 export { ListConditions } from './compendium/listConditions';
@@ -39,6 +40,7 @@ export { ListContentPacks } from './compendium/listContentPacks';
 export { SearchCompendium, type CompendiumHit, type CompendiumHitKind } from './compendium/searchCompendium';
 export { type FeatureSearchResult, SearchFeatures, type FeatureSummary } from './compendium/searchFeatures';
 export { type ItemSummary, SearchItems } from './compendium/searchItems';
+export { type MonsterSummary, SearchMonsters } from './compendium/searchMonsters';
 export { SearchSpells, type SpellSummary } from './compendium/searchSpells';
 export type { CompendiumEntryView, CompendiumScope } from './compendium/visibleCompendium';
 export {

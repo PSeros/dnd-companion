@@ -1,4 +1,4 @@
-import type { Background, ClassDescription, ConditionRule, Feature, Item, Species, Spell } from '@dnd/domain';
+import type { Background, ClassDescription, ConditionRule, Feature, Item, Monster, Species, Spell } from '@dnd/domain';
 
 export function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
@@ -135,4 +135,51 @@ export function anItem(overrides: Partial<Item> & Pick<Item, 'name'>): Item {
     description: 'Beschreibung.',
     ...overrides,
   };
+}
+
+/** Ein Wolf (SRD 5.1) als Grundlage; der Rest kommt aus den Überschreibungen. */
+const WOLF: Omit<Monster, 'id' | 'slug' | 'name'> = {
+  source: 'srd51',
+  edition: '2014',
+  typeText: 'Mittelgroßes Tier',
+  sizes: ['medium'],
+  type: 'beast',
+  tags: [],
+  swarmOf: null,
+  alignment: 'gesinnungslos',
+  armorClass: 12,
+  armorClassNote: null,
+  hitPoints: 11,
+  hitDice: '2W8+2',
+  speeds: { walk: 12 },
+  hover: false,
+  speedText: '12 m',
+  abilities: { strength: 12, dexterity: 15, constitution: 12, intelligence: 3, wisdom: 12, charisma: 6 },
+  savingThrows: { strength: 1, dexterity: 2, constitution: 1, intelligence: -4, wisdom: 1, charisma: -2 },
+  skills: [],
+  initiative: 2,
+  vulnerabilities: null,
+  resistances: null,
+  immunities: null,
+  conditionImmunities: null,
+  senses: null,
+  passivePerception: 13,
+  languages: null,
+  gear: null,
+  challengeRating: 0.25,
+  experience: 50,
+  lairExperience: null,
+  proficiencyBonus: 2,
+  traits: [],
+  actions: [],
+  bonusActions: [],
+  reactions: [],
+  legendaryActionsIntro: null,
+  legendaryActions: [],
+  description: '',
+};
+
+export function aMonster(overrides: Partial<Monster> & Pick<Monster, 'name'>): Monster {
+  const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
+  return { id: `${overrides.source ?? 'srd51'}:${slug}`, slug, ...WOLF, ...overrides };
 }

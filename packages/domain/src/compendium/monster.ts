@@ -1,0 +1,152 @@
+import type { Ability, AbilityScores } from '../abilities/abilityScore';
+import type { Edition } from '../campaign/edition';
+import type { DamageType } from '../combat/damage';
+import type { Skill } from '../proficiency/skill';
+import type { ContentSource } from './contentSource';
+import type { CreatureSize } from './creatureSize';
+
+export const CREATURE_TYPES = [
+  'aberration',
+  'beast',
+  'celestial',
+  'construct',
+  'dragon',
+  'elemental',
+  'fey',
+  'fiend',
+  'giant',
+  'humanoid',
+  'monstrosity',
+  'ooze',
+  'plant',
+  'undead',
+] as const;
+export type CreatureType = (typeof CREATURE_TYPES)[number];
+
+export const MOVEMENT_MODES = ['walk', 'burrow', 'climb', 'fly', 'swim'] as const;
+export type MovementMode = (typeof MOVEMENT_MODES)[number];
+
+/** Bewegungsraten in Metern; jede Kreatur hat eine Schrittbewegungsrate, 0 = keine Fortbewegung am Boden. */
+export type MonsterSpeeds = Readonly<{ walk: number } & Partial<Record<Exclude<MovementMode, 'walk'>, number>>>;
+
+export interface MonsterDamage {
+  /** Durchschnitt wie im Regelwerk, z. B. 7 bei „7 (2W4+2)“ */
+  readonly average: number;
+  /** null bei festem Schaden („1 Stichschaden“) */
+  readonly dice: string | null;
+  readonly type: DamageType;
+}
+
+/** Ein Angriff mit Angriffswurf */
+export interface MonsterAttack {
+  readonly kind: 'melee' | 'ranged' | 'meleeOrRanged';
+  readonly attackBonus: number;
+  /** Reichweite wie im Regelwerk, z. B. „1,5 m“ oder „24/96 m“ */
+  readonly reach: string;
+  /** Schaden bei einem Treffer; mehrere Teile bei „plus“ */
+  readonly damage: readonly MonsterDamage[];
+}
+
+/** Ein Merkmal, eine Aktion, Bonusaktion, Reaktion oder legendäre Aktion des Werteblocks */
+export interface MonsterTrait {
+  readonly name: string;
+  /** Markdown */
+  readonly description: string;
+  readonly attack: MonsterAttack | null;
+}
+
+export interface MonsterSkill {
+  readonly skill: Skill;
+  readonly bonus: number;
+}
+
+/** Ein Wertekasten aus dem Bestiarium – Monster, Tiere und Nichtspielercharaktere */
+export interface Monster {
+  /** Global eindeutig: `${source}:${slug}` */
+  readonly id: string;
+  readonly slug: string;
+  readonly source: ContentSource;
+  readonly edition: Edition;
+  readonly name: string;
+  /** Größe und Typ wie im Regelwerk, z. B. „Mittelgroßer Schwarm winziger Tiere“ */
+  readonly typeText: string;
+  /** Mehrere bei „Kleiner oder mittelgroßer Humanoide“ */
+  readonly sizes: readonly CreatureSize[];
+  readonly type: CreatureType;
+  /** Schlagwörter in Klammern, z. B. „Engel“ */
+  readonly tags: readonly string[];
+  /** Größe der einzelnen Kreaturen eines Schwarms; null bei allen anderen */
+  readonly swarmOf: CreatureSize | null;
+  readonly alignment: string;
+  readonly armorClass: number;
+  /** Zusatz zur RK, z. B. „natürliche Rüstung“ */
+  readonly armorClassNote: string | null;
+  readonly hitPoints: number;
+  /** Würfelausdruck der Trefferpunkte, z. B. „18W10+36“ */
+  readonly hitDice: string;
+  readonly speeds: MonsterSpeeds;
+  readonly hover: boolean;
+  /** Bewegungsrate wie im Regelwerk, mit Zusätzen wie „(nur in Wolfsgestalt)“ */
+  readonly speedText: string;
+  readonly abilities: AbilityScores;
+  /** Rettungswurfboni aller sechs Attribute */
+  readonly savingThrows: Readonly<Record<Ability, number>>;
+  readonly skills: readonly MonsterSkill[];
+  readonly initiative: number;
+  readonly vulnerabilities: string | null;
+  readonly resistances: string | null;
+  readonly immunities: string | null;
+  readonly conditionImmunities: string | null;
+  /** Sinne ohne die passive Wahrnehmung; null = keine besonderen */
+  readonly senses: string | null;
+  readonly passivePerception: number;
+  /** null = keine Sprachen */
+  readonly languages: string | null;
+  /** 2024: Ausrüstung, die die Kreatur bei sich hat */
+  readonly gear: string | null;
+  /** Herausforderungsgrad als Zahl, z. B. 0.25 für 1/4 */
+  readonly challengeRating: number;
+  readonly experience: number;
+  /** 2024: Erfahrungspunkte, wenn die Kreatur in ihrem Hort angetroffen wird */
+  readonly lairExperience: number | null;
+  readonly proficiencyBonus: number;
+  readonly traits: readonly MonsterTrait[];
+  readonly actions: readonly MonsterTrait[];
+  readonly bonusActions: readonly MonsterTrait[];
+  readonly reactions: readonly MonsterTrait[];
+  /** Einleitung der legendären Aktionen mit ihrer Anzahl; null ohne legendäre Aktionen */
+  readonly legendaryActionsIntro: string | null;
+  readonly legendaryActions: readonly MonsterTrait[];
+  /** Hintergrund als Markdown; leer, wenn das Regelwerk keinen hat */
+  readonly description: string;
+}
+
+const FRACTIONS: Readonly<Record<number, string>> = { 0.125: '1/8', 0.25: '1/4', 0.5: '1/2' };
+
+/** Alle Herausforderungsgrade von 0 bis 30 */
+export const CHALLENGE_RATINGS: readonly number[] = [
+  0,
+  0.125,
+  0.25,
+  0.5,
+  ...Array.from({ length: 30 }, (_, i) => i + 1),
+];
+
+/** Herausforderungsgrad in der Schreibweise des Regelwerks: 0.25 → „1/4“ */
+export function challengeRatingText(challengeRating: number): string {
+  return FRACTIONS[challengeRating] ?? String(challengeRating);
+}
+
+/** Übungsbonus nach Herausforderungsgrad: +2 bis HG 4, danach alle vier Grade +1 */
+export function proficiencyBonusForChallenge(challengeRating: number): number {
+  return 2 + Math.max(0, Math.ceil((challengeRating - 4) / 4));
+}
+
+/** „1/4“ → 0.25; null bei allem, was kein Herausforderungsgrad ist */
+export function parseChallengeRating(text: string): number | null {
+  const fraction = Object.entries(FRACTIONS).find(([, written]) => written === text.trim());
+  if (fraction !== undefined) {
+    return Number(fraction[0]);
+  }
+  return /^\d+$/.test(text.trim()) ? Number(text) : null;
+}
