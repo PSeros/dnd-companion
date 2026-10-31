@@ -108,10 +108,10 @@ export function levelUpSteps(comparison: LevelUpComparison | null, plan: SpellPl
 
 /** Wie viele neue Zaubertricks und Zauber gewählt sind */
 export function learnedCounts(
-  draft: LevelUpDraft,
+  learn: readonly string[],
   options: readonly SpellOption[],
 ): { readonly cantrips: number; readonly spells: number } {
-  const levels = draft.learn.map((id) => options.find((option) => option.id === id)?.level ?? 1);
+  const levels = learn.map((id) => options.find((option) => option.id === id)?.level ?? 1);
   return {
     cantrips: levels.filter((level) => level === 0).length,
     spells: levels.filter((level) => level > 0).length,
@@ -137,12 +137,23 @@ export function stepDone(
 ): boolean {
   const { draft, problems, plan } = context;
   if (step === 'spells') {
-    const learned = learnedCounts(draft, context.options);
     return (
-      plan === null ||
-      (learned.cantrips >= plan.cantrips.required && learned.spells - draft.forget.length >= plan.spells.required)
+      plan === null || spellsComplete(plan, { learn: draft.learn, forget: draft.forget, options: context.options })
     );
   }
   const rolled = draft.hitPointMode === 'fixed' || draft.levelUp.hitPointRoll !== null;
   return (step !== 'class' || rolled) && !STEP_PROBLEMS[step].some((problem) => problems.includes(problem));
+}
+
+/** Zauber reichen, sobald die Pflicht der Stufe erfüllt ist; getauschte zählen dabei nicht mit. */
+export function spellsComplete(
+  plan: SpellPlan,
+  choice: {
+    readonly learn: readonly string[];
+    readonly forget: readonly string[];
+    readonly options: readonly SpellOption[];
+  },
+): boolean {
+  const learned = learnedCounts(choice.learn, choice.options);
+  return learned.cantrips >= plan.cantrips.required && learned.spells - choice.forget.length >= plan.spells.required;
 }

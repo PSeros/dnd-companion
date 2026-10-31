@@ -26,12 +26,13 @@ import { ReviewStep } from './steps/ReviewStep';
 import { SkillsStep } from './steps/SkillsStep';
 import { SpeciesStep } from './steps/SpeciesStep';
 import type { StepProps } from './steps/stepProps';
+import { StartingSpellsStep, useStartingSpells, type WizardSpells } from './useStartingSpells';
 import { WizardSteps } from './WizardSteps';
 import {
+  creationSteps,
   EDIT_STEPS,
   NEW_DRAFT,
   stepStatus,
-  WIZARD_STEPS,
   type WizardDraft,
   type WizardStep,
   withAbilityScores,
@@ -51,11 +52,14 @@ export interface WizardEditing {
  * Charakterbau in Schritten: links die Schritte, in der Mitte der aktuelle, rechts der mitrechnende Bogen. Beim
  * Bearbeiten fehlt die Regelversion, und jeder Schritt gilt schon als gesehen.
  */
-export function CharacterWizard(props: { readonly options: WizardOptions; readonly editing: WizardEditing | null }) {
+export function CharacterWizard(props: {
+  readonly options: WizardOptions;
+  readonly spells: WizardSpells;
+  readonly editing: WizardEditing | null;
+}) {
   const t = useTranslations();
   const { editing } = props;
   const start = startOf(editing);
-  const { steps } = start;
   const [draft, setDraft] = useState(start.draft);
   const [step, setStep] = useState<WizardStep>(start.step);
   const [visited, setVisited] = useState<ReadonlySet<WizardStep>>(start.visited);
@@ -69,6 +73,8 @@ export function CharacterWizard(props: { readonly options: WizardOptions; readon
     const input = sheetInputOf(resolved);
     return input === null ? null : computeSheet(input, freshCharacterState(0), rulesetFor(draft.edition));
   }, [resolved, draft.edition]);
+  const spells = useStartingSpells({ resolved, sheet, edition: draft.edition, spells: props.spells });
+  const steps = editing === null ? creationSteps(spells.offered) : EDIT_STEPS;
 
   const go = (next: WizardStep) => {
     setVisited((seen) => new Set([...seen, step, next]));
@@ -93,21 +99,21 @@ export function CharacterWizard(props: { readonly options: WizardOptions; readon
   const rename = (name: string) => setDraft((current) => ({ ...current, name }));
   const save = () =>
     startTransition(async () => {
-      const state = await saveDraft(draft, editing);
+      const state = await saveDraft({ ...draft, spells: spells.chosen }, editing);
       setError(state.status === 'error' ? state.message : null);
     });
 
   const stepProps: StepProps = { draft, options: editionOptions, resolved, onChange: setDraft };
   const index = steps.indexOf(step);
-  const previous = steps[index - 1];
-  const next = steps[index + 1];
   return (
     <div className="flex flex-wrap items-start gap-6 lg:gap-8">
       <div className="w-full lg:w-60 lg:shrink-0">
         <WizardSteps
           steps={steps}
-          statusOf={(candidate) => stepStatus(candidate, { current: step, visited, problems })}
-          summaryOf={(candidate) => stepSummary(candidate, { draft, resolved, t })}
+          statusOf={(candidate) =>
+            stepStatus(candidate, { current: step, visited, problems, spellsComplete: spells.complete })
+          }
+          summaryOf={(candidate) => stepSummary(candidate, { draft, resolved, spellCount: spells.chosen.length, t })}
           onSelect={go}
         />
       </div>
@@ -129,10 +135,12 @@ export function CharacterWizard(props: { readonly options: WizardOptions; readon
         {step === 'background' && <BackgroundStep {...stepProps} />}
         {step === 'abilities' && <AbilitiesStep {...stepProps} rolls={rolls} onRoll={roll} rolling={pending} />}
         {step === 'skills' && <SkillsStep {...stepProps} />}
+        {step === 'spells' && <StartingSpellsStep spells={spells} />}
         {step === 'review' && (
           <ReviewStep
             {...stepProps}
             problems={problems}
+            spellsOpen={!spells.complete}
             onGo={go}
             onSubmit={save}
             submitLabel={t(start.submitLabel)}
@@ -141,22 +149,7 @@ export function CharacterWizard(props: { readonly options: WizardOptions; readon
             onNameChange={rename}
           />
         )}
-        <div className="flex flex-wrap justify-between gap-3 border-t pt-4">
-          {previous === undefined ? (
-            <span />
-          ) : (
-            <Button type="button" variant="outline" onClick={() => go(previous)}>
-              <ArrowLeft aria-hidden />
-              {t('characters.wizard.back')}
-            </Button>
-          )}
-          {next !== undefined && (
-            <Button type="button" onClick={() => go(next)}>
-              {t('characters.wizard.next', { step: t(`characters.wizard.steps.${next}`) })}
-              <ArrowRight aria-hidden />
-            </Button>
-          )}
-        </div>
+        <StepNavigation previous={steps[index - 1]} next={steps[index + 1]} onGo={go} />
       </section>
       <div className="w-full flex-[1_1_17rem] lg:max-w-80">
         <SheetPreview
@@ -171,11 +164,38 @@ export function CharacterWizard(props: { readonly options: WizardOptions; readon
   );
 }
 
+/** Zurück zum vorigen, weiter zum nächsten Schritt */
+function StepNavigation(props: {
+  readonly previous: WizardStep | undefined;
+  readonly next: WizardStep | undefined;
+  readonly onGo: (step: WizardStep) => void;
+}) {
+  const t = useTranslations('characters.wizard');
+  const { previous, next } = props;
+  return (
+    <div className="flex flex-wrap justify-between gap-3 border-t pt-4">
+      {previous === undefined ? (
+        <span />
+      ) : (
+        <Button type="button" variant="outline" onClick={() => props.onGo(previous)}>
+          <ArrowLeft aria-hidden />
+          {t('back')}
+        </Button>
+      )}
+      {next !== undefined && (
+        <Button type="button" onClick={() => props.onGo(next)}>
+          {t('next', { step: t(`steps.${next}`) })}
+          <ArrowRight aria-hidden />
+        </Button>
+      )}
+    </div>
+  );
+}
+
 /** Ein neuer Charakter beginnt bei der Regelversion; ein vorhandener bei seinem Volk, alles schon gesehen. */
 function startOf(editing: WizardEditing | null) {
   if (editing === null) {
     return {
-      steps: WIZARD_STEPS,
       draft: NEW_DRAFT,
       step: 'edition',
       visited: new Set<WizardStep>(['edition']),
@@ -183,7 +203,6 @@ function startOf(editing: WizardEditing | null) {
     } as const;
   }
   return {
-    steps: EDIT_STEPS,
     draft: editing.draft,
     step: 'species',
     visited: new Set<WizardStep>(EDIT_STEPS),
@@ -191,7 +210,7 @@ function startOf(editing: WizardEditing | null) {
   } as const;
 }
 
-function saveDraft(draft: WizardDraft, editing: WizardEditing | null) {
+function saveDraft(draft: WizardDraft & { readonly spells: readonly string[] }, editing: WizardEditing | null) {
   return editing === null ? createCharacterAction(draft) : updateCharacterAction(editing.characterId, draft);
 }
 

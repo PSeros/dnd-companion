@@ -41,6 +41,35 @@ export async function createCampaign(page: Page, campaign: { name: string; editi
   await expect(page.getByRole('heading', { level: 1, name: campaign.name })).toBeVisible();
 }
 
+/** Zaubertricks und Zauber des 1. Grades für den Schritt „Zauber“ des Wizards */
+export interface StartingSpells {
+  readonly cantrips: readonly string[];
+  readonly firstGrade: readonly string[];
+}
+
+/** Drei Zaubertricks und sechs Zauber fürs Zauberbuch – ohne die, die andere Tests später lernen */
+export const WIZARD_STARTING_SPELLS: StartingSpells = {
+  cantrips: ['Feuerpfeil', 'Licht', 'Magierhand'],
+  firstGrade: ['Brennende Hände', 'Donnerwoge', 'Federfall', 'Magierrüstung', 'Schild', 'Schlaf'],
+};
+
+export const WARLOCK_STARTING_SPELLS: StartingSpells = {
+  cantrips: ['Kalte Hand', 'Magierhand'],
+  firstGrade: ['Person bezaubern', 'Sprachen verstehen'],
+};
+
+/** Wählt im Schritt „Zauber“ des Wizards die genannten Zauber. */
+export async function learnStartingSpells(page: Page, spells: StartingSpells): Promise<void> {
+  const learn = async (grade: string, names: readonly string[]) => {
+    await page.getByRole('tab', { name: grade }).click();
+    for (const name of names) {
+      await page.getByRole('button', { name: `${name} lernen`, exact: true }).click();
+    }
+  };
+  await learn('Zaubertricks', spells.cantrips);
+  await learn('1. Grad', spells.firstGrade);
+}
+
 /** Baut über den Wizard einen Hochelf-Magier nach 2014 und landet auf seinem Bogen. */
 export async function createHighElfWizard(page: Page, name: string): Promise<void> {
   const next = (step: string) => page.getByRole('button', { name: `Weiter: ${step}` }).click();
@@ -57,6 +86,8 @@ export async function createHighElfWizard(page: Page, name: string): Promise<voi
   await next('Übungen');
   await page.getByRole('checkbox', { name: 'Arkane Kunde' }).click();
   await page.getByRole('checkbox', { name: 'Geschichte' }).click();
+  await next('Zauber');
+  await learnStartingSpells(page, WIZARD_STARTING_SPELLS);
   await next('Abschluss');
   await page.getByLabel('Name', { exact: true }).fill(name);
   await page.getByRole('button', { name: 'Charakter anlegen' }).click();

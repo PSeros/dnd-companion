@@ -22,12 +22,29 @@ import {
 } from '@dnd/domain';
 import type { StepStatus } from '../components/StepList';
 
-/** Die Schritte des Wizards in ihrer Reihenfolge; Regeln und Abschluss haben keine eigenen Regelprobleme. */
-export const WIZARD_STEPS = ['edition', 'species', 'class', 'background', 'abilities', 'skills', 'review'] as const;
+/** Die Schritte des Wizards in ihrer Reihenfolge; Regeln, Zauber und Abschluss haben keine eigenen Regelprobleme. */
+export const WIZARD_STEPS = [
+  'edition',
+  'species',
+  'class',
+  'background',
+  'abilities',
+  'skills',
+  'spells',
+  'review',
+] as const;
 export type WizardStep = (typeof WIZARD_STEPS)[number];
 
-/** Beim Bearbeiten steht die Regelversion fest – Inventar und Zauber hängen an ihr. */
-export const EDIT_STEPS: readonly WizardStep[] = WIZARD_STEPS.filter((step) => step !== 'edition');
+/**
+ * Beim Bearbeiten steht die Regelversion fest – Inventar und Zauber hängen an ihr. Zauber ändert danach der
+ * Zauber-Reiter bzw. der Stufenaufstieg.
+ */
+export const EDIT_STEPS: readonly WizardStep[] = WIZARD_STEPS.filter((step) => step !== 'edition' && step !== 'spells');
+
+/** Den Schritt „Zauber“ gibt es nur, wenn die Klasse auf Stufe 1 etwas zu wählen hat. */
+export function creationSteps(withSpells: boolean): readonly WizardStep[] {
+  return WIZARD_STEPS.filter((step) => step !== 'spells' || withSpells);
+}
 
 export interface WizardDraft {
   readonly edition: Edition;
@@ -217,6 +234,7 @@ export function stepStatus(
     readonly current: WizardStep;
     readonly visited: ReadonlySet<WizardStep>;
     readonly problems: readonly BuildProblem[];
+    readonly spellsComplete: boolean;
   },
 ): StepStatus {
   if (step === context.current) {
@@ -224,6 +242,9 @@ export function stepStatus(
   }
   if (step === 'edition' || step === 'review') {
     return context.visited.has(step) ? 'done' : 'open';
+  }
+  if (step === 'spells') {
+    return context.spellsComplete && context.visited.has(step) ? 'done' : 'open';
   }
   const clean = problemsOfStep(context.problems, step satisfies BuildStep).length === 0;
   return clean && context.visited.has(step) ? 'done' : 'open';

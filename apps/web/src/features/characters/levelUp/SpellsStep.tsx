@@ -12,21 +12,47 @@ import { offeredTo, type SpellChoiceSlots, type SpellPlan } from './levelUpCompa
 import type { LevelUpStepProps } from './levelUpInput';
 import { learnedCounts, withSpellSwapped, withSpellToggled } from './levelUpDraft';
 
+/** Was die Zauberwahl braucht – im Stufenaufstieg wie beim Anlegen eines Charakters */
+export interface SpellChoicesProps {
+  readonly plan: SpellPlan;
+  readonly options: readonly SpellOption[];
+  /** Neu gewählte Zauber (Kennungen) */
+  readonly learn: readonly string[];
+  /** Getauschte bekannte Zauber */
+  readonly forget: readonly string[];
+  readonly onToggle: (spellId: string) => void;
+  readonly onSwap: (spellId: string) => void;
+}
+
+export function SpellsStep(props: LevelUpStepProps & { readonly plan: SpellPlan }) {
+  const { draft, onChange } = props;
+  return (
+    <SpellChoices
+      plan={props.plan}
+      options={props.input.spells}
+      learn={draft.learn}
+      forget={draft.forget}
+      onToggle={(id) => onChange(withSpellToggled(draft, id))}
+      onSwap={(id) => onChange(withSpellSwapped(draft, id))}
+    />
+  );
+}
+
 /**
  * Wie in Baldur's Gate 3: oben die Plätze der Klasse mit dem Neuen, darunter die Zauber zum Hinzufügen. Bekannte
  * Zauber lassen sich mit der Stufe gegen einen anderen tauschen.
  */
-export function SpellsStep(props: LevelUpStepProps & { readonly plan: SpellPlan }) {
+export function SpellChoices(props: SpellChoicesProps) {
   const t = useTranslations('characters');
-  const { plan, draft, input } = props;
-  const learned = draft.learn.flatMap((id) => input.spells.filter((option) => option.id === id));
-  const counts = learnedCounts(draft, input.spells);
+  const { plan, learn, forget } = props;
+  const learned = learn.flatMap((id) => props.options.filter((option) => option.id === id));
+  const counts = learnedCounts(learn, props.options);
   const room = {
     cantrips: roomLeft(plan.cantrips, counts.cantrips),
     spells:
       plan.mode === 'spellbook'
         ? plan.spells.required - counts.spells
-        : roomLeft(plan.spells, counts.spells - draft.forget.length),
+        : roomLeft(plan.spells, counts.spells - forget.length),
   };
   return (
     <div className="space-y-5">
@@ -37,7 +63,7 @@ export function SpellsStep(props: LevelUpStepProps & { readonly plan: SpellPlan 
             counter={counter(plan.cantrips, counts.cantrips)}
             current={plan.cantrips.current}
             learned={learned.filter((option) => option.level === 0)}
-            onRemove={(id) => props.onChange(withSpellToggled(draft, id))}
+            onRemove={props.onToggle}
           />
         )}
         <SlotRow
@@ -45,16 +71,12 @@ export function SpellsStep(props: LevelUpStepProps & { readonly plan: SpellPlan 
           counter={
             plan.mode === 'spellbook'
               ? t('levelUp.newInBook', { count: counts.spells, total: plan.spells.required })
-              : counter(plan.spells, counts.spells - draft.forget.length)
+              : counter(plan.spells, counts.spells - forget.length)
           }
           current={plan.spells.current}
           learned={learned.filter((option) => option.level > 0)}
-          onRemove={(id) => props.onChange(withSpellToggled(draft, id))}
-          swap={
-            plan.swappable
-              ? { forgotten: draft.forget, onSwap: (id) => props.onChange(withSpellSwapped(draft, id)) }
-              : null
-          }
+          onRemove={props.onToggle}
+          swap={plan.swappable ? { forgotten: forget, onSwap: props.onSwap } : null}
         />
       </div>
       <SpellPicker {...props} room={room} />
@@ -136,13 +158,10 @@ function SlotRow(props: {
 
 /** Suche und Grade wie im Zauber-Reiter; ein Klick nimmt einen Zauber dazu oder wieder heraus */
 function SpellPicker(
-  props: LevelUpStepProps & {
-    readonly plan: SpellPlan;
-    readonly room: { readonly cantrips: number; readonly spells: number };
-  },
+  props: SpellChoicesProps & { readonly room: { readonly cantrips: number; readonly spells: number } },
 ) {
   const t = useTranslations('characters');
-  const { plan, draft, input } = props;
+  const { plan } = props;
   const grades = [
     ...((plan.cantrips.maximum ?? 0) > 0 ? [0] : []),
     ...Array.from({ length: plan.maxSpellLevel }, (_, index) => index + 1),
@@ -150,7 +169,7 @@ function SpellPicker(
   const [grade, setGrade] = useState(grades[0] ?? 1);
   const [query, setQuery] = useState('');
   const owned = new Set([...plan.cantrips.current, ...plan.spells.current].map((spell) => spell.id));
-  const options = input.spells.filter(
+  const options = props.options.filter(
     (option) =>
       option.level === grade &&
       offeredTo(option, plan) &&
@@ -189,7 +208,7 @@ function SpellPicker(
       <ul className="divide-y overflow-hidden rounded-2xl border bg-card">
         {options.length === 0 && <li className="px-4 py-3 text-sm text-muted-foreground">{t('spells.noMatch')}</li>}
         {options.map((option) => {
-          const chosen = draft.learn.includes(option.id);
+          const chosen = props.learn.includes(option.id);
           const full = (option.level === 0 ? props.room.cantrips : props.room.spells) <= 0;
           return (
             <li
@@ -205,7 +224,7 @@ function SpellPicker(
                 aria-pressed={chosen}
                 aria-label={t(chosen ? 'levelUp.removeSpell' : 'levelUp.addSpell', { name: option.name })}
                 disabled={!chosen && full}
-                onClick={() => props.onChange(withSpellToggled(draft, option.id))}
+                onClick={() => props.onToggle(option.id)}
                 className={cn(
                   'grid size-9 shrink-0 place-items-center rounded-lg border transition-colors disabled:opacity-40',
                   chosen ? 'border-primary bg-primary text-primary-foreground' : 'enabled:hover:border-primary/50',

@@ -154,16 +154,21 @@ const buildSchema = z.strictObject({
     .max(MAX_ADJUSTMENTS),
 });
 
+const MAX_STARTING_SPELLS = 40;
+
 const characterInputSchema = z.strictObject({
   name: z.string().trim().min(1).max(MAX_CHARACTER_NAME_LENGTH),
   edition: z.enum(EDITIONS),
   build: buildSchema,
+  /** Nur beim Anlegen: Zaubertricks und Zauber der ersten Stufe; beim Bearbeiten bleiben die Zauber, wie sie sind. */
+  spells: z.array(compendiumIdSchema).max(MAX_STARTING_SPELLS).default([]),
 });
 
 export interface CharacterInput {
   readonly name: string;
   readonly edition: Edition;
   readonly build: CharacterBuild;
+  readonly spells: readonly string[];
 }
 
 /** Prüft die Eingabe des Wizards auf ihre Form; ob sie zu den Regeln passt, prüft der Use Case. */

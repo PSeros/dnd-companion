@@ -7,9 +7,11 @@ import {
   choiceDemands,
   computeSheet,
   type DerivedSheet,
+  type Edition,
   type LevelUp,
   type LevelUpDemands,
   levelUpDemands,
+  type ResolvedBuild,
   resolveBuild,
   rulesetFor,
   type SpellcastingClass,
@@ -118,11 +120,42 @@ export function spellPlanOf(
 ): SpellPlan | null {
   const { comparison } = context;
   const after = comparison.after.spellcasting;
-  const mode = after?.mode ?? null;
-  if (after === null || mode === null) {
+  return after === null
+    ? null
+    : planFor(character, {
+        summaries: { after, before: comparison.before?.spellcasting ?? null },
+        classLevel: comparison.demands.classLevel,
+        options: context.options,
+      });
+}
+
+/** Ein neuer Charakter wählt alle Zaubertricks und Zauber seiner ersten Stufe auf einmal. */
+export function firstLevelSpellPlan(
+  resolved: ResolvedBuild,
+  context: { readonly sheet: DerivedSheet; readonly edition: Edition; readonly options: readonly SpellOption[] },
+): SpellPlan | null {
+  const ruleset = rulesetFor(context.edition);
+  const [after] = spellcastingSummaries(resolved, { sheet: context.sheet, spells: [], ruleset });
+  return after === undefined
+    ? null
+    : planFor({ spells: [] }, { summaries: { after, before: null }, classLevel: 1, options: context.options });
+}
+
+interface Summaries {
+  readonly after: SpellcastingClassSummary;
+  readonly before: SpellcastingClassSummary | null;
+}
+
+function planFor(
+  character: Pick<LevelUpCharacter, 'spells'>,
+  context: { readonly summaries: Summaries; readonly classLevel: number; readonly options: readonly SpellOption[] },
+): SpellPlan | null {
+  const { summaries, classLevel } = context;
+  const { after } = summaries;
+  const mode = after.mode;
+  if (mode === null) {
     return null;
   }
-  const summaries = { after, before: comparison.before?.spellcasting ?? null };
   const own = ownSpells(character, { className: after.className, mode });
   const available = availableCounts(context.options, { summary: after, own: own.all });
   const { className, spellList, maxSpellLevel } = after;
@@ -133,19 +166,14 @@ export function spellPlanOf(
       gained: gainedMaximum('cantrips', summaries),
       available: available.cantrips,
     }),
-    spells: spellSlotsOf(mode, { own: own.spells, summaries, available, classLevel: comparison.demands.classLevel }),
+    spells: spellSlotsOf(mode, { own: own.spells, summaries, available, classLevel }),
     swappable: mode === 'known' && own.spells.length > 0,
   };
 }
 
-interface Summaries {
-  readonly after: SpellcastingClassSummary;
-  readonly before: SpellcastingClassSummary | null;
-}
-
 /** Im Zauberbuch zählt jeder Eintrag, sonst nur, was zur Höchstzahl zählt (immer Vorbereitetes nicht). */
 function ownSpells(
-  character: LevelUpCharacter,
+  character: Pick<LevelUpCharacter, 'spells'>,
   context: { readonly className: string; readonly mode: SpellPreparationMode },
 ) {
   const all = character.spells.filter((entry) => entry.className === context.className);

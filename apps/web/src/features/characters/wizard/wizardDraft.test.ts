@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   moveIncrease,
   NEW_DRAFT,
+  creationSteps,
   stepStatus,
   swapScore,
   withAbilityScoreMethod,
@@ -116,7 +117,7 @@ describe('withAbilityScoreMethod', () => {
 });
 
 describe('stepStatus', () => {
-  const visited = new Set(['edition', 'species', 'class'] as const);
+  const visited = new Set(['edition', 'species', 'class', 'spells'] as const);
 
   it.each([
     ['species', [], 'done'],
@@ -124,7 +125,21 @@ describe('stepStatus', () => {
     ['background', [], 'open'],
     ['abilities', [], 'current'],
   ] as const)('%s mit Problemen %j → %s', (step, problems, status) => {
-    expect(stepStatus(step, { current: 'abilities', visited, problems })).toBe(status);
+    expect(stepStatus(step, { current: 'abilities', visited, problems, spellsComplete: true })).toBe(status);
+  });
+
+  it('Given gesehene, aber unvollständige Zauber, When der Status bestimmt wird, Then bleibt der Schritt offen', () => {
+    const status = stepStatus('spells', { current: 'review', visited, problems: [], spellsComplete: false });
+
+    expect(status).toBe('open');
+  });
+});
+
+describe('creationSteps', () => {
+  it('Given eine Klasse ohne Zauberwahl, When die Schritte bestimmt werden, Then fehlt der Schritt Zauber', () => {
+    const steps = creationSteps(false);
+
+    expect(steps).toEqual(['edition', 'species', 'class', 'background', 'abilities', 'skills', 'review']);
   });
 });
 

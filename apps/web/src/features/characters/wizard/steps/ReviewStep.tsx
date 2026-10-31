@@ -14,6 +14,7 @@ import type { StepProps } from './stepProps';
 export function ReviewStep(
   props: StepProps & {
     readonly problems: readonly BuildProblem[];
+    readonly spellsOpen: boolean;
     readonly onGo: (step: WizardStep) => void;
     readonly onSubmit: () => void;
     readonly submitLabel: string;
@@ -24,7 +25,7 @@ export function ReviewStep(
 ) {
   const t = useTranslations();
   const nameMissing = props.draft.name.trim() === '';
-  const ready = props.problems.length === 0 && !nameMissing;
+  const ready = props.problems.length === 0 && !props.spellsOpen && !nameMissing;
   return (
     <div className="space-y-6">
       <div className="max-w-md space-y-1.5">
@@ -43,7 +44,12 @@ export function ReviewStep(
           {t('characters.wizard.ready')}
         </p>
       ) : (
-        <OpenPoints problems={props.problems} nameMissing={nameMissing} onGo={props.onGo} />
+        <OpenPoints
+          problems={props.problems}
+          spellsOpen={props.spellsOpen}
+          nameMissing={nameMissing}
+          onGo={props.onGo}
+        />
       )}
       {props.error !== null && (
         <Alert variant="destructive">
@@ -78,6 +84,7 @@ function ReviewFacts({ draft, resolved }: StepProps) {
 
 function OpenPoints(props: {
   readonly problems: readonly BuildProblem[];
+  readonly spellsOpen: boolean;
   readonly nameMissing: boolean;
   readonly onGo: (step: WizardStep) => void;
 }) {
@@ -97,6 +104,13 @@ function OpenPoints(props: {
             onAction={() => props.onGo(BUILD_PROBLEMS[problem])}
           />
         ))}
+        {props.spellsOpen && (
+          <OpenPoint
+            message={t('characters.wizard.spellsOpen')}
+            action={t('characters.wizard.goTo', { step: t('characters.wizard.steps.spells') })}
+            onAction={() => props.onGo('spells')}
+          />
+        )}
       </ul>
     </section>
   );

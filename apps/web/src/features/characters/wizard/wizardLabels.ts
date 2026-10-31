@@ -19,6 +19,8 @@ export function draftSummary(draft: WizardDraft): string {
 interface SummaryContext {
   readonly draft: WizardDraft;
   readonly resolved: ResolvedBuild;
+  /** Im Schritt „Zauber“ gewählte Zaubertricks und Zauber */
+  readonly spellCount: number;
   readonly t: Translate;
 }
 
@@ -29,6 +31,7 @@ const SUMMARIES: Readonly<Record<WizardStep, (context: SummaryContext) => string
   background: ({ draft }) => optionalName(draft.build.background) ?? '',
   abilities: ({ draft, t }) => t(`characters.methods.${draft.build.abilityScoreMethod}`),
   skills: skillCount,
+  spells: ({ spellCount, t }) => (spellCount === 0 ? '' : t('characters.wizard.spellCount', { count: spellCount })),
   review: ({ draft }) => draft.name,
 };
 

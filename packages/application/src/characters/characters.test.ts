@@ -21,6 +21,24 @@ describe('CreateCharacter', () => {
     ]);
   });
 
+  it('Given gewählte Zauber, When ein Magier angelegt wird, Then stehen sie beim Magier', async () => {
+    const characters = new CharacterTestbed();
+    const lyra = characters.user('Lyra');
+    const { characterId } = await characters.createCharacter.execute({
+      actorId: lyra,
+      name: 'Elaria',
+      edition: '2014',
+      build: HIGH_ELF_WIZARD_BUILD,
+      spells: ['srd51:magisches-geschoss'],
+    });
+
+    const { character } = await characters.getCharacter.execute({ actorId: lyra, characterId });
+
+    expect(character.spells.map(({ spell, className }) => [spell.name, className])).toEqual([
+      ['Magisches Geschoss', 'Magier'],
+    ]);
+  });
+
   it('Given einen Aufbau ohne Hintergrund und Fertigkeiten, When angelegt wird, Then nennt die Ablehnung die offenen Punkte', async () => {
     const characters = new CharacterTestbed();
     const lyra = characters.user('Lyra');

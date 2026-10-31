@@ -25,7 +25,7 @@ const SUMMARIES: Readonly<Record<LevelUpStep, (context: SummaryContext) => strin
     return open.length === 0 ? t('characters.levelUp.optionsDone') : t('characters.levelUp.open');
   },
   spells: ({ draft, input, t }) => {
-    const learned = learnedCounts(draft, input.spells);
+    const learned = learnedCounts(draft.learn, input.spells);
     const count = learned.cantrips + learned.spells;
     return count === 0 ? t('characters.levelUp.open') : t('characters.levelUp.spellsSummary', { count });
   },

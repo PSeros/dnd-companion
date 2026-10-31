@@ -813,6 +813,7 @@
         "background": "Hintergrund",
         "abilities": "Attribute",
         "skills": "Übungen",
+        "spells": "Zauber",
         "review": "Abschluss"
       },
       "titles": {
@@ -822,6 +823,7 @@
         "background": "Wähle einen Hintergrund",
         "abilities": "Attributswerte",
         "skills": "Übungen",
+        "spells": "Wähle deine Zauber",
         "review": "Abschluss"
       },
       "intro": {
@@ -831,6 +833,7 @@
         "background": "{edition, select, 2014 {Der Hintergrund gibt Fertigkeiten, Sprachen und Ausrüstung.} other {Der Hintergrund gibt Attributswerte, ein Herkunftstalent, Fertigkeiten und Werkzeug.}}",
         "abilities": "Lege die sechs Grundwerte fest; die Erhöhungen von Volk und Hintergrund kommen automatisch dazu.",
         "skills": "Fertigkeiten aus Hintergrund und Klasse – und was Merkmale sonst noch geben.",
+        "spells": "Zaubertricks und Zauber deiner ersten Stufe.",
         "review": "Prüfe deinen Charakter und gib ihm einen Namen."
       },
       "editionHint": {
@@ -875,6 +878,8 @@
       "extraSkillsHint": "Etwa aus Volksmerkmalen (Elf: Wahrnehmung) oder Talenten – die App leitet sie noch nicht selbst ab.",
       "skillCount": "{count, plural, one {# Fertigkeit} other {# Fertigkeiten}}",
       "summary": "Charakter",
+      "spellCount": "{count, plural, one {# Zauber} other {# Zauber}}",
+      "spellsOpen": "Noch nicht alle Zauber gewählt.",
       "ready": "Alles bereit.",
       "openPoints": "Noch offen",
       "goTo": "Zu „{step}“",

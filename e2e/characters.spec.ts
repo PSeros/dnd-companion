@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { aUser, registerViaPage } from './support';
+import { aUser, learnStartingSpells, registerViaPage, WIZARD_STARTING_SPELLS } from './support';
 
 async function next(page: Page, step: string) {
   await page.getByRole('button', { name: `Weiter: ${step}` }).click();
@@ -10,7 +10,7 @@ test.describe('Charaktere', () => {
     await registerViaPage(page, aUser(testInfo, 'Mira'));
   });
 
-  test('Given der Wizard, When ein Hochelf-Magier mit Standardreihe gebaut wird, Then steht er mit 7 TP in „Meine Charaktere“', async ({
+  test('Given der Wizard, When ein Hochelf-Magier mit Standardreihe und Zaubern gebaut wird, Then steht er mit 7 TP und seinen Zaubern da', async ({
     page,
   }) => {
     await page.goto('/characters');
@@ -28,6 +28,9 @@ test.describe('Charaktere', () => {
     await next(page, 'Übungen');
     await page.getByRole('checkbox', { name: 'Arkane Kunde' }).click();
     await page.getByRole('checkbox', { name: 'Geschichte' }).click();
+    await next(page, 'Zauber');
+    await learnStartingSpells(page, WIZARD_STARTING_SPELLS);
+    await expect(page.getByText('6 / 6 neu')).toBeVisible();
     await next(page, 'Abschluss');
     await page.getByLabel('Name', { exact: true }).fill('Elaria');
     await expect(page.getByText('Alles bereit')).toBeVisible();
@@ -37,6 +40,12 @@ test.describe('Charaktere', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Elaria' })).toBeVisible();
     await expect(page.getByText('Hochelf · Magier 1')).toBeVisible();
     await expect(page.getByText('7 / 7')).toBeVisible();
+    await page
+      .getByRole('navigation', { name: 'Bereiche des Bogens' })
+      .getByRole('link', { name: 'Zauber', exact: true })
+      .click();
+    await expect(page.getByRole('button', { name: /^Feuerpfeil/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Schlaf/ })).toBeVisible();
     await page.getByRole('link', { name: 'Zurück zu meinen Charakteren' }).click();
     await expect(page.getByRole('link', { name: /Elaria/ })).toBeVisible();
   });
@@ -123,5 +132,19 @@ test.describe('Charaktere', () => {
       .click();
 
     await expect(page.getByText('Domäne des Lebens')).toBeVisible();
+  });
+
+  test('Given ein Magier ohne gewählte Zauber, When der Abschluss geöffnet wird, Then führt der offene Punkt zum Schritt Zauber', async ({
+    page,
+  }) => {
+    await page.goto('/characters/new');
+    const steps = page.getByRole('navigation', { name: 'Schritte' });
+    await steps.getByRole('button', { name: /Klasse/ }).click();
+    await page.getByRole('button', { name: /^Magier/ }).click();
+    await steps.getByRole('button', { name: /Abschluss/ }).click();
+
+    await page.getByRole('button', { name: 'Zu „Zauber“' }).click();
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Wähle deine Zauber' })).toBeVisible();
   });
 });

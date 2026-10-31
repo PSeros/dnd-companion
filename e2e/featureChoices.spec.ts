@@ -1,5 +1,12 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { aUser, registerViaPage } from './support';
+import {
+  aUser,
+  learnStartingSpells,
+  registerViaPage,
+  type StartingSpells,
+  WARLOCK_STARTING_SPELLS,
+  WIZARD_STARTING_SPELLS,
+} from './support';
 
 function card(page: Page): Locator {
   return page.getByRole('complementary', { name: 'Charakterkarte' });
@@ -19,6 +26,8 @@ async function createHighElf(
     readonly className: string;
     readonly skills: readonly string[];
     readonly chooseInClassStep?: (page: Page) => Promise<void>;
+    /** Nur Zauberwirker haben den Schritt „Zauber“. */
+    readonly spells?: StartingSpells;
   },
 ): Promise<void> {
   const next = (step: string) => page.getByRole('button', { name: `Weiter: ${step}` }).click();
@@ -36,6 +45,10 @@ async function createHighElf(
   await next('Übungen');
   for (const skill of character.skills) {
     await page.getByRole('checkbox', { name: skill, exact: true }).first().click();
+  }
+  if (character.spells !== undefined) {
+    await next('Zauber');
+    await learnStartingSpells(page, character.spells);
   }
   await next('Abschluss');
   await page.getByLabel('Name', { exact: true }).fill(character.name);
@@ -103,7 +116,12 @@ test.describe('Merkmale mit Wahl und Wirkung', () => {
   test('Given einen Hexenmeister der Stufe 1, When er aufsteigt, Then wählt er Unterklasse und zwei Anrufungen', async ({
     page,
   }) => {
-    await createHighElf(page, { name: 'Vex', className: 'Hexenmeister', skills: ['Arkane Kunde', 'Geschichte'] });
+    await createHighElf(page, {
+      name: 'Vex',
+      className: 'Hexenmeister',
+      skills: ['Arkane Kunde', 'Geschichte'],
+      spells: WARLOCK_STARTING_SPELLS,
+    });
 
     await levelUpToWarlock2(page, (options) =>
       expect(options.getByRole('checkbox', { name: 'Tiersprache' })).toBeDisabled(),
@@ -116,7 +134,12 @@ test.describe('Merkmale mit Wahl und Wirkung', () => {
   test('Given einen Hexenmeister der Stufe 2 mit zwei Anrufungen, When er bearbeitet wird, Then zählen die Anrufungen 2 / 2 und das Speichern gelingt', async ({
     page,
   }) => {
-    await createHighElf(page, { name: 'Vex', className: 'Hexenmeister', skills: ['Arkane Kunde', 'Geschichte'] });
+    await createHighElf(page, {
+      name: 'Vex',
+      className: 'Hexenmeister',
+      skills: ['Arkane Kunde', 'Geschichte'],
+      spells: WARLOCK_STARTING_SPELLS,
+    });
     await levelUpToWarlock2(page);
 
     await card(page).getByRole('link', { name: 'Bearbeiten' }).click();
@@ -133,7 +156,12 @@ test.describe('Merkmale mit Wahl und Wirkung', () => {
   test('Given eine eigene Anpassung RK +1, When sie hinzugefügt und wieder entfernt wird, Then folgt die RK', async ({
     page,
   }) => {
-    await createHighElf(page, { name: 'Lys', className: 'Magier', skills: ['Arkane Kunde', 'Geschichte'] });
+    await createHighElf(page, {
+      name: 'Lys',
+      className: 'Magier',
+      skills: ['Arkane Kunde', 'Geschichte'],
+      spells: WIZARD_STARTING_SPELLS,
+    });
     await openTab(page, 'Merkmale');
 
     await page.getByLabel('Quelle').fill('Segen der Spielleitung');

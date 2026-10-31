@@ -30,6 +30,7 @@ export default async function EditCharacterPage({ params }: Props) {
       </Link>
       <CharacterWizard
         options={{ [character.edition]: forWizard(build) }}
+        spells={{}}
         editing={{ characterId: character.id, draft }}
       />
     </div>
