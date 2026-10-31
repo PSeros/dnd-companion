@@ -9,6 +9,8 @@ import {
   type CreatureType,
   EDITIONS,
   type MonsterFilter,
+  MOVEMENT_FILTERS,
+  type MovementFilter,
 } from '@dnd/domain';
 import { RotateCcw } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -17,6 +19,7 @@ import { monsterFilterFromParams, monsterFilterToParams } from '../monsterFilter
 import { toggle, useUrlFilter } from '../useUrlFilter';
 import { FilterRow, SearchField } from './CatalogFilters';
 import { FilterChip } from './FilterChip';
+import { MOVEMENT_FILTER_ICONS } from './movementIcons';
 
 const CODEC = { fromParams: monsterFilterFromParams, toParams: monsterFilterToParams };
 const SELECT = 'h-8 rounded-md border bg-background px-2 text-sm text-foreground';
@@ -77,6 +80,21 @@ export function MonsterFilterBar() {
             {t(`sizes.${size}`)}
           </FilterChip>
         ))}
+      </FilterRow>
+      <FilterRow label={t('monsters.filters.movement')}>
+        {MOVEMENT_FILTERS.map((movement) => {
+          const Icon = MOVEMENT_FILTER_ICONS[movement];
+          return (
+            <FilterChip
+              key={movement}
+              pressed={filter.movements?.includes(movement) ?? false}
+              onToggle={() => update({ ...filter, movements: toggle<MovementFilter>(filter.movements, movement) })}
+            >
+              <Icon aria-hidden />
+              {t(`monsters.movement.${movement}`)}
+            </FilterChip>
+          );
+        })}
         <Button variant="ghost" size="sm" className="ml-auto text-muted-foreground" onClick={() => update({})}>
           <RotateCcw aria-hidden />
           {t('monsters.reset')}

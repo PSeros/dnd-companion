@@ -5,6 +5,8 @@ import {
   type CreatureSize,
   type CreatureType,
   type MonsterFilter,
+  MOVEMENT_FILTERS,
+  type MovementFilter,
   parseChallengeRating,
 } from '@dnd/domain';
 import { allParams, appendScope, firstParam, isOneOf, scopeFromParams, type SearchParamValues } from './urlParams';
@@ -13,6 +15,7 @@ const PARAM = {
   query: 'q',
   types: 'typ',
   sizes: 'groesse',
+  movements: 'bewegung',
   minChallenge: 'hg-ab',
   maxChallenge: 'hg-bis',
 } as const;
@@ -22,6 +25,7 @@ export function monsterFilterFromParams(params: SearchParamValues): MonsterFilte
   const query = firstParam(params[PARAM.query])?.trim();
   const types = allParams(params[PARAM.types]).filter(isOneOf<CreatureType>(CREATURE_TYPES));
   const sizes = allParams(params[PARAM.sizes]).filter(isOneOf<CreatureSize>(CREATURE_SIZES));
+  const movements = allParams(params[PARAM.movements]).filter(isOneOf<MovementFilter>(MOVEMENT_FILTERS));
   const minChallenge = parseChallengeRating(firstParam(params[PARAM.minChallenge]) ?? '');
   const maxChallenge = parseChallengeRating(firstParam(params[PARAM.maxChallenge]) ?? '');
   return {
@@ -29,6 +33,7 @@ export function monsterFilterFromParams(params: SearchParamValues): MonsterFilte
     ...scopeFromParams(params),
     ...(types.length > 0 ? { types } : {}),
     ...(sizes.length > 0 ? { sizes } : {}),
+    ...(movements.length > 0 ? { movements } : {}),
     ...(minChallenge === null ? {} : { minChallenge }),
     ...(maxChallenge === null ? {} : { maxChallenge }),
   };
@@ -42,6 +47,7 @@ export function monsterFilterToParams(filter: MonsterFilter): URLSearchParams {
   appendScope(params, filter);
   filter.types?.forEach((type) => params.append(PARAM.types, type));
   filter.sizes?.forEach((size) => params.append(PARAM.sizes, size));
+  filter.movements?.forEach((movement) => params.append(PARAM.movements, movement));
   if (filter.minChallenge !== undefined) params.set(PARAM.minChallenge, challengeRatingText(filter.minChallenge));
   if (filter.maxChallenge !== undefined) params.set(PARAM.maxChallenge, challengeRatingText(filter.maxChallenge));
   return params;

@@ -8,6 +8,7 @@ describe('monsterFilterParams', () => {
       edition: '2014',
       types: ['beast', 'monstrosity'],
       sizes: ['medium'],
+      movements: ['walkOnly', 'hover'],
       minChallenge: 0.25,
       maxChallenge: 2,
     } as const;
@@ -20,7 +21,9 @@ describe('monsterFilterParams', () => {
   });
 
   it('Given unbekannte Werte, When sie gelesen werden, Then fallen sie weg', () => {
-    expect(monsterFilterFromParams({ typ: ['beast', 'raumschiff'], 'hg-ab': 'viel' })).toEqual({ types: ['beast'] });
+    expect(
+      monsterFilterFromParams({ typ: ['beast', 'raumschiff'], bewegung: ['swim', 'teleport'], 'hg-ab': 'viel' }),
+    ).toEqual({ types: ['beast'], movements: ['swim'] });
   });
 });
 

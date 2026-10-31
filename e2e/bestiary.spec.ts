@@ -31,6 +31,32 @@ test.describe('Bestiarium', () => {
     await expect(page.getByRole('link', { name: 'Schreckenswolf' })).toHaveCount(0);
   });
 
+  test('Given das Bestiarium, When Tiere nach 2014er Regeln auf Graben gefiltert werden, Then bleiben Dachs und Riesendachs', async ({
+    page,
+  }) => {
+    await page.goto('/compendium/monsters?regeln=2014&typ=beast');
+
+    await page.getByRole('button', { name: 'Graben' }).click();
+
+    await expect(page).toHaveURL(/bewegung=burrow/);
+    await expect(page.getByRole('status')).toHaveText('2 Monster');
+    await expect(page.getByRole('link', { name: 'Dachs', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Riesendachs' })).toBeVisible();
+  });
+
+  test('Given Wolf und Riesenwolfsspinne, When nur normale Bewegung gefragt ist, Then bleibt der Wolf', async ({
+    page,
+  }) => {
+    await page.goto('/compendium/monsters?q=wolf&regeln=2014&typ=beast&hg-bis=1%2F4');
+
+    await page.getByRole('button', { name: 'Nur normal' }).click();
+
+    await expect(page).toHaveURL(/bewegung=walkOnly/);
+    await expect(page.getByRole('status')).toHaveText('1 Monster');
+    await expect(page.getByRole('link', { name: 'Wolf', exact: true })).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Riesenwolfsspinne' })).toHaveCount(0);
+  });
+
   test('Given der Wolf, When sein Wertekasten geöffnet wird, Then zeigt die Karte RK und TP und der Biss seinen Schaden', async ({
     page,
   }) => {

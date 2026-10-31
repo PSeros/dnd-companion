@@ -79,6 +79,40 @@ describe('filterMonsters', () => {
     expect(result.map((monster) => monster.name)).toEqual(['Adeliger']);
   });
 
+  it('Given Tiere zu Land und zu Wasser, When Schwimmen gefragt ist, Then bleibt nur der Schwimmer', () => {
+    const crocodile = aMonster({ name: 'Krokodil', speeds: { walk: 6, swim: 9 } });
+
+    const result = filterMonsters([wolf, crocodile], { movements: ['swim'] });
+
+    expect(result.map((monster) => monster.name)).toEqual(['Krokodil']);
+  });
+
+  it('Given einen Läufer und einen Schwimmer, When nur normale Bewegung gefragt ist, Then bleibt der Läufer', () => {
+    const crocodile = aMonster({ name: 'Krokodil', speeds: { walk: 6, swim: 9 } });
+
+    const result = filterMonsters([wolf, crocodile], { movements: ['walkOnly'] });
+
+    expect(result.map((monster) => monster.name)).toEqual(['Wolf']);
+  });
+
+  it('Given zwei Flieger, When Schweben gefragt ist, Then bleibt nur der schwebende', () => {
+    const ghost = aMonster({ name: 'Geist', type: 'undead', speeds: { walk: 0, fly: 12 }, hover: true });
+    const eagle = aMonster({ name: 'Adler', speeds: { walk: 3, fly: 18 } });
+
+    const result = filterMonsters([ghost, eagle], { movements: ['hover'] });
+
+    expect(result.map((monster) => monster.name)).toEqual(['Geist']);
+  });
+
+  it('Given verschiedene Bewegungsarten, When Graben oder Klettern gefragt ist, Then bleiben Gräber und Kletterer', () => {
+    const badger = aMonster({ name: 'Dachs', speeds: { walk: 6, burrow: 1.5 } });
+    const spider = aMonster({ name: 'Spinne', speeds: { walk: 6, climb: 6 } });
+
+    const result = filterMonsters([wolf, badger, spider], { movements: ['burrow', 'climb'] });
+
+    expect(result.map((monster) => monster.name)).toEqual(['Dachs', 'Spinne']);
+  });
+
   it('Given eine Suche, When sie einen Namensanfang trifft, Then steht dieser Treffer vorn', () => {
     const result = filterMonsters([aMonster({ name: 'Riesenwolf' }), wolf], { query: 'wolf' });
 

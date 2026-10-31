@@ -678,6 +678,7 @@
       "edition": "Regelversion",
       "types": "Typ",
       "sizes": "Größe",
+      "movement": "Bewegung",
       "challenge": "HG"
     },
     "challengeFrom": "ab",
@@ -702,10 +703,12 @@
     },
     "movement": {
       "walk": "Bewegungsrate",
+      "walkOnly": "Nur normal",
       "burrow": "Graben",
       "climb": "Klettern",
       "fly": "Fliegen",
-      "swim": "Schwimmen"
+      "swim": "Schwimmen",
+      "hover": "Schweben"
     },
     "hover": "schwebt",
     "columns": {
