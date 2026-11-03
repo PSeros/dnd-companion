@@ -4,7 +4,7 @@ import { type Species, speciesTraitsOf, subspeciesOf } from './species';
 
 function aSpecies(changes: Partial<Species> & Pick<Species, 'name'>): Species {
   return {
-    id: `srd51:${changes.name}`,
+    id: `2014:${changes.name}`,
     slug: changes.name,
     source: 'srd51',
     edition: '2014',
@@ -19,7 +19,7 @@ function aSpecies(changes: Partial<Species> & Pick<Species, 'name'>): Species {
 
 function aTrait(changes: Partial<Feature>): Feature {
   return {
-    id: 'srd51:x',
+    id: '2014:x',
     slug: 'x',
     source: 'srd51',
     edition: '2014',

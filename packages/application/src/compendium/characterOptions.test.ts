@@ -10,19 +10,19 @@ function aCompendium() {
     classes: [
       aClass({ name: 'Magier', key: 'wizard' }),
       aClass({ name: 'Barbar', key: 'barbarian' }),
-      aClass({ name: 'Barbar', key: 'barbarian', id: 'srd521:barbar', source: 'srd521', edition: '2024' }),
+      aClass({ name: 'Barbar', key: 'barbarian', id: '2024:barbar', source: 'srd521', edition: '2024' }),
     ],
     species: [
       aSpecies({ name: 'Elf' }),
       aSpecies({ name: 'Hochelf', parent: 'Elf', sizes: [], speed: null }),
-      aSpecies({ name: 'Waldelf', parent: 'Elf', source: 'pack:vault', id: 'pack:vault:waldelf' }),
-      aSpecies({ name: 'Elf', id: 'srd521:elf', source: 'srd521', edition: '2024' }),
+      aSpecies({ name: 'Waldelf', parent: 'Elf', source: 'pack:vault', id: '2014:waldelf' }),
+      aSpecies({ name: 'Elf', id: '2024:elf', source: 'srd521', edition: '2024' }),
     ],
     backgrounds: [
       aBackground({ name: 'Tempeldiener' }),
       aBackground({
         name: 'Akolyth',
-        id: 'srd521:akolyth',
+        id: '2024:akolyth',
         source: 'srd521',
         edition: '2024',
         feat: 'Eingeweihter der Magie (Kleriker)',
@@ -32,7 +32,7 @@ function aCompendium() {
       aFeature({ name: 'Rücksichtsloser Angriff', level: 2 }),
       aFeature({ name: 'Kampfrausch', level: 1 }),
       aFeature({ name: 'Raserei', kind: 'subclassFeature', origin: 'Pfad des Berserkers', level: 3 }),
-      aFeature({ name: 'Kampfrausch', id: 'srd521:barbar-kampfrausch', source: 'srd521', edition: '2024' }),
+      aFeature({ name: 'Kampfrausch', id: '2024:barbar-kampfrausch', source: 'srd521', edition: '2024' }),
       aFeature({ name: 'Trance', kind: 'speciesTrait', origin: 'Elf', characterClass: null, species: 'Elf' }),
       aFeature({ name: 'Zaubertrick', kind: 'speciesTrait', origin: 'Hochelf', characterClass: null, species: 'Elf' }),
       aFeature({
@@ -60,7 +60,7 @@ describe('ListClasses', () => {
 
     const result = await compendium.listClasses.execute({ edition: '2014' });
 
-    expect(result.map((entry) => entry.id)).toEqual(['srd51:barbar', 'srd51:magier']);
+    expect(result.map((entry) => entry.id)).toEqual(['2014:barbar', '2014:magier']);
   });
 });
 

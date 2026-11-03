@@ -5,7 +5,7 @@ import type { ContentSource } from './contentSource';
 import type { Feature } from './feature';
 
 export interface Background {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

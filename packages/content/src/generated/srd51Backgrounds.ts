@@ -3,7 +3,7 @@ import type { Background } from '@dnd/domain';
 
 export const SRD51_BACKGROUNDS: readonly Background[] = [
   {
-    "id": "srd51:tempeldiener",
+    "id": "2014:tempeldiener",
     "slug": "tempeldiener",
     "source": "srd51",
     "edition": "2014",

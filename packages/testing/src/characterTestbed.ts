@@ -124,7 +124,7 @@ export const CHARACTER_SPELLS = [
   aSpell({
     name: 'Magisches Geschoss',
     slug: 'magisches-geschoss',
-    id: 'srd521:magisches-geschoss',
+    id: '2024:magisches-geschoss',
     source: 'srd521',
     edition: '2024',
   }),

@@ -76,7 +76,7 @@ function physicalFields(slug: string, base: Item | null): Pick<Item, 'weight' | 
 
 function identity(name: string, context: MagicItemContext) {
   const slug = slugify(name);
-  return { id: contentId(context.source, slug), slug, source: context.source, edition: context.edition, name };
+  return { id: contentId(context.edition, slug), slug, source: context.source, edition: context.edition, name };
 }
 
 function withinList(lines: readonly string[]): readonly string[] {

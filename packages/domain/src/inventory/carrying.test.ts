@@ -7,7 +7,7 @@ import { entryResolver, type Inventory, type InventoryEntry } from './inventory'
 
 function anItem(slug: string, changes: Partial<Item> = {}): Item {
   return {
-    id: `srd51:${slug}`,
+    id: `2014:${slug}`,
     slug,
     source: 'srd51',
     edition: '2014',
@@ -43,7 +43,7 @@ const resolve = entryResolver((id) => ITEMS.find((item) => item.id === id) ?? nu
 function anEntry(id: string, slug: string, changes: Partial<InventoryEntry> = {}): InventoryEntry {
   return {
     id: asInventoryEntryId(id),
-    item: { source: 'compendium', reference: { id: `srd51:${slug}`, name: slug } },
+    item: { source: 'compendium', reference: { id: `2014:${slug}`, name: slug } },
     baseItem: null,
     quantity: 1,
     containerId: null,

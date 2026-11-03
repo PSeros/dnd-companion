@@ -31,7 +31,7 @@ function parseClass(
   const table = parseClassTable(lines);
   const ability = firstAbilityIn(runInFields(lines).get('Attribut zum Zauberwirken') ?? '');
   return {
-    id: contentId(SOURCE, slugify(spec.name)),
+    id: contentId('2024', slugify(spec.name)),
     slug: slugify(spec.name),
     source: SOURCE,
     edition: '2024',

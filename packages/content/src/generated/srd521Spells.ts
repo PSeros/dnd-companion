@@ -3,7 +3,7 @@ import type { Spell } from '@dnd/domain';
 
 export const SRD521_SPELLS: readonly Spell[] = [
   {
-    "id": "srd521:ablenkung",
+    "id": "2024:ablenkung",
     "slug": "ablenkung",
     "source": "srd521",
     "edition": "2024",
@@ -29,7 +29,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:alarm",
+    "id": "2024:alarm",
     "slug": "alarm",
     "source": "srd521",
     "edition": "2024",
@@ -54,7 +54,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:ansteckung",
+    "id": "2024:ansteckung",
     "slug": "ansteckung",
     "source": "srd521",
     "edition": "2024",
@@ -79,7 +79,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:antimagisches-feld",
+    "id": "2024:antimagisches-feld",
     "slug": "antimagisches-feld",
     "source": "srd521",
     "edition": "2024",
@@ -104,7 +104,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:antipathie-sympathie",
+    "id": "2024:antipathie-sympathie",
     "slug": "antipathie-sympathie",
     "source": "srd521",
     "edition": "2024",
@@ -130,7 +130,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:arkanes-auge",
+    "id": "2024:arkanes-auge",
     "slug": "arkanes-auge",
     "source": "srd521",
     "edition": "2024",
@@ -154,7 +154,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:arkane-hand",
+    "id": "2024:arkane-hand",
     "slug": "arkane-hand",
     "source": "srd521",
     "edition": "2024",
@@ -179,7 +179,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:arkanes-schloss",
+    "id": "2024:arkanes-schloss",
     "slug": "arkanes-schloss",
     "source": "srd521",
     "edition": "2024",
@@ -203,7 +203,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:arkanes-schwert",
+    "id": "2024:arkanes-schwert",
     "slug": "arkanes-schwert",
     "source": "srd521",
     "edition": "2024",
@@ -228,7 +228,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:arkane-spiegelung",
+    "id": "2024:arkane-spiegelung",
     "slug": "arkane-spiegelung",
     "source": "srd521",
     "edition": "2024",
@@ -254,7 +254,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:astrale-projektion",
+    "id": "2024:astrale-projektion",
     "slug": "astrale-projektion",
     "source": "srd521",
     "edition": "2024",
@@ -280,7 +280,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:aetherische-gestalten",
+    "id": "2024:aetherische-gestalten",
     "slug": "aetherische-gestalten",
     "source": "srd521",
     "edition": "2024",
@@ -308,7 +308,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:attribut-verbessern",
+    "id": "2024:attribut-verbessern",
     "slug": "attribut-verbessern",
     "source": "srd521",
     "edition": "2024",
@@ -337,7 +337,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:aetzkugel",
+    "id": "2024:aetzkugel",
     "slug": "aetzkugel",
     "source": "srd521",
     "edition": "2024",
@@ -362,7 +362,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:auferstehung",
+    "id": "2024:auferstehung",
     "slug": "auferstehung",
     "source": "srd521",
     "edition": "2024",
@@ -387,7 +387,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:aufloesung",
+    "id": "2024:aufloesung",
     "slug": "aufloesung",
     "source": "srd521",
     "edition": "2024",
@@ -412,7 +412,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:aura-des-lebens",
+    "id": "2024:aura-des-lebens",
     "slug": "aura-des-lebens",
     "source": "srd521",
     "edition": "2024",
@@ -437,7 +437,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:ausbessern",
+    "id": "2024:ausbessern",
     "slug": "ausbessern",
     "source": "srd521",
     "edition": "2024",
@@ -465,7 +465,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:aeusserlichkeiten",
+    "id": "2024:aeusserlichkeiten",
     "slug": "aeusserlichkeiten",
     "source": "srd521",
     "edition": "2024",
@@ -491,7 +491,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:ausspaehung",
+    "id": "2024:ausspaehung",
     "slug": "ausspaehung",
     "source": "srd521",
     "edition": "2024",
@@ -519,7 +519,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:baumwandeln",
+    "id": "2024:baumwandeln",
     "slug": "baumwandeln",
     "source": "srd521",
     "edition": "2024",
@@ -544,7 +544,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:befehl",
+    "id": "2024:befehl",
     "slug": "befehl",
     "source": "srd521",
     "edition": "2024",
@@ -570,7 +570,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:beistand",
+    "id": "2024:beistand",
     "slug": "beistand",
     "source": "srd521",
     "edition": "2024",
@@ -598,7 +598,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:bewegungsfreiheit",
+    "id": "2024:bewegungsfreiheit",
     "slug": "bewegungsfreiheit",
     "source": "srd521",
     "edition": "2024",
@@ -625,7 +625,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:bindung-der-ebenen",
+    "id": "2024:bindung-der-ebenen",
     "slug": "bindung-der-ebenen",
     "source": "srd521",
     "edition": "2024",
@@ -653,7 +653,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:blindheit-taubheit",
+    "id": "2024:blindheit-taubheit",
     "slug": "blindheit-taubheit",
     "source": "srd521",
     "edition": "2024",
@@ -680,7 +680,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:blitz",
+    "id": "2024:blitz",
     "slug": "blitz",
     "source": "srd521",
     "edition": "2024",
@@ -705,7 +705,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:blitze-herbeirufen",
+    "id": "2024:blitze-herbeirufen",
     "slug": "blitze-herbeirufen",
     "source": "srd521",
     "edition": "2024",
@@ -729,7 +729,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:boeser-blick",
+    "id": "2024:boeser-blick",
     "slug": "boeser-blick",
     "source": "srd521",
     "edition": "2024",
@@ -756,7 +756,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:botschaft",
+    "id": "2024:botschaft",
     "slug": "botschaft",
     "source": "srd521",
     "edition": "2024",
@@ -783,7 +783,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:brennende-haende",
+    "id": "2024:brennende-haende",
     "slug": "brennende-haende",
     "source": "srd521",
     "edition": "2024",
@@ -808,7 +808,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:celestisches-wesen-beschwoeren",
+    "id": "2024:celestisches-wesen-beschwoeren",
     "slug": "celestisches-wesen-beschwoeren",
     "source": "srd521",
     "edition": "2024",
@@ -832,7 +832,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:chromatische-kugel",
+    "id": "2024:chromatische-kugel",
     "slug": "chromatische-kugel",
     "source": "srd521",
     "edition": "2024",
@@ -857,7 +857,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dauerhafte-flamme",
+    "id": "2024:dauerhafte-flamme",
     "slug": "dauerhafte-flamme",
     "source": "srd521",
     "edition": "2024",
@@ -883,7 +883,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dimensionstuer",
+    "id": "2024:dimensionstuer",
     "slug": "dimensionstuer",
     "source": "srd521",
     "edition": "2024",
@@ -910,7 +910,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dissonantes-fluestern",
+    "id": "2024:dissonantes-fluestern",
     "slug": "dissonantes-fluestern",
     "source": "srd521",
     "edition": "2024",
@@ -934,7 +934,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:donnerwoge",
+    "id": "2024:donnerwoge",
     "slug": "donnerwoge",
     "source": "srd521",
     "edition": "2024",
@@ -961,7 +961,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dornenwand",
+    "id": "2024:dornenwand",
     "slug": "dornenwand",
     "source": "srd521",
     "edition": "2024",
@@ -985,7 +985,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dornenwuchs",
+    "id": "2024:dornenwuchs",
     "slug": "dornenwuchs",
     "source": "srd521",
     "edition": "2024",
@@ -1010,7 +1010,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:drachen-herbeirufen",
+    "id": "2024:drachen-herbeirufen",
     "slug": "drachen-herbeirufen",
     "source": "srd521",
     "edition": "2024",
@@ -1034,7 +1034,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:drachenodem",
+    "id": "2024:drachenodem",
     "slug": "drachenodem",
     "source": "srd521",
     "edition": "2024",
@@ -1059,7 +1059,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:druidenkunst",
+    "id": "2024:druidenkunst",
     "slug": "druidenkunst",
     "source": "srd521",
     "edition": "2024",
@@ -1083,7 +1083,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dunkelheit",
+    "id": "2024:dunkelheit",
     "slug": "dunkelheit",
     "source": "srd521",
     "edition": "2024",
@@ -1109,7 +1109,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:dunkelsicht",
+    "id": "2024:dunkelsicht",
     "slug": "dunkelsicht",
     "source": "srd521",
     "edition": "2024",
@@ -1136,7 +1136,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:duerre",
+    "id": "2024:duerre",
     "slug": "duerre",
     "source": "srd521",
     "edition": "2024",
@@ -1163,7 +1163,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:ebenenwechsel",
+    "id": "2024:ebenenwechsel",
     "slug": "ebenenwechsel",
     "source": "srd521",
     "edition": "2024",
@@ -1191,7 +1191,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:einfache-illusion",
+    "id": "2024:einfache-illusion",
     "slug": "einfache-illusion",
     "source": "srd521",
     "edition": "2024",
@@ -1218,7 +1218,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:einflusterung",
+    "id": "2024:einflusterung",
     "slug": "einflusterung",
     "source": "srd521",
     "edition": "2024",
@@ -1245,7 +1245,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:einkerkerung",
+    "id": "2024:einkerkerung",
     "slug": "einkerkerung",
     "source": "srd521",
     "edition": "2024",
@@ -1270,7 +1270,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:einswerden-mit-der-natur",
+    "id": "2024:einswerden-mit-der-natur",
     "slug": "einswerden-mit-der-natur",
     "source": "srd521",
     "edition": "2024",
@@ -1295,7 +1295,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:eismesser",
+    "id": "2024:eismesser",
     "slug": "eismesser",
     "source": "srd521",
     "edition": "2024",
@@ -1321,7 +1321,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:eissturm",
+    "id": "2024:eissturm",
     "slug": "eissturm",
     "source": "srd521",
     "edition": "2024",
@@ -1347,7 +1347,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:eiswand",
+    "id": "2024:eiswand",
     "slug": "eiswand",
     "source": "srd521",
     "edition": "2024",
@@ -1371,7 +1371,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:elementalismus",
+    "id": "2024:elementalismus",
     "slug": "elementalismus",
     "source": "srd521",
     "edition": "2024",
@@ -1397,7 +1397,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:elementar-beschwoeren",
+    "id": "2024:elementar-beschwoeren",
     "slug": "elementar-beschwoeren",
     "source": "srd521",
     "edition": "2024",
@@ -1422,7 +1422,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:energiekaefig",
+    "id": "2024:energiekaefig",
     "slug": "energiekaefig",
     "source": "srd521",
     "edition": "2024",
@@ -1448,7 +1448,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:energiewand",
+    "id": "2024:energiewand",
     "slug": "energiewand",
     "source": "srd521",
     "edition": "2024",
@@ -1472,7 +1472,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:erdbeben",
+    "id": "2024:erdbeben",
     "slug": "erdbeben",
     "source": "srd521",
     "edition": "2024",
@@ -1498,7 +1498,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:erde-bewegen",
+    "id": "2024:erde-bewegen",
     "slug": "erde-bewegen",
     "source": "srd521",
     "edition": "2024",
@@ -1524,7 +1524,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:erinnerung-veraendern",
+    "id": "2024:erinnerung-veraendern",
     "slug": "erinnerung-veraendern",
     "source": "srd521",
     "edition": "2024",
@@ -1549,7 +1549,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:erschaffung",
+    "id": "2024:erschaffung",
     "slug": "erschaffung",
     "source": "srd521",
     "edition": "2024",
@@ -1574,7 +1574,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:erwecken",
+    "id": "2024:erwecken",
     "slug": "erwecken",
     "source": "srd521",
     "edition": "2024",
@@ -1599,7 +1599,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:explosion-der-zauberei",
+    "id": "2024:explosion-der-zauberei",
     "slug": "explosion-der-zauberei",
     "source": "srd521",
     "edition": "2024",
@@ -1623,7 +1623,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fallen-finden",
+    "id": "2024:fallen-finden",
     "slug": "fallen-finden",
     "source": "srd521",
     "edition": "2024",
@@ -1649,7 +1649,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:falsches-leben",
+    "id": "2024:falsches-leben",
     "slug": "falsches-leben",
     "source": "srd521",
     "edition": "2024",
@@ -1674,7 +1674,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:federfall",
+    "id": "2024:federfall",
     "slug": "federfall",
     "source": "srd521",
     "edition": "2024",
@@ -1700,7 +1700,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feenfeuer",
+    "id": "2024:feenfeuer",
     "slug": "feenfeuer",
     "source": "srd521",
     "edition": "2024",
@@ -1725,7 +1725,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feenwesen-beschwoeren",
+    "id": "2024:feenwesen-beschwoeren",
     "slug": "feenwesen-beschwoeren",
     "source": "srd521",
     "edition": "2024",
@@ -1749,7 +1749,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fesseln",
+    "id": "2024:fesseln",
     "slug": "fesseln",
     "source": "srd521",
     "edition": "2024",
@@ -1774,7 +1774,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fesselnder-schlag",
+    "id": "2024:fesselnder-schlag",
     "slug": "fesselnder-schlag",
     "source": "srd521",
     "edition": "2024",
@@ -1798,7 +1798,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feuerball",
+    "id": "2024:feuerball",
     "slug": "feuerball",
     "source": "srd521",
     "edition": "2024",
@@ -1823,7 +1823,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feuerpfeil",
+    "id": "2024:feuerpfeil",
     "slug": "feuerpfeil",
     "source": "srd521",
     "edition": "2024",
@@ -1848,7 +1848,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feuerschild",
+    "id": "2024:feuerschild",
     "slug": "feuerschild",
     "source": "srd521",
     "edition": "2024",
@@ -1874,7 +1874,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feuersturm",
+    "id": "2024:feuersturm",
     "slug": "feuersturm",
     "source": "srd521",
     "edition": "2024",
@@ -1900,7 +1900,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:feuerwand",
+    "id": "2024:feuerwand",
     "slug": "feuerwand",
     "source": "srd521",
     "edition": "2024",
@@ -1926,7 +1926,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:finger-des-todes",
+    "id": "2024:finger-des-todes",
     "slug": "finger-des-todes",
     "source": "srd521",
     "edition": "2024",
@@ -1952,7 +1952,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flammen-erzeugen",
+    "id": "2024:flammen-erzeugen",
     "slug": "flammen-erzeugen",
     "source": "srd521",
     "edition": "2024",
@@ -1976,7 +1976,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flammende-wolke",
+    "id": "2024:flammende-wolke",
     "slug": "flammende-wolke",
     "source": "srd521",
     "edition": "2024",
@@ -2002,7 +2002,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flammenklinge",
+    "id": "2024:flammenklinge",
     "slug": "flammenklinge",
     "source": "srd521",
     "edition": "2024",
@@ -2027,7 +2027,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flammenkugel",
+    "id": "2024:flammenkugel",
     "slug": "flammenkugel",
     "source": "srd521",
     "edition": "2024",
@@ -2053,7 +2053,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flammenschlag",
+    "id": "2024:flammenschlag",
     "slug": "flammenschlag",
     "source": "srd521",
     "edition": "2024",
@@ -2077,7 +2077,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fleisch-zu-stein",
+    "id": "2024:fleisch-zu-stein",
     "slug": "fleisch-zu-stein",
     "source": "srd521",
     "edition": "2024",
@@ -2103,7 +2103,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flimmern",
+    "id": "2024:flimmern",
     "slug": "flimmern",
     "source": "srd521",
     "edition": "2024",
@@ -2128,7 +2128,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fluch",
+    "id": "2024:fluch",
     "slug": "fluch",
     "source": "srd521",
     "edition": "2024",
@@ -2154,7 +2154,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fluch-brechen",
+    "id": "2024:fluch-brechen",
     "slug": "fluch-brechen",
     "source": "srd521",
     "edition": "2024",
@@ -2181,7 +2181,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:flug",
+    "id": "2024:flug",
     "slug": "flug",
     "source": "srd521",
     "edition": "2024",
@@ -2207,7 +2207,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:frostsphaere",
+    "id": "2024:frostsphaere",
     "slug": "frostsphaere",
     "source": "srd521",
     "edition": "2024",
@@ -2232,7 +2232,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:furcht",
+    "id": "2024:furcht",
     "slug": "furcht",
     "source": "srd521",
     "edition": "2024",
@@ -2259,7 +2259,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:fuerchterlicher-lachanfall",
+    "id": "2024:fuerchterlicher-lachanfall",
     "slug": "fuerchterlicher-lachanfall",
     "source": "srd521",
     "edition": "2024",
@@ -2285,7 +2285,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gasfoermige-gestalt",
+    "id": "2024:gasfoermige-gestalt",
     "slug": "gasfoermige-gestalt",
     "source": "srd521",
     "edition": "2024",
@@ -2311,7 +2311,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:geas",
+    "id": "2024:geas",
     "slug": "geas",
     "source": "srd521",
     "edition": "2024",
@@ -2339,7 +2339,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gebet-der-heilung",
+    "id": "2024:gebet-der-heilung",
     "slug": "gebet-der-heilung",
     "source": "srd521",
     "edition": "2024",
@@ -2364,7 +2364,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gedanken-wahrnehmen",
+    "id": "2024:gedanken-wahrnehmen",
     "slug": "gedanken-wahrnehmen",
     "source": "srd521",
     "edition": "2024",
@@ -2390,7 +2390,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gedankendorn",
+    "id": "2024:gedankendorn",
     "slug": "gedankendorn",
     "source": "srd521",
     "edition": "2024",
@@ -2416,7 +2416,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gedankenleere",
+    "id": "2024:gedankenleere",
     "slug": "gedankenleere",
     "source": "srd521",
     "edition": "2024",
@@ -2441,7 +2441,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gefuehle-besaenftigen",
+    "id": "2024:gefuehle-besaenftigen",
     "slug": "gefuehle-besaenftigen",
     "source": "srd521",
     "edition": "2024",
@@ -2466,7 +2466,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gegenstand-aufspueren",
+    "id": "2024:gegenstand-aufspueren",
     "slug": "gegenstand-aufspueren",
     "source": "srd521",
     "edition": "2024",
@@ -2495,7 +2495,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gegenstaende-beleben",
+    "id": "2024:gegenstaende-beleben",
     "slug": "gegenstaende-beleben",
     "source": "srd521",
     "edition": "2024",
@@ -2521,7 +2521,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gegenzauber",
+    "id": "2024:gegenzauber",
     "slug": "gegenzauber",
     "source": "srd521",
     "edition": "2024",
@@ -2547,7 +2547,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gehaessiger-spott",
+    "id": "2024:gehaessiger-spott",
     "slug": "gehaessiger-spott",
     "source": "srd521",
     "edition": "2024",
@@ -2571,7 +2571,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:geheime-truhe",
+    "id": "2024:geheime-truhe",
     "slug": "geheime-truhe",
     "source": "srd521",
     "edition": "2024",
@@ -2595,7 +2595,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:geisterross",
+    "id": "2024:geisterross",
     "slug": "geisterross",
     "source": "srd521",
     "edition": "2024",
@@ -2619,7 +2619,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gestalt-veraendern",
+    "id": "2024:gestalt-veraendern",
     "slug": "gestalt-veraendern",
     "source": "srd521",
     "edition": "2024",
@@ -2644,7 +2644,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gestaltwandel",
+    "id": "2024:gestaltwandel",
     "slug": "gestaltwandel",
     "source": "srd521",
     "edition": "2024",
@@ -2669,7 +2669,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gift-und-krankheit-entdecken",
+    "id": "2024:gift-und-krankheit-entdecken",
     "slug": "gift-und-krankheit-entdecken",
     "source": "srd521",
     "edition": "2024",
@@ -2696,7 +2696,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gift-verspruehen",
+    "id": "2024:gift-verspruehen",
     "slug": "gift-verspruehen",
     "source": "srd521",
     "edition": "2024",
@@ -2723,7 +2723,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:glyphe-des-schutzes",
+    "id": "2024:glyphe-des-schutzes",
     "slug": "glyphe-des-schutzes",
     "source": "srd521",
     "edition": "2024",
@@ -2749,7 +2749,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:goettliche-fuehrung",
+    "id": "2024:goettliche-fuehrung",
     "slug": "goettliche-fuehrung",
     "source": "srd521",
     "edition": "2024",
@@ -2774,7 +2774,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:goettliche-gunst",
+    "id": "2024:goettliche-gunst",
     "slug": "goettliche-gunst",
     "source": "srd521",
     "edition": "2024",
@@ -2798,7 +2798,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:goettliches-niederstrecken",
+    "id": "2024:goettliches-niederstrecken",
     "slug": "goettliches-niederstrecken",
     "source": "srd521",
     "edition": "2024",
@@ -2822,7 +2822,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:goettliches-wort",
+    "id": "2024:goettliches-wort",
     "slug": "goettliches-wort",
     "source": "srd521",
     "edition": "2024",
@@ -2846,7 +2846,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gute-beeren",
+    "id": "2024:gute-beeren",
     "slug": "gute-beeren",
     "source": "srd521",
     "edition": "2024",
@@ -2871,7 +2871,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gutes-und-boeses-bannen",
+    "id": "2024:gutes-und-boeses-bannen",
     "slug": "gutes-und-boeses-bannen",
     "source": "srd521",
     "edition": "2024",
@@ -2896,7 +2896,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:gutes-und-boeses-entdecken",
+    "id": "2024:gutes-und-boeses-entdecken",
     "slug": "gutes-und-boeses-entdecken",
     "source": "srd521",
     "edition": "2024",
@@ -2921,7 +2921,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:halbebene",
+    "id": "2024:halbebene",
     "slug": "halbebene",
     "source": "srd521",
     "edition": "2024",
@@ -2947,7 +2947,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:hast",
+    "id": "2024:hast",
     "slug": "hast",
     "source": "srd521",
     "edition": "2024",
@@ -2972,7 +2972,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heilendes-wort",
+    "id": "2024:heilendes-wort",
     "slug": "heilendes-wort",
     "source": "srd521",
     "edition": "2024",
@@ -2998,7 +2998,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heilige-aura",
+    "id": "2024:heilige-aura",
     "slug": "heilige-aura",
     "source": "srd521",
     "edition": "2024",
@@ -3022,7 +3022,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heilige-flamme",
+    "id": "2024:heilige-flamme",
     "slug": "heilige-flamme",
     "source": "srd521",
     "edition": "2024",
@@ -3046,7 +3046,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heiliges-gespraech",
+    "id": "2024:heiliges-gespraech",
     "slug": "heiliges-gespraech",
     "source": "srd521",
     "edition": "2024",
@@ -3070,7 +3070,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heiligtum",
+    "id": "2024:heiligtum",
     "slug": "heiligtum",
     "source": "srd521",
     "edition": "2024",
@@ -3094,7 +3094,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heilung",
+    "id": "2024:heilung",
     "slug": "heilung",
     "source": "srd521",
     "edition": "2024",
@@ -3119,7 +3119,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heldenmahl",
+    "id": "2024:heldenmahl",
     "slug": "heldenmahl",
     "source": "srd521",
     "edition": "2024",
@@ -3145,7 +3145,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:heldenmut",
+    "id": "2024:heldenmut",
     "slug": "heldenmut",
     "source": "srd521",
     "edition": "2024",
@@ -3170,7 +3170,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:hellsehen",
+    "id": "2024:hellsehen",
     "slug": "hellsehen",
     "source": "srd521",
     "edition": "2024",
@@ -3197,7 +3197,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:herrliches-herrenhaus",
+    "id": "2024:herrliches-herrenhaus",
     "slug": "herrliches-herrenhaus",
     "source": "srd521",
     "edition": "2024",
@@ -3222,7 +3222,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:hoellischer-tadel",
+    "id": "2024:hoellischer-tadel",
     "slug": "hoellischer-tadel",
     "source": "srd521",
     "edition": "2024",
@@ -3246,7 +3246,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:hueter-des-glaubens",
+    "id": "2024:hueter-des-glaubens",
     "slug": "hueter-des-glaubens",
     "source": "srd521",
     "edition": "2024",
@@ -3270,7 +3270,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:hypnotisches-muster",
+    "id": "2024:hypnotisches-muster",
     "slug": "hypnotisches-muster",
     "source": "srd521",
     "edition": "2024",
@@ -3297,7 +3297,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:identifizieren",
+    "id": "2024:identifizieren",
     "slug": "identifizieren",
     "source": "srd521",
     "edition": "2024",
@@ -3322,7 +3322,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:illusionsschrift",
+    "id": "2024:illusionsschrift",
     "slug": "illusionsschrift",
     "source": "srd521",
     "edition": "2024",
@@ -3348,7 +3348,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:insektenplage",
+    "id": "2024:insektenplage",
     "slug": "insektenplage",
     "source": "srd521",
     "edition": "2024",
@@ -3374,7 +3374,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:irrgarten",
+    "id": "2024:irrgarten",
     "slug": "irrgarten",
     "source": "srd521",
     "edition": "2024",
@@ -3398,7 +3398,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kalte-hand",
+    "id": "2024:kalte-hand",
     "slug": "kalte-hand",
     "source": "srd521",
     "edition": "2024",
@@ -3424,7 +3424,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kaeltekegel",
+    "id": "2024:kaeltekegel",
     "slug": "kaeltekegel",
     "source": "srd521",
     "edition": "2024",
@@ -3450,7 +3450,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kaeltestrahl",
+    "id": "2024:kaeltestrahl",
     "slug": "kaeltestrahl",
     "source": "srd521",
     "edition": "2024",
@@ -3475,7 +3475,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kettenblitz",
+    "id": "2024:kettenblitz",
     "slug": "kettenblitz",
     "source": "srd521",
     "edition": "2024",
@@ -3500,7 +3500,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:klingenbarriere",
+    "id": "2024:klingenbarriere",
     "slug": "klingenbarriere",
     "source": "srd521",
     "edition": "2024",
@@ -3524,7 +3524,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:klon",
+    "id": "2024:klon",
     "slug": "klon",
     "source": "srd521",
     "edition": "2024",
@@ -3548,7 +3548,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:klopfen",
+    "id": "2024:klopfen",
     "slug": "klopfen",
     "source": "srd521",
     "edition": "2024",
@@ -3574,7 +3574,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kontakt-zu-anderen-ebenen",
+    "id": "2024:kontakt-zu-anderen-ebenen",
     "slug": "kontakt-zu-anderen-ebenen",
     "source": "srd521",
     "edition": "2024",
@@ -3599,7 +3599,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kreatur-aufspueren",
+    "id": "2024:kreatur-aufspueren",
     "slug": "kreatur-aufspueren",
     "source": "srd521",
     "edition": "2024",
@@ -3628,7 +3628,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kreis-der-teleportation",
+    "id": "2024:kreis-der-teleportation",
     "slug": "kreis-der-teleportation",
     "source": "srd521",
     "edition": "2024",
@@ -3655,7 +3655,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:kugel-der-unverwundbarkeit",
+    "id": "2024:kugel-der-unverwundbarkeit",
     "slug": "kugel-der-unverwundbarkeit",
     "source": "srd521",
     "edition": "2024",
@@ -3680,7 +3680,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:lange-schritte",
+    "id": "2024:lange-schritte",
     "slug": "lange-schritte",
     "source": "srd521",
     "edition": "2024",
@@ -3707,7 +3707,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:lautloses-trugbild",
+    "id": "2024:lautloses-trugbild",
     "slug": "lautloses-trugbild",
     "source": "srd521",
     "edition": "2024",
@@ -3733,7 +3733,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:leicht",
+    "id": "2024:leicht",
     "slug": "leicht",
     "source": "srd521",
     "edition": "2024",
@@ -3760,7 +3760,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:leid",
+    "id": "2024:leid",
     "slug": "leid",
     "source": "srd521",
     "edition": "2024",
@@ -3784,7 +3784,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:lenkendes-geschoss",
+    "id": "2024:lenkendes-geschoss",
     "slug": "lenkendes-geschoss",
     "source": "srd521",
     "edition": "2024",
@@ -3808,7 +3808,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:leuchtfeuer-der-hoffnung",
+    "id": "2024:leuchtfeuer-der-hoffnung",
     "slug": "leuchtfeuer-der-hoffnung",
     "source": "srd521",
     "edition": "2024",
@@ -3832,7 +3832,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:macht-der-vorstellungskraft",
+    "id": "2024:macht-der-vorstellungskraft",
     "slug": "macht-der-vorstellungskraft",
     "source": "srd521",
     "edition": "2024",
@@ -3858,7 +3858,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:maechtiges-trugbild",
+    "id": "2024:maechtiges-trugbild",
     "slug": "maechtiges-trugbild",
     "source": "srd521",
     "edition": "2024",
@@ -3885,7 +3885,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:maechtige-unsichtbarkeit",
+    "id": "2024:maechtige-unsichtbarkeit",
     "slug": "maechtige-unsichtbarkeit",
     "source": "srd521",
     "edition": "2024",
@@ -3911,7 +3911,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magie-bannen",
+    "id": "2024:magie-bannen",
     "slug": "magie-bannen",
     "source": "srd521",
     "edition": "2024",
@@ -3942,7 +3942,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magie-entdecken",
+    "id": "2024:magie-entdecken",
     "slug": "magie-entdecken",
     "source": "srd521",
     "edition": "2024",
@@ -3973,7 +3973,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magierhand",
+    "id": "2024:magierhand",
     "slug": "magierhand",
     "source": "srd521",
     "edition": "2024",
@@ -4000,7 +4000,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magierruestung",
+    "id": "2024:magierruestung",
     "slug": "magierruestung",
     "source": "srd521",
     "edition": "2024",
@@ -4025,7 +4025,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magische-aura-des-arkanisten",
+    "id": "2024:magische-aura-des-arkanisten",
     "slug": "magische-aura-des-arkanisten",
     "source": "srd521",
     "edition": "2024",
@@ -4049,7 +4049,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magisches-gefaess",
+    "id": "2024:magisches-gefaess",
     "slug": "magisches-gefaess",
     "source": "srd521",
     "edition": "2024",
@@ -4073,7 +4073,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magisches-geschoss",
+    "id": "2024:magisches-geschoss",
     "slug": "magisches-geschoss",
     "source": "srd521",
     "edition": "2024",
@@ -4098,7 +4098,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magischer-mund",
+    "id": "2024:magischer-mund",
     "slug": "magischer-mund",
     "source": "srd521",
     "edition": "2024",
@@ -4123,7 +4123,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:magische-waffe",
+    "id": "2024:magische-waffe",
     "slug": "magische-waffe",
     "source": "srd521",
     "edition": "2024",
@@ -4150,7 +4150,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:massen-einflusterung",
+    "id": "2024:massen-einflusterung",
     "slug": "massen-einflusterung",
     "source": "srd521",
     "edition": "2024",
@@ -4176,7 +4176,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:massen-heilendes-wort",
+    "id": "2024:massen-heilendes-wort",
     "slug": "massen-heilendes-wort",
     "source": "srd521",
     "edition": "2024",
@@ -4201,7 +4201,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:massen-heilung",
+    "id": "2024:massen-heilung",
     "slug": "massen-heilung",
     "source": "srd521",
     "edition": "2024",
@@ -4225,7 +4225,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:massen-wunden-heilen",
+    "id": "2024:massen-wunden-heilen",
     "slug": "massen-wunden-heilen",
     "source": "srd521",
     "edition": "2024",
@@ -4251,7 +4251,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:metall-erhitzen",
+    "id": "2024:metall-erhitzen",
     "slug": "metall-erhitzen",
     "source": "srd521",
     "edition": "2024",
@@ -4276,7 +4276,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:meteoritenschwarm",
+    "id": "2024:meteoritenschwarm",
     "slug": "meteoritenschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -4301,7 +4301,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:mit-pflanzen-sprechen",
+    "id": "2024:mit-pflanzen-sprechen",
     "slug": "mit-pflanzen-sprechen",
     "source": "srd521",
     "edition": "2024",
@@ -4327,7 +4327,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:mit-stein-verschmelzen",
+    "id": "2024:mit-stein-verschmelzen",
     "slug": "mit-stein-verschmelzen",
     "source": "srd521",
     "edition": "2024",
@@ -4353,7 +4353,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:mit-tieren-sprechen",
+    "id": "2024:mit-tieren-sprechen",
     "slug": "mit-tieren-sprechen",
     "source": "srd521",
     "edition": "2024",
@@ -4380,7 +4380,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:mit-toten-sprechen",
+    "id": "2024:mit-toten-sprechen",
     "slug": "mit-toten-sprechen",
     "source": "srd521",
     "edition": "2024",
@@ -4406,7 +4406,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:mondstrahl",
+    "id": "2024:mondstrahl",
     "slug": "mondstrahl",
     "source": "srd521",
     "edition": "2024",
@@ -4430,7 +4430,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:monster-beherrschen",
+    "id": "2024:monster-beherrschen",
     "slug": "monster-beherrschen",
     "source": "srd521",
     "edition": "2024",
@@ -4457,7 +4457,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:monster-bezaubern",
+    "id": "2024:monster-bezaubern",
     "slug": "monster-bezaubern",
     "source": "srd521",
     "edition": "2024",
@@ -4485,7 +4485,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:monster-festhalten",
+    "id": "2024:monster-festhalten",
     "slug": "monster-festhalten",
     "source": "srd521",
     "edition": "2024",
@@ -4512,7 +4512,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:nahrung-und-wasser-erschaffen",
+    "id": "2024:nahrung-und-wasser-erschaffen",
     "slug": "nahrung-und-wasser-erschaffen",
     "source": "srd521",
     "edition": "2024",
@@ -4537,7 +4537,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:nahrung-und-wasser-reinigen",
+    "id": "2024:nahrung-und-wasser-reinigen",
     "slug": "nahrung-und-wasser-reinigen",
     "source": "srd521",
     "edition": "2024",
@@ -4563,7 +4563,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:nebelschritt",
+    "id": "2024:nebelschritt",
     "slug": "nebelschritt",
     "source": "srd521",
     "edition": "2024",
@@ -4589,7 +4589,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:nebelwolke",
+    "id": "2024:nebelwolke",
     "slug": "nebelwolke",
     "source": "srd521",
     "edition": "2024",
@@ -4616,7 +4616,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:notfall",
+    "id": "2024:notfall",
     "slug": "notfall",
     "source": "srd521",
     "edition": "2024",
@@ -4640,7 +4640,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:person-beherrschen",
+    "id": "2024:person-beherrschen",
     "slug": "person-beherrschen",
     "source": "srd521",
     "edition": "2024",
@@ -4666,7 +4666,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:person-bezaubern",
+    "id": "2024:person-bezaubern",
     "slug": "person-bezaubern",
     "source": "srd521",
     "edition": "2024",
@@ -4694,7 +4694,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:person-festhalten",
+    "id": "2024:person-festhalten",
     "slug": "person-festhalten",
     "source": "srd521",
     "edition": "2024",
@@ -4723,7 +4723,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:pflanzentor",
+    "id": "2024:pflanzentor",
     "slug": "pflanzentor",
     "source": "srd521",
     "edition": "2024",
@@ -4747,7 +4747,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:pflanzenwachstum",
+    "id": "2024:pflanzenwachstum",
     "slug": "pflanzenwachstum",
     "source": "srd521",
     "edition": "2024",
@@ -4773,7 +4773,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:privates-heiligtum",
+    "id": "2024:privates-heiligtum",
     "slug": "privates-heiligtum",
     "source": "srd521",
     "edition": "2024",
@@ -4797,7 +4797,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:rascher-rueckzug",
+    "id": "2024:rascher-rueckzug",
     "slug": "rascher-rueckzug",
     "source": "srd521",
     "edition": "2024",
@@ -4823,7 +4823,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:redegewandtheit",
+    "id": "2024:redegewandtheit",
     "slug": "redegewandtheit",
     "source": "srd521",
     "edition": "2024",
@@ -4848,7 +4848,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:regenbogenspiel",
+    "id": "2024:regenbogenspiel",
     "slug": "regenbogenspiel",
     "source": "srd521",
     "edition": "2024",
@@ -4874,7 +4874,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:regenbogenwand",
+    "id": "2024:regenbogenwand",
     "slug": "regenbogenwand",
     "source": "srd521",
     "edition": "2024",
@@ -4899,7 +4899,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:regeneration",
+    "id": "2024:regeneration",
     "slug": "regeneration",
     "source": "srd521",
     "edition": "2024",
@@ -4925,7 +4925,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:reittier-finden",
+    "id": "2024:reittier-finden",
     "slug": "reittier-finden",
     "source": "srd521",
     "edition": "2024",
@@ -4949,7 +4949,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:rieseninsekt",
+    "id": "2024:rieseninsekt",
     "slug": "rieseninsekt",
     "source": "srd521",
     "edition": "2024",
@@ -4973,7 +4973,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:rindenhaut",
+    "id": "2024:rindenhaut",
     "slug": "rindenhaut",
     "source": "srd521",
     "edition": "2024",
@@ -4998,7 +4998,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sagenkunde",
+    "id": "2024:sagenkunde",
     "slug": "sagenkunde",
     "source": "srd521",
     "edition": "2024",
@@ -5024,7 +5024,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sanfte-ruhe",
+    "id": "2024:sanfte-ruhe",
     "slug": "sanfte-ruhe",
     "source": "srd521",
     "edition": "2024",
@@ -5050,7 +5050,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:saeurepfeil",
+    "id": "2024:saeurepfeil",
     "slug": "saeurepfeil",
     "source": "srd521",
     "edition": "2024",
@@ -5074,7 +5074,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:saeurespritzer",
+    "id": "2024:saeurespritzer",
     "slug": "saeurespritzer",
     "source": "srd521",
     "edition": "2024",
@@ -5099,7 +5099,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schauriger-strahl",
+    "id": "2024:schauriger-strahl",
     "slug": "schauriger-strahl",
     "source": "srd521",
     "edition": "2024",
@@ -5123,7 +5123,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:scheingelaende",
+    "id": "2024:scheingelaende",
     "slug": "scheingelaende",
     "source": "srd521",
     "edition": "2024",
@@ -5150,7 +5150,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schild",
+    "id": "2024:schild",
     "slug": "schild",
     "source": "srd521",
     "edition": "2024",
@@ -5175,7 +5175,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schild-des-glaubens",
+    "id": "2024:schild-des-glaubens",
     "slug": "schild-des-glaubens",
     "source": "srd521",
     "edition": "2024",
@@ -5200,7 +5200,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schlaf",
+    "id": "2024:schlaf",
     "slug": "schlaf",
     "source": "srd521",
     "edition": "2024",
@@ -5226,7 +5226,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schmieren",
+    "id": "2024:schmieren",
     "slug": "schmieren",
     "source": "srd521",
     "edition": "2024",
@@ -5251,7 +5251,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schneesturm",
+    "id": "2024:schneesturm",
     "slug": "schneesturm",
     "source": "srd521",
     "edition": "2024",
@@ -5277,7 +5277,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schockgriff",
+    "id": "2024:schockgriff",
     "slug": "schockgriff",
     "source": "srd521",
     "edition": "2024",
@@ -5302,7 +5302,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schutz-vor-energie",
+    "id": "2024:schutz-vor-energie",
     "slug": "schutz-vor-energie",
     "source": "srd521",
     "edition": "2024",
@@ -5330,7 +5330,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schutz-vor-gift",
+    "id": "2024:schutz-vor-gift",
     "slug": "schutz-vor-gift",
     "source": "srd521",
     "edition": "2024",
@@ -5357,7 +5357,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schutz-vor-gut-und-boese",
+    "id": "2024:schutz-vor-gut-und-boese",
     "slug": "schutz-vor-gut-und-boese",
     "source": "srd521",
     "edition": "2024",
@@ -5385,7 +5385,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schuetzendes-band",
+    "id": "2024:schuetzendes-band",
     "slug": "schuetzendes-band",
     "source": "srd521",
     "edition": "2024",
@@ -5410,7 +5410,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schutzgeister",
+    "id": "2024:schutzgeister",
     "slug": "schutzgeister",
     "source": "srd521",
     "edition": "2024",
@@ -5434,7 +5434,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schutzhuelle-gegen-lebendes",
+    "id": "2024:schutzhuelle-gegen-lebendes",
     "slug": "schutzhuelle-gegen-lebendes",
     "source": "srd521",
     "edition": "2024",
@@ -5458,7 +5458,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schutzkreis",
+    "id": "2024:schutzkreis",
     "slug": "schutzkreis",
     "source": "srd521",
     "edition": "2024",
@@ -5485,7 +5485,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schwache-elementare-beschwoeren",
+    "id": "2024:schwache-elementare-beschwoeren",
     "slug": "schwache-elementare-beschwoeren",
     "source": "srd521",
     "edition": "2024",
@@ -5510,7 +5510,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schwache-genesung",
+    "id": "2024:schwache-genesung",
     "slug": "schwache-genesung",
     "source": "srd521",
     "edition": "2024",
@@ -5538,7 +5538,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schwaechestrahl",
+    "id": "2024:schwaechestrahl",
     "slug": "schwaechestrahl",
     "source": "srd521",
     "edition": "2024",
@@ -5563,7 +5563,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schwarze-tentakel",
+    "id": "2024:schwarze-tentakel",
     "slug": "schwarze-tentakel",
     "source": "srd521",
     "edition": "2024",
@@ -5587,7 +5587,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schweben",
+    "id": "2024:schweben",
     "slug": "schweben",
     "source": "srd521",
     "edition": "2024",
@@ -5612,7 +5612,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schwebende-scheibe",
+    "id": "2024:schwebende-scheibe",
     "slug": "schwebende-scheibe",
     "source": "srd521",
     "edition": "2024",
@@ -5636,7 +5636,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:schwerkraft-umkehren",
+    "id": "2024:schwerkraft-umkehren",
     "slug": "schwerkraft-umkehren",
     "source": "srd521",
     "edition": "2024",
@@ -5662,7 +5662,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:segnen",
+    "id": "2024:segnen",
     "slug": "segnen",
     "source": "srd521",
     "edition": "2024",
@@ -5687,7 +5687,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:seiltrick",
+    "id": "2024:seiltrick",
     "slug": "seiltrick",
     "source": "srd521",
     "edition": "2024",
@@ -5711,7 +5711,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:selbstverkleidung",
+    "id": "2024:selbstverkleidung",
     "slug": "selbstverkleidung",
     "source": "srd521",
     "edition": "2024",
@@ -5737,7 +5737,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sengender-strahl",
+    "id": "2024:sengender-strahl",
     "slug": "sengender-strahl",
     "source": "srd521",
     "edition": "2024",
@@ -5762,7 +5762,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sengendes-niederstrecken",
+    "id": "2024:sengendes-niederstrecken",
     "slug": "sengendes-niederstrecken",
     "source": "srd521",
     "edition": "2024",
@@ -5786,7 +5786,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:shillelagh",
+    "id": "2024:shillelagh",
     "slug": "shillelagh",
     "source": "srd521",
     "edition": "2024",
@@ -5810,7 +5810,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:simulakrum",
+    "id": "2024:simulakrum",
     "slug": "simulakrum",
     "source": "srd521",
     "edition": "2024",
@@ -5834,7 +5834,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sofortige-beschwoerung",
+    "id": "2024:sofortige-beschwoerung",
     "slug": "sofortige-beschwoerung",
     "source": "srd521",
     "edition": "2024",
@@ -5858,7 +5858,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sonnenfeuer",
+    "id": "2024:sonnenfeuer",
     "slug": "sonnenfeuer",
     "source": "srd521",
     "edition": "2024",
@@ -5885,7 +5885,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sonnenstrahl",
+    "id": "2024:sonnenstrahl",
     "slug": "sonnenstrahl",
     "source": "srd521",
     "edition": "2024",
@@ -5912,7 +5912,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:spaetzuendender-feuerball",
+    "id": "2024:spaetzuendender-feuerball",
     "slug": "spaetzuendender-feuerball",
     "source": "srd521",
     "edition": "2024",
@@ -5937,7 +5937,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:spiegelbilder",
+    "id": "2024:spiegelbilder",
     "slug": "spiegelbilder",
     "source": "srd521",
     "edition": "2024",
@@ -5964,7 +5964,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:spinnenklettern",
+    "id": "2024:spinnenklettern",
     "slug": "spinnenklettern",
     "source": "srd521",
     "edition": "2024",
@@ -5990,7 +5990,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:spinnennetz",
+    "id": "2024:spinnennetz",
     "slug": "spinnennetz",
     "source": "srd521",
     "edition": "2024",
@@ -6015,7 +6015,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sprachen-verstehen",
+    "id": "2024:sprachen-verstehen",
     "slug": "sprachen-verstehen",
     "source": "srd521",
     "edition": "2024",
@@ -6042,7 +6042,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:spruehende-farben",
+    "id": "2024:spruehende-farben",
     "slug": "spruehende-farben",
     "source": "srd521",
     "edition": "2024",
@@ -6068,7 +6068,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sprung",
+    "id": "2024:sprung",
     "slug": "sprung",
     "source": "srd521",
     "edition": "2024",
@@ -6095,7 +6095,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:spurloses-gehen",
+    "id": "2024:spurloses-gehen",
     "slug": "spurloses-gehen",
     "source": "srd521",
     "edition": "2024",
@@ -6120,7 +6120,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:stein-formen",
+    "id": "2024:stein-formen",
     "slug": "stein-formen",
     "source": "srd521",
     "edition": "2024",
@@ -6146,7 +6146,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:steinhaut",
+    "id": "2024:steinhaut",
     "slug": "steinhaut",
     "source": "srd521",
     "edition": "2024",
@@ -6173,7 +6173,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:steinwand",
+    "id": "2024:steinwand",
     "slug": "steinwand",
     "source": "srd521",
     "edition": "2024",
@@ -6199,7 +6199,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sternenfunke",
+    "id": "2024:sternenfunke",
     "slug": "sternenfunke",
     "source": "srd521",
     "edition": "2024",
@@ -6224,7 +6224,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:stille",
+    "id": "2024:stille",
     "slug": "stille",
     "source": "srd521",
     "edition": "2024",
@@ -6250,7 +6250,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:stinkende-wolke",
+    "id": "2024:stinkende-wolke",
     "slug": "stinkende-wolke",
     "source": "srd521",
     "edition": "2024",
@@ -6276,7 +6276,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:strahl-der-uebelkeit",
+    "id": "2024:strahl-der-uebelkeit",
     "slug": "strahl-der-uebelkeit",
     "source": "srd521",
     "edition": "2024",
@@ -6301,7 +6301,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:strahlendes-niederstrecken",
+    "id": "2024:strahlendes-niederstrecken",
     "slug": "strahlendes-niederstrecken",
     "source": "srd521",
     "edition": "2024",
@@ -6325,7 +6325,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:sturm-der-vergeltung",
+    "id": "2024:sturm-der-vergeltung",
     "slug": "sturm-der-vergeltung",
     "source": "srd521",
     "edition": "2024",
@@ -6349,7 +6349,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:symbol",
+    "id": "2024:symbol",
     "slug": "symbol",
     "source": "srd521",
     "edition": "2024",
@@ -6376,7 +6376,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tageslicht",
+    "id": "2024:tageslicht",
     "slug": "tageslicht",
     "source": "srd521",
     "edition": "2024",
@@ -6404,7 +6404,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tanzende-lichter",
+    "id": "2024:tanzende-lichter",
     "slug": "tanzende-lichter",
     "source": "srd521",
     "edition": "2024",
@@ -6430,7 +6430,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:taschenspielerei",
+    "id": "2024:taschenspielerei",
     "slug": "taschenspielerei",
     "source": "srd521",
     "edition": "2024",
@@ -6457,7 +6457,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:telekinese",
+    "id": "2024:telekinese",
     "slug": "telekinese",
     "source": "srd521",
     "edition": "2024",
@@ -6482,7 +6482,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:telepathische-bindung",
+    "id": "2024:telepathische-bindung",
     "slug": "telepathische-bindung",
     "source": "srd521",
     "edition": "2024",
@@ -6507,7 +6507,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:teleportieren",
+    "id": "2024:teleportieren",
     "slug": "teleportieren",
     "source": "srd521",
     "edition": "2024",
@@ -6533,7 +6533,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:thaumaturgie",
+    "id": "2024:thaumaturgie",
     "slug": "thaumaturgie",
     "source": "srd521",
     "edition": "2024",
@@ -6557,7 +6557,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tier-beherrschen",
+    "id": "2024:tier-beherrschen",
     "slug": "tier-beherrschen",
     "source": "srd521",
     "edition": "2024",
@@ -6583,7 +6583,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tierbote",
+    "id": "2024:tierbote",
     "slug": "tierbote",
     "source": "srd521",
     "edition": "2024",
@@ -6609,7 +6609,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tiere-beschwoeren",
+    "id": "2024:tiere-beschwoeren",
     "slug": "tiere-beschwoeren",
     "source": "srd521",
     "edition": "2024",
@@ -6634,7 +6634,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tiere-oder-pflanzen-aufspuren",
+    "id": "2024:tiere-oder-pflanzen-aufspuren",
     "slug": "tiere-oder-pflanzen-aufspuren",
     "source": "srd521",
     "edition": "2024",
@@ -6660,7 +6660,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tierform",
+    "id": "2024:tierform",
     "slug": "tierform",
     "source": "srd521",
     "edition": "2024",
@@ -6684,7 +6684,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tierfreundschaft",
+    "id": "2024:tierfreundschaft",
     "slug": "tierfreundschaft",
     "source": "srd521",
     "edition": "2024",
@@ -6710,7 +6710,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:todeskreis",
+    "id": "2024:todeskreis",
     "slug": "todeskreis",
     "source": "srd521",
     "edition": "2024",
@@ -6736,7 +6736,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:todesschutz",
+    "id": "2024:todesschutz",
     "slug": "todesschutz",
     "source": "srd521",
     "edition": "2024",
@@ -6761,7 +6761,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:todeswolke",
+    "id": "2024:todeswolke",
     "slug": "todeswolke",
     "source": "srd521",
     "edition": "2024",
@@ -6786,7 +6786,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:toedliches-phantom",
+    "id": "2024:toedliches-phantom",
     "slug": "toedliches-phantom",
     "source": "srd521",
     "edition": "2024",
@@ -6811,7 +6811,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tor",
+    "id": "2024:tor",
     "slug": "tor",
     "source": "srd521",
     "edition": "2024",
@@ -6838,7 +6838,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tote-beleben",
+    "id": "2024:tote-beleben",
     "slug": "tote-beleben",
     "source": "srd521",
     "edition": "2024",
@@ -6863,7 +6863,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tote-erwecken",
+    "id": "2024:tote-erwecken",
     "slug": "tote-erwecken",
     "source": "srd521",
     "edition": "2024",
@@ -6889,7 +6889,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:traum",
+    "id": "2024:traum",
     "slug": "traum",
     "source": "srd521",
     "edition": "2024",
@@ -6915,7 +6915,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:treuer-hund",
+    "id": "2024:treuer-hund",
     "slug": "treuer-hund",
     "source": "srd521",
     "edition": "2024",
@@ -6939,7 +6939,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:trugbild-projizieren",
+    "id": "2024:trugbild-projizieren",
     "slug": "trugbild-projizieren",
     "source": "srd521",
     "edition": "2024",
@@ -6964,7 +6964,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:tsunami",
+    "id": "2024:tsunami",
     "slug": "tsunami",
     "source": "srd521",
     "edition": "2024",
@@ -6988,7 +6988,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unauffindbarkeit",
+    "id": "2024:unauffindbarkeit",
     "slug": "unauffindbarkeit",
     "source": "srd521",
     "edition": "2024",
@@ -7014,7 +7014,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unheimliches-schicksal",
+    "id": "2024:unheimliches-schicksal",
     "slug": "unheimliches-schicksal",
     "source": "srd521",
     "edition": "2024",
@@ -7039,7 +7039,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unsichtbarer-diener",
+    "id": "2024:unsichtbarer-diener",
     "slug": "unsichtbarer-diener",
     "source": "srd521",
     "edition": "2024",
@@ -7065,7 +7065,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unsichtbares-sehen",
+    "id": "2024:unsichtbares-sehen",
     "slug": "unsichtbares-sehen",
     "source": "srd521",
     "edition": "2024",
@@ -7091,7 +7091,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unsichtbarkeit",
+    "id": "2024:unsichtbarkeit",
     "slug": "unsichtbarkeit",
     "source": "srd521",
     "edition": "2024",
@@ -7118,7 +7118,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:untote-erschaffen",
+    "id": "2024:untote-erschaffen",
     "slug": "untote-erschaffen",
     "source": "srd521",
     "edition": "2024",
@@ -7144,7 +7144,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unverwuestliche-sphaere",
+    "id": "2024:unverwuestliche-sphaere",
     "slug": "unverwuestliche-sphaere",
     "source": "srd521",
     "edition": "2024",
@@ -7168,7 +7168,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:unwiderstehlicher-tanz",
+    "id": "2024:unwiderstehlicher-tanz",
     "slug": "unwiderstehlicher-tanz",
     "source": "srd521",
     "edition": "2024",
@@ -7193,7 +7193,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:vampirgriff",
+    "id": "2024:vampirgriff",
     "slug": "vampirgriff",
     "source": "srd521",
     "edition": "2024",
@@ -7219,7 +7219,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verarbeitung",
+    "id": "2024:verarbeitung",
     "slug": "verarbeitung",
     "source": "srd521",
     "edition": "2024",
@@ -7243,7 +7243,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verbannung",
+    "id": "2024:verbannung",
     "slug": "verbannung",
     "source": "srd521",
     "edition": "2024",
@@ -7271,7 +7271,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verbergen",
+    "id": "2024:verbergen",
     "slug": "verbergen",
     "source": "srd521",
     "edition": "2024",
@@ -7295,7 +7295,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verbuendeter-aus-den-ebenen",
+    "id": "2024:verbuendeter-aus-den-ebenen",
     "slug": "verbuendeter-aus-den-ebenen",
     "source": "srd521",
     "edition": "2024",
@@ -7319,7 +7319,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verderben",
+    "id": "2024:verderben",
     "slug": "verderben",
     "source": "srd521",
     "edition": "2024",
@@ -7345,7 +7345,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:vergroessern-verkleinern",
+    "id": "2024:vergroessern-verkleinern",
     "slug": "vergroessern-verkleinern",
     "source": "srd521",
     "edition": "2024",
@@ -7372,7 +7372,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verlangsamen",
+    "id": "2024:verlangsamen",
     "slug": "verlangsamen",
     "source": "srd521",
     "edition": "2024",
@@ -7398,7 +7398,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verschonung-der-sterbenden",
+    "id": "2024:verschonung-der-sterbenden",
     "slug": "verschonung-der-sterbenden",
     "source": "srd521",
     "edition": "2024",
@@ -7423,7 +7423,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verschwimmen",
+    "id": "2024:verschwimmen",
     "slug": "verschwimmen",
     "source": "srd521",
     "edition": "2024",
@@ -7448,7 +7448,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verstaendigung",
+    "id": "2024:verstaendigung",
     "slug": "verstaendigung",
     "source": "srd521",
     "edition": "2024",
@@ -7474,7 +7474,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verstricken",
+    "id": "2024:verstricken",
     "slug": "verstricken",
     "source": "srd521",
     "edition": "2024",
@@ -7499,7 +7499,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:vertrauten-finden",
+    "id": "2024:vertrauten-finden",
     "slug": "vertrauten-finden",
     "source": "srd521",
     "edition": "2024",
@@ -7523,7 +7523,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verwandlung",
+    "id": "2024:verwandlung",
     "slug": "verwandlung",
     "source": "srd521",
     "edition": "2024",
@@ -7550,7 +7550,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verwirrung",
+    "id": "2024:verwirrung",
     "slug": "verwirrung",
     "source": "srd521",
     "edition": "2024",
@@ -7577,7 +7577,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:verwuenschung",
+    "id": "2024:verwuenschung",
     "slug": "verwuenschung",
     "source": "srd521",
     "edition": "2024",
@@ -7601,7 +7601,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:vollstaendige-genesung",
+    "id": "2024:vollstaendige-genesung",
     "slug": "vollstaendige-genesung",
     "source": "srd521",
     "edition": "2024",
@@ -7629,7 +7629,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:vorahnung",
+    "id": "2024:vorahnung",
     "slug": "vorahnung",
     "source": "srd521",
     "edition": "2024",
@@ -7655,7 +7655,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:voraussicht",
+    "id": "2024:voraussicht",
     "slug": "voraussicht",
     "source": "srd521",
     "edition": "2024",
@@ -7682,7 +7682,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:vorbestimmtes-trugbild",
+    "id": "2024:vorbestimmtes-trugbild",
     "slug": "vorbestimmtes-trugbild",
     "source": "srd521",
     "edition": "2024",
@@ -7707,7 +7707,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:waechter-und-hueter",
+    "id": "2024:waechter-und-hueter",
     "slug": "waechter-und-hueter",
     "source": "srd521",
     "edition": "2024",
@@ -7732,7 +7732,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:waffe-des-glaubens",
+    "id": "2024:waffe-des-glaubens",
     "slug": "waffe-des-glaubens",
     "source": "srd521",
     "edition": "2024",
@@ -7756,7 +7756,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wahre-auferstehung",
+    "id": "2024:wahre-auferstehung",
     "slug": "wahre-auferstehung",
     "source": "srd521",
     "edition": "2024",
@@ -7781,7 +7781,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wahrer-blick",
+    "id": "2024:wahrer-blick",
     "slug": "wahrer-blick",
     "source": "srd521",
     "edition": "2024",
@@ -7809,7 +7809,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wahre-verwandlung",
+    "id": "2024:wahre-verwandlung",
     "slug": "wahre-verwandlung",
     "source": "srd521",
     "edition": "2024",
@@ -7835,7 +7835,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:waende-passieren",
+    "id": "2024:waende-passieren",
     "slug": "waende-passieren",
     "source": "srd521",
     "edition": "2024",
@@ -7859,7 +7859,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wasser-atmen",
+    "id": "2024:wasser-atmen",
     "slug": "wasser-atmen",
     "source": "srd521",
     "edition": "2024",
@@ -7886,7 +7886,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wasser-erschaffen-oder-zerstoeren",
+    "id": "2024:wasser-erschaffen-oder-zerstoeren",
     "slug": "wasser-erschaffen-oder-zerstoeren",
     "source": "srd521",
     "edition": "2024",
@@ -7911,7 +7911,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wasser-kontrollieren",
+    "id": "2024:wasser-kontrollieren",
     "slug": "wasser-kontrollieren",
     "source": "srd521",
     "edition": "2024",
@@ -7937,7 +7937,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wasserwandeln",
+    "id": "2024:wasserwandeln",
     "slug": "wasserwandeln",
     "source": "srd521",
     "edition": "2024",
@@ -7964,7 +7964,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:weg-finden",
+    "id": "2024:weg-finden",
     "slug": "weg-finden",
     "source": "srd521",
     "edition": "2024",
@@ -7990,7 +7990,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:weihen",
+    "id": "2024:weihen",
     "slug": "weihen",
     "source": "srd521",
     "edition": "2024",
@@ -8014,7 +8014,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:weissagung",
+    "id": "2024:weissagung",
     "slug": "weissagung",
     "source": "srd521",
     "edition": "2024",
@@ -8040,7 +8040,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wesen-des-waldes-beschwoeren",
+    "id": "2024:wesen-des-waldes-beschwoeren",
     "slug": "wesen-des-waldes-beschwoeren",
     "source": "srd521",
     "edition": "2024",
@@ -8065,7 +8065,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wetterkontrolle",
+    "id": "2024:wetterkontrolle",
     "slug": "wetterkontrolle",
     "source": "srd521",
     "edition": "2024",
@@ -8091,7 +8091,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:widerstand",
+    "id": "2024:widerstand",
     "slug": "widerstand",
     "source": "srd521",
     "edition": "2024",
@@ -8116,7 +8116,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wiederbeleben",
+    "id": "2024:wiederbeleben",
     "slug": "wiederbeleben",
     "source": "srd521",
     "edition": "2024",
@@ -8143,7 +8143,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wiedergeburt",
+    "id": "2024:wiedergeburt",
     "slug": "wiedergeburt",
     "source": "srd521",
     "edition": "2024",
@@ -8167,7 +8167,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:windstoss",
+    "id": "2024:windstoss",
     "slug": "windstoss",
     "source": "srd521",
     "edition": "2024",
@@ -8194,7 +8194,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:windwall",
+    "id": "2024:windwall",
     "slug": "windwall",
     "source": "srd521",
     "edition": "2024",
@@ -8219,7 +8219,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:windwandeln",
+    "id": "2024:windwandeln",
     "slug": "windwandeln",
     "source": "srd521",
     "edition": "2024",
@@ -8243,7 +8243,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:winzige-huette",
+    "id": "2024:winzige-huette",
     "slug": "winzige-huette",
     "source": "srd521",
     "edition": "2024",
@@ -8268,7 +8268,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wirrnis",
+    "id": "2024:wirrnis",
     "slug": "wirrnis",
     "source": "srd521",
     "edition": "2024",
@@ -8295,7 +8295,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wort-der-macht-betaeubung",
+    "id": "2024:wort-der-macht-betaeubung",
     "slug": "wort-der-macht-betaeubung",
     "source": "srd521",
     "edition": "2024",
@@ -8322,7 +8322,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wort-der-macht-heilung",
+    "id": "2024:wort-der-macht-heilung",
     "slug": "wort-der-macht-heilung",
     "source": "srd521",
     "edition": "2024",
@@ -8347,7 +8347,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wort-der-macht-tod",
+    "id": "2024:wort-der-macht-tod",
     "slug": "wort-der-macht-tod",
     "source": "srd521",
     "edition": "2024",
@@ -8374,7 +8374,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wort-des-rueckrufs",
+    "id": "2024:wort-des-rueckrufs",
     "slug": "wort-des-rueckrufs",
     "source": "srd521",
     "edition": "2024",
@@ -8398,7 +8398,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wunden-heilen",
+    "id": "2024:wunden-heilen",
     "slug": "wunden-heilen",
     "source": "srd521",
     "edition": "2024",
@@ -8426,7 +8426,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wunden-verursachen",
+    "id": "2024:wunden-verursachen",
     "slug": "wunden-verursachen",
     "source": "srd521",
     "edition": "2024",
@@ -8450,7 +8450,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:wunsch",
+    "id": "2024:wunsch",
     "slug": "wunsch",
     "source": "srd521",
     "edition": "2024",
@@ -8475,7 +8475,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zeichen-des-jaegers",
+    "id": "2024:zeichen-des-jaegers",
     "slug": "zeichen-des-jaegers",
     "source": "srd521",
     "edition": "2024",
@@ -8499,7 +8499,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zeitstopp",
+    "id": "2024:zeitstopp",
     "slug": "zeitstopp",
     "source": "srd521",
     "edition": "2024",
@@ -8524,7 +8524,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zerbersten",
+    "id": "2024:zerbersten",
     "slug": "zerbersten",
     "source": "srd521",
     "edition": "2024",
@@ -8550,7 +8550,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zielsicherer-schlag",
+    "id": "2024:zielsicherer-schlag",
     "slug": "zielsicherer-schlag",
     "source": "srd521",
     "edition": "2024",
@@ -8577,7 +8577,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zone-der-wahrheit",
+    "id": "2024:zone-der-wahrheit",
     "slug": "zone-der-wahrheit",
     "source": "srd521",
     "edition": "2024",
@@ -8603,7 +8603,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zungen",
+    "id": "2024:zungen",
     "slug": "zungen",
     "source": "srd521",
     "edition": "2024",
@@ -8631,7 +8631,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zutritt-verwehren",
+    "id": "2024:zutritt-verwehren",
     "slug": "zutritt-verwehren",
     "source": "srd521",
     "edition": "2024",
@@ -8655,7 +8655,7 @@ export const SRD521_SPELLS: readonly Spell[] = [
     ]
   },
   {
-    "id": "srd521:zwang",
+    "id": "2024:zwang",
     "slug": "zwang",
     "source": "srd521",
     "edition": "2024",

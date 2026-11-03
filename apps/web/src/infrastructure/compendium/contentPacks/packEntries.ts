@@ -42,7 +42,14 @@ export function toSpell(entry: SpellPackEntry, description: string, pack: Conten
 export function toFeature(entry: FeaturePackEntry, description: string, pack: ContentPack): Feature {
   const fields = featureFields(entry, pack.edition);
   const slug = featureSlug(fields);
-  return { id: contentId(pack.source, slug), slug, source: pack.source, edition: pack.edition, ...fields, description };
+  return {
+    id: contentId(pack.edition, slug),
+    slug,
+    source: pack.source,
+    edition: pack.edition,
+    ...fields,
+    description,
+  };
 }
 
 type FeatureFields = Omit<Feature, 'id' | 'slug' | 'source' | 'edition' | 'description'>;
@@ -179,5 +186,5 @@ function weaponOf(weapon: NonNullable<ItemPackEntry['weapon']>): Item['weapon'] 
 
 function identity(name: string, pack: ContentPack) {
   const slug = slugify(name);
-  return { id: contentId(pack.source, slug), slug, source: pack.source, edition: pack.edition, name };
+  return { id: contentId(pack.edition, slug), slug, source: pack.source, edition: pack.edition, name };
 }

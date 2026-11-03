@@ -5,6 +5,7 @@ import {
   type Feature,
   type Item,
   type Overlay,
+  type Replacement,
   type Species,
   type Spell,
   unmatchedReplacements,
@@ -19,7 +20,7 @@ import {
 import { readPackFolders } from './readPackFolders';
 
 /** Ersetzung aus einem Paket; die Datei braucht es für Meldungen. */
-export interface PackReplacement extends EntryKey {
+export interface PackReplacement extends Replacement {
   readonly file: string;
 }
 
@@ -129,7 +130,7 @@ function toOverlay<T extends EntryKey>(located: readonly Located<T>[]): PackOver
   return {
     entries: located.map(({ entry }) => entry),
     replaces: located.flatMap(({ file, entry, replaces }) =>
-      replaces === null ? [] : [{ slug: replaces, edition: entry.edition, file }],
+      replaces === null ? [] : [{ slug: replaces, edition: entry.edition, by: entry.slug, file }],
     ),
   };
 }

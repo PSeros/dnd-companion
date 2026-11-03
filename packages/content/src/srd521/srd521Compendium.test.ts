@@ -18,7 +18,7 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
 
   it('liest Feuerball nach den Regeln von 2024', () => {
     expect(spell('Feuerball')).toMatchObject({
-      id: 'srd521:feuerball',
+      id: '2024:feuerball',
       edition: '2024',
       level: 3,
       school: 'evocation',
@@ -55,18 +55,18 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
   });
 
   it('liest Klassenmerkmale mit Stufe aus der Überschrift, ohne die Klassentabelle', () => {
-    expect(feature('srd521:barbar-kampfrausch')).toMatchObject({
+    expect(feature('2024:barbar-kampfrausch')).toMatchObject({
       kind: 'classFeature',
       level: 1,
       characterClass: 'barbarian',
     });
-    expect(feature('srd521:barbar-kampfrausch')?.description).not.toContain('Übungsbonus');
-    expect(feature('srd521:pfad-des-berserkers-raserei')).toMatchObject({ kind: 'subclassFeature', level: 3 });
+    expect(feature('2024:barbar-kampfrausch')?.description).not.toContain('Übungsbonus');
+    expect(feature('2024:pfad-des-berserkers-raserei')).toMatchObject({ kind: 'subclassFeature', level: 3 });
   });
 
   it('liest Talente mit Kategorie und Voraussetzung', () => {
-    expect(feature('srd521:wachsam')).toMatchObject({ featCategory: 'origin', prerequisite: null });
-    expect(feature('srd521:ringer')).toMatchObject({
+    expect(feature('2024:wachsam')).toMatchObject({ featCategory: 'origin', prerequisite: null });
+    expect(feature('2024:ringer')).toMatchObject({
       featCategory: 'general',
       prerequisite: 'min. 4. Stufe, min. Stärke oder Geschicklichkeit 13',
     });
@@ -88,16 +88,16 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
   });
 
   it('ordnet Speziesmerkmale ihrer Spezies zu und liest Tabellenköpfe nicht als Merkmal', () => {
-    expect(feature('srd521:zwerg-dunkelsicht')?.species).toBe('Zwerg');
-    expect(feature('srd521:tiefling-erbe')).toBeUndefined();
-    expect(feature('srd521:tiefling-unholdisches-erbe')?.description).toContain('| Abyssisch |');
+    expect(feature('2024:zwerg-dunkelsicht')?.species).toBe('Zwerg');
+    expect(feature('2024:tiefling-erbe')).toBeUndefined();
+    expect(feature('2024:tiefling-unholdisches-erbe')?.description).toContain('| Abyssisch |');
   });
 
   it('liest Speziesmerkmale und Anrufungen mit eindeutigen Kennungen', () => {
     const ids = compendium.features.map((candidate) => candidate.id);
     expect(new Set(ids).size).toBe(ids.length);
-    expect(feature('srd521:zwerg-dunkelsicht')?.kind).toBe('speciesTrait');
-    expect(feature('srd521:schauerliche-anrufung-aufsteigender-schritt')).toMatchObject({
+    expect(feature('2024:zwerg-dunkelsicht')?.kind).toBe('speciesTrait');
+    expect(feature('2024:schauerliche-anrufung-aufsteigender-schritt')).toMatchObject({
       level: 5,
       characterClass: 'warlock',
     });
@@ -108,7 +108,7 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
 
     expect(compendium.classes.map((candidate) => candidate.key).sort()).toEqual([...CHARACTER_CLASSES].sort());
     expect(entry('rogue')).toMatchObject({
-      id: 'srd521:schurke',
+      id: '2024:schurke',
       hitDie: 8,
       primaryAbilities: ['dexterity'],
       savingThrows: ['dexterity', 'intelligence'],
@@ -224,7 +224,7 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
 
     it('liest den Wertekasten des Wolfs mit Initiative und Übungsbonus', () => {
       expect(monster('Wolf')).toMatchObject({
-        id: 'srd521:wolf',
+        id: '2024:wolf',
         edition: '2024',
         armorClass: 12,
         armorClassNote: null,

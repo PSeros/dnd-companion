@@ -85,7 +85,7 @@ export interface PackContent {
 
 /** Ein Gegenstand der Schatzkammer – Ausrüstung, Waffe, Rüstung oder magischer Gegenstand */
 export interface Item {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

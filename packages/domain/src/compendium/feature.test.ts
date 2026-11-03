@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type Feature, featureSlug, keepingMechanics, NO_MECHANICS } from './feature';
 
 const aFeature = (changes: Pick<Feature, 'name'>): Feature => ({
-  id: `srd51:paladin-${changes.name.toLowerCase()}`,
+  id: `2014:paladin-${changes.name.toLowerCase()}`,
   slug: `paladin-${changes.name.toLowerCase()}`,
   source: 'srd51',
   edition: '2014',

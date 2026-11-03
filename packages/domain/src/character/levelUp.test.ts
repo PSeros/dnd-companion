@@ -17,7 +17,7 @@ import type { BuildCatalog } from './characterBuild';
 import { finalAbilityScores, resolveBuild, sheetInputOf, skillProficienciesOf } from './resolvedBuild';
 
 const aClass = (changes: Partial<ClassDescription> & Pick<ClassDescription, 'name' | 'key'>): ClassDescription => ({
-  id: `srd51:${changes.name.toLowerCase()}`,
+  id: `2014:${changes.name.toLowerCase()}`,
   slug: changes.name.toLowerCase(),
   source: 'srd51',
   edition: '2014',

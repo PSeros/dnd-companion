@@ -11,8 +11,8 @@ import {
   setSpellPrepared,
 } from './characterSpells';
 
-const cureWounds = { id: 'srd51:wunden-heilen', name: 'Wunden heilen', level: 1 };
-const light = { id: 'srd51:licht', name: 'Licht', level: 0 };
+const cureWounds = { id: '2014:wunden-heilen', name: 'Wunden heilen', level: 1 };
+const light = { id: '2014:licht', name: 'Licht', level: 0 };
 
 const entry = (changes: Partial<CharacterSpell>): CharacterSpell => ({
   spell: cureWounds,

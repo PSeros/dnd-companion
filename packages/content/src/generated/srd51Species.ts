@@ -3,7 +3,7 @@ import type { Species } from '@dnd/domain';
 
 export const SRD51_SPECIES: readonly Species[] = [
   {
-    "id": "srd51:elf",
+    "id": "2014:elf",
     "slug": "elf",
     "source": "srd51",
     "edition": "2014",
@@ -22,7 +22,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 9
   },
   {
-    "id": "srd51:hochelf",
+    "id": "2014:hochelf",
     "slug": "hochelf",
     "source": "srd51",
     "edition": "2014",
@@ -39,7 +39,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": null
   },
   {
-    "id": "srd51:halbling",
+    "id": "2014:halbling",
     "slug": "halbling",
     "source": "srd51",
     "edition": "2014",
@@ -58,7 +58,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 7.5
   },
   {
-    "id": "srd51:leichtfuss-halbling",
+    "id": "2014:leichtfuss-halbling",
     "slug": "leichtfuss-halbling",
     "source": "srd51",
     "edition": "2014",
@@ -75,7 +75,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": null
   },
   {
-    "id": "srd51:mensch",
+    "id": "2014:mensch",
     "slug": "mensch",
     "source": "srd51",
     "edition": "2014",
@@ -99,7 +99,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 9
   },
   {
-    "id": "srd51:zwerg",
+    "id": "2014:zwerg",
     "slug": "zwerg",
     "source": "srd51",
     "edition": "2014",
@@ -118,7 +118,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 7.5
   },
   {
-    "id": "srd51:huegelzwerg",
+    "id": "2014:huegelzwerg",
     "slug": "huegelzwerg",
     "source": "srd51",
     "edition": "2014",
@@ -135,7 +135,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": null
   },
   {
-    "id": "srd51:drachenbluetiger",
+    "id": "2014:drachenbluetiger",
     "slug": "drachenbluetiger",
     "source": "srd51",
     "edition": "2014",
@@ -155,7 +155,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 9
   },
   {
-    "id": "srd51:gnom",
+    "id": "2014:gnom",
     "slug": "gnom",
     "source": "srd51",
     "edition": "2014",
@@ -174,7 +174,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 7.5
   },
   {
-    "id": "srd51:felsengnom",
+    "id": "2014:felsengnom",
     "slug": "felsengnom",
     "source": "srd51",
     "edition": "2014",
@@ -191,7 +191,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": null
   },
   {
-    "id": "srd51:halbelf",
+    "id": "2014:halbelf",
     "slug": "halbelf",
     "source": "srd51",
     "edition": "2014",
@@ -213,7 +213,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 9
   },
   {
-    "id": "srd51:halbork",
+    "id": "2014:halbork",
     "slug": "halbork",
     "source": "srd51",
     "edition": "2014",
@@ -233,7 +233,7 @@ export const SRD51_SPECIES: readonly Species[] = [
     "speed": 9
   },
   {
-    "id": "srd51:tiefling",
+    "id": "2014:tiefling",
     "slug": "tiefling",
     "source": "srd51",
     "edition": "2014",

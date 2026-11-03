@@ -68,7 +68,7 @@ describe('LevelUpCharacter', () => {
 
   it('Given einen neuen Zauber, When aufgestiegen wird, Then steht er beim Magier', async () => {
     const { levelUp, view } = await aWizard();
-    await levelUp(toLevel2, { learn: ['srd51:magisches-geschoss'], forget: [] });
+    await levelUp(toLevel2, { learn: ['2014:magisches-geschoss'], forget: [] });
 
     const { character } = await view();
 
@@ -106,7 +106,7 @@ describe('LevelUpCharacter', () => {
     await levelUp({
       ...toLevel2,
       subclass: null,
-      feat: { kind: 'feat', id: 'srd51:ringer', name: 'Ringer', ability: 'strength' },
+      feat: { kind: 'feat', id: '2014:ringer', name: 'Ringer', ability: 'strength' },
     });
 
     const { features, sheet } = await view();

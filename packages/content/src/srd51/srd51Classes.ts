@@ -37,7 +37,7 @@ function parseClass(
   const table = parseClassTable(document.body(section), SRD51_CLASS_TABLE_COLUMNS[spec.name]);
   const ability = spellcastingAbility(document, section);
   return {
-    id: contentId(SOURCE, slugify(spec.name)),
+    id: contentId('2014', slugify(spec.name)),
     slug: slugify(spec.name),
     source: SOURCE,
     edition: '2014',

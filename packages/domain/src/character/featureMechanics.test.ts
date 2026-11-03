@@ -14,7 +14,7 @@ import { type LevelUp, levelUpProblems, withoutLastLevel } from './levelUp';
 import { resolveBuild, sheetInputOf } from './resolvedBuild';
 
 const aFeature = (changes: Partial<Feature> & Pick<Feature, 'name'>): Feature => ({
-  id: `srd51:${changes.name.toLowerCase()}`,
+  id: `2014:${changes.name.toLowerCase()}`,
   slug: changes.name.toLowerCase(),
   source: 'srd51',
   edition: '2014',
@@ -33,7 +33,7 @@ const aFeature = (changes: Partial<Feature> & Pick<Feature, 'name'>): Feature =>
 });
 
 const aClass = (changes: Partial<ClassDescription> & Pick<ClassDescription, 'name' | 'key'>): ClassDescription => ({
-  id: `srd51:${changes.name.toLowerCase()}`,
+  id: `2014:${changes.name.toLowerCase()}`,
   slug: changes.name.toLowerCase(),
   source: 'srd51',
   edition: '2014',
@@ -158,7 +158,7 @@ const buildOf = (classId: string, changes: Partial<CharacterBuild> = {}, level =
   ...changes,
 });
 
-const picksOf = (names: readonly string[]) => names.map((name) => ({ id: `srd51:${name.toLowerCase()}`, name }));
+const picksOf = (names: readonly string[]) => names.map((name) => ({ id: `2014:${name.toLowerCase()}`, name }));
 
 const fighter = (picks: readonly string[]) =>
   buildOf(FIGHTER.id, {

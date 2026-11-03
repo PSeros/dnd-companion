@@ -27,7 +27,7 @@ const add = (itemId: string, quantity = 1): InventoryChange => ({
 
 describe('ChangeInventory', () => {
   it('Given ein Kettenhemd, When es am Körper liegt, Then bestimmt es die RK (13 + GES max. 2)', async () => {
-    const { view } = await aCharacterWith(add('srd51:kettenhemd'));
+    const { view } = await aCharacterWith(add('2014:kettenhemd'));
 
     const { sheet } = await view();
 
@@ -35,7 +35,7 @@ describe('ChangeInventory', () => {
   });
 
   it('Given ein Kettenhemd und ein Schild, When das Schild in den Rucksack kommt, Then sinkt die RK um 2', async () => {
-    const { view, change } = await aCharacterWith(add('srd51:kettenhemd'), add('srd51:schild'), add('srd51:rucksack'));
+    const { view, change } = await aCharacterWith(add('2014:kettenhemd'), add('2014:schild'), add('2014:rucksack'));
     const entries = (await view()).inventory.entries;
     const id = (name: string) => entries.find((entry) => entry.item?.name === name)?.entry.id as InventoryEntryId;
     const before = (await view()).sheet?.armorClass;
@@ -46,7 +46,7 @@ describe('ChangeInventory', () => {
   });
 
   it('Given eine Entdeckerausrüstung, When sie hinzukommt, Then liegen die Fackeln im Rucksack', async () => {
-    const { view } = await aCharacterWith(add('srd51:entdeckerausruestung'));
+    const { view } = await aCharacterWith(add('2014:entdeckerausruestung'));
 
     const { inventory } = await view();
 
@@ -59,7 +59,7 @@ describe('ChangeInventory', () => {
   });
 
   it('Given ein Ring des Schutzes, When er eingestimmt wird, Then steigt die RK um 1', async () => {
-    const { view, change } = await aCharacterWith(add('srd51:ring-des-schutzes'));
+    const { view, change } = await aCharacterWith(add('2014:ring-des-schutzes'));
     const [ring] = (await view()).inventory.entries;
 
     await change({ kind: 'setAttunement', entryId: ring?.entry.id as InventoryEntryId, attuned: true });
@@ -68,7 +68,7 @@ describe('ChangeInventory', () => {
   });
 
   it('Given ein Dolch, When der Bogen berechnet wird, Then nennt er Angriff und Schaden mit Geschicklichkeit', async () => {
-    const { view } = await aCharacterWith(add('srd51:dolch'));
+    const { view } = await aCharacterWith(add('2014:dolch'));
 
     const [dagger] = (await view()).inventory.entries;
 
@@ -80,7 +80,7 @@ describe('ChangeInventory', () => {
   });
 
   it('Given eine Fackel, When sie eingestimmt werden soll, Then verlangt sie keine Einstimmung', async () => {
-    const { view, change } = await aCharacterWith(add('srd51:fackel'));
+    const { view, change } = await aCharacterWith(add('2014:fackel'));
     const [torch] = (await view()).inventory.entries;
 
     const attuning = change({ kind: 'setAttunement', entryId: torch?.entry.id as InventoryEntryId, attuned: true });
@@ -113,7 +113,7 @@ describe('ChangeInventory', () => {
   it('Given ein unbekannter Gegenstand, When er hinzugefügt werden soll, Then gibt es ihn nicht', async () => {
     const { change } = await aCharacterWith();
 
-    await expect(change(add('srd51:gibt-es-nicht'))).rejects.toThrow(CompendiumEntryNotFoundError);
+    await expect(change(add('2014:gibt-es-nicht'))).rejects.toThrow(CompendiumEntryNotFoundError);
   });
 
   it('Given 10 GM, When 12 GM gezahlt werden, Then reicht es nicht – mit Wechseln aus Platin aber schon', async () => {
@@ -135,7 +135,7 @@ describe('ChangeInventory', () => {
     const changing = characters.changeInventory.execute({
       actorId: characters.user('Morn'),
       characterId,
-      change: add('srd51:fackel'),
+      change: add('2014:fackel'),
     });
 
     await expect(changing).rejects.toThrow(CharacterNotFoundError);

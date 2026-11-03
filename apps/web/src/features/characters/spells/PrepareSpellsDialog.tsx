@@ -97,7 +97,9 @@ function ClassSpells(props: {
   const [allClasses, setAllClasses] = useState(spellClass.spellList === null);
   const chosen = new Map(spellClass.entries.map((entry) => [entry.spellId, entry]));
   const spellList = allClasses ? null : spellClass.spellList;
-  const options = props.options.filter((option) => offered(option, { level, spellList, query }));
+  const options = props.options.filter((option) =>
+    offered(option, { level, spellList: chosen.has(option.id) ? null : spellList, query }),
+  );
   const counter = counterOf(spellClass, level);
   return (
     <div className="flex min-h-0 flex-1 flex-col gap-3">
@@ -257,6 +259,7 @@ function Tabs(props: {
   );
 }
 
+/** Gewählte Zauber übergehen die Klassenliste, damit sie sich abwählen lassen – auch wenn sie im Kompendium fehlen. */
 function offered(
   option: SpellOption,
   filter: { readonly level: number; readonly spellList: SpellcastingClass | null; readonly query: string },

@@ -72,7 +72,7 @@ function parseSpells(document: StructuredDocument): Spell[] {
         higherLevelLabels: HIGHER_LEVEL_LABELS,
       });
       return {
-        id: contentId(SOURCE, slugify(name)),
+        id: contentId('2024', slugify(name)),
         slug: slugify(name),
         source: SOURCE,
         edition: EDITION,
@@ -99,7 +99,7 @@ function parseConditions(document: StructuredDocument): ConditionRule[] {
     (line) => parseHeading(line) !== null,
   ).map((condition) => ({
     ...condition,
-    id: contentId(SOURCE, slugify(condition.name)),
+    id: contentId('2024', slugify(condition.name)),
     slug: slugify(condition.name),
     source: SOURCE,
     edition: EDITION,

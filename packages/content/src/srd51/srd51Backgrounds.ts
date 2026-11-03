@@ -24,7 +24,7 @@ function background(document: StructuredDocument, heading: Heading): Background 
   const fields = runInFields(lines);
   const characteristics = details.find((detail) => detail.title === CHARACTERISTICS);
   return {
-    id: contentId(SOURCE, slugify(heading.title)),
+    id: contentId('2014', slugify(heading.title)),
     slug: slugify(heading.title),
     source: SOURCE,
     edition: '2014',

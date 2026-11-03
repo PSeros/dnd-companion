@@ -4,7 +4,7 @@ import { filterSpells } from './spellFilter';
 
 function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
   return {
-    id: `srd51:${overrides.name}`,
+    id: `2014:${overrides.name}`,
     slug: overrides.name,
     source: 'srd51',
     edition: '2014',

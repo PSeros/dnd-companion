@@ -11,9 +11,9 @@ import { CharacterNotFoundError, CompendiumEntryNotFoundError } from '../errors'
 import type { SpellChange } from './spellChange';
 import type { StateChange } from './stateChange';
 
-const MAGIC_MISSILE = 'srd51:magisches-geschoss';
-const DETECT_MAGIC = 'srd51:magie-entdecken';
-const FIRE_BOLT = 'srd51:feuerpfeil';
+const MAGIC_MISSILE = '2014:magisches-geschoss';
+const DETECT_MAGIC = '2014:magie-entdecken';
+const FIRE_BOLT = '2014:feuerpfeil';
 
 async function aWizardWith(...changes: SpellChange[]) {
   const characters = new CharacterTestbed();
@@ -80,7 +80,7 @@ describe('ChangeSpells', () => {
   it('Given einen Charakter nach 2014, When er einen Zauber von 2024 lernen will, Then gibt es ihn nicht', async () => {
     const { changeSpells } = await aWizardWith();
 
-    await expect(changeSpells(learn('srd521:magisches-geschoss'))).rejects.toThrow(CompendiumEntryNotFoundError);
+    await expect(changeSpells(learn('2024:magisches-geschoss'))).rejects.toThrow(CompendiumEntryNotFoundError);
   });
 
   it('Given einen fremden Charakter, When jemand dessen Zauber ändern will, Then gibt es ihn nicht', async () => {

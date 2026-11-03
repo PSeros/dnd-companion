@@ -16,7 +16,7 @@ export function toggledPick(demand: ChoiceDemand, option: ChoicePick): FeatureSe
   return { featureId: demand.feature.id, picks };
 }
 
-/** Kompendium-Kennung `quelle:slug` (Pakete: `pack:name:slug`) → Slug für Links und Tooltips */
+/** Kompendium-Kennung `regelversion:slug` → Slug für Links und Tooltips */
 export function slugOfPick(pick: ChoicePick): string {
   return pick.id.slice(pick.id.lastIndexOf(':') + 1);
 }

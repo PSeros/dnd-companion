@@ -44,7 +44,7 @@ export function SpellsTab(props: { readonly view: CharacterView; readonly input:
                 <PrepareSpellsDialog
                   characterId={view.character.id}
                   classes={prepareClasses(view.spells)}
-                  options={input.options}
+                  options={[...input.options, ...missingOptions(view.spells)]}
                 />
               </EditableOnly>
             )
@@ -66,6 +66,24 @@ function prepareClasses(spells: CharacterSpellsView): PrepareClass[] {
         alwaysPrepared: entry.alwaysPrepared,
       })),
   }));
+}
+
+/** Zauber des Charakters, die im Kompendium fehlen (etwa ein entferntes Paket) */
+function missingOptions(spells: CharacterSpellsView): SpellOption[] {
+  return spells.entries.flatMap(({ entry, spell }) =>
+    spell === null
+      ? [
+          {
+            id: entry.spell.id,
+            name: entry.spell.name,
+            level: entry.spell.level,
+            classes: [],
+            ritual: false,
+            concentration: false,
+          },
+        ]
+      : [],
+  );
 }
 
 /** Den Reiter gibt es nur für Charaktere, die zaubern oder Zauber haben. */

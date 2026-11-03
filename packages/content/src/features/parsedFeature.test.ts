@@ -19,7 +19,7 @@ describe('toFeatures', () => {
 
   it('macht Merkmale über ihre Herkunft eindeutig', () => {
     expect(toFeatures([darkvision], 'srd51', '2014')[0]).toMatchObject({
-      id: 'srd51:zwerg-dunkelsicht',
+      id: '2014:zwerg-dunkelsicht',
       slug: 'zwerg-dunkelsicht',
     });
   });

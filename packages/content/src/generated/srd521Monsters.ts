@@ -3,7 +3,7 @@ import type { Monster } from '@dnd/domain';
 
 export const SRD521_MONSTERS: readonly Monster[] = [
   {
-    "id": "srd521:aboleth",
+    "id": "2024:aboleth",
     "slug": "aboleth",
     "source": "srd521",
     "edition": "2024",
@@ -143,7 +143,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:adeliger",
+    "id": "2024:adeliger",
     "slug": "adeliger",
     "source": "srd521",
     "edition": "2024",
@@ -241,7 +241,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ankheg",
+    "id": "2024:ankheg",
     "slug": "ankheg",
     "source": "srd521",
     "edition": "2024",
@@ -336,7 +336,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:assassine",
+    "id": "2024:assassine",
     "slug": "assassine",
     "source": "srd521",
     "edition": "2024",
@@ -471,7 +471,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:atterkopp",
+    "id": "2024:atterkopp",
     "slug": "atterkopp",
     "source": "srd521",
     "edition": "2024",
@@ -611,7 +611,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:axtschnabel",
+    "id": "2024:axtschnabel",
     "slug": "axtschnabel",
     "source": "srd521",
     "edition": "2024",
@@ -689,7 +689,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:azer-waechter",
+    "id": "2024:azer-waechter",
     "slug": "azer-waechter",
     "source": "srd521",
     "edition": "2024",
@@ -783,7 +783,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:balor",
+    "id": "2024:balor",
     "slug": "balor",
     "source": "srd521",
     "edition": "2024",
@@ -927,7 +927,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:bandit",
+    "id": "2024:bandit",
     "slug": "bandit",
     "source": "srd521",
     "edition": "2024",
@@ -1022,7 +1022,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:banditenhauptmann",
+    "id": "2024:banditenhauptmann",
     "slug": "banditenhauptmann",
     "source": "srd521",
     "edition": "2024",
@@ -1137,7 +1137,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:bartteufel",
+    "id": "2024:bartteufel",
     "slug": "bartteufel",
     "source": "srd521",
     "edition": "2024",
@@ -1244,7 +1244,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:basilisk",
+    "id": "2024:basilisk",
     "slug": "basilisk",
     "source": "srd521",
     "edition": "2024",
@@ -1333,7 +1333,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:baumhirte",
+    "id": "2024:baumhirte",
     "slug": "baumhirte",
     "source": "srd521",
     "edition": "2024",
@@ -1443,7 +1443,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:behir",
+    "id": "2024:behir",
     "slug": "behir",
     "source": "srd521",
     "edition": "2024",
@@ -1557,7 +1557,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:belebte-ruestung",
+    "id": "2024:belebte-ruestung",
     "slug": "belebte-ruestung",
     "source": "srd521",
     "edition": "2024",
@@ -1640,7 +1640,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:belebtes-fliegendes-schwert",
+    "id": "2024:belebtes-fliegendes-schwert",
     "slug": "belebtes-fliegendes-schwert",
     "source": "srd521",
     "edition": "2024",
@@ -1719,7 +1719,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:belebter-teppich-des-erstickens",
+    "id": "2024:belebter-teppich-des-erstickens",
     "slug": "belebter-teppich-des-erstickens",
     "source": "srd521",
     "edition": "2024",
@@ -1797,7 +1797,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:berserker",
+    "id": "2024:berserker",
     "slug": "berserker",
     "source": "srd521",
     "edition": "2024",
@@ -1882,7 +1882,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:blauer-drachennestling",
+    "id": "2024:blauer-drachennestling",
     "slug": "blauer-drachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -1988,7 +1988,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-blauer-drache",
+    "id": "2024:junger-blauer-drache",
     "slug": "junger-blauer-drache",
     "source": "srd521",
     "edition": "2024",
@@ -2094,7 +2094,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-blauer-drache",
+    "id": "2024:ausgewachsener-blauer-drache",
     "slug": "ausgewachsener-blauer-drache",
     "source": "srd521",
     "edition": "2024",
@@ -2227,7 +2227,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-blauer-drache",
+    "id": "2024:uralter-blauer-drache",
     "slug": "uralter-blauer-drache",
     "source": "srd521",
     "edition": "2024",
@@ -2360,7 +2360,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:blutmuecke",
+    "id": "2024:blutmuecke",
     "slug": "blutmuecke",
     "source": "srd521",
     "edition": "2024",
@@ -2439,7 +2439,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:bronzedrachennestling",
+    "id": "2024:bronzedrachennestling",
     "slug": "bronzedrachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -2551,7 +2551,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-bronzedrache",
+    "id": "2024:junger-bronzedrache",
     "slug": "junger-bronzedrache",
     "source": "srd521",
     "edition": "2024",
@@ -2667,7 +2667,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-bronzedrache",
+    "id": "2024:ausgewachsener-bronzedrache",
     "slug": "ausgewachsener-bronzedrache",
     "source": "srd521",
     "edition": "2024",
@@ -2814,7 +2814,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-bronzedrache",
+    "id": "2024:uralter-bronzedrache",
     "slug": "uralter-bronzedrache",
     "source": "srd521",
     "edition": "2024",
@@ -2961,7 +2961,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:chimaere",
+    "id": "2024:chimaere",
     "slug": "chimaere",
     "source": "srd521",
     "edition": "2024",
@@ -3087,7 +3087,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:chuul",
+    "id": "2024:chuul",
     "slug": "chuul",
     "source": "srd521",
     "edition": "2024",
@@ -3192,7 +3192,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:couatl",
+    "id": "2024:couatl",
     "slug": "couatl",
     "source": "srd521",
     "edition": "2024",
@@ -3293,7 +3293,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:deva",
+    "id": "2024:deva",
     "slug": "deva",
     "source": "srd521",
     "edition": "2024",
@@ -3415,7 +3415,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:doppelgaenger",
+    "id": "2024:doppelgaenger",
     "slug": "doppelgaenger",
     "source": "srd521",
     "edition": "2024",
@@ -3523,7 +3523,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:drachenschildkroete",
+    "id": "2024:drachenschildkroete",
     "slug": "drachenschildkroete",
     "source": "srd521",
     "edition": "2024",
@@ -3639,7 +3639,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:dretch",
+    "id": "2024:dretch",
     "slug": "dretch",
     "source": "srd521",
     "edition": "2024",
@@ -3724,7 +3724,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:drinne",
+    "id": "2024:drinne",
     "slug": "drinne",
     "source": "srd521",
     "edition": "2024",
@@ -3855,7 +3855,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:druide",
+    "id": "2024:druide",
     "slug": "druide",
     "source": "srd521",
     "edition": "2024",
@@ -3980,7 +3980,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:dryade",
+    "id": "2024:dryade",
     "slug": "dryade",
     "source": "srd521",
     "edition": "2024",
@@ -4110,7 +4110,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:dschinni",
+    "id": "2024:dschinni",
     "slug": "dschinni",
     "source": "srd521",
     "edition": "2024",
@@ -4243,7 +4243,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:duestermantel",
+    "id": "2024:duestermantel",
     "slug": "duestermantel",
     "source": "srd521",
     "edition": "2024",
@@ -4332,7 +4332,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:einhorn",
+    "id": "2024:einhorn",
     "slug": "einhorn",
     "source": "srd521",
     "edition": "2024",
@@ -4464,7 +4464,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eisengolem",
+    "id": "2024:eisengolem",
     "slug": "eisengolem",
     "source": "srd521",
     "edition": "2024",
@@ -4589,7 +4589,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eisteufel",
+    "id": "2024:eisteufel",
     "slug": "eisteufel",
     "source": "srd521",
     "edition": "2024",
@@ -4729,7 +4729,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:erdelementar",
+    "id": "2024:erdelementar",
     "slug": "erdelementar",
     "source": "srd521",
     "edition": "2024",
@@ -4840,7 +4840,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:erinnye",
+    "id": "2024:erinnye",
     "slug": "erinnye",
     "source": "srd521",
     "edition": "2024",
@@ -4967,7 +4967,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:erwachter-baum",
+    "id": "2024:erwachter-baum",
     "slug": "erwachter-baum",
     "source": "srd521",
     "edition": "2024",
@@ -5045,7 +5045,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:erwachter-busch",
+    "id": "2024:erwachter-busch",
     "slug": "erwachter-busch",
     "source": "srd521",
     "edition": "2024",
@@ -5123,7 +5123,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ettin",
+    "id": "2024:ettin",
     "slug": "ettin",
     "source": "srd521",
     "edition": "2024",
@@ -5227,7 +5227,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eulenbaer",
+    "id": "2024:eulenbaer",
     "slug": "eulenbaer",
     "source": "srd521",
     "edition": "2024",
@@ -5316,7 +5316,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:feengeist",
+    "id": "2024:feengeist",
     "slug": "feengeist",
     "source": "srd521",
     "edition": "2024",
@@ -5430,7 +5430,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:feuerelementar",
+    "id": "2024:feuerelementar",
     "slug": "feuerelementar",
     "source": "srd521",
     "edition": "2024",
@@ -5534,7 +5534,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:feuerriese",
+    "id": "2024:feuerriese",
     "slug": "feuerriese",
     "source": "srd521",
     "edition": "2024",
@@ -5652,7 +5652,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:fleischgolem",
+    "id": "2024:fleischgolem",
     "slug": "fleischgolem",
     "source": "srd521",
     "edition": "2024",
@@ -5766,7 +5766,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:flimmerhund",
+    "id": "2024:flimmerhund",
     "slug": "flimmerhund",
     "source": "srd521",
     "edition": "2024",
@@ -5859,7 +5859,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:frostriese",
+    "id": "2024:frostriese",
     "slug": "frostriese",
     "source": "srd521",
     "edition": "2024",
@@ -5983,7 +5983,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gallertwuerfel",
+    "id": "2024:gallertwuerfel",
     "slug": "gallertwuerfel",
     "source": "srd521",
     "edition": "2024",
@@ -6077,7 +6077,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gargyl",
+    "id": "2024:gargyl",
     "slug": "gargyl",
     "source": "srd521",
     "edition": "2024",
@@ -6172,7 +6172,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:geist",
+    "id": "2024:geist",
     "slug": "geist",
     "source": "srd521",
     "edition": "2024",
@@ -6282,7 +6282,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:geisternaga",
+    "id": "2024:geisternaga",
     "slug": "geisternaga",
     "source": "srd521",
     "edition": "2024",
@@ -6397,7 +6397,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gemeiner",
+    "id": "2024:gemeiner",
     "slug": "gemeiner",
     "source": "srd521",
     "edition": "2024",
@@ -6482,7 +6482,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ghul",
+    "id": "2024:ghul",
     "slug": "ghul",
     "source": "srd521",
     "edition": "2024",
@@ -6586,7 +6586,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:glabrezu",
+    "id": "2024:glabrezu",
     "slug": "glabrezu",
     "source": "srd521",
     "edition": "2024",
@@ -6701,7 +6701,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gladiator",
+    "id": "2024:gladiator",
     "slug": "gladiator",
     "source": "srd521",
     "edition": "2024",
@@ -6805,7 +6805,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gnollkrieger",
+    "id": "2024:gnollkrieger",
     "slug": "gnollkrieger",
     "source": "srd521",
     "edition": "2024",
@@ -6905,7 +6905,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:goblin-scherge",
+    "id": "2024:goblin-scherge",
     "slug": "goblin-scherge",
     "source": "srd521",
     "edition": "2024",
@@ -6996,7 +6996,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:goblinkrieger",
+    "id": "2024:goblinkrieger",
     "slug": "goblinkrieger",
     "source": "srd521",
     "edition": "2024",
@@ -7113,7 +7113,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:goblin-boss",
+    "id": "2024:goblin-boss",
     "slug": "goblin-boss",
     "source": "srd521",
     "edition": "2024",
@@ -7241,7 +7241,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:golddrachennestling",
+    "id": "2024:golddrachennestling",
     "slug": "golddrachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -7353,7 +7353,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-golddrache",
+    "id": "2024:junger-golddrache",
     "slug": "junger-golddrache",
     "source": "srd521",
     "edition": "2024",
@@ -7473,7 +7473,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-golddrache",
+    "id": "2024:ausgewachsener-golddrache",
     "slug": "ausgewachsener-golddrache",
     "source": "srd521",
     "edition": "2024",
@@ -7624,7 +7624,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-golddrache",
+    "id": "2024:uralter-golddrache",
     "slug": "uralter-golddrache",
     "source": "srd521",
     "edition": "2024",
@@ -7775,7 +7775,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gorgone",
+    "id": "2024:gorgone",
     "slug": "gorgone",
     "source": "srd521",
     "edition": "2024",
@@ -7869,7 +7869,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:grauschlick",
+    "id": "2024:grauschlick",
     "slug": "grauschlick",
     "source": "srd521",
     "edition": "2024",
@@ -7964,7 +7964,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:greif",
+    "id": "2024:greif",
     "slug": "greif",
     "source": "srd521",
     "edition": "2024",
@@ -8053,7 +8053,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:grick",
+    "id": "2024:grick",
     "slug": "grick",
     "source": "srd521",
     "edition": "2024",
@@ -8158,7 +8158,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:grimlock",
+    "id": "2024:grimlock",
     "slug": "grimlock",
     "source": "srd521",
     "edition": "2024",
@@ -8255,7 +8255,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:grottenschratkrieger",
+    "id": "2024:grottenschratkrieger",
     "slug": "grottenschratkrieger",
     "source": "srd521",
     "edition": "2024",
@@ -8366,7 +8366,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:grottenschratpirscher",
+    "id": "2024:grottenschratpirscher",
     "slug": "grottenschratpirscher",
     "source": "srd521",
     "edition": "2024",
@@ -8488,7 +8488,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gruftschrecken",
+    "id": "2024:gruftschrecken",
     "slug": "gruftschrecken",
     "source": "srd521",
     "edition": "2024",
@@ -8617,7 +8617,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:grul",
+    "id": "2024:grul",
     "slug": "grul",
     "source": "srd521",
     "edition": "2024",
@@ -8722,7 +8722,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gruener-drachennestling",
+    "id": "2024:gruener-drachennestling",
     "slug": "gruener-drachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -8834,7 +8834,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-gruener-drache",
+    "id": "2024:junger-gruener-drache",
     "slug": "junger-gruener-drache",
     "source": "srd521",
     "edition": "2024",
@@ -8950,7 +8950,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-gruener-drache",
+    "id": "2024:ausgewachsener-gruener-drache",
     "slug": "ausgewachsener-gruener-drache",
     "source": "srd521",
     "edition": "2024",
@@ -9096,7 +9096,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-gruener-drache",
+    "id": "2024:uralter-gruener-drache",
     "slug": "uralter-gruener-drache",
     "source": "srd521",
     "edition": "2024",
@@ -9242,7 +9242,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:gruene-vettel",
+    "id": "2024:gruene-vettel",
     "slug": "gruene-vettel",
     "source": "srd521",
     "edition": "2024",
@@ -9369,7 +9369,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:halbdrache",
+    "id": "2024:halbdrache",
     "slug": "halbdrache",
     "source": "srd521",
     "edition": "2024",
@@ -9482,7 +9482,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:harpyie",
+    "id": "2024:harpyie",
     "slug": "harpyie",
     "source": "srd521",
     "edition": "2024",
@@ -9566,7 +9566,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hezrou",
+    "id": "2024:hezrou",
     "slug": "hezrou",
     "source": "srd521",
     "edition": "2024",
@@ -9678,7 +9678,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hobgoblin-krieger",
+    "id": "2024:hobgoblin-krieger",
     "slug": "hobgoblin-krieger",
     "source": "srd521",
     "edition": "2024",
@@ -9785,7 +9785,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hobgoblin-hauptmann",
+    "id": "2024:hobgoblin-hauptmann",
     "slug": "hobgoblin-hauptmann",
     "source": "srd521",
     "edition": "2024",
@@ -9902,7 +9902,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hoellenhund",
+    "id": "2024:hoellenhund",
     "slug": "hoellenhund",
     "source": "srd521",
     "edition": "2024",
@@ -10006,7 +10006,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hoellenschlundteufel",
+    "id": "2024:hoellenschlundteufel",
     "slug": "hoellenschlundteufel",
     "source": "srd521",
     "edition": "2024",
@@ -10164,7 +10164,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:homunkulus",
+    "id": "2024:homunkulus",
     "slug": "homunkulus",
     "source": "srd521",
     "edition": "2024",
@@ -10249,7 +10249,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hornteufel",
+    "id": "2024:hornteufel",
     "slug": "hornteufel",
     "source": "srd521",
     "edition": "2024",
@@ -10372,7 +10372,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:huegelriese",
+    "id": "2024:huegelriese",
     "slug": "huegelriese",
     "source": "srd521",
     "edition": "2024",
@@ -10476,7 +10476,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hydra",
+    "id": "2024:hydra",
     "slug": "hydra",
     "source": "srd521",
     "edition": "2024",
@@ -10581,7 +10581,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ifrit",
+    "id": "2024:ifrit",
     "slug": "ifrit",
     "source": "srd521",
     "edition": "2024",
@@ -10709,7 +10709,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:inkubus",
+    "id": "2024:inkubus",
     "slug": "inkubus",
     "source": "srd521",
     "edition": "2024",
@@ -10831,7 +10831,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:irrlicht",
+    "id": "2024:irrlicht",
     "slug": "irrlicht",
     "source": "srd521",
     "edition": "2024",
@@ -10937,7 +10937,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kettenteufel",
+    "id": "2024:kettenteufel",
     "slug": "kettenteufel",
     "source": "srd521",
     "edition": "2024",
@@ -11044,7 +11044,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:klingenteufel",
+    "id": "2024:klingenteufel",
     "slug": "klingenteufel",
     "source": "srd521",
     "edition": "2024",
@@ -11191,7 +11191,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:knochenteufel",
+    "id": "2024:knochenteufel",
     "slug": "knochenteufel",
     "source": "srd521",
     "edition": "2024",
@@ -11318,7 +11318,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:koboldkrieger",
+    "id": "2024:koboldkrieger",
     "slug": "koboldkrieger",
     "source": "srd521",
     "edition": "2024",
@@ -11407,7 +11407,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:krabbelnde-klauen-schwarm",
+    "id": "2024:krabbelnde-klauen-schwarm",
     "slug": "krabbelnde-klauen-schwarm",
     "source": "srd521",
     "edition": "2024",
@@ -11492,7 +11492,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:krake",
+    "id": "2024:krake",
     "slug": "krake",
     "source": "srd521",
     "edition": "2024",
@@ -11629,7 +11629,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kriegerinfanterist",
+    "id": "2024:kriegerinfanterist",
     "slug": "kriegerinfanterist",
     "source": "srd521",
     "edition": "2024",
@@ -11714,7 +11714,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kriegerveteran",
+    "id": "2024:kriegerveteran",
     "slug": "kriegerveteran",
     "source": "srd521",
     "edition": "2024",
@@ -11829,7 +11829,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kultist",
+    "id": "2024:kultist",
     "slug": "kultist",
     "source": "srd521",
     "edition": "2024",
@@ -11922,7 +11922,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kultistenfanatiker",
+    "id": "2024:kultistenfanatiker",
     "slug": "kultistenfanatiker",
     "source": "srd521",
     "edition": "2024",
@@ -12030,7 +12030,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kupferdrachennestling",
+    "id": "2024:kupferdrachennestling",
     "slug": "kupferdrachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -12131,7 +12131,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-kupferdrache",
+    "id": "2024:junger-kupferdrache",
     "slug": "junger-kupferdrache",
     "source": "srd521",
     "edition": "2024",
@@ -12241,7 +12241,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-kupferdrache",
+    "id": "2024:ausgewachsener-kupferdrache",
     "slug": "ausgewachsener-kupferdrache",
     "source": "srd521",
     "edition": "2024",
@@ -12383,7 +12383,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-kupferdrache",
+    "id": "2024:uralter-kupferdrache",
     "slug": "uralter-kupferdrache",
     "source": "srd521",
     "edition": "2024",
@@ -12525,7 +12525,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:lamia",
+    "id": "2024:lamia",
     "slug": "lamia",
     "source": "srd521",
     "edition": "2024",
@@ -12642,7 +12642,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:landhai",
+    "id": "2024:landhai",
     "slug": "landhai",
     "source": "srd521",
     "edition": "2024",
@@ -12742,7 +12742,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:lehmgolem",
+    "id": "2024:lehmgolem",
     "slug": "lehmgolem",
     "source": "srd521",
     "edition": "2024",
@@ -12857,7 +12857,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:lemure",
+    "id": "2024:lemure",
     "slug": "lemure",
     "source": "srd521",
     "edition": "2024",
@@ -12943,7 +12943,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:lich",
+    "id": "2024:lich",
     "slug": "lich",
     "source": "srd521",
     "edition": "2024",
@@ -13099,7 +13099,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:luftelementar",
+    "id": "2024:luftelementar",
     "slug": "luftelementar",
     "source": "srd521",
     "edition": "2024",
@@ -13194,7 +13194,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:magier",
+    "id": "2024:magier",
     "slug": "magier",
     "source": "srd521",
     "edition": "2024",
@@ -13310,7 +13310,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:erzmagier",
+    "id": "2024:erzmagier",
     "slug": "erzmagier",
     "source": "srd521",
     "edition": "2024",
@@ -13432,7 +13432,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:magmin",
+    "id": "2024:magmin",
     "slug": "magmin",
     "source": "srd521",
     "edition": "2024",
@@ -13522,7 +13522,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:mantikor",
+    "id": "2024:mantikor",
     "slug": "mantikor",
     "source": "srd521",
     "edition": "2024",
@@ -13622,7 +13622,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:mantler",
+    "id": "2024:mantler",
     "slug": "mantler",
     "source": "srd521",
     "edition": "2024",
@@ -13744,7 +13744,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:marilith",
+    "id": "2024:marilith",
     "slug": "marilith",
     "source": "srd521",
     "edition": "2024",
@@ -13873,7 +13873,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:medusa",
+    "id": "2024:medusa",
     "slug": "medusa",
     "source": "srd521",
     "edition": "2024",
@@ -14012,7 +14012,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:meervolk-scharmuetzler",
+    "id": "2024:meervolk-scharmuetzler",
     "slug": "meervolk-scharmuetzler",
     "source": "srd521",
     "edition": "2024",
@@ -14102,7 +14102,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:dampf-mephit",
+    "id": "2024:dampf-mephit",
     "slug": "dampf-mephit",
     "source": "srd521",
     "edition": "2024",
@@ -14207,7 +14207,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eis-mephit",
+    "id": "2024:eis-mephit",
     "slug": "eis-mephit",
     "source": "srd521",
     "edition": "2024",
@@ -14316,7 +14316,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:magma-mephit",
+    "id": "2024:magma-mephit",
     "slug": "magma-mephit",
     "source": "srd521",
     "edition": "2024",
@@ -14416,7 +14416,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:staub-mephit",
+    "id": "2024:staub-mephit",
     "slug": "staub-mephit",
     "source": "srd521",
     "edition": "2024",
@@ -14520,7 +14520,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:messingdrachennestling",
+    "id": "2024:messingdrachennestling",
     "slug": "messingdrachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -14621,7 +14621,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-messingdrache",
+    "id": "2024:junger-messingdrache",
     "slug": "junger-messingdrache",
     "source": "srd521",
     "edition": "2024",
@@ -14731,7 +14731,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-messingdrache",
+    "id": "2024:ausgewachsener-messingdrache",
     "slug": "ausgewachsener-messingdrache",
     "source": "srd521",
     "edition": "2024",
@@ -14877,7 +14877,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-messingdrache",
+    "id": "2024:uralter-messingdrache",
     "slug": "uralter-messingdrache",
     "source": "srd521",
     "edition": "2024",
@@ -15023,7 +15023,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:mimik",
+    "id": "2024:mimik",
     "slug": "mimik",
     "source": "srd521",
     "edition": "2024",
@@ -15139,7 +15139,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:minotaurus-von-baphomet",
+    "id": "2024:minotaurus-von-baphomet",
     "slug": "minotaurus-von-baphomet",
     "source": "srd521",
     "edition": "2024",
@@ -15247,7 +15247,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:modernder-schlurfer",
+    "id": "2024:modernder-schlurfer",
     "slug": "modernder-schlurfer",
     "source": "srd521",
     "edition": "2024",
@@ -15352,7 +15352,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:mumie",
+    "id": "2024:mumie",
     "slug": "mumie",
     "source": "srd521",
     "edition": "2024",
@@ -15446,7 +15446,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:mumienfuerst",
+    "id": "2024:mumienfuerst",
     "slug": "mumienfuerst",
     "source": "srd521",
     "edition": "2024",
@@ -15614,7 +15614,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:nachtmahr",
+    "id": "2024:nachtmahr",
     "slug": "nachtmahr",
     "source": "srd521",
     "edition": "2024",
@@ -15714,7 +15714,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:nachtvettel",
+    "id": "2024:nachtvettel",
     "slug": "nachtvettel",
     "source": "srd521",
     "edition": "2024",
@@ -15846,7 +15846,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:nalfeshnee",
+    "id": "2024:nalfeshnee",
     "slug": "nalfeshnee",
     "source": "srd521",
     "edition": "2024",
@@ -15965,7 +15965,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ockergallerte",
+    "id": "2024:ockergallerte",
     "slug": "ockergallerte",
     "source": "srd521",
     "edition": "2024",
@@ -16061,7 +16061,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:oger",
+    "id": "2024:oger",
     "slug": "oger",
     "source": "srd521",
     "edition": "2024",
@@ -16155,7 +16155,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:oni",
+    "id": "2024:oni",
     "slug": "oni",
     "source": "srd521",
     "edition": "2024",
@@ -16295,7 +16295,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:otyugh",
+    "id": "2024:otyugh",
     "slug": "otyugh",
     "source": "srd521",
     "edition": "2024",
@@ -16399,7 +16399,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pegasus",
+    "id": "2024:pegasus",
     "slug": "pegasus",
     "source": "srd521",
     "edition": "2024",
@@ -16488,7 +16488,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pferdegreif",
+    "id": "2024:pferdegreif",
     "slug": "pferdegreif",
     "source": "srd521",
     "edition": "2024",
@@ -16583,7 +16583,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:phasenspinne",
+    "id": "2024:phasenspinne",
     "slug": "phasenspinne",
     "source": "srd521",
     "edition": "2024",
@@ -16699,7 +16699,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kreischerpilz",
+    "id": "2024:kreischerpilz",
     "slug": "kreischerpilz",
     "source": "srd521",
     "edition": "2024",
@@ -16766,7 +16766,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:violetter-pilz",
+    "id": "2024:violetter-pilz",
     "slug": "violetter-pilz",
     "source": "srd521",
     "edition": "2024",
@@ -16849,7 +16849,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pirat",
+    "id": "2024:pirat",
     "slug": "pirat",
     "source": "srd521",
     "edition": "2024",
@@ -16938,7 +16938,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:piratenkapitaen",
+    "id": "2024:piratenkapitaen",
     "slug": "piratenkapitaen",
     "source": "srd521",
     "edition": "2024",
@@ -17059,7 +17059,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:planetar",
+    "id": "2024:planetar",
     "slug": "planetar",
     "source": "srd521",
     "edition": "2024",
@@ -17187,7 +17187,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:plapperndes-hundertmaul",
+    "id": "2024:plapperndes-hundertmaul",
     "slug": "plapperndes-hundertmaul",
     "source": "srd521",
     "edition": "2024",
@@ -17297,7 +17297,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:priester-akolyth",
+    "id": "2024:priester-akolyth",
     "slug": "priester-akolyth",
     "source": "srd521",
     "edition": "2024",
@@ -17419,7 +17419,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:priester",
+    "id": "2024:priester",
     "slug": "priester",
     "source": "srd521",
     "edition": "2024",
@@ -17550,7 +17550,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pseudodrache",
+    "id": "2024:pseudodrache",
     "slug": "pseudodrache",
     "source": "srd521",
     "edition": "2024",
@@ -17654,7 +17654,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:purpurwurm",
+    "id": "2024:purpurwurm",
     "slug": "purpurwurm",
     "source": "srd521",
     "edition": "2024",
@@ -17771,7 +17771,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:quasit",
+    "id": "2024:quasit",
     "slug": "quasit",
     "source": "srd521",
     "edition": "2024",
@@ -17877,7 +17877,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rakshasa",
+    "id": "2024:rakshasa",
     "slug": "rakshasa",
     "source": "srd521",
     "edition": "2024",
@@ -17999,7 +17999,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:remorhaz",
+    "id": "2024:remorhaz",
     "slug": "remorhaz",
     "source": "srd521",
     "edition": "2024",
@@ -18095,7 +18095,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ritter",
+    "id": "2024:ritter",
     "slug": "ritter",
     "source": "srd521",
     "edition": "2024",
@@ -18211,7 +18211,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:roch",
+    "id": "2024:roch",
     "slug": "roch",
     "source": "srd521",
     "edition": "2024",
@@ -18322,7 +18322,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rostmonster",
+    "id": "2024:rostmonster",
     "slug": "rostmonster",
     "source": "srd521",
     "edition": "2024",
@@ -18427,7 +18427,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:roter-drachennestling",
+    "id": "2024:roter-drachennestling",
     "slug": "roter-drachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -18533,7 +18533,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-roter-drache",
+    "id": "2024:junger-roter-drache",
     "slug": "junger-roter-drache",
     "source": "srd521",
     "edition": "2024",
@@ -18639,7 +18639,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-roter-drache",
+    "id": "2024:ausgewachsener-roter-drache",
     "slug": "ausgewachsener-roter-drache",
     "source": "srd521",
     "edition": "2024",
@@ -18772,7 +18772,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-roter-drache",
+    "id": "2024:uralter-roter-drache",
     "slug": "uralter-roter-drache",
     "source": "srd521",
     "edition": "2024",
@@ -18905,7 +18905,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:sahuagin-krieger",
+    "id": "2024:sahuagin-krieger",
     "slug": "sahuagin-krieger",
     "source": "srd521",
     "edition": "2024",
@@ -19016,7 +19016,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:salamander",
+    "id": "2024:salamander",
     "slug": "salamander",
     "source": "srd521",
     "edition": "2024",
@@ -19116,7 +19116,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:satyr",
+    "id": "2024:satyr",
     "slug": "satyr",
     "source": "srd521",
     "edition": "2024",
@@ -19218,7 +19218,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schatten",
+    "id": "2024:schatten",
     "slug": "schatten",
     "source": "srd521",
     "edition": "2024",
@@ -19318,7 +19318,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schildwaechter",
+    "id": "2024:schildwaechter",
     "slug": "schildwaechter",
     "source": "srd521",
     "edition": "2024",
@@ -19428,7 +19428,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schreckgespenst",
+    "id": "2024:schreckgespenst",
     "slug": "schreckgespenst",
     "source": "srd521",
     "edition": "2024",
@@ -19518,7 +19518,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schreckhahn",
+    "id": "2024:schreckhahn",
     "slug": "schreckhahn",
     "source": "srd521",
     "edition": "2024",
@@ -19597,7 +19597,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schwarzer-drachennestling",
+    "id": "2024:schwarzer-drachennestling",
     "slug": "schwarzer-drachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -19709,7 +19709,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-schwarzer-drache",
+    "id": "2024:junger-schwarzer-drache",
     "slug": "junger-schwarzer-drache",
     "source": "srd521",
     "edition": "2024",
@@ -19821,7 +19821,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-schwarzer-drache",
+    "id": "2024:ausgewachsener-schwarzer-drache",
     "slug": "ausgewachsener-schwarzer-drache",
     "source": "srd521",
     "edition": "2024",
@@ -19959,7 +19959,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-schwarzer-drache",
+    "id": "2024:uralter-schwarzer-drache",
     "slug": "uralter-schwarzer-drache",
     "source": "srd521",
     "edition": "2024",
@@ -20097,7 +20097,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schwarzer-blob",
+    "id": "2024:schwarzer-blob",
     "slug": "schwarzer-blob",
     "source": "srd521",
     "edition": "2024",
@@ -20198,7 +20198,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:seeoger",
+    "id": "2024:seeoger",
     "slug": "seeoger",
     "source": "srd521",
     "edition": "2024",
@@ -20320,7 +20320,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:seevettel",
+    "id": "2024:seevettel",
     "slug": "seevettel",
     "source": "srd521",
     "edition": "2024",
@@ -20425,7 +20425,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:seiler",
+    "id": "2024:seiler",
     "slug": "seiler",
     "source": "srd521",
     "edition": "2024",
@@ -20539,7 +20539,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:silberdrachennestling",
+    "id": "2024:silberdrachennestling",
     "slug": "silberdrachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -20644,7 +20644,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-silberdrache",
+    "id": "2024:junger-silberdrache",
     "slug": "junger-silberdrache",
     "source": "srd521",
     "edition": "2024",
@@ -20753,7 +20753,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-silberdrache",
+    "id": "2024:ausgewachsener-silberdrache",
     "slug": "ausgewachsener-silberdrache",
     "source": "srd521",
     "edition": "2024",
@@ -20894,7 +20894,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-silberdrache",
+    "id": "2024:uralter-silberdrache",
     "slug": "uralter-silberdrache",
     "source": "srd521",
     "edition": "2024",
@@ -21035,7 +21035,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:skelett",
+    "id": "2024:skelett",
     "slug": "skelett",
     "source": "srd521",
     "edition": "2024",
@@ -21129,7 +21129,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:streitross-skelett",
+    "id": "2024:streitross-skelett",
     "slug": "streitross-skelett",
     "source": "srd521",
     "edition": "2024",
@@ -21207,7 +21207,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:minotaurus-skelett",
+    "id": "2024:minotaurus-skelett",
     "slug": "minotaurus-skelett",
     "source": "srd521",
     "edition": "2024",
@@ -21301,7 +21301,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:solar",
+    "id": "2024:solar",
     "slug": "solar",
     "source": "srd521",
     "edition": "2024",
@@ -21445,7 +21445,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:spaeher",
+    "id": "2024:spaeher",
     "slug": "spaeher",
     "source": "srd521",
     "edition": "2024",
@@ -21562,7 +21562,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:sphinx-des-wunders",
+    "id": "2024:sphinx-des-wunders",
     "slug": "sphinx-des-wunders",
     "source": "srd521",
     "edition": "2024",
@@ -21671,7 +21671,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:sphinx-der-tapferkeit",
+    "id": "2024:sphinx-der-tapferkeit",
     "slug": "sphinx-der-tapferkeit",
     "source": "srd521",
     "edition": "2024",
@@ -21815,7 +21815,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:sphinx-des-wissens",
+    "id": "2024:sphinx-des-wissens",
     "slug": "sphinx-des-wissens",
     "source": "srd521",
     "edition": "2024",
@@ -21948,7 +21948,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:spion",
+    "id": "2024:spion",
     "slug": "spion",
     "source": "srd521",
     "edition": "2024",
@@ -22085,7 +22085,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:steingolem",
+    "id": "2024:steingolem",
     "slug": "steingolem",
     "source": "srd521",
     "edition": "2024",
@@ -22206,7 +22206,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:steinriese",
+    "id": "2024:steinriese",
     "slug": "steinriese",
     "source": "srd521",
     "edition": "2024",
@@ -22324,7 +22324,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:sturmriese",
+    "id": "2024:sturmriese",
     "slug": "sturmriese",
     "source": "srd521",
     "edition": "2024",
@@ -22463,7 +22463,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:sukkubus",
+    "id": "2024:sukkubus",
     "slug": "sukkubus",
     "source": "srd521",
     "edition": "2024",
@@ -22590,7 +22590,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:tarraske",
+    "id": "2024:tarraske",
     "slug": "tarraske",
     "source": "srd521",
     "edition": "2024",
@@ -22757,7 +22757,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:teufelchen",
+    "id": "2024:teufelchen",
     "slug": "teufelchen",
     "source": "srd521",
     "edition": "2024",
@@ -22872,7 +22872,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:todesalb",
+    "id": "2024:todesalb",
     "slug": "todesalb",
     "source": "srd521",
     "edition": "2024",
@@ -22968,7 +22968,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:todeshund",
+    "id": "2024:todeshund",
     "slug": "todeshund",
     "source": "srd521",
     "edition": "2024",
@@ -23060,7 +23060,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:troll",
+    "id": "2024:troll",
     "slug": "troll",
     "source": "srd521",
     "edition": "2024",
@@ -23165,7 +23165,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:trollgliedmasse",
+    "id": "2024:trollgliedmasse",
     "slug": "trollgliedmasse",
     "source": "srd521",
     "edition": "2024",
@@ -23254,7 +23254,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:unsichtbarer-pirscher",
+    "id": "2024:unsichtbarer-pirscher",
     "slug": "unsichtbarer-pirscher",
     "source": "srd521",
     "edition": "2024",
@@ -23363,7 +23363,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:vampir-vertrauter",
+    "id": "2024:vampir-vertrauter",
     "slug": "vampir-vertrauter",
     "source": "srd521",
     "edition": "2024",
@@ -23478,7 +23478,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:vampirbrut",
+    "id": "2024:vampirbrut",
     "slug": "vampirbrut",
     "source": "srd521",
     "edition": "2024",
@@ -23613,7 +23613,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:vampir",
+    "id": "2024:vampir",
     "slug": "vampir",
     "source": "srd521",
     "edition": "2024",
@@ -23780,7 +23780,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:vrock",
+    "id": "2024:vrock",
     "slug": "vrock",
     "source": "srd521",
     "edition": "2024",
@@ -23892,7 +23892,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wache",
+    "id": "2024:wache",
     "slug": "wache",
     "source": "srd521",
     "edition": "2024",
@@ -23976,7 +23976,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wachanfuehrer",
+    "id": "2024:wachanfuehrer",
     "slug": "wachanfuehrer",
     "source": "srd521",
     "edition": "2024",
@@ -24085,7 +24085,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:waechternaga",
+    "id": "2024:waechternaga",
     "slug": "waechternaga",
     "source": "srd521",
     "edition": "2024",
@@ -24204,7 +24204,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wasserelementar",
+    "id": "2024:wasserelementar",
     "slug": "wasserelementar",
     "source": "srd521",
     "edition": "2024",
@@ -24304,7 +24304,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:weisser-drachennestling",
+    "id": "2024:weisser-drachennestling",
     "slug": "weisser-drachennestling",
     "source": "srd521",
     "edition": "2024",
@@ -24417,7 +24417,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:junger-weisser-drache",
+    "id": "2024:junger-weisser-drache",
     "slug": "junger-weisser-drache",
     "source": "srd521",
     "edition": "2024",
@@ -24530,7 +24530,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ausgewachsener-weisser-drache",
+    "id": "2024:ausgewachsener-weisser-drache",
     "slug": "ausgewachsener-weisser-drache",
     "source": "srd521",
     "edition": "2024",
@@ -24664,7 +24664,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:uralter-weisser-drache",
+    "id": "2024:uralter-weisser-drache",
     "slug": "uralter-weisser-drache",
     "source": "srd521",
     "edition": "2024",
@@ -24798,7 +24798,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:werbaer",
+    "id": "2024:werbaer",
     "slug": "werbaer",
     "source": "srd521",
     "edition": "2024",
@@ -24928,7 +24928,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wereber",
+    "id": "2024:wereber",
     "slug": "wereber",
     "source": "srd521",
     "edition": "2024",
@@ -25057,7 +25057,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:werratte",
+    "id": "2024:werratte",
     "slug": "werratte",
     "source": "srd521",
     "edition": "2024",
@@ -25191,7 +25191,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wertiger",
+    "id": "2024:wertiger",
     "slug": "wertiger",
     "source": "srd521",
     "edition": "2024",
@@ -25329,7 +25329,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:werwolf",
+    "id": "2024:werwolf",
     "slug": "werwolf",
     "source": "srd521",
     "edition": "2024",
@@ -25468,7 +25468,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:winterwolf",
+    "id": "2024:winterwolf",
     "slug": "winterwolf",
     "source": "srd521",
     "edition": "2024",
@@ -25566,7 +25566,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wolkenriese",
+    "id": "2024:wolkenriese",
     "slug": "wolkenriese",
     "source": "srd521",
     "edition": "2024",
@@ -25691,7 +25691,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:worg",
+    "id": "2024:worg",
     "slug": "worg",
     "source": "srd521",
     "edition": "2024",
@@ -25774,7 +25774,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wyvern",
+    "id": "2024:wyvern",
     "slug": "wyvern",
     "source": "srd521",
     "edition": "2024",
@@ -25884,7 +25884,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:xorn",
+    "id": "2024:xorn",
     "slug": "xorn",
     "source": "srd521",
     "edition": "2024",
@@ -26010,7 +26010,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:zaeher",
+    "id": "2024:zaeher",
     "slug": "zaeher",
     "source": "srd521",
     "edition": "2024",
@@ -26111,7 +26111,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:zaeher-boss",
+    "id": "2024:zaeher-boss",
     "slug": "zaeher-boss",
     "source": "srd521",
     "edition": "2024",
@@ -26217,7 +26217,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:zentaurensoldat",
+    "id": "2024:zentaurensoldat",
     "slug": "zentaurensoldat",
     "source": "srd521",
     "edition": "2024",
@@ -26331,7 +26331,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:zombie",
+    "id": "2024:zombie",
     "slug": "zombie",
     "source": "srd521",
     "edition": "2024",
@@ -26415,7 +26415,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ogerzombie",
+    "id": "2024:ogerzombie",
     "slug": "ogerzombie",
     "source": "srd521",
     "edition": "2024",
@@ -26499,7 +26499,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:adler",
+    "id": "2024:adler",
     "slug": "adler",
     "source": "srd521",
     "edition": "2024",
@@ -26583,7 +26583,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:allosaurus",
+    "id": "2024:allosaurus",
     "slug": "allosaurus",
     "source": "srd521",
     "edition": "2024",
@@ -26684,7 +26684,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ankylosaurus",
+    "id": "2024:ankylosaurus",
     "slug": "ankylosaurus",
     "source": "srd521",
     "edition": "2024",
@@ -26769,7 +26769,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:archelon",
+    "id": "2024:archelon",
     "slug": "archelon",
     "source": "srd521",
     "edition": "2024",
@@ -26866,7 +26866,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:blutfalke",
+    "id": "2024:blutfalke",
     "slug": "blutfalke",
     "source": "srd521",
     "edition": "2024",
@@ -26956,7 +26956,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:braunbaer",
+    "id": "2024:braunbaer",
     "slug": "braunbaer",
     "source": "srd521",
     "edition": "2024",
@@ -27061,7 +27061,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:dachs",
+    "id": "2024:dachs",
     "slug": "dachs",
     "source": "srd521",
     "edition": "2024",
@@ -27145,7 +27145,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:dogge",
+    "id": "2024:dogge",
     "slug": "dogge",
     "source": "srd521",
     "edition": "2024",
@@ -27228,7 +27228,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eber",
+    "id": "2024:eber",
     "slug": "eber",
     "source": "srd521",
     "edition": "2024",
@@ -27312,7 +27312,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eidechse",
+    "id": "2024:eidechse",
     "slug": "eidechse",
     "source": "srd521",
     "edition": "2024",
@@ -27397,7 +27397,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eisbaer",
+    "id": "2024:eisbaer",
     "slug": "eisbaer",
     "source": "srd521",
     "edition": "2024",
@@ -27490,7 +27490,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:elch",
+    "id": "2024:elch",
     "slug": "elch",
     "source": "srd521",
     "edition": "2024",
@@ -27573,7 +27573,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:elefant",
+    "id": "2024:elefant",
     "slug": "elefant",
     "source": "srd521",
     "edition": "2024",
@@ -27662,7 +27662,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:eule",
+    "id": "2024:eule",
     "slug": "eule",
     "source": "srd521",
     "edition": "2024",
@@ -27756,7 +27756,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:falke",
+    "id": "2024:falke",
     "slug": "falke",
     "source": "srd521",
     "edition": "2024",
@@ -27840,7 +27840,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:fledermaus",
+    "id": "2024:fledermaus",
     "slug": "fledermaus",
     "source": "srd521",
     "edition": "2024",
@@ -27919,7 +27919,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:fledermausschwarm",
+    "id": "2024:fledermausschwarm",
     "slug": "fledermausschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -28004,7 +28004,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:fliegende-schlange",
+    "id": "2024:fliegende-schlange",
     "slug": "fliegende-schlange",
     "source": "srd521",
     "edition": "2024",
@@ -28095,7 +28095,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:flusspferd",
+    "id": "2024:flusspferd",
     "slug": "flusspferd",
     "source": "srd521",
     "edition": "2024",
@@ -28190,7 +28190,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:frosch",
+    "id": "2024:frosch",
     "slug": "frosch",
     "source": "srd521",
     "edition": "2024",
@@ -28289,7 +28289,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:geier",
+    "id": "2024:geier",
     "slug": "geier",
     "source": "srd521",
     "edition": "2024",
@@ -28379,7 +28379,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:giftschlange",
+    "id": "2024:giftschlange",
     "slug": "giftschlange",
     "source": "srd521",
     "edition": "2024",
@@ -28463,7 +28463,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:giftschlangenschwarm",
+    "id": "2024:giftschlangenschwarm",
     "slug": "giftschlangenschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -28548,7 +28548,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:hyaene",
+    "id": "2024:hyaene",
     "slug": "hyaene",
     "source": "srd521",
     "edition": "2024",
@@ -28637,7 +28637,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:insektenschwarm",
+    "id": "2024:insektenschwarm",
     "slug": "insektenschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -28727,7 +28727,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:jagdhai",
+    "id": "2024:jagdhai",
     "slug": "jagdhai",
     "source": "srd521",
     "edition": "2024",
@@ -28817,7 +28817,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:kamel",
+    "id": "2024:kamel",
     "slug": "kamel",
     "source": "srd521",
     "edition": "2024",
@@ -28895,7 +28895,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:katze",
+    "id": "2024:katze",
     "slug": "katze",
     "source": "srd521",
     "edition": "2024",
@@ -28989,7 +28989,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:krabbe",
+    "id": "2024:krabbe",
     "slug": "krabbe",
     "source": "srd521",
     "edition": "2024",
@@ -29079,7 +29079,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:krokodil",
+    "id": "2024:krokodil",
     "slug": "krokodil",
     "source": "srd521",
     "edition": "2024",
@@ -29169,7 +29169,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:loewe",
+    "id": "2024:loewe",
     "slug": "loewe",
     "source": "srd521",
     "edition": "2024",
@@ -29277,7 +29277,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:mammut",
+    "id": "2024:mammut",
     "slug": "mammut",
     "source": "srd521",
     "edition": "2024",
@@ -29366,7 +29366,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:maultier",
+    "id": "2024:maultier",
     "slug": "maultier",
     "source": "srd521",
     "edition": "2024",
@@ -29450,7 +29450,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:menschenaffe",
+    "id": "2024:menschenaffe",
     "slug": "menschenaffe",
     "source": "srd521",
     "edition": "2024",
@@ -29559,7 +29559,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:nashorn",
+    "id": "2024:nashorn",
     "slug": "nashorn",
     "source": "srd521",
     "edition": "2024",
@@ -29637,7 +29637,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:oktopus",
+    "id": "2024:oktopus",
     "slug": "oktopus",
     "source": "srd521",
     "edition": "2024",
@@ -29742,7 +29742,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:panther",
+    "id": "2024:panther",
     "slug": "panther",
     "source": "srd521",
     "edition": "2024",
@@ -29836,7 +29836,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pavian",
+    "id": "2024:pavian",
     "slug": "pavian",
     "source": "srd521",
     "edition": "2024",
@@ -29921,7 +29921,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:piranha",
+    "id": "2024:piranha",
     "slug": "piranha",
     "source": "srd521",
     "edition": "2024",
@@ -30006,7 +30006,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:piranhaschwarm",
+    "id": "2024:piranhaschwarm",
     "slug": "piranhaschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -30096,7 +30096,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:plesiosaurus",
+    "id": "2024:plesiosaurus",
     "slug": "plesiosaurus",
     "source": "srd521",
     "edition": "2024",
@@ -30192,7 +30192,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pony",
+    "id": "2024:pony",
     "slug": "pony",
     "source": "srd521",
     "edition": "2024",
@@ -30270,7 +30270,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:pteranodon",
+    "id": "2024:pteranodon",
     "slug": "pteranodon",
     "source": "srd521",
     "edition": "2024",
@@ -30362,7 +30362,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rabe",
+    "id": "2024:rabe",
     "slug": "rabe",
     "source": "srd521",
     "edition": "2024",
@@ -30452,7 +30452,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rabenschwarm",
+    "id": "2024:rabenschwarm",
     "slug": "rabenschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -30547,7 +30547,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ratte",
+    "id": "2024:ratte",
     "slug": "ratte",
     "source": "srd521",
     "edition": "2024",
@@ -30637,7 +30637,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rattenschwarm",
+    "id": "2024:rattenschwarm",
     "slug": "rattenschwarm",
     "source": "srd521",
     "edition": "2024",
@@ -30722,7 +30722,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:reh",
+    "id": "2024:reh",
     "slug": "reh",
     "source": "srd521",
     "edition": "2024",
@@ -30811,7 +30811,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:reitpferd",
+    "id": "2024:reitpferd",
     "slug": "reitpferd",
     "source": "srd521",
     "edition": "2024",
@@ -30889,7 +30889,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenadler",
+    "id": "2024:riesenadler",
     "slug": "riesenadler",
     "source": "srd521",
     "edition": "2024",
@@ -30983,7 +30983,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenaffe",
+    "id": "2024:riesenaffe",
     "slug": "riesenaffe",
     "source": "srd521",
     "edition": "2024",
@@ -31091,7 +31091,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesendachs",
+    "id": "2024:riesendachs",
     "slug": "riesendachs",
     "source": "srd521",
     "edition": "2024",
@@ -31175,7 +31175,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rieseneber",
+    "id": "2024:rieseneber",
     "slug": "rieseneber",
     "source": "srd521",
     "edition": "2024",
@@ -31259,7 +31259,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rieseneidechse",
+    "id": "2024:rieseneidechse",
     "slug": "rieseneidechse",
     "source": "srd521",
     "edition": "2024",
@@ -31344,7 +31344,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenelch",
+    "id": "2024:riesenelch",
     "slug": "riesenelch",
     "source": "srd521",
     "edition": "2024",
@@ -31432,7 +31432,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:rieseneule",
+    "id": "2024:rieseneule",
     "slug": "rieseneule",
     "source": "srd521",
     "edition": "2024",
@@ -31531,7 +31531,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenfeuerkaefer",
+    "id": "2024:riesenfeuerkaefer",
     "slug": "riesenfeuerkaefer",
     "source": "srd521",
     "edition": "2024",
@@ -31616,7 +31616,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenfledermaus",
+    "id": "2024:riesenfledermaus",
     "slug": "riesenfledermaus",
     "source": "srd521",
     "edition": "2024",
@@ -31695,7 +31695,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenfrosch",
+    "id": "2024:riesenfrosch",
     "slug": "riesenfrosch",
     "source": "srd521",
     "edition": "2024",
@@ -31799,7 +31799,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesengeier",
+    "id": "2024:riesengeier",
     "slug": "riesengeier",
     "source": "srd521",
     "edition": "2024",
@@ -31889,7 +31889,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesengiftschlange",
+    "id": "2024:riesengiftschlange",
     "slug": "riesengiftschlange",
     "source": "srd521",
     "edition": "2024",
@@ -31978,7 +31978,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenhai",
+    "id": "2024:riesenhai",
     "slug": "riesenhai",
     "source": "srd521",
     "edition": "2024",
@@ -32073,7 +32073,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenhyaene",
+    "id": "2024:riesenhyaene",
     "slug": "riesenhyaene",
     "source": "srd521",
     "edition": "2024",
@@ -32162,7 +32162,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenkrabbe",
+    "id": "2024:riesenkrabbe",
     "slug": "riesenkrabbe",
     "source": "srd521",
     "edition": "2024",
@@ -32252,7 +32252,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenkrokodil",
+    "id": "2024:riesenkrokodil",
     "slug": "riesenkrokodil",
     "source": "srd521",
     "edition": "2024",
@@ -32363,7 +32363,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenkroete",
+    "id": "2024:riesenkroete",
     "slug": "riesenkroete",
     "source": "srd521",
     "edition": "2024",
@@ -32463,7 +32463,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenoktopus",
+    "id": "2024:riesenoktopus",
     "slug": "riesenoktopus",
     "source": "srd521",
     "edition": "2024",
@@ -32563,7 +32563,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenratte",
+    "id": "2024:riesenratte",
     "slug": "riesenratte",
     "source": "srd521",
     "edition": "2024",
@@ -32653,7 +32653,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenseepferdchen",
+    "id": "2024:riesenseepferdchen",
     "slug": "riesenseepferdchen",
     "source": "srd521",
     "edition": "2024",
@@ -32744,7 +32744,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenskorpion",
+    "id": "2024:riesenskorpion",
     "slug": "riesenskorpion",
     "source": "srd521",
     "edition": "2024",
@@ -32848,7 +32848,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenspinne",
+    "id": "2024:riesenspinne",
     "slug": "riesenspinne",
     "source": "srd521",
     "edition": "2024",
@@ -32957,7 +32957,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesentausendfuessler",
+    "id": "2024:riesentausendfuessler",
     "slug": "riesentausendfuessler",
     "source": "srd521",
     "edition": "2024",
@@ -33036,7 +33036,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenwespe",
+    "id": "2024:riesenwespe",
     "slug": "riesenwespe",
     "source": "srd521",
     "edition": "2024",
@@ -33126,7 +33126,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenwiesel",
+    "id": "2024:riesenwiesel",
     "slug": "riesenwiesel",
     "source": "srd521",
     "edition": "2024",
@@ -33218,7 +33218,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenwolfsspinne",
+    "id": "2024:riesenwolfsspinne",
     "slug": "riesenwolfsspinne",
     "source": "srd521",
     "edition": "2024",
@@ -33317,7 +33317,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenwuergeschlange",
+    "id": "2024:riesenwuergeschlange",
     "slug": "riesenwuergeschlange",
     "source": "srd521",
     "edition": "2024",
@@ -33411,7 +33411,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riesenziege",
+    "id": "2024:riesenziege",
     "slug": "riesenziege",
     "source": "srd521",
     "edition": "2024",
@@ -33495,7 +33495,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:riffhai",
+    "id": "2024:riffhai",
     "slug": "riffhai",
     "source": "srd521",
     "edition": "2024",
@@ -33590,7 +33590,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:saebelzahntiger",
+    "id": "2024:saebelzahntiger",
     "slug": "saebelzahntiger",
     "source": "srd521",
     "edition": "2024",
@@ -33694,7 +33694,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schakal",
+    "id": "2024:schakal",
     "slug": "schakal",
     "source": "srd521",
     "edition": "2024",
@@ -33781,7 +33781,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schreckenswolf",
+    "id": "2024:schreckenswolf",
     "slug": "schreckenswolf",
     "source": "srd521",
     "edition": "2024",
@@ -33874,7 +33874,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schwarzbaer",
+    "id": "2024:schwarzbaer",
     "slug": "schwarzbaer",
     "source": "srd521",
     "edition": "2024",
@@ -33964,7 +33964,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:schwertwal",
+    "id": "2024:schwertwal",
     "slug": "schwertwal",
     "source": "srd521",
     "edition": "2024",
@@ -34058,7 +34058,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:seepferdchen",
+    "id": "2024:seepferdchen",
     "slug": "seepferdchen",
     "source": "srd521",
     "edition": "2024",
@@ -34141,7 +34141,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:skorpion",
+    "id": "2024:skorpion",
     "slug": "skorpion",
     "source": "srd521",
     "edition": "2024",
@@ -34224,7 +34224,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:spinne",
+    "id": "2024:spinne",
     "slug": "spinne",
     "source": "srd521",
     "edition": "2024",
@@ -34324,7 +34324,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:streitross",
+    "id": "2024:streitross",
     "slug": "streitross",
     "source": "srd521",
     "edition": "2024",
@@ -34402,7 +34402,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:tiger",
+    "id": "2024:tiger",
     "slug": "tiger",
     "source": "srd521",
     "edition": "2024",
@@ -34495,7 +34495,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:triceratops",
+    "id": "2024:triceratops",
     "slug": "triceratops",
     "source": "srd521",
     "edition": "2024",
@@ -34580,7 +34580,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:tyrannosaurus-rex",
+    "id": "2024:tyrannosaurus-rex",
     "slug": "tyrannosaurus-rex",
     "source": "srd521",
     "edition": "2024",
@@ -34686,7 +34686,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wiesel",
+    "id": "2024:wiesel",
     "slug": "wiesel",
     "source": "srd521",
     "edition": "2024",
@@ -34778,7 +34778,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wolf",
+    "id": "2024:wolf",
     "slug": "wolf",
     "source": "srd521",
     "edition": "2024",
@@ -34871,7 +34871,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:wuergeschlange",
+    "id": "2024:wuergeschlange",
     "slug": "wuergeschlange",
     "source": "srd521",
     "edition": "2024",
@@ -34964,7 +34964,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:ziege",
+    "id": "2024:ziege",
     "slug": "ziege",
     "source": "srd521",
     "edition": "2024",
@@ -35048,7 +35048,7 @@ export const SRD521_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd521:zugpferd",
+    "id": "2024:zugpferd",
     "slug": "zugpferd",
     "source": "srd521",
     "edition": "2024",

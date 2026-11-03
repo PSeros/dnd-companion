@@ -21,7 +21,7 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
 
   it('liest Feuerball wie im Regelwerk', () => {
     expect(spell('Feuerball')).toMatchObject({
-      id: 'srd51:feuerball',
+      id: '2014:feuerball',
       level: 3,
       school: 'evocation',
       range: '45 m',
@@ -55,14 +55,14 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
     const ids = compendium.features.map((feature) => feature.id);
 
     expect(new Set(ids).size).toBe(ids.length);
-    expect(compendium.features.find((feature) => feature.id === 'srd51:barbar-kampfrausch')).toMatchObject({
+    expect(compendium.features.find((feature) => feature.id === '2014:barbar-kampfrausch')).toMatchObject({
       kind: 'classFeature',
       characterClass: 'barbarian',
       level: 1,
     });
-    expect(compendium.features.find((feature) => feature.id === 'srd51:pfad-des-berserkers-raserei')?.level).toBe(3);
-    expect(compendium.features.find((feature) => feature.id === 'srd51:zwerg-dunkelsicht')?.kind).toBe('speciesTrait');
-    expect(compendium.features.find((feature) => feature.id === 'srd51:ringer')?.prerequisite).toBe(
+    expect(compendium.features.find((feature) => feature.id === '2014:pfad-des-berserkers-raserei')?.level).toBe(3);
+    expect(compendium.features.find((feature) => feature.id === '2014:zwerg-dunkelsicht')?.kind).toBe('speciesTrait');
+    expect(compendium.features.find((feature) => feature.id === '2014:ringer')?.prerequisite).toBe(
       'Mindestens Stärke 13',
     );
   });
@@ -70,21 +70,21 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
   it('ordnet Merkmale einer Unterart ihrem Volk zu und nennt Völker in der Einzahl', () => {
     const feature = (id: string) => compendium.features.find((candidate) => candidate.id === id);
 
-    expect(feature('srd51:hochelf-zaubertrick')).toMatchObject({ origin: 'Hochelf', species: 'Elf' });
-    expect(feature('srd51:drachenbluetiger-odemwaffe')?.species).toBe('Drachenblütiger');
+    expect(feature('2014:hochelf-zaubertrick')).toMatchObject({ origin: 'Hochelf', species: 'Elf' });
+    expect(feature('2014:drachenbluetiger-odemwaffe')?.species).toBe('Drachenblütiger');
   });
 
   it('führt Metamagie-Optionen und Paktgaben als eigene Fähigkeiten', () => {
     const feature = (id: string) => compendium.features.find((candidate) => candidate.id === id);
 
-    expect(feature('srd51:metamagie-gespiegelter-zauber')).toMatchObject({
+    expect(feature('2014:metamagie-gespiegelter-zauber')).toMatchObject({
       origin: 'Metamagie',
       characterClass: 'sorcerer',
       level: 3,
     });
-    expect(feature('srd51:zauberer-metamagie')?.description).toContain('- Gespiegelter Zauber');
-    expect(feature('srd51:zauberer-metamagie')?.description).not.toContain('zweite Kreatur');
-    expect(feature('srd51:segen-des-pakts-pakt-der-klinge')?.origin).toBe('Segen des Pakts');
+    expect(feature('2014:zauberer-metamagie')?.description).toContain('- Gespiegelter Zauber');
+    expect(feature('2014:zauberer-metamagie')?.description).not.toContain('zweite Kreatur');
+    expect(feature('2014:segen-des-pakts-pakt-der-klinge')?.origin).toBe('Segen des Pakts');
   });
 
   it('kennt Merkmale jeder Klasse und gibt jedem Klassen- und Unterklassenmerkmal eine Stufe', () => {
@@ -123,7 +123,7 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
 
     expect(compendium.classes.map((entry) => entry.key).sort()).toEqual([...CHARACTER_CLASSES].sort());
     expect(barbarian).toMatchObject({
-      id: 'srd51:barbar',
+      id: '2014:barbar',
       hitDie: 12,
       primaryAbilities: ['strength'],
       savingThrows: ['strength', 'constitution'],
@@ -270,7 +270,7 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
 
     it('liest den Wertekasten des Wolfs', () => {
       expect(monster('Wolf')).toMatchObject({
-        id: 'srd51:wolf',
+        id: '2014:wolf',
         edition: '2014',
         sizes: ['medium'],
         type: 'beast',

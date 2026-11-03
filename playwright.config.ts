@@ -1,15 +1,8 @@
 import { defineConfig, devices } from '@playwright/test';
-import { INVITE_ONLY_SERVER, OPEN_SERVER } from './e2e/servers';
+import { e2eDatabaseUrl, INVITE_ONLY_SERVER, OPEN_SERVER } from './e2e/servers';
 
 const DEV_SERVER = process.env.E2E_SERVER === 'dev';
 const portOf = (server: string) => new URL(server).port;
-
-/** Eigene Datenbank neben der Entwicklungsdatenbank: Die Tests ersetzen die Inhaltspakete und legen viele Konten an. */
-function e2eDatabaseUrl(): string {
-  const url = new URL(process.env.DATABASE_URL ?? 'postgres://companion:companion@localhost:5432/companion');
-  url.pathname = '/companion_e2e';
-  return url.href;
-}
 
 const SERVER_ENV = {
   DATABASE_URL: e2eDatabaseUrl(),

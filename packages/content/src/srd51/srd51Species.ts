@@ -41,7 +41,7 @@ function subspeciesOf(parent: string, name: string, lines: readonly string[]): S
 function identity(name: string, lines: readonly string[]) {
   const increase = runInFields(lines).get(INCREASE);
   return {
-    id: contentId(SOURCE, slugify(name)),
+    id: contentId('2014', slugify(name)),
     slug: slugify(name),
     source: SOURCE,
     edition: '2014',

@@ -62,7 +62,7 @@ export interface MonsterSkill {
 
 /** Ein Wertekasten aus dem Bestiarium – Monster, Tiere und Nichtspielercharaktere */
 export interface Monster {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

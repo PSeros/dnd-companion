@@ -1,9 +1,19 @@
-import type { Background, ClassDescription, ConditionRule, Feature, Item, Monster, Species, Spell } from '@dnd/domain';
+import {
+  type Background,
+  type ClassDescription,
+  type ConditionRule,
+  contentId,
+  type Feature,
+  type Item,
+  type Monster,
+  type Species,
+  type Spell,
+} from '@dnd/domain';
 
 export function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
   return {
-    id: `srd51:${slug}`,
+    id: contentId(overrides.edition ?? '2014', slug),
     slug,
     source: 'srd51',
     edition: '2014',
@@ -24,13 +34,20 @@ export function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
 
 export function aCondition(overrides: Partial<ConditionRule> & Pick<ConditionRule, 'name' | 'key'>): ConditionRule {
   const slug = overrides.slug ?? overrides.name.toLowerCase();
-  return { id: `srd51:${slug}`, slug, source: 'srd51', edition: '2014', description: 'Regeltext.', ...overrides };
+  return {
+    id: contentId(overrides.edition ?? '2014', slug),
+    slug,
+    source: 'srd51',
+    edition: '2014',
+    description: 'Regeltext.',
+    ...overrides,
+  };
 }
 
 export function aFeature(overrides: Partial<Feature> & Pick<Feature, 'name'>): Feature {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
   return {
-    id: `srd51:${slug}`,
+    id: contentId(overrides.edition ?? '2014', slug),
     slug,
     source: 'srd51',
     edition: '2014',
@@ -54,7 +71,7 @@ export function aClass(
 ): ClassDescription {
   const slug = overrides.slug ?? overrides.name.toLowerCase();
   return {
-    id: `srd51:${slug}`,
+    id: contentId(overrides.edition ?? '2014', slug),
     slug,
     source: 'srd51',
     edition: '2014',
@@ -79,7 +96,7 @@ export function aClass(
 export function aSpecies(overrides: Partial<Species> & Pick<Species, 'name'>): Species {
   const slug = overrides.slug ?? overrides.name.toLowerCase();
   return {
-    id: `srd51:${slug}`,
+    id: contentId(overrides.edition ?? '2014', slug),
     slug,
     source: 'srd51',
     edition: '2014',
@@ -95,7 +112,7 @@ export function aSpecies(overrides: Partial<Species> & Pick<Species, 'name'>): S
 export function aBackground(overrides: Partial<Background> & Pick<Background, 'name'>): Background {
   const slug = overrides.slug ?? overrides.name.toLowerCase();
   return {
-    id: `srd51:${slug}`,
+    id: contentId(overrides.edition ?? '2014', slug),
     slug,
     source: 'srd51',
     edition: '2014',
@@ -113,7 +130,7 @@ export function aBackground(overrides: Partial<Background> & Pick<Background, 'n
 export function anItem(overrides: Partial<Item> & Pick<Item, 'name'>): Item {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
   return {
-    id: `${overrides.source ?? 'srd51'}:${slug}`,
+    id: contentId(overrides.edition ?? '2014', slug),
     slug,
     source: 'srd51',
     edition: '2014',
@@ -181,5 +198,5 @@ const WOLF: Omit<Monster, 'id' | 'slug' | 'name'> = {
 
 export function aMonster(overrides: Partial<Monster> & Pick<Monster, 'name'>): Monster {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
-  return { id: `${overrides.source ?? 'srd51'}:${slug}`, slug, ...WOLF, ...overrides };
+  return { id: contentId(overrides.edition ?? '2014', slug), slug, ...WOLF, ...overrides };
 }

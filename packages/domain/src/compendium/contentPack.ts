@@ -23,21 +23,50 @@ export interface EntryKey {
  * Paketeinträge über einer Basis (dem SRD). `replaces` nennt Basiseinträge mit anderem Namen, an deren Stelle ein
  * Paketeintrag tritt – etwa „Schauriger Strahl“ statt „Unheimlicher Strahl“.
  */
-export interface Overlay<T extends EntryKey, R extends EntryKey = EntryKey> {
+export interface Overlay<T extends EntryKey, R extends Replacement = Replacement> {
   readonly entries: readonly T[];
   readonly replaces: readonly R[];
 }
 
+/** Der Basiseintrag, an dessen Stelle der Paketeintrag mit der Kennung `by` tritt */
+export interface Replacement extends EntryKey {
+  readonly by: string;
+}
+
 /** Paketeinträge ersetzen Einträge gleicher Kennung und Regelversion (etwa den SRD-Text), alle anderen kommen hinzu. */
-export function overlayEntries<T extends EntryKey>(base: readonly T[], overlay: Overlay<T>): T[] {
+export function overlayEntries<T extends EntryKey & { readonly id: string }>(
+  base: readonly T[],
+  overlay: Overlay<T>,
+): T[] {
   const removed = new Set(overlay.replaces.map(keyOf));
   const kept = base.filter((entry) => !removed.has(keyOf(entry)));
   const replacements = new Map(overlay.entries.map((entry) => [keyOf(entry), entry]));
   const keptKeys = new Set(kept.map(keyOf));
   return [
     ...kept.map((entry) => replacements.get(keyOf(entry)) ?? entry),
-    ...overlay.entries.filter((entry) => !keptKeys.has(keyOf(entry))),
+    ...overlay.entries.filter((entry) => !keptKeys.has(keyOf(entry))).map(withReplacedId(base, overlay.replaces)),
   ];
+}
+
+/**
+ * Wer per `replaces` an die Stelle eines Basiseintrags tritt, übernimmt dessen Kennung: Charaktere mit dem alten
+ * Eintrag behalten ihn, und ohne das Paket kehrt der Basiseintrag unter derselben Kennung zurück.
+ */
+function withReplacedId<T extends EntryKey & { readonly id: string }>(
+  base: readonly T[],
+  replaces: readonly Replacement[],
+): (entry: T) => T {
+  const baseIds = new Map(base.map((entry) => [keyOf(entry), entry.id]));
+  const replacedIds = new Map(
+    replaces.flatMap((replacement) => {
+      const id = baseIds.get(keyOf(replacement));
+      return id === undefined ? [] : [[keyOf({ slug: replacement.by, edition: replacement.edition }), id] as const];
+    }),
+  );
+  return (entry) => {
+    const id = replacedIds.get(keyOf(entry));
+    return id === undefined ? entry : { ...entry, id };
+  };
 }
 
 /** Ersetzungen, deren Ziel es in der Basis nicht gibt – meist ein Tippfehler in der Kennung */

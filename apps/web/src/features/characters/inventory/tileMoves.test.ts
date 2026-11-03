@@ -10,7 +10,7 @@ function aView(name: string, changes: { container?: boolean; containerId?: strin
   return {
     entry: {
       id: asInventoryEntryId(name),
-      item: { source: 'compendium' as const, reference: { id: `srd51:${name}`, name } },
+      item: { source: 'compendium' as const, reference: { id: `2014:${name}`, name } },
       baseItem: null,
       quantity: 1,
       containerId: changes.containerId === undefined ? null : asInventoryEntryId(changes.containerId),

@@ -4,7 +4,7 @@ import { filterMonsters } from './monsterFilter';
 
 function aMonster(changes: Partial<Monster> & Pick<Monster, 'name'>): Monster {
   return {
-    id: `srd51:${changes.name}`,
+    id: `2014:${changes.name}`,
     slug: changes.name,
     source: 'srd51',
     edition: '2014',

@@ -35,7 +35,7 @@ export interface SpellComponents {
 }
 
 export interface Spell {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` (Homebrew: `homebrew:${slug}`) */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

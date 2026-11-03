@@ -8,9 +8,9 @@ const input = {
     subclass: null,
     feat: { kind: 'abilityScoreImprovement', abilities: ['wisdom'] },
     skills: [],
-    featureChoices: [{ featureId: 'srd51:hexenmeister-schauerliche-anrufungen', picks: [] }],
+    featureChoices: [{ featureId: '2014:hexenmeister-schauerliche-anrufungen', picks: [] }],
   },
-  spells: { learn: ['srd51:shillelagh'], forget: [] },
+  spells: { learn: ['2014:shillelagh'], forget: [] },
 };
 
 describe('parseLevelUpInput', () => {

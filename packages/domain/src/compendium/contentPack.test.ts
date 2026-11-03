@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { overlayEntries, unmatchedReplacements } from './contentPack';
-import { isPackSource, packSource } from './contentSource';
+import { contentId, isPackSource, packSource } from './contentSource';
 
-const entry = (slug: string, edition: '2014' | '2024', source: string) => ({ slug, edition, source });
+const entry = (slug: string, edition: '2014' | '2024', source: string) => ({
+  id: `${edition}:${slug}`,
+  slug,
+  edition,
+  source,
+});
 
 describe('packSource', () => {
   it('kennzeichnet ein Inhaltspaket als eigene Quelle', () => {
@@ -15,6 +20,12 @@ describe('packSource', () => {
       false,
       false,
     ]);
+  });
+});
+
+describe('contentId', () => {
+  it('hängt nur an Regelversion und Kennung, nicht an der Quelle', () => {
+    expect(contentId('2014', 'hexenpfeil')).toBe('2014:hexenpfeil');
   });
 });
 
@@ -42,13 +53,24 @@ describe('overlayEntries', () => {
       [entry('unheimlicher-strahl', '2014', 'srd51'), entry('unheimlicher-strahl', '2024', 'srd521')],
       {
         entries: [entry('schauriger-strahl', '2014', 'pack:vault')],
-        replaces: [{ slug: 'unheimlicher-strahl', edition: '2014' }],
+        replaces: [{ slug: 'unheimlicher-strahl', edition: '2014', by: 'schauriger-strahl' }],
       },
     );
 
+    expect(merged.map((candidate) => [candidate.slug, candidate.edition])).toEqual([
+      ['unheimlicher-strahl', '2024'],
+      ['schauriger-strahl', '2014'],
+    ]);
+  });
+
+  it('gibt dem Ersatz die Kennung des ersetzten Eintrags, damit Charaktere ihn weiter finden', () => {
+    const merged = overlayEntries([entry('unheimlicher-strahl', '2014', 'srd51')], {
+      entries: [entry('schauriger-strahl', '2014', 'pack:vault')],
+      replaces: [{ slug: 'unheimlicher-strahl', edition: '2014', by: 'schauriger-strahl' }],
+    });
+
     expect(merged).toEqual([
-      entry('unheimlicher-strahl', '2024', 'srd521'),
-      entry('schauriger-strahl', '2014', 'pack:vault'),
+      { id: '2014:unheimlicher-strahl', slug: 'schauriger-strahl', edition: '2014', source: 'pack:vault' },
     ]);
   });
 });

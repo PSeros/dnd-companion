@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { type FeatOption, featChoices, unmetPrerequisite } from './featOptions';
 
 const feat = (name: string, changes: Partial<FeatOption> = {}): FeatOption => ({
-  id: `srd521:${name.toLowerCase()}`,
+  id: `2024:${name.toLowerCase()}`,
   slug: name.toLowerCase(),
   name,
   edition: '2024',

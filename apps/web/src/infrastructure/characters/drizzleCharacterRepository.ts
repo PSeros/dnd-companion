@@ -14,6 +14,12 @@ import { and, eq } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { characters } from '../db/schema';
 import type { StoredCharacterBuild } from '../db/schema/characters';
+import {
+  buildWithCurrentIds,
+  inventoryWithCurrentIds,
+  spellsWithCurrentIds,
+  stateWithCurrentIds,
+} from './legacyContentIds';
 
 type CharacterRow = typeof characters.$inferSelect;
 
@@ -104,10 +110,10 @@ function toCharacter(row: CharacterRow): Character {
     name: row.name,
     edition: row.edition,
     campaignId: row.campaignId === null ? null : asCampaignId(row.campaignId),
-    build: buildOf(row.build),
-    state: row.state,
-    inventory: row.inventory,
-    spells: row.spells,
+    build: buildWithCurrentIds(buildOf(row.build), row.edition),
+    state: stateWithCurrentIds(row.state, row.edition),
+    inventory: inventoryWithCurrentIds(row.inventory, row.edition),
+    spells: spellsWithCurrentIds(row.spells, row.edition),
     // Ältere Zeilen haben nicht jedes Notizfeld.
     notes: characterNotes(row.notes),
     profile: row.profile,

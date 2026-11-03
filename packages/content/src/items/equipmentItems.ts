@@ -154,7 +154,7 @@ export function packItem(row: PackRow, context: EquipmentContext): Item {
 function mundane(name: string, context: EquipmentContext) {
   const slug = slugify(name);
   return {
-    id: contentId(context.source, slug),
+    id: contentId(context.edition, slug),
     slug,
     source: context.source,
     edition: context.edition,

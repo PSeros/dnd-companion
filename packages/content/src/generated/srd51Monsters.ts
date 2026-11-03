@@ -3,7 +3,7 @@ import type { Monster } from '@dnd/domain';
 
 export const SRD51_MONSTERS: readonly Monster[] = [
   {
-    "id": "srd51:aboleth",
+    "id": "2014:aboleth",
     "slug": "aboleth",
     "source": "srd51",
     "edition": "2014",
@@ -149,7 +149,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ankheg",
+    "id": "2014:ankheg",
     "slug": "ankheg",
     "source": "srd51",
     "edition": "2014",
@@ -238,7 +238,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:atterkopp",
+    "id": "2014:atterkopp",
     "slug": "atterkopp",
     "source": "srd51",
     "edition": "2014",
@@ -382,7 +382,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:azer",
+    "id": "2014:azer",
     "slug": "azer",
     "source": "srd51",
     "edition": "2014",
@@ -476,7 +476,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:basilisk",
+    "id": "2014:basilisk",
     "slug": "basilisk",
     "source": "srd51",
     "edition": "2014",
@@ -565,7 +565,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:baumhirte",
+    "id": "2014:baumhirte",
     "slug": "baumhirte",
     "source": "srd51",
     "edition": "2014",
@@ -680,7 +680,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:behir",
+    "id": "2014:behir",
     "slug": "behir",
     "source": "srd51",
     "edition": "2014",
@@ -804,7 +804,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:belebte-ruestung",
+    "id": "2014:belebte-ruestung",
     "slug": "belebte-ruestung",
     "source": "srd51",
     "edition": "2014",
@@ -898,7 +898,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:fliegendes-schwert",
+    "id": "2014:fliegendes-schwert",
     "slug": "fliegendes-schwert",
     "source": "srd51",
     "edition": "2014",
@@ -988,7 +988,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:teppich-des-erstickens",
+    "id": "2014:teppich-des-erstickens",
     "slug": "teppich-des-erstickens",
     "source": "srd51",
     "edition": "2014",
@@ -1076,7 +1076,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:blutmuecke",
+    "id": "2014:blutmuecke",
     "slug": "blutmuecke",
     "source": "srd51",
     "edition": "2014",
@@ -1155,7 +1155,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:chimaere",
+    "id": "2014:chimaere",
     "slug": "chimaere",
     "source": "srd51",
     "edition": "2014",
@@ -1281,7 +1281,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:chuul",
+    "id": "2014:chuul",
     "slug": "chuul",
     "source": "srd51",
     "edition": "2014",
@@ -1386,7 +1386,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:couatl",
+    "id": "2014:couatl",
     "slug": "couatl",
     "source": "srd51",
     "edition": "2014",
@@ -1502,7 +1502,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:balor",
+    "id": "2014:balor",
     "slug": "balor",
     "source": "srd51",
     "edition": "2014",
@@ -1640,7 +1640,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:dretch",
+    "id": "2014:dretch",
     "slug": "dretch",
     "source": "srd51",
     "edition": "2014",
@@ -1746,7 +1746,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:glabrezu",
+    "id": "2014:glabrezu",
     "slug": "glabrezu",
     "source": "srd51",
     "edition": "2014",
@@ -1858,7 +1858,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hezrou",
+    "id": "2014:hezrou",
     "slug": "hezrou",
     "source": "srd51",
     "edition": "2014",
@@ -1970,7 +1970,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:marilith",
+    "id": "2014:marilith",
     "slug": "marilith",
     "source": "srd51",
     "edition": "2014",
@@ -2098,7 +2098,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:nalfeshnee",
+    "id": "2014:nalfeshnee",
     "slug": "nalfeshnee",
     "source": "srd51",
     "edition": "2014",
@@ -2216,7 +2216,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:quasit",
+    "id": "2014:quasit",
     "slug": "quasit",
     "source": "srd51",
     "edition": "2014",
@@ -2323,7 +2323,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:vrock",
+    "id": "2014:vrock",
     "slug": "vrock",
     "source": "srd51",
     "edition": "2014",
@@ -2441,7 +2441,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:plesiosaurier",
+    "id": "2014:plesiosaurier",
     "slug": "plesiosaurier",
     "source": "srd51",
     "edition": "2014",
@@ -2535,7 +2535,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:triceratops",
+    "id": "2014:triceratops",
     "slug": "triceratops",
     "source": "srd51",
     "edition": "2014",
@@ -2635,7 +2635,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:tyrannosaurus-rex",
+    "id": "2014:tyrannosaurus-rex",
     "slug": "tyrannosaurus-rex",
     "source": "srd51",
     "edition": "2014",
@@ -2739,7 +2739,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:doppelgaenger",
+    "id": "2014:doppelgaenger",
     "slug": "doppelgaenger",
     "source": "srd51",
     "edition": "2014",
@@ -2854,7 +2854,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-blauer-drache",
+    "id": "2014:uralter-blauer-drache",
     "slug": "uralter-blauer-drache",
     "source": "srd51",
     "edition": "2014",
@@ -3017,7 +3017,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-blauer-drache",
+    "id": "2014:ausgewachsener-blauer-drache",
     "slug": "ausgewachsener-blauer-drache",
     "source": "srd51",
     "edition": "2014",
@@ -3180,7 +3180,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-blauer-drache",
+    "id": "2014:junger-blauer-drache",
     "slug": "junger-blauer-drache",
     "source": "srd51",
     "edition": "2014",
@@ -3300,7 +3300,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:blauer-drachennestling",
+    "id": "2014:blauer-drachennestling",
     "slug": "blauer-drachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -3399,7 +3399,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-gruener-drache",
+    "id": "2014:uralter-gruener-drache",
     "slug": "uralter-gruener-drache",
     "source": "srd51",
     "edition": "2014",
@@ -3579,7 +3579,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-gruener-drache",
+    "id": "2014:ausgewachsener-gruener-drache",
     "slug": "ausgewachsener-gruener-drache",
     "source": "srd51",
     "edition": "2014",
@@ -3759,7 +3759,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-gruener-drache",
+    "id": "2014:junger-gruener-drache",
     "slug": "junger-gruener-drache",
     "source": "srd51",
     "edition": "2014",
@@ -3889,7 +3889,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gruener-drachennestling",
+    "id": "2014:gruener-drachennestling",
     "slug": "gruener-drachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -3994,7 +3994,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-roter-drache",
+    "id": "2014:uralter-roter-drache",
     "slug": "uralter-roter-drache",
     "source": "srd51",
     "edition": "2014",
@@ -4157,7 +4157,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-roter-drache",
+    "id": "2014:ausgewachsener-roter-drache",
     "slug": "ausgewachsener-roter-drache",
     "source": "srd51",
     "edition": "2014",
@@ -4320,7 +4320,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-roter-drache",
+    "id": "2014:junger-roter-drache",
     "slug": "junger-roter-drache",
     "source": "srd51",
     "edition": "2014",
@@ -4440,7 +4440,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:roter-drachennestling",
+    "id": "2014:roter-drachennestling",
     "slug": "roter-drachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -4539,7 +4539,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-schwarzer-drache",
+    "id": "2014:uralter-schwarzer-drache",
     "slug": "uralter-schwarzer-drache",
     "source": "srd51",
     "edition": "2014",
@@ -4707,7 +4707,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-schwarzer-drache",
+    "id": "2014:ausgewachsener-schwarzer-drache",
     "slug": "ausgewachsener-schwarzer-drache",
     "source": "srd51",
     "edition": "2014",
@@ -4875,7 +4875,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-schwarzer-drache",
+    "id": "2014:junger-schwarzer-drache",
     "slug": "junger-schwarzer-drache",
     "source": "srd51",
     "edition": "2014",
@@ -5001,7 +5001,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schwarzer-drachennestling",
+    "id": "2014:schwarzer-drachennestling",
     "slug": "schwarzer-drachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -5106,7 +5106,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-weisser-drache",
+    "id": "2014:uralter-weisser-drache",
     "slug": "uralter-weisser-drache",
     "source": "srd51",
     "edition": "2014",
@@ -5275,7 +5275,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-weisser-drache",
+    "id": "2014:ausgewachsener-weisser-drache",
     "slug": "ausgewachsener-weisser-drache",
     "source": "srd51",
     "edition": "2014",
@@ -5444,7 +5444,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-weisser-drache",
+    "id": "2014:junger-weisser-drache",
     "slug": "junger-weisser-drache",
     "source": "srd51",
     "edition": "2014",
@@ -5571,7 +5571,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:weisser-drachennestling",
+    "id": "2014:weisser-drachennestling",
     "slug": "weisser-drachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -5671,7 +5671,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-bronzedrache",
+    "id": "2014:uralter-bronzedrache",
     "slug": "uralter-bronzedrache",
     "source": "srd51",
     "edition": "2014",
@@ -5853,7 +5853,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-bronzedrache",
+    "id": "2014:ausgewachsener-bronzedrache",
     "slug": "ausgewachsener-bronzedrache",
     "source": "srd51",
     "edition": "2014",
@@ -6035,7 +6035,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-bronzedrache",
+    "id": "2014:junger-bronzedrache",
     "slug": "junger-bronzedrache",
     "source": "srd51",
     "edition": "2014",
@@ -6170,7 +6170,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:bronzedrachennestling",
+    "id": "2014:bronzedrachennestling",
     "slug": "bronzedrachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -6280,7 +6280,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-golddrache",
+    "id": "2014:uralter-golddrache",
     "slug": "uralter-golddrache",
     "source": "srd51",
     "edition": "2014",
@@ -6466,7 +6466,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-golddrache",
+    "id": "2014:ausgewachsener-golddrache",
     "slug": "ausgewachsener-golddrache",
     "source": "srd51",
     "edition": "2014",
@@ -6652,7 +6652,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-golddrache",
+    "id": "2014:junger-golddrache",
     "slug": "junger-golddrache",
     "source": "srd51",
     "edition": "2014",
@@ -6791,7 +6791,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:golddrachennestling",
+    "id": "2014:golddrachennestling",
     "slug": "golddrachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -6901,7 +6901,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-kupferdrache",
+    "id": "2014:uralter-kupferdrache",
     "slug": "uralter-kupferdrache",
     "source": "srd51",
     "edition": "2014",
@@ -7078,7 +7078,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-kupferdrache",
+    "id": "2014:ausgewachsener-kupferdrache",
     "slug": "ausgewachsener-kupferdrache",
     "source": "srd51",
     "edition": "2014",
@@ -7250,7 +7250,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-kupferdrache",
+    "id": "2014:junger-kupferdrache",
     "slug": "junger-kupferdrache",
     "source": "srd51",
     "edition": "2014",
@@ -7379,7 +7379,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:kupferdrachennestling",
+    "id": "2014:kupferdrachennestling",
     "slug": "kupferdrachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -7483,7 +7483,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-messingdrache",
+    "id": "2014:uralter-messingdrache",
     "slug": "uralter-messingdrache",
     "source": "srd51",
     "edition": "2014",
@@ -7664,7 +7664,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-messingdrache",
+    "id": "2014:ausgewachsener-messingdrache",
     "slug": "ausgewachsener-messingdrache",
     "source": "srd51",
     "edition": "2014",
@@ -7840,7 +7840,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-messingdrache",
+    "id": "2014:junger-messingdrache",
     "slug": "junger-messingdrache",
     "source": "srd51",
     "edition": "2014",
@@ -7969,7 +7969,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:messingdrachennestling",
+    "id": "2014:messingdrachennestling",
     "slug": "messingdrachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -8073,7 +8073,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:uralter-silberdrache",
+    "id": "2014:uralter-silberdrache",
     "slug": "uralter-silberdrache",
     "source": "srd51",
     "edition": "2014",
@@ -8253,7 +8253,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ausgewachsener-silberdrache",
+    "id": "2014:ausgewachsener-silberdrache",
     "slug": "ausgewachsener-silberdrache",
     "source": "srd51",
     "edition": "2014",
@@ -8433,7 +8433,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:junger-silberdrache",
+    "id": "2014:junger-silberdrache",
     "slug": "junger-silberdrache",
     "source": "srd51",
     "edition": "2014",
@@ -8565,7 +8565,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:silberdrachennestling",
+    "id": "2014:silberdrachennestling",
     "slug": "silberdrachennestling",
     "source": "srd51",
     "edition": "2014",
@@ -8668,7 +8668,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:drachenschildkroete",
+    "id": "2014:drachenschildkroete",
     "slug": "drachenschildkroete",
     "source": "srd51",
     "edition": "2014",
@@ -8795,7 +8795,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:drinne",
+    "id": "2014:drinne",
     "slug": "drinne",
     "source": "srd51",
     "edition": "2014",
@@ -8956,7 +8956,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:drow-elf",
+    "id": "2014:drow-elf",
     "slug": "drow-elf",
     "source": "srd51",
     "edition": "2014",
@@ -9077,7 +9077,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:dryade",
+    "id": "2014:dryade",
     "slug": "dryade",
     "source": "srd51",
     "edition": "2014",
@@ -9190,7 +9190,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:dschinni",
+    "id": "2014:dschinni",
     "slug": "dschinni",
     "source": "srd51",
     "edition": "2014",
@@ -9290,7 +9290,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ifriti",
+    "id": "2014:ifriti",
     "slug": "ifriti",
     "source": "srd51",
     "edition": "2014",
@@ -9406,7 +9406,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:duergar",
+    "id": "2014:duergar",
     "slug": "duergar",
     "source": "srd51",
     "edition": "2014",
@@ -9523,7 +9523,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:duestermantel",
+    "id": "2014:duestermantel",
     "slug": "duestermantel",
     "source": "srd51",
     "edition": "2014",
@@ -9623,7 +9623,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:echsenmensch",
+    "id": "2014:echsenmensch",
     "slug": "echsenmensch",
     "source": "srd51",
     "edition": "2014",
@@ -9776,7 +9776,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:einhorn",
+    "id": "2014:einhorn",
     "slug": "einhorn",
     "source": "srd51",
     "edition": "2014",
@@ -9922,7 +9922,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:erdelementar",
+    "id": "2014:erdelementar",
     "slug": "erdelementar",
     "source": "srd51",
     "edition": "2014",
@@ -10017,7 +10017,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:feuerelementar",
+    "id": "2014:feuerelementar",
     "slug": "feuerelementar",
     "source": "srd51",
     "edition": "2014",
@@ -10116,7 +10116,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:luftelementar",
+    "id": "2014:luftelementar",
     "slug": "luftelementar",
     "source": "srd51",
     "edition": "2014",
@@ -10211,7 +10211,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:wasserelementar",
+    "id": "2014:wasserelementar",
     "slug": "wasserelementar",
     "source": "srd51",
     "edition": "2014",
@@ -10306,7 +10306,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:deva",
+    "id": "2014:deva",
     "slug": "deva",
     "source": "srd51",
     "edition": "2014",
@@ -10430,7 +10430,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:planetar",
+    "id": "2014:planetar",
     "slug": "planetar",
     "source": "srd51",
     "edition": "2014",
@@ -10550,7 +10550,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:solar",
+    "id": "2014:solar",
     "slug": "solar",
     "source": "srd51",
     "edition": "2014",
@@ -10712,7 +10712,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ettin",
+    "id": "2014:ettin",
     "slug": "ettin",
     "source": "srd51",
     "edition": "2014",
@@ -10827,7 +10827,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:eulenbaer",
+    "id": "2014:eulenbaer",
     "slug": "eulenbaer",
     "source": "srd51",
     "edition": "2014",
@@ -10937,7 +10937,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:feengeist",
+    "id": "2014:feengeist",
     "slug": "feengeist",
     "source": "srd51",
     "edition": "2014",
@@ -11051,7 +11051,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gargyl",
+    "id": "2014:gargyl",
     "slug": "gargyl",
     "source": "srd51",
     "edition": "2014",
@@ -11157,7 +11157,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:geist",
+    "id": "2014:geist",
     "slug": "geist",
     "source": "srd51",
     "edition": "2014",
@@ -11262,7 +11262,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ghul",
+    "id": "2014:ghul",
     "slug": "ghul",
     "source": "srd51",
     "edition": "2014",
@@ -11356,7 +11356,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:grul",
+    "id": "2014:grul",
     "slug": "grul",
     "source": "srd51",
     "edition": "2014",
@@ -11461,7 +11461,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gnoll",
+    "id": "2014:gnoll",
     "slug": "gnoll",
     "source": "srd51",
     "edition": "2014",
@@ -11579,7 +11579,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gnom-tiefengnom-svirfneblin",
+    "id": "2014:gnom-tiefengnom-svirfneblin",
     "slug": "gnom-tiefengnom-svirfneblin",
     "source": "srd51",
     "edition": "2014",
@@ -11704,7 +11704,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:goblin",
+    "id": "2014:goblin",
     "slug": "goblin",
     "source": "srd51",
     "edition": "2014",
@@ -11811,7 +11811,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:eisengolem",
+    "id": "2014:eisengolem",
     "slug": "eisengolem",
     "source": "srd51",
     "edition": "2014",
@@ -11936,7 +11936,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:fleischgolem",
+    "id": "2014:fleischgolem",
     "slug": "fleischgolem",
     "source": "srd51",
     "edition": "2014",
@@ -12045,7 +12045,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:lehmgolem",
+    "id": "2014:lehmgolem",
     "slug": "lehmgolem",
     "source": "srd51",
     "edition": "2014",
@@ -12159,7 +12159,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:steingolem",
+    "id": "2014:steingolem",
     "slug": "steingolem",
     "source": "srd51",
     "edition": "2014",
@@ -12263,7 +12263,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gorgone",
+    "id": "2014:gorgone",
     "slug": "gorgone",
     "source": "srd51",
     "edition": "2014",
@@ -12373,7 +12373,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:greif",
+    "id": "2014:greif",
     "slug": "greif",
     "source": "srd51",
     "edition": "2014",
@@ -12484,7 +12484,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:grick",
+    "id": "2014:grick",
     "slug": "grick",
     "source": "srd51",
     "edition": "2014",
@@ -12590,7 +12590,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:grimlock",
+    "id": "2014:grimlock",
     "slug": "grimlock",
     "source": "srd51",
     "edition": "2014",
@@ -12704,7 +12704,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:grottenschrat",
+    "id": "2014:grottenschrat",
     "slug": "grottenschrat",
     "source": "srd51",
     "edition": "2014",
@@ -12820,7 +12820,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gruftschrecken",
+    "id": "2014:gruftschrecken",
     "slug": "gruftschrecken",
     "source": "srd51",
     "edition": "2014",
@@ -12950,7 +12950,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:halbroter-drachenveteran",
+    "id": "2014:halbroter-drachenveteran",
     "slug": "halbroter-drachenveteran",
     "source": "srd51",
     "edition": "2014",
@@ -13081,7 +13081,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:harpyie",
+    "id": "2014:harpyie",
     "slug": "harpyie",
     "source": "srd51",
     "edition": "2014",
@@ -13186,7 +13186,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hobgoblin",
+    "id": "2014:hobgoblin",
     "slug": "hobgoblin",
     "source": "srd51",
     "edition": "2014",
@@ -13288,7 +13288,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hoellenhund",
+    "id": "2014:hoellenhund",
     "slug": "hoellenhund",
     "source": "srd51",
     "edition": "2014",
@@ -13392,7 +13392,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:homunkulus",
+    "id": "2014:homunkulus",
     "slug": "homunkulus",
     "source": "srd51",
     "edition": "2014",
@@ -13477,7 +13477,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hydra",
+    "id": "2014:hydra",
     "slug": "hydra",
     "source": "srd51",
     "edition": "2014",
@@ -13587,7 +13587,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:irrlicht",
+    "id": "2014:irrlicht",
     "slug": "irrlicht",
     "source": "srd51",
     "edition": "2014",
@@ -13692,7 +13692,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:kobold",
+    "id": "2014:kobold",
     "slug": "kobold",
     "source": "srd51",
     "edition": "2014",
@@ -13799,7 +13799,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:kraken",
+    "id": "2014:kraken",
     "slug": "kraken",
     "source": "srd51",
     "edition": "2014",
@@ -13943,7 +13943,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:lamia",
+    "id": "2014:lamia",
     "slug": "lamia",
     "source": "srd51",
     "edition": "2014",
@@ -14071,7 +14071,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:landhai",
+    "id": "2014:landhai",
     "slug": "landhai",
     "source": "srd51",
     "edition": "2014",
@@ -14166,7 +14166,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:lich",
+    "id": "2014:lich",
     "slug": "lich",
     "source": "srd51",
     "edition": "2014",
@@ -14303,7 +14303,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:werbaer",
+    "id": "2014:werbaer",
     "slug": "werbaer",
     "source": "srd51",
     "edition": "2014",
@@ -14438,7 +14438,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:wereber",
+    "id": "2014:wereber",
     "slug": "wereber",
     "source": "srd51",
     "edition": "2014",
@@ -14561,7 +14561,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:werratte",
+    "id": "2014:werratte",
     "slug": "werratte",
     "source": "srd51",
     "edition": "2014",
@@ -14699,7 +14699,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:wertiger",
+    "id": "2014:wertiger",
     "slug": "wertiger",
     "source": "srd51",
     "edition": "2014",
@@ -14858,7 +14858,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:werwolf",
+    "id": "2014:werwolf",
     "slug": "werwolf",
     "source": "srd51",
     "edition": "2014",
@@ -14996,7 +14996,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:magmin",
+    "id": "2014:magmin",
     "slug": "magmin",
     "source": "srd51",
     "edition": "2014",
@@ -15085,7 +15085,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:mantikor",
+    "id": "2014:mantikor",
     "slug": "mantikor",
     "source": "srd51",
     "edition": "2014",
@@ -15207,7 +15207,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:mantler",
+    "id": "2014:mantler",
     "slug": "mantler",
     "source": "srd51",
     "edition": "2014",
@@ -15338,7 +15338,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:medusa",
+    "id": "2014:medusa",
     "slug": "medusa",
     "source": "srd51",
     "edition": "2014",
@@ -15486,7 +15486,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:meervolk",
+    "id": "2014:meervolk",
     "slug": "meervolk",
     "source": "srd51",
     "edition": "2014",
@@ -15578,7 +15578,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:dampf-mephit",
+    "id": "2014:dampf-mephit",
     "slug": "dampf-mephit",
     "source": "srd51",
     "edition": "2014",
@@ -15678,7 +15678,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:eis-mephit",
+    "id": "2014:eis-mephit",
     "slug": "eis-mephit",
     "source": "srd51",
     "edition": "2014",
@@ -15792,7 +15792,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:magma-mephit",
+    "id": "2014:magma-mephit",
     "slug": "magma-mephit",
     "source": "srd51",
     "edition": "2014",
@@ -15902,7 +15902,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:staub-mephit",
+    "id": "2014:staub-mephit",
     "slug": "staub-mephit",
     "source": "srd51",
     "edition": "2014",
@@ -16006,7 +16006,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:mimik",
+    "id": "2014:mimik",
     "slug": "mimik",
     "source": "srd51",
     "edition": "2014",
@@ -16133,7 +16133,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:minotaurus",
+    "id": "2014:minotaurus",
     "slug": "minotaurus",
     "source": "srd51",
     "edition": "2014",
@@ -16248,7 +16248,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:modernder-schlurfer",
+    "id": "2014:modernder-schlurfer",
     "slug": "modernder-schlurfer",
     "source": "srd51",
     "edition": "2014",
@@ -16342,7 +16342,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:mumie",
+    "id": "2014:mumie",
     "slug": "mumie",
     "source": "srd51",
     "edition": "2014",
@@ -16435,7 +16435,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:mumienfuerst",
+    "id": "2014:mumienfuerst",
     "slug": "mumienfuerst",
     "source": "srd51",
     "edition": "2014",
@@ -16579,7 +16579,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:nachtmahr",
+    "id": "2014:nachtmahr",
     "slug": "nachtmahr",
     "source": "srd51",
     "edition": "2014",
@@ -16679,7 +16679,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:geisternaga",
+    "id": "2014:geisternaga",
     "slug": "geisternaga",
     "source": "srd51",
     "edition": "2014",
@@ -16768,7 +16768,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:waechternaga",
+    "id": "2014:waechternaga",
     "slug": "waechternaga",
     "source": "srd51",
     "edition": "2014",
@@ -16867,7 +16867,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:oger",
+    "id": "2014:oger",
     "slug": "oger",
     "source": "srd51",
     "edition": "2014",
@@ -16961,7 +16961,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:oni",
+    "id": "2014:oni",
     "slug": "oni",
     "source": "srd51",
     "edition": "2014",
@@ -17095,7 +17095,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ork",
+    "id": "2014:ork",
     "slug": "ork",
     "source": "srd51",
     "edition": "2014",
@@ -17202,7 +17202,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:otyugh",
+    "id": "2014:otyugh",
     "slug": "otyugh",
     "source": "srd51",
     "edition": "2014",
@@ -17317,7 +17317,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:pegasus",
+    "id": "2014:pegasus",
     "slug": "pegasus",
     "source": "srd51",
     "edition": "2014",
@@ -17401,7 +17401,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:pferdegreif",
+    "id": "2014:pferdegreif",
     "slug": "pferdegreif",
     "source": "srd51",
     "edition": "2014",
@@ -17512,7 +17512,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:kreischer",
+    "id": "2014:kreischer",
     "slug": "kreischer",
     "source": "srd51",
     "edition": "2014",
@@ -17585,7 +17585,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:violetter-pilz",
+    "id": "2014:violetter-pilz",
     "slug": "violetter-pilz",
     "source": "srd51",
     "edition": "2014",
@@ -17674,7 +17674,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:plapperndes-hundertmaul",
+    "id": "2014:plapperndes-hundertmaul",
     "slug": "plapperndes-hundertmaul",
     "source": "srd51",
     "edition": "2014",
@@ -17774,7 +17774,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:pseudodrache",
+    "id": "2014:pseudodrache",
     "slug": "pseudodrache",
     "source": "srd51",
     "edition": "2014",
@@ -17894,7 +17894,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:purpurwurm",
+    "id": "2014:purpurwurm",
     "slug": "purpurwurm",
     "source": "srd51",
     "edition": "2014",
@@ -18000,7 +18000,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rakshasa",
+    "id": "2014:rakshasa",
     "slug": "rakshasa",
     "source": "srd51",
     "edition": "2014",
@@ -18103,7 +18103,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:remorhaz",
+    "id": "2014:remorhaz",
     "slug": "remorhaz",
     "source": "srd51",
     "edition": "2014",
@@ -18198,7 +18198,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:feuerriese",
+    "id": "2014:feuerriese",
     "slug": "feuerriese",
     "source": "srd51",
     "edition": "2014",
@@ -18306,7 +18306,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:frostriese",
+    "id": "2014:frostriese",
     "slug": "frostriese",
     "source": "srd51",
     "edition": "2014",
@@ -18414,7 +18414,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:huegelriese",
+    "id": "2014:huegelriese",
     "slug": "huegelriese",
     "source": "srd51",
     "edition": "2014",
@@ -18518,7 +18518,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:steinriese",
+    "id": "2014:steinriese",
     "slug": "steinriese",
     "source": "srd51",
     "edition": "2014",
@@ -18638,7 +18638,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:sturmriese",
+    "id": "2014:sturmriese",
     "slug": "sturmriese",
     "source": "srd51",
     "edition": "2014",
@@ -18771,7 +18771,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:wolkenriese",
+    "id": "2014:wolkenriese",
     "slug": "wolkenriese",
     "source": "srd51",
     "edition": "2014",
@@ -18890,7 +18890,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:roch",
+    "id": "2014:roch",
     "slug": "roch",
     "source": "srd51",
     "edition": "2014",
@@ -19001,7 +19001,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rostmonster",
+    "id": "2014:rostmonster",
     "slug": "rostmonster",
     "source": "srd51",
     "edition": "2014",
@@ -19095,7 +19095,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:sahuagin",
+    "id": "2014:sahuagin",
     "slug": "sahuagin",
     "source": "srd51",
     "edition": "2014",
@@ -19234,7 +19234,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:salamander",
+    "id": "2014:salamander",
     "slug": "salamander",
     "source": "srd51",
     "edition": "2014",
@@ -19349,7 +19349,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:satyr",
+    "id": "2014:satyr",
     "slug": "satyr",
     "source": "srd51",
     "edition": "2014",
@@ -19478,7 +19478,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schatten",
+    "id": "2014:schatten",
     "slug": "schatten",
     "source": "srd51",
     "edition": "2014",
@@ -19577,7 +19577,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schildwaechter",
+    "id": "2014:schildwaechter",
     "slug": "schildwaechter",
     "source": "srd51",
     "edition": "2014",
@@ -19682,7 +19682,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gallertwuerfel",
+    "id": "2014:gallertwuerfel",
     "slug": "gallertwuerfel",
     "source": "srd51",
     "edition": "2014",
@@ -19776,7 +19776,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:grauschlick",
+    "id": "2014:grauschlick",
     "slug": "grauschlick",
     "source": "srd51",
     "edition": "2014",
@@ -19881,7 +19881,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ockergallerte",
+    "id": "2014:ockergallerte",
     "slug": "ockergallerte",
     "source": "srd51",
     "edition": "2014",
@@ -19982,7 +19982,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schwarzer-blob",
+    "id": "2014:schwarzer-blob",
     "slug": "schwarzer-blob",
     "source": "srd51",
     "edition": "2014",
@@ -20088,7 +20088,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schreckgespenst",
+    "id": "2014:schreckgespenst",
     "slug": "schreckgespenst",
     "source": "srd51",
     "edition": "2014",
@@ -20178,7 +20178,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schreckhahn",
+    "id": "2014:schreckhahn",
     "slug": "schreckhahn",
     "source": "srd51",
     "edition": "2014",
@@ -20257,7 +20257,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:seeoger",
+    "id": "2014:seeoger",
     "slug": "seeoger",
     "source": "srd51",
     "edition": "2014",
@@ -20379,7 +20379,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:seiler",
+    "id": "2014:seiler",
     "slug": "seiler",
     "source": "srd51",
     "edition": "2014",
@@ -20503,7 +20503,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:minotaurus-skelett",
+    "id": "2014:minotaurus-skelett",
     "slug": "minotaurus-skelett",
     "source": "srd51",
     "edition": "2014",
@@ -20603,7 +20603,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:skelett",
+    "id": "2014:skelett",
     "slug": "skelett",
     "source": "srd51",
     "edition": "2014",
@@ -20697,7 +20697,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:streitross-skelett",
+    "id": "2014:streitross-skelett",
     "slug": "streitross-skelett",
     "source": "srd51",
     "edition": "2014",
@@ -20775,7 +20775,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:androsphinx",
+    "id": "2014:androsphinx",
     "slug": "androsphinx",
     "source": "srd51",
     "edition": "2014",
@@ -20919,7 +20919,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gynosphinx",
+    "id": "2014:gynosphinx",
     "slug": "gynosphinx",
     "source": "srd51",
     "edition": "2014",
@@ -21047,7 +21047,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:sukkubus-inkubus",
+    "id": "2014:sukkubus-inkubus",
     "slug": "sukkubus-inkubus",
     "source": "srd51",
     "edition": "2014",
@@ -21175,7 +21175,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:tarraske",
+    "id": "2014:tarraske",
     "slug": "tarraske",
     "source": "srd51",
     "edition": "2014",
@@ -21355,7 +21355,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:bartteufel",
+    "id": "2014:bartteufel",
     "slug": "bartteufel",
     "source": "srd51",
     "edition": "2014",
@@ -21472,7 +21472,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:eisteufel",
+    "id": "2014:eisteufel",
     "slug": "eisteufel",
     "source": "srd51",
     "edition": "2014",
@@ -21620,7 +21620,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:erinnye",
+    "id": "2014:erinnye",
     "slug": "erinnye",
     "source": "srd51",
     "edition": "2014",
@@ -21723,7 +21723,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hoellenschlundteufel",
+    "id": "2014:hoellenschlundteufel",
     "slug": "hoellenschlundteufel",
     "source": "srd51",
     "edition": "2014",
@@ -21883,7 +21883,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hornteufel",
+    "id": "2014:hornteufel",
     "slug": "hornteufel",
     "source": "srd51",
     "edition": "2014",
@@ -22012,7 +22012,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:kettenteufel",
+    "id": "2014:kettenteufel",
     "slug": "kettenteufel",
     "source": "srd51",
     "edition": "2014",
@@ -22119,7 +22119,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:klingenteufel",
+    "id": "2014:klingenteufel",
     "slug": "klingenteufel",
     "source": "srd51",
     "edition": "2014",
@@ -22265,7 +22265,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:knochenteufel",
+    "id": "2014:knochenteufel",
     "slug": "knochenteufel",
     "source": "srd51",
     "edition": "2014",
@@ -22392,7 +22392,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:lemure",
+    "id": "2014:lemure",
     "slug": "lemure",
     "source": "srd51",
     "edition": "2014",
@@ -22483,7 +22483,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:teufelchen",
+    "id": "2014:teufelchen",
     "slug": "teufelchen",
     "source": "srd51",
     "edition": "2014",
@@ -22603,7 +22603,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:todesalb",
+    "id": "2014:todesalb",
     "slug": "todesalb",
     "source": "srd51",
     "edition": "2014",
@@ -22698,7 +22698,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:troll",
+    "id": "2014:troll",
     "slug": "troll",
     "source": "srd51",
     "edition": "2014",
@@ -22813,7 +22813,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:unsichtbarer-pirscher",
+    "id": "2014:unsichtbarer-pirscher",
     "slug": "unsichtbarer-pirscher",
     "source": "srd51",
     "edition": "2014",
@@ -22917,7 +22917,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:vampir",
+    "id": "2014:vampir",
     "slug": "vampir",
     "source": "srd51",
     "edition": "2014",
@@ -23089,7 +23089,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:vampirbrut",
+    "id": "2014:vampirbrut",
     "slug": "vampirbrut",
     "source": "srd51",
     "edition": "2014",
@@ -23218,7 +23218,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:gruene-vettel",
+    "id": "2014:gruene-vettel",
     "slug": "gruene-vettel",
     "source": "srd51",
     "edition": "2014",
@@ -23339,7 +23339,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:nachtvettel",
+    "id": "2014:nachtvettel",
     "slug": "nachtvettel",
     "source": "srd51",
     "edition": "2014",
@@ -23460,7 +23460,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:seevettel",
+    "id": "2014:seevettel",
     "slug": "seevettel",
     "source": "srd51",
     "edition": "2014",
@@ -23560,7 +23560,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:wyvern",
+    "id": "2014:wyvern",
     "slug": "wyvern",
     "source": "srd51",
     "edition": "2014",
@@ -23681,7 +23681,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:xorn",
+    "id": "2014:xorn",
     "slug": "xorn",
     "source": "srd51",
     "edition": "2014",
@@ -23806,7 +23806,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:zentaur",
+    "id": "2014:zentaur",
     "slug": "zentaur",
     "source": "srd51",
     "edition": "2014",
@@ -23940,7 +23940,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ogerzombie",
+    "id": "2014:ogerzombie",
     "slug": "ogerzombie",
     "source": "srd51",
     "edition": "2014",
@@ -24024,7 +24024,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:zombie",
+    "id": "2014:zombie",
     "slug": "zombie",
     "source": "srd51",
     "edition": "2014",
@@ -24108,7 +24108,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:adler",
+    "id": "2014:adler",
     "slug": "adler",
     "source": "srd51",
     "edition": "2014",
@@ -24198,7 +24198,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:axtschnabel",
+    "id": "2014:axtschnabel",
     "slug": "axtschnabel",
     "source": "srd51",
     "edition": "2014",
@@ -24276,7 +24276,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Axtschnabel ist ein großer flugunfähiger Vogel mit starken Beinen und schwerem keilförmigen Schnabel. Er ist aggressiv und neigt dazu, jede unbekannte Kreatur anzugreifen, die ihm zu nahe kommt."
   },
   {
-    "id": "srd51:blutfalke",
+    "id": "2014:blutfalke",
     "slug": "blutfalke",
     "source": "srd51",
     "edition": "2014",
@@ -24371,7 +24371,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Der Blutfalke wurde nach seinem tiefroten Gefieder und seiner aggressiven Natur benannt. Er greift fast jedes Tier an und hackt mit seinem dolchartigen Schnabel auf es ein. Blutfalken greifen in großen Schwärmen an, um ihre Beute zu erlegen."
   },
   {
-    "id": "srd51:braunbaer",
+    "id": "2014:braunbaer",
     "slug": "braunbaer",
     "source": "srd51",
     "edition": "2014",
@@ -24482,7 +24482,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:dachs",
+    "id": "2014:dachs",
     "slug": "dachs",
     "source": "srd51",
     "edition": "2014",
@@ -24567,7 +24567,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:dogge",
+    "id": "2014:dogge",
     "slug": "dogge",
     "source": "srd51",
     "edition": "2014",
@@ -24656,7 +24656,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Doggen sind beeindruckende Hunde, die von Humanoiden wegen ihrer Loyalität und ihren scharfen Sinnen geschätzt werden. Sie können zu Wach-, Jagd- und Kampfhunden ausgebildet werden. Halblinge und andere kleine Humanoide nutzten sie auch als Reittiere."
   },
   {
-    "id": "srd51:eber",
+    "id": "2014:eber",
     "slug": "eber",
     "source": "srd51",
     "edition": "2014",
@@ -24745,7 +24745,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:eidechse",
+    "id": "2014:eidechse",
     "slug": "eidechse",
     "source": "srd51",
     "edition": "2014",
@@ -24824,7 +24824,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:eisbaer",
+    "id": "2014:eisbaer",
     "slug": "eisbaer",
     "source": "srd51",
     "edition": "2014",
@@ -24935,7 +24935,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:elch",
+    "id": "2014:elch",
     "slug": "elch",
     "source": "srd51",
     "edition": "2014",
@@ -25035,7 +25035,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:elefant",
+    "id": "2014:elefant",
     "slug": "elefant",
     "source": "srd51",
     "edition": "2014",
@@ -25135,7 +25135,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:erwachter-baum",
+    "id": "2014:erwachter-baum",
     "slug": "erwachter-baum",
     "source": "srd51",
     "edition": "2014",
@@ -25219,7 +25219,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein erwachter Baum ist ein gewöhnlicher Baum, der durch den Zauber Erwecken oder ähnliche Magie Intelligenz und Mobilität erhalten hat."
   },
   {
-    "id": "srd51:erwachter-busch",
+    "id": "2014:erwachter-busch",
     "slug": "erwachter-busch",
     "source": "srd51",
     "edition": "2014",
@@ -25303,7 +25303,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein erwachter Busch ist ein gewöhnlicher Busch, der durch den Zauber Erwecken oder ähnliche Magie Intelligenz und Mobilität erhalten hat."
   },
   {
-    "id": "srd51:eule",
+    "id": "2014:eule",
     "slug": "eule",
     "source": "srd51",
     "edition": "2014",
@@ -25402,7 +25402,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:falke",
+    "id": "2014:falke",
     "slug": "falke",
     "source": "srd51",
     "edition": "2014",
@@ -25492,7 +25492,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:fledermaus",
+    "id": "2014:fledermaus",
     "slug": "fledermaus",
     "source": "srd51",
     "edition": "2014",
@@ -25582,7 +25582,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:fledermausschwarm",
+    "id": "2014:fledermausschwarm",
     "slug": "fledermausschwarm",
     "source": "srd51",
     "edition": "2014",
@@ -25677,7 +25677,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:fliegende-schlange",
+    "id": "2014:fliegende-schlange",
     "slug": "fliegende-schlange",
     "source": "srd51",
     "edition": "2014",
@@ -25768,7 +25768,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Eine fliegende Schlange ist eine bunte geflügelte Schlange, die in abgelegenen Dschungelgegenden lebt. Eingeborenenstämme und Kultisten zähmen bisweilen fliegende Schlangen, damit diese als Boten dienen und Schriftrollen überbringen, die sie mit dem Leib umwickeln."
   },
   {
-    "id": "srd51:flimmerhund",
+    "id": "2014:flimmerhund",
     "slug": "flimmerhund",
     "source": "srd51",
     "edition": "2014",
@@ -25866,7 +25866,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Der Flimmerhund verdankt den Namen seiner Fähigkeit, nur „flimmernd“ − mit Unterbrechungen − zu existieren. Dieses Attribut nutzt er, um seine Angriffe zu unterstützen und Schaden zu vermeiden."
   },
   {
-    "id": "srd51:frosch",
+    "id": "2014:frosch",
     "slug": "frosch",
     "source": "srd51",
     "edition": "2014",
@@ -25948,7 +25948,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Frösche haben keine wirksamen Angriffe. Sie fressen kleine Insekten und leben normalerweise in der Nähe von Wasser, in Bäumen oder unterirdisch. Die Spielwerte des Froschs können auch verwendet werden, um eine Kröte zu repräsentieren."
   },
   {
-    "id": "srd51:geier",
+    "id": "2014:geier",
     "slug": "geier",
     "source": "srd51",
     "edition": "2014",
@@ -26043,7 +26043,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:giftschlange",
+    "id": "2014:giftschlange",
     "slug": "giftschlange",
     "source": "srd51",
     "edition": "2014",
@@ -26122,7 +26122,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:giftschlangenschwarm",
+    "id": "2014:giftschlangenschwarm",
     "slug": "giftschlangenschwarm",
     "source": "srd51",
     "edition": "2014",
@@ -26207,7 +26207,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:hyaene",
+    "id": "2014:hyaene",
     "slug": "hyaene",
     "source": "srd51",
     "edition": "2014",
@@ -26296,7 +26296,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:insektenschwarm",
+    "id": "2014:insektenschwarm",
     "slug": "insektenschwarm",
     "source": "srd51",
     "edition": "2014",
@@ -26381,7 +26381,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:jagdhai",
+    "id": "2014:jagdhai",
     "slug": "jagdhai",
     "source": "srd51",
     "edition": "2014",
@@ -26476,7 +26476,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Jagdhaie sind kleiner als Riesenhaie, aber größer und wilder als Riffhaie. Sie jagen in tiefen Gewässern. Normalerweise jagen sie alleine, doch mehrere Jagdhaie können auch im gleichen Bereich jagen. Ausgewachsene Exemplare sind 4,5 bis sechs Meter lang."
   },
   {
-    "id": "srd51:kamel",
+    "id": "2014:kamel",
     "slug": "kamel",
     "source": "srd51",
     "edition": "2014",
@@ -26554,7 +26554,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:katze",
+    "id": "2014:katze",
     "slug": "katze",
     "source": "srd51",
     "edition": "2014",
@@ -26648,7 +26648,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:killerwal",
+    "id": "2014:killerwal",
     "slug": "killerwal",
     "source": "srd51",
     "edition": "2014",
@@ -26748,7 +26748,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:krabbe",
+    "id": "2014:krabbe",
     "slug": "krabbe",
     "source": "srd51",
     "edition": "2014",
@@ -26838,7 +26838,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:krokodil",
+    "id": "2014:krokodil",
     "slug": "krokodil",
     "source": "srd51",
     "edition": "2014",
@@ -26928,7 +26928,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:loewe",
+    "id": "2014:loewe",
     "slug": "loewe",
     "source": "srd51",
     "edition": "2014",
@@ -27052,7 +27052,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:mammut",
+    "id": "2014:mammut",
     "slug": "mammut",
     "source": "srd51",
     "edition": "2014",
@@ -27152,7 +27152,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Mammut ist an eine Elefantenkreatur mit dickem Fell und langen Stoßzähnen. Es ist gedrungener und wilder als normale Elefanten und lebt in einer großen Gebietsspanne von subarktischen bis subtropischen Regionen."
   },
   {
-    "id": "srd51:maultier",
+    "id": "2014:maultier",
     "slug": "maultier",
     "source": "srd51",
     "edition": "2014",
@@ -27241,7 +27241,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:menschenaffe",
+    "id": "2014:menschenaffe",
     "slug": "menschenaffe",
     "source": "srd51",
     "edition": "2014",
@@ -27350,7 +27350,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:nashorn",
+    "id": "2014:nashorn",
     "slug": "nashorn",
     "source": "srd51",
     "edition": "2014",
@@ -27434,7 +27434,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:oktopus",
+    "id": "2014:oktopus",
     "slug": "oktopus",
     "source": "srd51",
     "edition": "2014",
@@ -27543,7 +27543,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:panther",
+    "id": "2014:panther",
     "slug": "panther",
     "source": "srd51",
     "edition": "2014",
@@ -27658,7 +27658,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:pavian",
+    "id": "2014:pavian",
     "slug": "pavian",
     "source": "srd51",
     "edition": "2014",
@@ -27743,7 +27743,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:phasenspinne",
+    "id": "2014:phasenspinne",
     "slug": "phasenspinne",
     "source": "srd51",
     "edition": "2014",
@@ -27843,7 +27843,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Eine Phasenspinne hat die magische Fähigkeit, sich in die Ätherebene und wieder aus ihr heraus zu begeben. Sie scheint aus dem Nichts aufzutauchen und verschwindet nach einem Angriff schnell wieder. Ihre Bewegungsrate auf der Ätherebene, ehe sie auf die materielle Ebene zurückkehrt, erweckt den Anschein, dass sie sich teleportieren kann."
   },
   {
-    "id": "srd51:pony",
+    "id": "2014:pony",
     "slug": "pony",
     "source": "srd51",
     "edition": "2014",
@@ -27921,7 +27921,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:quipper",
+    "id": "2014:quipper",
     "slug": "quipper",
     "source": "srd51",
     "edition": "2014",
@@ -28011,7 +28011,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Quipper ist ein Raubfisch mit scharfen Zähnen. Er kann sich an jede aquatische Umgebung anpassen, auch an eisige unterirdische Seen. Quipper bilden häufig Schwärme. Die Spielwerte von Quipperschwärmen sind weiter hinten in diesem Anhang aufgeführt."
   },
   {
-    "id": "srd51:quippernschwarm",
+    "id": "2014:quippernschwarm",
     "slug": "quippernschwarm",
     "source": "srd51",
     "edition": "2014",
@@ -28106,7 +28106,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rabe",
+    "id": "2014:rabe",
     "slug": "rabe",
     "source": "srd51",
     "edition": "2014",
@@ -28196,7 +28196,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rabenschwarm",
+    "id": "2014:rabenschwarm",
     "slug": "rabenschwarm",
     "source": "srd51",
     "edition": "2014",
@@ -28286,7 +28286,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Variante: Insektenschwarm\n\nVerschiedene Insektenarten können sich in Schwärmen sammeln. Jeder Schwarm hat die unten beschriebenen besonderen Eigenschaften.\n\n**Käferschwarm:** Ein Käferschwarm hat eine\n\nGrabbewegungsrate von 1,5 Metern.\n\n**Spinnenschwarm:** Ein Spinnenschwarm hat die folgenden zusätzlichen Merkmale:\n\nNetzsinn: Bei Kontakt mit einem Netz kennt der Schwarm den genauen Standort jeder anderen Kreatur im Kontakt mit demselben Netz.\n\nNetzwandler: Der Schwarm ignoriert Bewegungseinschränkungen, die durch Netze verursacht werden. Spinnenklettern: Der Schwarm kann ohne Attributswürfe schwierige Oberflächen erklimmen und sich kopfüber an\n\nDecken entlang bewegen.\n\n**Tausendfüßlerschwarm:** Eine Kreatur, deren Trefferpunkte durch einen Tausendfüßlerschwarm auf 0 sinken, ist stabil, aber eine Stunde lang vergiftet sowie gelähmt, selbst wenn sie Trefferpunkte zurückgewinnt.\n\n**Wespenschwarm:** Ein Wespenschwarm hat eine\n\nSchrittbewegungsrate von 1,5 Metern, eine Flugbewegungsrate von neun Metern und keine\n\nKletterbewegungsrate."
   },
   {
-    "id": "srd51:ratte",
+    "id": "2014:ratte",
     "slug": "ratte",
     "source": "srd51",
     "edition": "2014",
@@ -28370,7 +28370,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rattenschwarm",
+    "id": "2014:rattenschwarm",
     "slug": "rattenschwarm",
     "source": "srd51",
     "edition": "2014",
@@ -28459,7 +28459,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:reh",
+    "id": "2014:reh",
     "slug": "reh",
     "source": "srd51",
     "edition": "2014",
@@ -28537,7 +28537,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:reitpferd",
+    "id": "2014:reitpferd",
     "slug": "reitpferd",
     "source": "srd51",
     "edition": "2014",
@@ -28615,7 +28615,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenadler",
+    "id": "2014:riesenadler",
     "slug": "riesenadler",
     "source": "srd51",
     "edition": "2014",
@@ -28726,7 +28726,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Der Riesenadler ist eine edle Kreatur, die ihre eigene Sprache spricht und gesprochene Gemeinsprache versteht. Ein Riesenadlerpaar hat normalerweise bis zu vier Eier oder Jungtiere im Nest (handhabe die Jungtiere wie normale Adler)."
   },
   {
-    "id": "srd51:riesenaffe",
+    "id": "2014:riesenaffe",
     "slug": "riesenaffe",
     "source": "srd51",
     "edition": "2014",
@@ -28835,7 +28835,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesendachs",
+    "id": "2014:riesendachs",
     "slug": "riesendachs",
     "source": "srd51",
     "edition": "2014",
@@ -28941,7 +28941,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rieseneber",
+    "id": "2014:rieseneber",
     "slug": "rieseneber",
     "source": "srd51",
     "edition": "2014",
@@ -29030,7 +29030,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:rieseneidechse",
+    "id": "2014:rieseneidechse",
     "slug": "rieseneidechse",
     "source": "srd51",
     "edition": "2014",
@@ -29109,7 +29109,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Rieseneidechsen können als Reit- oder Zugtiere dienen. Von Echsenmenschen werden sie auch als Haustiere gehalten. Unterirdische Rieseneidechsen werden von Drow, Duergar und anderen Völkern als Reit- und Packtiere genutzt."
   },
   {
-    "id": "srd51:riesenelch",
+    "id": "2014:riesenelch",
     "slug": "riesenelch",
     "source": "srd51",
     "edition": "2014",
@@ -29214,7 +29214,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Der majestätische Riesenelch ist so selten, dass sein Erscheinen oft als Ankündigung eines wichtigen Ereignisses gedeutet wird, beispielsweise die Geburt eines Königs. Der Legende nach nehmen manche Götter die Gestalt eines Riesenelchs an, wenn sie die materielle Ebene besuchen. Viele Kulturen glauben daher, dass es den Zorn der Götter weckt, solche Kreaturen zu jagen."
   },
   {
-    "id": "srd51:rieseneule",
+    "id": "2014:rieseneule",
     "slug": "rieseneule",
     "source": "srd51",
     "edition": "2014",
@@ -29313,7 +29313,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Rieseneulen freunden sich oft mit Feenwesen und anderen sylvanischen Kreaturen an und fungieren in deren Wäldern als Wächter."
   },
   {
-    "id": "srd51:riesenfeuerkaefer",
+    "id": "2014:riesenfeuerkaefer",
     "slug": "riesenfeuerkaefer",
     "source": "srd51",
     "edition": "2014",
@@ -29397,7 +29397,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Riesenfeuerkäfer ist eine nachtaktive Kreatur, die ihren Namen zwei Leuchtdrüsen verdankt. Bergleute und Abenteurer schätzen diese Kreatur, da deren Drüsen noch 1W6 Tage nach dem Tod des Käfers weiterleuchten. Riesenfeuerkäfer sind meist unterirdisch oder in dunklen Wäldern zu finden."
   },
   {
-    "id": "srd51:riesenfledermaus",
+    "id": "2014:riesenfledermaus",
     "slug": "riesenfledermaus",
     "source": "srd51",
     "edition": "2014",
@@ -29487,7 +29487,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenfrosch",
+    "id": "2014:riesenfrosch",
     "slug": "riesenfrosch",
     "source": "srd51",
     "edition": "2014",
@@ -29591,7 +29591,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesengeier",
+    "id": "2014:riesengeier",
     "slug": "riesengeier",
     "source": "srd51",
     "edition": "2014",
@@ -29707,7 +29707,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Riesengeier hat fortgeschrittene Intelligenz und eine Neigung zum Bösen. Im Gegensatz zu seinen kleineren Verwandten greift er verwundete Kreaturen an, um ihr Ableben zu beschleunigen. Riesengeier sind dafür bekannt, hungernde und durstende Kreaturen tagelang zu verfolgen, um sich an ihrem Leid zu laben."
   },
   {
-    "id": "srd51:riesengiftschlange",
+    "id": "2014:riesengiftschlange",
     "slug": "riesengiftschlange",
     "source": "srd51",
     "edition": "2014",
@@ -29791,7 +29791,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenhai",
+    "id": "2014:riesenhai",
     "slug": "riesenhai",
     "source": "srd51",
     "edition": "2014",
@@ -29886,7 +29886,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Riesenhaie sind neun Metern lang und leben normalerweise in ozeanischen Tiefengewässern. Sie kennen keine Furcht und fressen alles, was ihren Weg kreuzt, auch Wale und Schiffe."
   },
   {
-    "id": "srd51:riesenhyaene",
+    "id": "2014:riesenhyaene",
     "slug": "riesenhyaene",
     "source": "srd51",
     "edition": "2014",
@@ -29975,7 +29975,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenkrabbe",
+    "id": "2014:riesenkrabbe",
     "slug": "riesenkrabbe",
     "source": "srd51",
     "edition": "2014",
@@ -30065,7 +30065,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenkrokodil",
+    "id": "2014:riesenkrokodil",
     "slug": "riesenkrokodil",
     "source": "srd51",
     "edition": "2014",
@@ -30176,7 +30176,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenkroete",
+    "id": "2014:riesenkroete",
     "slug": "riesenkroete",
     "source": "srd51",
     "edition": "2014",
@@ -30276,7 +30276,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenoktopus",
+    "id": "2014:riesenoktopus",
     "slug": "riesenoktopus",
     "source": "srd51",
     "edition": "2014",
@@ -30385,7 +30385,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenratte",
+    "id": "2014:riesenratte",
     "slug": "riesenratte",
     "source": "srd51",
     "edition": "2014",
@@ -30474,7 +30474,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Variante: Kranke Riesenratte\n\nEinige Riesenratten übertragen mit ihren Bissen üble Krankheiten. Eine kranke Riesenratte hat einen Herausforderungsgrad von 1/8 (25 EP) und folgende Aktion statt ihres normalen Bissangriffs:\n\n**Biss:** Nahkampfwaffenangriff: +4 auf Treffer,\n\nReichweite 1,5 m, ein Ziel. Treffer: 4 (1W4+2) Stichschaden. Wenn das Ziel eine Kreatur ist, muss es einen SG-10-Konstitutionsrettungswurf bestehen, oder es wird krank. Bis die Krankheit geheilt ist, kann das Ziel nur mit magischen Methoden Trefferpunkte zurückerhalten, und das Trefferpunktemaximum des Ziels wird alle 24 Stunden um 3 (1W6) verringert. Wenn das Trefferpunktemaximum des Ziels durch die Krankheit auf 0 sinkt, stirbt das Ziel."
   },
   {
-    "id": "srd51:riesenseepferdchen",
+    "id": "2014:riesenseepferdchen",
     "slug": "riesenseepferdchen",
     "source": "srd51",
     "edition": "2014",
@@ -30564,7 +30564,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Wie ihre kleineren Verwandten sind auch Riesenseepferdchen scheue bunte Fische mit langem Körper und Wickelschwänzen. Wasserelfen bilden sie oft zu Reittieren aus."
   },
   {
-    "id": "srd51:riesenskorpion",
+    "id": "2014:riesenskorpion",
     "slug": "riesenskorpion",
     "source": "srd51",
     "edition": "2014",
@@ -30663,7 +30663,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenspinne",
+    "id": "2014:riesenspinne",
     "slug": "riesenspinne",
     "source": "srd51",
     "edition": "2014",
@@ -30773,7 +30773,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Um ihre Beute zu fangen, weben Riesenspinnen komplexe Netze oder schießen klebrige Stränge aus dem Unterleib. Riesenspinnen findet man vor allem unter der Erde, wo sie sich an der Decke oder in dunklen, mit Netzen gefüllten Spalten niederlassen. Solche Behausungen sind oft mit Netzkokons behangen, in denen frühere Opfer eingesponnen sind."
   },
   {
-    "id": "srd51:riesentausendfuessler",
+    "id": "2014:riesentausendfuessler",
     "slug": "riesentausendfuessler",
     "source": "srd51",
     "edition": "2014",
@@ -30852,7 +30852,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenwespe",
+    "id": "2014:riesenwespe",
     "slug": "riesenwespe",
     "source": "srd51",
     "edition": "2014",
@@ -30931,7 +30931,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenwiesel",
+    "id": "2014:riesenwiesel",
     "slug": "riesenwiesel",
     "source": "srd51",
     "edition": "2014",
@@ -31024,7 +31024,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenwolfsspinne",
+    "id": "2014:riesenwolfsspinne",
     "slug": "riesenwolfsspinne",
     "source": "srd51",
     "edition": "2014",
@@ -31128,7 +31128,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Riesenwolfsspinnen sind kleiner als Riesenspinnen. Sie jagen ihre Beute auf freier Fläche oder lauern in Gräben, Erdspalten oder unter Schutthaufen."
   },
   {
-    "id": "srd51:riesenwuergeschlange",
+    "id": "2014:riesenwuergeschlange",
     "slug": "riesenwuergeschlange",
     "source": "srd51",
     "edition": "2014",
@@ -31228,7 +31228,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riesenziege",
+    "id": "2014:riesenziege",
     "slug": "riesenziege",
     "source": "srd51",
     "edition": "2014",
@@ -31317,7 +31317,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:riffhai",
+    "id": "2014:riffhai",
     "slug": "riffhai",
     "source": "srd51",
     "edition": "2014",
@@ -31412,7 +31412,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Riffhaie sind kleiner als Riesenhaie und Jagdhaie. Sie bewohnen flache Gewässer und Korallenriffe und jagen oft in kleinen Gruppen. Ausgewachsene Exemplare messen zwischen 1,8 und drei Metern."
   },
   {
-    "id": "srd51:saebelzahntiger",
+    "id": "2014:saebelzahntiger",
     "slug": "saebelzahntiger",
     "source": "srd51",
     "edition": "2014",
@@ -31526,7 +31526,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schakal",
+    "id": "2014:schakal",
     "slug": "schakal",
     "source": "srd51",
     "edition": "2014",
@@ -31620,7 +31620,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schreckenswolf",
+    "id": "2014:schreckenswolf",
     "slug": "schreckenswolf",
     "source": "srd51",
     "edition": "2014",
@@ -31718,7 +31718,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:schwarzbaer",
+    "id": "2014:schwarzbaer",
     "slug": "schwarzbaer",
     "source": "srd51",
     "edition": "2014",
@@ -31829,7 +31829,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:seepferdchen",
+    "id": "2014:seepferdchen",
     "slug": "seepferdchen",
     "source": "srd51",
     "edition": "2014",
@@ -31897,7 +31897,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:skorpion",
+    "id": "2014:skorpion",
     "slug": "skorpion",
     "source": "srd51",
     "edition": "2014",
@@ -31975,7 +31975,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:spinne",
+    "id": "2014:spinne",
     "slug": "spinne",
     "source": "srd51",
     "edition": "2014",
@@ -32075,7 +32075,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:streitross",
+    "id": "2014:streitross",
     "slug": "streitross",
     "source": "srd51",
     "edition": "2014",
@@ -32159,7 +32159,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:tiger",
+    "id": "2014:tiger",
     "slug": "tiger",
     "source": "srd51",
     "edition": "2014",
@@ -32273,7 +32273,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:todeshund",
+    "id": "2014:todeshund",
     "slug": "todeshund",
     "source": "srd51",
     "edition": "2014",
@@ -32371,7 +32371,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Todeshund ist ein hässlicher zweiköpfiger Hund, der durch Ebenen und Wüsten streift.\n\nIn seinem Herzen brennt Hass, und sein Appetit auf Humanoidenfleisch lässt ihn Reisende und Entdecker angreifen. Durch den Speichel des Todeshundes wird eine üble Krankheit übertragen, die das Fleisch des Opfers langsam bis auf die Knochen abfaulen lässt."
   },
   {
-    "id": "srd51:wiesel",
+    "id": "2014:wiesel",
     "slug": "wiesel",
     "source": "srd51",
     "edition": "2014",
@@ -32464,7 +32464,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:winterwolf",
+    "id": "2014:winterwolf",
     "slug": "winterwolf",
     "source": "srd51",
     "edition": "2014",
@@ -32572,7 +32572,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Der arktische Winterwolf ist so groß wie ein Schreckenswolf, hat jedoch schneeweißes Fell und blassblaue Augen. Frostriesen nutzen diese bösen Kreaturen als Wächter und Jagdgefährten und setzen die tödliche Odemwaffe der Wölfe gegen ihre Gegner ein. Winterwölfe kommunizieren durch Knurren und Bellen miteinander, beherrschen Gemeinsprache und Riesisch jedoch gut genug, um einfachen Gesprächen folgen zu können."
   },
   {
-    "id": "srd51:wolf",
+    "id": "2014:wolf",
     "slug": "wolf",
     "source": "srd51",
     "edition": "2014",
@@ -32670,7 +32670,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:worg",
+    "id": "2014:worg",
     "slug": "worg",
     "source": "srd51",
     "edition": "2014",
@@ -32759,7 +32759,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ein Worg ist ein böses Raubtier, das gerne Kreaturen jagt und frisst, die schwächer sind als er selbst. Die verschlagenen und bösen Worge streifen durch die abgelegene Wildnis oder werden von Goblins und Hobgoblins gezüchtet. Diese nutzen Worge als Reittiere, doch Worge wenden sich gegen ihre Reiter, wenn sie sich misshandelt oder unterernährt fühlen. Worge sprechen ihre eigene Sprache sowie Goblinisch. Einige erlernen auch die Gemeinsprache."
   },
   {
-    "id": "srd51:wuergeschlange",
+    "id": "2014:wuergeschlange",
     "slug": "wuergeschlange",
     "source": "srd51",
     "edition": "2014",
@@ -32854,7 +32854,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:ziege",
+    "id": "2014:ziege",
     "slug": "ziege",
     "source": "srd51",
     "edition": "2014",
@@ -32943,7 +32943,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:zugpferd",
+    "id": "2014:zugpferd",
     "slug": "zugpferd",
     "source": "srd51",
     "edition": "2014",
@@ -33021,7 +33021,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": ""
   },
   {
-    "id": "srd51:adeliger",
+    "id": "2014:adeliger",
     "slug": "adeliger",
     "source": "srd51",
     "edition": "2014",
@@ -33120,7 +33120,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Adelige gebieten als Angehörige der Oberklasse über große Autorität, erheblichen Einfluss, über Reichtümer und Verbindungen, die sie so mächtig wie Monarchen und Generäle machen können.\n\nOft reisen sie in Begleitung von Wachen sowie von Dienern, welche Gemeine sind.\n\nDie Spielwerte von Adeligen können auch für Höflinge verwendet werden, welche nicht von adeliger Abstammung sind."
   },
   {
-    "id": "srd51:akolyth",
+    "id": "2014:akolyth",
     "slug": "akolyth",
     "source": "srd51",
     "edition": "2014",
@@ -33215,7 +33215,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Akolythen sind Juniormitglieder religiöser Orden, die üblicherweise einem Priester unterstehen. Sie versehen verschiedene Aufgaben in Tempeln, und ihre Gottheiten gewähren ihnen grundlegende Zauberwirkkräfte."
   },
   {
-    "id": "srd51:assassine",
+    "id": "2014:assassine",
     "slug": "assassine",
     "source": "srd51",
     "edition": "2014",
@@ -33349,7 +33349,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Assassinen sind im Umgang mit Giften versiert und ruchlose Mörder, die im Auftrag von Adeligen, Gildenmeistern, Herrschern und allen anderen arbeiten, die sich ihre Dienste leisten können."
   },
   {
-    "id": "srd51:bandit",
+    "id": "2014:bandit",
     "slug": "bandit",
     "source": "srd51",
     "edition": "2014",
@@ -33445,7 +33445,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Banditen schließen sich zusammen und werden manchmal von Schlägern, Veteranen oder Zauberwirkern angeführt. Nicht alle Banditen sind böse. Auch ehrliche Leute können durch Unterdrückung, Krankheiten, Dürren oder Hungersnöte zu einem Banditendasein gezwungen sein.\n\nPiraten sind Banditen auf See. Sie sind möglicherweise eigenständige Piraten, die nur an Schätzen und Mord interessiert sind, oder Freibeuter, die von einer Krone beauftragt wurden, Schiffe anderer Nationen anzugreifen zu und plündern."
   },
   {
-    "id": "srd51:banditenhauptmann",
+    "id": "2014:banditenhauptmann",
     "slug": "banditenhauptmann",
     "source": "srd51",
     "edition": "2014",
@@ -33561,7 +33561,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Es braucht eine starke Persönlichkeit, ruchlose Verschlagenheit und eine flinke Zunge, um eine Banditengruppe auf Linie zu halten.\n\nDer Banditenhauptmann verfügt über diese Qualitäten zur Genüge.\n\nDer Piratenkapitän ist eine Variante des Banditenhauptmanns. Er muss eine Besatzung aus selbstsüchtigen Unzufriedenen in Schach halten und hat ein Schiff zu befehligen und zu beschützen.\n\nUm die Besatzung auf Linie zu halten, muss er regelmäßig sowohl mit Belohnungen als auch mit Bestrafungen arbeiten.\n\nBanditenhauptmänner und Piratenkapitäne sind an Reichtümern, aber noch mehr an ihrem Ruf interessiert. Als Gefangener ist man gut beraten, solchen Anführern zu schmeicheln und an ihre Eitelkeit und ihr Ego zu appellieren, anstatt vor- oder zuzugeben, nichts von deren oft wenig schmeichelhafter Reputation zu wissen."
   },
   {
-    "id": "srd51:berserker",
+    "id": "2014:berserker",
     "slug": "berserker",
     "source": "srd51",
     "edition": "2014",
@@ -33647,7 +33647,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Die unberechenbaren Berserker stammen aus unzivilisierten Landstrichen. Sie tun sich zu Kriegstrupps zusammen und suchen jeden Streit, den sie finden können."
   },
   {
-    "id": "srd51:druide",
+    "id": "2014:druide",
     "slug": "druide",
     "source": "srd51",
     "edition": "2014",
@@ -33751,7 +33751,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Druiden leben in Wäldern und an anderen abgeschiedenen Orten, wo sie die Natur vor Monstern und den Gefahren der Zivilisation beschützen. Einige sind Stammesschamanen. Sie heilen die Kranken, beten zu Tiergeistern und bieten göttliche Führung."
   },
   {
-    "id": "srd51:erzmagier",
+    "id": "2014:erzmagier",
     "slug": "erzmagier",
     "source": "srd51",
     "edition": "2014",
@@ -33851,7 +33851,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Erzmagier sind mächtige (und normalerweise ziemlich alte) Zauberwirker, die sich dem Studium der arkanen Künste verschrieben haben. Gut gesinnte Erzmagier beraten oft Könige und Königinnen. Böse herrschen als Tyrannen und trachten danach, Liche zu werden. Diejenigen, die weder gut noch böse sind, ziehen sich häufig in abgeschiedene Türme zurück, um ungestört ihre Magie praktizieren zu können.\n\nErzmagier haben normalerweise mindestens einen Lehrlingsmagier. Ihre Refugien werden von zahlreichen Schutzzaubern gesichert und von Wächtern vor Eindringlingen geschützt."
   },
   {
-    "id": "srd51:gemeiner",
+    "id": "2014:gemeiner",
     "slug": "gemeiner",
     "source": "srd51",
     "edition": "2014",
@@ -33931,7 +33931,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Gemeine sind Bauern, Leibeigene, Diener, Sklaven, Pilger, Händler, Künstler und Einsiedler."
   },
   {
-    "id": "srd51:gladiator",
+    "id": "2014:gladiator",
     "slug": "gladiator",
     "source": "srd51",
     "edition": "2014",
@@ -34058,7 +34058,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Gladiatoren kämpfen zur Unterhaltung lärmender Massen. Einige Gladiatoren sind brutale Arenenkämpfer, die jeden Kampf bis zum Tode führen. Andere sind professionelle Duellanten, die sich fürstlich entlohnen lassen, aber nicht auf Leben und Tod kämpfen."
   },
   {
-    "id": "srd51:kultfanatiker",
+    "id": "2014:kultfanatiker",
     "slug": "kultfanatiker",
     "source": "srd51",
     "edition": "2014",
@@ -34167,7 +34167,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Fanatiker sind oft Teil der Führungsriege von Kulten. Sie nutzen ihr Charisma und ihre Glaubenssätze, um Leute mit schwachem Willen zu manipulieren und zu benutzen. Die meisten sind in erster Linie an persönlicher Macht interessiert."
   },
   {
-    "id": "srd51:kultist",
+    "id": "2014:kultist",
     "slug": "kultist",
     "source": "srd51",
     "edition": "2014",
@@ -34262,7 +34262,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Kultisten geloben dunklen Kräften wie Elementarprinzen, Dämonenfürsten oder Erzteufeln die Treue. Die meisten verheimlichen ihre Loyalität, um nicht wegen ihres Glaubens geächtet, eingesperrt oder hingerichtet zu werden. Im Gegensatz zu bösen Akolythen weisen Kultisten oft Anzeichen von Wahnsinn in ihrem Glauben und ihren Praktiken auf."
   },
   {
-    "id": "srd51:magier",
+    "id": "2014:magier",
     "slug": "magier",
     "source": "srd51",
     "edition": "2014",
@@ -34357,7 +34357,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Magier verbringen ihr Leben damit, die Magie zu studieren und zu wirken. Magier mit guter Gesinnung sind oft Ratgeber von Adeligen und anderen Mächtigen. Solche mit böser Gesinnung leben meist abgeschieden, um ungestört ihren unaussprechlichen Experimenten nachzugehen."
   },
   {
-    "id": "srd51:priester",
+    "id": "2014:priester",
     "slug": "priester",
     "source": "srd51",
     "edition": "2014",
@@ -34461,7 +34461,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Priester bringen die Lehren ihrer Götter unter das gemeine Volk. Sie sind die spirituellen Anführer von Tempeln und Schreinen und bekleiden in ihren Gemeinschaften oft einflussreiche Positionen. Böse Priester könnten offen für Tyrannen arbeiten oder Sekten vorstehen, die in den dunklen Nischen guter Gesellschaften verderbte Rituale durchführen.\n\nEin Priester hat normalerweise mindestens einen Akolythen, der ihm hilft, religiöse Zeremonien zu vollziehen und andere heilige Pflichten zu versehen."
   },
   {
-    "id": "srd51:ritter",
+    "id": "2014:ritter",
     "slug": "ritter",
     "source": "srd51",
     "edition": "2014",
@@ -34579,7 +34579,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Ritter sind Krieger in den Diensten von Herrschern, religiösen Orden und edlen Zwecken. Ihre Gesinnung bestimmt das Ausmaß, in dem sie ihren Eid ehren. Auf Missionen und Patrouillen führen Ritter häufig ein Gefolge aus gemeinen Knappen und Mietlingen mit sich."
   },
   {
-    "id": "srd51:schlaeger",
+    "id": "2014:schlaeger",
     "slug": "schlaeger",
     "source": "srd51",
     "edition": "2014",
@@ -34691,7 +34691,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Schläger bedienen sich ruchloser Methoden wie Einschüchterung und Gewalt. Sie arbeiten gegen Geld und haben wenig Skrupel."
   },
   {
-    "id": "srd51:spaeher",
+    "id": "2014:spaeher",
     "slug": "spaeher",
     "source": "srd51",
     "edition": "2014",
@@ -34815,7 +34815,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Späher sind fähige Jäger und Fährtenleser, die ihre Sachkunde gegen Geld anbieten. Die meisten jagen Wild, einige arbeiten aber auch als Kopfgeldjäger, dienen als Anführer oder bieten militärische Aufklärung."
   },
   {
-    "id": "srd51:spion",
+    "id": "2014:spion",
     "slug": "spion",
     "source": "srd51",
     "edition": "2014",
@@ -34956,7 +34956,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Herrscher, Adelige, Kaufleute, Gildenmeister und andere reiche Personen setzen Spione ein, um in einer Welt halsabschneiderischer Politik die Oberhand zu gewinnen. Spione sind Meister darin, heimlich Informationen zu sammeln. Loyale Spione würden eher sterben, als Informationen preiszugeben, die sie selbst oder ihre Auftraggeber kompromittieren würden."
   },
   {
-    "id": "srd51:stammeskrieger",
+    "id": "2014:stammeskrieger",
     "slug": "stammeskrieger",
     "source": "srd51",
     "edition": "2014",
@@ -35042,7 +35042,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Stammeskrieger leben jenseits der Zivilisation, meist vom Fischfang und der Jagd. Jeder Stamm handelt nach den Wünschen seines Häuptlings, der der stärkste oder älteste Krieger des Stammes oder ein von den Göttern gesegnetes Stammesmitglied ist."
   },
   {
-    "id": "srd51:veteran",
+    "id": "2014:veteran",
     "slug": "veteran",
     "source": "srd51",
     "edition": "2014",
@@ -35168,7 +35168,7 @@ export const SRD51_MONSTERS: readonly Monster[] = [
     "description": "Veteranen sind professionelle Kämpfer, die gegen Bezahlung zu den Waffen greifen − oder um etwas zu schützen, woran sie glauben oder das sie schätzen. Oft sind sie Soldaten, die nach langer Zeit aus dem Dienst ausgeschieden sind, oder Krieger, die immer nur sich selbst gedient haben."
   },
   {
-    "id": "srd51:wache",
+    "id": "2014:wache",
     "slug": "wache",
     "source": "srd51",
     "edition": "2014",

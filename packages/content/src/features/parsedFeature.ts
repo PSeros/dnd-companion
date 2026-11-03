@@ -15,7 +15,7 @@ export function toFeatures(parsed: readonly ParsedFeature[], source: ContentSour
     const base = featureSlug(feature);
     const slug = seen.has(base) ? `${base}-stufe-${feature.level ?? 0}` : base;
     seen.add(base);
-    return { id: contentId(source, slug), slug, source, edition, ...feature };
+    return { id: contentId(edition, slug), slug, source, edition, ...feature };
   });
 }
 

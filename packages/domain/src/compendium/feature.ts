@@ -18,7 +18,7 @@ export const FEAT_CATEGORIES = ['origin', 'general', 'fightingStyle', 'epicBoon'
 export type FeatCategory = (typeof FEAT_CATEGORIES)[number];
 
 export interface Feature {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` (Homebrew: `homebrew:${slug}`) */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

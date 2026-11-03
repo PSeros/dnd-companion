@@ -12,7 +12,7 @@ import type { BuildCatalog } from './characterBuild';
 
 /** Ein kleiner Katalog für die Tests des Charakterbaus (Werte wie im SRD 5.1) */
 const WIZARD: ClassDescription = {
-  id: 'srd51:magier',
+  id: '2014:magier',
   slug: 'magier',
   source: 'srd51',
   edition: '2014',
@@ -39,7 +39,7 @@ const WIZARD: ClassDescription = {
 };
 
 const species = (changes: Partial<Species> & Pick<Species, 'name'>): Species => ({
-  id: `srd51:${changes.name.toLowerCase()}`,
+  id: `2014:${changes.name.toLowerCase()}`,
   slug: changes.name.toLowerCase(),
   source: 'srd51',
   edition: '2014',
@@ -65,7 +65,7 @@ const HALF_ELF = species({
 });
 
 const ACOLYTE: Background = {
-  id: 'srd51:tempeldiener',
+  id: '2014:tempeldiener',
   slug: 'tempeldiener',
   source: 'srd51',
   edition: '2014',
@@ -81,7 +81,7 @@ const ACOLYTE: Background = {
 
 const SAGE_2024: Background = {
   ...ACOLYTE,
-  id: 'srd521:weiser',
+  id: '2024:weiser',
   slug: 'weiser',
   edition: '2024',
   name: 'Weiser',

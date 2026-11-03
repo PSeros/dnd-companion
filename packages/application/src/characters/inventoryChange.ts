@@ -1,4 +1,5 @@
 import {
+  contentId,
   addCoins,
   addEntries,
   asInventoryEntryId,
@@ -137,7 +138,7 @@ function entriesForItem(change: AddItem, context: InventoryContext): NewInventor
 /** Ein Ausrüstungspaket kommt als sein Inhalt ins Inventar; der erste Behälter darin (Rucksack) nimmt den Rest auf. */
 function packEntries(pack: Item, change: AddItem, context: InventoryContext): NewInventoryEntry[] {
   const contents = pack.contents.flatMap(({ slug, quantity }) => {
-    const content = context.items.get(`${pack.source}:${slug}`);
+    const content = context.items.get(contentId(pack.edition, slug));
     return content === undefined ? [] : [{ content, quantity: quantity * change.quantity }];
   });
   const container = contents.find(({ content }) => content.container !== null);

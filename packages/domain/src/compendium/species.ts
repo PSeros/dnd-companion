@@ -14,7 +14,7 @@ export interface AbilityScoreIncrease {
 
 /** Volk (2014) bzw. Spezies (2024); ihre Merkmale sind eigene Fähigkeiten (`Feature`). */
 export interface Species {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

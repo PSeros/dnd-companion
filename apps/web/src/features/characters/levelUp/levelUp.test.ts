@@ -33,7 +33,7 @@ const DRUID = aClass({
 const CATALOG: BuildCatalog = { classes: [DRUID], species: [], backgrounds: [], features: [] };
 
 const spell = (name: string, level: number): SpellOption => ({
-  id: `srd51:${name.toLowerCase()}`,
+  id: `2014:${name.toLowerCase()}`,
   name,
   level,
   classes: ['druid'],
@@ -68,13 +68,13 @@ const ILVARA: LevelUpCharacter = {
   state: freshCharacterState(24),
   spells: [
     {
-      spell: { id: 'srd51:druidenkunst', name: 'Druidenkunst', level: 0 },
+      spell: { id: '2014:druidenkunst', name: 'Druidenkunst', level: 0 },
       className: 'Druide',
       prepared: false,
       alwaysPrepared: false,
     },
     {
-      spell: { id: 'srd51:verstricken', name: 'Verstricken', level: 1 },
+      spell: { id: '2014:verstricken', name: 'Verstricken', level: 1 },
       className: 'Druide',
       prepared: false,
       alwaysPrepared: false,
@@ -139,7 +139,7 @@ describe('newFeaturesAt', () => {
   it('Given Merkmale verschiedener Stufen, When aufgestiegen wird, Then kommen nur die der neuen Klassenstufe', () => {
     const feature = (name: string, level: number, origin = 'Druide') =>
       ({
-        id: `srd51:${name}`,
+        id: `2014:${name}`,
         slug: name,
         source: 'srd51',
         edition: '2014',
@@ -184,7 +184,7 @@ describe('toggledAbility', () => {
   });
 
   it('Given ein Talent mit Stärke, When Geschicklichkeit angeklickt wird, Then ersetzt sie Stärke', () => {
-    const feat = { kind: 'feat', id: 'srd51:ringer', name: 'Ringer', ability: 'strength' } as const;
+    const feat = { kind: 'feat', id: '2014:ringer', name: 'Ringer', ability: 'strength' } as const;
 
     expect(toggledAbility(feat, 'dexterity')).toEqual({ ...feat, ability: 'dexterity' });
   });
@@ -192,10 +192,10 @@ describe('toggledAbility', () => {
 
 describe('LevelUpDraft', () => {
   it('Given ein gewähltes Talent, When eine andere Klasse gewählt wird, Then beginnen die Entscheidungen neu', () => {
-    const draft = withTarget({ kind: 'new', id: 'srd51:kaempfer', name: 'Kämpfer' });
+    const draft = withTarget({ kind: 'new', id: '2014:kaempfer', name: 'Kämpfer' });
 
     expect(draft.levelUp).toEqual({
-      target: { kind: 'new', id: 'srd51:kaempfer', name: 'Kämpfer' },
+      target: { kind: 'new', id: '2014:kaempfer', name: 'Kämpfer' },
       hitPointRoll: null,
       subclass: null,
       feat: null,
@@ -213,8 +213,8 @@ describe('LevelUpDraft', () => {
   });
 
   it('Given einen getauschten Zauber, When ein anderer getauscht wird, Then gilt nur der neue Tausch', () => {
-    const draft = withSpellSwapped(withSpellSwapped(NEW_LEVEL_UP, 'srd51:verstricken'), 'srd51:mondstrahl');
+    const draft = withSpellSwapped(withSpellSwapped(NEW_LEVEL_UP, '2014:verstricken'), '2014:mondstrahl');
 
-    expect(draft.forget).toEqual(['srd51:mondstrahl']);
+    expect(draft.forget).toEqual(['2014:mondstrahl']);
   });
 });

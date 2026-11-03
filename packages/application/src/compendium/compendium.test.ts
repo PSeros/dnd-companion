@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { CampaignNotFoundError, CompendiumEntryNotFoundError } from '../errors';
 
 const fireball2014 = aSpell({ name: 'Feuerball', level: 3, description: 'Langer Text', higherLevels: 'Mehr Schaden' });
-const fireball2024 = aSpell({ name: 'Feuerball', id: 'srd521:feuerball', source: 'srd521', edition: '2024', level: 3 });
+const fireball2024 = aSpell({ name: 'Feuerball', id: '2024:feuerball', source: 'srd521', edition: '2024', level: 3 });
 
 function aCompendium() {
   return new CompendiumTestbed({
@@ -32,13 +32,13 @@ function aCompendium() {
         level: null,
         edition: '2024',
         source: 'srd521',
-        id: 'srd521:wachsam',
+        id: '2024:wachsam',
       }),
     ],
     conditions: [
       aCondition({ name: 'Vergiftet', key: 'poisoned' }),
       aCondition({ name: 'Betäubt', key: 'stunned' }),
-      aCondition({ name: 'Vergiftet', key: 'poisoned', edition: '2024', source: 'srd521', id: 'srd521:vergiftet' }),
+      aCondition({ name: 'Vergiftet', key: 'poisoned', edition: '2024', source: 'srd521', id: '2024:vergiftet' }),
     ],
   });
 }
@@ -70,7 +70,7 @@ describe('SearchSpells', () => {
 
     const result = await compendium.searchSpells.execute({ scope: { viewerId: lyra, campaignId }, filter: {} });
 
-    expect(result.map((spell) => spell.id)).toEqual(['srd521:feuerball']);
+    expect(result.map((spell) => spell.id)).toEqual(['2024:feuerball']);
   });
 
   it('Given ein fremdes Abenteuer, When dort gesucht wird, Then wird es nicht verraten', async () => {
@@ -102,7 +102,7 @@ describe('GetSpell', () => {
       edition: '2024',
     });
 
-    expect(view.entry.id).toBe('srd521:feuerball');
+    expect(view.entry.id).toBe('2024:feuerball');
   });
 
   it('meldet unbekannte Zauber', async () => {
@@ -210,7 +210,7 @@ describe('Inhaltspakete', () => {
           name: 'Schauerlicher Speer',
           edition: '2024',
           source: 'pack:phb-2024',
-          id: 'pack:phb-2024:schauerlicher-speer',
+          id: '2024:schauerlicher-speer',
         }),
       ],
       packs: [phb],

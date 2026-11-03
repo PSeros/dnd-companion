@@ -75,7 +75,7 @@ function parseSpells(document: StructuredDocument): Spell[] {
       higherLevelLabels: ['Auf höheren Graden'],
     });
     return {
-      id: contentId(SOURCE, slugify(name)),
+      id: contentId('2014', slugify(name)),
       slug: slugify(name),
       source: SOURCE,
       edition: '2014',
@@ -93,7 +93,7 @@ function parseConditions(document: StructuredDocument): ConditionRule[] {
   const lines = document.body(document.heading('Anhang PH-A: Zustände'));
   return parseConditionSections(lines, (line) => parseHeading(line)?.title ?? line.trim()).map((condition) => ({
     ...condition,
-    id: contentId(SOURCE, slugify(condition.name)),
+    id: contentId('2014', slugify(condition.name)),
     slug: slugify(condition.name),
     source: SOURCE,
     edition: '2014',

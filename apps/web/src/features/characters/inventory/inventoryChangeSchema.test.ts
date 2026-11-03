@@ -15,7 +15,7 @@ describe('parseInventoryChange', () => {
   it.each([
     { kind: 'changeQuantity', entryId: 'kein-uuid', delta: 1 },
     { kind: 'payCoins', amount: { coin: 'gp', amount: 0 } },
-    { kind: 'addItem', itemId: 'srd51:seil', quantity: 1, containerId: null },
+    { kind: 'addItem', itemId: '2014:seil', quantity: 1, containerId: null },
     { kind: 'deleteEverything' },
   ])('Given %o, When geprüft wird, Then wird es abgelehnt', (input) => {
     expect(parseInventoryChange(input)).toBeNull();

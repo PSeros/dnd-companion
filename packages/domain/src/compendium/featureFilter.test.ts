@@ -4,7 +4,7 @@ import { featureFacets, filterFeatures } from './featureFilter';
 
 function aFeature(changes: Partial<Feature>): Feature {
   return {
-    id: 'srd51:x',
+    id: '2014:x',
     slug: 'x',
     source: 'srd51',
     edition: '2014',

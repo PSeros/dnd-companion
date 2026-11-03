@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { slugOfPick, toggledPick } from './choicePresenter';
 
 const demand = (picks: readonly string[]): ChoiceDemand => ({
-  feature: { id: 'srd51:kaempfer-kampfstil' } as Feature,
+  feature: { id: '2014:kaempfer-kampfstil' } as Feature,
   group: 'class',
   choice: {
     source: { kind: 'options', origin: 'Kampfstil', names: null },
@@ -25,12 +25,12 @@ describe('toggledPick', () => {
   it('Given einen gewählten Kampfstil, When er erneut angeklickt wird, Then ist die Wahl aufgehoben', () => {
     const selection = toggledPick(demand(['Verteidigung']), { id: 'Verteidigung', name: 'Verteidigung' });
 
-    expect(selection).toEqual({ featureId: 'srd51:kaempfer-kampfstil', picks: [] });
+    expect(selection).toEqual({ featureId: '2014:kaempfer-kampfstil', picks: [] });
   });
 });
 
 describe('slugOfPick', () => {
-  it('Given eine Paketkennung, When der Slug gelesen wird, Then ist es der letzte Teil', () => {
-    expect(slugOfPick({ id: 'pack:vault-2014:teufelssicht', name: 'Teufelssicht' })).toBe('teufelssicht');
+  it('Given eine Kompendium-Kennung, When der Slug gelesen wird, Then ist es der letzte Teil', () => {
+    expect(slugOfPick({ id: '2014:teufelssicht', name: 'Teufelssicht' })).toBe('teufelssicht');
   });
 });

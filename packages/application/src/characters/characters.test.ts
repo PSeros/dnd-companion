@@ -29,7 +29,7 @@ describe('CreateCharacter', () => {
       name: 'Elaria',
       edition: '2014',
       build: HIGH_ELF_WIZARD_BUILD,
-      spells: ['srd51:magisches-geschoss'],
+      spells: ['2014:magisches-geschoss'],
     });
 
     const { character } = await characters.getCharacter.execute({ actorId: lyra, characterId });
@@ -112,7 +112,7 @@ describe('ListBuildOptions', () => {
 
     expect([options.catalog.species.map((species) => species.name), options.subclasses]).toEqual([
       ['Elf', 'Hochelf'],
-      { 'srd51:magier': ['Hervorrufer'] },
+      { '2014:magier': ['Hervorrufer'] },
     ]);
   });
 });

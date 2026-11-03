@@ -33,7 +33,7 @@ describe('withEdition', () => {
 
 describe('withSpecies', () => {
   it('Given eine Unterart, When ein anderes Volk gewählt wird, Then ist die Unterart weg', () => {
-    const draft = withSpecies(highElfWizard, { source: 'compendium', id: 'srd51:zwerg', name: 'Zwerg' });
+    const draft = withSpecies(highElfWizard, { source: 'compendium', id: '2014:zwerg', name: 'Zwerg' });
 
     expect(draft.build.subspecies).toBeNull();
   });
@@ -41,7 +41,7 @@ describe('withSpecies', () => {
 
 describe('withClass', () => {
   it('Given gewählte Fertigkeiten, When eine andere Klasse gewählt wird, Then beginnt die Fertigkeitswahl neu', () => {
-    const draft = withClass(highElfWizard, { source: 'compendium', id: 'srd51:barbar', name: 'Barbar' });
+    const draft = withClass(highElfWizard, { source: 'compendium', id: '2014:barbar', name: 'Barbar' });
 
     expect([draft.build.classes[0]?.level, draft.build.classSkills]).toEqual([1, []]);
   });
@@ -82,7 +82,7 @@ describe('withCustomClass', () => {
 describe('withSubclass', () => {
   it('Given zwei Klassen, When für die zweite eine Unterklasse gewählt wird, Then bleibt die erste ohne', () => {
     const fighter = {
-      characterClass: { source: 'compendium', id: 'srd51:kaempfer', name: 'Kämpfer' },
+      characterClass: { source: 'compendium', id: '2014:kaempfer', name: 'Kämpfer' },
       level: 3,
       subclass: null,
       levelUps: [],
@@ -100,7 +100,7 @@ describe('withSubclass', () => {
 
 describe('withBackground', () => {
   it('Given eine Klassenfertigkeit, When der neue Hintergrund sie gibt, Then fällt sie aus der Wahl der Klasse', () => {
-    const background = { source: 'compendium', id: 'srd521:weiser', name: 'Weiser' } as const;
+    const background = { source: 'compendium', id: '2024:weiser', name: 'Weiser' } as const;
 
     const draft = withBackground(highElfWizard, background, ['arcana', 'history']);
 

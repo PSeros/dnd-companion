@@ -64,7 +64,7 @@ export interface SpellPreparation {
  * (`Feature`), die über Klasse und Regelversion zugeordnet werden.
  */
 export interface ClassDescription {
-  /** Global eindeutig: `${source}:${slug}` */
+  /** Global eindeutig: `${edition}:${slug}` */
   readonly id: string;
   readonly slug: string;
   readonly source: ContentSource;

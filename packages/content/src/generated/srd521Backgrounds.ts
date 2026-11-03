@@ -3,7 +3,7 @@ import type { Background } from '@dnd/domain';
 
 export const SRD521_BACKGROUNDS: readonly Background[] = [
   {
-    "id": "srd521:akolyth",
+    "id": "2024:akolyth",
     "slug": "akolyth",
     "source": "srd521",
     "edition": "2024",
@@ -24,7 +24,7 @@ export const SRD521_BACKGROUNDS: readonly Background[] = [
     "description": ""
   },
   {
-    "id": "srd521:krimineller",
+    "id": "2024:krimineller",
     "slug": "krimineller",
     "source": "srd521",
     "edition": "2024",
@@ -45,7 +45,7 @@ export const SRD521_BACKGROUNDS: readonly Background[] = [
     "description": ""
   },
   {
-    "id": "srd521:soldat",
+    "id": "2024:soldat",
     "slug": "soldat",
     "source": "srd521",
     "edition": "2024",
@@ -66,7 +66,7 @@ export const SRD521_BACKGROUNDS: readonly Background[] = [
     "description": ""
   },
   {
-    "id": "srd521:weiser",
+    "id": "2024:weiser",
     "slug": "weiser",
     "source": "srd521",
     "edition": "2024",

@@ -3,7 +3,7 @@ import type { ClassDescription } from '@dnd/domain';
 
 export const SRD521_CLASSES: readonly ClassDescription[] = [
   {
-    "id": "srd521:barbar",
+    "id": "2024:barbar",
     "slug": "barbar",
     "source": "srd521",
     "edition": "2024",
@@ -234,7 +234,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:barde",
+    "id": "2024:barde",
     "slug": "barde",
     "source": "srd521",
     "edition": "2024",
@@ -694,7 +694,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:kleriker",
+    "id": "2024:kleriker",
     "slug": "kleriker",
     "source": "srd521",
     "edition": "2024",
@@ -1146,7 +1146,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:druide",
+    "id": "2024:druide",
     "slug": "druide",
     "source": "srd521",
     "edition": "2024",
@@ -1578,7 +1578,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:kaempfer",
+    "id": "2024:kaempfer",
     "slug": "kaempfer",
     "source": "srd521",
     "edition": "2024",
@@ -1858,7 +1858,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:moench",
+    "id": "2024:moench",
     "slug": "moench",
     "source": "srd521",
     "edition": "2024",
@@ -2086,7 +2086,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:paladin",
+    "id": "2024:paladin",
     "slug": "paladin",
     "source": "srd521",
     "edition": "2024",
@@ -2430,7 +2430,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:waldlaeufer",
+    "id": "2024:waldlaeufer",
     "slug": "waldlaeufer",
     "source": "srd521",
     "edition": "2024",
@@ -2754,7 +2754,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:schurke",
+    "id": "2024:schurke",
     "slug": "schurke",
     "source": "srd521",
     "edition": "2024",
@@ -2952,7 +2952,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:zauberer",
+    "id": "2024:zauberer",
     "slug": "zauberer",
     "source": "srd521",
     "edition": "2024",
@@ -3401,7 +3401,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:hexenmeister",
+    "id": "2024:hexenmeister",
     "slug": "hexenmeister",
     "source": "srd521",
     "edition": "2024",
@@ -3686,7 +3686,7 @@ export const SRD521_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd521:magier",
+    "id": "2024:magier",
     "slug": "magier",
     "source": "srd521",
     "edition": "2024",

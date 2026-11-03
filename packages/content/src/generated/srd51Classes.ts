@@ -3,7 +3,7 @@ import type { ClassDescription } from '@dnd/domain';
 
 export const SRD51_CLASSES: readonly ClassDescription[] = [
   {
-    "id": "srd51:barbar",
+    "id": "2014:barbar",
     "slug": "barbar",
     "source": "srd51",
     "edition": "2014",
@@ -209,7 +209,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:barde",
+    "id": "2014:barde",
     "slug": "barde",
     "source": "srd51",
     "edition": "2014",
@@ -648,7 +648,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:kleriker",
+    "id": "2014:kleriker",
     "slug": "kleriker",
     "source": "srd51",
     "edition": "2014",
@@ -1044,7 +1044,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 1
   },
   {
-    "id": "srd51:druide",
+    "id": "2014:druide",
     "slug": "druide",
     "source": "srd51",
     "edition": "2014",
@@ -1435,7 +1435,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 2
   },
   {
-    "id": "srd51:kaempfer",
+    "id": "2014:kaempfer",
     "slug": "kaempfer",
     "source": "srd51",
     "edition": "2014",
@@ -1673,7 +1673,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:moench",
+    "id": "2014:moench",
     "slug": "moench",
     "source": "srd51",
     "edition": "2014",
@@ -1901,7 +1901,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:paladin",
+    "id": "2014:paladin",
     "slug": "paladin",
     "source": "srd51",
     "edition": "2014",
@@ -2224,7 +2224,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:waldlaeufer",
+    "id": "2014:waldlaeufer",
     "slug": "waldlaeufer",
     "source": "srd51",
     "edition": "2014",
@@ -2508,7 +2508,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:schurke",
+    "id": "2014:schurke",
     "slug": "schurke",
     "source": "srd51",
     "edition": "2014",
@@ -2707,7 +2707,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 3
   },
   {
-    "id": "srd51:zauberer",
+    "id": "2014:zauberer",
     "slug": "zauberer",
     "source": "srd51",
     "edition": "2014",
@@ -3133,7 +3133,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 1
   },
   {
-    "id": "srd51:hexenmeister",
+    "id": "2014:hexenmeister",
     "slug": "hexenmeister",
     "source": "srd51",
     "edition": "2014",
@@ -3394,7 +3394,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "subclassLevel": 1
   },
   {
-    "id": "srd51:magier",
+    "id": "2014:magier",
     "slug": "magier",
     "source": "srd51",
     "edition": "2014",

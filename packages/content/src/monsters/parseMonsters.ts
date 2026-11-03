@@ -49,7 +49,7 @@ export function monsterSections(document: StructuredDocument, section: Heading):
 export function monstersOf(sections: readonly MonsterSection[], source: ContentSource, edition: Edition): Monster[] {
   return sections.map((section) => {
     const slug = slugify(section.name);
-    return { id: contentId(source, slug), slug, source, edition, name: section.name, ...parseMonster(section) };
+    return { id: contentId(edition, slug), slug, source, edition, name: section.name, ...parseMonster(section) };
   });
 }
 

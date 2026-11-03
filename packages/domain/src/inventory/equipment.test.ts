@@ -8,7 +8,7 @@ import { entryResolver, type Inventory, type InventoryEntry } from './inventory'
 
 function anItem(slug: string, changes: Partial<Item> = {}): Item {
   return {
-    id: `srd51:${slug}`,
+    id: `2014:${slug}`,
     slug,
     source: 'srd51',
     edition: '2014',
@@ -57,7 +57,7 @@ const resolve = entryResolver((id) => ITEMS.find((item) => item.id === id) ?? nu
 function anEntry(id: string, slug: string, changes: Partial<InventoryEntry> = {}): InventoryEntry {
   return {
     id: asInventoryEntryId(id),
-    item: { source: 'compendium', reference: { id: `srd51:${slug}`, name: slug } },
+    item: { source: 'compendium', reference: { id: `2014:${slug}`, name: slug } },
     baseItem: null,
     quantity: 1,
     containerId: null,
@@ -124,7 +124,7 @@ describe('equipmentOf', () => {
   });
 
   it('Given eine Rüstung +1 auf einem Kettenhemd, When die Ausrüstung gelesen wird, Then gibt sie RK 14 + GES', () => {
-    const entry = anEntry('a', 'rustung-plus-1', { baseItem: { id: 'srd51:kettenhemd', name: 'Kettenhemd' } });
+    const entry = anEntry('a', 'rustung-plus-1', { baseItem: { id: '2014:kettenhemd', name: 'Kettenhemd' } });
 
     const result = equipmentOf(inventoryOf(entry), resolve);
 

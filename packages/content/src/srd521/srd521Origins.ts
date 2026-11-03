@@ -47,5 +47,5 @@ export function parseSrd521Backgrounds(document: StructuredDocument): Background
 }
 
 function identity(name: string) {
-  return { id: contentId(SOURCE, slugify(name)), slug: slugify(name), source: SOURCE, edition: '2024', name } as const;
+  return { id: contentId('2024', slugify(name)), slug: slugify(name), source: SOURCE, edition: '2024', name } as const;
 }

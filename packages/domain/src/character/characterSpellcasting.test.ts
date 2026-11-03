@@ -10,7 +10,7 @@ import { freshCharacterState } from './characterState';
 import { resolveBuild, sheetInputOf } from './resolvedBuild';
 
 const CLERIC: ClassDescription = {
-  id: 'srd51:kleriker',
+  id: '2014:kleriker',
   slug: 'kleriker',
   source: 'srd51',
   edition: '2014',
@@ -47,7 +47,7 @@ const CLERIC: ClassDescription = {
 
 const WIZARD: ClassDescription = {
   ...CLERIC,
-  id: 'srd51:magier',
+  id: '2014:magier',
   key: 'wizard',
   name: 'Magier',
   spellcasting: { ability: 'intelligence', progression: 'full' },
@@ -82,7 +82,7 @@ const level5 = (entry: ClassDescription) => ({
 });
 
 const spell = (changes: Partial<CharacterSpell> & { readonly level: number }): CharacterSpell => ({
-  spell: { id: `srd51:zauber-${changes.level}`, name: 'Zauber', level: changes.level },
+  spell: { id: `2014:zauber-${changes.level}`, name: 'Zauber', level: changes.level },
   className: 'Kleriker',
   prepared: false,
   alwaysPrepared: false,
@@ -104,7 +104,7 @@ describe('spellcastingSummaries', () => {
     const spells = [
       spell({ level: 0 }),
       spell({ level: 1 }),
-      spell({ level: 1, alwaysPrepared: true, spell: { id: 'srd51:segnen', name: 'Segnen', level: 1 } }),
+      spell({ level: 1, alwaysPrepared: true, spell: { id: '2014:segnen', name: 'Segnen', level: 1 } }),
     ];
 
     const [summary] = summariesFor(buildWith([level5(CLERIC)]), spells);
@@ -122,7 +122,7 @@ describe('spellcastingSummaries', () => {
   it('Given einen Magier mit Zauberbuch, When gezählt wird, Then zählt nur das Vorbereitete', () => {
     const spells = [
       spell({ level: 1, className: 'Magier' }),
-      spell({ level: 2, className: 'Magier', prepared: true, spell: { id: 'srd51:x', name: 'X', level: 2 } }),
+      spell({ level: 2, className: 'Magier', prepared: true, spell: { id: '2014:x', name: 'X', level: 2 } }),
     ];
 
     const [summary] = summariesFor(buildWith([level5(WIZARD)]), spells);

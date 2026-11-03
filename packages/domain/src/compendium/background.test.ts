@@ -4,7 +4,7 @@ import type { Feature } from './feature';
 
 function aFeature(changes: Partial<Feature>): Feature {
   return {
-    id: 'srd521:x',
+    id: '2024:x',
     slug: 'x',
     source: 'srd521',
     edition: '2024',

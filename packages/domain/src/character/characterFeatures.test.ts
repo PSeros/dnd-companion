@@ -9,7 +9,7 @@ import type { BuildCatalog } from './characterBuild';
 
 function aFeature(changes: Partial<Feature> & Pick<Feature, 'name'>): Feature {
   return {
-    id: `srd51:${changes.name}`,
+    id: `2014:${changes.name}`,
     slug: changes.name,
     source: 'srd51',
     edition: '2014',
@@ -28,10 +28,10 @@ function aFeature(changes: Partial<Feature> & Pick<Feature, 'name'>): Feature {
   };
 }
 
-const cleric = { id: 'srd51:kleriker', key: 'cleric', name: 'Kleriker', edition: '2014' } as ClassDescription;
-const dwarf = { id: 'srd51:zwerg', name: 'Zwerg', edition: '2014' } as Species;
-const hillDwarf = { id: 'srd51:huegelzwerg', name: 'Hügelzwerg', edition: '2014' } as Species;
-const acolyte = { id: 'srd51:tempeldiener', name: 'Tempeldiener', edition: '2014', feat: null } as Background;
+const cleric = { id: '2014:kleriker', key: 'cleric', name: 'Kleriker', edition: '2014' } as ClassDescription;
+const dwarf = { id: '2014:zwerg', name: 'Zwerg', edition: '2014' } as Species;
+const hillDwarf = { id: '2014:huegelzwerg', name: 'Hügelzwerg', edition: '2014' } as Species;
+const acolyte = { id: '2014:tempeldiener', name: 'Tempeldiener', edition: '2014', feat: null } as Background;
 const catalog: BuildCatalog = { classes: [cleric], species: [dwarf, hillDwarf], backgrounds: [acolyte], features: [] };
 
 const features = [

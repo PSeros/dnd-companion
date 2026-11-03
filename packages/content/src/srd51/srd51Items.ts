@@ -48,5 +48,5 @@ function correctedName(item: Item): Item {
   }
   const name = 'Amulett der Gesundheit';
   const slug = slugify(name);
-  return { ...item, id: contentId(SOURCE, slug), slug, name, changes: CURATED_ITEM_CHANGES[slug] ?? [] };
+  return { ...item, id: contentId('2014', slug), slug, name, changes: CURATED_ITEM_CHANGES[slug] ?? [] };
 }

@@ -4,7 +4,7 @@ import { isTrainedWith, weaponAttackOf } from './weaponAttack';
 
 function aWeapon(name: string, stats: Partial<WeaponStats>, changes: Partial<Item> = {}): Item {
   return {
-    id: `srd51:${name}`,
+    id: `2014:${name}`,
     slug: name,
     source: 'srd51',
     edition: '2014',

@@ -37,7 +37,7 @@ describe('parseContentPack', () => {
 
   it('liest einen Zauber und leitet die Konzentration aus der Wirkungsdauer ab', () => {
     expect(aPack([SPELL]).spells[0]?.entry).toMatchObject({
-      id: 'pack:unser-buch:funkenregen',
+      id: '2024:funkenregen',
       slug: 'funkenregen',
       source: 'pack:unser-buch',
       edition: '2024',
@@ -215,7 +215,7 @@ describe('parseContentPack', () => {
     );
 
     expect(aPack([fairy], 'name: Alt\nedition: 2014').species[0]?.entry).toEqual({
-      id: 'pack:unser-buch:fee',
+      id: '2014:fee',
       slug: 'fee',
       source: 'pack:unser-buch',
       edition: '2014',
@@ -283,7 +283,7 @@ describe('parseContentPack', () => {
     );
 
     expect(aPack([hammer]).items[0]?.entry).toMatchObject({
-      id: 'pack:unser-buch:hammer-der-bergfeste',
+      id: '2024:hammer-der-bergfeste',
       category: 'weapon',
       rarity: 'uncommon',
       attunement: true,
