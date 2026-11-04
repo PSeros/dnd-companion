@@ -11,6 +11,7 @@ import {
   SPELL_SCHOOLS,
   SPELLCASTING_CLASSES,
 } from '@dnd/domain';
+import { parseDamageParts } from '@dnd/content/equipment';
 import { z } from 'zod';
 import { mechanicsFields } from './mechanicsSchema';
 
@@ -127,7 +128,12 @@ const itemSchema = z.strictObject({
     .strictObject({
       category: z.enum(['simple', 'martial']),
       kind: z.enum(['melee', 'ranged']),
-      damage: shortText,
+      /** Wie im Regelwerk, Zusatzschaden mit „+“: „1W8 Hieb + 1W4 Gift“; „−“ = kein Schaden */
+      damage: shortText.refine((text) => parseDamageParts(text) !== null, {
+        message: 'Schaden wie „1W8 Hieb“ oder „1W8 Hieb + 1W4 Gift“ angeben',
+      }),
+      /** Fest eingestelltes Angriffsattribut; ohne Angabe nach den Regeln */
+      ability: z.enum(ABILITIES).optional(),
       properties: shortText.default('−'),
       mastery: shortText.optional(),
     })

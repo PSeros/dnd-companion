@@ -192,22 +192,22 @@ Du hast nachts die Gassen deiner Stadt erleuchtet und kennst jede dunkle Ecke.
 Waffen, Rüstungen, Ausrüstung und magische Gegenstände für die Schatzkammer. Unter dem Kopf steht die Beschreibung.
 Werte schreibt ihr wie in den Tabellen des Regelwerks („50 GM“, „1W8 Hieb“, „Vielseitig (1W10)“).
 
-| Feld                    | Pflicht | Bedeutung                                                                                                           |
-| ----------------------- | ------- | ------------------------------------------------------------------------------------------------------------------- |
-| `name`                  | ja      | Name des Gegenstands                                                                                                |
-| `category`              | ja      | Art (siehe Werte unten)                                                                                             |
-| `rarity`                | nein    | Seltenheit; ohne Angabe ist der Gegenstand nichtmagisch                                                             |
-| `attunement`            | nein    | `true`, wenn er Einstimmung erfordert                                                                               |
-| `attunementRequirement` | nein    | Wer sich einstimmen kann, z. B. „durch einen Zwerg“                                                                 |
-| `cost`                  | nein    | Kosten, z. B. `50 GM`                                                                                               |
-| `weight`                | nein    | Gewicht pro Stück in Kilogramm, z. B. `1.5`                                                                         |
-| `bundle`                | nein    | So viele Stück werden zusammen verkauft (20 Pfeile); Standard 1                                                     |
-| `charges`               | nein    | Höchstzahl an Ladungen                                                                                              |
-| `bonus`                 | nein    | Magischer Bonus 1–3 auf Angriff und Schaden (Waffe) bzw. RK (Rüstung, Schild)                                       |
-| `base`                  | nein    | Name oder Kennung einer Waffe oder Rüstung derselben Regelversion; der Gegenstand übernimmt deren Werte und Gewicht |
-| `weapon`                | nein    | Eigene Werte: `{ category: simple/martial, kind: melee/ranged, damage, properties, mastery }`                       |
-| `armor`                 | nein    | Eigene Werte: `{ type: light/medium/heavy/shield, armorClass, strength, stealthDisadvantage }`                      |
-| `container`             | nein    | Behälter: `{ capacity: 15, weightless: false }`; `weightless: true`, wenn der Inhalt nicht zur Traglast zählt       |
+| Feld                    | Pflicht | Bedeutung                                                                                                            |
+| ----------------------- | ------- | -------------------------------------------------------------------------------------------------------------------- |
+| `name`                  | ja      | Name des Gegenstands                                                                                                 |
+| `category`              | ja      | Art (siehe Werte unten)                                                                                              |
+| `rarity`                | nein    | Seltenheit; ohne Angabe ist der Gegenstand nichtmagisch                                                              |
+| `attunement`            | nein    | `true`, wenn er Einstimmung erfordert                                                                                |
+| `attunementRequirement` | nein    | Wer sich einstimmen kann, z. B. „durch einen Zwerg“                                                                  |
+| `cost`                  | nein    | Kosten, z. B. `50 GM`                                                                                                |
+| `weight`                | nein    | Gewicht pro Stück in Kilogramm, z. B. `1.5`                                                                          |
+| `bundle`                | nein    | So viele Stück werden zusammen verkauft (20 Pfeile); Standard 1                                                      |
+| `charges`               | nein    | Höchstzahl an Ladungen                                                                                               |
+| `bonus`                 | nein    | Magischer Bonus 1–3 auf Angriff und Schaden (Waffe) bzw. RK (Rüstung, Schild)                                        |
+| `base`                  | nein    | Name oder Kennung einer Waffe oder Rüstung derselben Regelversion; der Gegenstand übernimmt deren Werte und Gewicht  |
+| `weapon`                | nein    | Eigene Werte: `{ category: simple/martial, kind: melee/ranged, damage, ability, properties, mastery }` (siehe unten) |
+| `armor`                 | nein    | Eigene Werte: `{ type: light/medium/heavy/shield, armorClass, strength, stealthDisadvantage }`                       |
+| `container`             | nein    | Behälter: `{ capacity: 15, weightless: false }`; `weightless: true`, wenn der Inhalt nicht zur Traglast zählt        |
 
 ```markdown
 ---
@@ -222,6 +222,29 @@ charges: 3
 ---
 
 Einmal pro langer Rast kannst du eine Ladung verbrauchen, um …
+```
+
+Bei eigenen Waffenwerten (`weapon`) gilt:
+
+- `damage` wie im Regelwerk, z. B. `1W8 Hieb`; Zusatzschaden mit `+`: `1W8 Hieb + 1W4 Gift`. Nur der erste Teil bekommt
+  den Attributsmodifikator. Schadensarten: Hieb, Stich, Wucht, Säure, Kälte, Feuer, Energie, Blitz, Nekrotisch, Gift,
+  Psychisch, Gleißend, Schall (auch „Giftschaden“). `−` heißt kein Schaden (Netz).
+- `ability` (optional) stellt das Angriffsattribut fest ein, z. B. `ability: wisdom` (Werte siehe „Attribute“ unten).
+  Ohne Angabe gilt die Regel: Finesse nimmt das bessere von Stärke und Geschicklichkeit, Fernkampf Geschicklichkeit,
+  sonst Stärke.
+- `properties` wie im Regelwerk, durch Komma getrennt; zusätzlich gibt es `Pakt der Klinge` – wie Finesse, nur darf
+  auch Charisma zählen.
+
+```markdown
+---
+type: item
+name: Schlangenzahn
+category: weapon
+rarity: rare
+weapon: { category: martial, kind: melee, damage: 1W6 Stich + 1W4 Gift, properties: 'Finesse, Leicht' }
+---
+
+Das Gift tropft von der Klinge.
 ```
 
 Magische Waffen und Rüstungen ohne `base` und ohne eigene Werte (wie „Waffe, +1“ im SRD) bekommen ihre Grundwaffe bzw.

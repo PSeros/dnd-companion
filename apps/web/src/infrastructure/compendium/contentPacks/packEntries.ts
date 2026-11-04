@@ -12,7 +12,7 @@ import {
   type Species,
   type Spell,
 } from '@dnd/domain';
-import { parseCost, parseDamage, parseWeaponProperties } from '@dnd/content/equipment';
+import { parseCost, parseDamageParts, parseWeaponProperties } from '@dnd/content/equipment';
 import type {
   BackgroundPackEntry,
   FeaturePackEntry,
@@ -177,9 +177,9 @@ function weaponOf(weapon: NonNullable<ItemPackEntry['weapon']>): Item['weapon'] 
   return {
     category: weapon.category,
     kind: weapon.kind,
-    damage: parseDamage(weapon.damage),
-    extraDamage: [],
-    ability: null,
+    // Das Schema hat den Schaden schon geprüft.
+    ...(parseDamageParts(weapon.damage) ?? { damage: null, extraDamage: [] }),
+    ability: weapon.ability ?? null,
     ...parseWeaponProperties(weapon.properties),
     propertiesText: weapon.properties,
     mastery: weapon.mastery ?? null,

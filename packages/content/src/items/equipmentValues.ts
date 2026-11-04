@@ -1,13 +1,24 @@
-import type { Coin, DamageType, ItemCost, WeaponProperty, WeaponStats } from '@dnd/domain';
+import type { Coin, DamagePart, DamageType, ItemCost, WeaponProperty, WeaponStats } from '@dnd/domain';
 
 /** Werte aus den Ausrüstungstabellen, so wie sie im Regelwerk stehen („5 GM“, „0,5 kg“, „1W6 Hieb“ …) */
 
 const COIN_CODES: Readonly<Record<string, Coin>> = { KM: 'cp', SM: 'sp', EM: 'ep', GM: 'gp', PM: 'pp' };
 
+/** Schadensarten, wie sie im Regelwerk stehen – kleingeschrieben, damit „Gift“ und „gift“ gleich gelten */
 const DAMAGE_TYPES: Readonly<Record<string, DamageType>> = {
-  Hieb: 'slashing',
-  Stich: 'piercing',
-  Wucht: 'bludgeoning',
+  hieb: 'slashing',
+  stich: 'piercing',
+  wucht: 'bludgeoning',
+  säure: 'acid',
+  kälte: 'cold',
+  feuer: 'fire',
+  energie: 'force',
+  blitz: 'lightning',
+  nekrotisch: 'necrotic',
+  gift: 'poison',
+  psychisch: 'psychic',
+  gleißend: 'radiant',
+  schall: 'thunder',
 };
 
 const PROPERTY_WORDS: Readonly<Record<string, WeaponProperty>> = {
@@ -21,6 +32,7 @@ const PROPERTY_WORDS: Readonly<Record<string, WeaponProperty>> = {
   wurfwaffe: 'thrown',
   zweihändig: 'twoHanded',
   vielseitig: 'versatile',
+  pakt: 'pactOfTheBlade',
 };
 
 /** „1.500“ → 1500, „0,5“ → 0,5 */
@@ -45,11 +57,27 @@ export function parseWeight(text: string): number | null {
   return match[2] === 'g' ? value / 1000 : value;
 }
 
-/** „1W6 Hieb“, „1 Stich“ (Blasrohr); „−“ ergibt null. */
-export function parseDamage(text: string): WeaponStats['damage'] {
-  const match = /^(\d+(?:W\d+)?)\s+(Hieb|Stich|Wucht)$/.exec(text.trim());
-  const type = match?.[2] === undefined ? undefined : DAMAGE_TYPES[match[2]];
-  return match?.[1] === undefined || type === undefined ? null : { dice: match[1], type };
+/** „1W6 Hieb“, „1 Stich“ (Blasrohr), „2W6 Feuerschaden“; „−“ und Unbekanntes ergeben null. */
+export function parseDamage(text: string): DamagePart | null {
+  const match = /^(\d+(?:W\d+)?)\s+(\p{L}+?)(?:schaden)?$/iu.exec(text.trim());
+  const type = match?.[2] === undefined ? undefined : DAMAGE_TYPES[match[2].toLowerCase()];
+  return match?.[1] === undefined || type === undefined ? null : { dice: match[1].toUpperCase(), type };
+}
+
+/**
+ * „1W8 Hieb + 1W4 Gift“: der erste Teil ist der Grundschaden (mit Attributsmodifikator), die übrigen Zusatzschaden.
+ * „−“ ergibt keinen Schaden (Netz); null, wenn ein Teil unlesbar ist.
+ */
+export function parseDamageParts(text: string): Pick<WeaponStats, 'damage' | 'extraDamage'> | null {
+  if (text.trim() === '−' || text.trim() === '-') {
+    return { damage: null, extraDamage: [] };
+  }
+  const parts = text.split('+').map(parseDamage);
+  const [damage, ...extraDamage] = parts;
+  if (damage == null || !extraDamage.every((part): part is DamagePart => part !== null)) {
+    return null;
+  }
+  return { damage, extraDamage };
 }
 
 export interface ParsedWeaponProperties {

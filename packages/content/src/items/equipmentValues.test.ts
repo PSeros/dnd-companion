@@ -3,6 +3,7 @@ import {
   parseArmorClass,
   parseCost,
   parseDamage,
+  parseDamageParts,
   parseStrength,
   parseWeaponProperties,
   parseWeight,
@@ -32,9 +33,26 @@ describe('Ausrüstungswerte', () => {
     ['1W6 Hieb', { dice: '1W6', type: 'slashing' }],
     ['2W6 Wucht', { dice: '2W6', type: 'bludgeoning' }],
     ['1 Stich', { dice: '1', type: 'piercing' }],
+    ['2w6 Feuerschaden', { dice: '2W6', type: 'fire' }],
     ['−', null],
   ])('Given der Schaden „%s“, When gelesen, Then %o', (text, expected) => {
     expect(parseDamage(text)).toEqual(expected);
+  });
+
+  it.each([
+    [
+      '1W8 Hieb + 1W4 Gift',
+      { damage: { dice: '1W8', type: 'slashing' }, extraDamage: [{ dice: '1W4', type: 'poison' }] },
+    ],
+    ['1W6 Stich', { damage: { dice: '1W6', type: 'piercing' }, extraDamage: [] }],
+    ['−', { damage: null, extraDamage: [] }],
+    ['1W8 Hieb + viel Gift', null],
+  ])('Given der Schaden „%s“, When in Teile zerlegt, Then %o', (text, expected) => {
+    expect(parseDamageParts(text)).toEqual(expected);
+  });
+
+  it('Given „Pakt der Klinge“ als Eigenschaft, When gelesen, Then zählt sie wie im Editor', () => {
+    expect(parseWeaponProperties('Leicht, Pakt der Klinge').properties).toEqual(['light', 'pactOfTheBlade']);
   });
 
   it('Given Eigenschaften von 2014, When gelesen, Then mit Vielseitig-Würfel und Reichweite', () => {

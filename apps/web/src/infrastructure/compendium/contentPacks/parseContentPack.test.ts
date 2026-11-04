@@ -322,6 +322,43 @@ describe('parseContentPack', () => {
     });
   });
 
+  it('liest Zusatzschaden, festes Attribut und Pakt der Klinge', () => {
+    const blade = file(
+      'gegenstaende/paktklinge.md',
+      '---',
+      'type: item',
+      'name: Paktklinge',
+      'category: weapon',
+      'weapon: { category: martial, kind: melee, damage: 1W8 Hieb + 1W4 Gift, ability: wisdom, properties: Pakt der Klinge }',
+      '---',
+      'Flüstert.',
+    );
+
+    const weapon = aPack([blade]).items[0]?.entry.weapon;
+
+    expect([weapon?.damage, weapon?.extraDamage, weapon?.ability, weapon?.properties]).toEqual([
+      { dice: '1W8', type: 'slashing' },
+      [{ dice: '1W4', type: 'poison' }],
+      'wisdom',
+      ['pactOfTheBlade'],
+    ]);
+  });
+
+  it('meldet einen unlesbaren Schaden', () => {
+    const blade = file(
+      'gegenstaende/kaputt.md',
+      '---',
+      'type: item',
+      'name: Kaputt',
+      'category: weapon',
+      'weapon: { category: simple, kind: melee, damage: viel Gift }',
+      '---',
+      'Text.',
+    );
+
+    expect(aPack([blade]).problems[0]?.message).toContain('Schaden wie');
+  });
+
   it('meldet ungültige Felder mit Pfad und überspringt den Eintrag', () => {
     const broken = file('zauber/kaputt.md', '---', 'type: spell', 'name: Kaputt', 'level: 12', '---', 'Text.');
 
