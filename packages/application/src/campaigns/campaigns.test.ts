@@ -117,11 +117,15 @@ describe('Optionale Regeln', () => {
     const testbed = new CampaignTestbed();
     const gm = testbed.user('Mira');
     const campaignId = await testbed.campaignLedBy(gm);
-    await testbed.updateCampaignRules.execute({ actorId: gm, campaignId, rules: { encumbrance: 'variant' } });
+    await testbed.updateCampaignRules.execute({
+      actorId: gm,
+      campaignId,
+      rules: { encumbrance: 'variant', wildShapeCreatures: 'beasts' },
+    });
 
     const overview = await testbed.getCampaignOverview.execute({ actorId: gm, campaignId });
 
-    expect(overview.rules).toEqual({ encumbrance: 'variant' });
+    expect(overview.rules).toEqual({ encumbrance: 'variant', wildShapeCreatures: 'beasts' });
   });
 
   it('Given ein Spieler, When er die Traglast abschalten will, Then darf er das nicht', async () => {
@@ -134,7 +138,7 @@ describe('Optionale Regeln', () => {
     const changing = testbed.updateCampaignRules.execute({
       actorId: player,
       campaignId,
-      rules: { encumbrance: 'off' },
+      rules: { encumbrance: 'off', wildShapeCreatures: 'beasts' },
     });
 
     await expect(changing).rejects.toThrow(CampaignPermissionError);

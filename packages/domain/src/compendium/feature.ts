@@ -89,7 +89,22 @@ export type FeatureEffect =
       readonly per: EffectScaling | null;
     }
   /** Ein Bonus auf Angriff und Schaden mit passenden Waffen */
-  | { readonly target: 'weapon'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition };
+  | { readonly target: 'weapon'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition }
+  /** Stärkt die Tiergestalt (Zirkel des Mondes) */
+  | { readonly target: 'wildShape'; readonly effect: WildShapeEffect };
+
+/** Was ein Merkmal an der Tiergestalt ändert */
+export type WildShapeEffect =
+  /** Höchster HG = Druidenstufe ÷ `divisor` (abgerundet), mindestens `minimum` – sofern höher als die Tabelle */
+  | { readonly kind: 'maxChallenge'; readonly divisor: number; readonly minimum: number }
+  /** RK in Tiergestalt mindestens `base` + Attributsmodifikator */
+  | { readonly kind: 'armorClass'; readonly base: number; readonly ability: Ability }
+  /** Temporäre TP beim Verwandeln: Druidenstufe × `perLevel` statt × 1 (nur Regeln, die temporäre TP geben) */
+  | { readonly kind: 'temporaryHitPoints'; readonly perLevel: number }
+  /** Weitere Gestalten ohne Rücksicht auf Typ und HG (Elementare), die `cost` Anwendungen kosten */
+  | { readonly kind: 'extraForms'; readonly names: readonly string[]; readonly cost: number }
+  /** In Tiergestalt kommt auf Rettungswürfe mit `ability` der Modifikator von `bonusFrom` dazu. */
+  | { readonly kind: 'savingThrowBonus'; readonly ability: Ability; readonly bonusFrom: Ability };
 
 /** Anwendungen: feste Zahl, so viele wie der Übungsbonus oder ein Attributsmodifikator plus Bonus */
 export type FeatureUsesCount =

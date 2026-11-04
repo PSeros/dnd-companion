@@ -107,6 +107,30 @@ Werte in `effects`: `armorClass`, `speed` (Meter), `hitPointMaximum`, `initiativ
 - `per`: wächst mit `classLevel`, `characterLevel` oder `proficiencyBonus` (Zwergische Zähigkeit: `hitPointMaximum: 1,
 per: characterLevel`).
 
+Für Druidenzirkel ändert `wildShape` die Tiergestalt (ohne `when` und `per`, je Wirkung genau ein Wert):
+
+| Wert                                                           | Bedeutung                                                                                                                            |
+| -------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| `wildShape: { maxChallenge: { divisor: 3, minimum: 1 } }`      | Höchster HG = Druidenstufe ÷ 3 (abgerundet), mindestens 1 – gilt, wenn höher als die Tabelle; Fliegen/Schwimmen bleiben nach Tabelle |
+| `wildShape: { armorClass: { base: 13, ability: wisdom } }`     | RK in Tiergestalt mindestens 13 + WEI-Modifikator                                                                                    |
+| `wildShape: { temporaryHitPoints: 3 }`                         | Temporäre TP beim Verwandeln = Druidenstufe × 3 (nur Regeln von 2024, die temporäre TP geben)                                        |
+| `wildShape: { forms: [Luftelementar, Erdelementar], cost: 2 }` | Diese Wertekästen (nach Name) zusätzlich, ohne Rücksicht auf Typ und HG; kosten `cost` Anwendungen                                   |
+| `wildShape: { savingThrow: constitution, bonus: wisdom }`      | In Tiergestalt kommt der WEI-Modifikator auf KON-Rettungswürfe                                                                       |
+
+```markdown
+---
+type: subclassFeature
+name: Zirkelgestalten
+origin: Zirkel des Mondes
+class: druid
+level: 2
+effects:
+  - wildShape: { maxChallenge: { divisor: 3, minimum: 1 } }
+---
+
+Die Riten deines Zirkels …
+```
+
 ```markdown
 ---
 type: speciesTrait

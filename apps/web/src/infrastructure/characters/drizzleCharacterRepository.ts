@@ -8,12 +8,13 @@ import {
   type CharacterBuild,
   type CharacterId,
   characterNotes,
+  type CharacterState,
   type UserId,
 } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { characters } from '../db/schema';
-import type { StoredCharacterBuild } from '../db/schema/characters';
+import type { StoredCharacterBuild, StoredCharacterState } from '../db/schema/characters';
 import {
   buildWithCurrentIds,
   inventoryWithCurrentIds,
@@ -85,6 +86,7 @@ function columns(character: Character) {
     state: character.state,
     inventory: character.inventory,
     spells: character.spells,
+    wildShapeForms: character.wildShapeForms,
     notes: character.notes,
     profile: character.profile,
     portraitUpdatedAt: character.portraitUpdatedAt,
@@ -104,6 +106,10 @@ function buildOf(stored: StoredCharacterBuild): CharacterBuild {
   };
 }
 
+function stateOf(stored: StoredCharacterState): CharacterState {
+  return { ...stored, wildShape: stored.wildShape ?? null };
+}
+
 function toCharacter(row: CharacterRow): Character {
   return {
     id: asCharacterId(row.id),
@@ -112,9 +118,10 @@ function toCharacter(row: CharacterRow): Character {
     edition: row.edition,
     campaignId: row.campaignId === null ? null : asCampaignId(row.campaignId),
     build: buildWithCurrentIds(buildOf(row.build), row.edition),
-    state: stateWithCurrentIds(row.state, row.edition),
+    state: stateWithCurrentIds(stateOf(row.state), row.edition),
     inventory: inventoryWithCurrentIds(inventoryWithDefaults(row.inventory), row.edition),
     spells: spellsWithCurrentIds(row.spells, row.edition),
+    wildShapeForms: row.wildShapeForms,
     // Ältere Zeilen haben nicht jedes Notizfeld.
     notes: characterNotes(row.notes),
     profile: row.profile,

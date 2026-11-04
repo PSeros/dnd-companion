@@ -177,6 +177,57 @@ describe('parseContentPack', () => {
     ]);
   });
 
+  it('liest die Wirkungen eines Zirkels auf die Tiergestalt', () => {
+    const pack = aPack(
+      [
+        file(
+          'unterklassen/zirkel-der-probe/probegestalten.md',
+          '---',
+          'type: subclassFeature',
+          'name: Probegestalten',
+          'origin: Zirkel der Probe',
+          'class: druid',
+          'level: 2',
+          'effects:',
+          '  - wildShape: { maxChallenge: { divisor: 3, minimum: 1 } }',
+          '  - wildShape: { armorClass: { base: 13, ability: wisdom } }',
+          '  - wildShape: { temporaryHitPoints: 3 }',
+          '  - wildShape: { forms: [Luftelementar, Erdelementar], cost: 2 }',
+          '  - wildShape: { savingThrow: constitution, bonus: wisdom }',
+          '---',
+          'Gestalten.',
+        ),
+      ],
+      'name: Alt\nedition: 2014',
+    );
+
+    expect(pack.features[0]?.entry.effects).toEqual([
+      { target: 'wildShape', effect: { kind: 'maxChallenge', divisor: 3, minimum: 1 } },
+      { target: 'wildShape', effect: { kind: 'armorClass', base: 13, ability: 'wisdom' } },
+      { target: 'wildShape', effect: { kind: 'temporaryHitPoints', perLevel: 3 } },
+      { target: 'wildShape', effect: { kind: 'extraForms', names: ['Luftelementar', 'Erdelementar'], cost: 2 } },
+      { target: 'wildShape', effect: { kind: 'savingThrowBonus', ability: 'constitution', bonusFrom: 'wisdom' } },
+    ]);
+  });
+
+  it('meldet eine Tiergestalt-Wirkung mit zwei Werten', () => {
+    const pack = aPack([
+      file(
+        'unterklassen/x.md',
+        '---',
+        'type: subclassFeature',
+        'name: X',
+        'origin: Zirkel',
+        'class: druid',
+        'effects: [{ wildShape: { temporaryHitPoints: 3, forms: [Wolf] } }]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.problems.length).toBe(1);
+  });
+
   it('gibt Talenten nach den Regeln von 2014 die Kategorie „allgemein“', () => {
     const pack = aPack(
       [file('talente/zaeh.md', '---', 'type: feat', 'name: Zäh', '---', 'Mehr TP.')],

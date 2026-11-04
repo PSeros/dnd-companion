@@ -1,0 +1,2 @@
+ALTER TABLE "campaigns" ALTER COLUMN "rules" SET DEFAULT '{"encumbrance":"standard","wildShapeCreatures":"beasts"}'::jsonb;--> statement-breakpoint
+ALTER TABLE "characters" ADD COLUMN "wild_shape_forms" jsonb DEFAULT '[]'::jsonb NOT NULL;

@@ -30,7 +30,7 @@ export class SearchMonsters {
   }
 }
 
-function monsterSummary(monster: Monster): MonsterSummary {
+export function monsterSummary(monster: Monster): MonsterSummary {
   return {
     id: monster.id,
     slug: monster.slug,

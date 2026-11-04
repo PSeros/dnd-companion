@@ -16,6 +16,8 @@ export { type AdjustmentChange, ChangeAdjustments } from './characters/changeAdj
 export { ChangeCharacterState } from './characters/changeCharacterState';
 export { ChangeInventory } from './characters/changeInventory';
 export { ChangeSpells } from './characters/changeSpells';
+export { ChangeWildShape, type WildShapeChange } from './characters/changeWildShape';
+export type { WildShapeFormView, WildShapeView } from './characters/wildShapeView';
 export type { CharacterSpellsView, CharacterSpellView } from './characters/characterSpellsView';
 export { CreateCharacter, type CreateCharacterInput } from './characters/createCharacter';
 export { DeleteCharacter } from './characters/deleteCharacter';

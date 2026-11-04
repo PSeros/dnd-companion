@@ -21,6 +21,8 @@ export interface Character {
   readonly inventory: Inventory;
   /** Bekannte, vorbereitete und im Zauberbuch geführte Zauber */
   readonly spells: readonly CharacterSpell[];
+  /** Tiergestalt: 2024 die bekannten Gestalten, 2014 die Favoriten – Kennungen aus dem Bestiarium */
+  readonly wildShapeForms: readonly string[];
   readonly notes: CharacterNotes;
   /** Öffentliches Profil (Markdown) für die Gruppe */
   readonly profile: string;
@@ -77,6 +79,7 @@ export function createCharacter(input: NewCharacter): Character {
     state: freshCharacterState(input.hitPointMaximum),
     inventory: EMPTY_INVENTORY,
     spells: [],
+    wildShapeForms: [],
     notes: EMPTY_NOTES,
     profile: '',
     portraitUpdatedAt: null,
@@ -118,6 +121,10 @@ export function withInventory(character: Character, inventory: Inventory, now: D
 
 export function withSpells(character: Character, spells: readonly CharacterSpell[], now: Date): Character {
   return { ...character, spells, updatedAt: now };
+}
+
+export function withWildShapeForms(character: Character, forms: readonly string[], now: Date): Character {
+  return { ...character, wildShapeForms: forms, updatedAt: now };
 }
 
 export function withState(character: Character, state: CharacterState, now: Date): Character {

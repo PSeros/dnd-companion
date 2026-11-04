@@ -278,7 +278,15 @@
     "levelUpInvalid": "Der Stufenaufstieg ist noch nicht vollständig oder passt nicht zu den Regeln.",
     "adjustmentName": "Eine Anpassung braucht eine Quelle mit 1 bis 80 Zeichen.",
     "tooManyAdjustments": "Mehr als 30 eigene Anpassungen gehen nicht.",
-    "campaignItemNotFound": "Diesen Gegenstand gibt es nicht (mehr)."
+    "campaignItemNotFound": "Diesen Gegenstand gibt es nicht (mehr).",
+    "wildShape": {
+      "unavailable": "Dieser Charakter kennt Tiergestalt (noch) nicht.",
+      "notAllowed": "Diese Gestalt erlaubt deine Stufe oder das Abenteuer nicht.",
+      "unknownForm": "Diese Gestalt kennst du nicht – merke sie dir zuerst.",
+      "tooManyForms": "Du kennst schon so viele Gestalten, wie deine Stufe erlaubt.",
+      "notTransformed": "Du bist schon in eigener Gestalt.",
+      "noSpellcasting": "In Tiergestalt kannst du nicht zaubern."
+    }
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -999,9 +1007,11 @@
         "overview": "Übersicht",
         "features": "Merkmale",
         "spells": "Zauber",
+        "wildShape": "Tiergestalt",
         "inventory": "Inventar",
         "profile": "Profil",
-        "notes": "Notizen"
+        "notes": "Notizen",
+        "locked": "gesperrt"
       },
       "abilities": "Attribute",
       "save": "RW {value}",
@@ -1301,24 +1311,78 @@
         "wisdom": "Weisheit",
         "charisma": "Charisma"
       }
+    },
+    "wildShape": {
+      "uses": "Anwendungen",
+      "duration": "Dauer",
+      "hours": "bis {hours} Std",
+      "allowed": "Erlaubt",
+      "maxChallenge": "HG ≤ {value}",
+      "forbidden": "ohne {movement}",
+      "anyCreature": "alle Kreaturen",
+      "known": "Bekannte Gestalten",
+      "favorites": "Favoriten",
+      "count": "{count} / {limit}",
+      "forms": "Gestalten",
+      "add": "Gestalt hinzufügen",
+      "dialogTitle": "Gestalt wählen",
+      "search": "Gestalt suchen",
+      "searchPlaceholder": "Gestalt suchen …",
+      "empty": "Keine passende Gestalt.",
+      "remember": "Merken",
+      "remembered": "Gemerkt",
+      "full": "Alle Plätze belegt",
+      "remove": "Entfernen",
+      "transform": "Verwandeln",
+      "revert": "Zurückverwandeln",
+      "inShape": "In Tiergestalt",
+      "bestiary": "Wertekasten im Bestiarium",
+      "otherForm": "Andere Gestalt",
+      "attributes": "Attribute",
+      "fromForm": "vom Tier",
+      "skills": "Fertigkeiten",
+      "missing": "fehlt im Bestiarium",
+      "armorClass": "RK",
+      "hitPoints": "TP",
+      "castingBlocked": "In Tiergestalt kannst du nicht zaubern.",
+      "done": "Fertig",
+      "noForms": "Noch keine Gestalt gewählt.",
+      "hitPointsOf": "TP {name}",
+      "favoriteOf": "{name} als Favorit",
+      "cost": "{count, plural, one {# Anwendung} other {# Anwendungen}}"
     }
   },
   "campaignRules": {
     "title": "Optionale Regeln",
     "subtitle": "Gelten für alle Charaktere dieses Abenteuers. Nur die Spielleitung kann sie ändern.",
-    "encumbrance": "Traglast",
-    "options": {
-      "off": {
-        "label": "Aus",
-        "description": "Gewichte und Traglast erscheinen im Inventar nicht."
-      },
-      "standard": {
-        "label": "Einfach (Standard)",
-        "description": "Traglast = Stärke × 7,5 kg. Wer mehr trägt, sieht nur einen Hinweis."
-      },
-      "variant": {
-        "label": "Variante: Belastung",
-        "description": "Über Stärke × 2,5 kg belastet (Bewegungsrate −3 m), über Stärke × 5 kg stark belastet (−6 m und Nachteil bei Attributs-, Angriffs- und Rettungswürfen mit Stärke, Geschicklichkeit oder Konstitution)."
+    "encumbrance": {
+      "title": "Traglast",
+      "options": {
+        "off": {
+          "label": "Aus",
+          "description": "Gewichte und Traglast erscheinen im Inventar nicht."
+        },
+        "standard": {
+          "label": "Einfach (Standard)",
+          "description": "Traglast = Stärke × 7,5 kg. Wer mehr trägt, sieht nur einen Hinweis."
+        },
+        "variant": {
+          "label": "Variante: Belastung",
+          "description": "Über Stärke × 2,5 kg belastet (Bewegungsrate −3 m), über Stärke × 5 kg stark belastet (−6 m und Nachteil bei Attributs-, Angriffs- und Rettungswürfen mit Stärke, Geschicklichkeit oder Konstitution)."
+        }
+      }
+    },
+    "wildShapeCreatures": {
+      "title": "Tiergestalt",
+      "options": {
+        "beasts": {
+          "label": "Nur Tiere (Standard)",
+          "description": "Druiden verwandeln sich wie im Regelwerk nur in Tiere."
+        },
+        "anyCreature": {
+          "label": "Alle Kreaturen",
+          "description": "Auch andere Kreaturen bis zum erlaubten Herausforderungsgrad, etwa Feenwesen oder Monstrositäten."
+        }
       }
     },
     "save": "Speichern",

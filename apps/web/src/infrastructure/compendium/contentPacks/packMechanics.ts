@@ -9,12 +9,14 @@ import {
   type FeatureUsesCount,
   WEAPON_CONDITIONS,
   type WeaponCondition,
+  type WildShapeEffect,
 } from '@dnd/domain';
 import type { z } from 'zod';
-import type { choiceSchema, PackEffect, usesSchema } from './mechanicsSchema';
+import type { choiceSchema, PackEffect, usesSchema, wildShapeSchema } from './mechanicsSchema';
 
 type PackChoice = z.infer<typeof choiceSchema>;
 type PackUses = z.infer<typeof usesSchema>;
+type PackWildShape = z.infer<typeof wildShapeSchema>;
 
 interface PackMechanics {
   readonly name: string;
@@ -66,6 +68,9 @@ function usesCountOf(count: PackUses['count']): FeatureUsesCount {
 }
 
 function effectOf(effect: PackEffect, name: string): FeatureEffect {
+  if (effect.wildShape !== undefined) {
+    return { target: 'wildShape', effect: wildShapeEffectOf(effect.wildShape) };
+  }
   const weapon = WEAPON_CONDITIONS.find((condition): condition is WeaponCondition => condition === effect.when);
   if (weapon !== undefined) {
     return { target: 'weapon', attack: effect.weaponAttack ?? 0, damage: effect.weaponDamage ?? 0, when: weapon };
@@ -102,4 +107,25 @@ function statChangeOf(effect: PackEffect): EffectChange {
   ] as const;
   const [stat, value] = stats.find(([, amount]) => amount !== undefined) ?? ['armorClass', 0];
   return { kind: 'stat', stat, operation: 'add', value: value ?? 0 };
+}
+
+/** Das Schema lässt genau einen Wert zu; die Reihenfolge hier ist darum gleichgültig. */
+function wildShapeEffectOf(effect: PackWildShape): WildShapeEffect {
+  if (effect.maxChallenge !== undefined) {
+    return { kind: 'maxChallenge', ...effect.maxChallenge };
+  }
+  if (effect.armorClass !== undefined) {
+    return { kind: 'armorClass', ...effect.armorClass };
+  }
+  if (effect.temporaryHitPoints !== undefined) {
+    return { kind: 'temporaryHitPoints', perLevel: effect.temporaryHitPoints };
+  }
+  if (effect.forms !== undefined) {
+    return { kind: 'extraForms', names: effect.forms, cost: effect.cost ?? 1 };
+  }
+  return {
+    kind: 'savingThrowBonus',
+    ability: effect.savingThrow ?? 'constitution',
+    bonusFrom: effect.bonus ?? 'wisdom',
+  };
 }

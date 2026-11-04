@@ -1,6 +1,6 @@
-import type { CharacterView } from '@dnd/application';
-import { characterLevelOf, MAX_CHARACTER_LEVEL } from '@dnd/domain';
-import { ArrowUpCircle, Footprints, Heart, Pencil, Shield, UserRound, Zap } from 'lucide-react';
+import type { CharacterView, WildShapeView } from '@dnd/application';
+import { challengeRatingText, characterLevelOf, MAX_CHARACTER_LEVEL } from '@dnd/domain';
+import { ArrowUpCircle, Footprints, Heart, PawPrint, Pencil, Shield, Undo2, UserRound, Zap } from 'lucide-react';
 import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -10,7 +10,9 @@ import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
 import { DeleteCharacterButton } from '../components/DeleteCharacterButton';
 import { Button } from '@/components/ui/button';
+import { ChangeButton } from '../spells/ChangeButton';
 import { signed } from '../wizard/wizardLabels';
+import { cn } from '@/lib/utils';
 import { portraitUrl } from './portraitUrl';
 import { PortraitControls } from './PortraitControls';
 import { EditableOnly } from './SheetAccess';
@@ -20,22 +22,32 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
   const t = useTranslations();
   const { character, summary } = view;
   const url = portraitUrl(summary);
+  const shape = view.wildShape?.active ?? null;
   return (
     <aside
       aria-label={t('characters.sheet.card')}
-      className="overflow-hidden rounded-2xl border border-buff-border bg-card"
+      className={cn(
+        'overflow-hidden rounded-2xl border border-buff-border bg-card',
+        shape !== null && 'border-primary ring-1 ring-primary',
+      )}
     >
       <div className="relative aspect-[3/4] border-b border-buff-border bg-gradient-to-br from-secondary to-card">
-        {url === null ? (
-          <UserRound aria-hidden className="absolute inset-0 m-auto size-28 text-buff-border" strokeWidth={1} />
+        {shape === null ? (
+          <Portrait url={url} name={character.name} />
         ) : (
-          <Image
-            src={url}
-            alt={t('characters.sheet.portraitAlt', { name: character.name })}
-            fill
-            unoptimized
-            className="object-cover"
-          />
+          <>
+            <PawPrint aria-hidden className="absolute inset-0 m-auto size-28 text-buff-border" strokeWidth={1} />
+            <span className="absolute top-3 left-3 inline-flex items-center gap-2 rounded-full border border-buff-border bg-background/80 py-1 pr-3 pl-1 text-sm">
+              <span className="relative flex size-7 items-center justify-center overflow-hidden rounded-full border border-buff-border bg-secondary">
+                {url === null ? (
+                  <UserRound aria-hidden className="size-4 text-muted-foreground" />
+                ) : (
+                  <Image src={url} alt="" fill unoptimized className="object-cover" />
+                )}
+              </span>
+              {character.name}
+            </span>
+          </>
         )}
         <EditableOnly>
           <div className="absolute top-3 right-3">
@@ -43,25 +55,64 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
           </div>
         </EditableOnly>
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/85 to-transparent px-4 pt-12 pb-3">
-          <h1 className="font-display text-3xl font-semibold text-heading">{character.name}</h1>
-          <p className="text-sm text-foreground/85">{characterLine(summary)}</p>
-          <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-            <span className="rounded border border-input px-1.5 py-0.5 text-muted-foreground">
-              {t(`editions.${character.edition}`)}
-            </span>
-            {view.campaign !== null && (
-              <Link
-                href={`/campaigns/${view.campaign.id}/heroes` as Route}
-                className="rounded border border-buff-border px-1.5 py-0.5 text-buff-foreground hover:bg-secondary"
-              >
-                {view.campaign.name}
-              </Link>
-            )}
-          </p>
+          {shape === null ? (
+            <>
+              <h1 className="font-display text-3xl font-semibold text-heading">{character.name}</h1>
+              <p className="text-sm text-foreground/85">{characterLine(summary)}</p>
+            </>
+          ) : (
+            <ShapeTitle shape={shape} />
+          )}
+          <CardBadges view={view} />
         </div>
       </div>
       <CardValues view={view} />
     </aside>
+  );
+}
+
+function Portrait(props: { readonly url: string | null; readonly name: string }) {
+  const t = useTranslations('characters.sheet');
+  return props.url === null ? (
+    <UserRound aria-hidden className="absolute inset-0 m-auto size-28 text-buff-border" strokeWidth={1} />
+  ) : (
+    <Image src={props.url} alt={t('portraitAlt', { name: props.name })} fill unoptimized className="object-cover" />
+  );
+}
+
+/** In Tiergestalt steht die Gestalt groß auf der Karte, der Charakter klein oben links. */
+function ShapeTitle({ shape }: { readonly shape: NonNullable<WildShapeView['active']> }) {
+  const t = useTranslations();
+  return (
+    <>
+      <p className="text-[11px] tracking-widest text-buff-foreground uppercase">{t('characters.wildShape.inShape')}</p>
+      <h1 className="font-display text-3xl font-semibold text-heading">{shape.monster?.name ?? shape.shape.name}</h1>
+      {shape.monster !== null && (
+        <p className="text-sm text-foreground/85">
+          {shape.monster.typeText} ·{' '}
+          {t('monsters.challenge', { value: challengeRatingText(shape.monster.challengeRating) })}
+        </p>
+      )}
+    </>
+  );
+}
+
+function CardBadges({ view }: { readonly view: CharacterView }) {
+  const t = useTranslations();
+  return (
+    <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+      <span className="rounded border border-input px-1.5 py-0.5 text-muted-foreground">
+        {t(`editions.${view.character.edition}`)}
+      </span>
+      {view.campaign !== null && (
+        <Link
+          href={`/campaigns/${view.campaign.id}/heroes` as Route}
+          className="rounded border border-buff-border px-1.5 py-0.5 text-buff-foreground hover:bg-secondary"
+        >
+          {view.campaign.name}
+        </Link>
+      )}
+    </p>
   );
 }
 
@@ -77,33 +128,7 @@ function CardValues({ view }: { readonly view: CharacterView }) {
   const spentDice = Object.values(state.hitDiceSpent).reduce((sum, spent) => sum + (spent ?? 0), 0);
   return (
     <div className="space-y-4 p-4">
-      <section aria-labelledby="hit-points">
-        <div className="flex items-baseline justify-between">
-          <span id="hit-points" className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
-            <Heart aria-hidden className="size-4 text-destructive" />
-            {t('characters.sheet.hitPoints')}
-          </span>
-          <span className="text-2xl font-semibold text-heading">
-            {state.hitPoints} <span className="text-sm text-muted-foreground">/ {sheet.hitPoints.maximum}</span>
-          </span>
-        </div>
-        <div
-          role="progressbar"
-          aria-labelledby="hit-points"
-          aria-valuemin={0}
-          aria-valuemax={sheet.hitPoints.maximum}
-          aria-valuenow={state.hitPoints}
-          className="mt-2 h-2 rounded-full bg-border"
-        >
-          <div
-            className="h-2 rounded-full bg-destructive"
-            style={{ width: `${Math.round((state.hitPoints / Math.max(1, sheet.hitPoints.maximum)) * 100)}%` }}
-          />
-        </div>
-        <p className="mt-1.5 text-xs text-muted-foreground">
-          {t('characters.sheet.temporaryHitPoints', { value: state.temporaryHitPoints })}
-        </p>
-      </section>
+      <HitPointsSection view={view} maximum={sheet.hitPoints.maximum} />
       <dl className="grid grid-cols-3 gap-2 text-center">
         <StatTile
           icon={<Shield aria-hidden className="mx-auto size-4.5 text-buff-foreground" />}
@@ -121,6 +146,16 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           value={speedText(sheet.speed)}
         />
       </dl>
+      {view.wildShape?.active != null && (
+        <ChangeButton
+          characterId={character.id}
+          request={{ kind: 'wildShape', change: { kind: 'revert' } }}
+          className="inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border border-buff-border bg-secondary font-semibold text-secondary-foreground hover:bg-secondary/70"
+        >
+          <Undo2 aria-hidden className="size-4.5" />
+          {t('characters.wildShape.revert')}
+        </ChangeButton>
+      )}
       <dl className="grid grid-cols-[1fr_auto] gap-x-3 gap-y-1.5 text-sm">
         <dt className="text-muted-foreground">{t('characters.preview.proficiencyBonus')}</dt>
         <dd className="text-right text-heading">{signed(sheet.proficiencyBonus)}</dd>
@@ -173,6 +208,106 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           </span>
         </div>
       </EditableOnly>
+    </div>
+  );
+}
+
+/**
+ * 2014 übernimmt die Tiergestalt eigene Trefferpunkte – dann steht die Gestalt oben und der Charakter klein darunter.
+ * Temporäre TP erscheinen golden am Ende der Leiste.
+ */
+function HitPointsSection({ view, maximum }: { readonly view: CharacterView; readonly maximum: number }) {
+  const t = useTranslations();
+  const { state, name } = view.character;
+  const shape = view.wildShape?.active?.shape ?? null;
+  if (shape?.hitPoints != null) {
+    return (
+      <section aria-label={t('characters.sheet.hitPoints')} className="space-y-2.5">
+        <HitPointBar
+          id="hit-points-form"
+          label={t('characters.wildShape.hitPointsOf', { name: shape.name })}
+          icon={<PawPrint aria-hidden className="size-4 text-buff-foreground" />}
+          current={shape.hitPoints.current}
+          maximum={shape.hitPoints.maximum}
+          temporary={0}
+          tone="form"
+        />
+        <HitPointBar
+          id="hit-points"
+          label={t('characters.wildShape.hitPointsOf', { name })}
+          icon={<Heart aria-hidden className="size-4 text-destructive" />}
+          current={state.hitPoints}
+          maximum={maximum}
+          temporary={state.temporaryHitPoints}
+          tone="resting"
+        />
+      </section>
+    );
+  }
+  return (
+    <section aria-label={t('characters.sheet.hitPoints')}>
+      <HitPointBar
+        id="hit-points"
+        label={t('characters.sheet.hitPoints')}
+        icon={<Heart aria-hidden className="size-4 text-destructive" />}
+        current={state.hitPoints}
+        maximum={maximum}
+        temporary={state.temporaryHitPoints}
+        tone="own"
+      />
+      <p className="mt-1.5 text-xs text-muted-foreground">
+        {t('characters.sheet.temporaryHitPoints', { value: state.temporaryHitPoints })}
+      </p>
+    </section>
+  );
+}
+
+const BAR_TONES = {
+  own: { bar: 'h-2 bg-destructive', value: 'text-2xl' },
+  form: { bar: 'h-2 bg-primary', value: 'text-2xl' },
+  resting: { bar: 'h-1 bg-destructive/60', value: 'text-sm' },
+} as const;
+
+function HitPointBar(props: {
+  readonly id: string;
+  readonly label: string;
+  readonly icon: ReactNode;
+  readonly current: number;
+  readonly maximum: number;
+  readonly temporary: number;
+  readonly tone: keyof typeof BAR_TONES;
+}) {
+  const { id } = props;
+  const tone = BAR_TONES[props.tone];
+  const total = Math.max(1, props.maximum + props.temporary);
+  return (
+    <div>
+      <div className="flex items-baseline justify-between">
+        <span id={id} className="inline-flex items-center gap-1.5 text-sm text-muted-foreground">
+          {props.icon}
+          {props.label}
+        </span>
+        <span className={cn('font-semibold text-heading', tone.value)}>
+          {props.current} <span className="text-sm text-muted-foreground">/ {props.maximum}</span>
+          {props.temporary > 0 && <span className="ml-1 text-base text-buff-foreground">+{props.temporary}</span>}
+        </span>
+      </div>
+      <div
+        role="progressbar"
+        aria-labelledby={id}
+        aria-valuemin={0}
+        aria-valuemax={props.maximum}
+        aria-valuenow={props.current}
+        className={cn('mt-2 flex overflow-hidden rounded-full bg-border', tone.bar.split(' ')[0])}
+      >
+        <div className={tone.bar} style={{ width: `${Math.round((props.current / total) * 100)}%` }} />
+        {props.temporary > 0 && (
+          <div
+            className={cn(tone.bar.split(' ')[0], 'bg-buff-foreground')}
+            style={{ width: `${Math.round((props.temporary / total) * 100)}%` }}
+          />
+        )}
+      </div>
     </div>
   );
 }

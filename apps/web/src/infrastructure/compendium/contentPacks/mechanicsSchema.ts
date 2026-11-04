@@ -43,6 +43,35 @@ export const choiceSchema = z
 
 const WEAPON_VALUES = ['weaponAttack', 'weaponDamage'] as const;
 
+const WILD_SHAPE_VALUES = ['maxChallenge', 'armorClass', 'temporaryHitPoints', 'forms', 'savingThrow'] as const;
+
+/**
+ * Was ein Merkmal an der Tiergestalt ändert, genau eins davon: `maxChallenge: { divisor: 3, minimum: 1 }`,
+ * `armorClass: { base: 13, ability: wisdom }`, `temporaryHitPoints: 3` (× Druidenstufe),
+ * `forms: [Luftelementar, …], cost: 2` oder `savingThrow: constitution, bonus: wisdom`.
+ */
+export const wildShapeSchema = z
+  .strictObject({
+    maxChallenge: z
+      .strictObject({ divisor: z.int().min(1).max(MAX_LEVEL), minimum: z.number().min(0).max(MAX_BONUS).default(0) })
+      .optional(),
+    armorClass: z.strictObject({ base: z.int().min(0).max(MAX_BONUS), ability: z.enum(ABILITIES) }).optional(),
+    temporaryHitPoints: z.int().min(1).max(MAX_COUNT).optional(),
+    forms: z.array(name).min(1).max(MAX_COUNT).optional(),
+    cost: z.int().min(1).max(MAX_COUNT).optional(),
+    savingThrow: z.enum(ABILITIES).optional(),
+    bonus: z.enum(ABILITIES).optional(),
+  })
+  .refine((effect) => WILD_SHAPE_VALUES.filter((key) => effect[key] !== undefined).length === 1, {
+    message: 'genau eins von maxChallenge, armorClass, temporaryHitPoints, forms oder savingThrow angeben',
+  })
+  .refine((effect) => effect.cost === undefined || effect.forms !== undefined, {
+    message: 'cost gilt nur zusammen mit forms',
+  })
+  .refine((effect) => (effect.savingThrow === undefined) === (effect.bonus === undefined), {
+    message: 'savingThrow braucht bonus (das Attribut, dessen Modifikator dazukommt)',
+  });
+
 /** Eine Wirkung: genau ein Wert, auf Wunsch mit Bedingung (`when`) und Wachstum (`per`) */
 export const effectSchema = z
   .strictObject({
@@ -58,11 +87,15 @@ export const effectSchema = z
       .strictObject({ base: z.int().min(0).max(MAX_BONUS), abilities: z.array(z.enum(ABILITIES)).max(3) })
       .optional(),
     resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
+    wildShape: wildShapeSchema.optional(),
     when: z.enum([...ARMOR_CONDITIONS, ...WEAPON_CONDITIONS]).optional(),
     per: z.enum(EFFECT_SCALINGS).optional(),
   })
   .refine((effect) => valueKeysOf(effect).length === 1, {
     message: 'genau einen Wert angeben (z. B. armorClass: 1)',
+  })
+  .refine((effect) => effect.wildShape === undefined || (effect.when === undefined && effect.per === undefined), {
+    message: 'wildShape gilt ohne when und per',
   })
   .refine((effect) => weaponConditionFits(effect), {
     message: 'weaponAttack/weaponDamage brauchen when: rangedWeapon, meleeWeapon oder oneHandedMeleeWeapon',

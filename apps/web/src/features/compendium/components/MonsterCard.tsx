@@ -10,7 +10,13 @@ import { MOVEMENT_ICONS } from './movementIcons';
 const NUMBER = new Intl.NumberFormat('de');
 
 /** Die Kampfkarte eines Wertekastens: was man am Spieltisch ständig braucht, kompakt untereinander */
-export function MonsterCard({ monster, heading }: { readonly monster: Monster; readonly heading: ReactNode }) {
+export function MonsterCard(props: {
+  readonly monster: Monster;
+  readonly heading: ReactNode;
+  /** Unter den Eigenschaften, etwa Merkmale und Aktionen als Namen */
+  readonly children?: ReactNode;
+}) {
+  const { monster, heading } = props;
   const t = useTranslations();
   return (
     <aside aria-label={t('monsters.card')} className="space-y-4 rounded-2xl border border-buff-border bg-card p-5">
@@ -59,6 +65,7 @@ export function MonsterCard({ monster, heading }: { readonly monster: Monster; r
       <Speeds monster={monster} />
       <Abilities monster={monster} />
       <Properties monster={monster} />
+      {props.children}
     </aside>
   );
 }

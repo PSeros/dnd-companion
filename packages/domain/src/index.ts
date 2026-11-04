@@ -84,3 +84,7 @@ export * from './sheet/sheetInput';
 export * from './spellcasting/castSpell';
 export * from './spellcasting/spellcastingProgression';
 export * from './spellcasting/spellSlots';
+export * from './wildShape/wildShape';
+export * from './wildShape/wildShapeBoosts';
+export * from './wildShape/wildShapeLimits';
+export * from './wildShape/wildShapeSheet';

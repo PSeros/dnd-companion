@@ -1,4 +1,5 @@
 import type { CharacterSpellsView, CharacterView } from '@dnd/application';
+import { PawPrint } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { EditableOnly } from '../sheet/SheetAccess';
 import { type PrepareClass, PrepareSpellsDialog, type SpellOption } from './PrepareSpellsDialog';
@@ -31,13 +32,20 @@ export function SpellsTab(props: { readonly view: CharacterView; readonly input:
       <aside aria-label={t('characters.spells.sidebar')} className="w-full space-y-3 sm:max-w-xs sm:flex-[1_1_16rem]">
         <SpellsSidebar view={view} sheet={sheet} />
       </aside>
-      <div className="min-w-0 flex-[999_1_28rem]">
+      <div className="min-w-0 flex-[999_1_28rem] space-y-3">
+        {view.wildShape?.castingBlocked === true && (
+          <p className="flex items-center gap-2 rounded-xl border border-buff-border bg-secondary/40 px-4 py-2.5 text-sm text-secondary-foreground">
+            <PawPrint aria-hidden className="size-4 shrink-0" />
+            {t('characters.wildShape.castingBlocked')}
+          </p>
+        )}
         <SpellList
           characterId={view.character.id}
           groups={spellGroups(view.spells, sheet, t)}
           details={details}
           concentratingOn={view.character.state.concentratingOn}
           showClass={view.spells.classes.length > 1}
+          castingBlocked={view.wildShape?.castingBlocked === true}
           actions={
             input !== null && (
               <EditableOnly>

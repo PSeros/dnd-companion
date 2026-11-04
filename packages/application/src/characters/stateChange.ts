@@ -8,6 +8,7 @@ import {
   type ResourcePool,
   type Spell,
   spendResource,
+  WildShapeError,
 } from '@dnd/domain';
 
 /** Was am Tisch passiert – als Delta-Kommandos, damit gleichzeitige Änderungen nicht kollidieren */
@@ -23,6 +24,8 @@ export interface StateChangeContext {
   readonly pools: readonly ResourcePool[];
   readonly spells: readonly CharacterSpell[];
   readonly spellById: (id: string) => Spell | null;
+  /** In Tiergestalt wird nicht gezaubert (bis „In Tiergestalt zaubern“). */
+  readonly castingBlocked: boolean;
 }
 
 export function applyStateChange(
@@ -42,6 +45,9 @@ export function applyStateChange(
         resourcesUsed: regainResource(findPool(context.pools, change.poolId), state.resourcesUsed, change.amount),
       };
     case 'castSpell':
+      if (context.castingBlocked) {
+        throw new WildShapeError('noSpellcasting');
+      }
       return castSpell(state, {
         spell: castableSpell(change.spellId, context),
         slot: change.poolId === null ? null : findPool(context.pools, change.poolId),

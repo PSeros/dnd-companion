@@ -1,15 +1,17 @@
 'use client';
 
-import type { SpellChange, StateChange } from '@dnd/application';
+import type { SpellChange, StateChange, WildShapeChange } from '@dnd/application';
 import { type ReactNode, useState, useTransition } from 'react';
 import { cn } from '@/lib/utils';
 import type { FormState } from '../../shared/formState';
 import { useSheetEditable } from '../sheet/SheetAccess';
-import { changeSpellsAction, changeStateAction } from './actions';
+import { changeSpellsAction, changeStateAction, changeWildShapeAction } from './actions';
 
-/** Eine Änderung am Spielstand (Zauber wirken, Konzentration beenden) oder an den Zaubern (vorbereiten) */
+/** Eine Änderung am Spielstand (Zauber wirken, Konzentration beenden), an den Zaubern oder an der Tiergestalt */
 export type SheetRequest =
-  { readonly kind: 'state'; readonly change: StateChange } | { readonly kind: 'spells'; readonly change: SpellChange };
+  | { readonly kind: 'state'; readonly change: StateChange }
+  | { readonly kind: 'spells'; readonly change: SpellChange }
+  | { readonly kind: 'wildShape'; readonly change: WildShapeChange };
 
 /** Ein Knopf, der eine Änderung schickt; ein Fehler erscheint gleich daneben. Nur lesend verschwindet er. */
 export function ChangeButton(props: {
@@ -59,7 +61,12 @@ export function ChangeButton(props: {
 }
 
 function send(characterId: string, request: SheetRequest): Promise<FormState> {
-  return request.kind === 'state'
-    ? changeStateAction(characterId, request.change)
-    : changeSpellsAction(characterId, request.change);
+  switch (request.kind) {
+    case 'state':
+      return changeStateAction(characterId, request.change);
+    case 'spells':
+      return changeSpellsAction(characterId, request.change);
+    case 'wildShape':
+      return changeWildShapeAction(characterId, request.change);
+  }
 }

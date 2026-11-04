@@ -6,6 +6,7 @@ import {
   type CharacterState,
   type Coins,
   computeSheet,
+  computeWildShapeSheet,
   type CreatureSize,
   type DerivedSheet,
   type Edition,
@@ -20,6 +21,7 @@ import {
   type InventoryEntry,
   isTrainedWith,
   type Item,
+  type Monster,
   multiclassWeaponTraining,
   type ResolvedBuild,
   resolveBuild,
@@ -28,6 +30,7 @@ import {
   sheetInputOf,
   type WeaponAttack,
   weaponAttackOf,
+  wildShapeBoostsOf,
   withEquipment,
 } from '@dnd/domain';
 
@@ -65,14 +68,19 @@ interface EquippedCharacter {
 /** Ohne bekannte Klasse (freier Modus) wird Übung mit allen Waffen angenommen. */
 const ALL_WEAPONS = 'Einfache Waffen, Kriegswaffen';
 
+export interface EquippedSheetContext {
+  readonly catalog: BuildCatalog;
+  readonly items: readonly Item[];
+  readonly encumbrance: EncumbranceRule;
+  /** Die angenommene Tiergestalt; null in eigener Gestalt */
+  readonly form: Monster | null;
+}
+
 /**
  * Der Bogen mit Ausrüstung: Rüstung und Magie am Körper fließen ein, danach – mit der Stärke des fertigen Bogens –
- * die Belastung, falls das Abenteuer die Variante nutzt.
+ * die Belastung, falls das Abenteuer die Variante nutzt. In Tiergestalt gelten stattdessen die Werte des Tiers.
  */
-export function equippedSheet(
-  character: EquippedCharacter,
-  context: { readonly catalog: BuildCatalog; readonly items: readonly Item[]; readonly encumbrance: EncumbranceRule },
-): EquippedSheet {
+export function equippedSheet(character: EquippedCharacter, context: EquippedSheetContext): EquippedSheet {
   const byId = new Map(context.items.map((item) => [item.id, item]));
   const resolve = entryResolver((id) => byId.get(id) ?? null, character.edition);
   const resolved = resolveBuild(character.build, context.catalog);
@@ -87,6 +95,7 @@ export function equippedSheet(
     resolved,
     weight,
     rule: context.encumbrance,
+    form: context.form,
   });
   const training = weaponTrainingOf(resolved, context.catalog);
   return {
@@ -108,9 +117,17 @@ function sheetWithEquipment(
     readonly resolved: ResolvedBuild;
     readonly weight: number;
     readonly rule: EncumbranceRule;
+    readonly form: Monster | null;
   },
 ): { readonly sheet: DerivedSheet; readonly encumbrance: Encumbrance | null } {
   const equipped = withEquipment(context.input, equipmentOf(character.inventory, context.resolve));
+  // Ausrüstung verschmilzt mit der Gestalt oder fällt zu Boden; Belastung spielt dann keine Rolle.
+  if (context.form !== null) {
+    return {
+      sheet: shapedSheet(character, { equipped, form: context.form, resolved: context.resolved }),
+      encumbrance: null,
+    };
+  }
   const unencumbered = computeSheet(equipped, character.state, rulesetFor(character.edition));
   const encumbrance = encumbranceOf({
     rule: context.rule,
@@ -119,6 +136,18 @@ function sheetWithEquipment(
     size: sizeOf(context.resolved),
   });
   return { sheet: withEncumbrance(equipped, { character, unencumbered, encumbrance }), encumbrance };
+}
+
+function shapedSheet(
+  character: EquippedCharacter,
+  context: { readonly equipped: SheetInput; readonly form: Monster; readonly resolved: ResolvedBuild },
+): DerivedSheet {
+  return computeWildShapeSheet(context.equipped, {
+    state: character.state,
+    ruleset: rulesetFor(character.edition),
+    form: context.form,
+    boosts: wildShapeBoostsOf(context.resolved.features.map(({ feature }) => feature)),
+  });
 }
 
 function withEncumbrance(

@@ -1,4 +1,5 @@
 import type { Route } from 'next';
+import { Lock } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
@@ -9,6 +10,8 @@ export function SheetTabs(props: {
   readonly characterId: string;
   readonly tabs: readonly SheetTab[];
   readonly current: SheetTab;
+  /** Gesperrt, etwa Zauber in Tiergestalt – der Reiter bleibt erreichbar. */
+  readonly locked: readonly SheetTab[];
 }) {
   const { characterId, current } = props;
   const t = useTranslations('characters.sheet.tabs');
@@ -25,12 +28,13 @@ export function SheetTabs(props: {
           aria-current={tab === current ? 'page' : undefined}
           scroll={false}
           className={cn(
-            'border-b-2 px-4 py-3 text-sm whitespace-nowrap transition-colors',
+            'inline-flex items-center gap-1.5 border-b-2 px-4 py-3 text-sm whitespace-nowrap transition-colors',
             tab === current
               ? 'border-primary text-buff-foreground'
               : 'border-transparent text-muted-foreground hover:text-foreground',
           )}
         >
+          {props.locked.includes(tab) && <Lock role="img" aria-label={t('locked')} className="size-3.5" />}
           {t(tab)}
         </Link>
       ))}

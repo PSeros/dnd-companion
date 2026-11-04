@@ -71,6 +71,13 @@
       "when": 1793804767875,
       "tag": "0009_homebrew_items",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793811009703,
+      "tag": "0010_character_wild_shape",
+      "breakpoints": true
     }
   ]
 }

@@ -1,4 +1,11 @@
-import { type CharacterId, type UserId, withState } from '@dnd/domain';
+import {
+  type CharacterId,
+  castingBlockedByWildShape,
+  druidLevelOf,
+  resolveBuild,
+  type UserId,
+  withState,
+} from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import { buildCatalogFor } from './buildOptions';
@@ -19,11 +26,14 @@ export class ChangeCharacterState {
     const context = await spellcastingContext(this.deps, input.actorId);
     await this.deps.unitOfWork.run(async ({ characters }) => {
       const character = await loadOwnCharacter(characters, input);
-      const sheet = characterSheet(character, await buildCatalogFor(this.deps.catalog, character.edition));
+      const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
+      const sheet = characterSheet(character, catalog);
+      const druidLevel = druidLevelOf(resolveBuild(character.build, catalog));
       const state = applyStateChange(character.state, input.change, {
         pools: sheet?.resources.map(({ pool }) => pool) ?? [],
         spells: character.spells,
         spellById: context.spellOf(character.edition),
+        castingBlocked: castingBlockedByWildShape(character.state, druidLevel),
       });
       await characters.save(withState(character, state, this.deps.clock.now()));
     });

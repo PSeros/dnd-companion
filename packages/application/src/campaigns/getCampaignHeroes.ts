@@ -8,6 +8,7 @@ import {
   type UserId,
 } from '@dnd/domain';
 import { buildCatalogFor } from '../characters/buildOptions';
+import { activeFormOf } from '../characters/wildShapeView';
 import { equippedSheet } from '../characters/equippedSheet';
 import { referencedItems } from '../characters/referencedItems';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
@@ -79,13 +80,19 @@ export class GetCampaignHeroes {
   }
 
   private async statsFor(campaign: Campaign, given: readonly Item[]): Promise<StatsOf> {
-    const [catalog, catalogItems] = await Promise.all([
+    const [catalog, catalogItems, monsters] = await Promise.all([
       buildCatalogFor(this.deps.catalog, campaign.edition),
       this.deps.catalog.items(),
+      this.deps.catalog.monsters(),
     ]);
     const items = [...catalogItems, ...given];
     return (character) => {
-      const { sheet } = equippedSheet(character, { catalog, items, encumbrance: campaign.rules.encumbrance });
+      const { sheet } = equippedSheet(character, {
+        catalog,
+        items,
+        encumbrance: campaign.rules.encumbrance,
+        form: activeFormOf(character, monsters),
+      });
       return sheet === null
         ? null
         : {

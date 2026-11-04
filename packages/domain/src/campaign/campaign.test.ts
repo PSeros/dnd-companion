@@ -163,18 +163,25 @@ describe('changeCampaignRules', () => {
   );
 
   it('Given die SL, When sie die Traglast abschaltet, Then gilt das für das Abenteuer', () => {
-    const result = changeCampaignRules(campaign, { actorId: gm, rules: { encumbrance: 'off' } });
+    const result = changeCampaignRules(campaign, {
+      actorId: gm,
+      rules: { encumbrance: 'off', wildShapeCreatures: 'beasts' },
+    });
 
-    expect(result.rules).toEqual({ encumbrance: 'off' });
+    expect(result.rules).toEqual({ encumbrance: 'off', wildShapeCreatures: 'beasts' });
   });
 
   it('Given ein Spieler, When er die Regeln ändern will, Then darf er das nicht', () => {
-    const change = () => changeCampaignRules(campaign, { actorId: player, rules: { encumbrance: 'variant' } });
+    const change = () =>
+      changeCampaignRules(campaign, {
+        actorId: player,
+        rules: { encumbrance: 'variant', wildShapeCreatures: 'anyCreature' },
+      });
 
     expect(change).toThrow(CampaignPermissionError);
   });
 
-  it('Given ein neues Abenteuer, When es angelegt wird, Then gilt die einfache Traglast', () => {
-    expect(campaign.rules).toEqual({ encumbrance: 'standard' });
+  it('Given ein neues Abenteuer, When es angelegt wird, Then gilt die einfache Traglast und Tiergestalt nur in Tiere', () => {
+    expect(campaign.rules).toEqual({ encumbrance: 'standard', wildShapeCreatures: 'beasts' });
   });
 });

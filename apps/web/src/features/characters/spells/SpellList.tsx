@@ -28,6 +28,8 @@ interface SpellListProps {
   readonly showClass: boolean;
   /** Rechts in der Werkzeugleiste, etwa „Zauber vorbereiten“ */
   readonly actions: ReactNode;
+  /** In Tiergestalt wird nicht gezaubert. */
+  readonly castingBlocked: boolean;
 }
 
 /** Zauber nach Grad, mit den Plätzen in der Überschrift; Suche und Filter wirken sofort im Browser. */
@@ -122,7 +124,7 @@ function SpellRow(props: SpellListProps & { readonly row: SpellRowModel }) {
   const [casting, setCasting] = useState(false);
   const detailId = useId();
   const { row } = props;
-  const castable = editable && (row.castOptions.length > 0 || row.castsWithoutSlot);
+  const castable = editable && !props.castingBlocked && (row.castOptions.length > 0 || row.castsWithoutSlot);
   return (
     <li>
       <div className="flex items-center gap-2 py-1 pr-3 pl-1">

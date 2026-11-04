@@ -12,6 +12,7 @@ import {
   featureGroupFromParams,
   inventoryEntryFromParams,
   sheetTabFromParams,
+  wildShapeFormFromParams,
 } from '@/features/characters/sheet/sheetPresenter';
 import { serverContainer } from '@/server/compositionRoot';
 
@@ -51,6 +52,7 @@ export default async function CharacterPage({ params, searchParams }: Props) {
         inventory={inventory}
         profile={profile}
         spells={spells}
+        wildShapeForm={wildShapeFormFromParams(query)}
       />
     </div>
   );

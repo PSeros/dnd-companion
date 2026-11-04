@@ -9,6 +9,7 @@ import type { FormState } from '../../shared/formState';
 import { parseCharacterId } from '../characterIdParam';
 import { parseSpellChange } from './spellChangeSchema';
 import { parseStateChange } from './stateChangeSchema';
+import { parseWildShapeChange } from '../wildShape/wildShapeChangeSchema';
 
 /** Plätze und Ressourcen abhaken, Zauber wirken, Konzentration beenden; der Bogen lädt danach neu. */
 export async function changeStateAction(characterId: string, input: unknown): Promise<FormState> {
@@ -34,6 +35,20 @@ export async function changeSpellsAction(characterId: string, input: unknown): P
   }
   const outcome = await attemptAction(() =>
     serverContainer().useCases.changeSpells.execute({ actorId: user.id, characterId: id, change }),
+  );
+  return afterChange(id, outcome);
+}
+
+/** Gestalten merken, verwandeln und zurückverwandeln */
+export async function changeWildShapeAction(characterId: string, input: unknown): Promise<FormState> {
+  const user = await requireUser();
+  const id = parseCharacterId(characterId);
+  const change = parseWildShapeChange(input);
+  if (id === null || change === null) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.changeWildShape.execute({ actorId: user.id, characterId: id, change }),
   );
   return afterChange(id, outcome);
 }

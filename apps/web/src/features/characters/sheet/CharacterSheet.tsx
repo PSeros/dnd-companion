@@ -12,9 +12,10 @@ import { SheetAccessProvider } from './SheetAccess';
 import { SheetCard } from './SheetCard';
 import { SHEET_TABS, type SheetTab } from './sheetPresenter';
 import { SheetTabs } from './SheetTabs';
+import { WildShapeTab } from '../wildShape/WildShapeTab';
 
 /** Der Bogen: links die Charakterkarte, rechts der gewählte Reiter; die Spielleitung sieht ihn nur lesend. */
-export function CharacterSheet(props: {
+interface CharacterSheetProps {
   readonly view: CharacterView;
   readonly tab: SheetTab;
   readonly group: CharacterFeatureGroup | null;
@@ -24,10 +25,14 @@ export function CharacterSheet(props: {
   readonly spells: SpellsTabInput | null;
   /** Nur im Profil-Reiter des Besitzers geladen: die Abenteuer, in die der Charakter kann */
   readonly profile: ProfileTabInput | null;
-}) {
+  /** Die gewählte Gestalt im Reiter Tiergestalt */
+  readonly wildShapeForm: string | null;
+}
+
+export function CharacterSheet(props: CharacterSheetProps) {
   const t = useTranslations('characters.sheet');
   const { view } = props;
-  const tabs = (Object.keys(SHEET_TABS) as SheetTab[]).filter((key) => key !== 'spells' || hasSpellsTab(view.spells));
+  const tabs = (Object.keys(SHEET_TABS) as SheetTab[]).filter((key) => tabAvailable(view, key));
   const tab = tabs.includes(props.tab) ? props.tab : 'overview';
   return (
     <SheetAccessProvider editable={view.access === 'owner'}>
@@ -42,15 +47,47 @@ export function CharacterSheet(props: {
           <SheetCard view={view} />
         </div>
         <section aria-label={view.character.name} className="min-w-0 flex-[999_1_36rem] space-y-5">
-          <SheetTabs characterId={view.character.id} tabs={tabs} current={tab} />
-          {tab === 'overview' && <OverviewTab view={view} />}
-          {tab === 'features' && <FeaturesTab view={view} group={props.group} />}
-          {tab === 'spells' && <SpellsTab view={view} input={props.spells} />}
-          {tab === 'inventory' && props.inventory !== null && <InventoryTab view={view} input={props.inventory} />}
-          {tab === 'profile' && <ProfileTab view={view} input={props.profile} />}
-          {tab === 'notes' && <NotesTab characterId={view.character.id} notes={view.character.notes} />}
+          <SheetTabs
+            characterId={view.character.id}
+            tabs={tabs}
+            current={tab}
+            locked={view.wildShape?.castingBlocked === true ? ['spells'] : []}
+          />
+          <TabContent {...props} tab={tab} />
         </section>
       </div>
     </SheetAccessProvider>
   );
+}
+
+function TabContent(props: CharacterSheetProps) {
+  const { view } = props;
+  switch (props.tab) {
+    case 'overview':
+      return <OverviewTab view={view} />;
+    case 'features':
+      return <FeaturesTab view={view} group={props.group} />;
+    case 'spells':
+      return <SpellsTab view={view} input={props.spells} />;
+    case 'wildShape':
+      return <WildShapeTab view={view} selectedFormId={props.wildShapeForm} />;
+    case 'inventory':
+      return props.inventory === null ? null : <InventoryTab view={view} input={props.inventory} />;
+    case 'profile':
+      return <ProfileTab view={view} input={props.profile} />;
+    case 'notes':
+      return <NotesTab characterId={view.character.id} notes={view.character.notes} />;
+  }
+}
+
+/** Zauber nur für Zauberwirker, Tiergestalt nur für Druiden ab der Stufe, die sie kennt */
+function tabAvailable(view: CharacterView, tab: SheetTab): boolean {
+  switch (tab) {
+    case 'spells':
+      return hasSpellsTab(view.spells);
+    case 'wildShape':
+      return view.wildShape !== null;
+    default:
+      return true;
+  }
 }

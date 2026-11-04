@@ -4,6 +4,7 @@ import {
   ChangeCharacterState,
   ChangeInventory,
   ChangeSpells,
+  ChangeWildShape,
   CreateCharacter,
   DeleteCharacter,
   GetCampaignHeroes,
@@ -193,6 +194,7 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly changeInventory;
   readonly changeSpells;
   readonly changeState;
+  readonly changeWildShape;
   readonly assignToCampaign;
   readonly unassign;
   readonly getProfile;
@@ -225,6 +227,7 @@ export class CharacterTestbed extends CompendiumTestbed {
     this.changeInventory = new ChangeInventory(deps);
     this.changeSpells = new ChangeSpells(deps);
     this.changeState = new ChangeCharacterState(deps);
+    this.changeWildShape = new ChangeWildShape(deps);
     this.assignToCampaign = new AssignCharacterToCampaign(deps);
     this.unassign = new UnassignCharacter(deps);
     this.getProfile = new GetCharacterProfile(deps);

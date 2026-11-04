@@ -40,3 +40,19 @@ export async function addSpellMissingFromCompendium(
   };
   await updateCharactersOf(user, { set: 'spells = spells || $2::jsonb', values: [JSON.stringify([entry])] });
 }
+
+/** Stufe der ersten Klasse direkt setzen – den Stufenaufstieg prüfen eigene Akzeptanztests. */
+export async function setFirstClassLevel(user: TestUser, level: number): Promise<void> {
+  await updateCharactersOf(user, {
+    set: `build = jsonb_set(build, '{classes,0,level}', to_jsonb($2::int))`,
+    values: [String(level)],
+  });
+}
+
+/** Unterklasse der ersten Klasse direkt setzen, passend zu `setFirstClassLevel` */
+export async function setFirstClassSubclass(user: TestUser, subclass: string): Promise<void> {
+  await updateCharactersOf(user, {
+    set: `build = jsonb_set(build, '{classes,0,subclass}', to_jsonb($2::text))`,
+    values: [subclass],
+  });
+}

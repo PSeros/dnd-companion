@@ -39,6 +39,7 @@ import {
   NotEnoughResourceError,
   ResourcePoolNotFoundError,
   TooManyAdjustmentsError,
+  WildShapeError,
 } from '@dnd/domain';
 
 type ErrorClass = abstract new (...args: never[]) => Error;
@@ -89,6 +90,9 @@ export function userFacingMessageKey(error: unknown): string | null {
   }
   if (error instanceof AttunementError) {
     return `errors.attunement.${error.reason}`;
+  }
+  if (error instanceof WildShapeError) {
+    return `errors.wildShape.${error.reason}`;
   }
   const match = MESSAGE_KEYS.find(([errorClass]) => error instanceof errorClass);
   return match?.[1] ?? null;

@@ -83,7 +83,11 @@ describe('Sichtbarkeit des Bogens', () => {
 
   it('Given die SL wählt die Variante Belastung, When Lyra ihren Bogen öffnet, Then gilt sie auch dort', async () => {
     const { bed, mira, lyra, campaignId, characterId } = await aTable();
-    await bed.updateCampaignRules.execute({ actorId: mira, campaignId, rules: { encumbrance: 'variant' } });
+    await bed.updateCampaignRules.execute({
+      actorId: mira,
+      campaignId,
+      rules: { encumbrance: 'variant', wildShapeCreatures: 'beasts' },
+    });
 
     const view = await bed.getCharacter.execute({ actorId: lyra, characterId });
 
