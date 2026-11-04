@@ -11,12 +11,14 @@ import {
   finishShortRest,
   grantCharacterTemporaryHitPoints,
   healCharacter,
+  healWildShapeWithSlot,
   type HitDie,
   InvalidHitPointChangeError,
   regainResource,
   type ResourcePool,
   type RestContext,
   rollDeathSaveFor,
+  type SlotHealing,
   type Spell,
   spendResource,
   spendRolledHitDie,
@@ -38,7 +40,9 @@ export type StateChange =
   | { readonly kind: 'adjustDeathSaves'; readonly mark: DeathSaveMark; readonly delta: 1 | -1 }
   /** Die ausgegebenen Trefferwürfel mit ihren Würfen */
   | { readonly kind: 'shortRest'; readonly hitDice: readonly RolledHitDie[] }
-  | { readonly kind: 'longRest' };
+  | { readonly kind: 'longRest' }
+  /** Kampf-Tiergestalt: die Summe der gewürfelten W8 für einen Platz */
+  | { readonly kind: 'slotHealing'; readonly poolId: string; readonly rolled: number };
 
 export interface RolledHitDie {
   readonly die: HitDie;
@@ -55,6 +59,8 @@ export interface StateChangeContext {
   /** null, solange der Bogen nicht berechnet werden kann (keine Klasse) */
   readonly rest: RestContext | null;
   readonly constitutionModifier: number;
+  /** Aus Merkmalen wie Kampf-Tiergestalt; null ohne */
+  readonly slotHealing: SlotHealing | null;
 }
 
 export function applyStateChange(
@@ -110,7 +116,25 @@ function applyHitPointChange(state: CharacterState, change: HitPointChange, cont
       return finishShortRest(spendHitDice(state, change.hitDice, context), rest).state;
     case 'longRest':
       return finishLongRest(state, rest).state;
+    case 'slotHealing':
+      return healWithSlot(state, change, context);
   }
+}
+
+function healWithSlot(
+  state: CharacterState,
+  change: { readonly poolId: string; readonly rolled: number },
+  context: StateChangeContext,
+): CharacterState {
+  if (context.slotHealing === null) {
+    throw new WildShapeError('unavailable');
+  }
+  return healWildShapeWithSlot(state, {
+    healing: context.slotHealing,
+    slot: findPool(context.pools, change.poolId),
+    rolled: change.rolled,
+    hitPointMaximum: restContextOf(context).hitPointMaximum,
+  });
 }
 
 /** Erst die Trefferwürfel, dann lädt die Rast auf */

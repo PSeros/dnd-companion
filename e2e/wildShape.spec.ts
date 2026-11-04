@@ -147,4 +147,25 @@ test.describe('Tiergestalt', () => {
 
     await expect(page.getByRole('dialog').getByText(/Treffer/)).toBeVisible();
   });
+
+  test('Given ein verwundeter Wolf mit Kampfprobe, When ein Platz des 1. Grades mit einer eingetippten 6 eingesetzt wird, Then heilt der Wolf', async ({
+    page,
+  }, testInfo) => {
+    const user = aUser(testInfo, 'Liora');
+    await registerViaPage(page, user);
+    await aDruidOfLevel2(page, user, 'Zirkel der Probe');
+    await addFavorite(page, 'Wolf');
+    await page.getByRole('button', { name: 'Verwandeln' }).click();
+    const wolf = card(page).getByRole('progressbar', { name: 'TP Wolf' });
+    await card(page).getByLabel('Betrag').fill('8');
+    await card(page).getByRole('button', { name: 'Schaden', exact: true }).click();
+    await expect(wolf).toHaveAttribute('aria-valuenow', '3');
+    const healing = card(page).getByRole('form', { name: 'Kampfprobe' });
+
+    await healing.getByLabel('Wurf (1W8)').fill('6');
+    await healing.getByRole('button', { name: 'Heilen' }).click();
+
+    await expect(wolf).toHaveAttribute('aria-valuenow', '9');
+    await expect(healing.getByRole('combobox', { name: 'Zauberplatz' })).toContainText('1. Grad (2)');
+  });
 });

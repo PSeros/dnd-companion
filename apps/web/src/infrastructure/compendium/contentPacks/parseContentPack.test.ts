@@ -194,6 +194,7 @@ describe('parseContentPack', () => {
           '  - wildShape: { temporaryHitPoints: 3 }',
           '  - wildShape: { forms: [Luftelementar, Erdelementar], cost: 2 }',
           '  - wildShape: { savingThrow: constitution, bonus: wisdom }',
+          '  - wildShape: { slotHealing: 8 }',
           '---',
           'Gestalten.',
         ),
@@ -207,6 +208,7 @@ describe('parseContentPack', () => {
       { target: 'wildShape', effect: { kind: 'temporaryHitPoints', perLevel: 3 } },
       { target: 'wildShape', effect: { kind: 'extraForms', names: ['Luftelementar', 'Erdelementar'], cost: 2 } },
       { target: 'wildShape', effect: { kind: 'savingThrowBonus', ability: 'constitution', bonusFrom: 'wisdom' } },
+      { target: 'wildShape', effect: { kind: 'slotHealing', die: 8 } },
     ]);
   });
 

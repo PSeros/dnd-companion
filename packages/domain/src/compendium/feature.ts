@@ -104,7 +104,9 @@ export type WildShapeEffect =
   /** Weitere Gestalten ohne Rücksicht auf Typ und HG (Elementare), die `cost` Anwendungen kosten */
   | { readonly kind: 'extraForms'; readonly names: readonly string[]; readonly cost: number }
   /** In Tiergestalt kommt auf Rettungswürfe mit `ability` der Modifikator von `bonusFrom` dazu. */
-  | { readonly kind: 'savingThrowBonus'; readonly ability: Ability; readonly bonusFrom: Ability };
+  | { readonly kind: 'savingThrowBonus'; readonly ability: Ability; readonly bonusFrom: Ability }
+  /** Verwandelt einen Zauberplatz verbrauchen, um 1W`die` TP je Grad zurückzuerhalten (Kampf-Tiergestalt) */
+  | { readonly kind: 'slotHealing'; readonly die: number };
 
 /** Anwendungen: feste Zahl, so viele wie der Übungsbonus oder ein Attributsmodifikator plus Bonus */
 export type FeatureUsesCount =

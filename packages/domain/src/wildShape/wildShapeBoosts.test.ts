@@ -182,3 +182,11 @@ describe('Zirkelgestalten nach 2024', () => {
     expect(shaped.savingThrows.constitution.modifier).toBe(2);
   });
 });
+
+describe('wildShapeBoostsOf mit Kampf-Tiergestalt', () => {
+  it('Given Kampf-Tiergestalt, When die Wirkungen gesammelt werden, Then heilt ein Platz 1W8 je Grad', () => {
+    const combat = aMoonFeature('Kampf-Tiergestalt', { kind: 'slotHealing', die: 8 });
+
+    expect(wildShapeBoostsOf([circleForms, combat]).slotHealing).toEqual({ name: 'Kampf-Tiergestalt', die: 8 });
+  });
+});

@@ -43,13 +43,23 @@ export const choiceSchema = z
 
 const WEAPON_VALUES = ['weaponAttack', 'weaponDamage'] as const;
 
-const WILD_SHAPE_VALUES = ['maxChallenge', 'armorClass', 'temporaryHitPoints', 'forms', 'savingThrow'] as const;
+const WILD_SHAPE_VALUES = [
+  'maxChallenge',
+  'armorClass',
+  'temporaryHitPoints',
+  'forms',
+  'savingThrow',
+  'slotHealing',
+] as const;
 
 /**
  * Was ein Merkmal an der Tiergestalt ändert, genau eins davon: `maxChallenge: { divisor: 3, minimum: 1 }`,
  * `armorClass: { base: 13, ability: wisdom }`, `temporaryHitPoints: 3` (× Druidenstufe),
- * `forms: [Luftelementar, …], cost: 2` oder `savingThrow: constitution, bonus: wisdom`.
+ * `forms: [Luftelementar, …], cost: 2`, `savingThrow: constitution, bonus: wisdom` oder `slotHealing: 8` (1W8 je Grad).
  */
+/** Würfelgrößen für `slotHealing` (Kampf-Tiergestalt: 8) */
+const HEALING_DICE = [4, 6, 8, 10, 12] as const;
+
 export const wildShapeSchema = z
   .strictObject({
     maxChallenge: z
@@ -61,9 +71,10 @@ export const wildShapeSchema = z
     cost: z.int().min(1).max(MAX_COUNT).optional(),
     savingThrow: z.enum(ABILITIES).optional(),
     bonus: z.enum(ABILITIES).optional(),
+    slotHealing: z.union(HEALING_DICE.map((die) => z.literal(die))).optional(),
   })
   .refine((effect) => WILD_SHAPE_VALUES.filter((key) => effect[key] !== undefined).length === 1, {
-    message: 'genau eins von maxChallenge, armorClass, temporaryHitPoints, forms oder savingThrow angeben',
+    message: 'genau eins von maxChallenge, armorClass, temporaryHitPoints, forms, savingThrow oder slotHealing angeben',
   })
   .refine((effect) => effect.cost === undefined || effect.forms !== undefined, {
     message: 'cost gilt nur zusammen mit forms',

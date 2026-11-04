@@ -32,6 +32,7 @@ import {
   InvalidInventoryEntryError,
   InvalidInviteError,
   InvalidPortraitError,
+  InvalidSlotHealingRollError,
   InvalidSpellSlotError,
   InventoryEntryNotFoundError,
   InviteNotUsableError,
@@ -87,6 +88,7 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [InvalidHitPointChangeError, 'errors.invalidInput'],
   [DeathSaveNotPossibleError, 'errors.deathSaveNotPossible'],
   [RestNotPossibleError, 'errors.restNotPossible'],
+  [InvalidSlotHealingRollError, 'errors.slotHealingRoll'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */

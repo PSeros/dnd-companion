@@ -88,5 +88,6 @@ export * from './spellcasting/spellcastingProgression';
 export * from './spellcasting/spellSlots';
 export * from './wildShape/wildShape';
 export * from './wildShape/wildShapeBoosts';
+export * from './wildShape/wildShapeHealing';
 export * from './wildShape/wildShapeLimits';
 export * from './wildShape/wildShapeSheet';

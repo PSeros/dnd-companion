@@ -7,7 +7,11 @@ export type DieSides = (typeof DIE_SIDES)[number];
 export class DiceRoller {
   constructor(private readonly deps: { readonly random: RandomSource }) {}
 
-  execute(input: { readonly sides: DieSides }): number {
-    return this.deps.random.integerBetween(1, input.sides);
+  /** Die Summe von `count` gleichen Würfeln, etwa 3W8 */
+  execute(input: { readonly sides: DieSides; readonly count: number }): number {
+    return Array.from({ length: input.count }, () => this.deps.random.integerBetween(1, input.sides)).reduce(
+      (sum, rolled) => sum + rolled,
+      0,
+    );
   }
 }

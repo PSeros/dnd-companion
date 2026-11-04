@@ -5,11 +5,15 @@ import { z } from 'zod';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 
-const sidesSchema = z.union(DIE_SIDES.map((sides) => z.literal(sides)));
+const MAX_DICE = 9;
+const rollSchema = z.strictObject({
+  sides: z.union(DIE_SIDES.map((sides) => z.literal(sides))),
+  count: z.int().min(1).max(MAX_DICE),
+});
 
-/** Füllt ein Würfelfeld; null bei einem unbekannten Würfel. */
-export async function rollDieAction(sides: number): Promise<number | null> {
+/** Füllt ein Würfelfeld mit der Summe, etwa 2W8; null bei unpassenden Würfeln. */
+export async function rollDieAction(sides: number, count = 1): Promise<number | null> {
   await requireUser();
-  const parsed = sidesSchema.safeParse(sides);
-  return parsed.success ? serverContainer().useCases.diceRoller.execute({ sides: parsed.data }) : null;
+  const parsed = rollSchema.safeParse({ sides, count });
+  return parsed.success ? serverContainer().useCases.diceRoller.execute(parsed.data) : null;
 }

@@ -7,6 +7,8 @@ const MAX_AMOUNT = 1000;
 const D20 = 20;
 const MAX_HIT_DICE = 40;
 const MAX_ROLL = 12;
+/** 9. Grad × W12 */
+const MAX_SLOT_HEALING = 108;
 
 const poolId = z.string().min(1).max(MAX_ID_LENGTH);
 const amount = z.int().min(1).max(MAX_AMOUNT);
@@ -39,6 +41,7 @@ const changeSchema = z.discriminatedUnion('kind', [
       .max(MAX_HIT_DICE),
   }),
   z.strictObject({ kind: z.literal('longRest') }),
+  z.strictObject({ kind: z.literal('slotHealing'), poolId, rolled: z.int().min(1).max(MAX_SLOT_HEALING) }),
 ]);
 
 export function parseStateChange(input: unknown): StateChange | null {

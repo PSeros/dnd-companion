@@ -34,6 +34,7 @@ import { DeathSavesPanel } from '../hitPoints/DeathSavesPanel';
 import { HitPointControls } from '../hitPoints/HitPointControls';
 import { RestDialog } from '../hitPoints/RestDialog';
 import { restPreview } from '../hitPoints/restPreview';
+import { type HealingSlot, SlotHealingControls } from '../hitPoints/SlotHealingControls';
 import { Button } from '@/components/ui/button';
 import { ChangeButton } from '../spells/ChangeButton';
 import { signed } from '../wizard/wizardLabels';
@@ -356,7 +357,28 @@ function HitPointsSection({ view, sheet }: { readonly view: CharacterView; reado
         edition={character.edition}
         concentratingOn={state.concentratingOn}
       />
+      <WildShapeHealing view={view} sheet={sheet} />
     </section>
+  );
+}
+
+/** Kampf-Tiergestalt: nur verwandelt und solange noch ein Platz übrig ist */
+function WildShapeHealing({ view, sheet }: { readonly view: CharacterView; readonly sheet: DerivedSheet }) {
+  const t = useTranslations('characters.sheet');
+  const healing = view.wildShape?.slotHealing ?? null;
+  if (view.wildShape?.active == null || healing === null) {
+    return null;
+  }
+  const slots = sheet.resources.flatMap(({ pool, remaining }): HealingSlot[] => {
+    if (pool.kind === 'feature' || remaining === 0) {
+      return [];
+    }
+    const grade = t('slotLevel', { level: pool.slotLevel });
+    const label = pool.kind === 'pactMagic' ? t('pactSlots', { grade }) : grade;
+    return [{ poolId: pool.id, label, level: pool.slotLevel, remaining }];
+  });
+  return slots.length === 0 ? null : (
+    <SlotHealingControls characterId={view.character.id} name={healing.name} die={healing.die} slots={slots} />
   );
 }
 

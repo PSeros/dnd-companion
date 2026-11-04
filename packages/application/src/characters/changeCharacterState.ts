@@ -1,9 +1,13 @@
 import {
+  type BuildCatalog,
+  type Character,
   type CharacterId,
   castingBlockedByWildShape,
   druidLevelOf,
+  type RestContext,
   resolveBuild,
   rulesetFor,
+  type Spell,
   type UserId,
   withState,
 } from '@dnd/domain';
@@ -13,7 +17,8 @@ import { buildCatalogFor } from './buildOptions';
 import { characterSheet } from './characterSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { spellcastingContext } from './spellcastingContext';
-import { applyStateChange, type StateChange } from './stateChange';
+import { applyStateChange, type StateChange, type StateChangeContext } from './stateChange';
+import { wildShapeRulesOf } from './wildShapeView';
 
 /** Plätze und Ressourcen abhaken, Zauber wirken, TP ändern, Todesrettungswürfe, Rasten – nur der Besitzer */
 export class ChangeCharacterState {
@@ -24,29 +29,40 @@ export class ChangeCharacterState {
     readonly characterId: CharacterId;
     readonly change: StateChange;
   }): Promise<void> {
-    const context = await spellcastingContext(this.deps, input.actorId);
+    const spells = await spellcastingContext(this.deps, input.actorId);
     await this.deps.unitOfWork.run(async ({ characters }) => {
       const character = await loadOwnCharacter(characters, input);
       const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
-      const sheet = characterSheet(character, catalog);
-      const druidLevel = druidLevelOf(resolveBuild(character.build, catalog));
-      const state = applyStateChange(character.state, input.change, {
-        pools: sheet?.resources.map(({ pool }) => pool) ?? [],
-        spells: character.spells,
-        spellById: context.spellOf(character.edition),
-        castingBlocked: castingBlockedByWildShape(character.state, druidLevel),
-        rest:
-          sheet === null
-            ? null
-            : {
-                ruleset: rulesetFor(character.edition),
-                resources: sheet.resources.map(({ pool }) => pool),
-                hitDice: sheet.hitDice,
-                hitPointMaximum: sheet.hitPoints.maximum,
-              },
-        constitutionModifier: sheet?.abilities.constitution.modifier ?? 0,
-      });
+      const context = changeContextOf(character, { catalog, spellById: spells.spellOf(character.edition) });
+      const state = applyStateChange(character.state, input.change, context);
       await characters.save(withState(character, state, this.deps.clock.now()));
     });
   }
+}
+
+/** Was der berechnete Bogen und die Merkmale für die Änderung beisteuern */
+function changeContextOf(
+  character: Character,
+  context: { readonly catalog: BuildCatalog; readonly spellById: (id: string) => Spell | null },
+): StateChangeContext {
+  const { catalog } = context;
+  const sheet = characterSheet(character, catalog);
+  const rest: RestContext | null =
+    sheet === null
+      ? null
+      : {
+          ruleset: rulesetFor(character.edition),
+          resources: sheet.resources.map(({ pool }) => pool),
+          hitDice: sheet.hitDice,
+          hitPointMaximum: sheet.hitPoints.maximum,
+        };
+  return {
+    pools: rest?.resources ?? [],
+    spells: character.spells,
+    spellById: context.spellById,
+    castingBlocked: castingBlockedByWildShape(character.state, druidLevelOf(resolveBuild(character.build, catalog))),
+    rest,
+    constitutionModifier: sheet?.abilities.constitution.modifier ?? 0,
+    slotHealing: wildShapeRulesOf(character, { catalog, campaignRules: null })?.boosts.slotHealing ?? null,
+  };
 }

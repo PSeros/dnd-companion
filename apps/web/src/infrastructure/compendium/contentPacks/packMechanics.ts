@@ -123,6 +123,9 @@ function wildShapeEffectOf(effect: PackWildShape): WildShapeEffect {
   if (effect.forms !== undefined) {
     return { kind: 'extraForms', names: effect.forms, cost: effect.cost ?? 1 };
   }
+  if (effect.slotHealing !== undefined) {
+    return { kind: 'slotHealing', die: effect.slotHealing };
+  }
   return {
     kind: 'savingThrowBonus',
     ability: effect.savingThrow ?? 'constitution',

@@ -295,7 +295,8 @@
       "noSpellcasting": "In Tiergestalt kannst du nicht zaubern."
     },
     "deathSaveNotPossible": "Todesrettungswürfe gibt es nur bei 0 TP, solange der Charakter stirbt.",
-    "restNotPossible": "Diese Rast geht so nicht – prüfe TP und Trefferwürfel."
+    "restNotPossible": "Diese Rast geht so nicht – prüfe TP und Trefferwürfel.",
+    "slotHealingRoll": "Der Wurf passt nicht zum Platz: je Grad ein Würfel."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -1358,7 +1359,13 @@
       "noForms": "Noch keine Gestalt gewählt.",
       "hitPointsOf": "TP {name}",
       "favoriteOf": "{name} als Favorit",
-      "cost": "{count, plural, one {# Anwendung} other {# Anwendungen}}"
+      "cost": "{count, plural, one {# Anwendung} other {# Anwendungen}}",
+      "slotHealing": {
+        "slot": "Zauberplatz",
+        "slotOption": "{grade} ({remaining})",
+        "rolled": "Wurf",
+        "heal": "Heilen"
+      }
     },
     "hitPoints": {
       "amount": "Betrag",

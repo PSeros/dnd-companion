@@ -116,6 +116,7 @@ Für Druidenzirkel ändert `wildShape` die Tiergestalt (ohne `when` und `per`, j
 | `wildShape: { temporaryHitPoints: 3 }`                         | Temporäre TP beim Verwandeln = Druidenstufe × 3 (nur Regeln von 2024, die temporäre TP geben)                                        |
 | `wildShape: { forms: [Luftelementar, Erdelementar], cost: 2 }` | Diese Wertekästen (nach Name) zusätzlich, ohne Rücksicht auf Typ und HG; kosten `cost` Anwendungen                                   |
 | `wildShape: { savingThrow: constitution, bonus: wisdom }`      | In Tiergestalt kommt der WEI-Modifikator auf KON-Rettungswürfe                                                                       |
+| `wildShape: { slotHealing: 8 }`                                | Verwandelt einen Zauberplatz verbrauchen: 1W8 TP je Grad (Kampf-Tiergestalt); der Bogen zeigt dafür eine Heilung per Platz           |
 
 ```markdown
 ---

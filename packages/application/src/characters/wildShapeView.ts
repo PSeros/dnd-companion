@@ -11,6 +11,7 @@ import {
   isAllowedForm,
   type Monster,
   resolveBuild,
+  type SlotHealing,
   rulesetFor,
   type WildShapeBoosts,
   wildShapeBoostsOf,
@@ -33,6 +34,8 @@ export interface WildShapeView extends WildShapeRules {
   /** null in eigener Gestalt */
   readonly active: { readonly shape: ActiveWildShape; readonly monster: Monster | null } | null;
   readonly castingBlocked: boolean;
+  /** Kampf-Tiergestalt: verwandelt per Zauberplatz heilen; null ohne solches Merkmal */
+  readonly slotHealing: SlotHealing | null;
 }
 
 export interface WildShapeContext {
@@ -77,7 +80,7 @@ export function wildShapeView(character: Character, context: WildShapeContext): 
   if (allowed === null) {
     return null;
   }
-  const { rules, druidLevel } = allowed;
+  const { rules, druidLevel, boosts } = allowed;
   const byId = new Map(context.monsters.map((monster) => [monster.id, monster]));
   const shape = character.state.wildShape;
   return {
@@ -89,5 +92,6 @@ export function wildShapeView(character: Character, context: WildShapeContext): 
       .map(monsterSummary),
     active: shape === null ? null : { shape, monster: byId.get(shape.formId) ?? null },
     castingBlocked: castingBlockedByWildShape(character.state, druidLevel),
+    slotHealing: boosts.slotHealing,
   };
 }

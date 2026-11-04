@@ -15,6 +15,15 @@ export interface WildShapeBoosts {
     readonly ability: Ability;
     readonly bonusFrom: Ability;
   }[];
+  /** null ohne Merkmal wie Kampf-Tiergestalt */
+  readonly slotHealing: SlotHealing | null;
+}
+
+export interface SlotHealing {
+  /** Name des Merkmals für die Anzeige */
+  readonly name: string;
+  /** Würfelgröße je Grad des Zauberplatzes */
+  readonly die: number;
 }
 
 export interface ExtraForms {
@@ -28,6 +37,7 @@ export const NO_WILD_SHAPE_BOOSTS: WildShapeBoosts = {
   temporaryHitPointsPerLevel: 1,
   extraForms: [],
   savingThrowBonuses: [],
+  slotHealing: null,
 };
 
 export function wildShapeBoostsOf(features: readonly Feature[]): WildShapeBoosts {
@@ -66,6 +76,8 @@ function withEffect(
           { name: feature.name, ability: effect.ability, bonusFrom: effect.bonusFrom },
         ],
       };
+    case 'slotHealing':
+      return { ...boosts, slotHealing: { name: feature.name, die: effect.die } };
   }
 }
 

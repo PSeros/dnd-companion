@@ -2,12 +2,13 @@ import { type CharacterBuild, freshCharacterState, WildShapeError } from '@dnd/d
 import { aClass, aFeature, aMonster, CHARACTER_CATALOG, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import type { WildShapeChange } from './changeWildShape';
-import { applyStateChange } from './stateChange';
+import { applyStateChange, type StateChange } from './stateChange';
 
 const druid = aClass({
   name: 'Druide',
   key: 'druid',
   skillChoice: { count: 2, options: ['arcana', 'history'] },
+  spellcasting: { ability: 'wisdom', progression: 'full' },
   resources: [
     {
       id: 'druid.wildShape',
@@ -34,9 +35,18 @@ const circleForms = aFeature({
   effects: [{ target: 'wildShape', effect: { kind: 'maxChallenge', divisor: 3, minimum: 1 } }],
 });
 
+const combatWildShape = aFeature({
+  name: 'Kampfprobe',
+  kind: 'subclassFeature',
+  origin: TEST_CIRCLE,
+  characterClass: 'druid',
+  level: 2,
+  effects: [{ target: 'wildShape', effect: { kind: 'slotHealing', die: 8 } }],
+});
+
 const CATALOG = {
   ...CHARACTER_CATALOG,
-  features: [...(CHARACTER_CATALOG.features ?? []), circleForms],
+  features: [...(CHARACTER_CATALOG.features ?? []), circleForms, combatWildShape],
   classes: [...(CHARACTER_CATALOG.classes ?? []), druid],
   monsters: [
     aMonster({ name: 'Wolf' }),
@@ -180,13 +190,50 @@ describe('Zirkelgestalten', () => {
   });
 });
 
+describe('Kampf-Tiergestalt', () => {
+  it('Given ein verwundeter Wolf, When ein Platz des 1. Grades mit einer 6 eingesetzt wird, Then heilt der Wolf und der Platz ist weg', async () => {
+    const { bed, lyra, characterId, change, view } = await aDruid(2, TEST_CIRCLE);
+    const changeState = (stateChange: StateChange) =>
+      bed.changeState.execute({ actorId: lyra, characterId, change: stateChange });
+    await change({ kind: 'transform', formId: WOLF });
+    await changeState({ kind: 'damage', amount: 8 });
+
+    await changeState({ kind: 'slotHealing', poolId: 'spellSlot:1', rolled: 6 });
+
+    const { character, sheet } = await view();
+    const slots = sheet?.resources.find(({ pool }) => pool.id === 'spellSlot:1')?.remaining;
+    expect([character.state.wildShape?.hitPoints?.current, slots]).toEqual([9, 2]);
+  });
+
+  it('Given ein Zirkel ohne Kampf-Tiergestalt, When ein Platz zum Heilen eingesetzt werden soll, Then wird abgelehnt', async () => {
+    const { bed, lyra, characterId, change } = await aDruid();
+    await change({ kind: 'transform', formId: WOLF });
+
+    await expect(
+      bed.changeState.execute({
+        actorId: lyra,
+        characterId,
+        change: { kind: 'slotHealing', poolId: 'spellSlot:1', rolled: 6 },
+      }),
+    ).rejects.toThrow(new WildShapeError('unavailable'));
+  });
+});
+
 describe('Zauber in Tiergestalt', () => {
   it('Given das Zaubern ist gesperrt, When ein Zauber gewirkt werden soll, Then wird das abgelehnt', () => {
     const cast = () =>
       applyStateChange(
         freshCharacterState(20),
         { kind: 'castSpell', spellId: '2014:feuerpfeil', poolId: null },
-        { pools: [], spells: [], spellById: () => null, castingBlocked: true, rest: null, constitutionModifier: 0 },
+        {
+          pools: [],
+          spells: [],
+          spellById: () => null,
+          castingBlocked: true,
+          rest: null,
+          constitutionModifier: 0,
+          slotHealing: null,
+        },
       );
 
     expect(cast).toThrow(new WildShapeError('noSpellcasting'));
