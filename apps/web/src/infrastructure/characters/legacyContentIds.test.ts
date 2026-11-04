@@ -116,6 +116,7 @@ describe('inventoryWithCurrentIds', () => {
             attuned: false,
             favorite: false,
             chargesUsed: 0,
+            received: false,
           },
         ],
       },

@@ -1,5 +1,9 @@
 import type { CharacterView } from '@dnd/application';
+import { PackagePlus } from 'lucide-react';
+import type { Route } from 'next';
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+import { Button } from '@/components/ui/button';
 import { EditableOnly } from '../sheet/SheetAccess';
 import { AddItemDialog } from './AddItemDialog';
 import { InventoryToolbar } from './InventoryToolbar';
@@ -22,14 +26,23 @@ export function InventoryTab(props: { readonly view: CharacterView; readonly inp
   const { view, input } = props;
   const characterId = view.character.id;
   const model = inventoryModel(view.inventory, { selectedId: input.selectedId, t });
-  const card = model.selected === null ? null : itemCardModel(model.selected, { model, inventory: view.inventory, t });
+  const card =
+    model.selected === null
+      ? null
+      : itemCardModel(model.selected, { model, inventory: view.inventory, characterId, t });
   return (
     <div className="space-y-4">
       <InventoryToolbar characterId={characterId} toolbar={model.toolbar} />
       <div className="flex flex-wrap items-start gap-4">
         <div className="min-w-0 flex-[1_1_30rem] space-y-4">
           <EditableOnly>
-            <div className="flex justify-end">
+            <div className="flex flex-wrap justify-end gap-2">
+              <Button asChild variant="outline">
+                <Link href={`/characters/${characterId}/items/new` as Route}>
+                  <PackagePlus aria-hidden />
+                  {t('characters.inventory.newItem')}
+                </Link>
+              </Button>
               <AddItemDialog
                 characterId={characterId}
                 options={input.options}

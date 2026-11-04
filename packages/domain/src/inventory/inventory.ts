@@ -1,5 +1,6 @@
 import type { Edition } from '../campaign/edition';
-import type { Item, ItemCategory, ItemRarity } from '../compendium/item';
+import type { ArmorStats, Item, ItemCategory, ItemCost, ItemRarity, WeaponStats } from '../compendium/item';
+import type { EffectChange } from '../effects/effectChange';
 import type { InventoryEntryId } from '../shared/ids';
 import { type Coins, NO_COINS } from './coins';
 
@@ -12,7 +13,10 @@ export interface ItemReference {
   readonly name: string;
 }
 
-/** Ein eigener Gegenstand nur dieses Charakters („Versiegelter Brief“) */
+/**
+ * Ein selbst angelegter Gegenstand mit allen Werten: eigener Gegenstand eines Charakters („Versiegelter Brief“) oder
+ * ein Gegenstand, den die Spielleitung im Abenteuer anlegt.
+ */
 export interface CustomItem {
   readonly name: string;
   readonly category: ItemCategory;
@@ -20,9 +24,17 @@ export interface CustomItem {
   readonly rarity: ItemRarity | null;
   /** Kilogramm pro Stück */
   readonly weight: number | null;
+  readonly cost: ItemCost | null;
   readonly attunement: boolean;
   readonly charges: number | null;
   readonly container: boolean;
+  /** Nur bei Waffen */
+  readonly weapon: WeaponStats | null;
+  /** Nur bei Rüstungen und Schilden */
+  readonly armor: ArmorStats | null;
+  /** Magischer Bonus (+1 bis +3) auf Angriff und Schaden bzw. auf die RK */
+  readonly bonus: number | null;
+  readonly changes: readonly EffectChange[];
   /** Markdown */
   readonly description: string;
 }
@@ -44,6 +56,8 @@ export interface InventoryEntry {
   readonly attuned: boolean;
   readonly favorite: boolean;
   readonly chargesUsed: number;
+  /** Von der Spielleitung bekommen und vom Besitzer noch nicht angesehen („Neu“) */
+  readonly received: boolean;
 }
 
 export interface Inventory {
@@ -70,7 +84,7 @@ export class InventoryEntryNotFoundError extends Error {
 export function entryResolver(lookup: (id: string) => Item | null, edition: Edition): EntryResolver {
   return (entry) => {
     if (entry.item.source === 'custom') {
-      return customItemOf(entry.id, entry.item.custom, edition);
+      return itemFromCustom(entry.item.custom, { id: `custom:${entry.id}`, slug: entry.id, edition });
     }
     const item = lookup(entry.item.reference.id);
     const base = entry.baseItem === null ? null : lookup(entry.baseItem.id);
@@ -104,28 +118,30 @@ function withBase(item: Item, base: Item): Item {
   return { ...item, weapon: base.weapon, armor: base.armor, weight: item.weight ?? base.weight };
 }
 
-function customItemOf(id: InventoryEntryId, custom: CustomItem, edition: Edition): Item {
+/** Ein selbst angelegter Gegenstand als Gegenstand der Schatzkammer, unter der Kennung seines Fundorts */
+export function itemFromCustom(
+  custom: CustomItem,
+  identity: { readonly id: string; readonly slug: string; readonly edition: Edition },
+): Item {
   return {
-    id: `custom:${id}`,
-    slug: id,
+    ...identity,
     source: 'homebrew',
-    edition,
     name: custom.name,
     category: custom.category,
     rarity: custom.rarity,
     variant: null,
     attunement: custom.attunement,
     attunementRequirement: null,
-    cost: null,
+    cost: custom.cost,
     weight: custom.weight,
     bundle: 1,
-    weapon: null,
-    armor: null,
-    bonus: null,
+    weapon: custom.weapon,
+    armor: custom.armor,
+    bonus: custom.bonus,
     container: custom.container ? { capacity: null, weightless: false } : null,
     contents: [],
     charges: custom.charges,
-    changes: [],
+    changes: custom.changes,
     description: custom.description,
   };
 }

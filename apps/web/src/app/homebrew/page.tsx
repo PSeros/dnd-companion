@@ -38,6 +38,12 @@ export default async function HomebrewPage() {
               {t('newFeature')}
             </Link>
           </Button>
+          <Button asChild variant="secondary">
+            <Link href="/homebrew/new?art=item">
+              <Plus aria-hidden />
+              {t('newItem')}
+            </Link>
+          </Button>
         </div>
       </div>
       <HomebrewList items={entries.map((entry) => homebrewListItem(entry, campaigns))} />

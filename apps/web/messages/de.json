@@ -121,7 +121,8 @@
       "notes": "Notizen",
       "members": "Mitglieder",
       "live": "live",
-      "rules": "Regeln"
+      "rules": "Regeln",
+      "items": "Gegenstände"
     },
     "overview": {
       "group": "Gruppe",
@@ -193,6 +194,42 @@
         "none": "Du hast keinen weiteren Charakter nach den Regeln von {edition}.",
         "create": "Charakter anlegen"
       }
+    },
+    "items": {
+      "title": "Gegenstände",
+      "new": "Neuer Gegenstand",
+      "own": "Eigene ({count})",
+      "treasury": "Ganze Schatzkammer",
+      "search": "Suchen …",
+      "searchLabel": "Gegenstände durchsuchen",
+      "empty": "Noch keine Gegenstände.",
+      "noResults": "Nichts gefunden.",
+      "more": "{count, plural, one {# weiterer Treffer – such genauer} other {# weitere Treffer – such genauer}}",
+      "name": "Name",
+      "rarity": "Seltenheit",
+      "price": "Preis",
+      "nonmagic": "nichtmagisch",
+      "public": "Öffentlich",
+      "secret": "Geheim",
+      "give": "Geben",
+      "giveItem": "{name} geben",
+      "giveTo": "An {name} geben",
+      "hero": "Held",
+      "noHeroes": "Noch spielt kein Charakter in diesem Abenteuer.",
+      "quantity": "Anzahl",
+      "decrease": "eins weniger",
+      "increase": "eins mehr",
+      "charge": "Preis bezahlen lassen",
+      "chargeAmount": "Betrag",
+      "chargeCoin": "Münze",
+      "base": "Grundlage",
+      "baseNone": "ohne Werte",
+      "given": "{name} an {hero} gegeben",
+      "back": "Zu den Gegenständen",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "deleteConfirm": "Wirklich löschen",
+      "deleteCancel": "Abbrechen"
     }
   },
   "invite": {
@@ -240,7 +277,8 @@
     },
     "levelUpInvalid": "Der Stufenaufstieg ist noch nicht vollständig oder passt nicht zu den Regeln.",
     "adjustmentName": "Eine Anpassung braucht eine Quelle mit 1 bis 80 Zeichen.",
-    "tooManyAdjustments": "Mehr als 30 eigene Anpassungen gehen nicht."
+    "tooManyAdjustments": "Mehr als 30 eigene Anpassungen gehen nicht.",
+    "campaignItemNotFound": "Diesen Gegenstand gibt es nicht (mehr)."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -437,7 +475,8 @@
     "empty": "Lege deinen ersten eigenen Zauber oder eine eigene Fähigkeit an – etwa Feenstaub-Zauber oder ein Volksmerkmal.",
     "kinds": {
       "spell": "Zauber",
-      "feature": "Fähigkeit"
+      "feature": "Fähigkeit",
+      "item": "Gegenstand"
     },
     "edit": "Bearbeiten",
     "editNamed": "{name} bearbeiten",
@@ -479,7 +518,8 @@
       "originPlaceholder": "z. B. Fairy, Summoner, Pfad des Sturms",
       "featureLevel": "Ab Stufe (optional)",
       "none": "—"
-    }
+    },
+    "newItem": "Neuer Gegenstand"
   },
   "attributes": {
     "strength": "Stärke",
@@ -1151,34 +1191,26 @@
       "pending": "Speichert …",
       "dialog": {
         "title": "Gegenstand hinzufügen",
-        "description": "Beschreibung (Markdown)",
         "tabCatalog": "Aus der Schatzkammer",
-        "tabCustom": "Eigener Gegenstand",
         "search": "In der Schatzkammer suchen …",
         "searchLabel": "In der Schatzkammer suchen",
         "noResults": "Nichts gefunden.",
-        "asCustom": "Als eigenen Gegenstand anlegen",
         "more": "{count, plural, one {# weiterer Treffer – such genauer} other {# weitere Treffer – such genauer}}",
         "target": "Ort",
         "base": "Grundlage",
         "baseNone": "ohne Werte",
         "addPack": "Inhalt hinzufügen",
         "added": "Hinzugefügt: {name}",
-        "customHint": "Gilt nur für diesen Charakter. Gegenstände für die ganze Runde kommen später über Homebrew.",
-        "name": "Name",
-        "category": "Art",
-        "rarity": "Seltenheit",
-        "nonmagic": "nichtmagisch",
-        "weight": "Gewicht je Stück (kg)",
-        "charges": "Ladungen",
-        "attunement": "erfordert Einstimmung",
-        "container": "ist ein Behälter",
-        "done": "Fertig",
-        "intro": "Aus der Schatzkammer oder als eigener Gegenstand nur für diesen Charakter."
+        "intro": "Aus der Schatzkammer – oder lege einen neuen Gegenstand mit allen Werten an."
       },
       "removeConfirm": "Wirklich entfernen",
       "removeCancel": "Abbrechen",
-      "chargesLabel": "Ladungen"
+      "chargesLabel": "Ladungen",
+      "newItem": "Neuer Gegenstand",
+      "editItem": "Bearbeiten",
+      "received": "Neu",
+      "receivedFrom": "Neu · von der SL",
+      "fromGameMaster": "Von der Spielleitung"
     },
     "levelUp": {
       "title": "{name} steigt auf",
@@ -1293,5 +1325,160 @@
     "saved": "Gespeichert.",
     "gmOnly": "Festgelegt von der Spielleitung.",
     "notYetApplied": "Wirkt auf den Charakterbogen, sobald Charaktere dem Abenteuer zugewiesen werden."
+  },
+  "itemEditor": {
+    "newTitle": "Neuer Gegenstand",
+    "editTitle": "Gegenstand bearbeiten",
+    "create": "Anlegen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "category": "Art",
+    "basics": "Grunddaten",
+    "template": "Vorlage",
+    "templateSearch": "Aus der Schatzkammer übernehmen …",
+    "templateNone": "Keine passende Vorlage.",
+    "templateLoaded": "Übernommen: {name}",
+    "name": "Name",
+    "rarity": "Seltenheit",
+    "nonmagic": "nichtmagisch",
+    "weight": "Gewicht (kg)",
+    "price": "Preis",
+    "priceAmount": "Betrag",
+    "priceCoin": "Münze",
+    "charges": "Ladungen",
+    "attunement": "Einstimmung",
+    "container": "Behälter",
+    "weapon": "Waffe",
+    "weaponCategory": "Waffenart",
+    "attackKind": "Angriffsart",
+    "attackAbility": "Angriffsattribut",
+    "attackAbilityAuto": "Automatisch",
+    "simple": "Einfach",
+    "martial": "Kriegswaffe",
+    "melee": "Nahkampf",
+    "ranged": "Fernkampf",
+    "damage": "Schaden",
+    "dice": "Würfel",
+    "diceHint": "Würfel wie 1W8 oder 2W6",
+    "damageType": "Schadensart",
+    "baseDamage": "+ Attributsmodifikator",
+    "extraDamage": "Zusatzschaden",
+    "addDamage": "Schaden hinzufügen",
+    "removeDamage": "Schaden {number} entfernen",
+    "versatileDice": "Vielseitig (zweihändig)",
+    "rangeNormal": "Reichweite (m)",
+    "rangeLong": "Maximal (m)",
+    "rangeText": "Reichweite {normal}/{long}",
+    "mastery": "Meisterschaft",
+    "properties": {
+      "label": "Eigenschaften",
+      "ammunition": "Geschosse",
+      "finesse": "Finesse",
+      "heavy": "Schwer",
+      "light": "Leicht",
+      "loading": "Laden",
+      "reach": "Weitreichend",
+      "special": "Besonders",
+      "thrown": "Wurfwaffe",
+      "twoHanded": "Zweihändig",
+      "versatile": "Vielseitig",
+      "pactOfTheBlade": "Pakt der Klinge"
+    },
+    "armor": "Rüstung",
+    "armorType": "Rüstungsart",
+    "armorTypes": {
+      "light": "Leicht",
+      "medium": "Mittel",
+      "heavy": "Schwer",
+      "shield": "Schild"
+    },
+    "armorClass": "Rüstungsklasse",
+    "shieldBonus": "RK-Bonus",
+    "strength": "Stärke nötig",
+    "stealthDisadvantage": "Nachteil auf Heimlichkeit",
+    "magic": "Magie & Wirkung",
+    "bonus": "Magischer Bonus",
+    "bonusNone": "keiner",
+    "effects": {
+      "label": "Wirkungen",
+      "add": "Wirkung hinzufügen",
+      "remove": "{name} entfernen",
+      "whenAttuned": "wenn eingestimmt",
+      "kind": "Art der Wirkung",
+      "kinds": {
+        "stat": "Wert",
+        "d20Bonus": "W20-Bonus",
+        "rollMode": "Vorteil/Nachteil",
+        "damageDefense": "Schadensabwehr"
+      },
+      "stat": "Wert",
+      "operation": "Änderung",
+      "operations": {
+        "add": "um",
+        "set": "wird",
+        "atLeast": "mindestens",
+        "multiply": "mal"
+      },
+      "value": "Zahl",
+      "test": "Würfe",
+      "ability": "Attribut",
+      "anyAbility": "jedes",
+      "mode": "Modus",
+      "modes": {
+        "advantage": "Vorteil",
+        "disadvantage": "Nachteil"
+      },
+      "defense": "Abwehr",
+      "defenses": {
+        "resistance": "Resistenz",
+        "immunity": "Immunität",
+        "vulnerability": "Anfälligkeit"
+      },
+      "allDamage": "alle Schadensarten",
+      "stats": {
+        "armorClass": "Rüstungsklasse",
+        "speed": "Bewegungsrate (m)",
+        "hitPointMaximum": "TP-Maximum",
+        "spellSaveDc": "Zauber-SG",
+        "spellAttackBonus": "Zauberangriff",
+        "strength": "Stärke",
+        "dexterity": "Geschicklichkeit",
+        "constitution": "Konstitution",
+        "intelligence": "Intelligenz",
+        "wisdom": "Weisheit",
+        "charisma": "Charisma"
+      },
+      "statOperations": {
+        "add": "{stat} {value}",
+        "set": "{stat} wird {value}",
+        "atLeast": "{stat} mindestens {value}",
+        "multiply": "{stat} ×{value}"
+      },
+      "tests": {
+        "all": "alle W20-Würfe",
+        "attackRoll": "Angriffswürfe",
+        "abilityCheck": "Attributswürfe",
+        "savingThrow": "Rettungswürfe",
+        "initiative": "Initiative"
+      },
+      "d20BonusText": "{amount} auf {scope}",
+      "rollModeText": {
+        "advantage": "Vorteil auf {scope}",
+        "disadvantage": "Nachteil auf {scope}"
+      },
+      "defenseText": {
+        "resistance": "Resistenz gegen {type}",
+        "immunity": "Immunität gegen {type}",
+        "vulnerability": "Anfällig für {type}"
+      }
+    },
+    "description": "Beschreibung",
+    "preview": "Vorschau",
+    "inCampaign": "Im Abenteuer",
+    "gmOnly": "nur SL",
+    "visibility": {
+      "public": "Öffentlich",
+      "secret": "Geheim"
+    }
   }
 }

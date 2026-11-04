@@ -2,13 +2,20 @@
 export const CAMPAIGN_ROLES = ['gm', 'player'] as const;
 export type CampaignRole = (typeof CAMPAIGN_ROLES)[number];
 
-export type CampaignPermission = 'manageInvites' | 'manageMembers' | 'editSettings' | 'viewCharacterSheets';
+export type CampaignPermission =
+  | 'manageInvites'
+  | 'manageMembers'
+  | 'editSettings'
+  | 'viewCharacterSheets'
+  /** Gegenstände des Abenteuers anlegen, ändern, geheim halten und an Charaktere geben */
+  | 'manageItems';
 
 const ROLES_WITH_PERMISSION: Readonly<Record<CampaignPermission, readonly CampaignRole[]>> = {
   manageInvites: ['gm'],
   manageMembers: ['gm'],
   editSettings: ['gm'],
   viewCharacterSheets: ['gm'],
+  manageItems: ['gm'],
 };
 
 export function hasCampaignPermission(role: CampaignRole, permission: CampaignPermission): boolean {

@@ -65,6 +65,7 @@ function anEntry(id: string, slug: string, changes: Partial<InventoryEntry> = {}
     attuned: false,
     favorite: false,
     chargesUsed: 0,
+    received: false,
     ...changes,
   };
 }

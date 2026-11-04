@@ -1,3 +1,4 @@
+import type { CampaignItemRepository } from './campaignItemRepository';
 import type { CampaignRepository } from './campaignRepository';
 import type { CharacterRepository } from './characterRepository';
 import type { HomebrewRepository } from './homebrewRepository';
@@ -6,6 +7,7 @@ import type { PortraitRepository } from './portraitRepository';
 
 export interface Repositories {
   readonly campaigns: CampaignRepository;
+  readonly campaignItems: CampaignItemRepository;
   readonly invites: InviteRepository;
   readonly homebrew: HomebrewRepository;
   readonly characters: CharacterRepository;

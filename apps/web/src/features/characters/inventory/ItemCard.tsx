@@ -1,5 +1,5 @@
 import type { InventoryEntryId } from '@dnd/domain';
-import { BookOpen, CircleCheck, Diamond, Minus, Plus, Star } from 'lucide-react';
+import { BookOpen, CircleCheck, Diamond, FlaskConical, Minus, Pencil, Plus, Sparkles, Star } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { InventoryButton } from './InventoryButton';
 import { PILL_BUTTON, STEPPER_BUTTON } from './inventoryStyles';
 import type { ItemCardModel } from './itemCardPresenter';
+import { MarkSeenOnView } from './MarkSeenOnView';
 import { RemoveEntryButton } from './RemoveEntryButton';
 
 /** Die große Karte rechts: Werte, voller Text und alles, was man am Eintrag ändern kann (nur lesend: der Zustand) */
@@ -16,7 +17,6 @@ export function ItemCard(props: {
   readonly card: ItemCardModel;
   readonly editable: boolean;
 }) {
-  const t = useTranslations('characters.inventory');
   const { card, characterId } = props;
   const entryId = card.entryId as InventoryEntryId;
   return (
@@ -29,35 +29,9 @@ export function ItemCard(props: {
         <div className="min-w-0">
           <p className="text-xs tracking-wider text-muted-foreground uppercase">{card.kind}</p>
           <h2 className="font-display text-2xl font-semibold text-heading">{card.name}</h2>
-          <p className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
-            {card.badges.map((badge) => (
-              <span
-                key={badge.label}
-                className={cn(
-                  'rounded-md border px-2 py-0.5',
-                  badge.magic ? 'border-buff-border text-buff-foreground' : 'text-muted-foreground',
-                )}
-              >
-                {badge.label}
-              </span>
-            ))}
-          </p>
+          <CardBadges card={card} />
         </div>
-        <InventoryButton
-          characterId={characterId}
-          change={{ kind: 'setFavorite', entryId, favorite: !card.favorite }}
-          label={t(card.favorite ? 'favoriteRemove' : 'favoriteAdd', { name: card.name })}
-          pressed={card.favorite}
-          className={cn(
-            'inline-flex size-10 shrink-0 items-center justify-center rounded-lg border',
-            card.favorite ? 'border-buff-border bg-secondary' : '',
-          )}
-        >
-          <Star
-            aria-hidden
-            className={cn('size-5', card.favorite ? 'fill-primary text-primary' : 'text-buff-border')}
-          />
-        </InventoryButton>
+        <CardMarks characterId={characterId} card={card} />
       </header>
       {card.stats.length > 0 && (
         <dl className="grid grid-cols-[repeat(auto-fit,minmax(7rem,1fr))] gap-2">
@@ -69,7 +43,9 @@ export function ItemCard(props: {
           ))}
         </dl>
       )}
+      <CardEffects effects={card.effects} />
       {card.description !== '' && <Markdown className="text-sm">{card.description}</Markdown>}
+      {props.editable && card.received && <MarkSeenOnView characterId={characterId} entryId={entryId} />}
       {card.charges !== null && <ChargePips characterId={characterId} entryId={entryId} charges={card.charges} />}
       {props.editable ? <CardControls characterId={characterId} card={card} /> : <CardState card={card} />}
     </article>
@@ -205,20 +181,106 @@ function CardControls({ characterId, card }: { readonly characterId: string; rea
         ))}
       </div>
       <div className="flex flex-wrap items-center gap-3 text-xs">
-        {card.compendiumHref !== null && (
-          <Link
-            href={card.compendiumHref as Route}
-            className="inline-flex items-center gap-1 text-buff-foreground underline-offset-4 hover:underline"
-          >
-            <BookOpen aria-hidden className="size-3.5" />
-            {t('openInCompendium')}
-          </Link>
-        )}
+        <CardLinks card={card} />
         <span className="text-muted-foreground">{card.source}</span>
         <span className="ml-auto">
           <RemoveEntryButton characterId={characterId} entryId={entryId} />
         </span>
       </div>
+    </div>
+  );
+}
+
+function CardBadges({ card }: { readonly card: ItemCardModel }) {
+  const t = useTranslations('characters.inventory');
+  return (
+    <p className="mt-1.5 flex flex-wrap gap-1.5 text-xs">
+      {card.received && (
+        <span className="rounded-md bg-primary px-2 py-0.5 font-semibold text-primary-foreground">
+          {t('receivedFrom')}
+        </span>
+      )}
+      {card.badges.map((badge) => (
+        <span
+          key={badge.label}
+          className={cn(
+            'rounded-md border px-2 py-0.5',
+            badge.magic ? 'border-buff-border text-buff-foreground' : 'text-muted-foreground',
+          )}
+        >
+          {badge.label}
+        </span>
+      ))}
+    </p>
+  );
+}
+
+/** „Resistenz gegen Gift“ – was der Gegenstand am Bogen ändert */
+function CardEffects({ effects }: { readonly effects: readonly string[] }) {
+  if (effects.length === 0) {
+    return null;
+  }
+  return (
+    <ul className="space-y-1 text-sm">
+      {effects.map((effect) => (
+        <li key={effect} className="flex items-center gap-2">
+          <Sparkles aria-hidden className="size-4 shrink-0 text-buff-foreground" />
+          {effect}
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function CardLinks({ card }: { readonly card: ItemCardModel }) {
+  const t = useTranslations('characters.inventory');
+  return (
+    <>
+      {card.compendiumHref !== null && (
+        <Link
+          href={card.compendiumHref as Route}
+          className="inline-flex items-center gap-1 text-buff-foreground underline-offset-4 hover:underline"
+        >
+          <BookOpen aria-hidden className="size-3.5" />
+          {t('openInCompendium')}
+        </Link>
+      )}
+      {card.editHref !== null && (
+        <Link
+          href={card.editHref as Route}
+          className="inline-flex items-center gap-1 text-buff-foreground underline-offset-4 hover:underline"
+        >
+          <Pencil aria-hidden className="size-3.5" />
+          {t('editItem')}
+        </Link>
+      )}
+    </>
+  );
+}
+
+/** Oben rechts: Favorit und darunter, bei Selbstgemachtem, das Homebrew-Zeichen */
+function CardMarks({ characterId, card }: { readonly characterId: string; readonly card: ItemCardModel }) {
+  const t = useTranslations('characters.inventory');
+  const entryId = card.entryId as InventoryEntryId;
+  return (
+    <div className="flex shrink-0 flex-col items-center gap-2">
+      <InventoryButton
+        characterId={characterId}
+        change={{ kind: 'setFavorite', entryId, favorite: !card.favorite }}
+        label={t(card.favorite ? 'favoriteRemove' : 'favoriteAdd', { name: card.name })}
+        pressed={card.favorite}
+        className={cn(
+          'inline-flex size-10 shrink-0 items-center justify-center rounded-lg border',
+          card.favorite ? 'border-buff-border bg-secondary' : '',
+        )}
+      >
+        <Star aria-hidden className={cn('size-5', card.favorite ? 'fill-primary text-primary' : 'text-buff-border')} />
+      </InventoryButton>
+      {card.homebrew !== null && (
+        <FlaskConical role="img" aria-label={card.homebrew} className="size-5 text-buff-foreground">
+          <title>{card.homebrew}</title>
+        </FlaskConical>
+      )}
     </div>
   );
 }

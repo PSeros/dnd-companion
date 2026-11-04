@@ -1,3 +1,4 @@
+export { CampaignItemsTestbed } from './campaignItemsTestbed';
 export { CampaignTestbed } from './campaignTestbed';
 export { CHARACTER_CATALOG, CHARACTER_ITEMS, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from './characterTestbed';
 export { aHomebrewSpell, CompendiumTestbed } from './compendiumTestbed';

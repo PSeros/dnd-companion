@@ -9,13 +9,14 @@ import {
   seesFullSheet,
   type UserId,
 } from '@dnd/domain';
-import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
+import { type CompendiumDeps, visibleCompendium, visibleItems } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
 import { buildCatalogFor } from './buildOptions';
 import { type CharacterSpellsView, characterSpellsView } from './characterSpellsView';
 import { equippedSheet, type InventoryView } from './equippedSheet';
 import { type CharacterSummary, summaryOf } from './listMyCharacters';
 import { loadVisibleCharacter } from './loadVisibleCharacter';
+import { referencedItems } from './referencedItems';
 
 export interface CharacterView {
   readonly character: Character;
@@ -37,19 +38,21 @@ export class GetCharacter {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<CharacterView> {
-    const { character, campaign, access } = await this.deps.unitOfWork.run((repositories) =>
-      loadVisibleCharacter(repositories, input),
-    );
+    const { character, campaign, access, given } = await this.deps.unitOfWork.run(async (repositories) => {
+      const visible = await loadVisibleCharacter(repositories, input);
+      return { ...visible, given: await referencedItems(repositories, [visible.character]) };
+    });
     if (!seesFullSheet(access)) {
       throw new CharacterNotFoundError(input.characterId);
     }
-    const [catalog, { features, spells }, items] = await Promise.all([
+    const [catalog, { features, spells }, catalogItems] = await Promise.all([
       buildCatalogFor(this.deps.catalog, character.edition),
       visibleCompendium(this.deps, { viewerId: character.ownerId }),
-      this.deps.catalog.items(),
+      visibleItems(this.deps, { viewerId: character.ownerId }),
     ]);
     // Ohne Abenteuer gilt die einfache Traglast.
     const encumbrance = campaign?.rules.encumbrance ?? 'standard';
+    const items = [...catalogItems, ...given];
     const { sheet, inventory } = equippedSheet(character, { catalog, items, encumbrance });
     return {
       character,

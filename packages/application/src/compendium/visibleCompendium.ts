@@ -6,6 +6,8 @@ import {
   type Feature,
   type HomebrewEntry,
   homebrewFeature,
+  homebrewItem,
+  type Item,
   homebrewSpell,
   type Spell,
   type UserId,
@@ -51,6 +53,12 @@ export async function visibleCompendium(deps: CompendiumDeps, scope: CompendiumS
       homebrew.edition,
     ),
   };
+}
+
+/** Die Schatzkammer samt den Homebrew-Gegenständen, die der Betrachter sehen darf; im Abenteuer nur dessen Regelversion */
+export async function visibleItems(deps: CompendiumDeps, scope: CompendiumScope): Promise<Item[]> {
+  const [items, homebrew] = await Promise.all([deps.catalog.items(), visibleHomebrew(deps.unitOfWork, scope)]);
+  return inEdition([...items, ...homebrew.entries.flatMap((entry) => homebrewItem(entry) ?? [])], homebrew.edition);
 }
 
 async function visibleHomebrew(

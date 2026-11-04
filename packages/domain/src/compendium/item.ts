@@ -1,4 +1,5 @@
 import type { Edition } from '../campaign/edition';
+import type { Ability } from '../abilities/abilityScore';
 import type { DamageType } from '../combat/damage';
 import type { EffectChange } from '../effects/effectChange';
 import type { Coin } from '../inventory/coins';
@@ -34,6 +35,8 @@ export const WEAPON_PROPERTIES = [
   'thrown',
   'twoHanded',
   'versatile',
+  /** Wie Finesse, nur mit Charisma: Hexenmeister mit Pakt der Klinge (nur bei eigenen Gegenständen) */
+  'pactOfTheBlade',
 ] as const;
 export type WeaponProperty = (typeof WEAPON_PROPERTIES)[number];
 
@@ -45,11 +48,21 @@ export interface ItemCost {
   readonly coin: Coin;
 }
 
+/** Ein Schadensteil wie „1W8 Hieb“ */
+export interface DamagePart {
+  readonly dice: string;
+  readonly type: DamageType;
+}
+
 export interface WeaponStats {
   readonly category: 'simple' | 'martial';
   readonly kind: 'melee' | 'ranged';
-  /** null bei Waffen ohne Schaden (Netz) */
-  readonly damage: { readonly dice: string; readonly type: DamageType } | null;
+  /** Fest eingestelltes Angriffsattribut; null = nach den Regeln (Finesse, Fernkampf, Pakt der Klinge) */
+  readonly ability: Ability | null;
+  /** null bei Waffen ohne Schaden (Netz); nur dieser Teil bekommt den Attributsmodifikator */
+  readonly damage: DamagePart | null;
+  /** Weitere Schadensteile ohne Modifikator, z. B. „+ 1W4 Gift“ */
+  readonly extraDamage: readonly DamagePart[];
   /** Schadenswürfel bei zweihändiger Führung (Eigenschaft Vielseitig) */
   readonly versatileDice: string | null;
   /** Reichweite in Metern bei Wurf- und Fernkampfwaffen */

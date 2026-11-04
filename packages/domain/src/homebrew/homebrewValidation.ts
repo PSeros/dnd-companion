@@ -1,6 +1,9 @@
 import { CHARACTER_CLASSES } from '../compendium/characterClass';
 import { FEAT_CATEGORIES, FEATURE_KINDS } from '../compendium/feature';
 import { MAX_SPELL_LEVEL, SPELL_SCHOOLS, SPELLCASTING_CLASSES } from '../compendium/spell';
+import { validCustomItem } from '../inventory/customItem';
+import type { CustomItem } from '../inventory/inventory';
+import { InvalidInventoryEntryError } from '../inventory/inventoryCommands';
 import type { FeatureData, HomebrewContent, SpellData } from './homebrewContent';
 
 const MAX_NAME_LENGTH = 80;
@@ -16,9 +19,26 @@ export class InvalidHomebrewError extends Error {
 
 /** Prüft die Regeln, die unabhängig vom Eingabeformular gelten, und schneidet Leerraum ab. */
 export function validateHomebrewContent(content: HomebrewContent): HomebrewContent {
-  return content.kind === 'spell'
-    ? { kind: 'spell', spell: validateSpell(content.spell) }
-    : { kind: 'feature', feature: validateFeature(content.feature) };
+  switch (content.kind) {
+    case 'spell':
+      return { kind: 'spell', spell: validateSpell(content.spell) };
+    case 'feature':
+      return { kind: 'feature', feature: validateFeature(content.feature) };
+    case 'item':
+      return { kind: 'item', item: validateItem(content.item) };
+  }
+}
+
+/** Gegenstände prüft dieselbe Regel wie eigene Gegenstände im Inventar – nur mit der Homebrew-Fehlermeldung. */
+function validateItem(item: CustomItem): CustomItem {
+  try {
+    return validCustomItem(item);
+  } catch (error) {
+    if (error instanceof InvalidInventoryEntryError) {
+      throw new InvalidHomebrewError(error.message);
+    }
+    throw error;
+  }
 }
 
 function validateSpell(spell: SpellData): SpellData {

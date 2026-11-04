@@ -87,6 +87,7 @@ const PROPERTY_LABELS: Readonly<Record<WeaponProperty, string>> = {
   thrown: 'Wurfwaffe',
   twoHanded: 'Zweihändig',
   versatile: 'Vielseitig',
+  pactOfTheBlade: 'Pakt der Klinge',
 };
 
 export function weaponItem(row: WeaponRow, context: EquipmentContext): Item {
@@ -95,6 +96,8 @@ export function weaponItem(row: WeaponRow, context: EquipmentContext): Item {
     category: row.category,
     kind: row.kind,
     damage: parseDamage(row.damage),
+    extraDamage: [],
+    ability: null,
     ...parsed,
     propertiesText: row.properties,
     mastery: row.mastery ?? null,

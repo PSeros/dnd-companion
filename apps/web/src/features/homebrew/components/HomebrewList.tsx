@@ -1,9 +1,12 @@
-import { FlaskConical, Pencil, Share2, Sparkles, Wand } from 'lucide-react';
+import type { HomebrewKind } from '@dnd/domain';
+import { FlaskConical, Gem, type LucideIcon, Pencil, Share2, Sparkles, Wand } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { EditionBadge } from '../../campaigns/components/EditionBadge';
 import type { HomebrewListItem } from '../presenters';
+
+const KIND_ICONS: Readonly<Record<HomebrewKind, LucideIcon>> = { spell: Sparkles, feature: Wand, item: Gem };
 
 export function HomebrewList({ items }: { readonly items: readonly HomebrewListItem[] }) {
   const t = useTranslations('homebrew');
@@ -19,7 +22,7 @@ export function HomebrewList({ items }: { readonly items: readonly HomebrewListI
   return (
     <ul className="divide-y rounded-xl border bg-card">
       {items.map((item) => {
-        const Icon = item.kind === 'spell' ? Sparkles : Wand;
+        const Icon = KIND_ICONS[item.kind];
         return (
           <li key={item.id} className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:px-5">
             <Icon aria-hidden className="size-4 shrink-0 text-primary" />

@@ -1,0 +1,1 @@
+ALTER TYPE "public"."homebrew_kind" ADD VALUE 'item';

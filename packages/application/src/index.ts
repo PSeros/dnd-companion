@@ -1,4 +1,13 @@
 export { UpdateCampaignRules } from './campaigns/updateCampaignRules';
+export type { CampaignItemView } from './campaignItems/campaignItemView';
+export { GiveItem, type GiveItemInput } from './campaignItems/giveItem';
+export { type CampaignItemList, GetCampaignItem, ListCampaignItems } from './campaignItems/listCampaignItems';
+export {
+  type CampaignItemInput,
+  CreateCampaignItem,
+  DeleteCampaignItem,
+  UpdateCampaignItem,
+} from './campaignItems/manageCampaignItems';
 export { type BuildOptions, ListBuildOptions } from './characters/buildOptions';
 export { GetCharacterPortrait, RemoveCharacterPortrait, SetCharacterPortrait } from './characters/characterPortraits';
 export { AssignCharacterToCampaign, UnassignCharacter } from './characters/characterCampaign';
@@ -44,6 +53,7 @@ export { type MonsterSummary, SearchMonsters } from './compendium/searchMonsters
 export { SearchSpells, type SpellSummary } from './compendium/searchSpells';
 export type { CompendiumEntryView, CompendiumScope } from './compendium/visibleCompendium';
 export {
+  CampaignItemNotFoundError,
   CampaignNotFoundError,
   CharacterNotFoundError,
   CompendiumEntryNotFoundError,
@@ -71,6 +81,7 @@ export {
   type RegistrationVerdict,
 } from './invites/registrationPolicy';
 export { RevokeInvite } from './invites/revokeInvite';
+export type { CampaignItemRepository } from './ports/campaignItemRepository';
 export type { CampaignRepository } from './ports/campaignRepository';
 export type { CharacterRepository } from './ports/characterRepository';
 export type { Clock } from './ports/clock';

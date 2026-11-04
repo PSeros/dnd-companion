@@ -1,6 +1,7 @@
 import {
   type Campaign,
   type Character,
+  type Item,
   hasCampaignPermission,
   requireRole,
   type CampaignId,
@@ -8,6 +9,7 @@ import {
 } from '@dnd/domain';
 import { buildCatalogFor } from '../characters/buildOptions';
 import { equippedSheet } from '../characters/equippedSheet';
+import { referencedItems } from '../characters/referencedItems';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { UserDirectory } from '../ports/userDirectory';
@@ -49,18 +51,20 @@ export class GetCampaignHeroes {
   constructor(private readonly deps: CompendiumDeps & { readonly users: UserDirectory }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignHeroes> {
-    const { campaign, heroes, own } = await this.deps.unitOfWork.run(async ({ campaigns, characters }) => {
-      const loaded = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
+    const { campaign, heroes, own, given } = await this.deps.unitOfWork.run(async (repositories) => {
+      const loaded = await loadCampaignForMember(repositories.campaigns, input.campaignId, input.actorId);
+      const inCampaign = await repositories.characters.findByCampaign(loaded.id);
       return {
         campaign: loaded,
-        heroes: await characters.findByCampaign(loaded.id),
-        own: await characters.findByOwner(input.actorId),
+        heroes: inCampaign,
+        own: await repositories.characters.findByOwner(input.actorId),
+        given: await referencedItems(repositories, inCampaign),
       };
     });
     const seesSheets = hasCampaignPermission(requireRole(campaign, input.actorId), 'viewCharacterSheets');
     const [users, statsOf] = await Promise.all([
       this.deps.users.findByIds(heroes.map((hero) => hero.ownerId)),
-      seesSheets ? this.statsFor(campaign) : (): null => null,
+      seesSheets ? this.statsFor(campaign, given) : (): null => null,
     ]);
     const names = new Map(users.map((user) => [user.id, user.displayName]));
     return {
@@ -74,11 +78,12 @@ export class GetCampaignHeroes {
     };
   }
 
-  private async statsFor(campaign: Campaign): Promise<StatsOf> {
-    const [catalog, items] = await Promise.all([
+  private async statsFor(campaign: Campaign, given: readonly Item[]): Promise<StatsOf> {
+    const [catalog, catalogItems] = await Promise.all([
       buildCatalogFor(this.deps.catalog, campaign.edition),
       this.deps.catalog.items(),
     ]);
+    const items = [...catalogItems, ...given];
     return (character) => {
       const { sheet } = equippedSheet(character, { catalog, items, encumbrance: campaign.rules.encumbrance });
       return sheet === null

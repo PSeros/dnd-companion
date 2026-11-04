@@ -1,4 +1,4 @@
-import type { ArmorStats, Coin, ItemCost, WeaponDamage, WeaponStats } from '@dnd/domain';
+import type { ArmorStats, Coin, DamagePart, ItemCost, WeaponDamage, WeaponStats } from '@dnd/domain';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -23,10 +23,25 @@ export function damageText(damage: WeaponDamage, t: Translate): string {
   return `${damage.dice}${modifierText(damage.modifier)} ${t(`items.damageTypes.${damage.type}`)}`;
 }
 
+/** „1W6+3 Stich + 1W4 Gift“: Zusatzschaden ohne Modifikator hinter dem Grundschaden */
+export function damageWithExtrasText(
+  damage: WeaponDamage | null,
+  extraDamage: readonly DamagePart[],
+  t: Translate,
+): string {
+  const parts = [
+    ...(damage === null ? [] : [damageText(damage, t)]),
+    ...extraDamage.map((part) => damageText({ ...part, modifier: 0 }, t)),
+  ];
+  return parts.join(' + ');
+}
+
 /** Schaden laut Tabelle ohne Attribut: „1W8 Hieb · Vielseitig (1W10)“ */
 export function weaponSummary(weapon: WeaponStats, t: Translate): string {
-  const damage = weapon.damage === null ? [] : [damageText({ ...weapon.damage, modifier: 0 }, t)];
-  const properties = weapon.propertiesText === '−' ? [] : [weapon.propertiesText];
+  const base = weapon.damage === null ? null : { ...weapon.damage, modifier: 0 };
+  const damage =
+    base === null && weapon.extraDamage.length === 0 ? [] : [damageWithExtrasText(base, weapon.extraDamage, t)];
+  const properties = weapon.propertiesText === '−' || weapon.propertiesText === '' ? [] : [weapon.propertiesText];
   return [...damage, ...properties].join(' · ');
 }
 

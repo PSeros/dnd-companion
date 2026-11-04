@@ -9,6 +9,7 @@ import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/attemptAction';
 import { type FormState, IDLE_FORM_STATE } from '../shared/formState';
+import { customItemSchema } from '../items/customItemSchema';
 import { homebrewContentFromForm } from './homebrewFormData';
 
 const shareTargetSchema = z.object({ id: z.uuid(), campaignId: z.uuid() });
@@ -28,6 +29,51 @@ export async function createHomebrewAction(_previous: FormState, formData: FormD
   }
   revalidatePath('/homebrew');
   redirect(`/homebrew/${outcome.value.id}`);
+}
+
+const itemInputSchema = z.object({ item: customItemSchema });
+
+/** Aus dem Gegenstands-Editor; danach zur Seite des Eintrags, wo er sich teilen lässt */
+export async function createHomebrewItemAction(edition: string, input: unknown): Promise<FormState> {
+  const user = await requireUser();
+  const parsedEdition = z.enum(EDITIONS).safeParse(edition);
+  const parsed = itemInputSchema.safeParse(input);
+  if (!parsedEdition.success || !parsed.success) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.createHomebrew.execute({
+      actorId: user.id,
+      edition: parsedEdition.data,
+      content: { kind: 'item', item: parsed.data.item },
+    }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath('/homebrew');
+  redirect(`/homebrew/${outcome.value.id}`);
+}
+
+export async function updateHomebrewItemAction(id: string, input: unknown): Promise<FormState> {
+  const user = await requireUser();
+  const parsedId = z.uuid().safeParse(id);
+  const parsed = itemInputSchema.safeParse(input);
+  if (!parsedId.success || !parsed.success) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.updateHomebrew.execute({
+      actorId: user.id,
+      id: asHomebrewId(parsedId.data),
+      content: { kind: 'item', item: parsed.data.item },
+    }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath('/homebrew', 'layout');
+  return { status: 'success', message: (await getTranslations('homebrew'))('saved') };
 }
 
 export async function updateHomebrewAction(id: string, _previous: FormState, formData: FormData): Promise<FormState> {

@@ -1,7 +1,21 @@
 import type { InventoryEntryView, InventoryView } from '@dnd/application';
-import { isEquippable, isPackSource, type Item, MAX_ATTUNED_ITEMS, type WeaponAttack } from '@dnd/domain';
+import {
+  campaignItemIdOf,
+  isEquippable,
+  isPackSource,
+  type Item,
+  MAX_ATTUNED_ITEMS,
+  type WeaponAttack,
+} from '@dnd/domain';
 import { compendiumHref } from '../../compendium/compendiumLinks';
-import { armorSummary, damageText, weaponSummary, weightText } from '../../compendium/presenters/itemLabels';
+import {
+  armorSummary,
+  damageText,
+  damageWithExtrasText,
+  weaponSummary,
+  weightText,
+} from '../../compendium/presenters/itemLabels';
+import { effectText } from '../../items/editor/effectLabels';
 import { signed } from '../wizard/wizardLabels';
 import { displayName, type InventoryModel, isStackable, placesFor } from './inventoryPresenter';
 
@@ -19,6 +33,8 @@ export interface ItemCardModel {
   readonly kind: string;
   readonly badges: readonly { readonly label: string; readonly magic: boolean }[];
   readonly stats: readonly CardStat[];
+  /** „Resistenz gegen Gift“ – was der Gegenstand am Bogen ändert */
+  readonly effects: readonly string[];
   /** Markdown */
   readonly description: string;
   readonly charges: { readonly remaining: number; readonly maximum: number } | null;
@@ -35,13 +51,24 @@ export interface ItemCardModel {
     readonly current: boolean;
   }[];
   readonly compendiumHref: string | null;
+  /** Nur eigene Gegenstände lassen sich bearbeiten. */
+  readonly editHref: string | null;
   readonly source: string;
+  /** Selbst gemacht: „Eigener Gegenstand“, „Von der Spielleitung“ oder „Homebrew“ – als Zeichen auf der Karte */
+  readonly homebrew: string | null;
+  /** Von der Spielleitung bekommen und noch nicht angesehen */
+  readonly received: boolean;
 }
 
 /** Die große Gegenstandskarte rechts neben den Kacheln */
 export function itemCardModel(
   view: InventoryEntryView,
-  context: { readonly model: InventoryModel; readonly inventory: InventoryView; readonly t: Translate },
+  context: {
+    readonly model: InventoryModel;
+    readonly inventory: InventoryView;
+    readonly characterId: string;
+    readonly t: Translate;
+  },
 ): ItemCardModel {
   return { ...describedItem(view, context), ...entryControls(view, context) };
 }
@@ -62,11 +89,14 @@ function describedItem(
     kind: kindText(item, t),
     badges: badgesOf(item, { tracksWeight: context.inventory.encumbrance !== null, t }),
     stats: statsOf(item, view.attack, t),
+    effects: item.changes.map((change) => effectText(change, t)).filter((text) => text !== ''),
     description: item.description,
     charges: item.charges === null ? null : { remaining: item.charges - entry.chargesUsed, maximum: item.charges },
-    compendiumHref:
-      entry.item.source === 'custom' ? null : compendiumHref({ kind: 'item', slug: item.slug, edition: item.edition }),
-    source: sourceText({ entry, item }, t),
+    compendiumHref: inCompendium(view)
+      ? compendiumHref({ kind: 'item', slug: item.slug, edition: item.edition })
+      : null,
+    source: sourceText(item, t),
+    homebrew: homebrewLabel({ entry, item }, t),
   };
 }
 
@@ -78,17 +108,19 @@ function missingItem(view: InventoryEntryView, t: Translate): ReturnType<typeof 
     kind: t('characters.inventory.missing'),
     badges: [],
     stats: [],
+    effects: [],
     description: '',
     charges: null,
     compendiumHref: null,
     source: '',
+    homebrew: null,
   };
 }
 
 /** Was der Spieler an diesem Eintrag ändern kann */
 function entryControls(
   view: InventoryEntryView,
-  context: { readonly model: InventoryModel; readonly inventory: InventoryView },
+  context: { readonly model: InventoryModel; readonly inventory: InventoryView; readonly characterId: string },
 ) {
   const { entry, item } = view;
   return {
@@ -100,11 +132,18 @@ function entryControls(
     stackable: isStackable(view),
     quantity: entry.quantity,
     favorite: entry.favorite,
+    received: entry.received,
+    editHref: entry.item.source === 'custom' ? `/characters/${context.characterId}/items/${entry.id}/edit` : null,
     places: placesFor(entry, context.model, context.inventory).map((place) => ({
       ...place,
       current: place.containerId === entry.containerId,
     })),
   };
+}
+
+/** Eigene Gegenstände und die der Spielleitung stehen in keiner Schatzkammer. */
+function inCompendium(view: InventoryEntryView): boolean {
+  return view.entry.item.source === 'compendium' && campaignItemIdOf(view.entry.item.reference.id) === null;
 }
 
 function kindText(item: Item, t: Translate): string {
@@ -143,7 +182,10 @@ function weaponStats(item: Item, attack: WeaponAttack | null, t: Translate): Car
   if (attack === null) {
     return [{ label: t('items.damage'), value: weaponSummary(weapon, t) }, ...range, ...mastery];
   }
-  const damage = attack.damage === null ? [] : [{ label: t('items.damage'), value: damageText(attack.damage, t) }];
+  const damage =
+    attack.damage === null && attack.extraDamage.length === 0
+      ? []
+      : [{ label: t('items.damage'), value: damageWithExtrasText(attack.damage, attack.extraDamage, t) }];
   const versatile =
     attack.versatileDamage === null
       ? []
@@ -179,12 +221,24 @@ function containerStats(item: Item, t: Translate): CardStat[] {
   return [{ label: t('items.capacity'), value }];
 }
 
-function sourceText(
+/** SRD oder Inhaltspaket als Text; Selbstgemachtes zeigt stattdessen das Homebrew-Zeichen (`homebrew`). */
+function sourceText(item: Item, t: Translate): string {
+  if (item.source === 'homebrew') {
+    return '';
+  }
+  return isPackSource(item.source) ? t('items.sources.pack') : t(`items.sources.${item.source}`);
+}
+
+/** Wer den Gegenstand gemacht hat – der Spieler selbst, die Spielleitung oder ein Homebrew-Eintrag */
+function homebrewLabel(
   { entry, item }: { readonly entry: InventoryEntryView['entry']; readonly item: Item },
   t: Translate,
-): string {
+): string | null {
   if (entry.item.source === 'custom') {
     return t('characters.inventory.custom');
   }
-  return isPackSource(item.source) ? t('items.sources.pack') : t(`items.sources.${item.source}`);
+  if (campaignItemIdOf(item.id) !== null) {
+    return t('characters.inventory.fromGameMaster');
+  }
+  return item.source === 'homebrew' ? t('items.sources.homebrew') : null;
 }

@@ -27,6 +27,8 @@ export interface Tile {
   /** null, wenn der Gegenstand nicht am Körper liegt oder sich nicht anlegen lässt */
   readonly equipped: boolean | null;
   readonly favorite: boolean;
+  /** Von der Spielleitung bekommen und noch nicht angesehen */
+  readonly received: boolean;
   /** Mit Knöpfen für die Anzahl (Fackeln, Bolzen …) */
   readonly stackable: boolean;
   readonly quantity: number;
@@ -184,6 +186,7 @@ function tile(
     attuned: entry.attuned,
     equipped: entry.containerId === null && item !== null && isEquippable(item) ? entry.equipped : null,
     favorite: entry.favorite,
+    received: entry.received,
     stackable: isStackable(view),
     quantity: entry.quantity,
     selected: entry.id === context.selectedId,

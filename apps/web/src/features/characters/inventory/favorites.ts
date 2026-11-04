@@ -1,5 +1,5 @@
 import type { InventoryView } from '@dnd/application';
-import { damageText } from '../../compendium/presenters/itemLabels';
+import { damageWithExtrasText } from '../../compendium/presenters/itemLabels';
 import { signed } from '../wizard/wizardLabels';
 import { displayName } from './inventoryPresenter';
 
@@ -21,7 +21,10 @@ export function favoriteRows(inventory: InventoryView, t: Translate): FavoriteRo
 
 function detailOf({ entry, item, attack }: InventoryView['entries'][number], t: Translate): string {
   if (attack !== null) {
-    const damage = attack.damage === null ? [] : [damageText(attack.damage, t)];
+    const damage =
+      attack.damage === null && attack.extraDamage.length === 0
+        ? []
+        : [damageWithExtrasText(attack.damage, attack.extraDamage, t)];
     return [signed(attack.attackBonus), ...damage].join(' · ');
   }
   if (item?.charges != null) {

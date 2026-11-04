@@ -21,6 +21,8 @@ function aWeapon(name: string, stats: Partial<WeaponStats>, changes: Partial<Ite
       category: 'simple',
       kind: 'melee',
       damage: { dice: '1W6', type: 'slashing' },
+      extraDamage: [],
+      ability: null,
       versatileDice: null,
       range: null,
       properties: [],
@@ -73,7 +75,40 @@ describe('weaponAttackOf', () => {
       attackBonus: 6,
       damage: { dice: '1W8', modifier: 3, type: 'slashing' },
       versatileDamage: { dice: '1W10', modifier: 3, type: 'slashing' },
+      extraDamage: [],
     });
+  });
+
+  it('Given ein Pakt-Schwert und Charisma 18, When angegriffen wird, Then zählt Charisma statt Stärke', () => {
+    const warlock = { ...sheet, abilities: { ...sheet.abilities, charisma: { score: 18, modifier: 4 } } };
+    const blade = aWeapon('Paktklinge', { properties: ['pactOfTheBlade'] });
+
+    expect(weaponAttackOf(blade, warlock, { proficient: true })?.ability).toBe('charisma');
+  });
+
+  it('Given ein Pakt-Schwert und Charisma 8, When angegriffen wird, Then bleibt es bei Stärke', () => {
+    const blade = aWeapon('Paktklinge', { properties: ['pactOfTheBlade'] });
+
+    expect(weaponAttackOf(blade, sheet, { proficient: true })?.ability).toBe('strength');
+  });
+
+  it('Given ein Stab mit fest eingestellter Weisheit, When angegriffen wird, Then zählt Weisheit (+1) auch ohne Finesse', () => {
+    const staff = aWeapon('Hirtenstab', { ability: 'wisdom' });
+
+    const result = weaponAttackOf(staff, sheet, { proficient: true });
+
+    expect([result?.ability, result?.attackBonus]).toEqual(['wisdom', 4]);
+  });
+
+  it('Given ein Dolch mit 1W4 Gift Zusatzschaden, When angegriffen wird, Then kommt das Gift ohne Modifikator dazu', () => {
+    const fang = aWeapon('Giftzahn', { extraDamage: [{ dice: '1W4', type: 'poison' }] }, { bonus: 1 });
+
+    const result = weaponAttackOf(fang, sheet, { proficient: true });
+
+    expect([result?.damage, result?.extraDamage]).toEqual([
+      { dice: '1W6', modifier: 4, type: 'slashing' },
+      [{ dice: '1W4', type: 'poison' }],
+    ]);
   });
 
   it('Given eine schwere Armbrust, When angegriffen wird, Then zählt Geschicklichkeit', () => {

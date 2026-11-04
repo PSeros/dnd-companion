@@ -15,11 +15,13 @@ import {
   type InventoryItem,
   isBaseItemFor,
   type Item,
+  markSeen,
   moveEntry,
   type NewInventoryEntry,
   payCoins,
   payCoinsWithChange,
   removeEntry,
+  reviseCustomItem,
   setAttunement,
   setEquipped,
   setFavorite,
@@ -45,6 +47,8 @@ export type InventoryChange =
       readonly quantity: number;
       readonly containerId: InventoryEntryId | null;
     }
+  | { readonly kind: 'updateCustomItem'; readonly entryId: InventoryEntryId; readonly item: CustomItem }
+  | { readonly kind: 'markSeen'; readonly entryId: InventoryEntryId }
   | { readonly kind: 'changeQuantity'; readonly entryId: InventoryEntryId; readonly delta: number }
   | { readonly kind: 'move'; readonly entryId: InventoryEntryId; readonly containerId: InventoryEntryId | null }
   | { readonly kind: 'remove'; readonly entryId: InventoryEntryId }
@@ -95,11 +99,12 @@ function applyEntryChange(
   change: Exclude<InventoryChange, CoinChange>,
   context: InventoryContext,
 ): Inventory {
+  if (isEntryEdit(change)) {
+    return applyEntryEdit(inventory, change, context);
+  }
   switch (change.kind) {
     case 'addItem':
       return addEntries(inventory, entriesForItem(change, context), context.resolve);
-    case 'addCustomItem':
-      return addEntries(inventory, [customEntry(change, context)], context.resolve);
     case 'changeQuantity':
       return changeQuantity(inventory, change);
     case 'move':
@@ -110,14 +115,50 @@ function applyEntryChange(
       return setAttunement(inventory, change, context.resolve);
     case 'setEquipped':
       return setEquipped(inventory, change, context.resolve);
-    case 'setFavorite':
-      return setFavorite(inventory, change);
     case 'useCharges':
       return useCharges(inventory, change, context.resolve);
   }
 }
 
+/** Eigene Gegenstände anlegen und ändern sowie die Marken Favorit und „Neu“ */
+type EntryEdit = Extract<InventoryChange, { kind: 'addCustomItem' | 'updateCustomItem' | 'setFavorite' | 'markSeen' }>;
+
+function isEntryEdit(change: InventoryChange): change is EntryEdit {
+  return ['addCustomItem', 'updateCustomItem', 'setFavorite', 'markSeen'].includes(change.kind);
+}
+
+function applyEntryEdit(inventory: Inventory, change: EntryEdit, context: InventoryContext): Inventory {
+  switch (change.kind) {
+    case 'addCustomItem':
+      return addEntries(inventory, [customEntry(change, context)], context.resolve);
+    case 'updateCustomItem':
+      return reviseCustomItem(
+        inventory,
+        { entryId: change.entryId, item: validCustomItem(change.item) },
+        context.resolve,
+      );
+    case 'setFavorite':
+      return setFavorite(inventory, change);
+    case 'markSeen':
+      return markSeen(inventory, change.entryId);
+  }
+}
+
 type AddItem = Extract<InventoryChange, { kind: 'addItem' }>;
+
+/** Was die Spielleitung gibt, landet am Körper und trägt die Marke „Neu“. */
+export function receiveItem(
+  inventory: Inventory,
+  gift: Pick<AddItem, 'itemId' | 'quantity' | 'baseItemId'>,
+  context: InventoryContext,
+): Inventory {
+  const before = new Set(inventory.entries.map((entry) => entry.id));
+  const next = applyInventoryChange(inventory, { kind: 'addItem', ...gift, containerId: null }, context);
+  return {
+    ...next,
+    entries: next.entries.map((entry) => (before.has(entry.id) ? entry : { ...entry, received: true })),
+  };
+}
 
 function entriesForItem(change: AddItem, context: InventoryContext): NewInventoryEntry[] {
   const item = itemOfEdition(change.itemId, context);
@@ -209,5 +250,6 @@ function newEntry(
     attuned: false,
     favorite: false,
     chargesUsed: 0,
+    received: false,
   };
 }

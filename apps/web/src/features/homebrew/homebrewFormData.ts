@@ -137,8 +137,12 @@ function featureContent(feature: z.infer<typeof featureSchema>): HomebrewContent
   };
 }
 
+/** Zauber und Fähigkeiten haben ein Textformular; Gegenstände bearbeitet der Gegenstands-Editor. */
+export type TextHomebrewKind = Exclude<HomebrewKind, 'item'>;
+export type TextHomebrewContent = Exclude<HomebrewContent, { readonly kind: 'item' }>;
+
 /** Vorbelegung eines neuen Eintrags */
-export function emptyHomebrewContent(kind: HomebrewKind): HomebrewContent {
+export function emptyHomebrewContent(kind: TextHomebrewKind): TextHomebrewContent {
   return kind === 'spell' ? { kind, spell: EMPTY_SPELL } : { kind, feature: EMPTY_FEATURE };
 }
 

@@ -10,7 +10,6 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } 
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { changeInventoryAction } from './actions';
-import { CustomItemForm } from './CustomItemForm';
 import type { Place } from './inventoryPresenter';
 import type { BaseOption, ItemOption } from './itemOptions';
 
@@ -23,10 +22,9 @@ export interface AddItemProps {
   readonly places: readonly Place[];
 }
 
-/** Aus der Schatzkammer oder als eigener Gegenstand; der Dialog bleibt offen, damit mehreres nacheinander geht. */
+/** Aus der Schatzkammer; der Dialog bleibt offen, damit mehreres nacheinander geht. */
 export function AddItemDialog(props: AddItemProps) {
   const t = useTranslations('characters.inventory');
-  const [tab, setTab] = useState<'catalog' | 'custom'>('catalog');
   const [status, setStatus] = useState<string | null>(null);
   return (
     <Dialog onOpenChange={() => setStatus(null)}>
@@ -39,28 +37,7 @@ export function AddItemDialog(props: AddItemProps) {
       <DialogContent className="flex max-h-[90vh] flex-col gap-3 sm:max-w-2xl">
         <DialogTitle className="font-display text-xl">{t('dialog.title')}</DialogTitle>
         <DialogDescription>{t('dialog.intro')}</DialogDescription>
-        <div role="tablist" className="flex gap-1 border-b">
-          {(['catalog', 'custom'] as const).map((key) => (
-            <button
-              key={key}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              onClick={() => setTab(key)}
-              className={cn(
-                '-mb-px border-b-2 px-3 py-2 text-sm',
-                tab === key ? 'border-primary text-buff-foreground' : 'border-transparent text-muted-foreground',
-              )}
-            >
-              {t(key === 'catalog' ? 'dialog.tabCatalog' : 'dialog.tabCustom')}
-            </button>
-          ))}
-        </div>
-        {tab === 'catalog' ? (
-          <CatalogPicker {...props} onAdded={setStatus} />
-        ) : (
-          <CustomItemForm characterId={props.characterId} places={props.places} onAdded={setStatus} />
-        )}
+        <CatalogPicker {...props} onAdded={setStatus} />
         <p role="status" className="min-h-5 text-sm text-muted-foreground">
           {status}
         </p>

@@ -1,4 +1,5 @@
 import type {
+  CampaignItemRepository,
   CampaignRepository,
   CharacterRepository,
   HomebrewRepository,
@@ -10,6 +11,8 @@ import type {
 import type {
   Campaign,
   CampaignId,
+  CampaignItem,
+  CampaignItemId,
   CampaignInvite,
   Character,
   CharacterId,
@@ -23,6 +26,7 @@ import { VersionedTable } from './versionedTable';
 
 interface Tables {
   readonly campaigns: VersionedTable<Campaign>;
+  readonly campaignItems: VersionedTable<CampaignItem>;
   readonly invites: VersionedTable<CampaignInvite>;
   readonly homebrew: VersionedTable<HomebrewEntry>;
   readonly characters: VersionedTable<Character>;
@@ -33,6 +37,7 @@ interface Tables {
 export class InMemoryUnitOfWork implements UnitOfWork {
   private tables: Tables = {
     campaigns: new VersionedTable<Campaign>('Campaign'),
+    campaignItems: new VersionedTable<CampaignItem>('CampaignItem'),
     invites: new VersionedTable<CampaignInvite>('CampaignInvite'),
     homebrew: new VersionedTable<HomebrewEntry>('HomebrewEntry'),
     characters: new VersionedTable<Character>('Character'),
@@ -42,6 +47,7 @@ export class InMemoryUnitOfWork implements UnitOfWork {
   async run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
     const draft: Tables = {
       campaigns: this.tables.campaigns.copy(),
+      campaignItems: this.tables.campaignItems.copy(),
       invites: this.tables.invites.copy(),
       homebrew: this.tables.homebrew.copy(),
       characters: this.tables.characters.copy(),
@@ -49,6 +55,7 @@ export class InMemoryUnitOfWork implements UnitOfWork {
     };
     const result = await work({
       campaigns: new InMemoryCampaignRepository(draft.campaigns),
+      campaignItems: new InMemoryCampaignItemRepository(draft.campaignItems),
       invites: new InMemoryInviteRepository(draft.invites),
       homebrew: new InMemoryHomebrewRepository(draft.homebrew),
       characters: new InMemoryCharacterRepository(draft.characters),
@@ -72,6 +79,30 @@ class InMemoryCampaignRepository implements CampaignRepository {
 
   async save(campaign: Campaign): Promise<void> {
     this.table.save(campaign.id, campaign);
+  }
+}
+
+class InMemoryCampaignItemRepository implements CampaignItemRepository {
+  constructor(private readonly table: VersionedTable<CampaignItem>) {}
+
+  async findById(id: CampaignItemId): Promise<CampaignItem | null> {
+    return this.table.get(id);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly CampaignItem[]> {
+    return this.table.values().filter((item) => item.campaignId === campaignId);
+  }
+
+  async findByIds(ids: readonly CampaignItemId[]): Promise<readonly CampaignItem[]> {
+    return this.table.values().filter((item) => ids.includes(item.id));
+  }
+
+  async save(item: CampaignItem): Promise<void> {
+    this.table.save(item.id, item);
+  }
+
+  async delete(id: CampaignItemId): Promise<void> {
+    this.table.delete(id);
   }
 }
 

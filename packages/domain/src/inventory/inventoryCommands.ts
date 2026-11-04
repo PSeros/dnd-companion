@@ -3,6 +3,7 @@ import { equipmentSlotOf, isEquippable } from './equipment';
 import {
   attunedCount,
   contentsOf,
+  type CustomItem,
   type EntryResolver,
   findEntry,
   type Inventory,
@@ -134,6 +135,37 @@ export function setFavorite(
   change: { readonly entryId: InventoryEntryId; readonly favorite: boolean },
 ): Inventory {
   return replaceEntry(inventory, { ...findEntry(inventory, change.entryId), favorite: change.favorite });
+}
+
+/** Die Marke „Neu“ verschwindet, sobald der Besitzer den Gegenstand ansieht. */
+export function markSeen(inventory: Inventory, entryId: InventoryEntryId): Inventory {
+  return replaceEntry(inventory, { ...findEntry(inventory, entryId), received: false });
+}
+
+/**
+ * Ändert die Werte eines eigenen Gegenstands. Was nicht mehr passt, fällt weg: Einstimmung, verbrauchte Ladungen über
+ * dem neuen Höchstwert, „angelegt“; ein Behälter mit Inhalt bleibt Behälter.
+ */
+export function reviseCustomItem(
+  inventory: Inventory,
+  change: { readonly entryId: InventoryEntryId; readonly item: CustomItem },
+  resolve: EntryResolver,
+): Inventory {
+  const entry = findEntry(inventory, change.entryId);
+  if (entry.item.source !== 'custom') {
+    throw new InvalidInventoryEntryError('notCustom');
+  }
+  if (!change.item.container && contentsOf(inventory, entry.id).length > 0) {
+    throw new InvalidContainerError('notAContainer');
+  }
+  const revised: InventoryEntry = {
+    ...entry,
+    item: { source: 'custom', custom: change.item },
+    attuned: entry.attuned && change.item.attunement,
+    chargesUsed: Math.min(entry.chargesUsed, change.item.charges ?? 0),
+  };
+  const item = resolve(revised);
+  return replaceEntry(inventory, { ...revised, equipped: revised.equipped && item !== null && isEquippable(item) });
 }
 
 /** Positives `delta` verbraucht Ladungen, negatives gewinnt sie zurück – jeweils bis zur Grenze. */

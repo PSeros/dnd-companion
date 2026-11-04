@@ -47,6 +47,7 @@ export const CAMPAIGN_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'combat', segment: 'combat', icon: Swords, available: false },
   { key: 'spells', segment: 'spells', icon: Sparkles, available: true },
   { key: 'abilities', segment: 'abilities', icon: Wand, available: true },
+  { key: 'items', segment: 'items', icon: Gem, available: true },
   { key: 'rules', segment: 'rules', icon: Scale, available: true },
   { key: 'sessions', segment: 'sessions', icon: ScrollText, available: false },
   { key: 'wiki', segment: 'wiki', icon: BookOpen, available: false },

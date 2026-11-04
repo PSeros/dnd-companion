@@ -178,6 +178,8 @@ function weaponOf(weapon: NonNullable<ItemPackEntry['weapon']>): Item['weapon'] 
     category: weapon.category,
     kind: weapon.kind,
     damage: parseDamage(weapon.damage),
+    extraDamage: [],
+    ability: null,
     ...parseWeaponProperties(weapon.properties),
     propertiesText: weapon.properties,
     mastery: weapon.mastery ?? null,

@@ -35,6 +35,8 @@ const longsword = anItem({
     category: 'martial',
     kind: 'melee',
     damage: { dice: '1W8', type: 'slashing' },
+    extraDamage: [],
+    ability: null,
     versatileDice: '1W10',
     range: null,
     properties: ['versatile'],

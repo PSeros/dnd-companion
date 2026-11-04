@@ -20,6 +20,7 @@ function aView(id: string, item = anItem({ name: id }), changes: Partial<Invento
       attuned: false,
       favorite: false,
       chargesUsed: 0,
+      received: false,
       ...changes,
     },
     item,
@@ -135,7 +136,7 @@ describe('itemCardModel', () => {
     const inventory = anInventory([ring], { attuned: 3 });
     const model = inventoryModel(inventory, { selectedId: 'Ring', t });
 
-    const card = itemCardModel(ring, { model, inventory, t });
+    const card = itemCardModel(ring, { model, inventory, characterId: 'c1', t });
 
     expect([card.attunement, card.badges.map((badge) => badge.label)]).toEqual([
       { attuned: false, blocked: true },
@@ -150,7 +151,7 @@ describe('itemCardModel', () => {
     const inventory = anInventory([backpack, dagger]);
     const model = inventoryModel(inventory, { selectedId: 'Dolch', t });
 
-    const card = itemCardModel(dagger, { model, inventory, t });
+    const card = itemCardModel(dagger, { model, inventory, characterId: 'c1', t });
 
     expect(card.equipped).toBe(false);
   });

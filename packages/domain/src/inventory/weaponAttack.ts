@@ -1,7 +1,7 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { DamageType } from '../combat/damage';
 import type { WeaponCondition } from '../compendium/feature';
-import type { Item, WeaponStats } from '../compendium/item';
+import type { DamagePart, Item, WeaponStats } from '../compendium/item';
 import { normalizeSearchText } from '../compendium/searchText';
 import type { DerivedSheet } from '../sheet/derivedSheet';
 
@@ -20,13 +20,15 @@ export interface WeaponAttack {
   readonly damage: WeaponDamage | null;
   /** Schaden bei zweihändiger Führung (Vielseitig) */
   readonly versatileDamage: WeaponDamage | null;
+  /** Kommt bei jedem Treffer dazu, ohne Modifikator */
+  readonly extraDamage: readonly DamagePart[];
 }
 
 type AttackSheet = Pick<DerivedSheet, 'abilities' | 'proficiencyBonus' | 'attackRolls' | 'weaponEffects'>;
 
 /**
  * Angriff und Schaden mit einer Waffe: Finesse nimmt das bessere von Stärke und Geschicklichkeit,
- * Fernkampfwaffen Geschicklichkeit, alle anderen Stärke (auch beim Werfen).
+ * Fernkampfwaffen Geschicklichkeit, alle anderen Stärke (auch beim Werfen); Pakt der Klinge erlaubt zusätzlich Charisma.
  */
 export function weaponAttackOf(
   item: Item,
@@ -52,6 +54,7 @@ export function weaponAttackOf(
       weapon.damage === null || weapon.versatileDice === null
         ? null
         : { dice: weapon.versatileDice, modifier, type: weapon.damage.type },
+    extraDamage: weapon.extraDamage,
   };
 }
 
@@ -67,11 +70,21 @@ function weaponConditionMet(condition: WeaponCondition, weapon: WeaponStats): bo
   }
 }
 
+/** Ein fest eingestelltes Attribut gilt immer; sonst zählt das beste der erlaubten, bei Gleichstand das erste. */
 function attackAbility(weapon: WeaponStats, sheet: AttackSheet): Ability {
-  if (weapon.properties.includes('finesse')) {
-    return sheet.abilities.dexterity.modifier > sheet.abilities.strength.modifier ? 'dexterity' : 'strength';
+  if (weapon.ability !== null) {
+    return weapon.ability;
   }
-  return weapon.kind === 'ranged' ? 'dexterity' : 'strength';
+  return allowedAbilities(weapon).reduce((best, ability) =>
+    sheet.abilities[ability].modifier > sheet.abilities[best].modifier ? ability : best,
+  );
+}
+
+function allowedAbilities(weapon: WeaponStats): readonly [Ability, ...Ability[]] {
+  const usual: readonly [Ability, ...Ability[]] = weapon.properties.includes('finesse')
+    ? ['strength', 'dexterity']
+    : [weapon.kind === 'ranged' ? 'dexterity' : 'strength'];
+  return weapon.properties.includes('pactOfTheBlade') ? [...usual, 'charisma'] : usual;
 }
 
 /**

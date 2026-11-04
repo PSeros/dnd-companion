@@ -5,11 +5,13 @@ import { homebrewId } from '../compendium/contentSource';
 import { type Feature, NO_MECHANICS } from '../compendium/feature';
 import { slugify } from '../compendium/slug';
 import type { Spell } from '../compendium/spell';
-import type { CampaignId, HomebrewId, UserId } from '../shared/ids';
+import type { Item } from '../compendium/item';
+import { type Inventory, itemFromCustom } from '../inventory/inventory';
+import { asHomebrewId, type CampaignId, type HomebrewId, type UserId } from '../shared/ids';
 import type { HomebrewContent } from './homebrewContent';
 import { validateHomebrewContent } from './homebrewValidation';
 
-/** Eigener Zauber oder eigene Fähigkeit eines Benutzers; sichtbar für ihn und die Abenteuer, mit denen er sie teilt. */
+/** Eigener Zauber, eigene Fähigkeit oder eigener Gegenstand; sichtbar für den Besitzer und die Abenteuer, mit denen er sie teilt. */
 export interface HomebrewEntry {
   readonly id: HomebrewId;
   readonly ownerId: UserId;
@@ -61,7 +63,7 @@ export interface HomebrewRevision {
   readonly now: Date;
 }
 
-/** Die Art (Zauber/Fähigkeit) bleibt, die Regelversion auch – geteilte Abenteuer verlassen sich darauf. */
+/** Die Art (Zauber/Fähigkeit/Gegenstand) bleibt, die Regelversion auch – geteilte Abenteuer verlassen sich darauf. */
 export function reviseHomebrewEntry(entry: HomebrewEntry, revision: HomebrewRevision): HomebrewEntry {
   assertHomebrewOwner(entry, revision.actorId);
   if (revision.content.kind !== entry.content.kind) {
@@ -110,7 +112,14 @@ export function isHomebrewVisibleTo(
 }
 
 export function homebrewName(entry: HomebrewEntry): string {
-  return entry.content.kind === 'spell' ? entry.content.spell.name : entry.content.feature.name;
+  switch (entry.content.kind) {
+    case 'spell':
+      return entry.content.spell.name;
+    case 'feature':
+      return entry.content.feature.name;
+    case 'item':
+      return entry.content.item.name;
+  }
 }
 
 /** Lesbar und trotzdem eindeutig, auch wenn Homebrew wie ein SRD-Eintrag heißt: „feenstaub-1a2b3c4d“ */
@@ -136,6 +145,36 @@ export function homebrewFeature(entry: HomebrewEntry): Feature | null {
     species: feature.kind === 'speciesTrait' ? feature.origin : null,
     ...identity(entry),
   };
+}
+
+const ITEM_ID_PREFIX = 'homebrew:';
+
+/**
+ * Gegenstände tragen die Kennung des Eintrags (`homebrew:<uuid>`), nicht den Namen: Inventare finden sie so auch dann,
+ * wenn das Teilen endet – wer den Gegenstand hat, behält ihn.
+ */
+export function homebrewItem(entry: HomebrewEntry): Item | null {
+  if (entry.content.kind !== 'item') {
+    return null;
+  }
+  return itemFromCustom(entry.content.item, {
+    id: `${ITEM_ID_PREFIX}${entry.id}`,
+    slug: homebrewSlug(entry),
+    edition: entry.edition,
+  });
+}
+
+/** Die Eintrags-Kennung hinter `homebrew:<uuid>` eines Gegenstands im Inventar; null für alles andere */
+export function homebrewItemIdOf(contentId: string): HomebrewId | null {
+  return contentId.startsWith(ITEM_ID_PREFIX) ? asHomebrewId(contentId.slice(ITEM_ID_PREFIX.length)) : null;
+}
+
+/** Homebrew-Gegenstände, auf die ein Inventar verweist */
+export function referencedHomebrewItemIds(inventory: Inventory): HomebrewId[] {
+  const ids = inventory.entries.flatMap((entry) =>
+    entry.item.source === 'compendium' ? (homebrewItemIdOf(entry.item.reference.id) ?? []) : [],
+  );
+  return [...new Set(ids)];
 }
 
 function identity(entry: HomebrewEntry) {

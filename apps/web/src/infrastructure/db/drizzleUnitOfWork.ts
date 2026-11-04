@@ -1,4 +1,5 @@
 import type { Repositories, UnitOfWork } from '@dnd/application';
+import { DrizzleCampaignItemRepository } from '../campaignItems/drizzleCampaignItemRepository';
 import { DrizzleCampaignRepository } from '../campaigns/drizzleCampaignRepository';
 import { DrizzleInviteRepository } from '../campaigns/drizzleInviteRepository';
 import { DrizzleCharacterRepository } from '../characters/drizzleCharacterRepository';
@@ -13,6 +14,7 @@ export class DrizzleUnitOfWork implements UnitOfWork {
     return this.database.transaction((tx) =>
       work({
         campaigns: new DrizzleCampaignRepository(tx),
+        campaignItems: new DrizzleCampaignItemRepository(tx),
         invites: new DrizzleInviteRepository(tx),
         homebrew: new DrizzleHomebrewRepository(tx),
         characters: new DrizzleCharacterRepository(tx),

@@ -38,6 +38,14 @@ export class HomebrewNotFoundError extends Error {
   }
 }
 
+/** Gilt auch für geheime Gegenstände – Mitspieler erfahren nicht, dass es sie gibt. */
+export class CampaignItemNotFoundError extends Error {
+  constructor(id: string) {
+    super(`Gegenstand ${id} nicht gefunden`);
+    this.name = 'CampaignItemNotFoundError';
+  }
+}
+
 /** Gilt auch für fremde Charaktere – deren Existenz wird nicht verraten. */
 export class CharacterNotFoundError extends Error {
   constructor(id: string) {

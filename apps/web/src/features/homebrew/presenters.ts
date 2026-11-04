@@ -1,5 +1,5 @@
 import type { CampaignSummary } from '@dnd/application';
-import { type Edition, type HomebrewEntry, homebrewName, homebrewSlug } from '@dnd/domain';
+import { type Edition, type HomebrewEntry, type HomebrewKind, homebrewName, homebrewSlug } from '@dnd/domain';
 
 export interface HomebrewListItem {
   readonly id: string;
@@ -20,8 +20,14 @@ export interface ShareOption {
   readonly compatible: boolean;
 }
 
+const COMPENDIUM_SECTIONS: Readonly<Record<HomebrewKind, string>> = {
+  spell: 'spells',
+  feature: 'abilities',
+  item: 'items',
+};
+
 export function homebrewListItem(entry: HomebrewEntry, campaigns: readonly CampaignSummary[]): HomebrewListItem {
-  const section = entry.content.kind === 'spell' ? 'spells' : 'abilities';
+  const section = COMPENDIUM_SECTIONS[entry.content.kind];
   return {
     id: entry.id,
     name: homebrewName(entry),

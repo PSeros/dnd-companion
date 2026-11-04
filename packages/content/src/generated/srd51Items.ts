@@ -451,6 +451,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "loading",
@@ -496,6 +498,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "loading",
@@ -541,6 +545,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W10",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "loading",
@@ -783,6 +789,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "light",
         "thrown"
@@ -938,6 +946,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "loading"
@@ -1425,6 +1435,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "light",
@@ -1467,6 +1479,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "light",
@@ -1563,6 +1577,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile",
         "thrown"
@@ -1604,6 +1620,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile",
         "thrown"
@@ -2557,6 +2575,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -3141,6 +3161,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W10",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "reach",
@@ -3422,6 +3444,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "2W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "twoHanded"
@@ -3780,6 +3804,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W10",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "reach",
@@ -4228,6 +4254,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile"
       ],
@@ -4633,6 +4661,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "light"
       ],
@@ -4780,6 +4810,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile"
       ],
@@ -4820,6 +4852,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -4907,6 +4941,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "light"
@@ -4945,6 +4981,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "light"
@@ -5009,6 +5047,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "twoHanded"
@@ -5053,6 +5093,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "light"
@@ -5120,6 +5162,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "heavy",
@@ -5165,6 +5209,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile"
       ],
@@ -5205,6 +5251,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W12",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "special",
         "reach"
@@ -5404,6 +5452,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "light",
         "thrown"
@@ -5791,6 +5841,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -5875,6 +5927,8 @@ export const SRD51_ITEMS: readonly Item[] = [
       "category": "martial",
       "kind": "ranged",
       "damage": null,
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "special",
         "thrown"
@@ -6148,6 +6202,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "reach"
@@ -6364,6 +6420,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W10",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "reach",
@@ -6540,6 +6598,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse"
       ],
@@ -8083,6 +8143,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition"
       ],
@@ -8402,6 +8464,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "ammunition",
         "heavy",
@@ -8571,6 +8635,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "light"
       ],
@@ -8709,6 +8775,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile"
       ],
@@ -8749,6 +8817,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile",
         "thrown"
@@ -9430,6 +9500,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile"
       ],
@@ -9470,6 +9542,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -9505,6 +9579,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -9540,6 +9616,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -9575,6 +9653,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [],
       "versatileDice": null,
       "range": null,
@@ -10874,6 +10954,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W4",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "finesse",
         "thrown"
@@ -10918,6 +11000,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "thrown"
       ],
@@ -10958,6 +11042,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W6",
         "type": "piercing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "thrown"
       ],
@@ -11613,6 +11699,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W12",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "twoHanded"
@@ -11654,6 +11742,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "2W6",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "twoHanded"
@@ -11695,6 +11785,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "twoHanded"
       ],
@@ -11735,6 +11827,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "2W6",
         "type": "slashing"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "heavy",
         "twoHanded"
@@ -11824,6 +11918,8 @@ export const SRD51_ITEMS: readonly Item[] = [
         "dice": "1W8",
         "type": "bludgeoning"
       },
+      "extraDamage": [],
+      "ability": null,
       "properties": [
         "versatile"
       ],

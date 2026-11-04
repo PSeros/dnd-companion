@@ -1,13 +1,11 @@
-import { CharacterNotFoundError, type CharacterView } from '@dnd/application';
-import { asCharacterId, type Edition, type UserId } from '@dnd/domain';
+import type { CharacterView } from '@dnd/application';
+import type { Edition, UserId } from '@dnd/domain';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata, Route } from 'next';
 import Link from 'next/link';
-import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
-import { cache } from 'react';
-import { z } from 'zod';
 import type { SearchParamValues } from '@/features/compendium/urlParams';
+import { loadCharacterView } from '@/features/characters/loadCharacterView';
 import { CharacterSheet } from '@/features/characters/sheet/CharacterSheet';
 import { itemOptionsOf } from '@/features/characters/inventory/itemOptions';
 import {
@@ -16,44 +14,23 @@ import {
   sheetTabFromParams,
 } from '@/features/characters/sheet/sheetPresenter';
 import { serverContainer } from '@/server/compositionRoot';
-import { requireUser } from '@/server/session';
 
 type Props = {
   readonly params: Promise<{ id: string }>;
   readonly searchParams: Promise<SearchParamValues>;
 };
 
-/** Für Seite und Metadaten gemeinsam; fremde oder unbekannte Charaktere ergeben eine 404. */
-const loadCharacter = cache(async (id: string) => {
-  const user = await requireUser();
-  const characterId = z.uuid().safeParse(id);
-  if (!characterId.success) {
-    notFound();
-  }
-  try {
-    return await serverContainer().useCases.getCharacter.execute({
-      actorId: user.id,
-      characterId: asCharacterId(characterId.data),
-    });
-  } catch (error) {
-    if (error instanceof CharacterNotFoundError) {
-      notFound();
-    }
-    throw error;
-  }
-});
-
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  return { title: (await loadCharacter((await params).id)).character.name };
+  return { title: (await loadCharacterView((await params).id)).character.name };
 }
 
 export default async function CharacterPage({ params, searchParams }: Props) {
   const [{ id }, query, t] = await Promise.all([params, searchParams, getTranslations('characters')]);
-  const view = await loadCharacter(id);
+  const view = await loadCharacterView(id);
   const tab = sheetTabFromParams(query);
   const owner = view.access === 'owner';
   const [inventory, profile, spells] = await Promise.all([
-    tab === 'inventory' ? inventoryInput(view.character.edition, query) : null,
+    tab === 'inventory' ? inventoryInput(view.character, query) : null,
     tab === 'profile' && owner ? profileInput(view.character.ownerId, view.character.edition) : null,
     tab === 'spells' && owner ? spellsInput(view.character.ownerId, view.character.edition) : null,
   ]);
@@ -114,10 +91,13 @@ async function spellsInput(ownerId: UserId, edition: Edition) {
   };
 }
 
-/** Die Schatzkammer der Regelversion für den Dialog „Gegenstand hinzufügen“ */
-async function inventoryInput(edition: Edition, query: SearchParamValues) {
+/** Die Schatzkammer der Regelversion samt Homebrew des Besitzers für den Dialog „Gegenstand hinzufügen“ */
+async function inventoryInput(
+  { ownerId, edition }: { readonly ownerId: UserId; readonly edition: Edition },
+  query: SearchParamValues,
+) {
   const [items, t] = await Promise.all([
-    serverContainer().useCases.searchItems.execute({ filter: { edition } }),
+    serverContainer().useCases.searchItems.execute({ filter: { edition }, scope: { viewerId: ownerId } }),
     getTranslations(),
   ]);
   return { selectedId: inventoryEntryFromParams(query), ...itemOptionsOf(items, t) };

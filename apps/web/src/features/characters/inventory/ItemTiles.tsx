@@ -158,6 +158,11 @@ function TileView({ characterId, tile }: { readonly characterId: string; readonl
       <span className="pointer-events-none relative flex items-center gap-1.5">
         <ItemIconView icon={tile.icon} magic={tile.magic} />
         {tile.attuned && <Diamond aria-label={t('attuned')} className="size-3 fill-primary text-primary" />}
+        {tile.received && (
+          <span className="rounded-full bg-primary px-1.5 text-[10px] leading-4 font-semibold text-primary-foreground">
+            {t('received')}
+          </span>
+        )}
       </span>
       <span className="pointer-events-none relative text-sm leading-snug font-medium text-heading">{tile.name}</span>
       <span className="pointer-events-none relative mt-auto flex min-h-7 items-center justify-between gap-1.5">
@@ -175,6 +180,7 @@ function tileClasses(tile: Tile, drag: { readonly dragging: boolean; readonly st
     'relative flex min-h-30 touch-manipulation flex-col gap-1.5 rounded-xl border p-2.5 select-none',
     '[-webkit-touch-callout:none]',
     tile.selected ? 'border-primary bg-secondary' : 'bg-card hover:border-primary/40',
+    tile.received && !tile.selected && 'border-primary/70',
     drag.dragging && 'opacity-40',
     drag.state === 'allowed' && 'border-dashed border-primary/60',
     drag.state === 'over' && 'border-primary bg-secondary ring-2 ring-primary/50',

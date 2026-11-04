@@ -18,6 +18,7 @@ function aView(name: string, changes: { container?: boolean; containerId?: strin
       attuned: false,
       favorite: false,
       chargesUsed: 0,
+      received: false,
     },
     item: anItem({ name, container: changes.container === true ? { capacity: 15, weightless: false } : null }),
     attack: null,

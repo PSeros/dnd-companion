@@ -85,6 +85,8 @@ export const CHARACTER_ITEMS = [
       category: 'simple',
       kind: 'melee',
       damage: { dice: '1W4', type: 'piercing' },
+      extraDamage: [],
+      ability: null,
       versatileDice: null,
       range: { normal: 6, long: 18 },
       properties: ['finesse', 'light', 'thrown'],
@@ -200,15 +202,17 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly changeAdjustments;
   readonly getLevelUpOptions;
   readonly updateCharacter;
+  /** Erst nach `super` verfügbar, darum als Feld: Kompendium und Benutzer kommen von der Basisklasse. */
+  protected readonly characterDeps = {
+    ...this.compendiumDeps,
+    ids: new SequentialIdGenerator('character'),
+    images: new PassThroughImageProcessor(),
+    users: this.users,
+  };
 
   constructor(content: CatalogContent = CHARACTER_CATALOG) {
     super(content);
-    const deps = {
-      ...this.compendiumDeps,
-      ids: new SequentialIdGenerator('character'),
-      images: new PassThroughImageProcessor(),
-      users: this.users,
-    };
+    const deps = this.characterDeps;
     this.listBuildOptions = new ListBuildOptions(deps);
     this.createCharacter = new CreateCharacter(deps);
     this.listMyCharacters = new ListMyCharacters(deps);

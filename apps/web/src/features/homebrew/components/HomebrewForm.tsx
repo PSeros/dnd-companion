@@ -1,6 +1,6 @@
 'use client';
 
-import type { Edition, HomebrewContent, HomebrewKind } from '@dnd/domain';
+import type { Edition } from '@dnd/domain';
 import { Save } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
@@ -11,14 +11,14 @@ import { FormError } from '../../shared/FormError';
 import { FormSuccess } from '../../shared/FormSuccess';
 import { IDLE_FORM_STATE } from '../../shared/formState';
 import { createHomebrewAction, updateHomebrewAction } from '../actions';
-import { emptyHomebrewContent, FIELD } from '../homebrewFormData';
+import { emptyHomebrewContent, FIELD, type TextHomebrewContent, type TextHomebrewKind } from '../homebrewFormData';
 import { FeatureFields } from './FeatureFields';
 import { MarkdownField } from './MarkdownField';
 import { SpellFields } from './SpellFields';
 
 export type HomebrewFormTarget =
-  | { readonly mode: 'create'; readonly kind: HomebrewKind; readonly edition: Edition }
-  | { readonly mode: 'edit'; readonly id: string; readonly content: HomebrewContent };
+  | { readonly mode: 'create'; readonly kind: TextHomebrewKind; readonly edition: Edition }
+  | { readonly mode: 'edit'; readonly id: string; readonly content: TextHomebrewContent };
 
 /** Ein Formular für Zauber und Fähigkeiten: gemeinsame Felder oben, artspezifische dazwischen. */
 export function HomebrewForm({ target }: { readonly target: HomebrewFormTarget }) {

@@ -1,7 +1,9 @@
 'use server';
 
 import { type CharacterId, type CoinAmount, NotEnoughCoinsError } from '@dnd/domain';
+import type { Route } from 'next';
 import { revalidatePath } from 'next/cache';
+import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';
 import { serverContainer } from '@/server/compositionRoot';
@@ -9,6 +11,7 @@ import { requireUser } from '@/server/session';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../../shared/attemptAction';
 import type { FormState } from '../../shared/formState';
 import { parseCoinBooking } from './coinInput';
+import { inventoryHref, inventoryTabHref } from './inventoryHref';
 import { parseInventoryChange } from './inventoryChangeSchema';
 import { parseCharacterId } from '../characterIdParam';
 
@@ -27,6 +30,23 @@ export async function changeInventoryAction(characterId: string, input: unknown)
     serverContainer().useCases.changeInventory.execute({ actorId: user.id, characterId: id, change }),
   );
   return afterChange(id, outcome);
+}
+
+/** Neuer eigener Gegenstand (`entryId` null) oder geänderte Werte eines bestehenden; danach zurück ins Inventar */
+export async function saveCustomItemAction(
+  characterId: string,
+  entryId: string | null,
+  input: { readonly item: unknown },
+): Promise<FormState> {
+  const change =
+    entryId === null
+      ? { kind: 'addCustomItem', item: input.item, quantity: 1, containerId: null }
+      : { kind: 'updateCustomItem', entryId, item: input.item };
+  const state = await changeInventoryAction(characterId, change);
+  if (state.status === 'error') {
+    return state;
+  }
+  redirect((entryId === null ? inventoryTabHref(characterId) : inventoryHref(characterId, entryId)) as Route);
 }
 
 /** „−12 GM“ zahlt, „30 SM“ nimmt ein; „Wechseln und zahlen“ schickt den Betrag als `exchange` zurück. */

@@ -1,6 +1,7 @@
 import type { InventoryChange } from '@dnd/application';
-import { asInventoryEntryId, COINS, ITEM_CATEGORIES, ITEM_RARITIES } from '@dnd/domain';
+import { asInventoryEntryId, COINS } from '@dnd/domain';
 import { z } from 'zod';
+import { customItemSchema } from '../../items/customItemSchema';
 
 const MAX_ID_LENGTH = 160;
 const MAX_QUANTITY = 10_000;
@@ -21,17 +22,10 @@ const changeSchema = z.discriminatedUnion('kind', [
     kind: z.literal('addCustomItem'),
     quantity,
     containerId,
-    item: z.strictObject({
-      name: z.string().max(200),
-      category: z.enum(ITEM_CATEGORIES),
-      rarity: z.enum(ITEM_RARITIES).nullable(),
-      weight: z.number().nullable(),
-      attunement: z.boolean(),
-      charges: z.int().nullable(),
-      container: z.boolean(),
-      description: z.string().max(10_000),
-    }),
+    item: customItemSchema,
   }),
+  z.strictObject({ kind: z.literal('updateCustomItem'), entryId, item: customItemSchema }),
+  z.strictObject({ kind: z.literal('markSeen'), entryId }),
   z.strictObject({ kind: z.literal('changeQuantity'), entryId, delta }),
   z.strictObject({ kind: z.literal('move'), entryId, containerId }),
   z.strictObject({ kind: z.literal('remove'), entryId }),

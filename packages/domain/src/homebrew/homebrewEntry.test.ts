@@ -7,6 +7,8 @@ import {
   type HomebrewEntry,
   HomebrewPermissionError,
   homebrewFeature,
+  homebrewItem,
+  homebrewItemIdOf,
   homebrewSpell,
   isHomebrewVisibleTo,
   reviseHomebrewEntry,
@@ -173,5 +175,63 @@ describe('isHomebrewVisibleTo', () => {
 
   it('verbirgt Homebrew vor anderen', () => {
     expect(isHomebrewVisibleTo(shared, { userId: stranger, campaignIds: [asCampaignId('anderes')] })).toBe(false);
+  });
+});
+
+const fang: HomebrewContent = {
+  kind: 'item',
+  item: {
+    name: ' Giftzahn ',
+    category: 'weapon',
+    rarity: 'rare',
+    weight: 0.5,
+    cost: { amount: 500, coin: 'gp' },
+    attunement: false,
+    charges: null,
+    container: false,
+    weapon: {
+      category: 'simple',
+      kind: 'melee',
+      ability: null,
+      damage: { dice: '1W4', type: 'piercing' },
+      extraDamage: [{ dice: '1W4', type: 'poison' }],
+      versatileDice: null,
+      range: null,
+      properties: ['finesse'],
+      propertiesText: 'Finesse',
+      mastery: null,
+    },
+    armor: null,
+    bonus: null,
+    changes: [],
+    description: '',
+  },
+};
+
+describe('homebrewItem', () => {
+  const id = asHomebrewId('1a2b3c4d-0000-4000-8000-000000000000');
+  const entry = createHomebrewEntry({ id, ownerId: owner, edition: '2014', content: fang, now });
+
+  it('Given ein Homebrew-Gegenstand, When er als Gegenstand gelesen wird, Then trägt er die Kennung des Eintrags', () => {
+    const item = homebrewItem(entry);
+
+    expect([item?.id, item?.slug, item?.name, item?.source]).toEqual([
+      `homebrew:${id}`,
+      'giftzahn-1a2b3c4d',
+      'Giftzahn',
+      'homebrew',
+    ]);
+  });
+
+  it('Given die Kennung eines Homebrew-Gegenstands, When sie gelesen wird, Then ergibt sie den Eintrag', () => {
+    expect([homebrewItemIdOf(`homebrew:${id}`), homebrewItemIdOf('2014:dolch')]).toEqual([id, null]);
+  });
+
+  it('Given ein Gegenstand mit Bonus +4, When er angelegt wird, Then ist das Homebrew ungültig', () => {
+    const broken: HomebrewContent = { kind: 'item', item: { ...fang.item, bonus: 4 } };
+
+    expect(() => createHomebrewEntry({ id, ownerId: owner, edition: '2014', content: broken, now })).toThrow(
+      InvalidHomebrewError,
+    );
   });
 });

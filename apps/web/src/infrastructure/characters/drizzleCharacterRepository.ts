@@ -20,6 +20,7 @@ import {
   spellsWithCurrentIds,
   stateWithCurrentIds,
 } from './legacyContentIds';
+import { inventoryWithDefaults } from './storedInventory';
 
 type CharacterRow = typeof characters.$inferSelect;
 
@@ -112,7 +113,7 @@ function toCharacter(row: CharacterRow): Character {
     campaignId: row.campaignId === null ? null : asCampaignId(row.campaignId),
     build: buildWithCurrentIds(buildOf(row.build), row.edition),
     state: stateWithCurrentIds(row.state, row.edition),
-    inventory: inventoryWithCurrentIds(row.inventory, row.edition),
+    inventory: inventoryWithCurrentIds(inventoryWithDefaults(row.inventory), row.edition),
     spells: spellsWithCurrentIds(row.spells, row.edition),
     // Ältere Zeilen haben nicht jedes Notizfeld.
     notes: characterNotes(row.notes),

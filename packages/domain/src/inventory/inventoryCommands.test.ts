@@ -8,7 +8,9 @@ import {
   changeQuantity,
   InvalidContainerError,
   InvalidInventoryEntryError,
+  markSeen,
   moveEntry,
+  reviseCustomItem,
   removeEntry,
   setAttunement,
   setEquipped,
@@ -66,6 +68,7 @@ function anEntry(id: string, slug: string, changes: Partial<InventoryEntry> = {}
     attuned: false,
     favorite: false,
     chargesUsed: 0,
+    received: false,
     ...changes,
   };
 }
@@ -235,5 +238,62 @@ describe('useCharges', () => {
     const result = useCharges(wand, { entryId: id('w1'), delta: -5 }, resolve);
 
     expect(result.entries.map((entry) => entry.chargesUsed)).toEqual([0]);
+  });
+});
+
+const letterItem = {
+  name: 'Brief',
+  category: 'gear',
+  rarity: null,
+  weight: null,
+  cost: null,
+  attunement: true,
+  charges: 3,
+  container: true,
+  weapon: null,
+  armor: null,
+  bonus: null,
+  changes: [],
+  description: '',
+} as const;
+
+describe('markSeen', () => {
+  it('Given ein neu erhaltener Eintrag, When er angesehen wird, Then ist er nicht mehr neu', () => {
+    const gift: Inventory = { ...EMPTY_INVENTORY, entries: [anEntry('g', 'seil', { received: true })] };
+
+    expect(markSeen(gift, id('g')).entries[0]?.received).toBe(false);
+  });
+});
+
+describe('reviseCustomItem', () => {
+  const custom = anEntry('c', 'brief', {
+    item: { source: 'custom', custom: letterItem },
+    attuned: true,
+    chargesUsed: 3,
+  });
+  const withLetter: Inventory = { ...EMPTY_INVENTORY, entries: [custom] };
+
+  it('Given ein eingestimmter Gegenstand mit 3 verbrauchten Ladungen, When er ohne Einstimmung und mit 1 Ladung gespeichert wird, Then passt der Zustand', () => {
+    const result = reviseCustomItem(
+      withLetter,
+      { entryId: id('c'), item: { ...letterItem, attunement: false, charges: 1 } },
+      resolve,
+    );
+
+    expect([result.entries[0]?.attuned, result.entries[0]?.chargesUsed]).toEqual([false, 1]);
+  });
+
+  it('Given ein Behälter mit Inhalt, When er kein Behälter mehr sein soll, Then wird das abgelehnt', () => {
+    const filled: Inventory = { ...withLetter, entries: [custom, anEntry('s', 'seil', { containerId: id('c') })] };
+
+    expect(() =>
+      reviseCustomItem(filled, { entryId: id('c'), item: { ...letterItem, container: false } }, resolve),
+    ).toThrow(InvalidContainerError);
+  });
+
+  it('Given ein Gegenstand der Schatzkammer, When er wie ein eigener geändert wird, Then wird das abgelehnt', () => {
+    expect(() => reviseCustomItem(inventory, { entryId: id('e2'), item: letterItem }, resolve)).toThrow(
+      InvalidInventoryEntryError,
+    );
   });
 });

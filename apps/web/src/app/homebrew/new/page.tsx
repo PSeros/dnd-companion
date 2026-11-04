@@ -1,4 +1,4 @@
-import { EDITIONS, type HomebrewKind } from '@dnd/domain';
+import { EDITIONS, HOMEBREW_KINDS, type HomebrewKind } from '@dnd/domain';
 import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -6,7 +6,10 @@ import { getTranslations } from 'next-intl/server';
 import { EditionSwitch } from '@/features/compendium/components/EditionSwitch';
 import { editionFromParams } from '@/features/compendium/editionParam';
 import { firstParam, SCOPE_PARAM, type SearchParamValues } from '@/features/compendium/urlParams';
+import { createHomebrewItemAction } from '@/features/homebrew/actions';
 import { HomebrewForm } from '@/features/homebrew/components/HomebrewForm';
+import { ItemEditor } from '@/features/items/editor/ItemEditor';
+import { loadItemTemplates } from '@/features/items/loadItemTemplates';
 
 export const metadata: Metadata = { title: 'Neues Homebrew' };
 
@@ -14,9 +17,32 @@ const KIND_PARAM = 'art';
 
 export default async function NewHomebrewPage({ searchParams }: { readonly searchParams: Promise<SearchParamValues> }) {
   const params = await searchParams;
-  const kind: HomebrewKind = firstParam(params[KIND_PARAM]) === 'feature' ? 'feature' : 'spell';
+  const kind = kindFromParam(firstParam(params[KIND_PARAM]));
   const edition = editionFromParams(params) ?? '2014';
   const t = await getTranslations('homebrew');
+  const editionSwitch = (
+    <EditionSwitch
+      current={edition}
+      editions={EDITIONS}
+      hrefFor={(target) => `/homebrew/new?${KIND_PARAM}=${kind}&${SCOPE_PARAM.edition}=${target}`}
+    />
+  );
+  if (kind === 'item') {
+    return (
+      <div className="space-y-6">
+        {editionSwitch}
+        <ItemEditor
+          key={edition}
+          eyebrow={t('title')}
+          initial={null}
+          edition={edition}
+          templates={await loadItemTemplates(edition)}
+          cancelHref="/homebrew"
+          save={createHomebrewItemAction.bind(null, edition)}
+        />
+      </div>
+    );
+  }
   return (
     <div className="space-y-6">
       <Link
@@ -30,12 +56,12 @@ export default async function NewHomebrewPage({ searchParams }: { readonly searc
         <h1 className="text-3xl font-semibold sm:text-4xl">{kind === 'spell' ? t('newSpell') : t('newFeature')}</h1>
         <p className="mt-2 text-muted-foreground">{t('editionHint')}</p>
       </div>
-      <EditionSwitch
-        current={edition}
-        editions={EDITIONS}
-        hrefFor={(target) => `/homebrew/new?${KIND_PARAM}=${kind}&${SCOPE_PARAM.edition}=${target}`}
-      />
+      {editionSwitch}
       <HomebrewForm key={`${kind}-${edition}`} target={{ mode: 'create', kind, edition }} />
     </div>
   );
+}
+
+function kindFromParam(value: string | undefined): HomebrewKind {
+  return HOMEBREW_KINDS.find((kind) => kind === value) ?? 'spell';
 }

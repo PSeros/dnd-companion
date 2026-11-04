@@ -3,6 +3,7 @@ export * from './armor/armorClassFormula';
 export * from './armor/wornArmor';
 export * from './campaign/campaign';
 export * from './campaign/campaignInvite';
+export * from './campaign/campaignItem';
 export * from './campaign/campaignRole';
 export * from './campaign/campaignRules';
 export * from './campaign/edition';

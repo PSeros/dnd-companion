@@ -5,11 +5,11 @@ import { serverContainer } from '@/server/compositionRoot';
 import { ItemFilterBar } from './ItemFilterBar';
 import { ItemResultList } from './ItemResultList';
 
-/** Die Schatzkammer gibt es nur im globalen Kompendium; die Pakete braucht der Quellenfilter. */
+/** Die Schatzkammer gibt es nur im globalen Kompendium, samt eigenem und geteiltem Homebrew; die Pakete braucht der Quellenfilter. */
 export async function ItemCatalogView(props: { readonly filter: ItemFilter; readonly scope: CompendiumScope }) {
   const { useCases } = serverContainer();
   const [items, packs] = await Promise.all([
-    useCases.searchItems.execute({ filter: props.filter }),
+    useCases.searchItems.execute({ filter: props.filter, scope: props.scope }),
     useCases.listContentPacks.execute({ scope: props.scope }),
   ]);
   return (
