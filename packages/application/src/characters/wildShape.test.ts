@@ -152,7 +152,7 @@ describe('ChangeWildShape', () => {
     await bed.updateCampaignRules.execute({
       actorId: mira,
       campaignId,
-      rules: { encumbrance: 'standard', wildShapeCreatures: 'anyCreature' },
+      rules: { encumbrance: 'standard', wildShapeCreatures: 'anyCreature', hitPointVisibility: 'status' },
     });
 
     await change({ kind: 'transform', formId: KOBOLD });
@@ -186,7 +186,7 @@ describe('Zauber in Tiergestalt', () => {
       applyStateChange(
         freshCharacterState(20),
         { kind: 'castSpell', spellId: '2014:feuerpfeil', poolId: null },
-        { pools: [], spells: [], spellById: () => null, castingBlocked: true },
+        { pools: [], spells: [], spellById: () => null, castingBlocked: true, rest: null, constitutionModifier: 0 },
       );
 
     expect(cast).toThrow(new WildShapeError('noSpellcasting'));

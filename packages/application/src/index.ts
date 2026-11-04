@@ -29,14 +29,21 @@ export { LevelUpCharacter, type LevelUpCharacterInput, type LevelUpSpells } from
 export { GetLevelUpOptions, type LevelUpOptions } from './characters/levelUpOptions';
 export { RollAbilityScores } from './characters/rollAbilityScores';
 export { RollHitPoints } from './characters/rollHitPoints';
+export { DiceRoller, DIE_SIDES, type DieSides } from './dice/diceRoller';
 export type { SpellChange } from './characters/spellChange';
-export type { StateChange } from './characters/stateChange';
+export type { RolledHitDie, StateChange } from './characters/stateChange';
 export { UpdateCharacter, type UpdateCharacterInput } from './characters/updateCharacter';
 export { UpdateCharacterNotes } from './characters/updateCharacterNotes';
 export { CreateCampaign, type CreateCampaignInput } from './campaigns/createCampaign';
 export { GetCampaignOverview, type CampaignMemberView, type CampaignOverview } from './campaigns/getCampaignOverview';
 export { ListMyCampaigns, type CampaignSummary } from './campaigns/listMyCampaigns';
-export { type CampaignHeroes, GetCampaignHeroes, type HeroStats, type HeroView } from './campaigns/getCampaignHeroes';
+export {
+  type CampaignHeroes,
+  GetCampaignHeroes,
+  type HeroHealth,
+  type HeroStats,
+  type HeroView,
+} from './campaigns/getCampaignHeroes';
 export { RemoveMember, type RemoveMemberInput } from './campaigns/removeMember';
 export { type BackgroundView, GetBackground } from './compendium/getBackground';
 export { type ClassView, GetClass } from './compendium/getClass';

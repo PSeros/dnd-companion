@@ -1,13 +1,17 @@
 import type { StateChange } from '@dnd/application';
+import { HIT_DICE } from '@dnd/domain';
 import { z } from 'zod';
 
 const MAX_ID_LENGTH = 160;
 const MAX_AMOUNT = 1000;
+const D20 = 20;
+const MAX_HIT_DICE = 40;
+const MAX_ROLL = 12;
 
 const poolId = z.string().min(1).max(MAX_ID_LENGTH);
 const amount = z.int().min(1).max(MAX_AMOUNT);
 
-/** Was der Client schicken darf; ob Pool und Zauber zum Charakter gehören, prüft der Use Case. */
+/** Was der Client schicken darf; ob Pool, Zauber und Trefferwürfel zum Charakter passen, prüft der Use Case. */
 const changeSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('spendResource'), poolId, amount }),
   z.strictObject({ kind: z.literal('regainResource'), poolId, amount }),
@@ -17,6 +21,24 @@ const changeSchema = z.discriminatedUnion('kind', [
     poolId: poolId.nullable(),
   }),
   z.strictObject({ kind: z.literal('endConcentration') }),
+  z.strictObject({ kind: z.literal('damage'), amount }),
+  z.strictObject({ kind: z.literal('heal'), amount }),
+  z.strictObject({ kind: z.literal('temporaryHitPoints'), amount }),
+  z.strictObject({ kind: z.literal('deathSave'), natural: z.int().min(1).max(D20) }),
+  z.strictObject({
+    kind: z.literal('adjustDeathSaves'),
+    mark: z.enum(['success', 'failure']),
+    delta: z.union([z.literal(1), z.literal(-1)]),
+  }),
+  z.strictObject({
+    kind: z.literal('shortRest'),
+    hitDice: z
+      .array(
+        z.strictObject({ die: z.union(HIT_DICE.map((die) => z.literal(die))), rolled: z.int().min(1).max(MAX_ROLL) }),
+      )
+      .max(MAX_HIT_DICE),
+  }),
+  z.strictObject({ kind: z.literal('longRest') }),
 ]);
 
 export function parseStateChange(input: unknown): StateChange | null {

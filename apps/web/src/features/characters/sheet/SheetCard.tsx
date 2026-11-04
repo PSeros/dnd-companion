@@ -1,6 +1,27 @@
 import type { CharacterView, WildShapeView } from '@dnd/application';
-import { challengeRatingText, characterLevelOf, MAX_CHARACTER_LEVEL } from '@dnd/domain';
-import { ArrowUpCircle, Footprints, Heart, PawPrint, Pencil, Shield, Undo2, UserRound, Zap } from 'lucide-react';
+import {
+  type DeathSaveStatus,
+  type DerivedSheet,
+  type EffectCondition,
+  challengeRatingText,
+  characterLevelOf,
+  dyingStatusOf,
+  MAX_CHARACTER_LEVEL,
+} from '@dnd/domain';
+import {
+  ArrowUpCircle,
+  Footprints,
+  Heart,
+  PawPrint,
+  Pencil,
+  Shield,
+  Skull,
+  Target,
+  Undo2,
+  UserRound,
+  X,
+  Zap,
+} from 'lucide-react';
 import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -9,6 +30,10 @@ import type { ReactNode } from 'react';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
 import { DeleteCharacterButton } from '../components/DeleteCharacterButton';
+import { DeathSavesPanel } from '../hitPoints/DeathSavesPanel';
+import { HitPointControls } from '../hitPoints/HitPointControls';
+import { RestDialog } from '../hitPoints/RestDialog';
+import { restPreview } from '../hitPoints/restPreview';
 import { Button } from '@/components/ui/button';
 import { ChangeButton } from '../spells/ChangeButton';
 import { signed } from '../wizard/wizardLabels';
@@ -23,17 +48,19 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
   const { character, summary } = view;
   const url = portraitUrl(summary);
   const shape = view.wildShape?.active ?? null;
+  const dying = dyingStatusOf(character.state);
   return (
     <aside
       aria-label={t('characters.sheet.card')}
       className={cn(
-        'overflow-hidden rounded-2xl border border-buff-border bg-card',
+        'relative overflow-hidden rounded-2xl border border-buff-border bg-card',
         shape !== null && 'border-primary ring-1 ring-primary',
+        dying !== null && 'border-condition-border',
       )}
     >
       <div className="relative aspect-[3/4] border-b border-buff-border bg-gradient-to-br from-secondary to-card">
         {shape === null ? (
-          <Portrait url={url} name={character.name} />
+          <Portrait url={url} name={character.name} dead={dying === 'dead'} down={dying !== null} />
         ) : (
           <>
             <PawPrint aria-hidden className="absolute inset-0 m-auto size-28 text-buff-border" strokeWidth={1} />
@@ -71,12 +98,45 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
   );
 }
 
-function Portrait(props: { readonly url: string | null; readonly name: string }) {
-  const t = useTranslations('characters.sheet');
-  return props.url === null ? (
-    <UserRound aria-hidden className="absolute inset-0 m-auto size-28 text-buff-border" strokeWidth={1} />
-  ) : (
-    <Image src={props.url} alt={t('portraitAlt', { name: props.name })} fill unoptimized className="object-cover" />
+/** Bei 0 TP wird das Bild grau und ein Totenkopf liegt darüber – deutlicher, wenn der Charakter tot ist. */
+function Portrait(props: {
+  readonly url: string | null;
+  readonly name: string;
+  readonly down: boolean;
+  readonly dead: boolean;
+}) {
+  const t = useTranslations('characters');
+  const tone = cn(props.down && 'grayscale brightness-[.55]', props.dead && 'brightness-[.35]');
+  return (
+    <>
+      {props.url === null && !props.down && (
+        <UserRound aria-hidden className="absolute inset-0 m-auto size-28 text-buff-border" strokeWidth={1} />
+      )}
+      {props.url !== null && (
+        <Image
+          src={props.url}
+          alt={t('sheet.portraitAlt', { name: props.name })}
+          fill
+          unoptimized
+          className={cn('object-cover', tone)}
+        />
+      )}
+      {props.down && (
+        <Skull
+          aria-hidden
+          strokeWidth={1.25}
+          className={cn(
+            'absolute inset-x-0 top-[18%] mx-auto size-32 text-heading',
+            props.dead ? 'opacity-85' : 'opacity-40',
+          )}
+        />
+      )}
+      {props.dead && (
+        <span className="absolute top-3 left-3 rounded-full border border-condition-border bg-condition px-2.5 py-0.5 text-xs font-semibold tracking-widest text-condition-foreground uppercase">
+          {t('hitPoints.dead')}
+        </span>
+      )}
+    </>
   );
 }
 
@@ -126,9 +186,11 @@ function CardValues({ view }: { readonly view: CharacterView }) {
   const casting = sheet.spellcasting[0];
   const hitDice = sheet.hitDice.reduce((sum, pool) => sum + pool.total, 0);
   const spentDice = Object.values(state.hitDiceSpent).reduce((sum, spent) => sum + (spent ?? 0), 0);
+  const conditions = withUnconscious(sheet.conditions, dyingStatusOf(state));
   return (
     <div className="space-y-4 p-4">
-      <HitPointsSection view={view} maximum={sheet.hitPoints.maximum} />
+      <HitPointsSection view={view} sheet={sheet} />
+      {state.concentratingOn !== null && <ConcentrationChip characterId={character.id} spell={state.concentratingOn} />}
       <dl className="grid grid-cols-3 gap-2 text-center">
         <StatTile
           icon={<Shield aria-hidden className="mx-auto size-4.5 text-buff-foreground" />}
@@ -176,9 +238,9 @@ function CardValues({ view }: { readonly view: CharacterView }) {
       </dl>
       <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
         <span className="text-muted-foreground">
-          {sheet.conditions.length === 0
+          {conditions.length === 0
             ? t('characters.sheet.noConditions')
-            : sheet.conditions.map((condition) => t(`characters.sheet.conditionNames.${condition}`)).join(', ')}
+            : conditions.map((condition) => t(`characters.sheet.conditionNames.${condition}`)).join(', ')}
           {sheet.exhaustion > 0 && ` · ${t('characters.sheet.exhaustion', { level: sheet.exhaustion })}`}
         </span>
         {state.inspiration && (
@@ -212,52 +274,88 @@ function CardValues({ view }: { readonly view: CharacterView }) {
   );
 }
 
+/** Bei 0 TP ist der Charakter bewusstlos, solange er lebt (auch stabil). */
+function withUnconscious(
+  conditions: readonly EffectCondition[],
+  dying: DeathSaveStatus | null,
+): readonly EffectCondition[] {
+  return dying === null || dying === 'dead' || conditions.includes('unconscious')
+    ? conditions
+    : [...conditions, 'unconscious'];
+}
+
+function ConcentrationChip(props: { readonly characterId: string; readonly spell: string }) {
+  const t = useTranslations('characters.hitPoints');
+  return (
+    <p className="inline-flex items-center gap-1.5 rounded-full border border-buff-border bg-buff py-0.5 pr-1 pl-2.5 text-xs text-buff-foreground">
+      <Target aria-hidden className="size-3.5" />
+      {t('concentration', { spell: props.spell })}
+      <ChangeButton
+        characterId={props.characterId}
+        request={{ kind: 'state', change: { kind: 'endConcentration' } }}
+        label={t('endConcentration')}
+        className="inline-flex size-6 items-center justify-center rounded-full hover:bg-secondary"
+      >
+        <X aria-hidden className="size-3.5" />
+      </ChangeButton>
+    </p>
+  );
+}
+
 /**
  * 2014 übernimmt die Tiergestalt eigene Trefferpunkte – dann steht die Gestalt oben und der Charakter klein darunter.
- * Temporäre TP erscheinen golden am Ende der Leiste.
+ * Temporäre TP erscheinen golden am Ende der Leiste. Darunter: Betrag eintippen, bei 0 TP die Todesrettungswürfe.
  */
-function HitPointsSection({ view, maximum }: { readonly view: CharacterView; readonly maximum: number }) {
+function HitPointsSection({ view, sheet }: { readonly view: CharacterView; readonly sheet: DerivedSheet }) {
   const t = useTranslations();
-  const { state, name } = view.character;
+  const { character } = view;
+  const { state, name } = character;
+  const maximum = sheet.hitPoints.maximum;
   const shape = view.wildShape?.active?.shape ?? null;
-  if (shape?.hitPoints != null) {
-    return (
-      <section aria-label={t('characters.sheet.hitPoints')} className="space-y-2.5">
-        <HitPointBar
-          id="hit-points-form"
-          label={t('characters.wildShape.hitPointsOf', { name: shape.name })}
-          icon={<PawPrint aria-hidden className="size-4 text-buff-foreground" />}
-          current={shape.hitPoints.current}
-          maximum={shape.hitPoints.maximum}
-          temporary={0}
-          tone="form"
-        />
+  const dying = dyingStatusOf(state);
+  const rest = <RestDialog characterId={character.id} preview={restPreview(character, sheet, t)} />;
+  return (
+    <section aria-label={t('characters.sheet.hitPoints')} className="space-y-2.5">
+      {shape?.hitPoints != null ? (
+        <>
+          <HitPointBar
+            id="hit-points-form"
+            label={t('characters.wildShape.hitPointsOf', { name: shape.name })}
+            icon={<PawPrint aria-hidden className="size-4 text-buff-foreground" />}
+            current={shape.hitPoints.current}
+            maximum={shape.hitPoints.maximum}
+            temporary={0}
+            tone="form"
+            action={rest}
+          />
+          <HitPointBar
+            id="hit-points"
+            label={t('characters.wildShape.hitPointsOf', { name })}
+            icon={<Heart aria-hidden className="size-4 text-destructive" />}
+            current={state.hitPoints}
+            maximum={maximum}
+            temporary={state.temporaryHitPoints}
+            tone="resting"
+          />
+        </>
+      ) : (
         <HitPointBar
           id="hit-points"
-          label={t('characters.wildShape.hitPointsOf', { name })}
+          label={t('characters.sheet.hitPoints')}
           icon={<Heart aria-hidden className="size-4 text-destructive" />}
           current={state.hitPoints}
           maximum={maximum}
           temporary={state.temporaryHitPoints}
-          tone="resting"
+          tone="own"
+          action={rest}
         />
-      </section>
-    );
-  }
-  return (
-    <section aria-label={t('characters.sheet.hitPoints')}>
-      <HitPointBar
-        id="hit-points"
-        label={t('characters.sheet.hitPoints')}
-        icon={<Heart aria-hidden className="size-4 text-destructive" />}
-        current={state.hitPoints}
-        maximum={maximum}
-        temporary={state.temporaryHitPoints}
-        tone="own"
+      )}
+      {dying !== null && <DeathSavesPanel characterId={character.id} saves={state.deathSaves} status={dying} />}
+      <HitPointControls
+        characterId={character.id}
+        edition={character.edition}
+        concentratingOn={state.concentratingOn}
       />
-      <p className="mt-1.5 text-xs text-muted-foreground">
-        {t('characters.sheet.temporaryHitPoints', { value: state.temporaryHitPoints })}
-      </p>
     </section>
   );
 }
@@ -276,6 +374,8 @@ function HitPointBar(props: {
   readonly maximum: number;
   readonly temporary: number;
   readonly tone: keyof typeof BAR_TONES;
+  /** Neben dem Wert, etwa das Mond-Icon zum Rasten */
+  readonly action?: ReactNode;
 }) {
   const { id } = props;
   const tone = BAR_TONES[props.tone];
@@ -287,9 +387,12 @@ function HitPointBar(props: {
           {props.icon}
           {props.label}
         </span>
-        <span className={cn('font-semibold text-heading', tone.value)}>
-          {props.current} <span className="text-sm text-muted-foreground">/ {props.maximum}</span>
-          {props.temporary > 0 && <span className="ml-1 text-base text-buff-foreground">+{props.temporary}</span>}
+        <span className="inline-flex items-center gap-2.5">
+          <span className={cn('font-semibold text-heading', tone.value)}>
+            {props.current} <span className="text-sm text-muted-foreground">/ {props.maximum}</span>
+            {props.temporary > 0 && <span className="ml-1 text-base text-buff-foreground">+{props.temporary}</span>}
+          </span>
+          {props.action}
         </span>
       </div>
       <div

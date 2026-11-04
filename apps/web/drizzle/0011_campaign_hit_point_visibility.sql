@@ -1,0 +1,1 @@
+ALTER TABLE "campaigns" ALTER COLUMN "rules" SET DEFAULT '{"encumbrance":"standard","wildShapeCreatures":"beasts","hitPointVisibility":"status"}'::jsonb;

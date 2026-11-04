@@ -40,7 +40,7 @@ async function aTableWithElaria(browser: Browser, testInfo: TestInfo) {
   await lyra.getByRole('textbox', { name: 'Öffentliches Profil' }).fill('Sammelt **seltsame** Federn.');
   await lyra.getByRole('button', { name: 'Profil speichern' }).click();
   await expect(lyra.getByText('Profil gespeichert.')).toBeVisible();
-  return { gm, campaignUrl, sheetUrl };
+  return { gm, lyra, campaignUrl, sheetUrl };
 }
 
 test.describe('Helden im Abenteuer', () => {
@@ -90,5 +90,31 @@ test.describe('Helden im Abenteuer', () => {
     await expect(morn.getByRole('heading', { level: 2, name: 'Elaria' })).toBeVisible();
     await expect(morn.getByText('gespielt von Lyra')).toBeVisible();
     await expect(morn.locator('strong', { hasText: 'seltsame' })).toBeVisible();
+  });
+
+  test('Given Elaria mit 2 von 7 TP, When ein Mitspieler die Helden öffnet, Then sieht er nur den Zustand, bis die SL genaue Werte erlaubt', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTableWithElaria(browser, testInfo);
+    await lyra.goto(sheetUrl);
+    const sheetCard = lyra.getByRole('complementary', { name: 'Charakterkarte' });
+    await sheetCard.getByLabel('Betrag').fill('5');
+    await sheetCard.getByRole('button', { name: 'Schaden', exact: true }).click();
+    await expect(sheetCard.getByRole('progressbar', { name: 'Trefferpunkte' })).toHaveAttribute('aria-valuenow', '2');
+    const morn = await newPage(browser);
+    await registerViaPage(morn, aUser(testInfo, 'Morn'));
+    await joinWith(morn, await inviteLink(gm, campaignUrl));
+
+    await morn.getByRole('link', { name: 'Helden' }).click();
+    const card = morn.getByRole('listitem').filter({ hasText: 'Elaria' });
+    await expect(card.getByRole('img', { name: 'Zustand: schwer verletzt' })).toBeVisible();
+    await expect(card).not.toContainText('2 / 7');
+
+    await gm.goto(`${campaignUrl}/rules`);
+    await gm.getByRole('radio', { name: /Genaue Werte/ }).check();
+    await gm.getByRole('button', { name: 'Speichern' }).click();
+    await expect(gm.getByText('Gespeichert.')).toBeVisible();
+    await morn.reload();
+    await expect(card).toContainText('2 / 7');
   });
 });

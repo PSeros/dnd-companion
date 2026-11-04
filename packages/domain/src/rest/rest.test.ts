@@ -1,7 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { type CharacterState, freshCharacterState } from '../character/characterState';
 import { rulesetFor } from '../ruleset/rulesetFor';
-import { finishLongRest, finishShortRest, type RestContext, RestNotPossibleError, spendHitDie } from './rest';
+import {
+  finishLongRest,
+  finishShortRest,
+  type RestContext,
+  RestNotPossibleError,
+  spendHitDie,
+  spendRolledHitDie,
+} from './rest';
 
 const context2014: RestContext = {
   ruleset: rulesetFor('2014'),
@@ -135,5 +142,17 @@ describe('spendHitDie', () => {
     const spending = { die: 8, constitutionModifier: 2, context: context2014 } as const;
 
     expect(() => spendHitDie(wounded({ hitDiceSpent: { 8: 6 } }), spending, () => 5)).toThrow(RestNotPossibleError);
+  });
+});
+
+describe('spendRolledHitDie', () => {
+  const spending = { die: 8, constitutionModifier: 2, context: context2014 } as const;
+
+  it('Given ein eingetippter Wurf, When der Trefferwürfel ausgegeben wird, Then heilt Wurf + KON', () => {
+    expect(spendRolledHitDie(wounded(), spending, 6).healed).toBe(8);
+  });
+
+  it('Given eine 9 auf einem W8, When der Trefferwürfel ausgegeben wird, Then wird sie abgelehnt', () => {
+    expect(() => spendRolledHitDie(wounded(), spending, 9)).toThrow(RestNotPossibleError);
   });
 });

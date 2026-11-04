@@ -113,3 +113,11 @@ export function spendHitDie(state: CharacterState, spending: HitDieSpending, rol
     healed: hitPoints - state.hitPoints,
   };
 }
+
+/** Der Trefferwürfel wurde am Tisch gewürfelt; die App übernimmt nur das Ergebnis. */
+export function spendRolledHitDie(state: CharacterState, spending: HitDieSpending, rolled: number): HitDieOutcome {
+  if (!Number.isInteger(rolled) || rolled < 1 || rolled > spending.die) {
+    throw new RestNotPossibleError(`Kein W${spending.die}-Ergebnis: ${rolled}`);
+  }
+  return spendHitDie(state, spending, () => rolled);
+}

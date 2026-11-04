@@ -49,6 +49,38 @@ describe('GetCampaignHeroes', () => {
   });
 });
 
+describe('TP fremder Helden', () => {
+  it('Given Elaria mit 2 von 7 TP, When ein Mitspieler die Helden ansieht, Then sieht er nur den Zustand', async () => {
+    const { bed, lyra, morn, campaignId, characterId } = await aTable();
+    await bed.changeState.execute({ actorId: lyra, characterId, change: { kind: 'damage', amount: 5 } });
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: morn, campaignId });
+
+    expect(heroes[0]?.health).toEqual({ kind: 'status', status: 'critical' });
+  });
+
+  it('Given die SL erlaubt genaue Werte, When ein Mitspieler die Helden ansieht, Then sieht er die TP', async () => {
+    const { bed, mira, morn, campaignId } = await aTable();
+    await bed.updateCampaignRules.execute({
+      actorId: mira,
+      campaignId,
+      rules: { encumbrance: 'standard', wildShapeCreatures: 'beasts', hitPointVisibility: 'exact' },
+    });
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: morn, campaignId });
+
+    expect(heroes[0]?.health).toEqual({ kind: 'exact', current: 7, maximum: 7 });
+  });
+
+  it('Given nur der Zustand ist erlaubt, When Lyra ihren eigenen Helden ansieht, Then sieht sie die TP', async () => {
+    const { bed, lyra, campaignId } = await aTable();
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: lyra, campaignId });
+
+    expect(heroes[0]?.health).toEqual({ kind: 'exact', current: 7, maximum: 7 });
+  });
+});
+
 describe('Sichtbarkeit des Bogens', () => {
   it('Given Elaria im Abenteuer, When die SL den Bogen öffnet, Then sieht sie ihn als Spielleitung', async () => {
     const { bed, mira, characterId } = await aTable();
@@ -86,7 +118,7 @@ describe('Sichtbarkeit des Bogens', () => {
     await bed.updateCampaignRules.execute({
       actorId: mira,
       campaignId,
-      rules: { encumbrance: 'variant', wildShapeCreatures: 'beasts' },
+      rules: { encumbrance: 'variant', wildShapeCreatures: 'beasts', hitPointVisibility: 'status' },
     });
 
     const view = await bed.getCharacter.execute({ actorId: lyra, characterId });

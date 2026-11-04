@@ -3,6 +3,7 @@ import {
   castingBlockedByWildShape,
   druidLevelOf,
   resolveBuild,
+  rulesetFor,
   type UserId,
   withState,
 } from '@dnd/domain';
@@ -14,7 +15,7 @@ import { loadOwnCharacter } from './loadOwnCharacter';
 import { spellcastingContext } from './spellcastingContext';
 import { applyStateChange, type StateChange } from './stateChange';
 
-/** Plätze und Ressourcen abhaken, Zauber wirken, Konzentration beenden – nur der Besitzer */
+/** Plätze und Ressourcen abhaken, Zauber wirken, TP ändern, Todesrettungswürfe, Rasten – nur der Besitzer */
 export class ChangeCharacterState {
   constructor(private readonly deps: CompendiumDeps & { readonly clock: Clock }) {}
 
@@ -34,6 +35,16 @@ export class ChangeCharacterState {
         spells: character.spells,
         spellById: context.spellOf(character.edition),
         castingBlocked: castingBlockedByWildShape(character.state, druidLevel),
+        rest:
+          sheet === null
+            ? null
+            : {
+                ruleset: rulesetFor(character.edition),
+                resources: sheet.resources.map(({ pool }) => pool),
+                hitDice: sheet.hitDice,
+                hitPointMaximum: sheet.hitPoints.maximum,
+              },
+        constitutionModifier: sheet?.abilities.constitution.modifier ?? 0,
       });
       await characters.save(withState(character, state, this.deps.clock.now()));
     });

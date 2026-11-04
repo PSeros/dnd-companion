@@ -1,6 +1,6 @@
-import type { CampaignHeroes, HeroStats, HeroView } from '@dnd/application';
-import type { Edition } from '@dnd/domain';
-import { Plus } from 'lucide-react';
+import type { CampaignHeroes, HeroHealth, HeroStats, HeroView } from '@dnd/application';
+import type { Edition, HitPointStatus } from '@dnd/domain';
+import { Plus, Skull } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -36,18 +36,20 @@ export function HeroGallery(props: {
 function HeroCard({ campaignId, hero }: { readonly campaignId: string; readonly hero: HeroView }) {
   const t = useTranslations('campaigns.heroes');
   const { summary } = hero;
+  const down = isDown(hero.health);
   return (
     <li
       className={cn(
         'flex flex-col overflow-hidden rounded-2xl border bg-card',
         hero.own ? 'border-buff-border' : 'hover:border-primary/40',
+        down && 'border-condition-border',
       )}
     >
       <Link
         href={heroProfileHref(campaignId, summary.id) as Route}
         className="relative block aspect-[3/4] bg-gradient-to-br from-secondary to-card"
       >
-        <PortraitImage character={summary} alt="" iconClassName="size-20 sm:size-24" />
+        <HeroPortrait hero={hero} down={down} />
         {hero.own && (
           <span className="absolute top-3 left-3 rounded-full border border-buff-border bg-secondary px-2 py-0.5 text-[11px] text-buff-foreground">
             {t('yours')}
@@ -61,11 +63,91 @@ function HeroCard({ campaignId, hero }: { readonly campaignId: string; readonly 
           </span>
         </span>
       </Link>
-      <div className="flex flex-1 flex-col gap-3 p-3.5">
-        {hero.stats === null ? <ProfileTeaser profile={hero.profile} /> : <StatsBlock stats={hero.stats} />}
-        {(hero.own || hero.stats !== null) && <HeroLinks campaignId={campaignId} hero={hero} />}
-      </div>
+      <HeroDetails campaignId={campaignId} hero={hero} />
     </li>
+  );
+}
+
+/** Bei 0 TP grau mit Totenkopf, wie auf der Charakterkarte */
+function HeroPortrait({ hero, down }: { readonly hero: HeroView; readonly down: boolean }) {
+  return (
+    <>
+      <span className={cn('absolute inset-0', down && 'grayscale brightness-[.55]')}>
+        <PortraitImage character={hero.summary} alt="" iconClassName="size-20 sm:size-24" />
+      </span>
+      {down && (
+        <Skull
+          aria-hidden
+          strokeWidth={1.25}
+          className="absolute inset-x-0 top-[18%] mx-auto size-24 text-heading opacity-40"
+        />
+      )}
+    </>
+  );
+}
+
+function HeroDetails({ campaignId, hero }: { readonly campaignId: string; readonly hero: HeroView }) {
+  return (
+    <div className="flex flex-1 flex-col gap-3 p-3.5">
+      {hero.stats === null ? (
+        <>
+          {hero.health !== null && <HealthBar health={hero.health} />}
+          <ProfileTeaser profile={hero.profile} />
+        </>
+      ) : (
+        <StatsBlock stats={hero.stats} />
+      )}
+      {(hero.own || hero.stats !== null) && <HeroLinks campaignId={campaignId} hero={hero} />}
+    </div>
+  );
+}
+
+function isDown(health: HeroHealth | null): boolean {
+  return health !== null && (health.kind === 'status' ? health.status === 'down' : health.current === 0);
+}
+
+const STATUS_SEGMENTS: Readonly<Record<HitPointStatus, { readonly filled: number; readonly color: string }>> = {
+  healthy: { filled: 3, color: 'bg-hp-high' },
+  wounded: { filled: 2, color: 'bg-hp-mid' },
+  critical: { filled: 1, color: 'bg-hp-low' },
+  down: { filled: 0, color: '' },
+};
+
+/** Fremde Helden: Farbe und Anzahl der Abschnitte zeigen dasselbe Drittel; eigene oder erlaubte: die Zahlen */
+function HealthBar({ health }: { readonly health: HeroHealth }) {
+  const t = useTranslations('campaigns.heroes');
+  if (health.kind === 'exact') {
+    return <HitPointLine current={health.current} maximum={health.maximum} />;
+  }
+  const { filled, color } = STATUS_SEGMENTS[health.status];
+  return (
+    <div
+      role="img"
+      aria-label={t('health.label', { status: t(`health.${health.status}`) })}
+      className="grid grid-cols-3 gap-1"
+    >
+      {[1, 2, 3].map((segment) => (
+        <span key={segment} className={cn('h-2 rounded-full bg-border', segment <= filled && color)} />
+      ))}
+    </div>
+  );
+}
+
+function HitPointLine(props: { readonly current: number; readonly maximum: number }) {
+  const t = useTranslations('campaigns.heroes');
+  const percent = Math.round((props.current / Math.max(1, props.maximum)) * 100);
+  return (
+    <div>
+      <p className="flex justify-between text-xs text-muted-foreground">
+        {t('hitPoints')}
+        <span className="font-semibold text-heading tabular-nums">
+          {props.current} / {props.maximum}
+        </span>
+      </p>
+      <div className="mt-1 h-1.5 rounded-full bg-border">
+        <div className="h-1.5 rounded-full bg-destructive" style={{ width: `${percent}%` }} />
+      </div>
+    </div>
   );
 }
 
@@ -100,20 +182,9 @@ function HeroLinks({ campaignId, hero }: { readonly campaignId: string; readonly
 /** Für die Spielleitung: TP-Balken, RK, Initiative und passive Wahrnehmung */
 function StatsBlock({ stats }: { readonly stats: HeroStats }) {
   const t = useTranslations('campaigns.heroes');
-  const percent = Math.round((stats.hitPoints / Math.max(1, stats.hitPointMaximum)) * 100);
   return (
     <div className="space-y-2.5">
-      <div>
-        <p className="flex justify-between text-xs text-muted-foreground">
-          {t('hitPoints')}
-          <span className="font-semibold text-heading tabular-nums">
-            {stats.hitPoints} / {stats.hitPointMaximum}
-          </span>
-        </p>
-        <div className="mt-1 h-1.5 rounded-full bg-border">
-          <div className="h-1.5 rounded-full bg-destructive" style={{ width: `${percent}%` }} />
-        </div>
-      </div>
+      <HitPointLine current={stats.hitPoints} maximum={stats.hitPointMaximum} />
       <dl className="grid grid-cols-3 gap-1.5 text-center">
         {[
           [t('armorClass'), String(stats.armorClass)],

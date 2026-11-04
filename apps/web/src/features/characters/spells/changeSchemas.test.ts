@@ -16,9 +16,22 @@ describe('parseStateChange', () => {
     { kind: 'regainResource', poolId: '', amount: 1 },
     { kind: 'castSpell', spellId: '2014:licht' },
     { kind: 'endConcentration', extra: true },
-    { kind: 'longRest' },
+    { kind: 'longRest', extra: true },
+    { kind: 'damage', amount: 0 },
+    { kind: 'deathSave', natural: 21 },
+    { kind: 'adjustDeathSaves', mark: 'success', delta: 2 },
+    { kind: 'shortRest', hitDice: [{ die: 7, rolled: 3 }] },
   ])('Given %o, When geprüft wird, Then wird es abgelehnt', (input) => {
     expect(parseStateChange(input)).toBeNull();
+  });
+});
+
+describe('parseStateChange für TP und Rasten', () => {
+  it('Given eine kurze Rast mit eingetipptem W8, When geprüft wird, Then kommt sie unverändert durch', () => {
+    expect(parseStateChange({ kind: 'shortRest', hitDice: [{ die: 8, rolled: 5 }] })).toEqual({
+      kind: 'shortRest',
+      hitDice: [{ die: 8, rolled: 5 }],
+    });
   });
 });
 

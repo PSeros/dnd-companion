@@ -3,6 +3,9 @@ import {
   type Character,
   type Item,
   hasCampaignPermission,
+  hitPointStatus,
+  type HitPointStatus,
+  type HitPointVisibility,
   requireRole,
   type CampaignId,
   type UserId,
@@ -25,6 +28,11 @@ export interface HeroStats {
   readonly passivePerception: number;
 }
 
+/** Wie es dem Helden geht: genau oder – für Mitspieler, wenn die SL es so will – nur in drei Stufen */
+export type HeroHealth =
+  | { readonly kind: 'exact'; readonly current: number; readonly maximum: number }
+  | { readonly kind: 'status'; readonly status: HitPointStatus };
+
 export interface HeroView {
   readonly summary: CharacterSummary;
   /** null, wenn das Konto nicht mehr existiert */
@@ -35,6 +43,8 @@ export interface HeroView {
   readonly own: boolean;
   /** Nur für die Spielleitung; null auch, solange der Bogen nicht berechnet werden kann */
   readonly stats: HeroStats | null;
+  /** null, solange der Bogen nicht berechnet werden kann */
+  readonly health: HeroHealth | null;
 }
 
 export interface CampaignHeroes {
@@ -65,12 +75,13 @@ export class GetCampaignHeroes {
     const seesSheets = hasCampaignPermission(requireRole(campaign, input.actorId), 'viewCharacterSheets');
     const [users, statsOf] = await Promise.all([
       this.deps.users.findByIds(heroes.map((hero) => hero.ownerId)),
-      seesSheets ? this.statsFor(campaign, given) : (): null => null,
+      this.statsFor(campaign, given),
     ]);
     const names = new Map(users.map((user) => [user.id, user.displayName]));
+    const viewer: Viewer = { id: input.actorId, seesSheets, hitPoints: campaign.rules.hitPointVisibility };
     return {
       heroes: heroes
-        .map((hero) => heroView(hero, { viewerId: input.actorId, playerName: names.get(hero.ownerId), statsOf }))
+        .map((hero) => heroView(hero, { viewer, playerName: names.get(hero.ownerId), statsOf }))
         .sort((a, b) => a.summary.name.localeCompare(b.summary.name, 'de')),
       seesSheets,
       bringable: own
@@ -106,15 +117,32 @@ export class GetCampaignHeroes {
   }
 }
 
+interface Viewer {
+  readonly id: UserId;
+  readonly seesSheets: boolean;
+  readonly hitPoints: HitPointVisibility;
+}
+
+/** Werte nur für die Spielleitung; genaue TP fremder Helden nur, wenn die Abenteuer-Regel es erlaubt */
 function heroView(
   hero: Character,
-  context: { readonly viewerId: UserId; readonly playerName: string | undefined; readonly statsOf: StatsOf },
+  context: { readonly viewer: Viewer; readonly playerName: string | undefined; readonly statsOf: StatsOf },
 ): HeroView {
+  const { viewer } = context;
+  const own = hero.ownerId === viewer.id;
+  const stats = context.statsOf(hero);
   return {
     summary: summaryOf(hero),
     playerName: context.playerName ?? null,
     profile: hero.profile,
-    own: hero.ownerId === context.viewerId,
-    stats: context.statsOf(hero),
+    own,
+    stats: viewer.seesSheets ? stats : null,
+    health: stats === null ? null : healthOf(stats, own || viewer.seesSheets || viewer.hitPoints === 'exact'),
   };
+}
+
+function healthOf(stats: HeroStats, exact: boolean): HeroHealth {
+  return exact
+    ? { kind: 'exact', current: stats.hitPoints, maximum: stats.hitPointMaximum }
+    : { kind: 'status', status: hitPointStatus(stats.hitPoints, stats.hitPointMaximum) };
 }

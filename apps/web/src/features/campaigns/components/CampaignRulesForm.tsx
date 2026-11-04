@@ -1,6 +1,6 @@
 'use client';
 
-import { type CampaignRules, ENCUMBRANCE_RULES, WILD_SHAPE_CREATURES } from '@dnd/domain';
+import { type CampaignRules, ENCUMBRANCE_RULES, HIT_POINT_VISIBILITIES, WILD_SHAPE_CREATURES } from '@dnd/domain';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
@@ -33,6 +33,12 @@ export function CampaignRulesForm(props: {
         name="wildShapeCreatures"
         options={WILD_SHAPE_CREATURES}
         current={props.rules.wildShapeCreatures}
+        canEdit={props.canEdit}
+      />
+      <RuleChoice
+        name="hitPointVisibility"
+        options={HIT_POINT_VISIBILITIES}
+        current={props.rules.hitPointVisibility}
         canEdit={props.canEdit}
       />
       <div className="flex flex-wrap items-center gap-3">

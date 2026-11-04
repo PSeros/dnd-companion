@@ -1,6 +1,14 @@
 'use server';
 
-import { asCampaignId, asInviteToken, asUserId, EDITIONS, ENCUMBRANCE_RULES, WILD_SHAPE_CREATURES } from '@dnd/domain';
+import {
+  asCampaignId,
+  asInviteToken,
+  asUserId,
+  EDITIONS,
+  ENCUMBRANCE_RULES,
+  HIT_POINT_VISIBILITIES,
+  WILD_SHAPE_CREATURES,
+} from '@dnd/domain';
 import { revalidatePath } from 'next/cache';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
@@ -131,14 +139,19 @@ export async function updateCampaignRulesAction(
   const id = z.uuid().safeParse(campaignId);
   const encumbrance = z.enum(ENCUMBRANCE_RULES).safeParse(formData.get('encumbrance'));
   const wildShapeCreatures = z.enum(WILD_SHAPE_CREATURES).safeParse(formData.get('wildShapeCreatures'));
-  if (!id.success || !encumbrance.success || !wildShapeCreatures.success) {
+  const hitPointVisibility = z.enum(HIT_POINT_VISIBILITIES).safeParse(formData.get('hitPointVisibility'));
+  if (!id.success || !encumbrance.success || !wildShapeCreatures.success || !hitPointVisibility.success) {
     return invalidInputState();
   }
   const outcome = await attemptAction(() =>
     serverContainer().useCases.updateCampaignRules.execute({
       actorId: user.id,
       campaignId: asCampaignId(id.data),
-      rules: { encumbrance: encumbrance.data, wildShapeCreatures: wildShapeCreatures.data },
+      rules: {
+        encumbrance: encumbrance.data,
+        wildShapeCreatures: wildShapeCreatures.data,
+        hitPointVisibility: hitPointVisibility.data,
+      },
     }),
   );
   if (!outcome.ok) {

@@ -193,6 +193,13 @@
         "submit": "Einbringen",
         "none": "Du hast keinen weiteren Charakter nach den Regeln von {edition}.",
         "create": "Charakter anlegen"
+      },
+      "health": {
+        "label": "Zustand: {status}",
+        "healthy": "gut",
+        "wounded": "angeschlagen",
+        "critical": "schwer verletzt",
+        "down": "0 TP"
       }
     },
     "items": {
@@ -286,7 +293,9 @@
       "tooManyForms": "Du kennst schon so viele Gestalten, wie deine Stufe erlaubt.",
       "notTransformed": "Du bist schon in eigener Gestalt.",
       "noSpellcasting": "In Tiergestalt kannst du nicht zaubern."
-    }
+    },
+    "deathSaveNotPossible": "Todesrettungswürfe gibt es nur bei 0 TP, solange der Charakter stirbt.",
+    "restNotPossible": "Diese Rast geht so nicht – prüfe TP und Trefferwürfel."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -1350,6 +1359,49 @@
       "hitPointsOf": "TP {name}",
       "favoriteOf": "{name} als Favorit",
       "cost": "{count, plural, one {# Anwendung} other {# Anwendungen}}"
+    },
+    "hitPoints": {
+      "amount": "Betrag",
+      "damage": "Schaden",
+      "heal": "Heilen",
+      "temporary": "Temporäre TP",
+      "concentration": "Konzentration: {spell}",
+      "endConcentration": "Konzentration beenden",
+      "concentrationCheck": "{spell} halten?",
+      "concentrationSave": "KON-Rettungswurf SG {dc}",
+      "saveResult": "Ergebnis",
+      "held": "Gehalten",
+      "lost": "Verloren",
+      "deathSaves": "Todesrettungswürfe",
+      "successes": "Erfolge",
+      "failures": "Fehlschläge",
+      "setSuccess": "Erfolg setzen",
+      "removeSuccess": "Erfolg entfernen",
+      "setFailure": "Fehlschlag setzen",
+      "removeFailure": "Fehlschlag entfernen",
+      "natural": "W20-Ergebnis",
+      "record": "Eintragen",
+      "rollInApp": "In der App würfeln",
+      "stable": "Stabil",
+      "dead": "Tot"
+    },
+    "rest": {
+      "open": "Rasten",
+      "short": "Kurze Rast",
+      "long": "Lange Rast",
+      "hitDiceLeft": "W{die} · KON {modifier} · noch {remaining} von {total}",
+      "spendHitDie": "W{die} ausgeben",
+      "roll": "Wurf {index} (W{die})",
+      "removeRoll": "Wurf entfernen",
+      "healed": "+{value} TP",
+      "recharges": "Lädt auf",
+      "finishShort": "Kurze Rast beenden",
+      "finishLong": "Lange Rast beenden",
+      "needsHitPoint": "Braucht mindestens 1 TP.",
+      "temporaryHitPoints": "Temporäre TP",
+      "spellSlots": "Zauberplätze {grade}",
+      "exhaustion": "Erschöpfung",
+      "cancel": "Abbrechen"
     }
   },
   "campaignRules": {
@@ -1382,6 +1434,19 @@
         "anyCreature": {
           "label": "Alle Kreaturen",
           "description": "Auch andere Kreaturen bis zum erlaubten Herausforderungsgrad, etwa Feenwesen oder Monstrositäten."
+        }
+      }
+    },
+    "hitPointVisibility": {
+      "title": "Trefferpunkte anderer Helden",
+      "options": {
+        "status": {
+          "label": "Nur Zustand (Standard)",
+          "description": "Mitspieler sehen bei fremden Helden nur Grün, Orange oder Rot, je nach Drittel der TP."
+        },
+        "exact": {
+          "label": "Genaue Werte",
+          "description": "Mitspieler sehen TP und Maximum aller Helden."
         }
       }
     },

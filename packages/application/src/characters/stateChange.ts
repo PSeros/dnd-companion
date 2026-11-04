@@ -1,13 +1,25 @@
 import {
+  adjustDeathSaves,
   castSpell,
   type CharacterSpell,
   CharacterSpellNotFoundError,
   type CharacterState,
+  damageCharacter,
+  type DeathSaveMark,
   findPool,
+  finishLongRest,
+  finishShortRest,
+  grantCharacterTemporaryHitPoints,
+  healCharacter,
+  type HitDie,
+  InvalidHitPointChangeError,
   regainResource,
   type ResourcePool,
+  type RestContext,
+  rollDeathSaveFor,
   type Spell,
   spendResource,
+  spendRolledHitDie,
   WildShapeError,
 } from '@dnd/domain';
 
@@ -17,7 +29,21 @@ export type StateChange =
   | { readonly kind: 'regainResource'; readonly poolId: string; readonly amount: number }
   /** `poolId` null: Zaubertrick oder Ritual */
   | { readonly kind: 'castSpell'; readonly spellId: string; readonly poolId: string | null }
-  | { readonly kind: 'endConcentration' };
+  | { readonly kind: 'endConcentration' }
+  | { readonly kind: 'damage'; readonly amount: number }
+  | { readonly kind: 'heal'; readonly amount: number }
+  | { readonly kind: 'temporaryHitPoints'; readonly amount: number }
+  /** Das natürliche W20-Ergebnis, am Tisch oder in der App gewürfelt */
+  | { readonly kind: 'deathSave'; readonly natural: number }
+  | { readonly kind: 'adjustDeathSaves'; readonly mark: DeathSaveMark; readonly delta: 1 | -1 }
+  /** Die ausgegebenen Trefferwürfel mit ihren Würfen */
+  | { readonly kind: 'shortRest'; readonly hitDice: readonly RolledHitDie[] }
+  | { readonly kind: 'longRest' };
+
+export interface RolledHitDie {
+  readonly die: HitDie;
+  readonly rolled: number;
+}
 
 export interface StateChangeContext {
   /** Zauberplätze, Paktplätze und Merkmal-Ressourcen des berechneten Bogens */
@@ -26,6 +52,9 @@ export interface StateChangeContext {
   readonly spellById: (id: string) => Spell | null;
   /** In Tiergestalt wird nicht gezaubert (bis „In Tiergestalt zaubern“). */
   readonly castingBlocked: boolean;
+  /** null, solange der Bogen nicht berechnet werden kann (keine Klasse) */
+  readonly rest: RestContext | null;
+  readonly constitutionModifier: number;
 }
 
 export function applyStateChange(
@@ -54,7 +83,52 @@ export function applyStateChange(
       });
     case 'endConcentration':
       return { ...state, concentratingOn: null };
+    default:
+      return applyHitPointChange(state, change, context);
   }
+}
+
+type HitPointChange = Exclude<
+  StateChange,
+  { readonly kind: 'spendResource' | 'regainResource' | 'castSpell' | 'endConcentration' }
+>;
+
+function applyHitPointChange(state: CharacterState, change: HitPointChange, context: StateChangeContext) {
+  const rest = restContextOf(context);
+  switch (change.kind) {
+    case 'damage':
+      return damageCharacter(state, change.amount, rest).state;
+    case 'heal':
+      return healCharacter(state, change.amount, rest.hitPointMaximum);
+    case 'temporaryHitPoints':
+      return grantCharacterTemporaryHitPoints(state, change.amount);
+    case 'deathSave':
+      return rollDeathSaveFor(state, change.natural);
+    case 'adjustDeathSaves':
+      return adjustDeathSaves(state, change);
+    case 'shortRest':
+      return finishShortRest(spendHitDice(state, change.hitDice, context), rest).state;
+    case 'longRest':
+      return finishLongRest(state, rest).state;
+  }
+}
+
+/** Erst die Trefferwürfel, dann lädt die Rast auf */
+function spendHitDice(state: CharacterState, hitDice: readonly RolledHitDie[], context: StateChangeContext) {
+  const rest = restContextOf(context);
+  return hitDice.reduce(
+    (current, { die, rolled }) =>
+      spendRolledHitDie(current, { die, constitutionModifier: context.constitutionModifier, context: rest }, rolled)
+        .state,
+    state,
+  );
+}
+
+function restContextOf(context: StateChangeContext): RestContext {
+  if (context.rest === null) {
+    throw new InvalidHitPointChangeError('Ohne Klasse gibt es kein Trefferpunktemaximum.');
+  }
+  return context.rest;
 }
 
 /** Nur Zauber des Charakters; fehlt der Eintrag im Kompendium, gilt der gespeicherte Grad. */

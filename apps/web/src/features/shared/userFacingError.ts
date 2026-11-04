@@ -16,6 +16,7 @@ import {
   CampaignPermissionError,
   CharacterPermissionError,
   CharacterSpellNotFoundError,
+  DeathSaveNotPossibleError,
   DuplicateSpellError,
   HomebrewEditionMismatchError,
   HomebrewPermissionError,
@@ -26,6 +27,7 @@ import {
   InvalidCharacterProfileError,
   InvalidCoinAmountError,
   InvalidContainerError,
+  InvalidHitPointChangeError,
   InvalidHomebrewError,
   InvalidInventoryEntryError,
   InvalidInviteError,
@@ -38,6 +40,7 @@ import {
   NotEnoughCoinsError,
   NotEnoughResourceError,
   ResourcePoolNotFoundError,
+  RestNotPossibleError,
   TooManyAdjustmentsError,
   WildShapeError,
 } from '@dnd/domain';
@@ -81,6 +84,9 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [InvalidSpellSlotError, 'errors.invalidSpellSlot'],
   [NotEnoughResourceError, 'errors.notEnoughResource'],
   [ResourcePoolNotFoundError, 'errors.invalidInput'],
+  [InvalidHitPointChangeError, 'errors.invalidInput'],
+  [DeathSaveNotPossibleError, 'errors.deathSaveNotPossible'],
+  [RestNotPossibleError, 'errors.restNotPossible'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */
