@@ -84,6 +84,8 @@ test.describe('Gegenstände anlegen', () => {
 
     await page.getByRole('button', { name: 'Anlegen' }).click();
 
+    const tile = page.getByRole('listitem').filter({ has: tileLink(page, 'Giftdolch') });
+    await expect(tile.getByRole('img', { name: 'Eigener Gegenstand' })).toBeVisible();
     await tileLink(page, 'Giftdolch').click();
     const card = page.getByRole('article', { name: 'Giftdolch' });
     await expect(card).toContainText(/1W4(\+\d)? Stich \+ 1W4 Gift/);

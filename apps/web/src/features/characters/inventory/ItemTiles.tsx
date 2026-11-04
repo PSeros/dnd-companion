@@ -15,7 +15,7 @@ import {
   useSensors,
 } from '@dnd-kit/core';
 import type { InventoryEntryId } from '@dnd/domain';
-import { CircleCheck, Diamond, Minus, Plus, Star } from 'lucide-react';
+import { CircleCheck, Diamond, FlaskConical, Minus, Plus, Star } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -219,7 +219,14 @@ function TileToggles({ characterId, tile }: { readonly characterId: string; read
   const t = useTranslations('characters.inventory');
   const entryId = tile.entryId as InventoryEntryId;
   return (
-    <span className="absolute top-1.5 right-1.5 flex">
+    <span className="absolute top-1.5 right-1.5 flex items-center">
+      {tile.homebrew !== null && (
+        <span className="pointer-events-none inline-flex size-8 items-center justify-center">
+          <FlaskConical role="img" aria-label={tile.homebrew} className="size-4 text-buff-foreground">
+            <title>{tile.homebrew}</title>
+          </FlaskConical>
+        </span>
+      )}
       {tile.equipped !== null && (
         <InventoryButton
           characterId={characterId}

@@ -1,5 +1,6 @@
 import type { InventoryEntryView, InventoryView } from '@dnd/application';
 import {
+  campaignItemIdOf,
   COINS,
   entryName,
   type InventoryEntry,
@@ -29,6 +30,8 @@ export interface Tile {
   readonly favorite: boolean;
   /** Von der Spielleitung bekommen und noch nicht angesehen */
   readonly received: boolean;
+  /** Selbst gemacht: „Eigener Gegenstand“, „Von der Spielleitung“ oder „Homebrew“ – als Zeichen auf der Kachel */
+  readonly homebrew: string | null;
   /** Mit Knöpfen für die Anzahl (Fackeln, Bolzen …) */
   readonly stackable: boolean;
   readonly quantity: number;
@@ -187,6 +190,7 @@ function tile(
     equipped: entry.containerId === null && item !== null && isEquippable(item) ? entry.equipped : null,
     favorite: entry.favorite,
     received: entry.received,
+    homebrew: homebrewLabel(view, context.t),
     stackable: isStackable(view),
     quantity: entry.quantity,
     selected: entry.id === context.selectedId,
@@ -196,6 +200,17 @@ function tile(
 }
 
 /** Magische Waffen und Rüstungen mit Grundgegenstand: „Rüstung, +1 (Kettenhemd)“ */
+/** Wer den Gegenstand gemacht hat – der Spieler selbst, die Spielleitung oder ein Homebrew-Eintrag */
+export function homebrewLabel({ entry, item }: InventoryEntryView, t: Translate): string | null {
+  if (entry.item.source === 'custom') {
+    return t('characters.inventory.custom');
+  }
+  if (entry.item.source === 'compendium' && campaignItemIdOf(entry.item.reference.id) !== null) {
+    return t('characters.inventory.fromGameMaster');
+  }
+  return item?.source === 'homebrew' ? t('items.sources.homebrew') : null;
+}
+
 export function displayName({ entry }: InventoryEntryView): string {
   const name = entryName(entry);
   return entry.baseItem === null ? name : `${name} (${entry.baseItem.name})`;

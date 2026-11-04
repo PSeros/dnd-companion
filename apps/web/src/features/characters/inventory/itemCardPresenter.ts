@@ -17,7 +17,7 @@ import {
 } from '../../compendium/presenters/itemLabels';
 import { effectText } from '../../items/editor/effectLabels';
 import { signed } from '../wizard/wizardLabels';
-import { displayName, type InventoryModel, isStackable, placesFor } from './inventoryPresenter';
+import { displayName, homebrewLabel, type InventoryModel, isStackable, placesFor } from './inventoryPresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -96,7 +96,7 @@ function describedItem(
       ? compendiumHref({ kind: 'item', slug: item.slug, edition: item.edition })
       : null,
     source: sourceText(item, t),
-    homebrew: homebrewLabel({ entry, item }, t),
+    homebrew: homebrewLabel(view, t),
   };
 }
 
@@ -227,18 +227,4 @@ function sourceText(item: Item, t: Translate): string {
     return '';
   }
   return isPackSource(item.source) ? t('items.sources.pack') : t(`items.sources.${item.source}`);
-}
-
-/** Wer den Gegenstand gemacht hat – der Spieler selbst, die Spielleitung oder ein Homebrew-Eintrag */
-function homebrewLabel(
-  { entry, item }: { readonly entry: InventoryEntryView['entry']; readonly item: Item },
-  t: Translate,
-): string | null {
-  if (entry.item.source === 'custom') {
-    return t('characters.inventory.custom');
-  }
-  if (campaignItemIdOf(item.id) !== null) {
-    return t('characters.inventory.fromGameMaster');
-  }
-  return item.source === 'homebrew' ? t('items.sources.homebrew') : null;
 }
