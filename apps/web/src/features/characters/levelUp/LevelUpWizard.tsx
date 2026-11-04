@@ -113,7 +113,7 @@ export function LevelUpWizard({ input }: { readonly input: LevelUpInput }) {
           )}
         </div>
       </section>
-      <div className="w-full flex-[1_1_17rem] lg:max-w-80">
+      <div className="w-full flex-[1_1_17rem] lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:max-w-80 lg:overflow-y-auto">
         <LevelUpSummary
           name={character.name}
           classLine={comparison === null ? '' : classLine(comparison, t)}

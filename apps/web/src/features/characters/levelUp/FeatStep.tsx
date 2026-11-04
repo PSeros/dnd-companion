@@ -59,7 +59,7 @@ export function FeatStep(props: LevelUpStepProps) {
           );
         })}
       </ul>
-      <div className="min-w-0 flex-[1_1_20rem] space-y-5 rounded-2xl border bg-card p-5">
+      <div className="min-w-0 flex-[1_1_20rem] space-y-5 rounded-2xl border bg-card p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
         {feat === null ? (
           <p className="text-muted-foreground">{t('characters.levelUp.chooseFeat')}</p>
         ) : (
