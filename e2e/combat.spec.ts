@@ -245,6 +245,10 @@ test.describe('Kampf', () => {
       '3',
     );
 
+    await gm.getByLabel('Betrag für Goblin 2').fill('5');
+    await gm.getByRole('button', { name: 'Temporäre TP für Goblin 2' }).click();
+    await expect(gm.getByRole('progressbar', { name: 'Trefferpunkte von Goblin 2' })).toContainText('+5');
+
     await gm.getByRole('tab', { name: 'Verlauf' }).click();
     await expect(gm.getByRole('list', { name: 'Verlauf' })).toContainText('Goblin 1 besiegt');
   });

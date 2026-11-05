@@ -11,7 +11,7 @@ import type { EncounterCommands } from '../useEncounterChange';
 import { AmountField } from './AmountField';
 import { InitiativeField } from './InitiativeField';
 
-const FOE_AMOUNTS = ['damage', 'heal'] as const;
+const FOE_AMOUNTS = ['damage', 'heal', 'temporaryHitPoints'] as const;
 
 /** Schmal genug für den Wertekasten daneben; auf dem Handy scrollt sie seitlich. */
 export function CombatantTable(props: {
@@ -26,7 +26,7 @@ export function CombatantTable(props: {
   const t = useTranslations('combat');
   return (
     <div className="overflow-x-auto rounded-2xl border bg-card">
-      <ul aria-label={t('order')} className="min-w-[33.5rem]">
+      <ul aria-label={t('order')} className="min-w-[35.5rem]">
         {props.rows.map((row) => (
           <Row
             key={row.id}
@@ -59,7 +59,7 @@ function Row(props: {
     <li
       aria-current={active ? 'true' : undefined}
       className={cn(
-        'grid min-h-16 grid-cols-[1.75rem_3rem_minmax(0,1fr)_2.5rem_5.25rem_11rem] items-center gap-x-2 border-b px-2.5 py-1.5 first:rounded-t-[15px] last:rounded-b-[15px] last:border-b-0',
+        'grid min-h-16 grid-cols-[1.75rem_3rem_minmax(0,1fr)_2.5rem_5.25rem_13rem] items-center gap-x-2 border-b px-2.5 py-1.5 first:rounded-t-[15px] last:rounded-b-[15px] last:border-b-0',
         active && 'bg-secondary shadow-[inset_0_0_0_1px_var(--primary),0_0_18px_rgba(214,168,79,0.14)]',
       )}
     >

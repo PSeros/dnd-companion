@@ -34,7 +34,7 @@ export function AmountField(props: {
         placeholder={t('placeholder')}
         value={text}
         onChange={(event) => setText(event.target.value)}
-        className={cn('h-11 w-19 rounded-lg border border-input bg-background px-2 text-sm', INPUT_FEEDBACK)}
+        className={cn('h-11 w-16 rounded-lg border border-input bg-background px-2 text-sm', INPUT_FEEDBACK)}
       />
       {props.kinds.map((kind) => {
         const { Icon, tone } = BUTTONS[kind];
