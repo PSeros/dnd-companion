@@ -7,7 +7,7 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "pnpm --filter @dnd/web dev",
+    "dev": "node scripts/db.mjs up && pnpm --filter @dnd/web dev",
     "build": "pnpm --filter @dnd/web build",
     "start": "pnpm --filter @dnd/web start",
     "test": "vitest run",
@@ -19,14 +19,15 @@
     "format:check": "prettier . --check",
     "e2e": "playwright test",
     "check": "pnpm format:check && pnpm lint && pnpm lint:deps && pnpm typecheck && pnpm test",
-    "db:up": "${CONTAINER_ENGINE:-docker} compose up -d db",
-    "db:down": "${CONTAINER_ENGINE:-docker} compose down",
+    "db:up": "node scripts/db.mjs up",
+    "db:down": "node scripts/db.mjs down",
     "db:generate": "pnpm --filter @dnd/web db:generate",
     "db:migrate": "pnpm --filter @dnd/web db:migrate",
     "content:generate": "tsx --tsconfig packages/content/tsconfig.json packages/content/scripts/generateContent.ts",
     "content:extract": "tsx --tsconfig packages/content/tsconfig.json packages/content/scripts/extractPdfText.ts",
     "content:check": "tsx --tsconfig apps/web/tsconfig.json apps/web/scripts/checkContentPacks.ts",
-    "content:push": "tsx --env-file-if-exists=apps/web/.env.local --tsconfig apps/web/tsconfig.json apps/web/scripts/pushContentPacks.ts"
+    "content:push": "tsx --env-file-if-exists=apps/web/.env.local --tsconfig apps/web/tsconfig.json apps/web/scripts/pushContentPacks.ts",
+    "content:push:vercel": "tsx --env-file=apps/web/.env.vercel.local --tsconfig apps/web/tsconfig.json apps/web/scripts/pushContentPacks.ts"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",

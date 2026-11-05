@@ -12,3 +12,4 @@ docs
 .env
 .env.*
 !.env.example
+apps/web/.env.vercel.local

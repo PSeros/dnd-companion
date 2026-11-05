@@ -1,4 +1,4 @@
-# Lokale Entwicklung:  pnpm db:up            (startet nur die Datenbank)
+# Lokale Entwicklung:  pnpm dev              (startet die Datenbank bei Bedarf mit)
 # Server mit Docker:   docker compose up -d  (bzw. podman compose), Details in docs/deployment.md
 # Inhaltspakete:       pnpm content:push <ordner> gegen die Datenbank auf 127.0.0.1:5432
 name: companion

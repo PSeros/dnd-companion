@@ -17,11 +17,8 @@ Voraussetzungen: Node 24, corepack, Docker oder Podman.
 corepack enable                 # einmalig; alternativ jeden Befehl mit "corepack pnpm" aufrufen
 pnpm install
 cp .env.example apps/web/.env.local   # BETTER_AUTH_SECRET setzen: openssl rand -base64 32
-pnpm db:up                      # Postgres starten (Podman: CONTAINER_ENGINE=podman pnpm db:up)
-pnpm dev                        # http://localhost:3000
+pnpm dev                        # startet Postgres bei Bedarf (Docker oder Podman), dann http://localhost:3000
 ```
-
-Für `podman compose` muss der Podman-Socket laufen: `systemctl --user enable --now podman.socket`.
 
 ## Qualität
 
