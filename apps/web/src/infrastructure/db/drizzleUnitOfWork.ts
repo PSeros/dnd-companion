@@ -4,6 +4,8 @@ import { DrizzleCampaignRepository } from '../campaigns/drizzleCampaignRepositor
 import { DrizzleInviteRepository } from '../campaigns/drizzleInviteRepository';
 import { DrizzleCharacterRepository } from '../characters/drizzleCharacterRepository';
 import { DrizzlePortraitRepository } from '../characters/drizzlePortraitRepository';
+import { DrizzleCampaignEventRepository } from '../encounters/drizzleCampaignEventRepository';
+import { DrizzleEncounterRepository } from '../encounters/drizzleEncounterRepository';
 import { DrizzleHomebrewRepository } from '../homebrew/drizzleHomebrewRepository';
 import type { Database } from './database';
 
@@ -19,6 +21,8 @@ export class DrizzleUnitOfWork implements UnitOfWork {
         homebrew: new DrizzleHomebrewRepository(tx),
         characters: new DrizzleCharacterRepository(tx),
         portraits: new DrizzlePortraitRepository(tx),
+        encounters: new DrizzleEncounterRepository(tx),
+        events: new DrizzleCampaignEventRepository(tx),
       }),
     );
   }

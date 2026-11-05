@@ -1,13 +1,16 @@
 export interface InitiativeEntry {
   readonly id: string;
-  readonly initiative: number;
+  /** null = noch nicht gewürfelt; solche Teilnehmer stehen hinten */
+  readonly initiative: number | null;
   /** Geschicklichkeitswert – entscheidet bei Gleichstand */
   readonly dexterity: number;
 }
 
 /** Absteigend nach Initiative, bei Gleichstand nach Geschicklichkeit; danach bleibt die Eingabereihenfolge. */
 export function initiativeOrder<T extends InitiativeEntry>(entries: readonly T[]): readonly T[] {
-  return [...entries].sort((a, b) => b.initiative - a.initiative || b.dexterity - a.dexterity);
+  return [...entries].sort(
+    (a, b) => (b.initiative ?? -Infinity) - (a.initiative ?? -Infinity) || b.dexterity - a.dexterity,
+  );
 }
 
 export interface TurnPosition {

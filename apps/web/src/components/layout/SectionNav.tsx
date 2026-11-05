@@ -15,6 +15,8 @@ export interface SectionNavItem {
   readonly available: boolean;
   /** true = nur exakt diese URL ist aktiv (z. B. Übersichtsseiten) */
   readonly exact?: boolean;
+  /** Kurzer Hinweis hinter dem Namen, etwa „live“ */
+  readonly badge?: string | null;
 }
 
 const ITEM_CLASSES =
@@ -51,6 +53,11 @@ function NavLink({ item, active }: { readonly item: SectionNavItem; readonly act
     >
       <Icon aria-hidden className={cn('size-4', active && 'text-primary')} />
       {item.label}
+      {item.badge && (
+        <span className="ml-auto rounded bg-primary px-1.5 text-[10px] font-bold text-primary-foreground">
+          {item.badge}
+        </span>
+      )}
     </Link>
   );
 }

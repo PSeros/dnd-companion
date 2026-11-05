@@ -4,3 +4,4 @@ export * from './homebrew';
 export * from './characters';
 export * from './contentPacks';
 export * from './campaignItems';
+export * from './encounters';

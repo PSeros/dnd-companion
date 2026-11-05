@@ -1,7 +1,11 @@
 import type {
+  CampaignEventRepository,
   CampaignItemRepository,
   CampaignRepository,
   CharacterRepository,
+  EncounterLogEntry,
+  EncounterRepository,
+  EventFeed,
   HomebrewRepository,
   InviteRepository,
   PortraitRepository,
@@ -16,6 +20,8 @@ import type {
   CampaignInvite,
   Character,
   CharacterId,
+  Encounter,
+  EncounterId,
   HomebrewEntry,
   HomebrewId,
   InviteToken,
@@ -31,10 +37,18 @@ interface Tables {
   readonly homebrew: VersionedTable<HomebrewEntry>;
   readonly characters: VersionedTable<Character>;
   readonly portraits: Map<string, PortraitImage>;
+  readonly encounters: VersionedTable<Encounter>;
+  readonly events: StoredEvent[];
+}
+
+interface StoredEvent {
+  readonly id: number;
+  readonly campaignId: CampaignId;
+  readonly entry: EncounterLogEntry | null;
 }
 
 /** Transaktionale In-Memory-Persistenz: Wirft `work`, bleibt der vorherige Stand erhalten. */
-export class InMemoryUnitOfWork implements UnitOfWork {
+export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
   private tables: Tables = {
     campaigns: new VersionedTable<Campaign>('Campaign'),
     campaignItems: new VersionedTable<CampaignItem>('CampaignItem'),
@@ -42,7 +56,10 @@ export class InMemoryUnitOfWork implements UnitOfWork {
     homebrew: new VersionedTable<HomebrewEntry>('HomebrewEntry'),
     characters: new VersionedTable<Character>('Character'),
     portraits: new Map(),
+    encounters: new VersionedTable<Encounter>('Encounter'),
+    events: [],
   };
+  private readonly nextEventId = { value: 1 };
 
   async run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
     const draft: Tables = {
@@ -52,6 +69,8 @@ export class InMemoryUnitOfWork implements UnitOfWork {
       homebrew: this.tables.homebrew.copy(),
       characters: this.tables.characters.copy(),
       portraits: new Map(this.tables.portraits),
+      encounters: this.tables.encounters.copy(),
+      events: [...this.tables.events],
     };
     const result = await work({
       campaigns: new InMemoryCampaignRepository(draft.campaigns),
@@ -60,9 +79,78 @@ export class InMemoryUnitOfWork implements UnitOfWork {
       homebrew: new InMemoryHomebrewRepository(draft.homebrew),
       characters: new InMemoryCharacterRepository(draft.characters),
       portraits: new InMemoryPortraitRepository(draft.portraits),
+      encounters: new InMemoryEncounterRepository(draft.encounters),
+      events: new InMemoryEventRepository(draft.events, this.nextEventId),
     });
     this.tables = draft;
     return result;
+  }
+
+  async latestEventId(campaignIds: readonly CampaignId[]): Promise<number> {
+    return Math.max(
+      0,
+      ...this.tables.events.filter((event) => campaignIds.includes(event.campaignId)).map((event) => event.id),
+    );
+  }
+}
+
+class InMemoryEncounterRepository implements EncounterRepository {
+  constructor(private readonly table: VersionedTable<Encounter>) {}
+
+  async findById(id: EncounterId): Promise<Encounter | null> {
+    return this.table.get(id);
+  }
+
+  async findLive(campaignId: CampaignId): Promise<Encounter | null> {
+    return (await this.findLiveByCampaigns([campaignId]))[0] ?? null;
+  }
+
+  async findLiveByCampaigns(campaignIds: readonly CampaignId[]): Promise<readonly Encounter[]> {
+    return this.table
+      .values()
+      .filter((encounter) => campaignIds.includes(encounter.campaignId) && encounter.status !== 'preparing');
+  }
+
+  async findSaved(campaignId: CampaignId): Promise<readonly Encounter[]> {
+    return this.table
+      .values()
+      .filter((encounter) => encounter.campaignId === campaignId && encounter.status === 'preparing')
+      .sort((a, b) => a.name.localeCompare(b.name, 'de'));
+  }
+
+  async save(encounter: Encounter): Promise<void> {
+    this.table.save(encounter.id, encounter);
+  }
+
+  async delete(id: EncounterId): Promise<void> {
+    this.table.delete(id);
+  }
+}
+
+class InMemoryEventRepository implements CampaignEventRepository {
+  constructor(
+    private readonly events: StoredEvent[],
+    private readonly nextId: { value: number },
+  ) {}
+
+  async record(campaignId: CampaignId, entries: readonly EncounterLogEntry[]): Promise<void> {
+    const rows = entries.length === 0 ? [null] : entries;
+    for (const entry of rows) {
+      this.events.push({ id: this.nextId.value, campaignId, entry });
+      this.nextId.value += 1;
+    }
+  }
+
+  async log(campaignId: CampaignId): Promise<readonly EncounterLogEntry[]> {
+    return this.events
+      .filter((event) => event.campaignId === campaignId)
+      .flatMap((event) => (event.entry === null ? [] : [event.entry]))
+      .reverse();
+  }
+
+  async clear(campaignId: CampaignId): Promise<void> {
+    const kept = this.events.filter((event) => event.campaignId !== campaignId);
+    this.events.splice(0, this.events.length, ...kept);
   }
 }
 

@@ -107,9 +107,13 @@ test.describe('Inventar', () => {
 
     await drag(page, tileOf(page, 'Dolch'), tileOf(page, 'Rucksack'));
 
-    await expect(page.getByRole('region', { name: 'Rucksack' }).getByText('Dolch', { exact: true })).toBeVisible();
-    await page.reload();
-    await expect(page.getByRole('region', { name: 'Rucksack' }).getByText('Dolch', { exact: true })).toBeVisible();
+    const dagger = page.getByRole('region', { name: 'Rucksack' }).getByText('Dolch', { exact: true });
+    await expect(dagger).toBeVisible();
+    // Die Kachel zeigt den Zug schon vor dem Speichern; zu frühes Neuladen sähe noch den alten Stand.
+    await expect(async () => {
+      await page.reload();
+      await expect(dagger).toBeVisible({ timeout: 1000 });
+    }).toPass();
   });
 
   test('Given 5 PM, When 12 GM gezahlt werden, Then bietet der Geldbeutel das Wechseln an', async ({ page }) => {

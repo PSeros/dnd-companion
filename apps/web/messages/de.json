@@ -122,7 +122,8 @@
       "members": "Mitglieder",
       "live": "live",
       "rules": "Regeln",
-      "items": "Gegenstände"
+      "items": "Gegenstände",
+      "character": "Charakter"
     },
     "overview": {
       "group": "Gruppe",
@@ -296,7 +297,15 @@
     },
     "deathSaveNotPossible": "Todesrettungswürfe gibt es nur bei 0 TP, solange der Charakter stirbt.",
     "restNotPossible": "Diese Rast geht so nicht – prüfe TP und Trefferwürfel.",
-    "slotHealingRoll": "Der Wurf passt nicht zum Platz: je Grad ein Würfel."
+    "slotHealingRoll": "Der Wurf passt nicht zum Platz: je Grad ein Würfel.",
+    "encounter": {
+      "missingInitiative": "Es fehlt noch eine Initiative.",
+      "notStarted": "Dieser Kampf läuft gerade nicht.",
+      "noCombatants": "Der Kampf hat noch keine Teilnehmer.",
+      "alreadyLive": "Es läuft schon ein Kampf. Beende ihn zuerst.",
+      "invalidName": "Der Kampf braucht einen Namen mit höchstens 80 Zeichen."
+    },
+    "encounterNotFound": "Diesen Kampf gibt es nicht (mehr)."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -1615,6 +1624,152 @@
     "visibility": {
       "public": "Öffentlich",
       "secret": "Geheim"
+    }
+  },
+  "combat": {
+    "title": "Kampf",
+    "round": "Runde {round}",
+    "next": "Nächster Zug",
+    "previous": "Vorheriger Zug",
+    "add": "Hinzufügen",
+    "done": "Fertig",
+    "end": "Kampf beenden",
+    "confirmEnd": "Wirklich beenden",
+    "cancel": "Abbrechen",
+    "order": "Reihenfolge",
+    "details": "Details",
+    "tabs": {
+      "stats": "Werte",
+      "log": "Verlauf"
+    },
+    "pick": "{name} auswählen",
+    "initiativeOf": "Initiative von {name}",
+    "hitPointsOf": "Trefferpunkte von {name}",
+    "hidden": "Für Mitspieler verborgen",
+    "defeated": "Besiegt",
+    "unconscious": "Bewusstlos",
+    "armorClass": "Rüstungsklasse",
+    "hitPoints": "Trefferpunkte",
+    "initiativeModifier": "Initiative",
+    "passivePerception": "Passive Wahrnehmung",
+    "condition": "Zustand",
+    "removeCondition": "{condition} entfernen",
+    "hide": "{name} vor Mitspielern verbergen",
+    "reveal": "{name} aufdecken",
+    "openSheet": "Bogen von {name} öffnen",
+    "amount": {
+      "label": "Betrag für {target}",
+      "placeholder": "Betrag",
+      "damage": "Schaden an {target}",
+      "heal": "Heilung für {target}",
+      "temporaryHitPoints": "Temporäre TP für {target}"
+    },
+    "bulk": {
+      "label": "Ausgewählte Gegner",
+      "count": "{count} ausgewählt",
+      "target": "alle Ausgewählten"
+    },
+    "search": {
+      "label": "Bestiarium durchsuchen",
+      "placeholder": "Suchen",
+      "results": "Gefundene Gegner",
+      "add": "{name} hinzufügen",
+      "line": "HG {challenge} · RK {armorClass} · {hitPoints} TP"
+    },
+    "abilities": {
+      "strength": "STÄ",
+      "dexterity": "GES",
+      "constitution": "KON",
+      "intelligence": "INT",
+      "wisdom": "WEI",
+      "charisma": "CHA"
+    },
+    "adjust": {
+      "open": "Werte von {name} anpassen",
+      "title": "{name} anpassen",
+      "save": "Speichern",
+      "name": "Name",
+      "armorClass": "RK",
+      "hitPoints": "TP",
+      "initiative": "Initiative",
+      "walkSpeed": "Bewegung (m)",
+      "traits": "Merkmale",
+      "actions": "Aktionen",
+      "traitName": "Name",
+      "traitText": "Text",
+      "removeTrait": "{name} entfernen",
+      "addTrait": "Hinzufügen",
+      "newTrait": "Neu"
+    },
+    "log": {
+      "label": "Verlauf",
+      "round": "R {round}",
+      "damage": "{name}: {amount} Schaden",
+      "heal": "{name}: {amount} Heilung",
+      "temporaryHitPoints": "{name}: {amount} temporäre TP",
+      "condition": "{name}: {condition}",
+      "conditionEnded": "{name}: {condition} endet",
+      "defeated": "{name} besiegt",
+      "dropped": "{name} fällt auf 0 TP",
+      "joined": "{name} kommt dazu",
+      "left": "{name} verlässt den Kampf",
+      "revealed": "{name} aufgedeckt",
+      "started": "Kampf begonnen",
+      "round_start": "Runde {round}"
+    },
+    "setup": {
+      "bestiary": "Bestiarium",
+      "heroes": "Helden",
+      "foes": "Gegner",
+      "noHeroes": "Noch keine Helden im Abenteuer.",
+      "start": "Kampf starten",
+      "entered": "Eingetragen",
+      "addHero": "{name} hinzufügen",
+      "remove": "{name} entfernen",
+      "heroLine": "Ini {modifier} · RK {armorClass}",
+      "foeLine": "Ini {modifier} · RK {armorClass}",
+      "rollInitiative": "Initiative für {name} würfeln",
+      "hitPoints": "TP",
+      "hitPointsOf": "TP von {name}",
+      "fewer": "Einen {name} weniger",
+      "more": "Noch einen {name}",
+      "count": "Anzahl {name}",
+      "recall": "Abrufen",
+      "recallNamed": "{name} abrufen",
+      "back": "Gespeicherte Kämpfe",
+      "name": "Name des Kampfes",
+      "requestInitiative": "Initiative abfragen"
+    },
+    "bar": {
+      "label": "Kampf",
+      "title": "Kampf",
+      "order": "Reihenfolge",
+      "round": "Runde {round}",
+      "roundShort": "Runde",
+      "nextRound": "Ab hier Runde {round}",
+      "foe": "Gegner",
+      "yourTurn": "Du bist dran",
+      "foeTurn": "Gegner ist dran",
+      "namedTurn": "{name} ist dran",
+      "open": "Zum Kampf",
+      "waitingForInitiative": "Initiative wird abgefragt",
+      "initiativeOf": "Initiative von {name}",
+      "initiative": "Initiative",
+      "roll": "Wurf",
+      "rollDie": "Würfeln",
+      "submit": "Eintragen",
+      "saved": "Eingetragen"
+    },
+    "saved": {
+      "title": "Gespeicherte Kämpfe",
+      "newName": "Name des Kampfes",
+      "create": "Neuer Kampf",
+      "edit": "{name} bearbeiten",
+      "delete": "{name} löschen",
+      "confirmDelete": "Wirklich löschen",
+      "foe": "{count}× {name}",
+      "noFoes": "Noch keine Gegner",
+      "defaultName": "Neuer Kampf"
     }
   }
 }

@@ -2,18 +2,23 @@
 
 import { useTranslations } from 'next-intl';
 import { SectionNav } from '@/components/layout/SectionNav';
-import { CAMPAIGN_NAVIGATION } from '../../navigation/navigation';
+import { campaignNavigation } from '../../navigation/navigation';
 
-export function CampaignSidebar({ campaignId }: { readonly campaignId: string }) {
+export function CampaignSidebar(props: {
+  readonly campaignId: string;
+  readonly gameMaster: boolean;
+  readonly ownCharacterIds: readonly string[];
+  readonly combatLive: boolean;
+}) {
   const t = useTranslations('campaigns.nav');
-  const base = `/campaigns/${campaignId}`;
-  const items = CAMPAIGN_NAVIGATION.map((item) => ({
-    key: item.key,
-    href: item.segment === '' ? base : `${base}/${item.segment}`,
-    label: t(item.key),
-    icon: item.icon,
-    available: item.available,
-    exact: item.segment === '',
+  const items = campaignNavigation(props).map((entry) => ({
+    key: entry.key,
+    href: entry.href,
+    label: t(entry.key),
+    icon: entry.icon,
+    available: entry.available,
+    exact: entry.exact,
+    badge: entry.live ? t('live') : null,
   }));
   return <SectionNav label={t('label')} items={items} />;
 }

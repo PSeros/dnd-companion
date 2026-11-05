@@ -1,0 +1,1 @@
+ALTER TYPE "public"."encounter_status" ADD VALUE 'ready' BEFORE 'initiative';

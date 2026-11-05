@@ -4,6 +4,7 @@ import {
   CharacterNotFoundError,
   CompendiumEntryNotFoundError,
   ConcurrentModificationError,
+  EncounterNotFoundError,
   HomebrewNotFoundError,
   InvalidCharacterBuildError,
   InvalidLevelUpError,
@@ -18,6 +19,7 @@ import {
   CharacterSpellNotFoundError,
   DeathSaveNotPossibleError,
   DuplicateSpellError,
+  EncounterError,
   HomebrewEditionMismatchError,
   HomebrewPermissionError,
   InvalidCampaignError,
@@ -27,6 +29,7 @@ import {
   InvalidCharacterProfileError,
   InvalidCoinAmountError,
   InvalidContainerError,
+  InvalidFoeChangeError,
   InvalidHitPointChangeError,
   InvalidHomebrewError,
   InvalidInventoryEntryError,
@@ -89,6 +92,8 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [DeathSaveNotPossibleError, 'errors.deathSaveNotPossible'],
   [RestNotPossibleError, 'errors.restNotPossible'],
   [InvalidSlotHealingRollError, 'errors.slotHealingRoll'],
+  [InvalidFoeChangeError, 'errors.invalidInput'],
+  [EncounterNotFoundError, 'errors.encounterNotFound'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */
@@ -101,6 +106,9 @@ export function userFacingMessageKey(error: unknown): string | null {
   }
   if (error instanceof WildShapeError) {
     return `errors.wildShape.${error.reason}`;
+  }
+  if (error instanceof EncounterError) {
+    return `errors.encounter.${error.reason}`;
   }
   const match = MESSAGE_KEYS.find(([errorClass]) => error instanceof errorClass);
   return match?.[1] ?? null;

@@ -37,13 +37,8 @@ export { UpdateCharacterNotes } from './characters/updateCharacterNotes';
 export { CreateCampaign, type CreateCampaignInput } from './campaigns/createCampaign';
 export { GetCampaignOverview, type CampaignMemberView, type CampaignOverview } from './campaigns/getCampaignOverview';
 export { ListMyCampaigns, type CampaignSummary } from './campaigns/listMyCampaigns';
-export {
-  type CampaignHeroes,
-  GetCampaignHeroes,
-  type HeroHealth,
-  type HeroStats,
-  type HeroView,
-} from './campaigns/getCampaignHeroes';
+export { type CampaignHeroes, GetCampaignHeroes, type HeroHealth, type HeroView } from './campaigns/getCampaignHeroes';
+export type { HeroStats } from './campaigns/heroStats';
 export { RemoveMember, type RemoveMemberInput } from './campaigns/removeMember';
 export { type BackgroundView, GetBackground } from './compendium/getBackground';
 export { type ClassView, GetClass } from './compendium/getClass';
@@ -72,6 +67,7 @@ export {
   InvalidLevelUpError,
   InviteNotFoundError,
   UnreadableImageError,
+  EncounterNotFoundError,
 } from './errors';
 export { CreateHomebrewEntry } from './homebrew/createHomebrewEntry';
 export { DeleteHomebrewEntry } from './homebrew/deleteHomebrewEntry';
@@ -103,3 +99,36 @@ export type { PortraitRepository } from './ports/portraitRepository';
 export type { RandomSource } from './ports/randomSource';
 export type { Repositories, UnitOfWork } from './ports/unitOfWork';
 export type { UserDirectory, UserSummary } from './ports/userDirectory';
+export type { EncounterLogEntry } from './encounters/encounterLog';
+export type { EncounterChange } from './encounters/encounterChange';
+export { ChangeEncounter } from './encounters/changeEncounter';
+export { EndEncounter } from './encounters/endEncounter';
+export { EnterInitiative } from './encounters/enterInitiative';
+export {
+  type BattleBarToken,
+  type BattleBarView,
+  GetBattleBar,
+  type InitiativePrompt,
+} from './encounters/getBattleBar';
+export { type CampaignNavigation, GetCampaignNavigation } from './encounters/getCampaignNavigation';
+export {
+  type EncounterFoeRow,
+  type EncounterHeroRow,
+  type EncounterRow,
+  type EncounterView,
+  GetEncounter,
+  GetSavedEncounter,
+} from './encounters/getEncounter';
+export { LatestCampaignEvent, ListLiveCampaigns } from './encounters/liveEvents';
+export { CreateEncounter } from './encounters/createEncounter';
+export { DeleteEncounter } from './encounters/deleteEncounter';
+export {
+  ListSavedEncounters,
+  type SavedEncounters,
+  type SavedEncounterSummary,
+} from './encounters/listSavedEncounters';
+export { RecallEncounter } from './encounters/recallEncounter';
+export { type FoeOption, SearchFoes } from './encounters/searchFoes';
+export type { CampaignEventRepository } from './ports/campaignEventRepository';
+export type { EncounterRepository } from './ports/encounterRepository';
+export type { EventFeed } from './ports/eventFeed';

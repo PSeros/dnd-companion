@@ -117,6 +117,10 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | ------------------------------------ | ------------------------------------------- |
 | Kampf / Begegnung                    | `Encounter`                                 |
 | Kampfteilnehmer                      | `Combatant`                                 |
+| Gegner (Kopie des Wertekastens)      | `FoeCombatant`                              |
+| Gespeicherter Kampf (`preparing`)    | `Encounter`, Abrufen: `recallEncounter`     |
+| Leiste am unteren Rand               | `BattleBar`                                 |
+| Verlauf (nur Spielleitung)           | `EncounterLogEntry`                         |
 | Runde / Zug                          | `round` / `turn`                            |
 | Aktion / Bonusaktion / Reaktion      | `action` / `bonusAction` / `reaction`       |
 | Zustand                              | `Condition`                                 |

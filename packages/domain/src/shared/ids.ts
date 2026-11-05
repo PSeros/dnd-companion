@@ -10,6 +10,7 @@ export type HomebrewId = Branded<string, 'HomebrewId'>;
 export type CharacterId = Branded<string, 'CharacterId'>;
 export type InventoryEntryId = Branded<string, 'InventoryEntryId'>;
 export type CampaignItemId = Branded<string, 'CampaignItemId'>;
+export type EncounterId = Branded<string, 'EncounterId'>;
 
 export const asUserId = (value: string): UserId => value as UserId;
 export const asCampaignId = (value: string): CampaignId => value as CampaignId;
@@ -18,3 +19,4 @@ export const asHomebrewId = (value: string): HomebrewId => value as HomebrewId;
 export const asCharacterId = (value: string): CharacterId => value as CharacterId;
 export const asInventoryEntryId = (value: string): InventoryEntryId => value as InventoryEntryId;
 export const asCampaignItemId = (value: string): CampaignItemId => value as CampaignItemId;
+export const asEncounterId = (value: string): EncounterId => value as EncounterId;

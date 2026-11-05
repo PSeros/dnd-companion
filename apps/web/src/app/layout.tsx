@@ -6,6 +6,7 @@ import { getTranslations } from 'next-intl/server';
 import '@fontsource-variable/cinzel';
 import '@fontsource-variable/inter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
+import { BattleBar } from '@/features/combat/bar/BattleBar';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import './globals.css';
 
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: { readonly children: Reac
                 </Link>
               </div>
             </footer>
+            <BattleBar />
           </TooltipProvider>
         </NextIntlClientProvider>
       </body>

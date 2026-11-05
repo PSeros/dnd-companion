@@ -13,6 +13,7 @@ import {
 } from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
+import { recordHeroChange } from '../encounters/recordHeroChange';
 import { buildCatalogFor } from './buildOptions';
 import { characterSheet } from './characterSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
@@ -30,12 +31,14 @@ export class ChangeCharacterState {
     readonly change: StateChange;
   }): Promise<void> {
     const spells = await spellcastingContext(this.deps, input.actorId);
-    await this.deps.unitOfWork.run(async ({ characters }) => {
+    await this.deps.unitOfWork.run(async (repositories) => {
+      const { characters } = repositories;
       const character = await loadOwnCharacter(characters, input);
       const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
       const context = changeContextOf(character, { catalog, spellById: spells.spellOf(character.edition) });
       const state = applyStateChange(character.state, input.change, context);
       await characters.save(withState(character, state, this.deps.clock.now()));
+      await recordHeroChange(repositories, { character, state, change: input.change });
     });
   }
 }

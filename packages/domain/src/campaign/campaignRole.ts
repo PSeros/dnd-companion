@@ -8,7 +8,9 @@ export type CampaignPermission =
   | 'editSettings'
   | 'viewCharacterSheets'
   /** Gegenstände des Abenteuers anlegen, ändern, geheim halten und an Charaktere geben */
-  | 'manageItems';
+  | 'manageItems'
+  /** Kämpfe vorbereiten und leiten, Gegner verwalten */
+  | 'manageEncounters';
 
 const ROLES_WITH_PERMISSION: Readonly<Record<CampaignPermission, readonly CampaignRole[]>> = {
   manageInvites: ['gm'],
@@ -16,6 +18,7 @@ const ROLES_WITH_PERMISSION: Readonly<Record<CampaignPermission, readonly Campai
   editSettings: ['gm'],
   viewCharacterSheets: ['gm'],
   manageItems: ['gm'],
+  manageEncounters: ['gm'],
 };
 
 export function hasCampaignPermission(role: CampaignRole, permission: CampaignPermission): boolean {

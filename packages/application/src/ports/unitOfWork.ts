@@ -1,6 +1,8 @@
+import type { CampaignEventRepository } from './campaignEventRepository';
 import type { CampaignItemRepository } from './campaignItemRepository';
 import type { CampaignRepository } from './campaignRepository';
 import type { CharacterRepository } from './characterRepository';
+import type { EncounterRepository } from './encounterRepository';
 import type { HomebrewRepository } from './homebrewRepository';
 import type { InviteRepository } from './inviteRepository';
 import type { PortraitRepository } from './portraitRepository';
@@ -12,6 +14,8 @@ export interface Repositories {
   readonly homebrew: HomebrewRepository;
   readonly characters: CharacterRepository;
   readonly portraits: PortraitRepository;
+  readonly encounters: EncounterRepository;
+  readonly events: CampaignEventRepository;
 }
 
 /** Alles innerhalb von `run` wird gemeinsam gespeichert oder gemeinsam verworfen (Transaktion). */

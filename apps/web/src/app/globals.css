@@ -94,6 +94,15 @@
   body {
     @apply bg-background font-sans text-foreground antialiased;
   }
+  /* Tailwind 4 lässt Knöpfe beim Standard-Mauszeiger; alles Anklickbare soll sich auch so anfühlen. */
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']),
+  input[type='checkbox']:not(:disabled),
+  input[type='radio']:not(:disabled),
+  select:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
   h1,
   h2,
   h3 {

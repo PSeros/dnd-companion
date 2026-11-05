@@ -1,7 +1,5 @@
 import {
-  type Campaign,
   type Character,
-  type Item,
   hasCampaignPermission,
   hitPointStatus,
   type HitPointStatus,
@@ -10,23 +8,12 @@ import {
   type CampaignId,
   type UserId,
 } from '@dnd/domain';
-import { buildCatalogFor } from '../characters/buildOptions';
-import { activeFormOf } from '../characters/wildShapeView';
-import { equippedSheet } from '../characters/equippedSheet';
 import { referencedItems } from '../characters/referencedItems';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { UserDirectory } from '../ports/userDirectory';
+import { type HeroStats, heroStatsOf, type StatsOf } from './heroStats';
 import { loadCampaignForMember } from './loadCampaignForMember';
-
-/** Was die Spielleitung auf einen Blick braucht */
-export interface HeroStats {
-  readonly hitPoints: number;
-  readonly hitPointMaximum: number;
-  readonly armorClass: number;
-  readonly initiative: number;
-  readonly passivePerception: number;
-}
 
 /** Wie es dem Helden geht: genau oder – für Mitspieler, wenn die SL es so will – nur in drei Stufen */
 export type HeroHealth =
@@ -55,8 +42,6 @@ export interface CampaignHeroes {
   readonly bringable: readonly CharacterSummary[];
 }
 
-type StatsOf = (character: Character) => HeroStats | null;
-
 /** Die Charaktere eines Abenteuers – für Mitspieler ihr öffentliches Profil, für die Spielleitung mit Werten */
 export class GetCampaignHeroes {
   constructor(private readonly deps: CompendiumDeps & { readonly users: UserDirectory }) {}
@@ -75,7 +60,7 @@ export class GetCampaignHeroes {
     const seesSheets = hasCampaignPermission(requireRole(campaign, input.actorId), 'viewCharacterSheets');
     const [users, statsOf] = await Promise.all([
       this.deps.users.findByIds(heroes.map((hero) => hero.ownerId)),
-      this.statsFor(campaign, given),
+      heroStatsOf(this.deps, { campaign, given }),
     ]);
     const names = new Map(users.map((user) => [user.id, user.displayName]));
     const viewer: Viewer = { id: input.actorId, seesSheets, hitPoints: campaign.rules.hitPointVisibility };
@@ -87,32 +72,6 @@ export class GetCampaignHeroes {
       bringable: own
         .filter((character) => character.campaignId !== campaign.id && character.edition === campaign.edition)
         .map(summaryOf),
-    };
-  }
-
-  private async statsFor(campaign: Campaign, given: readonly Item[]): Promise<StatsOf> {
-    const [catalog, catalogItems, monsters] = await Promise.all([
-      buildCatalogFor(this.deps.catalog, campaign.edition),
-      this.deps.catalog.items(),
-      this.deps.catalog.monsters(),
-    ]);
-    const items = [...catalogItems, ...given];
-    return (character) => {
-      const { sheet } = equippedSheet(character, {
-        catalog,
-        items,
-        encumbrance: campaign.rules.encumbrance,
-        form: activeFormOf(character, monsters),
-      });
-      return sheet === null
-        ? null
-        : {
-            hitPoints: character.state.hitPoints,
-            hitPointMaximum: sheet.hitPoints.maximum,
-            armorClass: sheet.armorClass,
-            initiative: sheet.initiative.modifier,
-            passivePerception: sheet.skills.perception.passive,
-          };
     };
   }
 }

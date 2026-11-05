@@ -2,20 +2,34 @@ import {
   AssignCharacterToCampaign,
   ChangeAdjustments,
   ChangeCharacterState,
+  ChangeEncounter,
+  CreateEncounter,
+  DeleteEncounter,
   ChangeInventory,
   ChangeSpells,
   ChangeWildShape,
   CreateCharacter,
   DeleteCharacter,
+  EndEncounter,
+  EnterInitiative,
+  GetBattleBar,
   GetCampaignHeroes,
+  GetCampaignNavigation,
   GetCharacter,
   GetCharacterPortrait,
   GetCharacterProfile,
+  GetEncounter,
+  GetSavedEncounter,
   GetLevelUpOptions,
+  LatestCampaignEvent,
   LevelUpCharacter,
   ListBuildOptions,
+  ListLiveCampaigns,
+  ListSavedEncounters,
   ListMyCharacters,
+  RecallEncounter,
   RemoveCharacterPortrait,
+  SearchFoes,
   SetCharacterPortrait,
   UnassignCharacter,
   UpdateCharacter,
@@ -210,7 +224,22 @@ export class CharacterTestbed extends CompendiumTestbed {
     ids: new SequentialIdGenerator('character'),
     images: new PassThroughImageProcessor(),
     users: this.users,
+    eventFeed: this.unitOfWork,
   };
+  readonly createEncounter = new CreateEncounter(this.characterDeps);
+  readonly recallEncounter = new RecallEncounter(this.characterDeps);
+  readonly deleteEncounter = new DeleteEncounter(this.characterDeps);
+  readonly listSavedEncounters = new ListSavedEncounters(this.characterDeps);
+  readonly getSavedEncounter = new GetSavedEncounter(this.characterDeps);
+  readonly changeEncounter = new ChangeEncounter(this.characterDeps);
+  readonly endEncounter = new EndEncounter(this.characterDeps);
+  readonly enterInitiative = new EnterInitiative(this.characterDeps);
+  readonly getEncounter = new GetEncounter(this.characterDeps);
+  readonly getBattleBar = new GetBattleBar(this.characterDeps);
+  readonly getCampaignNavigation = new GetCampaignNavigation(this.characterDeps);
+  readonly searchFoes = new SearchFoes(this.characterDeps);
+  readonly listLiveCampaigns = new ListLiveCampaigns(this.characterDeps);
+  readonly latestCampaignEvent = new LatestCampaignEvent(this.characterDeps);
 
   constructor(content: CatalogContent = CHARACTER_CATALOG) {
     super(content);

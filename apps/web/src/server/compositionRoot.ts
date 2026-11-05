@@ -4,6 +4,9 @@ import {
   AssignCharacterToCampaign,
   ChangeAdjustments,
   ChangeCharacterState,
+  ChangeEncounter,
+  CreateEncounter,
+  DeleteEncounter,
   ChangeInventory,
   ChangeSpells,
   ChangeWildShape,
@@ -15,6 +18,17 @@ import {
   DeleteCampaignItem,
   DeleteCharacter,
   DeleteHomebrewEntry,
+  EndEncounter,
+  EnterInitiative,
+  GetBattleBar,
+  GetCampaignNavigation,
+  GetEncounter,
+  GetSavedEncounter,
+  LatestCampaignEvent,
+  ListLiveCampaigns,
+  ListSavedEncounters,
+  RecallEncounter,
+  SearchFoes,
   GetBackground,
   GetCampaignItem,
   GiveItem,
@@ -75,6 +89,7 @@ import { DrizzleContentPackStore } from '@/infrastructure/compendium/contentPack
 import { SrdWithPacksCatalog } from '@/infrastructure/compendium/srdWithPacksCatalog';
 import { createDatabase, type Database } from '@/infrastructure/db/database';
 import { DrizzleUnitOfWork } from '@/infrastructure/db/drizzleUnitOfWork';
+import { DrizzleEventFeed } from '@/infrastructure/encounters/drizzleCampaignEventRepository';
 import { SharpImageProcessor } from '@/infrastructure/images/sharpImageProcessor';
 import { CryptoRandomSource } from '@/infrastructure/system/cryptoRandomSource';
 import { SystemClock } from '@/infrastructure/system/systemClock';
@@ -123,6 +138,7 @@ function createUseCases(database: Database, env: ServerEnv) {
     ...compendiumUseCases(deps),
     ...homebrewUseCases(deps),
     ...characterUseCases(deps),
+    ...encounterUseCases(deps),
   };
 }
 
@@ -131,6 +147,7 @@ function createDeps(database: Database) {
   return {
     unitOfWork: new DrizzleUnitOfWork(database),
     users: new DrizzleUserDirectory(database),
+    eventFeed: new DrizzleEventFeed(database),
     clock,
     ids: new UuidIdGenerator(),
     random: new CryptoRandomSource(),
@@ -223,5 +240,24 @@ function characterUseCases(deps: Deps) {
     unassignCharacter: new UnassignCharacter(deps),
     getCharacterProfile: new GetCharacterProfile(deps),
     updateCharacterProfile: new UpdateCharacterProfile(deps),
+  };
+}
+
+function encounterUseCases(deps: Deps) {
+  return {
+    createEncounter: new CreateEncounter(deps),
+    recallEncounter: new RecallEncounter(deps),
+    deleteEncounter: new DeleteEncounter(deps),
+    listSavedEncounters: new ListSavedEncounters(deps),
+    getSavedEncounter: new GetSavedEncounter(deps),
+    changeEncounter: new ChangeEncounter(deps),
+    endEncounter: new EndEncounter(deps),
+    enterInitiative: new EnterInitiative(deps),
+    getEncounter: new GetEncounter(deps),
+    getBattleBar: new GetBattleBar(deps),
+    getCampaignNavigation: new GetCampaignNavigation(deps),
+    searchFoes: new SearchFoes(deps),
+    listLiveCampaigns: new ListLiveCampaigns(deps),
+    latestCampaignEvent: new LatestCampaignEvent(deps),
   };
 }

@@ -16,6 +16,14 @@ export class CampaignNotFoundError extends Error {
   }
 }
 
+/** Gilt auch für Kämpfe anderer Abenteuer – deren Existenz wird nicht verraten. */
+export class EncounterNotFoundError extends Error {
+  constructor(encounterId: string) {
+    super(`Kampf ${encounterId} nicht gefunden`);
+    this.name = 'EncounterNotFoundError';
+  }
+}
+
 export class InviteNotFoundError extends Error {
   constructor() {
     super('Einladung nicht gefunden');
