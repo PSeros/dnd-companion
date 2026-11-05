@@ -1,7 +1,7 @@
 'use client';
 
 import type { EncounterView } from '@dnd/application';
-import { Bookmark, Plus, SkipBack, SkipForward } from 'lucide-react';
+import { Bookmark, Plus, Send, SkipBack, SkipForward } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -51,6 +51,17 @@ export function EncounterBoard(props: { readonly campaignId: string; readonly vi
           >
             <Bookmark aria-hidden className="size-4.5" />
           </Link>
+          {view.canRequestInitiative && (
+            <button
+              type="button"
+              disabled={commands.pending}
+              onClick={() => commands.run({ kind: 'requestInitiative' })}
+              className={textButton('buff')}
+            >
+              <Send aria-hidden className="size-4" />
+              {t('setup.requestInitiative')}
+            </button>
+          )}
           <AddDialog campaignId={campaignId} view={view} commands={commands} />
           <EndEncounterButton campaignId={campaignId} />
           <button

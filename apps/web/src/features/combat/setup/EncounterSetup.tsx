@@ -38,7 +38,7 @@ export function EncounterSetup(props: { readonly campaignId: string; readonly vi
           <h1 className="font-display text-2xl font-semibold sm:text-3xl">{view.name}</h1>
           <div className="ml-auto flex flex-wrap items-center gap-2">
             <EndEncounterButton campaignId={campaignId} />
-            {view.status === 'ready' && (
+            {view.canRequestInitiative && (
               <Button
                 variant="outline"
                 className="h-11 border-buff-border text-buff-foreground"

@@ -99,7 +99,8 @@ export class GetBattleBar {
   }): Promise<readonly InitiativePrompt[]> {
     const { actorId, encounter, campaign, heroes, given } = input;
     const open = encounter.combatants.flatMap((combatant) => {
-      const hero = combatant.kind === 'hero' ? heroes.find(({ id }) => id === combatant.characterId) : undefined;
+      const asked = combatant.kind === 'hero' && combatant.initiativeRequested;
+      const hero = asked ? heroes.find(({ id }) => id === combatant.characterId) : undefined;
       const relevant = encounter.status === 'initiative' || combatant.initiative === null;
       return hero?.ownerId === actorId && relevant ? [{ hero, initiative: combatant.initiative }] : [];
     });

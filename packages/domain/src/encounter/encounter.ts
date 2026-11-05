@@ -21,6 +21,8 @@ interface CombatantBase {
 export interface HeroCombatant extends CombatantBase {
   readonly kind: 'hero';
   readonly characterId: CharacterId;
+  /** Die Spielleitung hat die Initiative angefragt; erst dann sieht der Spieler die Abfrage. */
+  readonly initiativeRequested: boolean;
 }
 
 export interface FoeCombatant extends CombatantBase {
@@ -137,7 +139,7 @@ export function heroCombatant(input: {
   readonly characterId: CharacterId;
   readonly dexterity: number;
 }): HeroCombatant {
-  return { ...input, kind: 'hero', initiative: null };
+  return { ...input, kind: 'hero', initiative: null, initiativeRequested: false };
 }
 
 export function isDefeated(combatant: Combatant): boolean {

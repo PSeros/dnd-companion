@@ -131,6 +131,30 @@ test.describe('Kampf', () => {
     await expect(bar(lyra).getByRole('form')).toHaveCount(0);
   });
 
+  test('Given ein Held kommt mitten im Kampf dazu, When die SL erst danach fragt, Then erscheint die Abfrage erst dann', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await lyra.goto(sheetUrl);
+    await prepareGoblins(gm, campaignUrl);
+    await gm.getByRole('button', { name: 'Hinterhalt abrufen' }).click();
+    await gm.getByRole('button', { name: 'Elaria entfernen' }).click();
+    await gm.getByRole('button', { name: 'Kampf starten' }).click();
+    await expect(gm.getByRole('button', { name: 'Nächster Zug' })).toBeVisible();
+    await gm.getByRole('button', { name: 'Hinzufügen', exact: true }).click();
+    await gm.getByRole('dialog').getByRole('button', { name: 'Elaria' }).click();
+    await gm.getByRole('dialog').getByRole('button', { name: 'Fertig' }).click();
+    await expect(gm.getByRole('textbox', { name: 'Initiative von Elaria' })).toBeVisible();
+    await expect(bar(lyra).getByRole('list', { name: 'Reihenfolge' })).toBeVisible(LIVE);
+    await expect(bar(lyra).getByRole('list', { name: 'Reihenfolge' }).getByRole('img')).toHaveCount(3, LIVE);
+    await expect(bar(lyra).getByRole('form')).toHaveCount(0);
+
+    await gm.getByRole('button', { name: 'Initiative abfragen' }).click();
+
+    await expect(bar(lyra).getByRole('form', { name: 'Initiative von Elaria' })).toBeVisible(LIVE);
+    await expect(gm.getByRole('button', { name: 'Initiative abfragen' })).toHaveCount(0);
+  });
+
   test('Given ein laufender Kampf, When die SL die gespeicherten Kämpfe öffnet, Then lässt sich kein zweiter abrufen', async ({
     browser,
   }, testInfo) => {

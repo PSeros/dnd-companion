@@ -6,12 +6,33 @@ export function encounterOrder(encounter: Encounter): readonly Combatant[] {
   return initiativeOrder(encounter.combatants);
 }
 
+/** Abgerufen immer; später nur, wenn ein Held ohne Initiative dazugekommen ist und noch niemand ihn gefragt hat */
+export function canRequestInitiative(encounter: Encounter): boolean {
+  return (
+    encounter.status === 'ready' ||
+    (encounter.status !== 'preparing' && encounter.combatants.some((combatant) => isUnasked(combatant)))
+  );
+}
+
+function isUnasked(combatant: Combatant): boolean {
+  return combatant.kind === 'hero' && combatant.initiative === null && combatant.initiativeRequested !== true;
+}
+
 /** Die Entscheidung der Spielleitung: Sie kann die Initiative auch selbst eintragen und gleich starten. */
 export function requestInitiative(encounter: Encounter): Encounter {
-  if (encounter.status !== 'ready') {
+  if (!canRequestInitiative(encounter)) {
     throw new EncounterError('notStarted');
   }
-  return { ...encounter, status: 'initiative' };
+  const ready = encounter.status === 'ready';
+  return {
+    ...encounter,
+    status: ready ? 'initiative' : encounter.status,
+    combatants: encounter.combatants.map((combatant) =>
+      combatant.kind === 'hero' && (ready || isUnasked(combatant))
+        ? { ...combatant, initiativeRequested: true }
+        : combatant,
+    ),
+  };
 }
 
 /** Erst wenn alle eine Initiative haben, kann der Kampf beginnen – gefragt oder selbst eingetragen. */

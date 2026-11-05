@@ -17,9 +17,10 @@ export class EnterInitiative {
         const character = await loadOwnCharacter(characters, input);
         const encounter = character.campaignId === null ? null : await encounters.findLive(character.campaignId);
         const hero = encounter?.combatants.find(
-          (combatant) => combatant.kind === 'hero' && combatant.characterId === character.id,
+          (combatant) =>
+            combatant.kind === 'hero' && combatant.characterId === character.id && combatant.initiativeRequested,
         );
-        if (encounter === null || encounter.status === 'ready' || hero === undefined) {
+        if (encounter === null || hero === undefined) {
           throw new EncounterError('notStarted');
         }
         await encounters.save(setInitiative(encounter, [hero.id], input.initiative));

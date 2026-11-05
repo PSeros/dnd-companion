@@ -13,6 +13,7 @@ import {
 } from './encounter';
 import {
   advanceTurn,
+  canRequestInitiative,
   removeCombatants,
   requestInitiative,
   revertTurn,
@@ -85,6 +86,40 @@ describe('requestInitiative', () => {
 
   it('fragt einen laufenden Kampf nicht noch einmal ab', () => {
     expect(() => requestInitiative(aRunningFight())).toThrow(EncounterError);
+  });
+
+  it('merkt sich beim Abruf alle Helden als gefragt', () => {
+    const encounter = requestInitiative({ ...aPreparedFight(), status: 'ready' });
+
+    expect(encounter.combatants.filter((c) => c.kind === 'hero' && c.initiativeRequested)).toHaveLength(2);
+  });
+
+  describe('ein Held kommt mitten im Kampf dazu', () => {
+    const joined = () =>
+      addHero(aRunningFight(), heroCombatant({ id: 'neu', characterId: asCharacterId('neu'), dexterity: 10 }));
+    const newHero = (encounter: Encounter) => encounter.combatants.find((combatant) => combatant.id === 'neu');
+
+    it('wird nicht von selbst gefragt', () => {
+      expect(newHero(joined())).toMatchObject({ initiativeRequested: false });
+    });
+
+    it('lässt sich danach fragen', () => {
+      expect(canRequestInitiative(joined())).toBe(true);
+    });
+
+    it('wird auf Knopfdruck gefragt, und der Kampf läuft weiter', () => {
+      const encounter = requestInitiative(joined());
+
+      expect([encounter.status, newHero(encounter)]).toMatchObject(['running', { initiativeRequested: true }]);
+    });
+
+    it('wird nicht zweimal gefragt', () => {
+      expect(canRequestInitiative(requestInitiative(joined()))).toBe(false);
+    });
+
+    it('braucht keine Frage, wenn die Spielleitung selbst einträgt', () => {
+      expect(canRequestInitiative(setInitiative(joined(), ['neu'], 9))).toBe(false);
+    });
   });
 });
 

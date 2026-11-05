@@ -1,6 +1,7 @@
 import {
   type Campaign,
   type CampaignId,
+  canRequestInitiative,
   type Character,
   type DeathSaveStatus,
   dyingStatusOf,
@@ -61,6 +62,8 @@ export interface EncounterView {
   readonly status: EncounterStatus;
   readonly round: number;
   readonly turnId: string | null;
+  /** Bietet die Spielleitung den Knopf „Initiative abfragen“ an? */
+  readonly canRequestInitiative: boolean;
   /** In Initiative-Reihenfolge */
   readonly rows: readonly EncounterRow[];
   /** Helden des Abenteuers, die gerade nicht mitkämpfen */
@@ -90,6 +93,7 @@ async function encounterViewOf(deps: CompendiumDeps, input: ViewInput): Promise<
     status: encounter.status,
     round: encounter.round,
     turnId: encounter.turnId,
+    canRequestInitiative: canRequestInitiative(encounter),
     rows: encounterOrder(encounter).flatMap((combatant): readonly EncounterRow[] =>
       combatant.kind === 'foe' ? [foeRow(encounter, combatant)] : heroRows(combatant, { heroes, statsOf }),
     ),

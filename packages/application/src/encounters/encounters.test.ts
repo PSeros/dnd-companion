@@ -394,6 +394,53 @@ describe('Der laufende Kampf', () => {
   });
 });
 
+describe('Ein Held kommt mitten im Kampf dazu', () => {
+  async function aFightElariaJoinsLate(table: Table) {
+    await table.edit({ kind: 'addFoes', monsterId: goblin.id, count: 1, initiative: 11 });
+    await table.recall();
+    const elaria = (await table.view()).rows.find((row) => row.kind === 'hero')?.id ?? '';
+    await table.change({ kind: 'remove', ids: [elaria] });
+    await table.change({ kind: 'start' });
+    await table.change({ kind: 'addHero', characterId: table.characterId, initiative: null });
+  }
+
+  it('Given Elaria kommt dazu, When Lyra die Leiste lädt, Then wird sie noch nicht gefragt', async () => {
+    const table = await aTable();
+    await aFightElariaJoinsLate(table);
+
+    const { bar } = await table.bed.getBattleBar.execute({ actorId: table.lyra });
+
+    expect(bar?.prompts).toEqual([]);
+  });
+
+  it('Given Elaria kommt dazu, When die SL den Kampf lädt, Then bekommt sie den Knopf', async () => {
+    const table = await aTable();
+
+    await aFightElariaJoinsLate(table);
+
+    expect((await table.view()).canRequestInitiative).toBe(true);
+  });
+
+  it('Given die SL hat noch nicht gefragt, When Lyra einträgt, Then wird das abgelehnt', async () => {
+    const table = await aTable();
+    await aFightElariaJoinsLate(table);
+
+    await expect(
+      table.bed.enterInitiative.execute({ actorId: table.lyra, characterId: table.characterId, initiative: 15 }),
+    ).rejects.toThrow(EncounterError);
+  });
+
+  it('Given die SL fragt, When Lyra die Leiste lädt, Then soll sie eintragen, und der Kampf läuft weiter', async () => {
+    const table = await aTable();
+    await aFightElariaJoinsLate(table);
+
+    await table.change({ kind: 'requestInitiative' });
+
+    const { bar } = await table.bed.getBattleBar.execute({ actorId: table.lyra });
+    expect([bar?.status, bar?.prompts.map((prompt) => prompt.name)]).toEqual(['running', ['Elaria']]);
+  });
+});
+
 describe('Die Leiste', () => {
   it('Given ein laufender Kampf, When Lyra die Leiste lädt, Then haben Gegner keine Namen', async () => {
     const table = await aTable();
