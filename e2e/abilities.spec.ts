@@ -65,7 +65,7 @@ test.describe('Fähigkeiten', () => {
     page,
   }) => {
     await createCampaign(page, { name: 'Herkunft', edition: '2024' });
-    await page.getByRole('link', { name: 'Fähigkeiten' }).first().click();
+    await page.goto(`${page.url()}/abilities`);
 
     await page.getByRole('button', { name: 'Herkunft', exact: true }).click();
 

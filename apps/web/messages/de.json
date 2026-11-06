@@ -115,8 +115,6 @@
       "overview": "Übersicht",
       "heroes": "Helden",
       "combat": "Kampf",
-      "spells": "Zauber",
-      "abilities": "Fähigkeiten",
       "sessions": "Sessions",
       "wiki": "Wiki",
       "notes": "Notizen",
@@ -1431,7 +1429,7 @@
   },
   "campaignRules": {
     "title": "Optionale Regeln",
-    "subtitle": "Gelten für alle Charaktere dieses Abenteuers. Nur die Spielleitung kann sie ändern.",
+    "subtitle": "Gelten für alle Charaktere dieses Abenteuers.",
     "encumbrance": {
       "title": "Traglast",
       "options": {
@@ -1477,7 +1475,6 @@
     },
     "save": "Speichern",
     "saved": "Gespeichert.",
-    "gmOnly": "Festgelegt von der Spielleitung.",
     "notYetApplied": "Wirkt auf den Charakterbogen, sobald Charaktere dem Abenteuer zugewiesen werden."
   },
   "itemEditor": {

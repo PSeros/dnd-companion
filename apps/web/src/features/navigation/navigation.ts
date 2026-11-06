@@ -32,6 +32,7 @@ export interface NavigationItem {
 export interface CampaignNavigationItem extends NavigationItem {
   /** Pfad relativ zur Abenteuer-URL, '' = Übersicht */
   readonly segment: string;
+  readonly gameMasterOnly?: boolean;
 }
 
 export const GLOBAL_NAVIGATION: readonly (NavigationItem & { readonly href: string })[] = [
@@ -45,10 +46,8 @@ const CAMPAIGN_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'overview', segment: '', icon: LayoutDashboard, available: true },
   { key: 'heroes', segment: 'heroes', icon: Sword, available: true },
   { key: 'combat', segment: 'combat', icon: Swords, available: true },
-  { key: 'spells', segment: 'spells', icon: Sparkles, available: true },
-  { key: 'abilities', segment: 'abilities', icon: Wand, available: true },
   { key: 'items', segment: 'items', icon: Gem, available: true },
-  { key: 'rules', segment: 'rules', icon: Scale, available: true },
+  { key: 'rules', segment: 'rules', icon: Scale, available: true, gameMasterOnly: true },
   { key: 'sessions', segment: 'sessions', icon: ScrollText, available: true },
   { key: 'wiki', segment: 'wiki', icon: BookOpen, available: true },
   { key: 'notes', segment: 'notes', icon: NotebookPen, available: true },
@@ -84,7 +83,8 @@ export function campaignNavigation(input: {
   readonly combatLive: boolean;
 }): readonly CampaignNavigationEntry[] {
   const base = `/campaigns/${input.campaignId}`;
-  return CAMPAIGN_NAVIGATION.map((item) => {
+  const visible = CAMPAIGN_NAVIGATION.filter((item) => input.gameMaster || item.gameMasterOnly !== true);
+  return visible.map((item) => {
     const entry = {
       ...item,
       href: item.segment === '' ? base : `${base}/${item.segment}`,

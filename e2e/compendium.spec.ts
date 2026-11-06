@@ -94,7 +94,7 @@ test.describe('Kompendium', () => {
     page,
   }) => {
     await createCampaign(page, { name: 'Neue Regeln', edition: '2024' });
-    await page.getByRole('link', { name: 'Zauber' }).first().click();
+    await page.goto(`${page.url()}/spells`);
 
     await page.getByRole('searchbox', { name: 'Zauber suchen' }).fill('segnen');
     await page.getByRole('link', { name: 'Segnen' }).click();

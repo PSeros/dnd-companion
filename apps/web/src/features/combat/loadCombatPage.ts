@@ -5,7 +5,7 @@ import { redirect } from 'next/navigation';
 import { requireUser } from '@/server/session';
 import { loadCampaignOverview } from '../campaigns/loadCampaignOverview';
 
-/** Kämpfe leitet nur die Spielleitung; Mitspieler landen in der Übersicht und haben die Leiste. */
+/** Kämpfe und optionale Regeln gehören der Spielleitung; Mitspieler landen in der Übersicht. */
 export async function requireGameMaster(rawCampaignId: string): Promise<{
   readonly actorId: UserId;
   readonly campaignId: CampaignId;

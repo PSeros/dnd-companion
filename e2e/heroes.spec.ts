@@ -92,6 +92,20 @@ test.describe('Helden im Abenteuer', () => {
     await expect(morn.locator('strong', { hasText: 'seltsame' })).toBeVisible();
   });
 
+  test('Given ein Mitspieler, When er die Regeln direkt aufruft, Then landet er in der Übersicht ohne Eintrag „Regeln“', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, campaignUrl } = await aTableWithElaria(browser, testInfo);
+    const morn = await newPage(browser);
+    await registerViaPage(morn, aUser(testInfo, 'Morn'));
+    await joinWith(morn, await inviteLink(gm, campaignUrl));
+
+    await morn.goto(`${campaignUrl}/rules`);
+
+    await expect(morn).toHaveURL(campaignUrl);
+    await expect(morn.getByRole('link', { name: 'Regeln', exact: true })).toHaveCount(0);
+  });
+
   test('Given Elaria mit 2 von 7 TP, When ein Mitspieler die Helden öffnet, Then sieht er nur den Zustand, bis die SL genaue Werte erlaubt', async ({
     browser,
   }, testInfo) => {

@@ -35,7 +35,7 @@ test.describe('Inhaltspakete', () => {
     page,
   }) => {
     await createCampaign(page, { name: 'Böen', edition: '2024' });
-    await page.getByRole('link', { name: 'Fähigkeiten' }).first().click();
+    await page.goto(`${page.url()}/abilities`);
 
     await page.getByRole('button', { name: 'Kleriker' }).click();
     await page.getByRole('button', { name: 'Domäne der Böen' }).click();
@@ -48,7 +48,7 @@ test.describe('Inhaltspakete', () => {
     page,
   }) => {
     await createCampaign(page, { name: 'Alte Regeln', edition: '2014' });
-    await page.getByRole('link', { name: 'Zauber' }).first().click();
+    await page.goto(`${page.url()}/spells`);
 
     await expect(page.getByRole('button', { name: 'Homebrew' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Testpaket' })).toHaveCount(0);

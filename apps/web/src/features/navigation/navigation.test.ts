@@ -40,4 +40,38 @@ describe('campaignNavigation', () => {
 
     expect(keys).not.toContain('combat');
   });
+
+  it('zeigt die Regeln der Spielleitung', () => {
+    const keys = campaignNavigation({
+      campaignId: 'c1',
+      gameMaster: true,
+      ownCharacterIds: [],
+      combatLive: false,
+    }).map((entry) => entry.key);
+
+    expect(keys).toContain('rules');
+  });
+
+  it('zeigt Mitspielern keine Regeln', () => {
+    const keys = campaignNavigation({
+      campaignId: 'c1',
+      gameMaster: false,
+      ownCharacterIds: [],
+      combatLive: false,
+    }).map((entry) => entry.key);
+
+    expect(keys).not.toContain('rules');
+  });
+
+  it('überlässt Zauber und Fähigkeiten dem Kompendium', () => {
+    const keys = campaignNavigation({
+      campaignId: 'c1',
+      gameMaster: true,
+      ownCharacterIds: [],
+      combatLive: false,
+    }).map((entry) => entry.key);
+
+    expect(keys).not.toContain('spells');
+    expect(keys).not.toContain('abilities');
+  });
 });
