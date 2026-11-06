@@ -58,6 +58,8 @@ export { SearchSpells, type SpellSummary } from './compendium/searchSpells';
 export type { CompendiumEntryView, CompendiumScope } from './compendium/visibleCompendium';
 export {
   CampaignItemNotFoundError,
+  WikiPageNotFoundError,
+  WikiTemplateNotFoundError,
   CampaignNotFoundError,
   CharacterNotFoundError,
   CompendiumEntryNotFoundError,
@@ -87,6 +89,9 @@ export {
 } from './invites/registrationPolicy';
 export { RevokeInvite } from './invites/revokeInvite';
 export type { CampaignItemRepository } from './ports/campaignItemRepository';
+export type { WikiImageRepository } from './ports/wikiImageRepository';
+export type { WikiPageRepository } from './ports/wikiPageRepository';
+export type { WikiTemplateRepository } from './ports/wikiTemplateRepository';
 export type { CampaignRepository } from './ports/campaignRepository';
 export type { CharacterRepository } from './ports/characterRepository';
 export type { Clock } from './ports/clock';
@@ -132,3 +137,16 @@ export { type FoeOption, SearchFoes } from './encounters/searchFoes';
 export type { CampaignEventRepository } from './ports/campaignEventRepository';
 export type { EncounterRepository } from './ports/encounterRepository';
 export type { EventFeed } from './ports/eventFeed';
+export type { WikiPageSummary, WikiPageView } from './wiki/wikiPageView';
+export {
+  ChangeWikiPageAudience,
+  CreateWikiPage,
+  CreateWikiPageFromTemplate,
+  DeleteWikiPage,
+  GetWikiPage,
+  ListWikiPages,
+  UpdateWikiPage,
+} from './wiki/wikiPages';
+export { CreateWikiTemplate, DeleteWikiTemplate, ListWikiTemplates, UpdateWikiTemplate } from './wiki/wikiTemplates';
+export { GetWikiPageImage, RemoveWikiPageImage, SetWikiPageImage } from './wiki/wikiPageImages';
+export { ResolveWikiLinks, type WikiLinkResolution, type WikiLinkTarget } from './wiki/resolveWikiLinks';

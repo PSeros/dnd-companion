@@ -15,7 +15,7 @@ import { SCOPE_PARAM } from './urlParams';
 
 const PRIVATE_CACHE = { 'Cache-Control': 'private, max-age=3600' };
 
-interface TooltipQuery {
+export interface TooltipQuery {
   readonly scope: CompendiumScope;
   readonly kind: string;
   readonly slug: string;
@@ -44,7 +44,7 @@ export async function getRuleTooltip(request: Request, params: { kind: string; s
   }
 }
 
-async function loadModel(query: TooltipQuery): Promise<RuleTooltipModel | null> {
+export async function loadModel(query: TooltipQuery): Promise<RuleTooltipModel | null> {
   switch (query.kind) {
     case 'spell':
       return spellModel(query);

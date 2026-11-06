@@ -1,0 +1,2 @@
+ALTER TABLE "wiki_pages" ADD COLUMN "template_id" uuid;--> statement-breakpoint
+ALTER TABLE "wiki_pages" ADD CONSTRAINT "wiki_pages_template_id_wiki_templates_id_fk" FOREIGN KEY ("template_id") REFERENCES "public"."wiki_templates"("id") ON DELETE set null ON UPDATE no action;

@@ -83,6 +83,10 @@ export function roleOf(campaign: Campaign, userId: UserId): CampaignRole | undef
   return campaign.members.find((member) => member.userId === userId)?.role;
 }
 
+export function memberIdsOf(campaign: Campaign): readonly UserId[] {
+  return campaign.members.map((member) => member.userId);
+}
+
 export function requireRole(campaign: Campaign, userId: UserId): CampaignRole {
   const role = roleOf(campaign, userId);
   if (role === undefined) {

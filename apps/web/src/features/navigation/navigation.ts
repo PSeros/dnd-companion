@@ -50,7 +50,7 @@ const CAMPAIGN_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'items', segment: 'items', icon: Gem, available: true },
   { key: 'rules', segment: 'rules', icon: Scale, available: true },
   { key: 'sessions', segment: 'sessions', icon: ScrollText, available: false },
-  { key: 'wiki', segment: 'wiki', icon: BookOpen, available: false },
+  { key: 'wiki', segment: 'wiki', icon: BookOpen, available: true },
   { key: 'notes', segment: 'notes', icon: NotebookPen, available: false },
   { key: 'members', segment: 'members', icon: Users, available: true },
 ];

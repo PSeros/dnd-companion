@@ -1,9 +1,20 @@
-import ReactMarkdown from 'react-markdown';
+import ReactMarkdown, { type Components, type Options } from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { cn } from '@/lib/utils';
 
 /** Rendert Regeltexte (Markdown inkl. Tabellen) im Stil der App. Kein rohes HTML – Inhalte stammen auch von Nutzern. */
-export function Markdown({ children, className }: { readonly children: string; readonly className?: string }) {
+export function Markdown({
+  children,
+  className,
+  plugins = [],
+  components,
+}: {
+  readonly children: string;
+  readonly className?: string;
+  /** Eigene Syntax wie Wikilinks */
+  readonly plugins?: NonNullable<Options['remarkPlugins']>;
+  readonly components?: Components;
+}) {
   return (
     <div
       className={cn(
@@ -16,7 +27,9 @@ export function Markdown({ children, className }: { readonly children: string; r
         className,
       )}
     >
-      <ReactMarkdown remarkPlugins={[remarkGfm]}>{children}</ReactMarkdown>
+      <ReactMarkdown remarkPlugins={[remarkGfm, ...plugins]} {...(components === undefined ? {} : { components })}>
+        {children}
+      </ReactMarkdown>
     </div>
   );
 }

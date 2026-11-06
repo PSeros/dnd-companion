@@ -4,4 +4,6 @@ import type { PortraitImage } from '@dnd/domain';
 export interface ImageProcessor {
   /** Ein Hochformat-Bild in fester Größe und einem Webformat; wirft UnreadableImageError bei kaputten Dateien. */
   toPortrait(image: PortraitImage): Promise<PortraitImage>;
+  /** Ein Bild fürs Wiki: bleibt im Seitenverhältnis, weil Karten und Orte selten Hochformat sind. */
+  toWikiImage(image: PortraitImage): Promise<PortraitImage>;
 }

@@ -11,6 +11,9 @@ import type {
   PortraitRepository,
   Repositories,
   UnitOfWork,
+  WikiImageRepository,
+  WikiPageRepository,
+  WikiTemplateRepository,
 } from '@dnd/application';
 import type {
   Campaign,
@@ -27,6 +30,10 @@ import type {
   InviteToken,
   PortraitImage,
   UserId,
+  WikiPage,
+  WikiPageId,
+  WikiTemplate,
+  WikiTemplateId,
 } from '@dnd/domain';
 import { VersionedTable } from './versionedTable';
 
@@ -39,6 +46,14 @@ interface Tables {
   readonly portraits: Map<string, PortraitImage>;
   readonly encounters: VersionedTable<Encounter>;
   readonly events: StoredEvent[];
+  readonly wikiPages: VersionedTable<WikiPage>;
+  readonly wikiImages: Map<string, StoredWikiImage>;
+  readonly wikiTemplates: VersionedTable<WikiTemplate>;
+}
+
+interface StoredWikiImage {
+  readonly image: PortraitImage;
+  readonly updatedAt: Date;
 }
 
 interface StoredEvent {
@@ -58,30 +73,15 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
     portraits: new Map(),
     encounters: new VersionedTable<Encounter>('Encounter'),
     events: [],
+    wikiPages: new VersionedTable<WikiPage>('WikiPage'),
+    wikiImages: new Map(),
+    wikiTemplates: new VersionedTable<WikiTemplate>('WikiTemplate'),
   };
   private readonly nextEventId = { value: 1 };
 
   async run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
-    const draft: Tables = {
-      campaigns: this.tables.campaigns.copy(),
-      campaignItems: this.tables.campaignItems.copy(),
-      invites: this.tables.invites.copy(),
-      homebrew: this.tables.homebrew.copy(),
-      characters: this.tables.characters.copy(),
-      portraits: new Map(this.tables.portraits),
-      encounters: this.tables.encounters.copy(),
-      events: [...this.tables.events],
-    };
-    const result = await work({
-      campaigns: new InMemoryCampaignRepository(draft.campaigns),
-      campaignItems: new InMemoryCampaignItemRepository(draft.campaignItems),
-      invites: new InMemoryInviteRepository(draft.invites),
-      homebrew: new InMemoryHomebrewRepository(draft.homebrew),
-      characters: new InMemoryCharacterRepository(draft.characters),
-      portraits: new InMemoryPortraitRepository(draft.portraits),
-      encounters: new InMemoryEncounterRepository(draft.encounters),
-      events: new InMemoryEventRepository(draft.events, this.nextEventId),
-    });
+    const draft = copyOf(this.tables);
+    const result = await work(repositoriesOver(draft, this.nextEventId));
     this.tables = draft;
     return result;
   }
@@ -92,6 +92,38 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
       ...this.tables.events.filter((event) => campaignIds.includes(event.campaignId)).map((event) => event.id),
     );
   }
+}
+
+function copyOf(tables: Tables): Tables {
+  return {
+    campaigns: tables.campaigns.copy(),
+    campaignItems: tables.campaignItems.copy(),
+    invites: tables.invites.copy(),
+    homebrew: tables.homebrew.copy(),
+    characters: tables.characters.copy(),
+    portraits: new Map(tables.portraits),
+    encounters: tables.encounters.copy(),
+    events: [...tables.events],
+    wikiPages: tables.wikiPages.copy(),
+    wikiImages: new Map(tables.wikiImages),
+    wikiTemplates: tables.wikiTemplates.copy(),
+  };
+}
+
+function repositoriesOver(draft: Tables, nextEventId: { value: number }): Repositories {
+  return {
+    campaigns: new InMemoryCampaignRepository(draft.campaigns),
+    campaignItems: new InMemoryCampaignItemRepository(draft.campaignItems),
+    invites: new InMemoryInviteRepository(draft.invites),
+    homebrew: new InMemoryHomebrewRepository(draft.homebrew),
+    characters: new InMemoryCharacterRepository(draft.characters),
+    portraits: new InMemoryPortraitRepository(draft.portraits),
+    encounters: new InMemoryEncounterRepository(draft.encounters),
+    events: new InMemoryEventRepository(draft.events, nextEventId),
+    wikiPages: new InMemoryWikiPageRepository(draft.wikiPages),
+    wikiImages: new InMemoryWikiImageRepository(draft.wikiImages),
+    wikiTemplates: new InMemoryWikiTemplateRepository(draft.wikiTemplates),
+  };
 }
 
 class InMemoryEncounterRepository implements EncounterRepository {
@@ -278,5 +310,65 @@ class InMemoryPortraitRepository implements PortraitRepository {
 
   async delete(characterId: CharacterId): Promise<void> {
     this.images.delete(characterId);
+  }
+}
+
+class InMemoryWikiPageRepository implements WikiPageRepository {
+  constructor(private readonly table: VersionedTable<WikiPage>) {}
+
+  async findById(id: WikiPageId): Promise<WikiPage | null> {
+    return this.table.get(id);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly WikiPage[]> {
+    return this.table.values().filter((page) => page.campaignId === campaignId);
+  }
+
+  async save(page: WikiPage): Promise<void> {
+    this.table.save(page.id, page);
+  }
+
+  async delete(id: WikiPageId): Promise<void> {
+    this.table.delete(id);
+  }
+}
+
+class InMemoryWikiTemplateRepository implements WikiTemplateRepository {
+  constructor(private readonly table: VersionedTable<WikiTemplate>) {}
+
+  async findById(id: WikiTemplateId): Promise<WikiTemplate | null> {
+    return this.table.get(id);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly WikiTemplate[]> {
+    return this.table.values().filter((template) => template.campaignId === campaignId);
+  }
+
+  async save(template: WikiTemplate): Promise<void> {
+    this.table.save(template.id, template);
+  }
+
+  async delete(id: WikiTemplateId): Promise<void> {
+    this.table.delete(id);
+  }
+}
+
+class InMemoryWikiImageRepository implements WikiImageRepository {
+  constructor(private readonly images: Map<string, StoredWikiImage>) {}
+
+  async find(pageId: WikiPageId): Promise<PortraitImage | null> {
+    return this.images.get(pageId)?.image ?? null;
+  }
+
+  async updatedAt(pageId: WikiPageId): Promise<Date | null> {
+    return this.images.get(pageId)?.updatedAt ?? null;
+  }
+
+  async save(pageId: WikiPageId, image: PortraitImage, updatedAt: Date): Promise<void> {
+    this.images.set(pageId, { image, updatedAt });
+  }
+
+  async delete(pageId: WikiPageId): Promise<void> {
+    this.images.delete(pageId);
   }
 }

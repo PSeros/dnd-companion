@@ -13,13 +13,18 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Mitglied                         | `CampaignMember`         |                                                                               |
 | Einladung                        | `CampaignInvite`         | Link für Mitspieler:innen mit Ablauf und max. Nutzungen                       |
 | Session                          | `PlaySession`            | „Session“ allein ist im Code für Login-Sitzungen reserviert                   |
-| Session-Beitrag                  | `SessionContribution`    |                                                                               |
-| Rückblick („Was bisher geschah“) | `SessionRecap`           |                                                                               |
+| Session-Beitrag                  | `SessionContribution`    | Mit eigener Sichtbarkeit; ändert nur, wer ihn geschrieben hat                 |
+| Rückblick („Was bisher geschah“) | `recap`                  | Teil der `PlaySession`, schreibt nur die SL                                   |
+| Bericht                          | `report`                 | Teil der `PlaySession`, schreibt jedes Mitglied                               |
 | Notiz                            | `Note`                   |                                                                               |
-| Wiki-Seite                       | `WikiPage`               | Typen: NPC, Ort, Fraktion, Legende, Gottheit, Gegenstand, Sonstiges           |
+| Wiki-Seite                       | `WikiPage`               | Typ frei wählbar, gruppiert den Baum; Vorlagen schlagen ihn nur vor           |
+| Vorlage                          | `WikiTemplate`           | Liefert Text zum Start und dauerhaft die Felder des Steckbriefs               |
+| Steckbrief                       | `WikiProperty`           | Felder kommen aus der Vorlage, auf der Seite trägt man nur die Werte ein      |
+| Geheimblock                      | `> [!sl]`                | Nur die SL liest und schreibt ihn; der Server filtert ihn für Mitspieler      |
+| Erwähnt in                       | `backlinks`              | Sichtbare Seiten, die auf diese Seite verlinken                               |
 | Fraktion / Gilde                 | `Faction`                |                                                                               |
 | Ort                              | `Place`                  | Hierarchie über `parent`                                                      |
-| Sichtbarkeit                     | `Visibility`             | `private`, `private_with_gm`, `gm_only`, `party`, `selected_users`            |
+| Sichtbarkeit                     | `Visibility`             | `party` (Gruppe), `private` (Privat), `selected_users` (Ausgewählte)          |
 | Regelversion                     | `Edition`                | `2014`, `2024`                                                                |
 | Optionale Regeln                 | `CampaignRules`          | Legt die SL fest, etwa die Traglast (`EncumbranceRule`: aus/einfach/Variante) |
 

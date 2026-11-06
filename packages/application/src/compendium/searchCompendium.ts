@@ -45,7 +45,8 @@ export class SearchCompendium {
       .slice(0, input.limit ?? DEFAULT_LIMIT);
   }
 
-  private async allHits(scope: CompendiumScope): Promise<CompendiumHit[]> {
+  /** Alle Einträge, die der Betrachter sehen darf. */
+  async allHits(scope: CompendiumScope): Promise<CompendiumHit[]> {
     const { catalog } = this.deps;
     const [visible, conditions, classes, species, backgrounds, items, monsters] = await Promise.all([
       visibleCompendium(this.deps, scope),

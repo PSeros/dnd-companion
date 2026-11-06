@@ -54,7 +54,7 @@ pnpm db:generate / db:migrate # Drizzle-Migrationen
 - Über Grenzen gehen nur einfache Datenobjekte. Drizzle-Rows verlassen den Adapter nie, Eingaben werden mit zod
   validiert.
 - TP und Ressourcen als Delta-Kommandos ändern; geteilte Daten mit `version` (optimistisches Locking).
-- SL-Geheimnisse (`gm_only`, `> [!sl]`-Blöcke) **serverseitig** filtern, niemals erst im Client.
+- SL-Geheimnisse (`> [!sl]`-Blöcke) und private Beiträge **serverseitig** filtern, niemals erst im Client.
 - Tests: Given-When-Then, ein Act pro Test, Erwartungswerte als Literale. Akzeptanztests in `e2e/` sind die
   Definition of Done.
 - Keine committeten TODO-Kommentare, kein auskommentierter Code. Kommentare erklären nur das _Warum_.

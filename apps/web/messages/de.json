@@ -305,7 +305,10 @@
       "alreadyLive": "Es läuft schon ein Kampf. Beende ihn zuerst.",
       "invalidName": "Der Kampf braucht einen Namen mit höchstens 80 Zeichen."
     },
-    "encounterNotFound": "Diesen Kampf gibt es nicht (mehr)."
+    "encounterNotFound": "Diesen Kampf gibt es nicht (mehr).",
+    "wikiPageNotFound": "Diese Seite gibt es nicht (mehr).",
+    "wikiTemplateNotFound": "Diese Vorlage gibt es nicht (mehr).",
+    "secretBlockNotAllowed": "Geheimblöcke schreibt nur die Spielleitung. Für Privates gibt es private Einträge."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -1770,6 +1773,91 @@
       "foe": "{count}× {name}",
       "noFoes": "Noch keine Gegner",
       "defaultName": "Neuer Kampf"
+    }
+  },
+  "wiki": {
+    "title": "Wiki",
+    "pages": "Seiten",
+    "search": "Seite suchen",
+    "newPage": "Neue Seite",
+    "templates": "Vorlagen",
+    "emptyTree": "Noch keine Seiten.",
+    "noMatches": "Nichts gefunden.",
+    "toggleTree": "Seiten",
+    "selectPage": "Wähle links eine Seite oder leg eine neue an.",
+    "newPageTitle": "Titel",
+    "template": "Vorlage",
+    "noTemplate": "Ohne Vorlage",
+    "create": "Anlegen",
+    "visibility": {
+      "label": "Sichtbarkeit",
+      "party": "Gruppe",
+      "private": "Privat",
+      "selected_users": "Ausgewählte",
+      "private_with_gm": "Privat + SL"
+    },
+    "editor": {
+      "title": "Titel",
+      "type": "Typ",
+      "parent": "Übergeordnet",
+      "noParent": "Keine",
+      "text": "Text",
+      "view": "Ansicht",
+      "source": "Quelltext",
+      "mode": "Darstellung",
+      "heading": "Überschrift",
+      "bold": "Fett",
+      "italic": "Kursiv",
+      "list": "Liste",
+      "wikilink": "Wikilink",
+      "secretBlock": "Geheimblock",
+      "secretLabel": "Nur SL",
+      "suggestions": "Vorschläge",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "chooseTemplate": "Vorlage wählen",
+      "currentTemplate": "Vorlage: {name}"
+    },
+    "properties": {
+      "title": "Steckbrief"
+    },
+    "conflict": {
+      "message": "Jemand anderes hat die Seite inzwischen geändert.",
+      "reload": "Neu laden",
+      "keepMine": "Meine Fassung speichern"
+    },
+    "delete": {
+      "action": "Seite löschen",
+      "confirm": "Wirklich löschen",
+      "cancel": "Abbrechen"
+    },
+    "templateEditor": {
+      "name": "Name",
+      "pageType": "Typ neuer Seiten",
+      "new": "Neue Vorlage",
+      "save": "Speichern",
+      "saved": "Gespeichert",
+      "delete": "Vorlage löschen",
+      "back": "Zum Wiki",
+      "newName": "Neue Vorlage",
+      "fields": "Felder im Steckbrief",
+      "field": "Feldname",
+      "addField": "Feld hinzufügen",
+      "removeField": "Feld {key} entfernen"
+    },
+    "backlinks": "Erwähnt in",
+    "rule": "Regel",
+    "edit": "Bearbeiten",
+    "image": {
+      "upload": "Bild hochladen",
+      "change": "Bild ändern",
+      "remove": "Bild entfernen",
+      "uploading": "Lädt hoch …"
+    },
+    "leave": {
+      "title": "Änderungen verwerfen?",
+      "stay": "Weiter bearbeiten",
+      "discard": "Verwerfen"
     }
   }
 }

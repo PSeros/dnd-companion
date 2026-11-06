@@ -7,6 +7,9 @@ import { DrizzlePortraitRepository } from '../characters/drizzlePortraitReposito
 import { DrizzleCampaignEventRepository } from '../encounters/drizzleCampaignEventRepository';
 import { DrizzleEncounterRepository } from '../encounters/drizzleEncounterRepository';
 import { DrizzleHomebrewRepository } from '../homebrew/drizzleHomebrewRepository';
+import { DrizzleWikiImageRepository } from '../wiki/drizzleWikiImageRepository';
+import { DrizzleWikiPageRepository } from '../wiki/drizzleWikiPageRepository';
+import { DrizzleWikiTemplateRepository } from '../wiki/drizzleWikiTemplateRepository';
 import type { Database } from './database';
 
 export class DrizzleUnitOfWork implements UnitOfWork {
@@ -23,6 +26,9 @@ export class DrizzleUnitOfWork implements UnitOfWork {
         portraits: new DrizzlePortraitRepository(tx),
         encounters: new DrizzleEncounterRepository(tx),
         events: new DrizzleCampaignEventRepository(tx),
+        wikiPages: new DrizzleWikiPageRepository(tx),
+        wikiImages: new DrizzleWikiImageRepository(tx),
+        wikiTemplates: new DrizzleWikiTemplateRepository(tx),
       }),
     );
   }

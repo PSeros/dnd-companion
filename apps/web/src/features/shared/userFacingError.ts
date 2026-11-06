@@ -10,6 +10,8 @@ import {
   InvalidLevelUpError,
   InviteNotFoundError,
   UnreadableImageError,
+  WikiPageNotFoundError,
+  WikiTemplateNotFoundError,
 } from '@dnd/application';
 import {
   AttunementError,
@@ -37,6 +39,7 @@ import {
   InvalidPortraitError,
   InvalidSlotHealingRollError,
   InvalidSpellSlotError,
+  InvalidWikiContentError,
   InventoryEntryNotFoundError,
   InviteNotUsableError,
   NotASpellcastingClassError,
@@ -45,7 +48,9 @@ import {
   NotEnoughResourceError,
   ResourcePoolNotFoundError,
   RestNotPossibleError,
+  SecretBlockNotAllowedError,
   TooManyAdjustmentsError,
+  WikiPagePermissionError,
   WildShapeError,
 } from '@dnd/domain';
 
@@ -94,6 +99,11 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [InvalidSlotHealingRollError, 'errors.slotHealingRoll'],
   [InvalidFoeChangeError, 'errors.invalidInput'],
   [EncounterNotFoundError, 'errors.encounterNotFound'],
+  [WikiPageNotFoundError, 'errors.wikiPageNotFound'],
+  [WikiTemplateNotFoundError, 'errors.wikiTemplateNotFound'],
+  [WikiPagePermissionError, 'errors.permissionDenied'],
+  [InvalidWikiContentError, 'errors.invalidInput'],
+  [SecretBlockNotAllowedError, 'errors.secretBlockNotAllowed'],
 ];
 
 /** Meldungsschlüssel für erwartbare Fehler; null heißt: unerwartet, weiterwerfen. */

@@ -6,4 +6,8 @@ export class PassThroughImageProcessor implements ImageProcessor {
   async toPortrait(image: PortraitImage): Promise<PortraitImage> {
     return { bytes: image.bytes, contentType: 'image/webp' };
   }
+
+  async toWikiImage(image: PortraitImage): Promise<PortraitImage> {
+    return { bytes: image.bytes, contentType: 'image/webp' };
+  }
 }

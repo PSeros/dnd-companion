@@ -10,7 +10,22 @@ import {
   ChangeInventory,
   ChangeSpells,
   ChangeWildShape,
+  ChangeWikiPageAudience,
   CreateCampaign,
+  CreateWikiPage,
+  CreateWikiPageFromTemplate,
+  CreateWikiTemplate,
+  DeleteWikiPage,
+  DeleteWikiTemplate,
+  GetWikiPage,
+  GetWikiPageImage,
+  RemoveWikiPageImage,
+  SetWikiPageImage,
+  ListWikiPages,
+  ListWikiTemplates,
+  ResolveWikiLinks,
+  UpdateWikiPage,
+  UpdateWikiTemplate,
   CreateCampaignItem,
   CreateCharacter,
   CreateHomebrewEntry,
@@ -139,6 +154,7 @@ function createUseCases(database: Database, env: ServerEnv) {
     ...homebrewUseCases(deps),
     ...characterUseCases(deps),
     ...encounterUseCases(deps),
+    ...wikiUseCases(deps),
   };
 }
 
@@ -177,6 +193,26 @@ function campaignUseCases(deps: Deps) {
     revokeInvite: new RevokeInvite(deps),
     previewInvite: new PreviewInvite(deps),
     acceptInvite: new AcceptInvite(deps),
+  };
+}
+
+function wikiUseCases(deps: Deps) {
+  return {
+    listWikiPages: new ListWikiPages(deps),
+    getWikiPage: new GetWikiPage(deps),
+    createWikiPage: new CreateWikiPage(deps),
+    createWikiPageFromTemplate: new CreateWikiPageFromTemplate(deps),
+    updateWikiPage: new UpdateWikiPage(deps),
+    changeWikiPageAudience: new ChangeWikiPageAudience(deps),
+    deleteWikiPage: new DeleteWikiPage(deps),
+    resolveWikiLinks: new ResolveWikiLinks(deps),
+    setWikiPageImage: new SetWikiPageImage(deps),
+    removeWikiPageImage: new RemoveWikiPageImage(deps),
+    getWikiPageImage: new GetWikiPageImage(deps),
+    listWikiTemplates: new ListWikiTemplates(deps),
+    createWikiTemplate: new CreateWikiTemplate(deps),
+    updateWikiTemplate: new UpdateWikiTemplate(deps),
+    deleteWikiTemplate: new DeleteWikiTemplate(deps),
   };
 }
 

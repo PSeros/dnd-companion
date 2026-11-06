@@ -1,4 +1,12 @@
-import { asCampaignId, type CampaignId, createCampaign, type Edition, type UserId } from '@dnd/domain';
+import {
+  asCampaignId,
+  asWikiTemplateId,
+  type CampaignId,
+  createCampaign,
+  defaultWikiTemplates,
+  type Edition,
+  type UserId,
+} from '@dnd/domain';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { UnitOfWork } from '../ports/unitOfWork';
@@ -22,7 +30,17 @@ export class CreateCampaign {
       gameMasterId: input.actorId,
       createdAt: this.deps.clock.now(),
     });
-    await this.deps.unitOfWork.run(({ campaigns }) => campaigns.save(campaign));
+    const templates = defaultWikiTemplates(campaign, {
+      actorId: input.actorId,
+      nextId: () => asWikiTemplateId(this.deps.ids.next()),
+      now: this.deps.clock.now(),
+    });
+    await this.deps.unitOfWork.run(async ({ campaigns, wikiTemplates }) => {
+      await campaigns.save(campaign);
+      for (const template of templates) {
+        await wikiTemplates.save(template);
+      }
+    });
     return { campaignId: campaign.id };
   }
 }

@@ -6,6 +6,9 @@ import type { EncounterRepository } from './encounterRepository';
 import type { HomebrewRepository } from './homebrewRepository';
 import type { InviteRepository } from './inviteRepository';
 import type { PortraitRepository } from './portraitRepository';
+import type { WikiImageRepository } from './wikiImageRepository';
+import type { WikiPageRepository } from './wikiPageRepository';
+import type { WikiTemplateRepository } from './wikiTemplateRepository';
 
 export interface Repositories {
   readonly campaigns: CampaignRepository;
@@ -16,6 +19,9 @@ export interface Repositories {
   readonly portraits: PortraitRepository;
   readonly encounters: EncounterRepository;
   readonly events: CampaignEventRepository;
+  readonly wikiPages: WikiPageRepository;
+  readonly wikiImages: WikiImageRepository;
+  readonly wikiTemplates: WikiTemplateRepository;
 }
 
 /** Alles innerhalb von `run` wird gemeinsam gespeichert oder gemeinsam verworfen (Transaktion). */

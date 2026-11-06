@@ -55,7 +55,7 @@ export const characters = pgTable(
 );
 
 /** Drizzle kennt `bytea` nicht als eigenen Spaltentyp; node-postgres liefert dafür einen Buffer. */
-const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
+export const bytea = customType<{ data: Uint8Array; driverData: Buffer }>({
   dataType: () => 'bytea',
   toDriver: (value) => Buffer.from(value),
   fromDriver: (value) => new Uint8Array(value),
