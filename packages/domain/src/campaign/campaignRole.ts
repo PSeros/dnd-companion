@@ -11,6 +11,8 @@ export type CampaignPermission =
   | 'manageItems'
   /** Kämpfe vorbereiten und leiten, Gegner verwalten */
   | 'manageEncounters'
+  /** Rückblick schreiben und Sessions löschen */
+  | 'manageSessions'
   /** `> [!sl]`-Blöcke lesen und schreiben */
   | 'viewSecretBlocks';
 
@@ -21,6 +23,7 @@ const ROLES_WITH_PERMISSION: Readonly<Record<CampaignPermission, readonly Campai
   viewCharacterSheets: ['gm'],
   manageItems: ['gm'],
   manageEncounters: ['gm'],
+  manageSessions: ['gm'],
   viewSecretBlocks: ['gm'],
 };
 

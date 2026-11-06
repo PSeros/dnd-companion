@@ -54,6 +54,21 @@ export class CampaignItemNotFoundError extends Error {
   }
 }
 
+export class PlaySessionNotFoundError extends Error {
+  constructor(id: string) {
+    super(`Session ${id} nicht gefunden`);
+    this.name = 'PlaySessionNotFoundError';
+  }
+}
+
+/** Gilt auch für verborgene Beiträge – ihre Existenz wird nicht verraten. */
+export class SessionContributionNotFoundError extends Error {
+  constructor(id: string) {
+    super(`Beitrag ${id} nicht gefunden`);
+    this.name = 'SessionContributionNotFoundError';
+  }
+}
+
 /** Gilt auch für verborgene Seiten – ihre Existenz wird nicht verraten. */
 export class WikiPageNotFoundError extends Error {
   constructor(id: string) {

@@ -1,0 +1,34 @@
+import { gmToChoose } from '@/features/campaigns/gmToChoose';
+import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
+import { SessionReader } from '@/features/sessions/components/SessionReader';
+import { loadPlaySession } from '@/features/sessions/loadSessions';
+import { loadLinkTargetsIn, loadWikiPages } from '@/features/wiki/loadWiki';
+import { requireUser } from '@/server/session';
+
+export default async function PlaySessionPage({
+  params,
+}: {
+  readonly params: Promise<{ campaignId: string; sessionId: string }>;
+}) {
+  const { campaignId, sessionId } = await params;
+  const [session, pages, campaign, user] = await Promise.all([
+    loadPlaySession(campaignId, sessionId),
+    loadWikiPages(campaignId),
+    loadCampaignOverview(campaignId),
+    requireUser(),
+  ]);
+  const texts = [session.recap, session.report, ...session.contributions.map((contribution) => contribution.body)];
+  return (
+    <SessionReader
+      campaignId={campaignId}
+      session={session}
+      targets={await loadLinkTargetsIn(campaignId, texts)}
+      pages={pages}
+      members={campaign.members
+        .filter((member) => member.userId !== user.id)
+        .map((member) => ({ userId: member.userId, name: member.displayName ?? '' }))}
+      gmUserId={gmToChoose(campaign, user.id)}
+      canWriteSecrets={campaign.viewerRole === 'gm'}
+    />
+  );
+}

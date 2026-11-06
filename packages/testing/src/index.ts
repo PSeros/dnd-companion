@@ -10,3 +10,4 @@ export { SequentialIdGenerator } from './sequentialIdGenerator';
 export { aBackground, aClass, aCondition, aFeature, aMonster, anItem, aSpecies, aSpell } from './compendiumBuilders';
 export { InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';
 export { WikiTestbed } from './wikiTestbed';
+export { SessionsTestbed } from './sessionsTestbed';

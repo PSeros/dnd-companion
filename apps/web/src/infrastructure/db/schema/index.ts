@@ -6,3 +6,4 @@ export * from './contentPacks';
 export * from './campaignItems';
 export * from './encounters';
 export * from './wiki';
+export * from './sessions';

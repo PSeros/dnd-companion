@@ -2,12 +2,18 @@ import {
   type Campaign,
   canManageWikiPage,
   isVisibleTo,
+  type PlaySession,
+  type PlaySessionId,
+  playSessionAsSeenBy,
+  type SessionContribution,
+  sessionContributionAsSeenBy,
   type UserId,
   type Visibility,
   type WikiPage,
   type WikiPageId,
   type WikiProperty,
   wikilinkKey,
+  wikilinkTargets,
   wikiPageAsSeenBy,
   wikiPageFields,
   wikiPageLinkTargets,
@@ -37,8 +43,16 @@ export interface WikiPageView extends WikiPageSummary {
   readonly canManage: boolean;
   /** Sichtbare Seiten, die auf diese verlinken. Links aus Geheimblöcken zählen für Mitspieler nicht. */
   readonly backlinks: readonly WikiPageSummary[];
+  /** Sessions, deren sichtbare Texte auf diese Seite verlinken */
+  readonly sessionBacklinks: readonly WikiSessionBacklink[];
   /** Ändert sich mit dem Bild, damit der Link zwischengespeichert werden darf; null ohne Bild */
   readonly imageVersion: number | null;
+}
+
+export interface WikiSessionBacklink {
+  readonly id: PlaySessionId;
+  readonly number: number;
+  readonly title: string;
 }
 
 /** Alle Seiten, die der Benutzer sehen darf, mit gefiltertem Text. Alles Weitere rechnet nur noch hierüber. */
@@ -77,6 +91,7 @@ export function wikiPageView(
     readonly visiblePages: readonly WikiPage[];
     readonly userId: UserId;
     readonly imageUpdatedAt: Date | null;
+    readonly sessionBacklinks: readonly WikiSessionBacklink[];
   },
 ): WikiPageView {
   const { page, userId } = input;
@@ -91,8 +106,33 @@ export function wikiPageView(
     version: page.version,
     canManage: canManageWikiPage(campaign, page, userId),
     backlinks: input.visiblePages.filter((other) => linksTo(other, page)).map(wikiPageSummary),
+    sessionBacklinks: input.sessionBacklinks,
     imageVersion: input.imageUpdatedAt?.getTime() ?? null,
   };
+}
+
+/** Was der Benutzer von einer Session lesen darf, zählt; so verraten geheime Links nichts. */
+export function sessionsLinkingTo(
+  campaign: Campaign,
+  input: {
+    readonly title: string;
+    readonly sessions: readonly PlaySession[];
+    readonly contributions: readonly SessionContribution[];
+    readonly userId: UserId;
+  },
+): readonly WikiSessionBacklink[] {
+  const key = wikilinkKey(input.title);
+  return input.sessions
+    .filter((session) => {
+      const seen = playSessionAsSeenBy(campaign, session, input.userId);
+      const texts = input.contributions
+        .filter((contribution) => contribution.sessionId === session.id)
+        .flatMap((contribution) => sessionContributionAsSeenBy(campaign, contribution, input.userId)?.body ?? []);
+      const targets = wikilinkTargets([seen.recap, seen.report, ...texts].join('\n'));
+      return targets.some((target) => wikilinkKey(target) === key);
+    })
+    .map((session) => ({ id: session.id, number: session.number, title: session.title }))
+    .sort((a, b) => b.number - a.number);
 }
 
 function linksTo(from: WikiPage, to: WikiPage): boolean {

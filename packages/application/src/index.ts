@@ -58,6 +58,8 @@ export { SearchSpells, type SpellSummary } from './compendium/searchSpells';
 export type { CompendiumEntryView, CompendiumScope } from './compendium/visibleCompendium';
 export {
   CampaignItemNotFoundError,
+  PlaySessionNotFoundError,
+  SessionContributionNotFoundError,
   WikiPageNotFoundError,
   WikiTemplateNotFoundError,
   CampaignNotFoundError,
@@ -89,6 +91,8 @@ export {
 } from './invites/registrationPolicy';
 export { RevokeInvite } from './invites/revokeInvite';
 export type { CampaignItemRepository } from './ports/campaignItemRepository';
+export type { PlaySessionRepository } from './ports/playSessionRepository';
+export type { SessionContributionRepository } from './ports/sessionContributionRepository';
 export type { WikiImageRepository } from './ports/wikiImageRepository';
 export type { WikiPageRepository } from './ports/wikiPageRepository';
 export type { WikiTemplateRepository } from './ports/wikiTemplateRepository';
@@ -137,7 +141,7 @@ export { type FoeOption, SearchFoes } from './encounters/searchFoes';
 export type { CampaignEventRepository } from './ports/campaignEventRepository';
 export type { EncounterRepository } from './ports/encounterRepository';
 export type { EventFeed } from './ports/eventFeed';
-export type { WikiPageSummary, WikiPageView } from './wiki/wikiPageView';
+export type { WikiPageSummary, WikiPageView, WikiSessionBacklink } from './wiki/wikiPageView';
 export {
   ChangeWikiPageAudience,
   CreateWikiPage,
@@ -150,3 +154,21 @@ export {
 export { CreateWikiTemplate, DeleteWikiTemplate, ListWikiTemplates, UpdateWikiTemplate } from './wiki/wikiTemplates';
 export { GetWikiPageImage, RemoveWikiPageImage, SetWikiPageImage } from './wiki/wikiPageImages';
 export { ResolveWikiLinks, type WikiLinkResolution, type WikiLinkTarget } from './wiki/resolveWikiLinks';
+export type {
+  PlaySessionSummary,
+  PlaySessionView,
+  SessionContributionView,
+  SessionHero,
+} from './sessions/playSessionView';
+export {
+  CreatePlaySession,
+  DeletePlaySession,
+  GetPlaySession,
+  ListPlaySessions,
+  UpdatePlaySession,
+} from './sessions/playSessions';
+export {
+  AddSessionContribution,
+  DeleteSessionContribution,
+  UpdateSessionContribution,
+} from './sessions/sessionContributions';

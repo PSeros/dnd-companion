@@ -3,6 +3,8 @@ import {
   assertCanManageWikiPage,
   assertNoWikiPageCycle,
   type Campaign,
+  contributionWithRenamedLinks,
+  playSessionWithRenamedLinks,
   type CampaignId,
   changeWikiPageAudience,
   createWikiPage,
@@ -30,6 +32,7 @@ import type { WikiTemplateRepository } from '../ports/wikiTemplateRepository';
 import {
   loadVisibleWikiPage,
   pagesSeenBy,
+  sessionsLinkingTo,
   wikiPageSummary,
   type WikiPageSummary,
   type WikiPageView,
@@ -65,7 +68,7 @@ export class GetWikiPage {
 
   async execute(input: WikiPageTarget): Promise<WikiPageView> {
     return this.deps.unitOfWork.run(async (repositories) => {
-      const { campaigns, wikiPages, wikiImages, wikiTemplates } = repositories;
+      const { campaigns, wikiPages, wikiImages, wikiTemplates, playSessions, sessionContributions } = repositories;
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const pages = withTemplateFields(
         pagesSeenBy(campaign, await wikiPages.findByCampaign(campaign.id), input.actorId),
@@ -76,11 +79,18 @@ export class GetWikiPage {
         throw new WikiPageNotFoundError(input.id);
       }
       const imageUpdatedAt = await wikiImages.updatedAt(page.id);
+      const sessionBacklinks = sessionsLinkingTo(campaign, {
+        title: page.title,
+        sessions: await playSessions.findByCampaign(campaign.id),
+        contributions: await sessionContributions.findByCampaign(campaign.id),
+        userId: input.actorId,
+      });
       return wikiPageView(campaign, {
         page,
         visiblePages: pages,
         userId: input.actorId,
         imageUpdatedAt,
+        sessionBacklinks,
       });
     });
   }
@@ -223,7 +233,7 @@ export class DeleteWikiPage {
  * mehrere Seiten den alten oder neuen Titel, wäre unklar, wohin ein Link gehört: Dann bleiben die Links, wie sie sind.
  */
 async function followRename(
-  repositories: Pick<Repositories, 'wikiPages'>,
+  repositories: Pick<Repositories, 'wikiPages' | 'playSessions' | 'sessionContributions'>,
   change: { readonly stored: WikiPage; readonly title: string; readonly now: Date },
 ): Promise<void> {
   const { stored, title, now } = change;
@@ -240,6 +250,26 @@ async function followRename(
   await saveChanged(
     others.map((page) => withRenamedLinks(page, edit)),
     (page) => wikiPages.save(page),
+  );
+  await renameLinksOutsideWiki(repositories, { campaignId: stored.campaignId, edit });
+}
+
+async function renameLinksOutsideWiki(
+  repositories: Pick<Repositories, 'playSessions' | 'sessionContributions'>,
+  target: {
+    readonly campaignId: CampaignId;
+    readonly edit: { readonly rename: { readonly from: string; readonly to: string }; readonly now: Date };
+  },
+): Promise<void> {
+  const { playSessions, sessionContributions } = repositories;
+  const { campaignId, edit } = target;
+  await saveChanged(
+    (await playSessions.findByCampaign(campaignId)).map((session) => playSessionWithRenamedLinks(session, edit)),
+    (session) => playSessions.save(session),
+  );
+  await saveChanged(
+    (await sessionContributions.findByCampaign(campaignId)).map((item) => contributionWithRenamedLinks(item, edit)),
+    (item) => sessionContributions.save(item),
   );
 }
 

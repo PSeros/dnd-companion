@@ -308,7 +308,8 @@
     "encounterNotFound": "Diesen Kampf gibt es nicht (mehr).",
     "wikiPageNotFound": "Diese Seite gibt es nicht (mehr).",
     "wikiTemplateNotFound": "Diese Vorlage gibt es nicht (mehr).",
-    "secretBlockNotAllowed": "Geheimblöcke schreibt nur die Spielleitung. Für Privates gibt es private Einträge."
+    "secretBlockNotAllowed": "Geheimblöcke schreibt nur die Spielleitung. Für Privates gibt es private Einträge.",
+    "playSessionNotFound": "Diese Session gibt es nicht (mehr)."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -1858,6 +1859,35 @@
       "title": "Änderungen verwerfen?",
       "stay": "Weiter bearbeiten",
       "discard": "Verwerfen"
-    }
+    },
+    "session": "Session {number}"
+  },
+  "sessions": {
+    "title": "Sessions",
+    "new": "Neue Session",
+    "empty": "Noch keine Sessions.",
+    "toggleList": "Sessions",
+    "name": "Session {number}",
+    "nameWithTitle": "Session {number}: {title}",
+    "inGameDay": "Tag {day}",
+    "fields": {
+      "title": "Titel",
+      "playedOn": "Datum",
+      "inGameDay": "Tag im Spiel",
+      "heroes": "Dabei"
+    },
+    "recap": "Was bisher geschah",
+    "report": "Bericht",
+    "contributions": "Beiträge",
+    "contribution": {
+      "write": "Beitrag schreiben",
+      "text": "Beitrag",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "edit": "Bearbeiten",
+      "delete": "Beitrag löschen",
+      "unknownAuthor": "Unbekannt"
+    },
+    "delete": "Session löschen"
   }
 }

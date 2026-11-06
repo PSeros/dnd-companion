@@ -81,7 +81,7 @@ export async function WikiPageReader(props: {
               </dl>
             </section>
           )}
-          <Backlinks campaignId={campaignId} pages={page.backlinks} />
+          <Backlinks campaignId={campaignId} pages={page.backlinks} sessions={page.sessionBacklinks} />
           {page.canManage && (
             <DeleteWikiButton label={t('delete.action')} action={deleteWikiPageAction.bind(null, target)} />
           )}

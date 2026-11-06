@@ -10,7 +10,15 @@ import {
   ChangeInventory,
   ChangeSpells,
   ChangeWildShape,
+  AddSessionContribution,
   ChangeWikiPageAudience,
+  CreatePlaySession,
+  DeletePlaySession,
+  DeleteSessionContribution,
+  GetPlaySession,
+  ListPlaySessions,
+  UpdatePlaySession,
+  UpdateSessionContribution,
   CreateCampaign,
   CreateWikiPage,
   CreateWikiPageFromTemplate,
@@ -155,6 +163,7 @@ function createUseCases(database: Database, env: ServerEnv) {
     ...characterUseCases(deps),
     ...encounterUseCases(deps),
     ...wikiUseCases(deps),
+    ...sessionUseCases(deps),
   };
 }
 
@@ -213,6 +222,19 @@ function wikiUseCases(deps: Deps) {
     createWikiTemplate: new CreateWikiTemplate(deps),
     updateWikiTemplate: new UpdateWikiTemplate(deps),
     deleteWikiTemplate: new DeleteWikiTemplate(deps),
+  };
+}
+
+function sessionUseCases(deps: Deps) {
+  return {
+    listPlaySessions: new ListPlaySessions(deps),
+    getPlaySession: new GetPlaySession(deps),
+    createPlaySession: new CreatePlaySession(deps),
+    updatePlaySession: new UpdatePlaySession(deps),
+    deletePlaySession: new DeletePlaySession(deps),
+    addSessionContribution: new AddSessionContribution(deps),
+    updateSessionContribution: new UpdateSessionContribution(deps),
+    deleteSessionContribution: new DeleteSessionContribution(deps),
   };
 }
 

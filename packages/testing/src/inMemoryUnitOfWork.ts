@@ -8,8 +8,10 @@ import type {
   EventFeed,
   HomebrewRepository,
   InviteRepository,
+  PlaySessionRepository,
   PortraitRepository,
   Repositories,
+  SessionContributionRepository,
   UnitOfWork,
   WikiImageRepository,
   WikiPageRepository,
@@ -28,7 +30,11 @@ import type {
   HomebrewEntry,
   HomebrewId,
   InviteToken,
+  PlaySession,
+  PlaySessionId,
   PortraitImage,
+  SessionContribution,
+  SessionContributionId,
   UserId,
   WikiPage,
   WikiPageId,
@@ -46,6 +52,8 @@ interface Tables {
   readonly portraits: Map<string, PortraitImage>;
   readonly encounters: VersionedTable<Encounter>;
   readonly events: StoredEvent[];
+  readonly playSessions: VersionedTable<PlaySession>;
+  readonly sessionContributions: VersionedTable<SessionContribution>;
   readonly wikiPages: VersionedTable<WikiPage>;
   readonly wikiImages: Map<string, StoredWikiImage>;
   readonly wikiTemplates: VersionedTable<WikiTemplate>;
@@ -73,6 +81,8 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
     portraits: new Map(),
     encounters: new VersionedTable<Encounter>('Encounter'),
     events: [],
+    playSessions: new VersionedTable<PlaySession>('PlaySession'),
+    sessionContributions: new VersionedTable<SessionContribution>('SessionContribution'),
     wikiPages: new VersionedTable<WikiPage>('WikiPage'),
     wikiImages: new Map(),
     wikiTemplates: new VersionedTable<WikiTemplate>('WikiTemplate'),
@@ -104,6 +114,8 @@ function copyOf(tables: Tables): Tables {
     portraits: new Map(tables.portraits),
     encounters: tables.encounters.copy(),
     events: [...tables.events],
+    playSessions: tables.playSessions.copy(),
+    sessionContributions: tables.sessionContributions.copy(),
     wikiPages: tables.wikiPages.copy(),
     wikiImages: new Map(tables.wikiImages),
     wikiTemplates: tables.wikiTemplates.copy(),
@@ -120,6 +132,8 @@ function repositoriesOver(draft: Tables, nextEventId: { value: number }): Reposi
     portraits: new InMemoryPortraitRepository(draft.portraits),
     encounters: new InMemoryEncounterRepository(draft.encounters),
     events: new InMemoryEventRepository(draft.events, nextEventId),
+    playSessions: new InMemoryPlaySessionRepository(draft.playSessions, draft.sessionContributions),
+    sessionContributions: new InMemorySessionContributionRepository(draft.sessionContributions),
     wikiPages: new InMemoryWikiPageRepository(draft.wikiPages),
     wikiImages: new InMemoryWikiImageRepository(draft.wikiImages),
     wikiTemplates: new InMemoryWikiTemplateRepository(draft.wikiTemplates),
@@ -370,5 +384,58 @@ class InMemoryWikiImageRepository implements WikiImageRepository {
 
   async delete(pageId: WikiPageId): Promise<void> {
     this.images.delete(pageId);
+  }
+}
+
+class InMemoryPlaySessionRepository implements PlaySessionRepository {
+  constructor(
+    private readonly table: VersionedTable<PlaySession>,
+    private readonly contributions: VersionedTable<SessionContribution>,
+  ) {}
+
+  async findById(id: PlaySessionId): Promise<PlaySession | null> {
+    return this.table.get(id);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly PlaySession[]> {
+    return this.table.values().filter((session) => session.campaignId === campaignId);
+  }
+
+  async save(session: PlaySession): Promise<void> {
+    this.table.save(session.id, session);
+  }
+
+  /** Wie der Fremdschlüssel in der Datenbank: Beiträge gehen mit. */
+  async delete(id: PlaySessionId): Promise<void> {
+    this.table.delete(id);
+    for (const contribution of this.contributions.values()) {
+      if (contribution.sessionId === id) {
+        this.contributions.delete(contribution.id);
+      }
+    }
+  }
+}
+
+class InMemorySessionContributionRepository implements SessionContributionRepository {
+  constructor(private readonly table: VersionedTable<SessionContribution>) {}
+
+  async findById(id: SessionContributionId): Promise<SessionContribution | null> {
+    return this.table.get(id);
+  }
+
+  async findBySession(sessionId: PlaySessionId): Promise<readonly SessionContribution[]> {
+    return this.table.values().filter((contribution) => contribution.sessionId === sessionId);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly SessionContribution[]> {
+    return this.table.values().filter((contribution) => contribution.campaignId === campaignId);
+  }
+
+  async save(contribution: SessionContribution): Promise<void> {
+    this.table.save(contribution.id, contribution);
+  }
+
+  async delete(id: SessionContributionId): Promise<void> {
+    this.table.delete(id);
   }
 }

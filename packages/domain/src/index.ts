@@ -84,6 +84,8 @@ export * from './ruleset/conditionMechanics';
 export * from './ruleset/exhaustion';
 export * from './ruleset/ruleset';
 export * from './ruleset/rulesetFor';
+export * from './session/playSession';
+export * from './session/sessionContribution';
 export * from './shared/ids';
 export * from './sheet/computeSheet';
 export * from './sheet/d20Adjustment';

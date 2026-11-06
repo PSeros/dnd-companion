@@ -5,7 +5,9 @@ import type { CharacterRepository } from './characterRepository';
 import type { EncounterRepository } from './encounterRepository';
 import type { HomebrewRepository } from './homebrewRepository';
 import type { InviteRepository } from './inviteRepository';
+import type { PlaySessionRepository } from './playSessionRepository';
 import type { PortraitRepository } from './portraitRepository';
+import type { SessionContributionRepository } from './sessionContributionRepository';
 import type { WikiImageRepository } from './wikiImageRepository';
 import type { WikiPageRepository } from './wikiPageRepository';
 import type { WikiTemplateRepository } from './wikiTemplateRepository';
@@ -19,6 +21,8 @@ export interface Repositories {
   readonly portraits: PortraitRepository;
   readonly encounters: EncounterRepository;
   readonly events: CampaignEventRepository;
+  readonly playSessions: PlaySessionRepository;
+  readonly sessionContributions: SessionContributionRepository;
   readonly wikiPages: WikiPageRepository;
   readonly wikiImages: WikiImageRepository;
   readonly wikiTemplates: WikiTemplateRepository;
