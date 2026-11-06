@@ -16,6 +16,10 @@ Auf allen Wegen gilt:
   [content-packs.md](content-packs.md)).
 - **Umgebungsvariablen:** `DATABASE_URL`, `BETTER_AUTH_SECRET` (mindestens 32 Zeichen, `openssl rand -base64 32`),
   `BETTER_AUTH_URL` (öffentliche Adresse; auf Vercel optional) und optional `REGISTRATION` (`invite` oder `open`).
+- **Als App installieren:** Das geht nur über HTTPS und braucht weiter eine Verbindung, offline läuft die App nicht.
+  - Android (Chrome): Seite öffnen → Menü ⋮ → _Zum Startbildschirm hinzufügen_ → _Installieren_.
+  - iPhone (Safari): Seite öffnen → Teilen → _Zum Home-Bildschirm_ → _Hinzufügen_; danach einmal neu anmelden.
+  - Desktop (Chrome, Edge): Installieren-Symbol rechts in der Adressleiste.
 
 ## Vercel (Hobby)
 

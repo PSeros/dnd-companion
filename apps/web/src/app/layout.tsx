@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { NextIntlClientProvider } from 'next-intl';
@@ -8,12 +8,19 @@ import '@fontsource-variable/inter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BattleBar } from '@/features/combat/bar/BattleBar';
 import { TooltipProvider } from '@/components/ui/tooltip';
+import { APP_BACKGROUND_COLOR } from '@/lib/appTheme';
 import './globals.css';
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations('app');
-  return { title: { default: t('name'), template: `%s · ${t('name')}` }, description: t('tagline') };
+  return {
+    title: { default: t('name'), template: `%s · ${t('name')}` },
+    description: t('tagline'),
+    appleWebApp: { capable: true, title: t('shortName'), statusBarStyle: 'black' },
+  };
 }
+
+export const viewport: Viewport = { themeColor: APP_BACKGROUND_COLOR };
 
 export default async function RootLayout({ children }: { readonly children: ReactNode }) {
   const t = await getTranslations('footer');

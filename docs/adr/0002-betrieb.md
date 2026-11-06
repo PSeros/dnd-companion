@@ -34,7 +34,7 @@ die ADR 0001 noch nicht kannte (Stand Oktober 2026):
 ## Konsequenzen
 
 - Neue Funktionen müssen auf allen drei Wegen laufen. Kein Schreiben ins Dateisystem zur Laufzeit, keine Zustände im
-  Speicher einer Instanz, keine Anfrage über 4,5 MB und keine Arbeit über 300 s; Größeres (Karten, Obsidian-Import)
+  Speicher einer Instanz, keine Anfrage über 4,5 MB und keine Arbeit über 300 s; Größeres (etwa Karten)
   wird in Teilen hochgeladen oder landet in einem Objektspeicher hinter einem Port.
 - Der Live-Kampf (Phase 4) wird pollend: Jede SSE-Verbindung fragt die Ereignistabelle in kurzen Abständen ab und endet
   vor 300 s; `EventSource` verbindet mit `Last-Event-ID` neu. Während einer Sitzung pausiert Neon deshalb nicht.

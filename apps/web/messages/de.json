@@ -1,6 +1,7 @@
 {
   "app": {
     "name": "Abenteuer-Companion",
+    "shortName": "Companion",
     "tagline": "Charaktere, Kämpfe und das gemeinsame Wissen eurer Runde – an einem Ort."
   },
   "home": {
