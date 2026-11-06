@@ -69,7 +69,7 @@ test.describe('Klassen, Völker und Hintergründe', () => {
     await page.goto('/campaigns');
 
     await page.keyboard.press('Control+k');
-    await page.getByPlaceholder('Zauber, Fähigkeiten, Klassen, Abenteuer …').fill('hochelf');
+    await page.getByPlaceholder('Wiki, Notizen, Zauber, Regeln …').fill('hochelf');
     await page.getByRole('option', { name: /Hochelf.*Elf.*2014/ }).click();
 
     await expect(page).toHaveURL(/\/compendium\/species\/hochelf\?regeln=2014$/);

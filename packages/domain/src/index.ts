@@ -54,6 +54,7 @@ export * from './compendium/monsterFilter';
 export * from './compendium/searchText';
 export * from './compendium/slug';
 export * from './compendium/species';
+export * from './content/matchExcerpt';
 export * from './content/secretBlocks';
 export * from './content/taskLines';
 export * from './content/visibility';

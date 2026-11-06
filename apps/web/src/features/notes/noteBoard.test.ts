@@ -64,6 +64,12 @@ describe('notesOnBoard', () => {
     expect(titles([older, inBody], { query: ' einkauf ' })).toEqual(['Einkauf']);
   });
 
+  it('findet mehrere Wörter in beliebiger Reihenfolge und ohne Rücksicht auf Umlaute', () => {
+    const list = aNote('Einkauf', { body: 'Öl und Seil' });
+
+    expect(titles([older, list], { query: 'seil ol' })).toEqual(['Einkauf']);
+  });
+
   it('filtert nach Verfasser', () => {
     const fromMira = aNote('Von Mira', { authorId: MIRA });
 

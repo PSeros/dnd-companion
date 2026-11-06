@@ -100,7 +100,7 @@ test.describe('Bestiarium', () => {
     await page.goto('/compendium');
 
     await page.keyboard.press('Control+k');
-    await page.getByPlaceholder('Zauber, Fähigkeiten, Klassen, Abenteuer …').fill('abol');
+    await page.getByPlaceholder('Wiki, Notizen, Zauber, Regeln …').fill('abol');
     await page.getByRole('option', { name: /Aboleth.*2014/ }).click();
 
     await expect(page).toHaveURL(/\/compendium\/monsters\/aboleth\?regeln=2014$/);

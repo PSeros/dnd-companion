@@ -17,15 +17,22 @@ export async function search(request: Request): Promise<Response> {
   const params = new URL(request.url).searchParams;
   const query = params.get('q') ?? '';
   const campaignId = z.uuid().safeParse(params.get(CAMPAIGN_PARAM));
-  const [hits, campaigns] = await Promise.all([
-    searchCompendium(query, scopeOf(user.id, campaignId.success ? campaignId.data : undefined)),
+  const scope = scopeOf(user.id, campaignId.success ? campaignId.data : undefined);
+  const [hits, campaigns, content] = await Promise.all([
+    searchCompendium(query, scope),
     serverContainer().useCases.listMyCampaigns.execute({ actorId: user.id }),
+    serverContainer().useCases.searchCampaignContent.execute({
+      actorId: user.id,
+      query,
+      ...(scope.campaignId === undefined ? {} : { campaignId: scope.campaignId }),
+    }),
   ]);
   const results: SearchResults = {
     campaigns: campaigns
       .filter((campaign) => query.trim() !== '' && matchesSearch(campaign.name, query))
       .slice(0, MAX_CAMPAIGNS)
       .map((campaign) => ({ id: campaign.id, name: campaign.name })),
+    content,
     hits,
   };
   return Response.json(results);

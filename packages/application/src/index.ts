@@ -156,6 +156,7 @@ export {
 export { CreateWikiTemplate, DeleteWikiTemplate, ListWikiTemplates, UpdateWikiTemplate } from './wiki/wikiTemplates';
 export { GetWikiPageImage, RemoveWikiPageImage, SetWikiPageImage } from './wiki/wikiPageImages';
 export { ResolveWikiLinks, type WikiLinkResolution, type WikiLinkTarget } from './wiki/resolveWikiLinks';
+export { type ContentHit, type ContentHitKind, SearchCampaignContent } from './search/searchCampaignContent';
 export type { NoteView } from './notes/noteView';
 export {
   CreateNote,

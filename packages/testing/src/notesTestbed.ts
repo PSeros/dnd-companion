@@ -8,10 +8,10 @@ import {
   UpdateNote,
 } from '@dnd/application';
 import { SequentialIdGenerator } from './sequentialIdGenerator';
-import { WikiTestbed } from './wikiTestbed';
+import { SessionsTestbed } from './sessionsTestbed';
 
-/** Test-DSL für Notizen: Abenteuer und Wiki plus die Pinnwand */
-export class NotesTestbed extends WikiTestbed {
+/** Test-DSL für Notizen: Abenteuer, Wiki und Sessions plus die Pinnwand */
+export class NotesTestbed extends SessionsTestbed {
   private readonly noteDeps = {
     unitOfWork: this.unitOfWork,
     clock: this.clock,

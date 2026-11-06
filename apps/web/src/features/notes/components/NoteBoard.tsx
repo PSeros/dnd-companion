@@ -18,10 +18,15 @@ type Writing = { readonly kind: 'new' } | { readonly kind: 'edit'; readonly id: 
 
 /** Die Pinnwand: Suche und Filter halten sie überschaubar, gefiltert wird im Browser über das, was der Server zeigt. */
 export function NoteBoard(
-  props: NoteEditContext & { readonly notes: readonly NoteView[]; readonly targets: WikiLinkTargets },
+  props: NoteEditContext & {
+    readonly notes: readonly NoteView[];
+    readonly targets: WikiLinkTargets;
+    /** Vorbelegte Suche, wenn man über die Schnellsuche kommt */
+    readonly initialQuery: string;
+  },
 ) {
   const t = useTranslations('notes');
-  const [filter, setFilter] = useState<NoteFilter>(NO_FILTER);
+  const [filter, setFilter] = useState<NoteFilter>({ ...NO_FILTER, query: props.initialQuery });
   const [writing, setWriting] = useState<Writing>(null);
   const change = (update: Partial<NoteFilter>) => setFilter((current) => ({ ...current, ...update }));
   const shown = notesOnBoard(props.notes, { filter, gmUserId: props.gmUserId });

@@ -1,4 +1,5 @@
 import type { NoteView } from '@dnd/application';
+import { matchesSearch } from '@dnd/domain';
 import { type AudienceOption, audienceOptionOf } from '../wiki/audienceOption';
 
 export const NOTE_SORTS = ['newest', 'oldest', 'title'] as const;
@@ -31,7 +32,7 @@ export function notesOnBoard(
   return notes
     .filter(
       (note) =>
-        matchesQuery(note, filter.query) &&
+        matchesSearch(`${note.title}\n${note.body}`, filter.query) &&
         (filter.author === ALL || note.authorId === filter.author) &&
         (filter.audience === ALL || audienceOptionOf(note, gmUserId) === filter.audience),
     )
@@ -46,11 +47,6 @@ export function noteAuthors(notes: readonly NoteView[]): readonly NoteAuthor[] {
   return [...authors.values()].toSorted(
     (a, b) => Number(b.own) - Number(a.own) || (a.name ?? '').localeCompare(b.name ?? '', 'de'),
   );
-}
-
-function matchesQuery(note: NoteView, query: string): boolean {
-  const needle = query.trim().toLocaleLowerCase('de');
-  return `${note.title}\n${note.body}`.toLocaleLowerCase('de').includes(needle);
 }
 
 function compare(a: NoteView, b: NoteView, sort: NoteSort): number {

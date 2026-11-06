@@ -1,14 +1,17 @@
 'use client';
 
-import type { CompendiumHit, CompendiumHitKind } from '@dnd/application';
+import type { CompendiumHit, CompendiumHitKind, ContentHit, ContentHitKind } from '@dnd/application';
 import {
   Activity,
+  BookOpen,
   Compass,
   FlaskConical,
   Gem,
   type LucideIcon,
   Map,
+  NotebookPen,
   PersonStanding,
+  ScrollText,
   Search,
   Shield,
   Skull,
@@ -21,11 +24,18 @@ import { useTranslations } from 'next-intl';
 import { useEffect, useState } from 'react';
 import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList } from '@/components/ui/command';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import { CAMPAIGN_PARAM, campaignIdFromPath, EMPTY_RESULTS, hitHref, type SearchResults } from '../searchResults';
+import {
+  CAMPAIGN_PARAM,
+  campaignIdFromPath,
+  contentHitHref,
+  EMPTY_RESULTS,
+  hitHref,
+  type SearchResults,
+} from '../searchResults';
 
 const DEBOUNCE_MS = 150;
 
-/** Globale Schnellsuche (Strg/⌘ + K) über Abenteuer und Kompendium. */
+/** Globale Schnellsuche (Strg/⌘ + K) über Abenteuer, deren Wiki, Sessions und Notizen und das Kompendium. */
 export function CommandPalette() {
   const t = useTranslations('commandPalette');
   const [open, setOpen] = useState(false);
@@ -60,7 +70,7 @@ export function CommandPalette() {
             <CommandInput value={query} onValueChange={setQuery} placeholder={t('placeholder')} />
             <CommandList className="max-h-96">
               <CommandEmpty>{query.trim() === '' ? t('hint') : t('empty')}</CommandEmpty>
-              <ResultGroups results={results} campaignId={campaignId} onSelect={go} />
+              <ResultGroups results={results} query={query} campaignId={campaignId} onSelect={go} />
             </CommandList>
           </Command>
         </DialogContent>
@@ -68,6 +78,12 @@ export function CommandPalette() {
     </>
   );
 }
+
+const CONTENT_GROUPS: readonly { kind: ContentHitKind; heading: string; icon: LucideIcon }[] = [
+  { kind: 'wikiPage', heading: 'wiki', icon: BookOpen },
+  { kind: 'session', heading: 'sessions', icon: ScrollText },
+  { kind: 'note', heading: 'notes', icon: NotebookPen },
+];
 
 const HIT_GROUPS: readonly { kind: CompendiumHitKind; heading: string; icon: LucideIcon }[] = [
   { kind: 'spell', heading: 'spells', icon: Sparkles },
@@ -82,6 +98,7 @@ const HIT_GROUPS: readonly { kind: CompendiumHitKind; heading: string; icon: Luc
 
 function ResultGroups(props: {
   readonly results: SearchResults;
+  readonly query: string;
   readonly campaignId: string | undefined;
   readonly onSelect: (href: string) => void;
 }) {
@@ -103,6 +120,25 @@ function ResultGroups(props: {
           ))}
         </CommandGroup>
       )}
+      {CONTENT_GROUPS.map(({ kind, heading, icon: Icon }) => {
+        const hits = results.content.filter((hit) => hit.kind === kind);
+        return (
+          hits.length > 0 && (
+            <CommandGroup key={kind} heading={t(`groups.${heading}`)}>
+              {hits.map((hit) => (
+                <CommandItem
+                  key={hit.id}
+                  value={`${kind}-${hit.id}`}
+                  onSelect={() => onSelect(contentHitHref(hit, props.query))}
+                >
+                  <Icon aria-hidden className="text-primary" />
+                  <ContentHitText hit={hit} showCampaign={props.campaignId === undefined} />
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          )
+        );
+      })}
       {HIT_GROUPS.map(({ kind, heading, icon: Icon }) => {
         const hits = results.hits.filter((hit) => hit.kind === kind);
         return (
@@ -124,6 +160,26 @@ function ResultGroups(props: {
         );
       })}
     </>
+  );
+}
+
+function ContentHitText({ hit, showCampaign }: { readonly hit: ContentHit; readonly showCampaign: boolean }) {
+  const t = useTranslations('sessions');
+  const sessionName =
+    hit.title === ''
+      ? t('name', { number: hit.number ?? 0 })
+      : t('nameWithTitle', { number: hit.number ?? 0, title: hit.title });
+  const name = hit.kind === 'session' ? sessionName : hit.title;
+  return (
+    <span className="flex min-w-0 flex-1 flex-col">
+      <span className="flex items-baseline justify-between gap-2">
+        <span className="min-w-0 truncate">{name === '' ? hit.excerpt : name}</span>
+        {showCampaign && <span className="shrink-0 text-xs text-muted-foreground">{hit.campaignName}</span>}
+      </span>
+      {name !== '' && hit.excerpt !== '' && (
+        <span className="truncate text-xs text-muted-foreground">{hit.excerpt}</span>
+      )}
+    </span>
   );
 }
 

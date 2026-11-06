@@ -439,11 +439,14 @@
   },
   "commandPalette": {
     "open": "Suchen",
-    "placeholder": "Zauber, Fähigkeiten, Klassen, Abenteuer …",
+    "placeholder": "Wiki, Notizen, Zauber, Regeln …",
     "empty": "Keine Treffer.",
-    "hint": "Tippe, um das Kompendium zu durchsuchen.",
+    "hint": "Tippe, um deine Abenteuer und das Kompendium zu durchsuchen.",
     "groups": {
       "campaigns": "Abenteuer",
+      "wiki": "Wiki",
+      "sessions": "Sessions",
+      "notes": "Notizen",
       "spells": "Zauber",
       "abilities": "Fähigkeiten",
       "conditions": "Zustände",

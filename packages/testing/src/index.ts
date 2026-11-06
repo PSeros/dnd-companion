@@ -12,3 +12,4 @@ export { InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';
 export { WikiTestbed } from './wikiTestbed';
 export { SessionsTestbed } from './sessionsTestbed';
 export { NotesTestbed } from './notesTestbed';
+export { SearchTestbed } from './searchTestbed';
