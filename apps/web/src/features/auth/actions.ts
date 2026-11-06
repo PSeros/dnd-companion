@@ -2,10 +2,13 @@
 
 import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
+import type { InviteToken } from '@dnd/domain';
 import { z } from 'zod';
 import { MIN_PASSWORD_LENGTH, type AuthResult } from '@/server/authService';
 import { serverContainer } from '@/server/compositionRoot';
+import { attemptAction } from '../shared/attemptAction';
 import type { FormState } from '../shared/formState';
+import { registrationInviteToken } from './inviteInRedirect';
 import { registrationVerdict } from './registrationVerdict';
 import { safeRedirectPath } from './safeRedirectPath';
 
@@ -27,13 +30,34 @@ export async function registerAction(_previous: FormState, formData: FormData): 
     return validationFailure(parsed.error, values);
   }
   const next = formData.get('next');
-  const verdict = await registrationVerdict(next);
+  const invite = formData.get('invite');
+  const verdict = await registrationVerdict({ next, invite });
   if (verdict !== 'allowed') {
     const t = await getTranslations('auth.registration');
     return { status: 'error', message: t(verdict), values };
   }
+  const token = registrationInviteToken(invite);
+  const claim = await attemptAction(() => claimRegistrationInvite(token));
+  if (!claim.ok) {
+    return claim.state.status === 'error' ? { ...claim.state, values } : claim.state;
+  }
   const result = await serverContainer().auth.register(parsed.data);
+  if (!result.ok) {
+    await releaseRegistrationInvite(token);
+  }
   return finish(result, { values, next });
+}
+
+async function claimRegistrationInvite(token: InviteToken | null): Promise<void> {
+  if (token !== null) {
+    await serverContainer().useCases.claimRegistrationInvite.execute({ token });
+  }
+}
+
+async function releaseRegistrationInvite(token: InviteToken | null): Promise<void> {
+  if (token !== null) {
+    await serverContainer().useCases.releaseRegistrationInvite.execute({ token });
+  }
 }
 
 export async function signInAction(_previous: FormState, formData: FormData): Promise<FormState> {

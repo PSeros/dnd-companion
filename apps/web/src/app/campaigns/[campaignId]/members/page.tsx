@@ -1,10 +1,11 @@
 import { asCampaignId } from '@dnd/domain';
 import { Link2, Users } from 'lucide-react';
 import { getTranslations } from 'next-intl/server';
-import { CreateInviteForm } from '@/features/campaigns/components/CreateInviteForm';
-import { InviteList } from '@/features/campaigns/components/InviteList';
+import { createInviteAction, revokeInviteAction } from '@/features/campaigns/actions';
 import { MemberList } from '@/features/campaigns/components/MemberList';
 import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
+import { CreateInviteForm } from '@/features/shared/invites/CreateInviteForm';
+import { InviteList } from '@/features/shared/invites/InviteList';
 import { serverContainer } from '@/server/compositionRoot';
 import { publicBaseUrl } from '@/server/env';
 import { requireUser } from '@/server/session';
@@ -38,9 +39,15 @@ export default async function CampaignMembersPage({ params }: { readonly params:
             <p className="mt-1 text-sm text-muted-foreground">{t('invites.subtitle')}</p>
           </div>
           <div className="rounded-xl border bg-card p-5 sm:p-6">
-            <CreateInviteForm campaignId={campaign.id} />
+            <CreateInviteForm action={createInviteAction.bind(null, campaign.id)} />
           </div>
-          <InviteList campaignId={campaign.id} invites={invites} baseUrl={publicBaseUrl()} />
+          <InviteList
+            invites={invites}
+            urlFor={(invite) => `${publicBaseUrl()}/invite/${invite.token}`}
+            revokeActionFor={(invite) =>
+              revokeInviteAction.bind(null, { campaignId: campaign.id, token: invite.token })
+            }
+          />
         </section>
       )}
     </div>

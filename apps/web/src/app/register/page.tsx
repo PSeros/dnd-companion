@@ -11,12 +11,16 @@ import { currentUser } from '@/server/session';
 
 export const metadata: Metadata = { title: 'Registrieren' };
 
-export default async function RegisterPage({ searchParams }: { readonly searchParams: Promise<{ next?: string }> }) {
-  const [{ next }, t, user] = await Promise.all([searchParams, getTranslations('auth'), currentUser()]);
+export default async function RegisterPage({
+  searchParams,
+}: {
+  readonly searchParams: Promise<{ next?: string; invite?: string }>;
+}) {
+  const [{ next, invite }, t, user] = await Promise.all([searchParams, getTranslations('auth'), currentUser()]);
   if (user !== null) {
     redirect(safeRedirectPath(next));
   }
-  const verdict = await registrationVerdict(next);
+  const verdict = await registrationVerdict({ next, invite });
   const loginHref: Route = next === undefined ? '/login' : `/login?next=${encodeURIComponent(next)}`;
   return (
     <AuthCard
@@ -32,7 +36,7 @@ export default async function RegisterPage({ searchParams }: { readonly searchPa
       }
     >
       {verdict === 'allowed' ? (
-        <RegisterForm next={next} />
+        <RegisterForm next={next} invite={invite} />
       ) : (
         <Alert>
           <AlertDescription>{t(`registration.${verdict}`)}</AlertDescription>

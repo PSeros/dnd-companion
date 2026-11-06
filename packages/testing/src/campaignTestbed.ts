@@ -1,14 +1,21 @@
 import {
   AcceptInvite,
+  CheckInstanceAdmin,
+  ClaimRegistrationInvite,
   CreateCampaign,
   CreateInvite,
+  CreateRegistrationInvite,
   GetCampaignOverview,
   InviteOnlyRegistration,
+  ListAccounts,
   ListInvites,
   ListMyCampaigns,
+  ListRegistrationInvites,
   PreviewInvite,
+  ReleaseRegistrationInvite,
   RemoveMember,
   RevokeInvite,
+  RevokeRegistrationInvite,
   UpdateCampaignRules,
 } from '@dnd/application';
 import { asUserId, type CampaignId, type UserId } from '@dnd/domain';
@@ -38,6 +45,13 @@ export class CampaignTestbed {
   readonly previewInvite = new PreviewInvite(this.deps);
   readonly acceptInvite = new AcceptInvite(this.deps);
   readonly inviteOnlyRegistration = new InviteOnlyRegistration(this.deps);
+  readonly checkInstanceAdmin = new CheckInstanceAdmin(this.deps);
+  readonly listAccounts = new ListAccounts(this.deps);
+  readonly createRegistrationInvite = new CreateRegistrationInvite(this.deps);
+  readonly listRegistrationInvites = new ListRegistrationInvites(this.deps);
+  readonly revokeRegistrationInvite = new RevokeRegistrationInvite(this.deps);
+  readonly claimRegistrationInvite = new ClaimRegistrationInvite(this.deps);
+  readonly releaseRegistrationInvite = new ReleaseRegistrationInvite(this.deps);
   readonly updateCampaignRules = new UpdateCampaignRules(this.deps);
 
   user(displayName: string): UserId {

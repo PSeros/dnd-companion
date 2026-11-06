@@ -5,6 +5,7 @@ import {
   FlaskConical,
   Gem,
   Library,
+  Link2,
   Skull,
   LayoutDashboard,
   Map,
@@ -64,6 +65,11 @@ export const COMPENDIUM_NAVIGATION: readonly CampaignNavigationItem[] = [
   { key: 'backgrounds', segment: 'backgrounds', icon: Compass, available: true },
   { key: 'items', segment: 'items', icon: Gem, available: true },
   { key: 'monsters', segment: 'monsters', icon: Skull, available: true },
+];
+
+export const ADMIN_NAVIGATION: readonly CampaignNavigationItem[] = [
+  { key: 'links', segment: '', icon: Link2, available: true },
+  { key: 'accounts', segment: 'accounts', icon: Users, available: true },
 ];
 
 export interface CampaignNavigationEntry extends NavigationItem {

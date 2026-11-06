@@ -8,6 +8,7 @@ import type {
   EventFeed,
   HomebrewRepository,
   InviteRepository,
+  RegistrationInviteRepository,
   NoteRepository,
   PlaySessionRepository,
   PortraitRepository,
@@ -31,6 +32,7 @@ import type {
   HomebrewEntry,
   HomebrewId,
   InviteToken,
+  RegistrationInvite,
   Note,
   NoteId,
   PlaySession,
@@ -50,6 +52,7 @@ interface Tables {
   readonly campaigns: VersionedTable<Campaign>;
   readonly campaignItems: VersionedTable<CampaignItem>;
   readonly invites: VersionedTable<CampaignInvite>;
+  readonly registrationInvites: VersionedTable<RegistrationInvite>;
   readonly homebrew: VersionedTable<HomebrewEntry>;
   readonly characters: VersionedTable<Character>;
   readonly portraits: Map<string, PortraitImage>;
@@ -80,6 +83,7 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
     campaigns: new VersionedTable<Campaign>('Campaign'),
     campaignItems: new VersionedTable<CampaignItem>('CampaignItem'),
     invites: new VersionedTable<CampaignInvite>('CampaignInvite'),
+    registrationInvites: new VersionedTable<RegistrationInvite>('RegistrationInvite'),
     homebrew: new VersionedTable<HomebrewEntry>('HomebrewEntry'),
     characters: new VersionedTable<Character>('Character'),
     portraits: new Map(),
@@ -114,6 +118,7 @@ function copyOf(tables: Tables): Tables {
     campaigns: tables.campaigns.copy(),
     campaignItems: tables.campaignItems.copy(),
     invites: tables.invites.copy(),
+    registrationInvites: tables.registrationInvites.copy(),
     homebrew: tables.homebrew.copy(),
     characters: tables.characters.copy(),
     portraits: new Map(tables.portraits),
@@ -133,6 +138,7 @@ function repositoriesOver(draft: Tables, nextEventId: { value: number }): Reposi
     campaigns: new InMemoryCampaignRepository(draft.campaigns),
     campaignItems: new InMemoryCampaignItemRepository(draft.campaignItems),
     invites: new InMemoryInviteRepository(draft.invites),
+    registrationInvites: new InMemoryRegistrationInviteRepository(draft.registrationInvites),
     homebrew: new InMemoryHomebrewRepository(draft.homebrew),
     characters: new InMemoryCharacterRepository(draft.characters),
     portraits: new InMemoryPortraitRepository(draft.portraits),
@@ -259,6 +265,22 @@ class InMemoryInviteRepository implements InviteRepository {
   }
 
   async save(invite: CampaignInvite): Promise<void> {
+    this.table.save(invite.token, invite);
+  }
+}
+
+class InMemoryRegistrationInviteRepository implements RegistrationInviteRepository {
+  constructor(private readonly table: VersionedTable<RegistrationInvite>) {}
+
+  async findByToken(token: InviteToken): Promise<RegistrationInvite | null> {
+    return this.table.get(token);
+  }
+
+  async findAll(): Promise<readonly RegistrationInvite[]> {
+    return this.table.values();
+  }
+
+  async save(invite: RegistrationInvite): Promise<void> {
     this.table.save(invite.token, invite);
   }
 }

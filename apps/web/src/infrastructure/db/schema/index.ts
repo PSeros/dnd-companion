@@ -8,3 +8,4 @@ export * from './encounters';
 export * from './wiki';
 export * from './sessions';
 export * from './notes';
+export * from './registrationInvites';

@@ -11,7 +11,8 @@ Die App läuft auf drei Wegen mit demselben Code (Begründung: [ADR 0002](adr/00
 Auf allen Wegen gilt:
 
 - **Erstes Konto:** Die erste Registrierung einer frischen Instanz ist frei, danach geht sie nur noch über
-  Einladungslinks zu Abenteuern (`REGISTRATION=invite`). Direkt nach der Installation selbst registrieren!
+  Registrierungslinks aus der Verwaltung oder Einladungslinks zu Abenteuern (`REGISTRATION=invite`). Das älteste Konto
+  ist Admin. Direkt nach der Installation selbst registrieren!
 - **Inhaltspakete** kommen mit `pnpm content:push <ordner>` in die Datenbank (siehe
   [content-packs.md](content-packs.md)).
 - **Umgebungsvariablen:** `DATABASE_URL`, `BETTER_AUTH_SECRET` (mindestens 32 Zeichen, `openssl rand -base64 32`),
@@ -69,8 +70,8 @@ prüfen, dass sie da sind.
 **5. Neu deployen:** Reiter _Deployments_ → beim fehlgeschlagenen Eintrag _⋯_ → _Redeploy_. Im Log steht diesmal
 `migrations applied successfully`. Gebaut wird in Washington, die Funktionen laufen aber in Frankfurt (`fra1`).
 
-**6. Sofort selbst registrieren:** _Visit_ → `/register` – das erste Konto ist frei, danach geht es nur per
-Einladungslink.
+**6. Sofort selbst registrieren:** _Visit_ → `/register` – das erste Konto ist frei und wird Admin, danach
+geht es nur per Einladungs- oder Registrierungslink.
 
 **7. Inhaltspakete hochladen:** Die direkte Adresse der Datenbank steht in _Settings → Environment Variables_ unter
 `DATABASE_URL_UNPOOLED` (Auge-Symbol zum Anzeigen) oder im Neon-Dashboard unter _Connect_ (ohne „-pooler“ im
@@ -83,7 +84,7 @@ DATABASE_URL='postgresql://…' pnpm content:push ~/Projects/dnd-inhalte
 Nach spätestens 30 Sekunden erscheinen die Pakete in der App. Für Änderungen am Paket denselben Befehl erneut ausführen.
 
 **8. Freunde einladen:** Abenteuer anlegen → _Mitglieder_ → _Link erstellen_ → Link teilen. Wer ihn öffnet, kann sich
-darüber registrieren.
+darüber registrieren. Ohne Abenteuer: Benutzermenü → _Verwaltung_ → _Link erstellen_.
 
 Ohne GitHub geht es auch mit `vercel deploy --prod` vom Rechner; `.vercelignore` hält Arbeitsmaterial und
 `.env`-Dateien zurück.

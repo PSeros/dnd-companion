@@ -8,6 +8,7 @@ import type { InviteRepository } from './inviteRepository';
 import type { NoteRepository } from './noteRepository';
 import type { PlaySessionRepository } from './playSessionRepository';
 import type { PortraitRepository } from './portraitRepository';
+import type { RegistrationInviteRepository } from './registrationInviteRepository';
 import type { SessionContributionRepository } from './sessionContributionRepository';
 import type { WikiImageRepository } from './wikiImageRepository';
 import type { WikiPageRepository } from './wikiPageRepository';
@@ -17,6 +18,7 @@ export interface Repositories {
   readonly campaigns: CampaignRepository;
   readonly campaignItems: CampaignItemRepository;
   readonly invites: InviteRepository;
+  readonly registrationInvites: RegistrationInviteRepository;
   readonly homebrew: HomebrewRepository;
   readonly characters: CharacterRepository;
   readonly portraits: PortraitRepository;

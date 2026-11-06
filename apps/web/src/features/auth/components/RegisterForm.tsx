@@ -10,13 +10,14 @@ import { FormError } from '../../shared/FormError';
 import { IDLE_FORM_STATE } from '../../shared/formState';
 import { registerAction } from '../actions';
 
-export function RegisterForm({ next }: { readonly next: string | undefined }) {
+export function RegisterForm(props: { readonly next: string | undefined; readonly invite: string | undefined }) {
   const t = useTranslations('auth');
   const [state, formAction, pending] = useActionState(registerAction, IDLE_FORM_STATE);
   const values = state.status === 'error' ? state.values : undefined;
   return (
     <form action={formAction} className="space-y-4">
-      {next !== undefined && <input type="hidden" name="next" value={next} />}
+      {props.next !== undefined && <input type="hidden" name="next" value={props.next} />}
+      {props.invite !== undefined && <input type="hidden" name="invite" value={props.invite} />}
       <div className="space-y-2">
         <Label htmlFor="name">{t('name')}</Label>
         <Input

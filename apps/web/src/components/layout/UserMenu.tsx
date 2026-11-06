@@ -1,6 +1,6 @@
 'use client';
 
-import { FlaskConical, Library, LogOut, Map } from 'lucide-react';
+import { FlaskConical, Library, LogOut, Map, ShieldCheck } from 'lucide-react';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
@@ -14,7 +14,15 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { signOutAction } from '@/features/auth/actions';
 
-export function UserMenu({ name, email }: { readonly name: string; readonly email: string }) {
+export function UserMenu({
+  name,
+  email,
+  admin,
+}: {
+  readonly name: string;
+  readonly email: string;
+  readonly admin: boolean;
+}) {
   const t = useTranslations('nav');
   return (
     <DropdownMenu>
@@ -53,6 +61,14 @@ export function UserMenu({ name, email }: { readonly name: string; readonly emai
             {t('homebrew')}
           </Link>
         </DropdownMenuItem>
+        {admin && (
+          <DropdownMenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck aria-hidden />
+              {t('admin')}
+            </Link>
+          </DropdownMenuItem>
+        )}
         <form action={signOutAction}>
           <DropdownMenuItem asChild>
             <button type="submit" className="w-full">

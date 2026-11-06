@@ -17,6 +17,7 @@ import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/attemptAction';
 import { type FormState, IDLE_FORM_STATE } from '../shared/formState';
+import { parseInviteLimits } from '../shared/invites/inviteLimits';
 
 const createCampaignSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -26,11 +27,6 @@ const createCampaignSchema = z.object({
 
 const memberTargetSchema = z.object({ campaignId: z.uuid(), memberId: z.string().min(1) });
 const inviteTargetSchema = z.object({ campaignId: z.uuid(), token: z.string().min(1) });
-
-const createInviteSchema = z.object({
-  validity: z.enum(['1', '7', '30', 'never']),
-  maxUses: z.enum(['1', '5', 'unlimited']),
-});
 
 export async function createCampaignAction(_previous: FormState, formData: FormData): Promise<FormState> {
   const user = await requireUser();
@@ -77,16 +73,15 @@ export async function createInviteAction(
 ): Promise<FormState> {
   const user = await requireUser();
   const parsedCampaignId = z.uuid().safeParse(campaignId);
-  const parsed = createInviteSchema.safeParse(Object.fromEntries(formData));
-  if (!parsedCampaignId.success || !parsed.success) {
+  const limits = parseInviteLimits(formData);
+  if (!parsedCampaignId.success || limits === null) {
     return invalidInputState();
   }
   const outcome = await attemptAction(() =>
     serverContainer().useCases.createInvite.execute({
       actorId: user.id,
       campaignId: asCampaignId(parsedCampaignId.data),
-      validForDays: parsed.data.validity === 'never' ? null : Number(parsed.data.validity),
-      maxUses: parsed.data.maxUses === 'unlimited' ? null : Number(parsed.data.maxUses),
+      ...limits,
     }),
   );
   return settle(outcome, parsedCampaignId.data);

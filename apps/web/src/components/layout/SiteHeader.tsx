@@ -4,12 +4,12 @@ import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { GLOBAL_NAVIGATION } from '@/features/navigation/navigation';
 import { CommandPalette } from '@/features/search/components/CommandPalette';
-import { currentUser } from '@/server/session';
+import { currentUser, currentUserIsAdmin } from '@/server/session';
 import { LogoMark } from './LogoMark';
 import { UserMenu } from './UserMenu';
 
 export async function SiteHeader() {
-  const [t, user] = await Promise.all([getTranslations(), currentUser()]);
+  const [t, user, admin] = await Promise.all([getTranslations(), currentUser(), currentUserIsAdmin()]);
   return (
     <header className="sticky top-0 z-40 border-b bg-header/90 backdrop-blur">
       <div className="mx-auto flex h-15 max-w-7xl items-center gap-6 px-4 sm:px-6">
@@ -46,7 +46,7 @@ export async function SiteHeader() {
           ) : (
             <>
               <CommandPalette />
-              <UserMenu name={user.name} email={user.email} />
+              <UserMenu name={user.name} email={user.email} admin={admin} />
             </>
           )}
         </div>

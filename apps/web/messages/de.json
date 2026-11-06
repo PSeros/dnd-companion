@@ -41,6 +41,7 @@
     "register": "Registrieren",
     "signOut": "Abmelden",
     "userMenu": "Benutzermenü",
+    "admin": "Verwaltung",
     "main": "Hauptnavigation",
     "characters": "Charaktere",
     "compendium": "Kompendium",
@@ -89,6 +90,20 @@
   "roles": {
     "gm": "Spielleitung",
     "player": "Spieler:in"
+  },
+  "admin": {
+    "title": "Verwaltung",
+    "sections": {
+      "links": "Registrierungslinks",
+      "accounts": "Konten"
+    },
+    "accounts": {
+      "name": "Name",
+      "email": "E-Mail",
+      "campaigns": "Abenteuer",
+      "since": "Seit",
+      "adminBadge": "Admin"
+    }
   },
   "campaigns": {
     "title": "Meine Abenteuer",

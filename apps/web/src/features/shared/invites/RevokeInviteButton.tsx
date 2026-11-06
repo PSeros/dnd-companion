@@ -4,16 +4,12 @@ import { Ban } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
-import { FormError } from '../../shared/FormError';
-import { IDLE_FORM_STATE } from '../../shared/formState';
-import { revokeInviteAction } from '../actions';
+import { FormError } from '../FormError';
+import { type FormState, IDLE_FORM_STATE } from '../formState';
 
-export function RevokeInviteButton(props: { readonly campaignId: string; readonly token: string }) {
+export function RevokeInviteButton(props: { readonly action: (previous: FormState) => Promise<FormState> }) {
   const t = useTranslations('campaigns.invites');
-  const [state, formAction, pending] = useActionState(
-    revokeInviteAction.bind(null, { campaignId: props.campaignId, token: props.token }),
-    IDLE_FORM_STATE,
-  );
+  const [state, formAction, pending] = useActionState(props.action, IDLE_FORM_STATE);
   return (
     <form action={formAction}>
       <Button type="submit" variant="ghost" size="sm" className="text-muted-foreground" disabled={pending}>

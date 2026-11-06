@@ -12,6 +12,10 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Spieler:in                       | Rolle `player`           |                                                                                |
 | Mitglied                         | `CampaignMember`         |                                                                                |
 | Einladung                        | `CampaignInvite`         | Link für Mitspieler:innen mit Ablauf und max. Nutzungen                        |
+| Registrierungslink               | `RegistrationInvite`     | Erlaubt ein Konto ohne Abenteuer, mit Ablauf und max. Nutzungen                |
+| Konto                            | `Account`                | Anmeldung mit E-Mail und Passwort                                              |
+| Admin                            | `InstanceAdmin`          | Das älteste Konto der Instanz                                                  |
+| Verwaltung                       | `admin` (Route `/admin`) | Registrierungslinks und Konten, nur für den Admin                              |
 | Session                          | `PlaySession`            | „Session“ allein ist im Code für Login-Sitzungen reserviert                    |
 | Session-Beitrag                  | `SessionContribution`    | Mit eigener Sichtbarkeit; ändert nur, wer ihn geschrieben hat                  |
 | Rückblick („Was bisher geschah“) | `recap`                  | Teil der `PlaySession`, schreibt nur die SL                                    |

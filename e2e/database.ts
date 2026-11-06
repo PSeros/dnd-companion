@@ -56,3 +56,17 @@ export async function setFirstClassSubclass(user: TestUser, subclass: string): P
     values: [subclass],
   });
 }
+
+/** Das älteste Konto ist Admin der Instanz; die Tests legen ihre Konten sonst in beliebiger Reihenfolge an. */
+export async function makeOldestAccount(user: TestUser): Promise<void> {
+  const client = new Client({ connectionString: e2eDatabaseUrl() });
+  await client.connect();
+  try {
+    await client.query(
+      `UPDATE "user" SET created_at = (SELECT min(created_at) FROM "user") - interval '1 day' WHERE email = $1`,
+      [user.email],
+    );
+  } finally {
+    await client.end();
+  }
+}

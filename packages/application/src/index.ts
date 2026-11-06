@@ -71,6 +71,7 @@ export {
   InvalidCharacterBuildError,
   InvalidLevelUpError,
   InviteNotFoundError,
+  NotInstanceAdminError,
   UnreadableImageError,
   EncounterNotFoundError,
 } from './errors';
@@ -80,6 +81,16 @@ export { GetHomebrewEntry } from './homebrew/getHomebrewEntry';
 export { ListMyHomebrew } from './homebrew/listMyHomebrew';
 export { ShareHomebrewEntry, UnshareHomebrewEntry, type HomebrewSharing } from './homebrew/shareHomebrewEntry';
 export { UpdateHomebrewEntry } from './homebrew/updateHomebrewEntry';
+export { CheckInstanceAdmin } from './admin/instanceAdmin';
+export { ListAccounts, type AccountView } from './admin/listAccounts';
+export {
+  ClaimRegistrationInvite,
+  CreateRegistrationInvite,
+  type CreateRegistrationInviteInput,
+  ListRegistrationInvites,
+  ReleaseRegistrationInvite,
+  RevokeRegistrationInvite,
+} from './admin/registrationInvites';
 export { AcceptInvite, type AcceptInviteResult } from './invites/acceptInvite';
 export { CreateInvite, type CreateInviteInput } from './invites/createInvite';
 export { ListInvites, type InviteView } from './invites/listInvites';
@@ -106,10 +117,11 @@ export type { HomebrewRepository } from './ports/homebrewRepository';
 export type { IdGenerator } from './ports/idGenerator';
 export type { ImageProcessor } from './ports/imageProcessor';
 export type { InviteRepository } from './ports/inviteRepository';
+export type { RegistrationInviteRepository } from './ports/registrationInviteRepository';
 export type { PortraitRepository } from './ports/portraitRepository';
 export type { RandomSource } from './ports/randomSource';
 export type { Repositories, UnitOfWork } from './ports/unitOfWork';
-export type { UserDirectory, UserSummary } from './ports/userDirectory';
+export type { AccountSummary, UserDirectory, UserSummary } from './ports/userDirectory';
 export type { EncounterLogEntry } from './encounters/encounterLog';
 export type { EncounterChange } from './encounters/encounterChange';
 export { ChangeEncounter } from './encounters/changeEncounter';

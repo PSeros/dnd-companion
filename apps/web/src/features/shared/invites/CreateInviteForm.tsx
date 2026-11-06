@@ -6,16 +6,16 @@ import { useActionState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { OptionSelect } from '@/components/ui/option-select';
-import { FormError } from '../../shared/FormError';
-import { IDLE_FORM_STATE } from '../../shared/formState';
-import { createInviteAction } from '../actions';
+import { FormError } from '../FormError';
+import { type FormState, IDLE_FORM_STATE } from '../formState';
 
 const VALIDITY_DAYS = [1, 7, 30] as const;
 
-/** Wer über den Link kommt, spielt mit. */
-export function CreateInviteForm(props: { readonly campaignId: string }) {
+export function CreateInviteForm(props: {
+  readonly action: (previous: FormState, formData: FormData) => Promise<FormState>;
+}) {
   const t = useTranslations();
-  const [state, formAction, pending] = useActionState(createInviteAction.bind(null, props.campaignId), IDLE_FORM_STATE);
+  const [state, formAction, pending] = useActionState(props.action, IDLE_FORM_STATE);
   return (
     <form action={formAction} className="space-y-4">
       <div className="grid gap-4 sm:grid-cols-2">

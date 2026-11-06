@@ -4,6 +4,7 @@ import { Ban, CheckCircle2, CircleSlash, Clock, Hourglass, Users, type LucideIco
 import { useFormatter, useTranslations } from 'next-intl';
 import { Badge } from '@/components/ui/badge';
 import { Input } from '@/components/ui/input';
+import type { FormState } from '../formState';
 import { CopyLinkButton } from './CopyLinkButton';
 import { RevokeInviteButton } from './RevokeInviteButton';
 
@@ -14,10 +15,12 @@ const STATUS_ICONS: Readonly<Record<InviteStatus, LucideIcon>> = {
   revoked: Ban,
 };
 
+type RevokeAction = (previous: FormState) => Promise<FormState>;
+
 export function InviteList(props: {
-  readonly campaignId: string;
   readonly invites: readonly InviteView[];
-  readonly baseUrl: string;
+  readonly urlFor: (invite: InviteView) => string;
+  readonly revokeActionFor: (invite: InviteView) => RevokeAction;
 }) {
   const t = useTranslations('campaigns.invites');
   if (props.invites.length === 0) {
@@ -28,16 +31,16 @@ export function InviteList(props: {
       {props.invites.map((invite) => (
         <InviteRow
           key={invite.token}
-          campaignId={props.campaignId}
           invite={invite}
-          url={`${props.baseUrl}/invite/${invite.token}`}
+          url={props.urlFor(invite)}
+          revokeAction={props.revokeActionFor(invite)}
         />
       ))}
     </ul>
   );
 }
 
-function InviteRow(props: { readonly campaignId: string; readonly invite: InviteView; readonly url: string }) {
+function InviteRow(props: { readonly invite: InviteView; readonly url: string; readonly revokeAction: RevokeAction }) {
   const t = useTranslations('campaigns.invites');
   const format = useFormatter();
   const { invite } = props;
@@ -70,7 +73,7 @@ function InviteRow(props: { readonly campaignId: string; readonly invite: Invite
           className="min-w-0 flex-1 basis-full font-mono text-xs sm:basis-auto"
         />
         <CopyLinkButton url={props.url} />
-        <RevokeInviteButton campaignId={props.campaignId} token={invite.token} />
+        <RevokeInviteButton action={props.revokeAction} />
       </div>
     </li>
   );

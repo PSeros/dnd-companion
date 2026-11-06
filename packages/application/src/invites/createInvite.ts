@@ -10,8 +10,7 @@ import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { UnitOfWork } from '../ports/unitOfWork';
-
-const MILLISECONDS_PER_DAY = 24 * 60 * 60 * 1000;
+import { inviteExpiry } from './inviteExpiry';
 
 export interface CreateInviteInput {
   readonly actorId: UserId;
@@ -29,23 +28,17 @@ export class CreateInvite {
     return this.deps.unitOfWork.run(async ({ campaigns, invites }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       assertCampaignPermission(campaign, input.actorId, 'manageInvites');
+      const now = this.deps.clock.now();
       const invite = createInvite({
         token: asInviteToken(this.deps.ids.next()),
         campaignId: campaign.id,
         createdBy: input.actorId,
-        createdAt: this.deps.clock.now(),
-        expiresAt: this.expiryFor(input.validForDays),
+        createdAt: now,
+        expiresAt: inviteExpiry(now, input.validForDays),
         maxUses: input.maxUses,
       });
       await invites.save(invite);
       return { token: invite.token };
     });
-  }
-
-  private expiryFor(validForDays: number | null): Date | null {
-    if (validForDays === null) {
-      return null;
-    }
-    return new Date(this.deps.clock.now().getTime() + validForDays * MILLISECONDS_PER_DAY);
   }
 }

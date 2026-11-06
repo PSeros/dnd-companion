@@ -1,6 +1,13 @@
 import 'server-only';
 import {
   AcceptInvite,
+  CheckInstanceAdmin,
+  ClaimRegistrationInvite,
+  CreateRegistrationInvite,
+  ListAccounts,
+  ListRegistrationInvites,
+  ReleaseRegistrationInvite,
+  RevokeRegistrationInvite,
   AssignCharacterToCampaign,
   ChangeAdjustments,
   ChangeCharacterState,
@@ -165,6 +172,7 @@ function createUseCases(database: Database, env: ServerEnv) {
   const deps = createDeps(database);
   return {
     registration: env.REGISTRATION === 'open' ? new OpenRegistration() : new InviteOnlyRegistration(deps),
+    ...adminUseCases(deps),
     ...campaignUseCases(deps),
     ...compendiumUseCases(deps),
     ...homebrewUseCases(deps),
@@ -191,6 +199,18 @@ function createDeps(database: Database) {
 }
 
 type Deps = ReturnType<typeof createDeps>;
+
+function adminUseCases(deps: Deps) {
+  return {
+    checkInstanceAdmin: new CheckInstanceAdmin(deps),
+    listAccounts: new ListAccounts(deps),
+    createRegistrationInvite: new CreateRegistrationInvite(deps),
+    listRegistrationInvites: new ListRegistrationInvites(deps),
+    revokeRegistrationInvite: new RevokeRegistrationInvite(deps),
+    claimRegistrationInvite: new ClaimRegistrationInvite(deps),
+    releaseRegistrationInvite: new ReleaseRegistrationInvite(deps),
+  };
+}
 
 function campaignUseCases(deps: Deps) {
   return {

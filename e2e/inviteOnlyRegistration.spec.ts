@@ -1,4 +1,5 @@
-import { expect, type Page, test } from '@playwright/test';
+import { type Browser, expect, type Page, test } from '@playwright/test';
+import { makeOldestAccount } from './database';
 import { OPEN_SERVER } from './servers';
 import { aUser, createCampaign, register, signInViaPage, type TestUser } from './support';
 
@@ -57,5 +58,106 @@ test.describe('Registrierung nur per Einladung', () => {
     });
 
     expect(response.status()).toBe(404);
+  });
+});
+
+test.describe('Verwaltung', () => {
+  // Es gibt nur einen Admin: Parallel liefen die Tests einander das älteste Konto ab.
+  test.describe.configure({ mode: 'serial' });
+
+  async function signedInAdmin(browser: Browser, user: TestUser): Promise<Page> {
+    const page = await (await browser.newContext()).newPage();
+    await existingAccount(page, user);
+    await makeOldestAccount(user);
+    await signInViaPage(page, user);
+    return page;
+  }
+
+  /** Die Standardwerte des Formulars: sieben Tage, eine Person. Neue Links stehen oben. */
+  async function createRegistrationLink(admin: Page): Promise<string> {
+    await admin.goto('/admin');
+    const rows = admin.getByTestId('invite-row');
+    const before = await rows.count();
+    await admin.getByRole('button', { name: 'Link erstellen' }).click();
+    await expect(rows).toHaveCount(before + 1);
+    return rows.first().getByRole('textbox', { name: 'Einladungslink' }).inputValue();
+  }
+
+  test('Given der Admin, When er sein Menü öffnet, Then führt es zur Verwaltung mit den Konten', async ({
+    browser,
+  }, testInfo) => {
+    const user = aUser(testInfo, 'Sina');
+    const admin = await signedInAdmin(browser, user);
+
+    await admin.getByRole('button', { name: 'Benutzermenü' }).click();
+    await admin.getByRole('menuitem', { name: 'Verwaltung' }).click();
+    await admin.getByRole('link', { name: 'Konten' }).click();
+
+    const row = admin.getByTestId('account-row').first();
+    await expect(row).toContainText(user.email);
+    await expect(row).toContainText('Admin');
+  });
+
+  test('Given ein Mitspieler, When er die Verwaltung aufruft, Then gibt es sie für ihn nicht', async ({
+    browser,
+  }, testInfo) => {
+    await signedInAdmin(browser, aUser(testInfo, 'Sina'));
+    const player = await (await browser.newContext()).newPage();
+    const user = aUser(testInfo, 'Paul');
+    await existingAccount(player, user);
+    await signInViaPage(player, user);
+
+    const response = await player.goto('/admin');
+
+    expect(response?.status()).toBe(404);
+    await player.getByRole('button', { name: 'Benutzermenü' }).click();
+    await expect(player.getByRole('menuitem', { name: 'Verwaltung' })).toHaveCount(0);
+  });
+
+  test('Given ein Link für eine Person, When sich jemand darüber registriert, Then ist er danach aufgebraucht', async ({
+    browser,
+  }, testInfo) => {
+    const admin = await signedInAdmin(browser, aUser(testInfo, 'Sina'));
+    const link = await createRegistrationLink(admin);
+    const newcomer = await (await browser.newContext()).newPage();
+
+    await newcomer.goto(link);
+    await register(newcomer, aUser(testInfo, 'Paul'));
+
+    await expect(newcomer).toHaveURL(/\/campaigns$/);
+    const stranger = await (await browser.newContext()).newPage();
+    await stranger.goto(link);
+    await expect(stranger.getByText('Dieser Einladungslink ist abgelaufen')).toBeVisible();
+    await expect(stranger.getByRole('button', { name: 'Konto erstellen' })).toHaveCount(0);
+  });
+
+  test('Given eine vergebene E-Mail, When sich jemand über den Link registriert, Then bleibt die Nutzung erhalten', async ({
+    browser,
+  }, testInfo) => {
+    const user = aUser(testInfo, 'Sina');
+    const admin = await signedInAdmin(browser, user);
+    const link = await createRegistrationLink(admin);
+    const newcomer = await (await browser.newContext()).newPage();
+
+    await newcomer.goto(link);
+    await register(newcomer, { ...aUser(testInfo, 'Paul'), email: user.email });
+
+    await expect(newcomer.getByText('Diese E-Mail-Adresse ist bereits registriert.')).toBeVisible();
+    await newcomer.reload();
+    await expect(newcomer.getByRole('button', { name: 'Konto erstellen' })).toBeVisible();
+  });
+
+  test('Given ein widerrufener Link, When sich jemand darüber registrieren will, Then geht das nicht', async ({
+    browser,
+  }, testInfo) => {
+    const admin = await signedInAdmin(browser, aUser(testInfo, 'Sina'));
+    const link = await createRegistrationLink(admin);
+
+    await admin.getByTestId('invite-row').first().getByRole('button', { name: 'Widerrufen' }).click();
+    await expect(admin.locator(`input[value="${link}"]`)).toHaveCount(0);
+    const stranger = await (await browser.newContext()).newPage();
+    await stranger.goto(link);
+
+    await expect(stranger.getByText('Dieser Einladungslink ist abgelaufen')).toBeVisible();
   });
 });

@@ -1,15 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { asCampaignId, asInviteToken, asUserId } from '../shared/ids';
 import {
-  createInvite,
   InvalidInviteError,
   inviteStatus,
   InviteNotUsableError,
   redeemInvite,
   revokeInvite,
-  type CampaignInvite,
-  type NewInvite,
-} from './campaignInvite';
+} from '../shared/inviteLifecycle';
+import { createInvite, type CampaignInvite, type NewInvite } from './campaignInvite';
 
 const CREATED_AT = new Date('2026-10-27T18:00:00Z');
 const ONE_DAY_LATER = new Date('2026-10-28T18:00:00Z');

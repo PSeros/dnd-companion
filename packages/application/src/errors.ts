@@ -24,6 +24,13 @@ export class EncounterNotFoundError extends Error {
   }
 }
 
+export class NotInstanceAdminError extends Error {
+  constructor() {
+    super('Nur der Admin der Instanz darf das');
+    this.name = 'NotInstanceAdminError';
+  }
+}
+
 export class InviteNotFoundError extends Error {
   constructor() {
     super('Einladung nicht gefunden');
