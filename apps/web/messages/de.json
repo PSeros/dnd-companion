@@ -309,7 +309,8 @@
     "wikiPageNotFound": "Diese Seite gibt es nicht (mehr).",
     "wikiTemplateNotFound": "Diese Vorlage gibt es nicht (mehr).",
     "secretBlockNotAllowed": "Geheimblöcke schreibt nur die Spielleitung. Für Privates gibt es private Einträge.",
-    "playSessionNotFound": "Diese Session gibt es nicht (mehr)."
+    "playSessionNotFound": "Diese Session gibt es nicht (mehr).",
+    "noteNotFound": "Diese Notiz gibt es nicht (mehr)."
   },
   "footer": {
     "attribution": "Lizenzhinweise",
@@ -1810,6 +1811,7 @@
       "bold": "Fett",
       "italic": "Kursiv",
       "list": "Liste",
+      "task": "Aufgabe",
       "wikilink": "Wikilink",
       "secretBlock": "Geheimblock",
       "secretLabel": "Nur SL",
@@ -1889,5 +1891,38 @@
       "unknownAuthor": "Unbekannt"
     },
     "delete": "Session löschen"
+  },
+  "notes": {
+    "title": "Notizen",
+    "new": "Neue Notiz",
+    "edit": "Notiz bearbeiten",
+    "editAction": "Bearbeiten",
+    "delete": "Notiz löschen",
+    "save": "Speichern",
+    "cancel": "Abbrechen",
+    "empty": "Noch keine Notizen.",
+    "noMatches": "Keine passenden Notizen.",
+    "search": "Notizen durchsuchen",
+    "pin": "Anpinnen",
+    "pinned": "Angepinnt",
+    "you": "du",
+    "unknownAuthor": "Unbekannt",
+    "fields": {
+      "title": "Titel",
+      "text": "Text"
+    },
+    "filter": {
+      "author": "Von",
+      "authorAll": "Von: alle",
+      "authorMe": "Von: mir",
+      "authorName": "Von: {name}",
+      "audience": "Sichtbar",
+      "audienceAll": "Sichtbar: alle",
+      "audienceOption": "Sichtbar: {option}",
+      "sort": "Sortierung",
+      "newest": "Neueste zuerst",
+      "oldest": "Älteste zuerst",
+      "title": "Nach Titel"
+    }
   }
 }

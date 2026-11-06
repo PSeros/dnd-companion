@@ -8,6 +8,7 @@ import type {
   EventFeed,
   HomebrewRepository,
   InviteRepository,
+  NoteRepository,
   PlaySessionRepository,
   PortraitRepository,
   Repositories,
@@ -30,6 +31,8 @@ import type {
   HomebrewEntry,
   HomebrewId,
   InviteToken,
+  Note,
+  NoteId,
   PlaySession,
   PlaySessionId,
   PortraitImage,
@@ -52,6 +55,7 @@ interface Tables {
   readonly portraits: Map<string, PortraitImage>;
   readonly encounters: VersionedTable<Encounter>;
   readonly events: StoredEvent[];
+  readonly notes: VersionedTable<Note>;
   readonly playSessions: VersionedTable<PlaySession>;
   readonly sessionContributions: VersionedTable<SessionContribution>;
   readonly wikiPages: VersionedTable<WikiPage>;
@@ -81,6 +85,7 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
     portraits: new Map(),
     encounters: new VersionedTable<Encounter>('Encounter'),
     events: [],
+    notes: new VersionedTable<Note>('Note'),
     playSessions: new VersionedTable<PlaySession>('PlaySession'),
     sessionContributions: new VersionedTable<SessionContribution>('SessionContribution'),
     wikiPages: new VersionedTable<WikiPage>('WikiPage'),
@@ -114,6 +119,7 @@ function copyOf(tables: Tables): Tables {
     portraits: new Map(tables.portraits),
     encounters: tables.encounters.copy(),
     events: [...tables.events],
+    notes: tables.notes.copy(),
     playSessions: tables.playSessions.copy(),
     sessionContributions: tables.sessionContributions.copy(),
     wikiPages: tables.wikiPages.copy(),
@@ -132,6 +138,7 @@ function repositoriesOver(draft: Tables, nextEventId: { value: number }): Reposi
     portraits: new InMemoryPortraitRepository(draft.portraits),
     encounters: new InMemoryEncounterRepository(draft.encounters),
     events: new InMemoryEventRepository(draft.events, nextEventId),
+    notes: new InMemoryNoteRepository(draft.notes),
     playSessions: new InMemoryPlaySessionRepository(draft.playSessions, draft.sessionContributions),
     sessionContributions: new InMemorySessionContributionRepository(draft.sessionContributions),
     wikiPages: new InMemoryWikiPageRepository(draft.wikiPages),
@@ -384,6 +391,26 @@ class InMemoryWikiImageRepository implements WikiImageRepository {
 
   async delete(pageId: WikiPageId): Promise<void> {
     this.images.delete(pageId);
+  }
+}
+
+class InMemoryNoteRepository implements NoteRepository {
+  constructor(private readonly table: VersionedTable<Note>) {}
+
+  async findById(id: NoteId): Promise<Note | null> {
+    return this.table.get(id);
+  }
+
+  async findByCampaign(campaignId: CampaignId): Promise<readonly Note[]> {
+    return this.table.values().filter((note) => note.campaignId === campaignId);
+  }
+
+  async save(note: Note): Promise<void> {
+    this.table.save(note.id, note);
+  }
+
+  async delete(id: NoteId): Promise<void> {
+    this.table.delete(id);
   }
 }
 

@@ -11,6 +11,7 @@ export type CharacterId = Branded<string, 'CharacterId'>;
 export type InventoryEntryId = Branded<string, 'InventoryEntryId'>;
 export type CampaignItemId = Branded<string, 'CampaignItemId'>;
 export type EncounterId = Branded<string, 'EncounterId'>;
+export type NoteId = Branded<string, 'NoteId'>;
 export type PlaySessionId = Branded<string, 'PlaySessionId'>;
 export type SessionContributionId = Branded<string, 'SessionContributionId'>;
 export type WikiPageId = Branded<string, 'WikiPageId'>;
@@ -24,6 +25,7 @@ export const asCharacterId = (value: string): CharacterId => value as CharacterI
 export const asInventoryEntryId = (value: string): InventoryEntryId => value as InventoryEntryId;
 export const asCampaignItemId = (value: string): CampaignItemId => value as CampaignItemId;
 export const asEncounterId = (value: string): EncounterId => value as EncounterId;
+export const asNoteId = (value: string): NoteId => value as NoteId;
 export const asPlaySessionId = (value: string): PlaySessionId => value as PlaySessionId;
 export const asSessionContributionId = (value: string): SessionContributionId => value as SessionContributionId;
 export const asWikiPageId = (value: string): WikiPageId => value as WikiPageId;

@@ -61,6 +61,14 @@ export class PlaySessionNotFoundError extends Error {
   }
 }
 
+/** Gilt auch für verborgene Notizen – ihre Existenz wird nicht verraten. */
+export class NoteNotFoundError extends Error {
+  constructor(id: string) {
+    super(`Notiz ${id} nicht gefunden`);
+    this.name = 'NoteNotFoundError';
+  }
+}
+
 /** Gilt auch für verborgene Beiträge – ihre Existenz wird nicht verraten. */
 export class SessionContributionNotFoundError extends Error {
   constructor(id: string) {

@@ -11,3 +11,4 @@ export { aBackground, aClass, aCondition, aFeature, aMonster, anItem, aSpecies, 
 export { InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';
 export { WikiTestbed } from './wikiTestbed';
 export { SessionsTestbed } from './sessionsTestbed';
+export { NotesTestbed } from './notesTestbed';

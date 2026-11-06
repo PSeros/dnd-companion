@@ -1,7 +1,7 @@
 'use client';
 
 import type { WikiTemplate } from '@dnd/domain';
-import { Bold, EyeOff, Heading, Italic, Link2, List } from 'lucide-react';
+import { Bold, EyeOff, Heading, Italic, Link2, List, ListChecks } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { RefObject } from 'react';
 import { Button } from '@/components/ui/button';
@@ -20,6 +20,8 @@ export function EditorToolbar(props: {
   readonly mode: EditorMode;
   readonly onModeChange: (mode: EditorMode) => void;
   readonly canWriteSecrets: boolean;
+  /** Nur wo Aufgaben sich auch abhaken lassen */
+  readonly withTasks?: boolean;
   readonly templates?: readonly WikiTemplate[];
   readonly currentTemplateId?: string | null;
   readonly onInsertTemplate?: (template: WikiTemplate) => void;
@@ -37,6 +39,9 @@ export function EditorToolbar(props: {
     { label: t('bold'), icon: Bold, run: withView((view) => wrapSelection(view, { before: '**', after: '**' })) },
     { label: t('italic'), icon: Italic, run: withView((view) => wrapSelection(view, { before: '*', after: '*' })) },
     { label: t('list'), icon: List, run: withView((view) => prefixLines(view, '- ')) },
+    ...(props.withTasks === true
+      ? [{ label: t('task'), icon: ListChecks, run: withView((view) => prefixLines(view, '- [ ] ')) }]
+      : []),
     { label: t('wikilink'), icon: Link2, run: withView((view) => wrapSelection(view, { before: '[[', after: ']]' })) },
   ];
   return (

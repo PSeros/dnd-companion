@@ -2,7 +2,7 @@
 
 import { EyeOff } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
 import type { Components } from 'react-markdown';
 import { Markdown } from '@/components/markdown/Markdown';
 import { remarkWiki, WIKI_LINK_ELEMENT, WIKI_SECRET_ELEMENT } from '../remarkWiki';
@@ -19,6 +19,9 @@ export function WikiMarkdown(props: {
   readonly campaignId: string;
   readonly targets: WikiLinkTargets;
   readonly children: string;
+  /** Eigene Syntax einzelner Bereiche, etwa abhakbare Aufgaben in Notizen */
+  readonly plugins?: NonNullable<ComponentProps<typeof Markdown>['plugins']>;
+  readonly components?: Components;
 }) {
   const t = useTranslations('wiki.editor');
   const components = {
@@ -38,7 +41,11 @@ export function WikiMarkdown(props: {
     ),
   } as unknown as Components;
   return (
-    <Markdown plugins={PLUGINS} components={components} className={READING_SIZES}>
+    <Markdown
+      plugins={[...PLUGINS, ...(props.plugins ?? [])]}
+      components={{ ...components, ...props.components }}
+      className={READING_SIZES}
+    >
       {props.children}
     </Markdown>
   );

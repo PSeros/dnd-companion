@@ -16,6 +16,13 @@ import {
   DeletePlaySession,
   DeleteSessionContribution,
   GetPlaySession,
+  CreateNote,
+  DeleteNote,
+  ListNotes,
+  OverwriteNote,
+  SetNotePinned,
+  SetNoteTask,
+  UpdateNote,
   ListPlaySessions,
   UpdatePlaySession,
   UpdateSessionContribution,
@@ -164,6 +171,7 @@ function createUseCases(database: Database, env: ServerEnv) {
     ...encounterUseCases(deps),
     ...wikiUseCases(deps),
     ...sessionUseCases(deps),
+    ...noteUseCases(deps),
   };
 }
 
@@ -222,6 +230,18 @@ function wikiUseCases(deps: Deps) {
     createWikiTemplate: new CreateWikiTemplate(deps),
     updateWikiTemplate: new UpdateWikiTemplate(deps),
     deleteWikiTemplate: new DeleteWikiTemplate(deps),
+  };
+}
+
+function noteUseCases(deps: Deps) {
+  return {
+    listNotes: new ListNotes(deps),
+    createNote: new CreateNote(deps),
+    updateNote: new UpdateNote(deps),
+    overwriteNote: new OverwriteNote(deps),
+    setNotePinned: new SetNotePinned(deps),
+    setNoteTask: new SetNoteTask(deps),
+    deleteNote: new DeleteNote(deps),
   };
 }
 

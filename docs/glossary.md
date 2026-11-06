@@ -5,28 +5,29 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 
 ## Organisation
 
-| UI (Deutsch)                     | Code (Englisch)          | Bemerkung                                                                     |
-| -------------------------------- | ------------------------ | ----------------------------------------------------------------------------- |
-| Abenteuer                        | `Campaign`               | Die Runde mit Mitgliedern, Wiki, Sessions. Regelversion fest pro Abenteuer.   |
-| Spielleitung (SL)                | `GameMaster`, Rolle `gm` | Rollenname „Spielleitung“, Kurzform „SL“                                      |
-| Spieler:in                       | Rolle `player`           |                                                                               |
-| Mitglied                         | `CampaignMember`         |                                                                               |
-| Einladung                        | `CampaignInvite`         | Link für Mitspieler:innen mit Ablauf und max. Nutzungen                       |
-| Session                          | `PlaySession`            | „Session“ allein ist im Code für Login-Sitzungen reserviert                   |
-| Session-Beitrag                  | `SessionContribution`    | Mit eigener Sichtbarkeit; ändert nur, wer ihn geschrieben hat                 |
-| Rückblick („Was bisher geschah“) | `recap`                  | Teil der `PlaySession`, schreibt nur die SL                                   |
-| Bericht                          | `report`                 | Teil der `PlaySession`, schreibt jedes Mitglied                               |
-| Notiz                            | `Note`                   |                                                                               |
-| Wiki-Seite                       | `WikiPage`               | Typ frei wählbar, gruppiert den Baum; Vorlagen schlagen ihn nur vor           |
-| Vorlage                          | `WikiTemplate`           | Liefert Text zum Start und dauerhaft die Felder des Steckbriefs               |
-| Steckbrief                       | `WikiProperty`           | Felder kommen aus der Vorlage, auf der Seite trägt man nur die Werte ein      |
-| Geheimblock                      | `> [!sl]`                | Nur die SL liest und schreibt ihn; der Server filtert ihn für Mitspieler      |
-| Erwähnt in                       | `backlinks`              | Sichtbare Seiten, die auf diese Seite verlinken                               |
-| Fraktion / Gilde                 | `Faction`                |                                                                               |
-| Ort                              | `Place`                  | Hierarchie über `parent`                                                      |
-| Sichtbarkeit                     | `Visibility`             | `party` (Gruppe), `private` (Privat), `selected_users` (Ausgewählte)          |
-| Regelversion                     | `Edition`                | `2014`, `2024`                                                                |
-| Optionale Regeln                 | `CampaignRules`          | Legt die SL fest, etwa die Traglast (`EncumbranceRule`: aus/einfach/Variante) |
+| UI (Deutsch)                     | Code (Englisch)          | Bemerkung                                                                      |
+| -------------------------------- | ------------------------ | ------------------------------------------------------------------------------ |
+| Abenteuer                        | `Campaign`               | Die Runde mit Mitgliedern, Wiki, Sessions. Regelversion fest pro Abenteuer.    |
+| Spielleitung (SL)                | `GameMaster`, Rolle `gm` | Rollenname „Spielleitung“, Kurzform „SL“                                       |
+| Spieler:in                       | Rolle `player`           |                                                                                |
+| Mitglied                         | `CampaignMember`         |                                                                                |
+| Einladung                        | `CampaignInvite`         | Link für Mitspieler:innen mit Ablauf und max. Nutzungen                        |
+| Session                          | `PlaySession`            | „Session“ allein ist im Code für Login-Sitzungen reserviert                    |
+| Session-Beitrag                  | `SessionContribution`    | Mit eigener Sichtbarkeit; ändert nur, wer ihn geschrieben hat                  |
+| Rückblick („Was bisher geschah“) | `recap`                  | Teil der `PlaySession`, schreibt nur die SL                                    |
+| Bericht                          | `report`                 | Teil der `PlaySession`, schreibt jedes Mitglied                                |
+| Notiz                            | `Note`                   | Zettel auf der Pinnwand; abhaken darf, wer ihn sieht, ändern nur der Verfasser |
+| Angepinnt                        | `pinned`                 | Steht auf der Pinnwand vorn; pinnt nur der Verfasser                           |
+| Wiki-Seite                       | `WikiPage`               | Typ frei wählbar, gruppiert den Baum; Vorlagen schlagen ihn nur vor            |
+| Vorlage                          | `WikiTemplate`           | Liefert Text zum Start und dauerhaft die Felder des Steckbriefs                |
+| Steckbrief                       | `WikiProperty`           | Felder kommen aus der Vorlage, auf der Seite trägt man nur die Werte ein       |
+| Geheimblock                      | `> [!sl]`                | Nur die SL liest und schreibt ihn; der Server filtert ihn für Mitspieler       |
+| Erwähnt in                       | `backlinks`              | Sichtbare Seiten, die auf diese Seite verlinken                                |
+| Fraktion / Gilde                 | `Faction`                |                                                                                |
+| Ort                              | `Place`                  | Hierarchie über `parent`                                                       |
+| Sichtbarkeit                     | `Visibility`             | `party` (Gruppe), `private` (Privat), `selected_users` (Ausgewählte)           |
+| Regelversion                     | `Edition`                | `2014`, `2024`                                                                 |
+| Optionale Regeln                 | `CampaignRules`          | Legt die SL fest, etwa die Traglast (`EncumbranceRule`: aus/einfach/Variante)  |
 
 ## Charakter
 

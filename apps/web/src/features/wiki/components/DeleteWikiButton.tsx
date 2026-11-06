@@ -38,7 +38,7 @@ export function DeleteWikiButton(props: {
       setError(state.status === 'error' ? state.message : null);
     });
   return (
-    <span className="inline-flex flex-wrap items-center gap-2">
+    <span data-confirming className="inline-flex flex-wrap items-center gap-2">
       <Button type="button" variant="destructive" size="sm" disabled={pending} onClick={remove}>
         {t('confirm')}
       </Button>

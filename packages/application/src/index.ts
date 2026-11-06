@@ -58,6 +58,7 @@ export { SearchSpells, type SpellSummary } from './compendium/searchSpells';
 export type { CompendiumEntryView, CompendiumScope } from './compendium/visibleCompendium';
 export {
   CampaignItemNotFoundError,
+  NoteNotFoundError,
   PlaySessionNotFoundError,
   SessionContributionNotFoundError,
   WikiPageNotFoundError,
@@ -91,6 +92,7 @@ export {
 } from './invites/registrationPolicy';
 export { RevokeInvite } from './invites/revokeInvite';
 export type { CampaignItemRepository } from './ports/campaignItemRepository';
+export type { NoteRepository } from './ports/noteRepository';
 export type { PlaySessionRepository } from './ports/playSessionRepository';
 export type { SessionContributionRepository } from './ports/sessionContributionRepository';
 export type { WikiImageRepository } from './ports/wikiImageRepository';
@@ -154,6 +156,16 @@ export {
 export { CreateWikiTemplate, DeleteWikiTemplate, ListWikiTemplates, UpdateWikiTemplate } from './wiki/wikiTemplates';
 export { GetWikiPageImage, RemoveWikiPageImage, SetWikiPageImage } from './wiki/wikiPageImages';
 export { ResolveWikiLinks, type WikiLinkResolution, type WikiLinkTarget } from './wiki/resolveWikiLinks';
+export type { NoteView } from './notes/noteView';
+export {
+  CreateNote,
+  DeleteNote,
+  ListNotes,
+  OverwriteNote,
+  SetNotePinned,
+  SetNoteTask,
+  UpdateNote,
+} from './notes/notes';
 export type {
   PlaySessionSummary,
   PlaySessionView,

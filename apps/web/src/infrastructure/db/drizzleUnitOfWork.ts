@@ -7,6 +7,7 @@ import { DrizzlePortraitRepository } from '../characters/drizzlePortraitReposito
 import { DrizzleCampaignEventRepository } from '../encounters/drizzleCampaignEventRepository';
 import { DrizzleEncounterRepository } from '../encounters/drizzleEncounterRepository';
 import { DrizzleHomebrewRepository } from '../homebrew/drizzleHomebrewRepository';
+import { DrizzleNoteRepository } from '../notes/drizzleNoteRepository';
 import { DrizzlePlaySessionRepository } from '../sessions/drizzlePlaySessionRepository';
 import { DrizzleSessionContributionRepository } from '../sessions/drizzleSessionContributionRepository';
 import { DrizzleWikiImageRepository } from '../wiki/drizzleWikiImageRepository';
@@ -28,6 +29,7 @@ export class DrizzleUnitOfWork implements UnitOfWork {
         portraits: new DrizzlePortraitRepository(tx),
         encounters: new DrizzleEncounterRepository(tx),
         events: new DrizzleCampaignEventRepository(tx),
+        notes: new DrizzleNoteRepository(tx),
         playSessions: new DrizzlePlaySessionRepository(tx),
         sessionContributions: new DrizzleSessionContributionRepository(tx),
         wikiPages: new DrizzleWikiPageRepository(tx),

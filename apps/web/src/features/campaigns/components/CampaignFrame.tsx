@@ -4,9 +4,9 @@ import { useSelectedLayoutSegment } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
 
-const WIDE_SEGMENTS: ReadonlySet<string | null> = new Set(['combat', 'wiki', 'sessions']);
+const WIDE_SEGMENTS: ReadonlySet<string | null> = new Set(['combat', 'wiki', 'sessions', 'notes']);
 
-/** Kampf, Wiki und Sessions brauchen mehrere Spalten nebeneinander: mehr Breite, und die große Abenteuer-Kopfzeile entfällt. */
+/** Kampf, Wiki, Sessions und Notizen brauchen mehrere Spalten nebeneinander: mehr Breite, und die große Abenteuer-Kopfzeile entfällt. */
 export function CampaignFrame(props: {
   readonly sidebar: ReactNode;
   readonly header: ReactNode;

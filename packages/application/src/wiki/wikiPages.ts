@@ -9,6 +9,7 @@ import {
   changeWikiPageAudience,
   createWikiPage,
   isVisibleTo,
+  noteWithRenamedLinks,
   reviseWikiPage,
   type UserId,
   type AudienceChoice,
@@ -233,7 +234,7 @@ export class DeleteWikiPage {
  * mehrere Seiten den alten oder neuen Titel, wäre unklar, wohin ein Link gehört: Dann bleiben die Links, wie sie sind.
  */
 async function followRename(
-  repositories: Pick<Repositories, 'wikiPages' | 'playSessions' | 'sessionContributions'>,
+  repositories: Pick<Repositories, 'wikiPages' | 'playSessions' | 'sessionContributions' | 'notes'>,
   change: { readonly stored: WikiPage; readonly title: string; readonly now: Date },
 ): Promise<void> {
   const { stored, title, now } = change;
@@ -255,13 +256,13 @@ async function followRename(
 }
 
 async function renameLinksOutsideWiki(
-  repositories: Pick<Repositories, 'playSessions' | 'sessionContributions'>,
+  repositories: Pick<Repositories, 'playSessions' | 'sessionContributions' | 'notes'>,
   target: {
     readonly campaignId: CampaignId;
     readonly edit: { readonly rename: { readonly from: string; readonly to: string }; readonly now: Date };
   },
 ): Promise<void> {
-  const { playSessions, sessionContributions } = repositories;
+  const { playSessions, sessionContributions, notes } = repositories;
   const { campaignId, edit } = target;
   await saveChanged(
     (await playSessions.findByCampaign(campaignId)).map((session) => playSessionWithRenamedLinks(session, edit)),
@@ -270,6 +271,10 @@ async function renameLinksOutsideWiki(
   await saveChanged(
     (await sessionContributions.findByCampaign(campaignId)).map((item) => contributionWithRenamedLinks(item, edit)),
     (item) => sessionContributions.save(item),
+  );
+  await saveChanged(
+    (await notes.findByCampaign(campaignId)).map((note) => noteWithRenamedLinks(note, edit)),
+    (note) => notes.save(note),
   );
 }
 
