@@ -5,6 +5,7 @@ export * from './campaign/campaign';
 export * from './campaign/campaignInvite';
 export * from './shared/inviteLifecycle';
 export * from './shared/registrationInvite';
+export * from './shared/passwordResetLink';
 export * from './campaign/campaignItem';
 export * from './campaign/campaignRole';
 export * from './campaign/campaignRules';

@@ -2,7 +2,7 @@
 
 import { getTranslations } from 'next-intl/server';
 import { redirect } from 'next/navigation';
-import type { InviteToken } from '@dnd/domain';
+import { asPasswordResetToken, type InviteToken } from '@dnd/domain';
 import { z } from 'zod';
 import { MIN_PASSWORD_LENGTH, type AuthResult } from '@/server/authService';
 import { serverContainer } from '@/server/compositionRoot';
@@ -17,6 +17,8 @@ const registrationSchema = z.object({
   email: z.email('emailInvalid'),
   password: z.string().min(MIN_PASSWORD_LENGTH, 'passwordTooShort'),
 });
+
+const newPasswordSchema = z.string().min(MIN_PASSWORD_LENGTH, 'passwordTooShort');
 
 const credentialsSchema = z.object({
   email: z.email('emailInvalid'),
@@ -68,6 +70,24 @@ export async function signInAction(_previous: FormState, formData: FormData): Pr
   }
   const result = await serverContainer().auth.signIn(parsed.data);
   return finish(result, { values, next: formData.get('next') });
+}
+
+export async function resetPasswordAction(token: string, _previous: FormState, formData: FormData): Promise<FormState> {
+  const parsed = newPasswordSchema.safeParse(formData.get('password'));
+  if (!parsed.success) {
+    return validationFailure(parsed.error, {});
+  }
+  const resetToken = asPasswordResetToken(token);
+  const { useCases, auth } = serverContainer();
+  const claim = await attemptAction(() => useCases.claimPasswordResetLink.execute({ token: resetToken }));
+  if (!claim.ok) {
+    return claim.state;
+  }
+  const result = await auth.resetPassword({ userId: claim.value.userId, password: parsed.data });
+  if (!result.ok) {
+    await useCases.releasePasswordResetLink.execute({ token: resetToken });
+  }
+  return finish(result, { values: {}, next: null });
 }
 
 export async function signOutAction(): Promise<void> {

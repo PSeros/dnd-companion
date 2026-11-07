@@ -1,6 +1,6 @@
 'use server';
 
-import { asInviteToken } from '@dnd/domain';
+import { asInviteToken, asUserId } from '@dnd/domain';
 import { revalidatePath } from 'next/cache';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
@@ -18,7 +18,7 @@ export async function createRegistrationInviteAction(_previous: FormState, formD
   const outcome = await attemptAction(() =>
     serverContainer().useCases.createRegistrationInvite.execute({ actorId: user.id, ...limits }),
   );
-  return settle(outcome);
+  return settle(outcome, '/admin');
 }
 
 export async function revokeRegistrationInviteAction(token: string, _previous: FormState): Promise<FormState> {
@@ -26,13 +26,25 @@ export async function revokeRegistrationInviteAction(token: string, _previous: F
   const outcome = await attemptAction(() =>
     serverContainer().useCases.revokeRegistrationInvite.execute({ actorId: user.id, token: asInviteToken(token) }),
   );
-  return settle(outcome);
+  return settle(outcome, '/admin');
 }
 
-function settle(outcome: ActionOutcome<unknown>): FormState {
+export async function createPasswordResetLinkAction(_previous: FormState, formData: FormData): Promise<FormState> {
+  const user = await requireUser();
+  const userId = formData.get('userId');
+  if (typeof userId !== 'string' || userId === '') {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.createPasswordResetLink.execute({ actorId: user.id, userId: asUserId(userId) }),
+  );
+  return settle(outcome, '/admin/accounts');
+}
+
+function settle(outcome: ActionOutcome<unknown>, path: string): FormState {
   if (!outcome.ok) {
     return outcome.state;
   }
-  revalidatePath('/admin');
+  revalidatePath(path);
   return IDLE_FORM_STATE;
 }

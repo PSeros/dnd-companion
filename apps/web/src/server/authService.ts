@@ -21,12 +21,19 @@ export interface Credentials {
   readonly password: string;
 }
 
+export interface PasswordReset {
+  readonly userId: UserId;
+  readonly password: string;
+}
+
 /** Port für die Anmeldung – die konkrete Bibliothek (Better-Auth) bleibt hinter dem Adapter verborgen. */
 export interface AuthService {
   currentUser(): Promise<AuthenticatedUser | null>;
   register(registration: Registration): Promise<AuthResult>;
   signIn(credentials: Credentials): Promise<AuthResult>;
   signOut(): Promise<void>;
+  /** Meldet das Konto überall ab und hier mit dem neuen Passwort wieder an. */
+  resetPassword(reset: PasswordReset): Promise<AuthResult>;
 }
 
 export const MIN_PASSWORD_LENGTH = 8;

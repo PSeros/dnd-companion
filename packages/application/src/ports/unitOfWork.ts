@@ -6,6 +6,7 @@ import type { EncounterRepository } from './encounterRepository';
 import type { HomebrewRepository } from './homebrewRepository';
 import type { InviteRepository } from './inviteRepository';
 import type { NoteRepository } from './noteRepository';
+import type { PasswordResetLinkRepository } from './passwordResetLinkRepository';
 import type { PlaySessionRepository } from './playSessionRepository';
 import type { PortraitRepository } from './portraitRepository';
 import type { RegistrationInviteRepository } from './registrationInviteRepository';
@@ -19,6 +20,7 @@ export interface Repositories {
   readonly campaignItems: CampaignItemRepository;
   readonly invites: InviteRepository;
   readonly registrationInvites: RegistrationInviteRepository;
+  readonly passwordResetLinks: PasswordResetLinkRepository;
   readonly homebrew: HomebrewRepository;
   readonly characters: CharacterRepository;
   readonly portraits: PortraitRepository;

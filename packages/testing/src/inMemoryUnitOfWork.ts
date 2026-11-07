@@ -8,6 +8,7 @@ import type {
   EventFeed,
   HomebrewRepository,
   InviteRepository,
+  PasswordResetLinkRepository,
   RegistrationInviteRepository,
   NoteRepository,
   PlaySessionRepository,
@@ -32,6 +33,8 @@ import type {
   HomebrewEntry,
   HomebrewId,
   InviteToken,
+  PasswordResetLink,
+  PasswordResetToken,
   RegistrationInvite,
   Note,
   NoteId,
@@ -53,6 +56,7 @@ interface Tables {
   readonly campaignItems: VersionedTable<CampaignItem>;
   readonly invites: VersionedTable<CampaignInvite>;
   readonly registrationInvites: VersionedTable<RegistrationInvite>;
+  readonly passwordResetLinks: VersionedTable<PasswordResetLink>;
   readonly homebrew: VersionedTable<HomebrewEntry>;
   readonly characters: VersionedTable<Character>;
   readonly portraits: Map<string, PortraitImage>;
@@ -84,6 +88,7 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
     campaignItems: new VersionedTable<CampaignItem>('CampaignItem'),
     invites: new VersionedTable<CampaignInvite>('CampaignInvite'),
     registrationInvites: new VersionedTable<RegistrationInvite>('RegistrationInvite'),
+    passwordResetLinks: new VersionedTable<PasswordResetLink>('PasswordResetLink'),
     homebrew: new VersionedTable<HomebrewEntry>('HomebrewEntry'),
     characters: new VersionedTable<Character>('Character'),
     portraits: new Map(),
@@ -119,6 +124,7 @@ function copyOf(tables: Tables): Tables {
     campaignItems: tables.campaignItems.copy(),
     invites: tables.invites.copy(),
     registrationInvites: tables.registrationInvites.copy(),
+    passwordResetLinks: tables.passwordResetLinks.copy(),
     homebrew: tables.homebrew.copy(),
     characters: tables.characters.copy(),
     portraits: new Map(tables.portraits),
@@ -139,6 +145,7 @@ function repositoriesOver(draft: Tables, nextEventId: { value: number }): Reposi
     campaignItems: new InMemoryCampaignItemRepository(draft.campaignItems),
     invites: new InMemoryInviteRepository(draft.invites),
     registrationInvites: new InMemoryRegistrationInviteRepository(draft.registrationInvites),
+    passwordResetLinks: new InMemoryPasswordResetLinkRepository(draft.passwordResetLinks),
     homebrew: new InMemoryHomebrewRepository(draft.homebrew),
     characters: new InMemoryCharacterRepository(draft.characters),
     portraits: new InMemoryPortraitRepository(draft.portraits),
@@ -282,6 +289,22 @@ class InMemoryRegistrationInviteRepository implements RegistrationInviteReposito
 
   async save(invite: RegistrationInvite): Promise<void> {
     this.table.save(invite.token, invite);
+  }
+}
+
+class InMemoryPasswordResetLinkRepository implements PasswordResetLinkRepository {
+  constructor(private readonly table: VersionedTable<PasswordResetLink>) {}
+
+  async findByToken(token: PasswordResetToken): Promise<PasswordResetLink | null> {
+    return this.table.get(token);
+  }
+
+  async findAll(): Promise<readonly PasswordResetLink[]> {
+    return this.table.values();
+  }
+
+  async save(link: PasswordResetLink): Promise<void> {
+    this.table.save(link.token, link);
   }
 }
 

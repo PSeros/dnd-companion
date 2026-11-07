@@ -10,7 +10,7 @@ corepack pnpm install         # pnpm über corepack (packageManager in package.j
 pnpm dev                      # Postgres bei Bedarf starten, dann Next.js-Dev-Server (braucht apps/web/.env.local)
 pnpm check                    # format:check + lint + lint:deps + typecheck + test  → muss vor jedem Commit grün sein
 pnpm test                     # Vitest (alle Projekte), pnpm test:watch für TDD
-pnpm e2e                      # Playwright gegen den Production-Build, Ports 3100/3101, eigene DB companion_e2e
+pnpm e2e                      # Playwright gegen den Production-Build, Ports 3100/3101, eigene DB companion_e2e (jeder Start leert sie)
 pnpm content:extract <pdf> <md> # SRD-PDF → strukturierter Text (braucht poppler pdftohtml)
 pnpm content:generate         # Datenmodule aus packages/content/sources neu erzeugen
 pnpm content:check <ordner>   # Inhaltspakete prüfen (docs/content-packs.md)

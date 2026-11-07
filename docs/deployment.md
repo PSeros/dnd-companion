@@ -86,6 +86,10 @@ Nach spätestens 30 Sekunden erscheinen die Pakete in der App. Für Änderungen 
 **8. Freunde einladen:** Abenteuer anlegen → _Mitglieder_ → _Link erstellen_ → Link teilen. Wer ihn öffnet, kann sich
 darüber registrieren. Ohne Abenteuer: Benutzermenü → _Verwaltung_ → _Link erstellen_.
 
+**Passwort vergessen:** Benutzermenü → _Verwaltung_ → _Konten_ → beim Konto _Passwort-Link_ → _Kopieren_ und
+verschicken. Der Link gilt einmal und 24 Stunden; ein neuer ersetzt den alten. Wer ihn nutzt, wählt ein neues Passwort,
+wird überall abgemeldet und hier gleich wieder angemeldet.
+
 Ohne GitHub geht es auch mit `vercel deploy --prod` vom Rechner; `.vercelignore` hält Arbeitsmaterial und
 `.env`-Dateien zurück.
 

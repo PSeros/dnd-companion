@@ -15,6 +15,7 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Registrierungslink               | `RegistrationInvite`     | Erlaubt ein Konto ohne Abenteuer, mit Ablauf und max. Nutzungen                |
 | Konto                            | `Account`                | Anmeldung mit E-Mail und Passwort                                              |
 | Admin                            | `InstanceAdmin`          | Das älteste Konto der Instanz                                                  |
+| Passwort-Link                    | `PasswordResetLink`      | Setzt ein Passwort einmal neu, 24 h gültig; der Admin gibt ihn selbst weiter   |
 | Verwaltung                       | `admin` (Route `/admin`) | Registrierungslinks und Konten, nur für den Admin                              |
 | Session                          | `PlaySession`            | „Session“ allein ist im Code für Login-Sitzungen reserviert                    |
 | Session-Beitrag                  | `SessionContribution`    | Mit eigener Sichtbarkeit; ändert nur, wer ihn geschrieben hat                  |

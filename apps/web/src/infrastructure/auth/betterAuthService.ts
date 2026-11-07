@@ -7,6 +7,7 @@ import type {
   AuthResult,
   AuthService,
   Credentials,
+  PasswordReset,
   Registration,
 } from '@/server/authService';
 import type { BetterAuth } from './betterAuth';
@@ -44,6 +45,22 @@ export class BetterAuthService implements AuthService {
 
   async signOut(): Promise<void> {
     await this.auth.api.signOut({ headers: await headers() });
+  }
+
+  /** Better-Auth kennt ein Zurücksetzen nur per E-Mail; ohne Versand bleibt der Weg über die internen Bausteine. */
+  async resetPassword(reset: PasswordReset): Promise<AuthResult> {
+    const context = await this.auth.$context;
+    const { minPasswordLength, maxPasswordLength } = context.password.config;
+    if (reset.password.length < minPasswordLength || reset.password.length > maxPasswordLength) {
+      return { ok: false, failure: 'invalidPassword' };
+    }
+    const account = await context.internalAdapter.findUserById(reset.userId);
+    if (account === null) {
+      return { ok: false, failure: 'unknown' };
+    }
+    await context.internalAdapter.updatePassword(reset.userId, await context.password.hash(reset.password));
+    await context.internalAdapter.deleteUserSessions(reset.userId);
+    return this.signIn({ email: account.email, password: reset.password });
   }
 }
 

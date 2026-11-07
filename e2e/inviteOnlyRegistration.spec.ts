@@ -83,6 +83,20 @@ test.describe('Verwaltung', () => {
     return rows.first().getByRole('textbox', { name: 'Einladungslink' }).inputValue();
   }
 
+  /** Ein Link je Konto; ohne Anmeldung, damit sich das Konto danach selbst anmelden muss. */
+  async function createPasswordResetLink(admin: Page, user: TestUser): Promise<string> {
+    await admin.goto('/admin/accounts');
+    const row = admin.getByTestId('account-row').filter({ hasText: user.email });
+    await row.getByRole('button', { name: 'Passwort-Link' }).click();
+    return row.getByRole('textbox', { name: 'Passwort-Link' }).inputValue();
+  }
+
+  async function chooseNewPassword(page: Page, link: string, password: string): Promise<void> {
+    await page.goto(link);
+    await page.getByLabel('Neues Passwort').fill(password);
+    await page.getByRole('button', { name: 'Passwort speichern' }).click();
+  }
+
   test('Given der Admin, When er sein Menü öffnet, Then führt es zur Verwaltung mit den Konten', async ({
     browser,
   }, testInfo) => {
@@ -159,5 +173,45 @@ test.describe('Verwaltung', () => {
     await stranger.goto(link);
 
     await expect(stranger.getByText('Dieser Einladungslink ist abgelaufen')).toBeVisible();
+  });
+
+  test('Given ein vergessenes Passwort, When das Konto über den Passwort-Link ein neues wählt, Then gilt nur noch das neue', async ({
+    browser,
+  }, testInfo) => {
+    const admin = await signedInAdmin(browser, aUser(testInfo, 'Sina'));
+    const forgetful = await (await browser.newContext()).newPage();
+    const user = aUser(testInfo, 'Paul');
+    await existingAccount(forgetful, user);
+    const link = await createPasswordResetLink(admin, user);
+
+    await chooseNewPassword(forgetful, link, 'endlich-gemerkt');
+
+    await expect(forgetful).toHaveURL(/\/campaigns$/);
+    await forgetful.context().clearCookies();
+    await signInViaPage(forgetful, { ...user, password: 'endlich-gemerkt' });
+    await forgetful.context().clearCookies();
+    await forgetful.goto('/login');
+    await forgetful.getByLabel('E-Mail').fill(user.email);
+    await forgetful.getByLabel('Passwort').fill(user.password);
+    await forgetful.getByRole('button', { name: 'Anmelden' }).click();
+    await expect(forgetful.getByText('E-Mail oder Passwort ist falsch.')).toBeVisible();
+  });
+
+  test('Given ein benutzter Passwort-Link, When ihn jemand noch einmal öffnet, Then lässt sich kein Passwort setzen', async ({
+    browser,
+  }, testInfo) => {
+    const admin = await signedInAdmin(browser, aUser(testInfo, 'Sina'));
+    const forgetful = await (await browser.newContext()).newPage();
+    const user = aUser(testInfo, 'Paul');
+    await existingAccount(forgetful, user);
+    const link = await createPasswordResetLink(admin, user);
+    await chooseNewPassword(forgetful, link, 'endlich-gemerkt');
+    await expect(forgetful).toHaveURL(/\/campaigns$/);
+
+    const stranger = await (await browser.newContext()).newPage();
+    await stranger.goto(link);
+
+    await expect(stranger.getByText('Dieser Link ist abgelaufen oder wurde schon benutzt.')).toBeVisible();
+    await expect(stranger.getByRole('button', { name: 'Passwort speichern' })).toHaveCount(0);
   });
 });

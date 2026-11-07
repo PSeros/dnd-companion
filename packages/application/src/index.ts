@@ -70,8 +70,10 @@ export {
   HomebrewNotFoundError,
   InvalidCharacterBuildError,
   InvalidLevelUpError,
+  AccountNotFoundError,
   InviteNotFoundError,
   NotInstanceAdminError,
+  PasswordResetLinkUnusableError,
   UnreadableImageError,
   EncounterNotFoundError,
 } from './errors';
@@ -82,7 +84,15 @@ export { ListMyHomebrew } from './homebrew/listMyHomebrew';
 export { ShareHomebrewEntry, UnshareHomebrewEntry, type HomebrewSharing } from './homebrew/shareHomebrewEntry';
 export { UpdateHomebrewEntry } from './homebrew/updateHomebrewEntry';
 export { CheckInstanceAdmin } from './admin/instanceAdmin';
-export { ListAccounts, type AccountView } from './admin/listAccounts';
+export { ListAccounts, type AccountView, type PasswordResetLinkView } from './admin/listAccounts';
+export {
+  ClaimPasswordResetLink,
+  CreatePasswordResetLink,
+  PASSWORD_RESET_LINK_VALIDITY_HOURS,
+  type PasswordResetPreview,
+  PreviewPasswordReset,
+  ReleasePasswordResetLink,
+} from './admin/passwordResetLinks';
 export {
   ClaimRegistrationInvite,
   CreateRegistrationInvite,
@@ -118,6 +128,7 @@ export type { IdGenerator } from './ports/idGenerator';
 export type { ImageProcessor } from './ports/imageProcessor';
 export type { InviteRepository } from './ports/inviteRepository';
 export type { RegistrationInviteRepository } from './ports/registrationInviteRepository';
+export type { PasswordResetLinkRepository } from './ports/passwordResetLinkRepository';
 export type { PortraitRepository } from './ports/portraitRepository';
 export type { RandomSource } from './ports/randomSource';
 export type { Repositories, UnitOfWork } from './ports/unitOfWork';

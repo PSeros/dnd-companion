@@ -2,10 +2,14 @@ import 'server-only';
 import {
   AcceptInvite,
   CheckInstanceAdmin,
+  ClaimPasswordResetLink,
   ClaimRegistrationInvite,
+  CreatePasswordResetLink,
   CreateRegistrationInvite,
   ListAccounts,
   ListRegistrationInvites,
+  PreviewPasswordReset,
+  ReleasePasswordResetLink,
   ReleaseRegistrationInvite,
   RevokeRegistrationInvite,
   AssignCharacterToCampaign,
@@ -209,6 +213,10 @@ function adminUseCases(deps: Deps) {
     revokeRegistrationInvite: new RevokeRegistrationInvite(deps),
     claimRegistrationInvite: new ClaimRegistrationInvite(deps),
     releaseRegistrationInvite: new ReleaseRegistrationInvite(deps),
+    createPasswordResetLink: new CreatePasswordResetLink(deps),
+    previewPasswordReset: new PreviewPasswordReset(deps),
+    claimPasswordResetLink: new ClaimPasswordResetLink(deps),
+    releasePasswordResetLink: new ReleasePasswordResetLink(deps),
   };
 }
 

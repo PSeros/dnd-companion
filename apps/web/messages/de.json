@@ -81,6 +81,14 @@
     "registration": {
       "inviteRequired": "Neue Konten gibt es nur über einen Einladungslink. Frag deine Spielleitung nach dem Link zu eurem Abenteuer.",
       "inviteUnusable": "Dieser Einladungslink ist abgelaufen, widerrufen oder schon aufgebraucht. Frag deine Spielleitung nach einem neuen."
+    },
+    "reset": {
+      "title": "Neues Passwort",
+      "subtitle": "Für {name}",
+      "newPassword": "Neues Passwort",
+      "submit": "Passwort speichern",
+      "toSignIn": "Zur Anmeldung",
+      "unusable": "Dieser Link ist abgelaufen oder wurde schon benutzt. Lass dir einen neuen geben."
     }
   },
   "editions": {
@@ -102,7 +110,11 @@
       "email": "E-Mail",
       "campaigns": "Abenteuer",
       "since": "Seit",
-      "adminBadge": "Admin"
+      "adminBadge": "Admin",
+      "password": "Passwort",
+      "createResetLink": "Passwort-Link",
+      "resetLink": "Passwort-Link",
+      "resetLinkExpires": "gültig bis {date}"
     }
   },
   "campaigns": {
@@ -275,6 +287,8 @@
     "concurrentModification": "Jemand anderes hat gerade etwas geändert. Bitte lade die Seite neu und versuch es noch einmal.",
     "invalidInput": "Bitte überprüfe deine Eingaben.",
     "inviteNotFound": "Diese Einladung gibt es nicht (mehr).",
+    "accountNotFound": "Dieses Konto gibt es nicht (mehr).",
+    "passwordResetLinkUnusable": "Dieser Link ist abgelaufen oder wurde schon benutzt. Lass dir einen neuen geben.",
     "homebrewNotFound": "Diesen Homebrew-Eintrag gibt es nicht (mehr).",
     "homebrewEditionMismatch": "Homebrew lässt sich nur mit Abenteuern derselben Regelversion teilen.",
     "characterNotFound": "Diesen Charakter gibt es nicht (mehr).",

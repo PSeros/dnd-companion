@@ -1,4 +1,5 @@
 import {
+  AccountNotFoundError,
   CampaignItemNotFoundError,
   CampaignNotFoundError,
   CharacterNotFoundError,
@@ -10,6 +11,7 @@ import {
   InvalidLevelUpError,
   InviteNotFoundError,
   NotInstanceAdminError,
+  PasswordResetLinkUnusableError,
   UnreadableImageError,
   NoteNotFoundError,
   PlaySessionNotFoundError,
@@ -72,6 +74,8 @@ const MESSAGE_KEYS: ReadonlyArray<readonly [ErrorClass, string]> = [
   [ConcurrentModificationError, 'errors.concurrentModification'],
   [InviteNotFoundError, 'errors.inviteNotFound'],
   [NotInstanceAdminError, 'errors.permissionDenied'],
+  [AccountNotFoundError, 'errors.accountNotFound'],
+  [PasswordResetLinkUnusableError, 'errors.passwordResetLinkUnusable'],
   [InvalidCampaignError, 'errors.invalidInput'],
   [InvalidInviteError, 'errors.invalidInput'],
   [HomebrewNotFoundError, 'errors.homebrewNotFound'],

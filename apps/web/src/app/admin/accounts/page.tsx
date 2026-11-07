@@ -1,6 +1,7 @@
 import { getTranslations } from 'next-intl/server';
 import { AccountTable } from '@/features/admin/components/AccountTable';
 import { serverContainer } from '@/server/compositionRoot';
+import { publicBaseUrl } from '@/server/env';
 import { requireInstanceAdmin } from '@/server/session';
 
 export default async function AccountsPage() {
@@ -9,7 +10,7 @@ export default async function AccountsPage() {
   return (
     <>
       <h1 className="text-2xl font-semibold">{t('accounts')}</h1>
-      <AccountTable accounts={accounts} />
+      <AccountTable accounts={accounts} resetUrlFor={(link) => `${publicBaseUrl()}/reset-password/${link.token}`} />
     </>
   );
 }

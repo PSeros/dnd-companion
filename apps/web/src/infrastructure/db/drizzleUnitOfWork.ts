@@ -1,4 +1,5 @@
 import type { Repositories, UnitOfWork } from '@dnd/application';
+import { DrizzlePasswordResetLinkRepository } from '../admin/drizzlePasswordResetLinkRepository';
 import { DrizzleRegistrationInviteRepository } from '../admin/drizzleRegistrationInviteRepository';
 import { DrizzleCampaignItemRepository } from '../campaignItems/drizzleCampaignItemRepository';
 import { DrizzleCampaignRepository } from '../campaigns/drizzleCampaignRepository';
@@ -26,6 +27,7 @@ export class DrizzleUnitOfWork implements UnitOfWork {
         campaignItems: new DrizzleCampaignItemRepository(tx),
         invites: new DrizzleInviteRepository(tx),
         registrationInvites: new DrizzleRegistrationInviteRepository(tx),
+        passwordResetLinks: new DrizzlePasswordResetLinkRepository(tx),
         homebrew: new DrizzleHomebrewRepository(tx),
         characters: new DrizzleCharacterRepository(tx),
         portraits: new DrizzlePortraitRepository(tx),

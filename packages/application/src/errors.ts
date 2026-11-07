@@ -38,6 +38,21 @@ export class InviteNotFoundError extends Error {
   }
 }
 
+export class AccountNotFoundError extends Error {
+  constructor(userId: string) {
+    super(`Konto ${userId} nicht gefunden`);
+    this.name = 'AccountNotFoundError';
+  }
+}
+
+/** Unbekannt, abgelaufen, ersetzt oder schon benutzt: Wer den Link hat, erfährt nicht, welcher Fall vorliegt. */
+export class PasswordResetLinkUnusableError extends Error {
+  constructor() {
+    super('Passwort-Link ist nicht nutzbar');
+    this.name = 'PasswordResetLinkUnusableError';
+  }
+}
+
 export class CompendiumEntryNotFoundError extends Error {
   constructor(kind: string, slug: string) {
     super(`Kompendium-Eintrag ${kind}/${slug} nicht gefunden`);

@@ -1,9 +1,11 @@
 import {
   AcceptInvite,
   CheckInstanceAdmin,
+  ClaimPasswordResetLink,
   ClaimRegistrationInvite,
   CreateCampaign,
   CreateInvite,
+  CreatePasswordResetLink,
   CreateRegistrationInvite,
   GetCampaignOverview,
   InviteOnlyRegistration,
@@ -12,6 +14,8 @@ import {
   ListMyCampaigns,
   ListRegistrationInvites,
   PreviewInvite,
+  PreviewPasswordReset,
+  ReleasePasswordResetLink,
   ReleaseRegistrationInvite,
   RemoveMember,
   RevokeInvite,
@@ -52,6 +56,10 @@ export class CampaignTestbed {
   readonly revokeRegistrationInvite = new RevokeRegistrationInvite(this.deps);
   readonly claimRegistrationInvite = new ClaimRegistrationInvite(this.deps);
   readonly releaseRegistrationInvite = new ReleaseRegistrationInvite(this.deps);
+  readonly createPasswordResetLink = new CreatePasswordResetLink(this.deps);
+  readonly previewPasswordReset = new PreviewPasswordReset(this.deps);
+  readonly claimPasswordResetLink = new ClaimPasswordResetLink(this.deps);
+  readonly releasePasswordResetLink = new ReleasePasswordResetLink(this.deps);
   readonly updateCampaignRules = new UpdateCampaignRules(this.deps);
 
   user(displayName: string): UserId {
