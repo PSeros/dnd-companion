@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
+import { SRD51_SPELL_MECHANICS } from './spellMechanics';
 import { buildSrd51Compendium } from './srd51Compendium';
 
 const SOURCE = readFileSync(new URL('../../sources/srd51-de/srd51-de.md', import.meta.url), 'utf8');
@@ -17,6 +18,11 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
   it('ordnet jedem Zauber mindestens eine Klasse zu und lässt keinen Listeneintrag übrig', () => {
     expect(compendium.spells.filter((candidate) => candidate.classes.length === 0).map((c) => c.name)).toEqual([]);
     expect(compendium.unmatchedSpellListNames).toEqual([]);
+  });
+
+  it('kennt jeden Zauber der kuratierten Mechanik und gibt Segnen seine Wirkung', () => {
+    expect(Object.keys(SRD51_SPELL_MECHANICS).filter((name) => spell(name) === undefined)).toEqual([]);
+    expect(spell('Segnen')?.mechanics.actions).toHaveLength(1);
   });
 
   it('liest Feuerball wie im Regelwerk', () => {

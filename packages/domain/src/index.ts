@@ -102,6 +102,7 @@ export * from './sheet/computeSheet';
 export * from './sheet/d20Adjustment';
 export * from './sheet/derivedSheet';
 export * from './sheet/sheetInput';
+export * from './spellcasting/castEffects';
 export * from './spellcasting/castSpell';
 export * from './spellcasting/spellcastingProgression';
 export * from './spellcasting/spellSlots';

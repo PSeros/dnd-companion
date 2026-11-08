@@ -1,4 +1,4 @@
-import type { Effect } from '@dnd/domain';
+import { type Effect, InvalidCastTargetsError, NO_ENTRY_MECHANICS } from '@dnd/domain';
 import { aSpell, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError } from '../errors';
@@ -6,7 +6,23 @@ import type { SpellChange } from './spellChange';
 import type { StateChange } from './stateChange';
 
 const DETECT_MAGIC = '2014:magie-entdecken';
-const BLESS = aSpell({ name: 'Segnen', level: 1, concentration: true, classes: ['wizard'] });
+const BLESS = aSpell({
+  name: 'Segnen',
+  level: 1,
+  concentration: true,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'effect',
+        targets: { allies: 3, perSlotAbove: 1 },
+        duration: { concentration: true, rounds: 10 },
+        changes: [{ kind: 'd20Dice', scope: { test: 'attackRoll' }, dice: '1W4' }],
+      },
+    ],
+  },
+});
 
 const learn = (spellId: string): SpellChange => ({ kind: 'learn', spellId, className: 'Magier' });
 const prepare = (spellId: string): SpellChange => ({
@@ -162,5 +178,84 @@ describe('Ende der Konzentration', () => {
     await changeMarik({ kind: 'endEffect', effectId: bound?.id ?? '' });
 
     expect(namesOf(await elariasEffects())).toEqual(['Segnen']);
+  });
+});
+
+describe('Wirken mit Ziel', () => {
+  const blessOn = (...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: BLESS.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+  });
+
+  it('Given Segnen, When Elaria es auf sich wirkt, Then trägt sie die Wirkung und konzentriert sich', async () => {
+    const { bed, lyra, elaria, changeElaria, elariasEffects } = await aParty();
+
+    await changeElaria(blessOn(elaria));
+
+    const { character } = await bed.getCharacter.execute({ actorId: lyra, characterId: elaria });
+    expect([
+      character.state.concentratingOn,
+      (await elariasEffects()).map(({ name, casterName, concentrationOf }) => [name, casterName, concentrationOf]),
+    ]).toEqual(['Segnen', [['Segnen', 'Elaria', elaria]]]);
+  });
+
+  it('Given Segnen ohne gewähltes Ziel, When es gewirkt wird, Then konzentriert sie sich ohne Wirkung', async () => {
+    const { changeElaria, elariasEffects } = await aParty();
+
+    await changeElaria(blessOn());
+
+    expect(await elariasEffects()).toEqual([]);
+  });
+
+  it('Given Segnen liegt schon auf Elaria, When sie es neu wirkt, Then liegt es nur einmal auf ihr', async () => {
+    const { elaria, changeElaria, elariasEffects } = await aParty();
+    await changeElaria(blessOn(elaria));
+
+    await changeElaria(blessOn(elaria));
+
+    expect(namesOf(await elariasEffects())).toEqual(['Segnen']);
+  });
+
+  it('Given eine andere gebundene Wirkung, When Elaria Segnen wirkt, Then bleibt nur Segnen', async () => {
+    const { elaria, changeElaria, elariasEffects } = await aPartyUnderConcentration();
+
+    await changeElaria(blessOn(elaria));
+
+    expect(namesOf(await elariasEffects())).toHaveLength(1);
+  });
+
+  it('Given Segnen liegt auch auf Marik, When Elaria es neu wirkt, Then verliert er die alte Wirkung', async () => {
+    const { elaria, changeElaria, changeMarik, mariksEffects } = await aParty();
+    await changeElaria(blessOn(elaria));
+    await changeMarik({ kind: 'applyEffect', effect: blessing({ concentrationOf: elaria }) });
+
+    await changeElaria(blessOn(elaria));
+
+    expect(await mariksEffects()).toEqual([]);
+  });
+
+  it('Given ein fremdes Ziel, When Elaria darauf wirkt, Then wird abgelehnt und kein Platz verbraucht', async () => {
+    const { bed, lyra, elaria, marik, changeElaria } = await aParty();
+
+    await expect(changeElaria(blessOn(marik))).rejects.toThrow(InvalidCastTargetsError);
+
+    const { sheet } = await bed.getCharacter.execute({ actorId: lyra, characterId: elaria });
+    expect(sheet?.resources.find(({ pool }) => pool.id === 'spellSlot:1')?.remaining).toBe(2);
+  });
+
+  it('Given dasselbe Ziel doppelt, When gewirkt wird, Then wird abgelehnt', async () => {
+    const { elaria, changeElaria } = await aParty();
+
+    await expect(changeElaria(blessOn(elaria, elaria))).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given ein Zauber ohne Ziele, When ein Ziel mitkommt, Then wird abgelehnt', async () => {
+    const { elaria, changeElaria } = await aParty();
+
+    await expect(
+      changeElaria({ kind: 'castSpell', spellId: DETECT_MAGIC, poolId: null, targetIds: [elaria] }),
+    ).rejects.toThrow(InvalidCastTargetsError);
   });
 });

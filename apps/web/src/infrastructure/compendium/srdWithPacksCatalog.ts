@@ -10,6 +10,7 @@ import {
   type Monster,
   normalizeSearchText,
   keepingMechanics,
+  keepingSpellMechanics,
   overlayEntries,
   type Species,
   type Spell,
@@ -66,7 +67,7 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
 
   async spells(): Promise<readonly Spell[]> {
     const { srd, packs } = await this.load();
-    return overlayEntries(srd.spells, packs.spells);
+    return keepingSpellMechanics(srd.spells, overlayEntries(srd.spells, packs.spells));
   }
 
   async features(): Promise<readonly Feature[]> {

@@ -6,7 +6,7 @@ import { type PrepareClass, PrepareSpellsDialog, type SpellOption } from './Prep
 import { SpellDetails } from './SpellDetails';
 import { SpellList } from './SpellList';
 import { SpellsSidebar } from './SpellsSidebar';
-import { spellGroups } from './spellsPresenter';
+import { ownCastTarget, spellGroups } from './spellsPresenter';
 
 export interface SpellsTabInput {
   /** Alle Zauber der Regelversion, die der Besitzer sehen darf – für den Dialog „Zauber vorbereiten“ */
@@ -46,9 +46,11 @@ export function SpellsTab(props: { readonly view: CharacterView; readonly input:
           concentratingOn={view.character.state.concentratingOn}
           showClass={view.spells.classes.length > 1}
           castingBlocked={view.wildShape?.castingBlocked === true}
+          targets={[ownCastTarget(view.character, sheet)]}
           actions={
             input !== null && (
-              <EditableOnly>
+              // Lädt das Server-Element noch nach, hält React es im Dev-Modus für einen Listeneintrag ohne Schlüssel.
+              <EditableOnly key="prepare-spells">
                 <PrepareSpellsDialog
                   characterId={view.character.id}
                   classes={prepareClasses(view.spells)}

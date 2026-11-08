@@ -7,7 +7,6 @@ import {
   type CharacterState,
   damageCharacter,
   type DeathSaveMark,
-  type Effect,
   endEffect,
   findPool,
   finishLongRest,
@@ -16,6 +15,7 @@ import {
   healCharacter,
   healWildShapeWithSlot,
   type HitDie,
+  type NewEffect,
   InvalidHitPointChangeError,
   regainResource,
   type ResourcePool,
@@ -34,10 +34,16 @@ export type StateChange =
   | { readonly kind: 'spendResource'; readonly poolId: string; readonly amount: number }
   | { readonly kind: 'regainResource'; readonly poolId: string; readonly amount: number }
   /** `poolId` null: Zaubertrick oder Ritual */
-  | { readonly kind: 'castSpell'; readonly spellId: string; readonly poolId: string | null }
+  | {
+      readonly kind: 'castSpell';
+      readonly spellId: string;
+      readonly poolId: string | null;
+      /** Wen die Wirkung des Zaubers erreicht; ohne Ziele nur Platz und Konzentration */
+      readonly targetIds?: readonly string[];
+    }
   | { readonly kind: 'endConcentration' }
   /** Setzt nur der Server aus der Mechanik eines Eintrags, der Client darf keine Wirkungen frei erfinden. */
-  | { readonly kind: 'applyEffect'; readonly effect: Omit<Effect, 'id'> }
+  | { readonly kind: 'applyEffect'; readonly effect: NewEffect }
   | { readonly kind: 'endEffect'; readonly effectId: string }
   | { readonly kind: 'damage'; readonly amount: number }
   | { readonly kind: 'heal'; readonly amount: number }

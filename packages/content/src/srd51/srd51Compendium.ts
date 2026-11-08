@@ -26,6 +26,7 @@ import { parseSrd51Items } from './srd51Items';
 import { parseSrd51Monsters } from './srd51Monsters';
 import { parseSrd51Species } from './srd51Species';
 import { parseSpellLists } from './spellListParser';
+import { SRD51_SPELL_MECHANICS } from './spellMechanics';
 
 export interface Srd51Compendium {
   readonly spells: readonly Spell[];
@@ -85,7 +86,7 @@ function parseSpells(document: StructuredDocument): Spell[] {
       concentration: text.duration.startsWith('Konzentration'),
       ...text,
       classes: [],
-      mechanics: NO_ENTRY_MECHANICS,
+      mechanics: SRD51_SPELL_MECHANICS[name] ?? NO_ENTRY_MECHANICS,
     };
   });
 }

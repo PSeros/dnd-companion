@@ -1,11 +1,16 @@
 import type { CharacterSpellsView, CharacterSpellView } from '@dnd/application';
 import {
+  type ActionTargets,
   type DerivedSheet,
+  type EntryAction,
   matchesSearch,
   type ResourceValue,
   type Spell,
   type SpellPreparationMode,
+  targetsOf,
 } from '@dnd/domain';
+import { effectText } from '../../items/editor/effectLabels';
+import { hitPointRingOf, ringBackground } from '../companions/companionPresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -34,6 +39,25 @@ export interface CastOption {
   readonly poolId: string | null;
   readonly label: string;
   readonly remaining: number | null;
+  /** Bestimmt, wie viele Ziele möglich sind; null ohne Platz */
+  readonly slotLevel: number | null;
+}
+
+/** Was der Dialog über einen Zauber mit Wirkung zeigt */
+export interface CastDialogModel {
+  /** „+1W4 auf Angriffswürfe, +1W4 auf Rettungswürfe · Konzentration, bis zu 1 Minute“ */
+  readonly summary: string;
+  readonly targets: ActionTargets;
+}
+
+/** Eine Ziel-Kachel im Dialog */
+export interface CastTarget {
+  readonly id: string;
+  readonly name: string;
+  readonly initials: string;
+  /** Der TP-Ring als CSS-Hintergrund */
+  readonly ring: string;
+  readonly hitPoints: string;
 }
 
 export interface SpellRowModel {
@@ -56,6 +80,8 @@ export interface SpellRowModel {
   readonly castOptions: readonly CastOption[];
   /** Zaubertricks mit Konzentration und Rituale wirken ohne Platz; der Knopf setzt die Konzentration. */
   readonly castsWithoutSlot: boolean;
+  /** null: Der Zauber hat keine Wirkung mit Zielen und behält das Feld zum Aufklappen. */
+  readonly dialog: CastDialogModel | null;
 }
 
 export interface SpellGroupModel {
@@ -126,6 +152,7 @@ function spellRow(
   const { entry, ready } = view;
   const { level } = entry.spell;
   const facts = factsOf(view.spell);
+  const dialog = view.spell === null ? null : castDialogOf(view.spell, context.t);
   return {
     key: `${entry.className}:${entry.spell.id}`,
     spellId: entry.spell.id,
@@ -137,7 +164,8 @@ function spellRow(
     alwaysPrepared: entry.alwaysPrepared,
     preparable: context.mode === 'spellbook' && level > 0 && !entry.alwaysPrepared,
     castOptions: ready && level > 0 ? castOptionsFor(level, context) : [],
-    castsWithoutSlot: (level === 0 && facts.concentration) || facts.ritual,
+    castsWithoutSlot: (level === 0 && (facts.concentration || dialog !== null)) || facts.ritual,
+    dialog,
   };
 }
 
@@ -162,6 +190,42 @@ function castOptionsFor(level: number, context: { readonly sheet: DerivedSheet; 
     }
     const grade = context.t('characters.spells.grade', { level: pool.slotLevel });
     const label = pool.kind === 'pactMagic' ? context.t('characters.spells.pactOption', { grade }) : grade;
-    return [{ poolId: pool.id, label, remaining }];
+    return [{ poolId: pool.id, label, remaining, slotLevel: pool.slotLevel }];
   });
+}
+
+function castDialogOf(spell: Spell, t: Translate): CastDialogModel | null {
+  const targets = targetsOf(spell.mechanics);
+  return targets === null ? null : { targets, summary: summaryOf(spell, t) };
+}
+
+function summaryOf(spell: Spell, t: Translate): string {
+  const changes = spell.mechanics.actions.flatMap((action) => changeTextsOf(action, t));
+  return [changes.join(', '), spell.duration].filter((part) => part !== '').join(' · ');
+}
+
+function changeTextsOf(action: EntryAction, t: Translate): readonly string[] {
+  return action.kind === 'effect' ? action.changes.map((change) => effectText(change, t)) : [];
+}
+
+/** Der eigene Charakter steht immer mit genauen TP da. */
+export function ownCastTarget(
+  character: { readonly id: string; readonly name: string },
+  sheet: Pick<DerivedSheet, 'hitPoints'>,
+): CastTarget {
+  const { current, maximum } = sheet.hitPoints;
+  return {
+    id: character.id,
+    name: character.name,
+    initials: character.name.slice(0, 2).toUpperCase(),
+    ring: ringBackground(hitPointRingOf(sheet.hitPoints)),
+    hitPoints: `${current} / ${maximum}`,
+  };
+}
+
+export function endsConcentration(
+  spell: { readonly name: string; readonly concentration: boolean },
+  concentratingOn: string | null,
+): boolean {
+  return spell.concentration && concentratingOn !== null && concentratingOn !== spell.name;
 }

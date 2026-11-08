@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { setEffects } from './database';
+import { addPreparedSpell, setEffects } from './database';
 import { aUser, createHighElfWizard, registerViaPage, type TestUser } from './support';
 
 function card(page: Page): Locator {
@@ -69,6 +69,38 @@ test.describe('Wirkungen auf der Karte', () => {
 
     await expect(badge).toBeHidden();
     await expect(card(page).getByText('durch Wirkung verändert')).toHaveCount(0);
+  });
+
+  test('Given Segnen vorbereitet, When es im Dialog auf sich selbst gewirkt wird, Then trägt die Karte die Wirkung, bis die Konzentration endet', async ({
+    page,
+  }) => {
+    await addPreparedSpell(user, { id: '2014:segnen', name: 'Segnen', level: 1, className: 'Magier' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const grade = page.getByRole('region', { name: '1. Grad' });
+    const row = grade.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Segnen/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+
+    const dialog = page.getByRole('dialog', { name: 'Segnen' });
+    await expect(dialog.getByText('+1W4 auf Angriffswürfe, +1W4 auf Rettungswürfe')).toBeVisible();
+    await expect(dialog.getByRole('button', { name: /Elaria/ })).toHaveAttribute('aria-pressed', 'true');
+    await expect(dialog.getByText('1 von 3')).toBeVisible();
+
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    const badge = badges(page).getByRole('button', { name: 'Segnen öffnen' });
+    await expect(badge).toBeVisible();
+    await expect(grade.getByText('Plätze 1 / 2')).toBeVisible();
+
+    await badge.click();
+    await expect(page.getByRole('dialog').getByText('10 von 10 Rd.')).toBeVisible();
+    await expect(page.getByRole('dialog').getByText('von Elaria · hält mit Konzentration')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await card(page).getByRole('button', { name: 'Konzentration beenden' }).click();
+
+    await expect(badge).toBeHidden();
   });
 
   test('Given ein Zustand, When die Karte erscheint, Then steht er als Zeichen am Bild statt in der Textzeile', async ({

@@ -19,6 +19,7 @@ import { withCuratedRanges } from '../structured/curatedTables';
 import { parseHeading, StructuredDocument } from '../structured/structuredDocument';
 import { typedSections } from '../structured/typedSections';
 import { SRD521_CURATED_RANGES } from './curatedTables';
+import { SRD521_SPELL_MECHANICS } from './spellMechanics';
 import { parseSrd521Classes } from './srd521Classes';
 import { parseSrd521Features } from './srd521Features';
 import { parseSrd521Items } from './srd521Items';
@@ -80,7 +81,7 @@ function parseSpells(document: StructuredDocument): Spell[] {
         concentration: text.duration.startsWith('Konzentration'),
         ...text,
         classes,
-        mechanics: NO_ENTRY_MECHANICS,
+        mechanics: SRD521_SPELL_MECHANICS[name] ?? NO_ENTRY_MECHANICS,
       };
     },
   );

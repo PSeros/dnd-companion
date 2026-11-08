@@ -78,3 +78,17 @@ export async function setEffects(user: TestUser, effects: readonly object[]): Pr
     values: [JSON.stringify(effects)],
   });
 }
+
+/** Ein vorbereiteter Zauber außerhalb der Klassenliste, etwa um eine Wirkung am Magier zu prüfen */
+export async function addPreparedSpell(
+  user: TestUser,
+  spell: { readonly id: string; readonly name: string; readonly level: number; readonly className: string },
+): Promise<void> {
+  const entry = {
+    spell: { id: spell.id, name: spell.name, level: spell.level },
+    className: spell.className,
+    prepared: true,
+    alwaysPrepared: false,
+  };
+  await updateCharactersOf(user, { set: 'spells = spells || $2::jsonb', values: [JSON.stringify([entry])] });
+}

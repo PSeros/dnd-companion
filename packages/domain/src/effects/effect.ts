@@ -39,6 +39,9 @@ export interface Effect {
   readonly casterName?: string;
 }
 
+/** Eine Wirkung, bevor sie eine Kennung hat */
+export type NewEffect = Omit<Effect, 'id'>;
+
 export interface EffectExpiry {
   readonly active: readonly Effect[];
   readonly expired: readonly Effect[];

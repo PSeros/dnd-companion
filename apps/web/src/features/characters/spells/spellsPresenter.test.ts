@@ -1,8 +1,8 @@
 import type { CharacterSpellsView } from '@dnd/application';
-import type { DerivedSheet, Spell } from '@dnd/domain';
+import { type DerivedSheet, NO_ENTRY_MECHANICS, type Spell } from '@dnd/domain';
 import { aSpell } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
-import { castingTimingOf, matchesSpellFilter, spellGroups } from './spellsPresenter';
+import { castingTimingOf, endsConcentration, matchesSpellFilter, ownCastTarget, spellGroups } from './spellsPresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
 
@@ -64,9 +64,14 @@ describe('spellGroups', () => {
     const [first] = spellGroups(spells([entry(magicMissile)]), sheet, t);
 
     expect(first?.rows[0]?.castOptions).toEqual([
-      { poolId: 'spellSlot:1', label: 'characters.spells.grade(1)', remaining: 2 },
-      { poolId: 'spellSlot:2', label: 'characters.spells.grade(2)', remaining: 0 },
-      { poolId: 'pactMagic', label: 'characters.spells.pactOption(characters.spells.grade(2))', remaining: 1 },
+      { poolId: 'spellSlot:1', label: 'characters.spells.grade(1)', remaining: 2, slotLevel: 1 },
+      { poolId: 'spellSlot:2', label: 'characters.spells.grade(2)', remaining: 0, slotLevel: 2 },
+      {
+        poolId: 'pactMagic',
+        label: 'characters.spells.pactOption(characters.spells.grade(2))',
+        remaining: 1,
+        slotLevel: 2,
+      },
     ]);
   });
 
@@ -111,5 +116,65 @@ describe('castingTimingOf', () => {
     const timing = castingTimingOf(castingTime);
 
     expect(timing).toBe(expected);
+  });
+});
+
+describe('Wirken mit Dialog', () => {
+  const mechanics = {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'effect',
+        targets: { allies: 3, perSlotAbove: 1 },
+        duration: { concentration: true, rounds: 10 },
+        changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 }],
+      },
+    ],
+  } as const;
+  const bless = aSpell({ name: 'Segnen', level: 1, concentration: true, duration: 'Eine Minute', mechanics });
+  const rowOf = (spell: Spell) => spellGroups(spells([entry(spell)]), sheet, t)[0]?.rows[0];
+
+  it('Given ein Zauber mit Zielen, Then öffnet er den Dialog mit Wirkung und Dauer', () => {
+    expect(rowOf(bless)?.dialog).toEqual({
+      targets: { allies: 3, perSlotAbove: 1 },
+      summary: 'itemEditor.effects.statOperations.add(itemEditor.effects.stats.armorClass()|+2) · Eine Minute',
+    });
+  });
+
+  it('Given ein Zauber ohne Wirkung, Then bleibt es beim Aufklappen', () => {
+    expect(rowOf(magicMissile)?.dialog).toBeNull();
+  });
+
+  it('Given ein Zaubertrick mit Wirkung, Then lässt er sich ohne Platz wirken', () => {
+    expect(rowOf(aSpell({ name: 'Gabe', level: 0, mechanics }))?.castsWithoutSlot).toBe(true);
+  });
+
+  it('Given ein Platz, Then kennt die Option ihren Grad für die Höchstzahl der Ziele', () => {
+    expect(rowOf(bless)?.castOptions[0]?.slotLevel).toBe(1);
+  });
+});
+
+describe('ownCastTarget', () => {
+  it('Given der eigene Charakter, Then stehen Kürzel und genaue TP auf der Kachel', () => {
+    const target = ownCastTarget(
+      { id: 'elaria', name: 'Elaria' },
+      { hitPoints: { current: 7, maximum: 14, temporary: 0 } },
+    );
+
+    expect([target.id, target.name, target.initials, target.hitPoints]).toEqual(['elaria', 'Elaria', 'EL', '7 / 14']);
+  });
+});
+
+describe('endsConcentration', () => {
+  it('Given ein anderer Konzentrationszauber läuft, Then endet er', () => {
+    expect(endsConcentration({ name: 'Segnen', concentration: true }, 'Hast')).toBe(true);
+  });
+
+  it('Given keine Konzentration läuft, Then endet nichts', () => {
+    expect(endsConcentration({ name: 'Segnen', concentration: true }, null)).toBe(false);
+  });
+
+  it('Given derselbe Zauber läuft schon, Then gibt es keinen Hinweis', () => {
+    expect(endsConcentration({ name: 'Segnen', concentration: true }, 'Segnen')).toBe(false);
   });
 });

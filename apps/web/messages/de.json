@@ -306,6 +306,7 @@
     "duplicateSpell": "Diesen Zauber hat der Charakter schon.",
     "characterSpellNotFound": "Diesen Zauber hat der Charakter nicht (mehr) – lade die Seite neu.",
     "invalidSpellSlot": "Dieser Platz passt nicht zum Zauber.",
+    "invalidCastTargets": "Diese Ziele passen nicht zum Zauber.",
     "notEnoughResource": "Davon ist nichts mehr übrig.",
     "attunement": {
       "notRequired": "Dieser Gegenstand verlangt keine Einstimmung.",
@@ -1198,6 +1199,8 @@
       "noMatch": "Kein Zauber passt.",
       "cast": "Wirken",
       "castWith": "Welchen Platz verbrauchen?",
+      "targets": "Ziele",
+      "targetCount": "{count} von {maximum}",
       "pactOption": "Paktplatz {grade}",
       "free": "{count} frei",
       "withoutSlot": "Ohne Platz",

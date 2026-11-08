@@ -23,6 +23,7 @@ import type { Repositories } from '../ports/unitOfWork';
 import { retryOnConflict } from '../encounters/encounterAccess';
 import { recordHeroChange } from '../encounters/recordHeroChange';
 import { buildCatalogFor } from './buildOptions';
+import { startsConcentration, withCastEffects } from './castEffects';
 import { characterSheet } from './characterSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { spellcastingContext } from './spellcastingContext';
@@ -49,18 +50,24 @@ export class ChangeCharacterState {
           spellById: spells.spellOf(character.edition),
           ids: this.deps.ids,
         });
-        const changed = applyStateChange(character.state, input.change, context);
-        const ended = concentrationEnded(character.state, changed);
-        const state = ended ? withoutConcentrationEffects(changed, character.id) : changed;
+        const { state, concentrationBroken } = stateAfterChange(character, input.change, context);
         const now = this.deps.clock.now();
         await characters.save(withState(restedCompanions(character, { change: input.change, now }), state, now));
-        if (ended) {
+        if (concentrationBroken) {
           await endEffectsOnOtherTargets(repositories, { caster: character, now });
         }
         await recordHeroChange(repositories, { character, state, change: input.change });
       }),
     );
   }
+}
+
+/** Erst endet die alte Konzentration, dann kommt die neue Wirkung: Sonst fiele sie dem Ende gleich mit zum Opfer. */
+function stateAfterChange(character: Character, change: StateChange, context: StateChangeContext) {
+  const changed = applyStateChange(character.state, change, context);
+  const concentrationBroken = concentrationEnded(character.state, changed) || startsConcentration(change, context);
+  const cleared = concentrationBroken ? withoutConcentrationEffects(changed, character.id) : changed;
+  return { state: withCastEffects(cleared, change, { caster: character, context }), concentrationBroken };
 }
 
 /** Die übrigen Ziele im Abenteuer verlieren die gebundenen Wirkungen; das Weck-Ereignis lädt ihre Bögen neu. */

@@ -7454,7 +7454,35 @@ export const SRD521_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 3,
+            "perSlotAbove": 1
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "d20Dice",
+              "scope": {
+                "test": "attackRoll"
+              },
+              "dice": "1W4"
+            },
+            {
+              "kind": "d20Dice",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "dice": "1W4"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],

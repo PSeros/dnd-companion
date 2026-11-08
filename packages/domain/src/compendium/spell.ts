@@ -1,6 +1,6 @@
 import type { Edition } from '../campaign/edition';
 import type { ContentSource } from './contentSource';
-import type { EntryMechanics } from './entryMechanics';
+import { type EntryMechanics, hasEntryMechanics } from './entryMechanics';
 
 export const SPELL_SCHOOLS = [
   'abjuration',
@@ -58,6 +58,20 @@ export interface Spell {
   readonly higherLevels: string | null;
   /** Leer: Der Zauber wirkt nur als Text. */
   readonly mechanics: EntryMechanics;
+}
+
+/** Ersetzt ein Paket nur den Text eines SRD-Zaubers gleicher Kennung, behält es dessen Wirkung. */
+export function keepingSpellMechanics(base: readonly Spell[], combined: readonly Spell[]): Spell[] {
+  const keyOf = (spell: Spell) => `${spell.edition}:${spell.slug}`;
+  const originals = new Map(
+    base.filter((spell) => hasEntryMechanics(spell.mechanics)).map((spell) => [keyOf(spell), spell]),
+  );
+  return combined.map((spell) => {
+    const original = originals.get(keyOf(spell));
+    return original === undefined || hasEntryMechanics(spell.mechanics)
+      ? spell
+      : { ...spell, mechanics: original.mechanics };
+  });
 }
 
 /** Komponenten in der Schreibweise des Regelwerks: „V, G, M (eine Prise Schwefel)“ */

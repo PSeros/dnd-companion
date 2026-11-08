@@ -9,8 +9,11 @@ import { FilterChip } from '../../compendium/components/FilterChip';
 import { SpellFlags } from '../../compendium/components/SpellFlags';
 import { useSheetEditable } from '../sheet/SheetAccess';
 import { UsePips } from '../sheet/UsePips';
+import { CastDialog } from './CastDialog';
 import { ChangeButton } from './ChangeButton';
 import {
+  type CastTarget,
+  endsConcentration,
   matchesSpellFilter,
   SPELL_FILTERS,
   type SpellFilter,
@@ -30,6 +33,8 @@ interface SpellListProps {
   readonly actions: ReactNode;
   /** In Tiergestalt wird nicht gezaubert. */
   readonly castingBlocked: boolean;
+  /** Wen die Wirkung eines Zaubers erreichen kann */
+  readonly targets: readonly CastTarget[];
 }
 
 /** Zauber nach Grad, mit den Plätzen in der Überschrift; Suche und Filter wirken sofort im Browser. */
@@ -118,13 +123,10 @@ function SpellGroup(props: SpellListProps & { readonly group: SpellGroupModel })
 }
 
 function SpellRow(props: SpellListProps & { readonly row: SpellRowModel }) {
-  const t = useTranslations('characters.spells');
-  const editable = useSheetEditable();
   const [open, setOpen] = useState(false);
   const [casting, setCasting] = useState(false);
   const detailId = useId();
   const { row } = props;
-  const castable = editable && !props.castingBlocked && (row.castOptions.length > 0 || row.castsWithoutSlot);
   return (
     <li>
       <div className="flex items-center gap-2 py-1 pr-3 pl-1">
@@ -142,25 +144,50 @@ function SpellRow(props: SpellListProps & { readonly row: SpellRowModel }) {
           <RowSummary row={row} showClass={props.showClass} />
         </button>
         {row.preparable && <PrepareToggle characterId={props.characterId} row={row} />}
-        {castable && (
-          <button
-            type="button"
-            aria-expanded={casting}
-            onClick={() => setCasting(!casting)}
-            className={cn(
-              'min-h-9 rounded-lg border border-primary px-3 text-sm font-medium',
-              casting ? 'bg-primary text-primary-foreground' : 'text-buff-foreground hover:bg-secondary',
-            )}
-          >
-            {t('cast')}
-          </button>
-        )}
+        <CastControl {...props} casting={casting} onToggle={() => setCasting(!casting)} />
       </div>
       {casting && <CastPanel {...props} onDone={() => setCasting(false)} />}
       <div id={detailId} hidden={!open} className="px-4 pt-1 pb-4 sm:pl-11">
         {open && props.details[row.key]}
       </div>
     </li>
+  );
+}
+
+/** Zauber mit Wirkung öffnen den Dialog, alle anderen klappen die Plätze auf. */
+function CastControl(
+  props: SpellListProps & {
+    readonly row: SpellRowModel;
+    readonly casting: boolean;
+    readonly onToggle: () => void;
+  },
+) {
+  const t = useTranslations('characters.spells');
+  const editable = useSheetEditable();
+  const { row, casting } = props;
+  if (!editable || props.castingBlocked || (row.castOptions.length === 0 && !row.castsWithoutSlot)) {
+    return null;
+  }
+  return row.dialog !== null ? (
+    <CastDialog
+      characterId={props.characterId}
+      row={row}
+      dialog={row.dialog}
+      targets={props.targets}
+      concentratingOn={props.concentratingOn}
+    />
+  ) : (
+    <button
+      type="button"
+      aria-expanded={casting}
+      onClick={props.onToggle}
+      className={cn(
+        'min-h-9 rounded-lg border border-primary px-3 text-sm font-medium',
+        casting ? 'bg-primary text-primary-foreground' : 'text-buff-foreground hover:bg-secondary',
+      )}
+    >
+      {t('cast')}
+    </button>
   );
 }
 
@@ -209,7 +236,6 @@ function PrepareToggle(props: { readonly characterId: string; readonly row: Spel
 function CastPanel(props: SpellListProps & { readonly row: SpellRowModel; readonly onDone: () => void }) {
   const t = useTranslations('characters.spells');
   const { row } = props;
-  const endsConcentration = row.concentration && props.concentratingOn !== null && props.concentratingOn !== row.name;
   const cast = (poolId: string | null) => ({
     kind: 'state' as const,
     change: { kind: 'castSpell' as const, spellId: row.spellId, poolId },
@@ -244,7 +270,7 @@ function CastPanel(props: SpellListProps & { readonly row: SpellRowModel; readon
           </ChangeButton>
         )}
       </div>
-      {endsConcentration && (
+      {endsConcentration(row, props.concentratingOn) && (
         <p className="text-xs text-buff-foreground">{t('endsConcentration', { name: props.concentratingOn ?? '' })}</p>
       )}
     </div>

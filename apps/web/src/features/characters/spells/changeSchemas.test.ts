@@ -3,6 +3,15 @@ import { parseSpellChange } from './spellChangeSchema';
 import { parseStateChange } from './stateChangeSchema';
 
 describe('parseStateChange', () => {
+  it('Given ein Zauber mit Zielen, When geprüft wird, Then bleiben die Ziele erhalten', () => {
+    expect(parseStateChange({ kind: 'castSpell', spellId: '2014:segnen', poolId: null, targetIds: ['a'] })).toEqual({
+      kind: 'castSpell',
+      spellId: '2014:segnen',
+      poolId: null,
+      targetIds: ['a'],
+    });
+  });
+
   it('Given das Ende einer Wirkung, When geprüft wird, Then kommt es unverändert durch', () => {
     expect(parseStateChange({ kind: 'endEffect', effectId: 'e1' })).toEqual({ kind: 'endEffect', effectId: 'e1' });
   });
