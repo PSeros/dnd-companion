@@ -2,6 +2,7 @@ import {
   type Companion,
   type CompanionStatus,
   companionStatusOf,
+  type Effect,
   type HitPoints,
   type HitPointStatus,
   hitPointStatus,
@@ -25,6 +26,7 @@ export interface CompanionMember {
   readonly name: string;
   readonly hitPoints: HitPoints;
   readonly status: CompanionStatus;
+  readonly effects: readonly Effect[];
 }
 
 /** Alle gerufenen Wesen einer Kreatur: ein Medaillon an der Charakterkarte, ein Ring in der Liste */
@@ -117,6 +119,7 @@ function memberOf(companion: Companion): CompanionMember {
     name: companion.name,
     hitPoints: companion.hitPoints,
     status: companionStatusOf(companion),
+    effects: companion.effects,
   };
 }
 

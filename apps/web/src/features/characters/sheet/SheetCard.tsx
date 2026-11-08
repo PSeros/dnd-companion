@@ -42,6 +42,7 @@ import { companionMedallions } from '../companions/companionPresenter';
 import { cn } from '@/lib/utils';
 import { EffectBadges } from './EffectBadges';
 import { effectBadges } from './effectBadgePresenter';
+import { EffectNotices } from './EffectNotices';
 import { portraitUrl } from './portraitUrl';
 import { PortraitControls } from './PortraitControls';
 import { EditableOnly } from './SheetAccess';
@@ -103,6 +104,9 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
         </div>
       </div>
       <CardValues view={view} />
+      <EditableOnly>
+        <EffectNotices characterId={character.id} characterName={character.name} effects={character.state.effects} />
+      </EditableOnly>
     </aside>
   );
 }

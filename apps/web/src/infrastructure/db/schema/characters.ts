@@ -23,6 +23,9 @@ export type StoredCharacterBuild = Omit<
   };
 
 /** Ältere Spielstände kennen die Tiergestalt noch nicht; der Adapter ergänzt sie beim Lesen. */
+/** Wesen aus der Zeit vor den Wirkungen haben noch keine Liste. */
+export type StoredCompanion = Omit<Companion, 'effects'> & Partial<Pick<Companion, 'effects'>>;
+
 export type StoredCharacterState = Omit<CharacterState, 'wildShape'> & Partial<Pick<CharacterState, 'wildShape'>>;
 
 /** Aufbau, Spielstand, Inventar und Zauber als JSON: Sie ändern sich mit den Regeln, ohne dass jede Änderung eine Migration braucht. */
@@ -42,7 +45,7 @@ export const characters = pgTable(
     inventory: jsonb('inventory').$type<Inventory>().notNull().default(EMPTY_INVENTORY),
     spells: jsonb('spells').$type<readonly CharacterSpell[]>().notNull().default([]),
     wildShapeForms: jsonb('wild_shape_forms').$type<readonly string[]>().notNull().default([]),
-    companions: jsonb('companions').$type<readonly Companion[]>().notNull().default([]),
+    companions: jsonb('companions').$type<readonly StoredCompanion[]>().notNull().default([]),
     favoriteCreatureIds: jsonb('favorite_creature_ids').$type<readonly string[]>().notNull().default([]),
     notes: jsonb('notes').$type<CharacterNotes>().notNull().default(EMPTY_NOTES),
     profile: text('profile').notNull().default(''),

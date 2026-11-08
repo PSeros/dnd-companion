@@ -45,6 +45,27 @@ async function aTableWithElaria(browser: Browser, testInfo: TestInfo) {
   return { gm, lyra, lyraUser, campaignUrl, sheetUrl };
 }
 
+/** Ohne Kampf fragt die Live-Verbindung alle 5 Sekunden; dazu kommt das Neuladen der Seite. */
+const LIVE_TIMEOUT_MS = 15_000;
+
+/** Wie `aTableWithElaria`, dazu Morn mit Marik im selben Abenteuer; Lyra hat Segnen vorbereitet und den Reiter offen. */
+async function aTableWithElariaAndMarik(browser: Browser, testInfo: TestInfo) {
+  const table = await aTableWithElaria(browser, testInfo);
+  const { gm, lyra, lyraUser, campaignUrl, sheetUrl } = table;
+  const morn = await newPage(browser);
+  await registerViaPage(morn, aUser(testInfo, 'Morn'));
+  await createHighElfWizard(morn, 'Marik');
+  const marikUrl = morn.url();
+  await joinWith(morn, await inviteLink(gm, campaignUrl));
+  await morn.goto(`${marikUrl}?reiter=profil`);
+  await morn.getByRole('button', { name: 'Einbringen' }).click();
+  await expect(morn.getByRole('link', { name: 'Grabmal der Vernichtung' }).first()).toBeVisible();
+  await addPreparedSpell(lyraUser, { id: '2014:segnen', name: 'Segnen', level: 1, className: 'Magier' });
+  await lyra.goto(`${sheetUrl}?reiter=zauber`);
+  const castDialogRow = () => lyra.getByRole('listitem').filter({ has: lyra.getByRole('button', { name: /^Segnen/ }) });
+  return { ...table, morn, marikUrl, castDialogRow };
+}
+
 async function setHitPointRule(gm: Page, campaignUrl: string, rule: RegExp): Promise<void> {
   await gm.goto(`${campaignUrl}/rules`);
   await gm.getByRole('radio', { name: rule }).check();
@@ -164,20 +185,9 @@ test.describe('Helden im Abenteuer', () => {
   test('Given Elaria und Marik im Abenteuer, When Lyra Segnen wirken will, Then steht Marik nach der Abenteuer-Regel in der Zielliste', async ({
     browser,
   }, testInfo) => {
-    const { gm, lyra, lyraUser, campaignUrl, sheetUrl } = await aTableWithElaria(browser, testInfo);
-    const morn = await newPage(browser);
-    await registerViaPage(morn, aUser(testInfo, 'Morn'));
-    await createHighElfWizard(morn, 'Marik');
-    const marikUrl = morn.url();
-    await joinWith(morn, await inviteLink(gm, campaignUrl));
-    await morn.goto(`${marikUrl}?reiter=profil`);
-    await morn.getByRole('button', { name: 'Einbringen' }).click();
-    await expect(morn.getByRole('link', { name: 'Grabmal der Vernichtung' }).first()).toBeVisible();
-    await addPreparedSpell(lyraUser, { id: '2014:segnen', name: 'Segnen', level: 1, className: 'Magier' });
-    await lyra.goto(`${sheetUrl}?reiter=zauber`);
-    const row = lyra.getByRole('listitem').filter({ has: lyra.getByRole('button', { name: /^Segnen/ }) });
+    const { gm, lyra, campaignUrl, castDialogRow } = await aTableWithElariaAndMarik(browser, testInfo);
 
-    await row.getByRole('button', { name: 'Wirken' }).click();
+    await castDialogRow().getByRole('button', { name: 'Wirken' }).click();
 
     const dialog = lyra.getByRole('dialog', { name: 'Segnen' });
     await expect(dialog.getByRole('button', { name: /Elaria/ })).toContainText('7 / 7');
@@ -186,8 +196,44 @@ test.describe('Helden im Abenteuer', () => {
 
     await setHitPointRule(gm, campaignUrl, /Genaue Werte/);
     await lyra.reload();
-    await row.getByRole('button', { name: 'Wirken' }).click();
+    await castDialogRow().getByRole('button', { name: 'Wirken' }).click();
 
     await expect(dialog.getByRole('button', { name: /Marik/ })).toContainText('7 / 7');
+  });
+
+  test('Given Marik hat seinen Bogen offen, When Lyra Segnen auf ihn wirkt, Then erfährt er es sofort und die Wirkung endet mit ihrer Konzentration', async ({
+    browser,
+  }, testInfo) => {
+    test.slow();
+    const { lyra, morn, marikUrl, castDialogRow } = await aTableWithElariaAndMarik(browser, testInfo);
+    await morn.goto(marikUrl);
+    const dialog = lyra.getByRole('dialog', { name: 'Segnen' });
+    const castOnMarik = async () => {
+      await castDialogRow().getByRole('button', { name: 'Wirken' }).click();
+      await dialog.getByRole('button', { name: /Marik/ }).click();
+      await dialog.getByRole('button', { name: 'Wirken' }).click();
+      await expect(dialog).toBeHidden();
+    };
+    const badge = morn
+      .getByRole('complementary', { name: 'Charakterkarte' })
+      .getByRole('button', { name: 'Segnen öffnen' });
+
+    await castOnMarik();
+
+    const notice = morn.getByRole('status').filter({ hasText: 'Elaria wirkt Segnen auf dich' });
+    await expect(notice).toBeVisible({ timeout: LIVE_TIMEOUT_MS });
+    await expect(badge).toBeVisible();
+
+    await notice.getByRole('button', { name: 'Entfernen' }).click();
+    await expect(badge).toBeHidden();
+
+    await castOnMarik();
+    await expect(badge).toBeVisible({ timeout: LIVE_TIMEOUT_MS });
+
+    await lyra
+      .getByRole('complementary', { name: 'Charakterkarte' })
+      .getByRole('button', { name: 'Konzentration beenden' })
+      .click();
+    await expect(badge).toBeHidden({ timeout: LIVE_TIMEOUT_MS });
   });
 });

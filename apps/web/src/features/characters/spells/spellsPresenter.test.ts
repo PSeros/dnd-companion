@@ -4,10 +4,10 @@ import { aSpell } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import {
   castingTimingOf,
-  comradeTarget,
+  comradeTargets,
   endsConcentration,
   matchesSpellFilter,
-  ownCastTarget,
+  ownCastTargets,
   spellGroups,
 } from './spellsPresenter';
 
@@ -161,30 +161,65 @@ describe('Wirken mit Dialog', () => {
   });
 });
 
-describe('ownCastTarget', () => {
-  it('Given der eigene Charakter, Then stehen Kürzel und genaue TP auf der Kachel', () => {
-    const target = ownCastTarget(
-      { id: 'elaria', name: 'Elaria' },
-      { hitPoints: { current: 7, maximum: 14, temporary: 0 } },
-    );
+describe('ownCastTargets', () => {
+  const sheetWith = { hitPoints: { current: 7, maximum: 14, temporary: 0 } };
+  const wolf = { id: 'wolf', name: 'Wolf', hitPoints: { current: 9, maximum: 11, temporary: 0 } };
 
-    expect([target.id, target.name, target.initials, target.hitPoints]).toEqual(['elaria', 'Elaria', 'EL', '7 / 14']);
+  it('Given der eigene Charakter, Then stehen Kürzel und genaue TP auf der Kachel', () => {
+    const [target] = ownCastTargets({ id: 'elaria', name: 'Elaria', companions: [] }, sheetWith, t);
+
+    expect([target?.id, target?.name, target?.initials, target?.hitPoints, target?.dashed]).toEqual([
+      'elaria',
+      'Elaria',
+      'EL',
+      '7 / 14',
+      false,
+    ]);
+  });
+
+  it('Given ein eigenes Wesen, Then steht es gestrichelt mit genauen TP und seinem Helden da', () => {
+    const [, target] = ownCastTargets({ id: 'elaria', name: 'Elaria', companions: [wolf] }, sheetWith, t);
+
+    expect([target?.id, target?.name, target?.hitPoints, target?.dashed]).toEqual([
+      'wolf',
+      'characters.spells.companionOf(Wolf|Elaria)',
+      '9 / 11',
+      true,
+    ]);
   });
 });
 
-describe('comradeTarget', () => {
-  const marik = { id: asCharacterId('marik'), name: 'Marik' };
+describe('comradeTargets', () => {
+  const marik = { id: asCharacterId('marik'), name: 'Marik', companions: [] };
 
   it('Given genaue TP, Then stehen die Zahlen auf der Kachel', () => {
-    expect(comradeTarget({ ...marik, health: { kind: 'exact', current: 24, maximum: 52 } }).hitPoints).toBe('24 / 52');
+    const [target] = comradeTargets({ ...marik, health: { kind: 'exact', current: 24, maximum: 52 } }, t);
+
+    expect(target?.hitPoints).toBe('24 / 52');
   });
 
   it('Given nur der Zustand, Then stehen keine Zahlen auf der Kachel', () => {
-    expect(comradeTarget({ ...marik, health: { kind: 'status', status: 'wounded' } }).hitPoints).toBeNull();
+    const [target] = comradeTargets({ ...marik, health: { kind: 'status', status: 'wounded' } }, t);
+
+    expect(target?.hitPoints).toBeNull();
   });
 
   it('Given nichts sichtbar, Then stehen keine Zahlen auf der Kachel', () => {
-    expect(comradeTarget({ ...marik, health: { kind: 'hidden' } }).hitPoints).toBeNull();
+    const [target] = comradeTargets({ ...marik, health: { kind: 'hidden' } }, t);
+
+    expect(target?.hitPoints).toBeNull();
+  });
+
+  it('Given ein Wesen des Kameraden, Then folgt es ihm und steht gestrichelt da', () => {
+    const companions = [{ id: 'wolf', name: 'Wolf', health: { kind: 'hidden' } }] as const;
+
+    const [, target] = comradeTargets({ ...marik, health: { kind: 'hidden' }, companions }, t);
+
+    expect([target?.name, target?.hitPoints, target?.dashed]).toEqual([
+      'characters.spells.companionOf(Wolf|Marik)',
+      null,
+      true,
+    ]);
   });
 });
 

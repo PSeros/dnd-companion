@@ -1,19 +1,18 @@
 import {
   type BuildCatalog,
+  type CampaignId,
   type Character,
   type CharacterId,
   castingBlockedByWildShape,
   companionsAfterLongRest,
   concentrationEnded,
   druidLevelOf,
-  effectsAfterConcentrationEnds,
   type RestContext,
   resolveBuild,
   rulesetFor,
   type Spell,
   type UserId,
   withCompanions,
-  withoutConcentrationEffects,
   withState,
 } from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
@@ -23,7 +22,7 @@ import type { Repositories } from '../ports/unitOfWork';
 import { retryOnConflict } from '../encounters/encounterAccess';
 import { recordHeroChange } from '../encounters/recordHeroChange';
 import { buildCatalogFor } from './buildOptions';
-import { startsConcentration, withCastEffects } from './castEffects';
+import { castTargetIdsOf, partyAfterChange, startsConcentration } from './castEffects';
 import { characterSheet } from './characterSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { spellcastingContext } from './spellcastingContext';
@@ -42,52 +41,79 @@ export class ChangeCharacterState {
     const spells = await spellcastingContext(this.deps, input.actorId);
     await retryOnConflict(() =>
       this.deps.unitOfWork.run(async (repositories) => {
-        const { characters } = repositories;
-        const character = await loadOwnCharacter(characters, input);
+        const character = await loadOwnCharacter(repositories.characters, input);
         const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
         const context = changeContextOf(character, {
           catalog,
           spellById: spells.spellOf(character.edition),
           ids: this.deps.ids,
         });
-        const { state, concentrationBroken } = stateAfterChange(character, input.change, context);
-        const now = this.deps.clock.now();
-        await characters.save(withState(restedCompanions(character, { change: input.change, now }), state, now));
-        if (concentrationBroken) {
-          await endEffectsOnOtherTargets(repositories, { caster: character, now });
-        }
-        await recordHeroChange(repositories, { character, state, change: input.change });
+        const { change } = input;
+        const caster = await changeParty(repositories, { character, change, context, now: this.deps.clock.now() });
+        const spellOnTargets = castTargetIdsOf(change).length > 0 ? spellNameOf(change, context) : null;
+        await recordHeroChange(repositories, { character, state: caster.state, change, spellOnTargets });
       }),
     );
   }
 }
 
-/** Erst endet die alte Konzentration, dann kommt die neue Wirkung: Sonst fiele sie dem Ende gleich mit zum Opfer. */
-function stateAfterChange(character: Character, change: StateChange, context: StateChangeContext) {
-  const changed = applyStateChange(character.state, change, context);
-  const concentrationBroken = concentrationEnded(character.state, changed) || startsConcentration(change, context);
-  const cleared = concentrationBroken ? withoutConcentrationEffects(changed, character.id) : changed;
-  return { state: withCastEffects(cleared, change, { caster: character, context }), concentrationBroken };
+/** Speichert den Wirkenden und nur die Helden, die sich wirklich geändert haben; deren Bögen laden per Ereignis neu. */
+async function changeParty(
+  repositories: Pick<Repositories, 'characters' | 'events'>,
+  input: {
+    readonly character: Character;
+    readonly change: StateChange;
+    readonly context: StateChangeContext;
+    readonly now: Date;
+  },
+): Promise<Character> {
+  const { character, change, context, now } = input;
+  const state = applyStateChange(character.state, change, context);
+  const concentrationBroken = concentrationEnded(character.state, state) || startsConcentration(change, context);
+  const caster = withState(restedCompanions(character, { change, now }), state, now);
+  const others =
+    concentrationBroken || castTargetIdsOf(change).length > 0 ? await otherHeroes(repositories, caster) : [];
+  const [changedCaster = caster, ...changedOthers] = partyAfterChange([caster, ...others], {
+    caster,
+    concentrationBroken,
+    change,
+    context,
+    now,
+  });
+  await repositories.characters.save(changedCaster);
+  await saveReached(repositories, { before: others, after: changedOthers, campaignId: caster.campaignId });
+  return changedCaster;
 }
 
-/** Die übrigen Ziele im Abenteuer verlieren die gebundenen Wirkungen; das Weck-Ereignis lädt ihre Bögen neu. */
-async function endEffectsOnOtherTargets(
+async function saveReached(
   repositories: Pick<Repositories, 'characters' | 'events'>,
-  input: { readonly caster: Character; readonly now: Date },
+  input: {
+    readonly before: readonly Character[];
+    readonly after: readonly Character[];
+    readonly campaignId: CampaignId | null;
+  },
 ): Promise<void> {
-  const { id, campaignId } = input.caster;
-  if (campaignId === null) {
-    return;
+  const reached = input.after.filter((hero, index) => hero !== input.before[index]);
+  for (const hero of reached) {
+    await repositories.characters.save(hero);
   }
-  const targets = (await repositories.characters.findByCampaign(campaignId)).filter(
-    (hero) => hero.id !== id && effectsAfterConcentrationEnds(hero.state.effects, id).expired.length > 0,
-  );
-  for (const target of targets) {
-    await repositories.characters.save(withState(target, withoutConcentrationEffects(target.state, id), input.now));
+  if (reached.length > 0 && input.campaignId !== null) {
+    await repositories.events.record(input.campaignId, []);
   }
-  if (targets.length > 0) {
-    await repositories.events.record(campaignId, []);
+}
+
+async function otherHeroes(
+  repositories: Pick<Repositories, 'characters'>,
+  caster: Character,
+): Promise<readonly Character[]> {
+  if (caster.campaignId === null) {
+    return [];
   }
+  return (await repositories.characters.findByCampaign(caster.campaignId)).filter((hero) => hero.id !== caster.id);
+}
+
+function spellNameOf(change: StateChange, context: StateChangeContext): string | null {
+  return change.kind === 'castSpell' ? (context.spellById(change.spellId)?.name ?? null) : null;
 }
 
 /** Nach einer langen Rast kommen auch gebundene Gefährten heil zurück. */

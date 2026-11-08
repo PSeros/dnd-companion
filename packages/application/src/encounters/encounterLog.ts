@@ -17,4 +17,5 @@ export type EncounterLogEntry =
       readonly round: number;
       readonly name: string;
     }
+  | { readonly kind: 'effectCast'; readonly round: number; readonly name: string; readonly spell: string }
   | { readonly kind: 'started' | 'round'; readonly round: number };

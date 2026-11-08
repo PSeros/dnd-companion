@@ -4,9 +4,9 @@ import {
   addEffect,
   concentrationEnded,
   endEffect,
-  stateAfterTurnBoundaries,
+  afterTurnBoundaries,
   withoutConcentrationEffects,
-} from './characterEffects';
+} from './effectHolder';
 import type { Effect } from './effect';
 
 const untilRemoved = (id: string, overrides: Partial<Effect> = {}): Effect => ({
@@ -58,6 +58,12 @@ describe('withoutConcentrationEffects', () => {
 
     expect(idsOf(result)).toEqual(['hast', 'rüstung']);
   });
+
+  it('Given keine gebundene Wirkung, When die Konzentration endet, Then bleibt der Träger dasselbe Objekt', () => {
+    const state = withEffects(untilRemoved('rüstung'));
+
+    expect(withoutConcentrationEffects(state, 'elaria')).toBe(state);
+  });
 });
 
 describe('concentrationEnded', () => {
@@ -80,17 +86,17 @@ describe('concentrationEnded', () => {
   });
 });
 
-describe('stateAfterTurnBoundaries', () => {
+describe('afterTurnBoundaries', () => {
   const startOfElaria = [{ anchorId: 'elaria', boundary: 'startOfTurn' }] as const;
 
   it('Given eine Wirkung am Anker, When seine Zuggrenze kommt, Then läuft sie eine Runde kürzer', () => {
-    const result = stateAfterTurnBoundaries(withEffects(forRounds('segnen', 10)), startOfElaria);
+    const result = afterTurnBoundaries(withEffects(forRounds('segnen', 10)), startOfElaria);
 
     expect(result.effects).toEqual([forRounds('segnen', 9)]);
   });
 
   it('Given die letzte Runde, When die Zuggrenze kommt, Then endet die Wirkung', () => {
-    const result = stateAfterTurnBoundaries(withEffects(forRounds('segnen', 1)), startOfElaria);
+    const result = afterTurnBoundaries(withEffects(forRounds('segnen', 1)), startOfElaria);
 
     expect(result.effects).toEqual([]);
   });
@@ -98,7 +104,7 @@ describe('stateAfterTurnBoundaries', () => {
   it('Given keine passende Wirkung, When die Zuggrenze kommt, Then bleibt der Spielstand dasselbe Objekt', () => {
     const state = withEffects(untilRemoved('rüstung'));
 
-    const result = stateAfterTurnBoundaries(state, startOfElaria);
+    const result = afterTurnBoundaries(state, startOfElaria);
 
     expect(result).toBe(state);
   });

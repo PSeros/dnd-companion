@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
+import { effectBadges } from '../sheet/effectBadgePresenter';
+import { ChangeButton } from '../spells/ChangeButton';
 import { CompanionAmountControls } from './CompanionAmountControls';
 import { type CompanionMedallion, type CompanionMember, hitPointColor, hitPointRingOf } from './companionPresenter';
 
@@ -40,7 +42,42 @@ export function CompanionMemberPanel(props: {
         </div>
       </div>
       <CompanionAmountControls characterId={props.characterId} companionId={member.id} place={props.place} />
+      <MemberEffects characterId={props.characterId} member={member} />
     </section>
+  );
+}
+
+/** Wirkungen auf dem Wesen; beenden darf nur der Besitzer, für alle anderen verschwindet der Knopf. */
+function MemberEffects(props: { readonly characterId: string; readonly member: CompanionMember }) {
+  const t = useTranslations();
+  const { member } = props;
+  const badges = effectBadges({ effects: member.effects, dying: null }, t);
+  if (badges.length === 0) {
+    return null;
+  }
+  return (
+    <ul aria-label={t('characters.sheet.effects')} className="space-y-1.5">
+      {badges.map((badge) => (
+        <li
+          key={badge.key}
+          className="flex items-center justify-between gap-2 rounded-lg border border-buff-border bg-secondary/40 py-1 pr-1 pl-2.5 text-sm"
+        >
+          <span className="min-w-0 text-heading">
+            {badge.name} <span className="text-xs text-muted-foreground">{badge.duration}</span>
+          </span>
+          <ChangeButton
+            characterId={props.characterId}
+            request={{
+              kind: 'companions',
+              change: { kind: 'endEffect', companionId: member.id, effectId: badge.key },
+            }}
+            className="min-h-9 shrink-0 rounded-lg border px-2.5 text-xs hover:bg-secondary"
+          >
+            {t('characters.effects.end')}
+          </ChangeButton>
+        </li>
+      ))}
+    </ul>
   );
 }
 

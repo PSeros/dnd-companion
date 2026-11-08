@@ -1,4 +1,5 @@
 import {
+  afterTurnBoundaries,
   asCharacterId,
   type Campaign,
   type CampaignId,
@@ -8,11 +9,10 @@ import {
   heroCombatant,
   type HeroCombatant,
   type Monster,
-  stateAfterTurnBoundaries,
   turnBoundaries,
   type TurnBoundaryEvent,
+  updateEffectHolders,
   type UserId,
-  withState,
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { referencedItems } from '../characters/referencedItems';
@@ -103,9 +103,9 @@ async function tickHeroEffects(
   },
 ): Promise<void> {
   for (const hero of input.heroes) {
-    const state = stateAfterTurnBoundaries(hero.state, input.boundaries);
-    if (state !== hero.state) {
-      await repositories.characters.save(withState(hero, state, input.now));
+    const next = updateEffectHolders(hero, (holder) => afterTurnBoundaries(holder, input.boundaries), input.now);
+    if (next !== hero) {
+      await repositories.characters.save(next);
     }
   }
 }

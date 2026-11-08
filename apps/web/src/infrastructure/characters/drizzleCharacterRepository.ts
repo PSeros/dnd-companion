@@ -9,12 +9,13 @@ import {
   type CharacterId,
   characterNotes,
   type CharacterState,
+  type Companion,
   type UserId,
 } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { characters } from '../db/schema';
-import type { StoredCharacterBuild, StoredCharacterState } from '../db/schema/characters';
+import type { StoredCharacterBuild, StoredCharacterState, StoredCompanion } from '../db/schema/characters';
 import {
   buildWithCurrentIds,
   inventoryWithCurrentIds,
@@ -108,6 +109,10 @@ function buildOf(stored: StoredCharacterBuild): CharacterBuild {
   };
 }
 
+function companionOf(stored: StoredCompanion): Companion {
+  return { ...stored, effects: stored.effects ?? [] };
+}
+
 function stateOf(stored: StoredCharacterState): CharacterState {
   return { ...stored, wildShape: stored.wildShape ?? null };
 }
@@ -124,7 +129,7 @@ function toCharacter(row: CharacterRow): Character {
     inventory: inventoryWithCurrentIds(inventoryWithDefaults(row.inventory), row.edition),
     spells: spellsWithCurrentIds(row.spells, row.edition),
     wildShapeForms: row.wildShapeForms,
-    companions: row.companions,
+    companions: row.companions.map(companionOf),
     favoriteCreatureIds: row.favoriteCreatureIds,
     // Ältere Zeilen haben nicht jedes Notizfeld.
     notes: characterNotes(row.notes),

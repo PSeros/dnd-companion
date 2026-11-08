@@ -1160,6 +1160,8 @@
       "from": "von {name}",
       "concentration": "hält mit Konzentration",
       "end": "Beenden",
+      "castsOnYou": "wirkt {name} auf dich",
+      "remove": "Entfernen",
       "more": "+{count}"
     },
     "spells": {
@@ -1201,6 +1203,7 @@
       "castWith": "Welchen Platz verbrauchen?",
       "targets": "Ziele",
       "targetCount": "{count} von {maximum}",
+      "companionOf": "{creature} von {owner}",
       "pactOption": "Paktplatz {grade}",
       "free": "{count} frei",
       "withoutSlot": "Ohne Platz",
@@ -1799,6 +1802,7 @@
       "conditionEnded": "{name}: {condition} endet",
       "defeated": "{name} besiegt",
       "dropped": "{name} fällt auf 0 TP",
+      "effectCast": "{name} wirkt {spell}",
       "joined": "{name} kommt dazu",
       "left": "{name} verlässt den Kampf",
       "revealed": "{name} aufgedeckt",

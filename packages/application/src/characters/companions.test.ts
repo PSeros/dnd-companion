@@ -167,3 +167,37 @@ describe('Trefferpunkte der Gefährten', () => {
     expect((await companions())[0]?.hitPoints.current).toBe(7);
   });
 });
+
+describe('Wirkung auf einem Wesen beenden', () => {
+  const blessing = { name: 'Segnen', source: 'spell', changes: [], duration: { kind: 'untilRemoved' } } as const;
+
+  async function aWolfWithBlessing() {
+    const characters = new CharacterTestbed(CATALOG);
+    const lyra = characters.user('Lyra');
+    const characterId = await characters.characterOf(lyra);
+    const change = (next: CompanionChange) =>
+      characters.changeCompanions.execute({ actorId: lyra, characterId, change: next });
+    await change(favorite);
+    await change({ kind: 'call', creatureId: WOLF, count: 1, bonded: false });
+    const wolf = () =>
+      characters.getCharacter.execute({ actorId: lyra, characterId }).then((view) => view.character.companions[0]);
+    await characters.seedCompanionEffect(characterId, { ...blessing, id: 'segen' });
+    return { change, wolf, companionId: (await wolf())?.id ?? '' };
+  }
+
+  it('Given ein gesegneter Wolf, When der Besitzer die Wirkung beendet, Then ist sie weg', async () => {
+    const { change, wolf, companionId } = await aWolfWithBlessing();
+
+    await change({ kind: 'endEffect', companionId, effectId: 'segen' });
+
+    expect((await wolf())?.effects).toEqual([]);
+  });
+
+  it('Given ein unbekanntes Wesen, When eine Wirkung beendet werden soll, Then wird abgelehnt', async () => {
+    const { change } = await aWolfWithBlessing();
+
+    await expect(change({ kind: 'endEffect', companionId: 'fremd', effectId: 'segen' })).rejects.toThrow(
+      CompanionError,
+    );
+  });
+});

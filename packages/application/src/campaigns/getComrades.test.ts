@@ -1,11 +1,11 @@
 import type { HitPointVisibility, UserId } from '@dnd/domain';
-import { CharacterTestbed } from '@dnd/testing';
+import { aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError } from '../errors';
 
 /** Mira leitet. Lyra spielt Elaria, Morn spielt Marik; Marik hat 2 von 7 TP. */
 async function aParty(rule: HitPointVisibility) {
-  const bed = new CharacterTestbed();
+  const bed = new CharacterTestbed({ ...CHARACTER_CATALOG, monsters: [aMonster({ name: 'Wolf' })] });
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
   const morn = bed.user('Morn');
@@ -31,7 +31,7 @@ describe('GetComrades', () => {
     const { lyra, elaria, marik, comradesOf } = await aParty('exact');
 
     expect(await comradesOf(lyra, elaria)).toEqual([
-      { id: marik, name: 'Marik', health: { kind: 'exact', current: 2, maximum: 7 } },
+      { id: marik, name: 'Marik', health: { kind: 'exact', current: 2, maximum: 7 }, companions: [] },
     ]);
   });
 
@@ -63,6 +63,30 @@ describe('GetComrades', () => {
       ['Thorek', 'exact'],
     ]);
   });
+
+  it.each([
+    ['exact', { kind: 'exact', current: 11, maximum: 11 }],
+    ['hidden', { kind: 'hidden' }],
+  ] as const)(
+    'Given ein gerufener Wolf, When die Regel %s gilt, Then folgt er der Sichtbarkeit seines Helden',
+    async (kind, health) => {
+      const { bed, lyra, morn, elaria, marik, comradesOf } = await aParty(kind === 'exact' ? 'exact' : 'none');
+      await bed.changeCompanions.execute({
+        actorId: morn,
+        characterId: marik,
+        change: { kind: 'favorite', creatureId: '2014:wolf' },
+      });
+      await bed.changeCompanions.execute({
+        actorId: morn,
+        characterId: marik,
+        change: { kind: 'call', creatureId: '2014:wolf', count: 1, bonded: false },
+      });
+
+      const [comrade] = await comradesOf(lyra, elaria);
+
+      expect(comrade?.companions.map((companion) => [companion.name, companion.health])).toEqual([['Wolf', health]]);
+    },
+  );
 
   it('Given ein Charakter ohne Abenteuer, When die Kameraden geladen werden, Then gibt es keine', async () => {
     const { bed, lyra, comradesOf } = await aParty('exact');

@@ -1,7 +1,8 @@
-import { type Effect, InvalidCastTargetsError, NO_ENTRY_MECHANICS } from '@dnd/domain';
-import { aSpell, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
+import { type CharacterId, type Effect, InvalidCastTargetsError, NO_ENTRY_MECHANICS, type UserId } from '@dnd/domain';
+import { aMonster, aSpell, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError } from '../errors';
+import type { EncounterChange } from '../encounters/encounterChange';
 import type { SpellChange } from './spellChange';
 import type { StateChange } from './stateChange';
 
@@ -24,6 +25,8 @@ const BLESS = aSpell({
   },
 });
 
+const WOLF = aMonster({ name: 'Wolf' });
+
 const learn = (spellId: string): SpellChange => ({ kind: 'learn', spellId, className: 'Magier' });
 const prepare = (spellId: string): SpellChange => ({
   kind: 'setPrepared',
@@ -42,7 +45,11 @@ const blessing = (overrides: Partial<Effect> = {}): Omit<Effect, 'id'> => ({
 
 /** Mira leitet. Lyra spielt die Magierin Elaria, Morn spielt Marik; beide sind im selben Abenteuer. */
 async function aParty() {
-  const bed = new CharacterTestbed({ ...CHARACTER_CATALOG, spells: [...(CHARACTER_CATALOG.spells ?? []), BLESS] });
+  const bed = new CharacterTestbed({
+    ...CHARACTER_CATALOG,
+    spells: [...(CHARACTER_CATALOG.spells ?? []), BLESS],
+    monsters: [WOLF],
+  });
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
   const morn = bed.user('Morn');
@@ -60,11 +67,26 @@ async function aParty() {
   const changeMarik = (change: StateChange) => bed.changeState.execute({ actorId: morn, characterId: marik, change });
   const effectsOf = async (actorId: typeof lyra, characterId: typeof elaria) =>
     (await bed.getCharacter.execute({ actorId, characterId })).character.state.effects;
+  const callWolf = async (actorId: UserId, characterId: CharacterId) => {
+    await bed.changeCompanions.execute({ actorId, characterId, change: { kind: 'favorite', creatureId: WOLF.id } });
+    await bed.changeCompanions.execute({
+      actorId,
+      characterId,
+      change: { kind: 'call', creatureId: WOLF.id, count: 1, bonded: false },
+    });
+    const { character } = await bed.getCharacter.execute({ actorId, characterId });
+    return character.companions[0]?.id ?? '';
+  };
+  const wolfEffectsOf = async (actorId: UserId, characterId: CharacterId) =>
+    (await bed.getCharacter.execute({ actorId, characterId })).character.companions[0]?.effects ?? [];
   return {
     bed,
+    mira,
     lyra,
     morn,
     campaignId,
+    callWolf,
+    wolfEffectsOf,
     elaria,
     marik,
     changeElaria,
@@ -236,10 +258,11 @@ describe('Wirken mit Ziel', () => {
     expect(await mariksEffects()).toEqual([]);
   });
 
-  it('Given ein fremdes Ziel, When Elaria darauf wirkt, Then wird abgelehnt und kein Platz verbraucht', async () => {
-    const { bed, lyra, elaria, marik, changeElaria } = await aParty();
+  it('Given ein Ziel außerhalb des Abenteuers, When Elaria darauf wirkt, Then wird abgelehnt und kein Platz verbraucht', async () => {
+    const { bed, lyra, morn, elaria, changeElaria } = await aParty();
+    const stranger = await bed.characterOf(morn, 'Fremd');
 
-    await expect(changeElaria(blessOn(marik))).rejects.toThrow(InvalidCastTargetsError);
+    await expect(changeElaria(blessOn(stranger))).rejects.toThrow(InvalidCastTargetsError);
 
     const { sheet } = await bed.getCharacter.execute({ actorId: lyra, characterId: elaria });
     expect(sheet?.resources.find(({ pool }) => pool.id === 'spellSlot:1')?.remaining).toBe(2);
@@ -257,5 +280,152 @@ describe('Wirken mit Ziel', () => {
     await expect(
       changeElaria({ kind: 'castSpell', spellId: DETECT_MAGIC, poolId: null, targetIds: [elaria] }),
     ).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given vier Ziele bei drei erlaubten, When gewirkt wird, Then wird abgelehnt', async () => {
+    const { lyra, morn, elaria, marik, callWolf, changeElaria } = await aParty();
+    const ownWolf = await callWolf(lyra, elaria);
+    const mariksWolf = await callWolf(morn, marik);
+
+    await expect(changeElaria(blessOn(elaria, marik, ownWolf, mariksWolf))).rejects.toThrow(InvalidCastTargetsError);
+  });
+});
+
+describe('Wirken auf andere', () => {
+  const blessOn = (...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: BLESS.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+  });
+
+  it('Given Marik im Abenteuer, When Elaria Segnen auf ihn wirkt, Then trägt er es und sie nicht', async () => {
+    const { elaria, marik, changeElaria, elariasEffects, mariksEffects } = await aParty();
+
+    await changeElaria(blessOn(marik));
+
+    expect([
+      await elariasEffects(),
+      (await mariksEffects()).map(({ casterName, concentrationOf }) => [casterName, concentrationOf]),
+    ]).toEqual([[], [['Elaria', elaria]]]);
+  });
+
+  it('Given beide als Ziel, When Elaria wirkt, Then haben beide ihre eigene Kennung', async () => {
+    const { elaria, marik, changeElaria, elariasEffects, mariksEffects } = await aParty();
+
+    await changeElaria(blessOn(elaria, marik));
+
+    expect((await elariasEffects())[0]?.id).not.toBe((await mariksEffects())[0]?.id);
+  });
+
+  it('Given Mariks Wolf als Ziel, When Elaria wirkt, Then trägt nur der Wolf die Wirkung', async () => {
+    const { morn, marik, callWolf, wolfEffectsOf, changeElaria, mariksEffects } = await aParty();
+    const wolf = await callWolf(morn, marik);
+
+    await changeElaria(blessOn(wolf));
+
+    expect([namesOf(await wolfEffectsOf(morn, marik)), await mariksEffects()]).toEqual([['Segnen'], []]);
+  });
+
+  it('Given der eigene Wolf als Ziel, When Elaria wirkt, Then trägt er die Wirkung', async () => {
+    const { lyra, elaria, callWolf, wolfEffectsOf, changeElaria } = await aParty();
+    const wolf = await callWolf(lyra, elaria);
+
+    await changeElaria(blessOn(wolf));
+
+    expect(namesOf(await wolfEffectsOf(lyra, elaria))).toEqual(['Segnen']);
+  });
+
+  it('Given Segnen auf Marik und Wölfen, When die Konzentration endet, Then enden alle', async () => {
+    const { lyra, morn, elaria, marik, callWolf, wolfEffectsOf, changeElaria, mariksEffects } = await aParty();
+    const ownWolf = await callWolf(lyra, elaria);
+    const mariksWolf = await callWolf(morn, marik);
+    await changeElaria(blessOn(marik, ownWolf, mariksWolf));
+
+    await changeElaria({ kind: 'endConcentration' });
+
+    expect([await mariksEffects(), await wolfEffectsOf(lyra, elaria), await wolfEffectsOf(morn, marik)]).toEqual([
+      [],
+      [],
+      [],
+    ]);
+  });
+
+  it('Given Segnen auf Marik, When Elaria es neu auf ihn wirkt, Then liegt es nur einmal auf ihm', async () => {
+    const { marik, changeElaria, mariksEffects } = await aParty();
+    await changeElaria(blessOn(marik));
+
+    await changeElaria(blessOn(marik));
+
+    expect(namesOf(await mariksEffects())).toEqual(['Segnen']);
+  });
+
+  it('Given Segnen auf Marik, When er es beendet, Then behält Elaria ihres', async () => {
+    const { elaria, marik, changeElaria, changeMarik, elariasEffects, mariksEffects } = await aParty();
+    await changeElaria(blessOn(elaria, marik));
+    const [own] = await mariksEffects();
+
+    await changeMarik({ kind: 'endEffect', effectId: own?.id ?? '' });
+
+    expect([namesOf(await elariasEffects()), await mariksEffects()]).toEqual([['Segnen'], []]);
+  });
+
+  it('Given Segnen auf Marik, When gewirkt wird, Then lädt sein Bogen neu', async () => {
+    const { bed, campaignId, marik, changeElaria } = await aParty();
+    const before = await bed.latestCampaignEvent.execute({ campaignIds: [campaignId] });
+
+    await changeElaria(blessOn(marik));
+
+    expect(await bed.latestCampaignEvent.execute({ campaignIds: [campaignId] })).toBeGreaterThan(before);
+  });
+
+  it('Given nur auf sich selbst, When gewirkt wird, Then bleibt das Abenteuer still', async () => {
+    const { bed, campaignId, elaria, changeElaria } = await aParty();
+    const before = await bed.latestCampaignEvent.execute({ campaignIds: [campaignId] });
+
+    await changeElaria(blessOn(elaria));
+
+    expect(await bed.latestCampaignEvent.execute({ campaignIds: [campaignId] })).toBe(before);
+  });
+});
+
+describe('Wirkungen auf Wesen im Kampf', () => {
+  /** Elaria und Marik gegen einen Wolf; Elaria beginnt. Mariks Wolf trägt Segnen. */
+  async function aFightWithBlessedWolf() {
+    const party = await aParty();
+    const { bed, mira, lyra, morn, campaignId, elaria, marik, callWolf, changeElaria } = party;
+    const wolf = await callWolf(morn, marik);
+    const encounterId = await bed.createEncounter.execute({ actorId: mira, campaignId, name: 'Hinterhalt' });
+    const edit = (change: EncounterChange) =>
+      bed.changeEncounter.execute({ actorId: mira, campaignId, encounterId, change });
+    await edit({ kind: 'addFoes', monsterId: WOLF.id, count: 1, initiative: 1 });
+    await bed.recallEncounter.execute({ actorId: mira, campaignId, encounterId });
+    const liveId = (await bed.getEncounter.execute({ actorId: mira, campaignId }))?.id ?? encounterId;
+    const change = (next: EncounterChange) =>
+      bed.changeEncounter.execute({ actorId: mira, campaignId, encounterId: liveId, change: next });
+    await change({ kind: 'requestInitiative' });
+    await bed.enterInitiative.execute({ actorId: lyra, characterId: elaria, initiative: 20 });
+    await bed.enterInitiative.execute({ actorId: morn, characterId: marik, initiative: 10 });
+    await change({ kind: 'start' });
+    await changeElaria({ kind: 'castSpell', spellId: BLESS.id, poolId: 'spellSlot:1', targetIds: [wolf] });
+    return { ...party, change };
+  }
+
+  it('Given Segnen auf einem Wesen, When Elarias Zug wieder beginnt, Then läuft es eine Runde kürzer', async () => {
+    const { morn, marik, wolfEffectsOf, change } = await aFightWithBlessedWolf();
+    await change({ kind: 'next' });
+    await change({ kind: 'next' });
+
+    await change({ kind: 'next' });
+
+    expect((await wolfEffectsOf(morn, marik)).map(({ duration }) => duration)).toMatchObject([{ remaining: 9 }]);
+  });
+
+  it('Given ein laufender Kampf, When Elaria auf ein Ziel wirkt, Then steht es im Verlauf der SL', async () => {
+    const { bed, mira, campaignId } = await aFightWithBlessedWolf();
+
+    const encounter = await bed.getEncounter.execute({ actorId: mira, campaignId });
+
+    expect(encounter?.log[0]).toEqual({ kind: 'effectCast', round: 1, name: 'Elaria', spell: 'Segnen' });
   });
 });

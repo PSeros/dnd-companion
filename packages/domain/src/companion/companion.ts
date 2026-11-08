@@ -1,6 +1,7 @@
 import type { Monster } from '../compendium/monster';
 import { InvalidHitPointChangeError } from '../combat/characterHitPoints';
 import { grantTemporaryHitPoints, heal, type HitPoints, takeDamage } from '../combat/hitPoints';
+import type { Effect } from '../effects/effect';
 
 /** Ein gerufenes Wesen mit eigener Kopie des Wertekastens, damit ein entferntes Paket ihm nichts tut */
 export interface Companion {
@@ -8,6 +9,7 @@ export interface Companion {
   readonly name: string;
   readonly creature: Monster;
   readonly hitPoints: HitPoints;
+  readonly effects: readonly Effect[];
 }
 
 export type CompanionStatus = 'active' | 'fallen';
@@ -37,6 +39,7 @@ export function newCompanions(creature: Monster, ids: readonly string[]): readon
     name: numbered ? `${creature.name} ${index + 1}` : creature.name,
     creature,
     hitPoints: { current: creature.hitPoints, maximum: creature.hitPoints, temporary: 0 },
+    effects: [],
   }));
 }
 

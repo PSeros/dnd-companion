@@ -45,7 +45,7 @@ export {
   type HeroCompanion,
   type HeroView,
 } from './campaigns/getCampaignHeroes';
-export { type ComradeView, GetComrades } from './campaigns/getComrades';
+export { type ComradeCompanionView, type ComradeView, GetComrades } from './campaigns/getComrades';
 export type { HeroHealth } from './campaigns/heroHealth';
 export type { HeroStats } from './campaigns/heroStats';
 export { RemoveMember, type RemoveMemberInput } from './campaigns/removeMember';

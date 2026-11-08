@@ -1,8 +1,10 @@
-import type { CharacterSpellsView, CharacterSpellView, ComradeView } from '@dnd/application';
+import type { CharacterSpellsView, CharacterSpellView, ComradeView, HeroHealth } from '@dnd/application';
 import {
   type ActionTargets,
+  type Companion,
   type DerivedSheet,
   type EntryAction,
+  type HitPoints,
   matchesSearch,
   type ResourceValue,
   type Spell,
@@ -60,7 +62,8 @@ export interface CastTarget {
   readonly ring: string;
   /** Null, wenn die Abenteuer-Regel keine Zahlen erlaubt */
   readonly hitPoints: string | null;
-  readonly selectable: boolean;
+  /** Gerufene Wesen stehen gestrichelt da. */
+  readonly dashed: boolean;
 }
 
 export interface SpellRowModel {
@@ -211,37 +214,72 @@ function changeTextsOf(action: EntryAction, t: Translate): readonly string[] {
   return action.kind === 'effect' ? action.changes.map((change) => effectText(change, t)) : [];
 }
 
-/** Der eigene Charakter steht immer mit genauen TP da. */
-export function ownCastTarget(
-  character: { readonly id: string; readonly name: string },
+/** Der eigene Charakter und seine Wesen stehen immer mit genauen TP da. */
+export function ownCastTargets(
+  character: {
+    readonly id: string;
+    readonly name: string;
+    readonly companions: readonly Pick<Companion, 'id' | 'name' | 'hitPoints'>[];
+  },
   sheet: Pick<DerivedSheet, 'hitPoints'>,
-): CastTarget {
-  const { current, maximum } = sheet.hitPoints;
+  t: Translate,
+): CastTarget[] {
+  const exact = ({ current, maximum }: HitPoints) => `${current} / ${maximum}`;
+  return [
+    {
+      ...identityOf(character),
+      ring: ringOfHitPoints(sheet.hitPoints),
+      hitPoints: exact(sheet.hitPoints),
+      dashed: false,
+    },
+    ...character.companions.map(({ id, name, hitPoints }) => ({
+      ...companionIdentity({ id, name }, { owner: character.name, t }),
+      ring: ringOfHitPoints(hitPoints),
+      hitPoints: exact(hitPoints),
+      dashed: true,
+    })),
+  ];
+}
+
+/** Kameraden und ihre Wesen: so viel, wie die Abenteuer-Regel dem Betrachter erlaubt */
+export function comradeTargets(comrade: ComradeView, t: Translate): CastTarget[] {
+  return [
+    { ...identityOf(comrade), ...visibleHealth(comrade.health), dashed: false },
+    ...comrade.companions.map((companion) => ({
+      ...companionIdentity(companion, { owner: comrade.name, t }),
+      ...visibleHealth(companion.health),
+      dashed: true,
+    })),
+  ];
+}
+
+function identityOf(entry: {
+  readonly id: string;
+  readonly name: string;
+}): Pick<CastTarget, 'id' | 'name' | 'initials'> {
+  return { id: entry.id, name: entry.name, initials: entry.name.slice(0, 2).toUpperCase() };
+}
+
+/** Das Kürzel kommt vom Wesen, der Name nennt auch seinen Helden: „Wolf von Arwen“ */
+function companionIdentity(
+  companion: { readonly id: string; readonly name: string },
+  context: { readonly owner: string; readonly t: Translate },
+): Pick<CastTarget, 'id' | 'name' | 'initials'> {
   return {
-    id: character.id,
-    name: character.name,
-    initials: initialsOf(character.name),
-    ring: ringBackground(hitPointRingOf(sheet.hitPoints)),
-    hitPoints: `${current} / ${maximum}`,
-    selectable: true,
+    ...identityOf(companion),
+    name: context.t('characters.spells.companionOf', { creature: companion.name, owner: context.owner }),
   };
 }
 
-/** Kameraden stehen schon in der Liste; wählbar werden sie, sobald Wirkungen sie erreichen können. */
-export function comradeTarget(comrade: ComradeView): CastTarget {
-  const { health } = comrade;
+function ringOfHitPoints(hitPoints: HitPoints): string {
+  return ringBackground(hitPointRingOf(hitPoints));
+}
+
+function visibleHealth(health: HeroHealth): Pick<CastTarget, 'ring' | 'hitPoints'> {
   return {
-    id: comrade.id,
-    name: comrade.name,
-    initials: initialsOf(comrade.name),
     ring: healthRing(health),
     hitPoints: health.kind === 'exact' ? `${health.current} / ${health.maximum}` : null,
-    selectable: false,
   };
-}
-
-function initialsOf(name: string): string {
-  return name.slice(0, 2).toUpperCase();
 }
 
 export function endsConcentration(

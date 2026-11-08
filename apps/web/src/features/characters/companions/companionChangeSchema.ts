@@ -22,6 +22,7 @@ const changeSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('damage'), companionId: id, amount }),
   z.strictObject({ kind: z.literal('heal'), companionId: id, amount }),
   z.strictObject({ kind: z.literal('temporaryHitPoints'), companionId: id, amount }),
+  z.strictObject({ kind: z.literal('endEffect'), companionId: id, effectId: id }),
 ]);
 
 export function parseCompanionChange(input: unknown): CompanionChange | null {

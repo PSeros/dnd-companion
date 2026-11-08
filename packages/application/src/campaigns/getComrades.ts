@@ -6,10 +6,18 @@ import { type HealthViewer, healthOf, type HeroHealth, visibilityFor } from './h
 import { heroStatsOf, type StatsOf } from './heroStats';
 import { loadCampaignForMember } from './loadCampaignForMember';
 
+export interface ComradeCompanionView {
+  readonly id: string;
+  readonly name: string;
+  readonly health: HeroHealth;
+}
+
 export interface ComradeView {
   readonly id: CharacterId;
   readonly name: string;
   readonly health: HeroHealth;
+  /** Gerufene Wesen; ihre TP sind so sichtbar wie die des Helden */
+  readonly companions: readonly ComradeCompanionView[];
 }
 
 /** Die anderen Helden im Abenteuer eines eigenen Charakters: mögliche Ziele seiner Zauber */
@@ -61,6 +69,11 @@ function comradeOf(
       id: hero.id,
       name: hero.name,
       health: healthOf(stats.hitPoints, { maximum: stats.hitPointMaximum, visibility }),
+      companions: hero.companions.map(({ id, name, hitPoints }) => ({
+        id,
+        name,
+        health: healthOf(hitPoints.current, { maximum: hitPoints.maximum, visibility }),
+      })),
     },
   ];
 }

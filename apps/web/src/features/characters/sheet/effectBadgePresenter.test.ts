@@ -1,6 +1,6 @@
 import type { Effect } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { effectBadges } from './effectBadgePresenter';
+import { effectBadges, effectsFromOthers } from './effectBadgePresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
 
@@ -74,5 +74,21 @@ describe('effectBadges', () => {
     const effect = anEffect({ source: 'condition', condition: 'unconscious' });
 
     expect(effectBadges({ effects: [effect], dying: 'dying' }, t)).toHaveLength(1);
+  });
+});
+
+describe('effectsFromOthers', () => {
+  it('Given eine Wirkung eines Kameraden, Then wird sie angekündigt', () => {
+    const effect = anEffect({ casterName: 'Elaria' });
+
+    expect(effectsFromOthers([effect], 'Marik')).toEqual([effect]);
+  });
+
+  it('Given eine eigene Wirkung, Then wird sie nicht angekündigt', () => {
+    expect(effectsFromOthers([anEffect({ casterName: 'Marik' })], 'Marik')).toEqual([]);
+  });
+
+  it('Given eine Wirkung ohne Wirker, Then wird sie nicht angekündigt', () => {
+    expect(effectsFromOthers([anEffect()], 'Marik')).toEqual([]);
   });
 });

@@ -30,6 +30,11 @@ export function effectBadges(
   return isUnconsciousFromHitPoints(input) ? [...badges, unconsciousBadge(t)] : badges;
 }
 
+/** Nur was ein anderer gewirkt hat, wird angekündigt. */
+export function effectsFromOthers(effects: readonly Effect[], ownName: string): readonly Effect[] {
+  return effects.filter(({ casterName }) => casterName !== undefined && casterName !== ownName);
+}
+
 function badgeOf(effect: Effect, t: Translate): EffectBadge {
   const { condition } = effect;
   return {

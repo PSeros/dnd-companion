@@ -38,7 +38,7 @@ import {
   UpdateCharacterNotes,
   UpdateCharacterProfile,
 } from '@dnd/application';
-import { type CharacterBuild, type CharacterId, EMPTY_BUILD, type UserId } from '@dnd/domain';
+import { type CharacterBuild, type CharacterId, type Effect, EMPTY_BUILD, type UserId } from '@dnd/domain';
 import { aBackground, aClass, aFeature, anItem, aSpecies, aSpell } from './compendiumBuilders';
 import { CompendiumTestbed } from './compendiumTestbed';
 import type { CatalogContent } from './inMemoryCompendiumCatalog';
@@ -272,6 +272,19 @@ export class CharacterTestbed extends CompendiumTestbed {
     this.changeAdjustments = new ChangeAdjustments(deps);
     this.getLevelUpOptions = new GetLevelUpOptions(deps);
     this.updateCharacter = new UpdateCharacter(deps);
+  }
+
+  /** Legt eine Wirkung direkt auf das erste Wesen, wenn ein Test nicht das Wirken selbst prüft */
+  async seedCompanionEffect(characterId: CharacterId, effect: Effect): Promise<void> {
+    await this.unitOfWork.run(async ({ characters }) => {
+      const character = await characters.findById(characterId);
+      if (character !== null) {
+        const companions = character.companions.map((companion, index) =>
+          index === 0 ? { ...companion, effects: [effect] } : companion,
+        );
+        await characters.save({ ...character, companions });
+      }
+    });
   }
 
   async characterOf(ownerId: UserId, name = 'Elaria'): Promise<CharacterId> {

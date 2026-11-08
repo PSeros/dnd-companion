@@ -3,10 +3,18 @@ import type { StateChange } from '../characters/stateChange';
 import type { Repositories } from '../ports/unitOfWork';
 import type { EncounterLogEntry } from './encounterLog';
 
+interface HeroChange {
+  readonly character: Character;
+  readonly state: CharacterState;
+  readonly change: StateChange;
+  /** Name des Zaubers, wenn er Ziele erreicht hat */
+  readonly spellOnTargets: string | null;
+}
+
 /** Läuft ein Kampf, sieht die Spielleitung die Änderung sofort und im Verlauf. */
 export async function recordHeroChange(
   repositories: Pick<Repositories, 'encounters' | 'events'>,
-  input: { readonly character: Character; readonly state: CharacterState; readonly change: StateChange },
+  input: HeroChange,
 ): Promise<void> {
   const { campaignId } = input.character;
   if (campaignId === null) {
@@ -19,12 +27,12 @@ export async function recordHeroChange(
   await repositories.events.record(campaignId, entriesOf(input, encounter.round));
 }
 
-function entriesOf(
-  input: { readonly character: Character; readonly state: CharacterState; readonly change: StateChange },
-  round: number,
-): readonly EncounterLogEntry[] {
-  const { character, state, change } = input;
+function entriesOf(input: HeroChange, round: number): readonly EncounterLogEntry[] {
+  const { character, state, change, spellOnTargets } = input;
   const name = character.name;
+  if (spellOnTargets !== null) {
+    return [{ kind: 'effectCast', round, name, spell: spellOnTargets }];
+  }
   if (change.kind !== 'damage' && change.kind !== 'heal' && change.kind !== 'temporaryHitPoints') {
     return [];
   }

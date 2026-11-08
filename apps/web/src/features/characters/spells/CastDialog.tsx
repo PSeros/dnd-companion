@@ -31,7 +31,7 @@ export function CastDialog(props: CastDialogProps) {
       <DialogTrigger className="min-h-9 rounded-lg border border-primary px-3 text-sm font-medium text-buff-foreground hover:bg-secondary">
         {t('cast')}
       </DialogTrigger>
-      <DialogContent className="flex flex-col gap-3.5 border-buff-border sm:max-w-xl">
+      <DialogContent className="flex max-h-[90vh] flex-col gap-3.5 overflow-y-auto border-buff-border sm:max-w-xl">
         <CastForm {...props} onDone={() => setOpen(false)} />
       </DialogContent>
     </Dialog>
@@ -127,10 +127,10 @@ function TargetTile(props: { readonly target: CastTarget; readonly pressed: bool
     <button
       type="button"
       aria-pressed={pressed}
-      disabled={!target.selectable}
       onClick={props.onToggle}
       className={cn(
-        'flex flex-col items-center gap-1 rounded-xl border p-2.5 text-sm enabled:hover:border-primary disabled:cursor-not-allowed disabled:opacity-60',
+        'flex flex-col items-center gap-1 rounded-xl border p-2.5 text-sm hover:border-primary',
+        target.dashed && 'border-dashed border-buff-border',
         pressed && 'border-primary bg-secondary font-semibold text-buff-foreground',
       )}
     >

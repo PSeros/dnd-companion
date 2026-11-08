@@ -6,7 +6,7 @@ import { type PrepareClass, PrepareSpellsDialog, type SpellOption } from './Prep
 import { SpellDetails } from './SpellDetails';
 import { SpellList } from './SpellList';
 import { SpellsSidebar } from './SpellsSidebar';
-import { comradeTarget, ownCastTarget, spellGroups } from './spellsPresenter';
+import { comradeTargets, ownCastTargets, spellGroups } from './spellsPresenter';
 
 export interface SpellsTabInput {
   /** Alle Zauber der Regelversion, die der Besitzer sehen darf – für den Dialog „Zauber vorbereiten“ */
@@ -48,7 +48,10 @@ export function SpellsTab(props: { readonly view: CharacterView; readonly input:
           concentratingOn={view.character.state.concentratingOn}
           showClass={view.spells.classes.length > 1}
           castingBlocked={view.wildShape?.castingBlocked === true}
-          targets={[ownCastTarget(view.character, sheet), ...(input?.comrades ?? []).map(comradeTarget)]}
+          targets={[
+            ...ownCastTargets(view.character, sheet, t),
+            ...(input?.comrades ?? []).flatMap((comrade) => comradeTargets(comrade, t)),
+          ]}
           actions={
             input !== null && (
               // Lädt das Server-Element noch nach, hält React es im Dev-Modus für einen Listeneintrag ohne Schlüssel.

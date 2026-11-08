@@ -7,6 +7,7 @@ import {
   companionBondOf,
   CompanionError,
   damageCompanion,
+  endEffect,
   grantCompanionTemporaryHitPoints,
   healCompanion,
   MAX_CALLED_AT_ONCE,
@@ -36,6 +37,14 @@ const AMOUNTS: Readonly<Record<CompanionAmountKind, (companion: Companion, amoun
   heal: healCompanion,
   temporaryHitPoints: grantCompanionTemporaryHitPoints,
 };
+
+function memberUpdate(
+  change: Extract<CompanionChange, { readonly companionId: string }>,
+): (companion: Companion) => Companion {
+  return change.kind === 'endEffect'
+    ? (companion) => endEffect(companion, change.effectId)
+    : (companion) => AMOUNTS[change.kind](companion, change.amount);
+}
 
 interface ChangeContext {
   readonly change: CompanionChange;
@@ -83,10 +92,7 @@ export class ChangeCompanions {
       default:
         return withCompanions(
           character,
-          updateCompanion(companions, {
-            id: change.companionId,
-            update: (companion) => AMOUNTS[change.kind](companion, change.amount),
-          }),
+          updateCompanion(companions, { id: change.companionId, update: memberUpdate(change) }),
           now,
         );
     }
