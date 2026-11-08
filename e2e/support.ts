@@ -93,3 +93,14 @@ export async function createHighElfWizard(page: Page, name: string): Promise<voi
   await page.getByRole('button', { name: 'Charakter anlegen' }).click();
   await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
 }
+
+/** Bearbeiten, Bild ändern und Löschen liegen im Reiter Einstellungen. */
+export async function openCharacterSettings(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'Einstellungen' }).click();
+  await expect(page).toHaveURL(/reiter=einstellungen/);
+}
+
+export async function editCharacter(page: Page): Promise<void> {
+  await openCharacterSettings(page);
+  await page.getByRole('link', { name: 'Bearbeiten' }).click();
+}

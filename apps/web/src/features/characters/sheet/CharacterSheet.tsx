@@ -8,6 +8,7 @@ import { FeaturesTab } from './FeaturesTab';
 import { NotesTab } from './NotesTab';
 import { OverviewTab } from './OverviewTab';
 import { ProfileTab, type ProfileTabInput } from './ProfileTab';
+import { SettingsTab } from './SettingsTab';
 import { SheetAccessProvider } from './SheetAccess';
 import { SheetCard } from './SheetCard';
 import { SHEET_TABS, type SheetTab } from './sheetPresenter';
@@ -79,21 +80,29 @@ function TabContent(props: CharacterSheetProps) {
     case 'companions':
       return <CompanionsTab view={view} selectedId={props.companion} />;
     case 'inventory':
-      return props.inventory === null ? null : <InventoryTab view={view} input={props.inventory} />;
+      return <LoadedInventory view={view} input={props.inventory} />;
     case 'profile':
       return <ProfileTab view={view} input={props.profile} />;
     case 'notes':
       return <NotesTab characterId={view.character.id} notes={view.character.notes} />;
+    case 'settings':
+      return <SettingsTab view={view} />;
   }
 }
 
-/** Zauber nur für Zauberwirker, Tiergestalt nur für Druiden ab der Stufe, die sie kennt */
+function LoadedInventory(props: { readonly view: CharacterView; readonly input: InventoryTabInput | null }) {
+  return props.input === null ? null : <InventoryTab view={props.view} input={props.input} />;
+}
+
+/** Zauber nur für Zauberwirker, Tiergestalt nur für Druiden ab der Stufe, die sie kennt, Einstellungen nur für den Besitzer */
 function tabAvailable(view: CharacterView, tab: SheetTab): boolean {
   switch (tab) {
     case 'spells':
       return hasSpellsTab(view.spells);
     case 'wildShape':
       return view.wildShape !== null;
+    case 'settings':
+      return view.access === 'owner';
     default:
       return true;
   }

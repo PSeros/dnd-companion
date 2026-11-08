@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { aUser, learnStartingSpells, registerViaPage, WIZARD_STARTING_SPELLS } from './support';
+import { aUser, learnStartingSpells, openCharacterSettings, registerViaPage, WIZARD_STARTING_SPELLS } from './support';
 
 async function next(page: Page, step: string) {
   await page.getByRole('button', { name: `Weiter: ${step}` }).click();
@@ -75,6 +75,7 @@ test.describe('Charaktere', () => {
 
     await expect(page.getByRole('heading', { level: 1, name: 'Ivy' })).toBeVisible();
     await expect(page.getByText('Fee · Kämpfer 1')).toBeVisible();
+    await openCharacterSettings(page);
     await page.getByRole('button', { name: 'Löschen' }).click();
     await page.getByRole('button', { name: 'Wirklich löschen' }).click();
     await expect(page).toHaveURL(/\/characters$/);

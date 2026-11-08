@@ -6,6 +6,7 @@ import {
   type StartingSpells,
   WARLOCK_STARTING_SPELLS,
   WIZARD_STARTING_SPELLS,
+  editCharacter,
 } from './support';
 
 function card(page: Page): Locator {
@@ -142,7 +143,7 @@ test.describe('Merkmale mit Wahl und Wirkung', () => {
     });
     await levelUpToWarlock2(page);
 
-    await card(page).getByRole('link', { name: 'Bearbeiten' }).click();
+    await editCharacter(page);
     const steps = page.getByRole('navigation', { name: 'Schritte' });
     await steps.getByRole('button', { name: /Klasse/ }).click();
     await expect(page.getByRole('region', { name: 'Schauerliche Anrufungen' })).toContainText('2 / 2');

@@ -3,6 +3,7 @@ import type { Metadata, Route } from 'next';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { loadLevelUpOptions } from '@/features/characters/loadLevelUpOptions';
+import { SHEET_PARAM, SHEET_TABS } from '@/features/characters/sheet/sheetPresenter';
 import { CharacterWizard } from '@/features/characters/wizard/CharacterWizard';
 import { forWizard } from '@/features/characters/wizardOptions';
 
@@ -22,7 +23,7 @@ export default async function EditCharacterPage({ params }: Props) {
   return (
     <div className="space-y-5">
       <Link
-        href={`/characters/${character.id}` as Route}
+        href={`/characters/${character.id}?${SHEET_PARAM.tab}=${SHEET_TABS.settings}` as Route}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
       >
         <ArrowLeft aria-hidden className="size-4" />

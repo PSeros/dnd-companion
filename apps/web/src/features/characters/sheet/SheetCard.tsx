@@ -12,7 +12,6 @@ import {
   Footprints,
   Heart,
   PawPrint,
-  Pencil,
   Shield,
   Skull,
   Target,
@@ -28,7 +27,6 @@ import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
-import { DeleteCharacterButton } from '../components/DeleteCharacterButton';
 import { DeathSavesPanel } from '../hitPoints/DeathSavesPanel';
 import { HitPointControls } from '../hitPoints/HitPointControls';
 import { RestDialog } from '../hitPoints/RestDialog';
@@ -44,7 +42,7 @@ import { EffectBadges } from './EffectBadges';
 import { effectBadges } from './effectBadgePresenter';
 import { EffectNotices } from './EffectNotices';
 import { portraitUrl } from './portraitUrl';
-import { PortraitControls } from './PortraitControls';
+import { PortraitUpload } from './PortraitControls';
 import { EditableOnly } from './SheetAccess';
 
 /** Die Charakterkarte links: Bild, Name und was man im Spiel ständig braucht – sie bleibt bei jedem Reiter stehen. */
@@ -83,11 +81,7 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
           </>
         )}
         <EffectBadges characterId={character.id} badges={badges} belowTopLeft={shape !== null || dying === 'dead'} />
-        <EditableOnly>
-          <div className="absolute top-3 right-3">
-            <PortraitControls characterId={character.id} hasPortrait={url !== null} />
-          </div>
-        </EditableOnly>
+        <FirstPortraitUpload characterId={character.id} url={url} />
         {character.companions.length > 0 && (
           <CompanionMedallions characterId={character.id} medallions={companionMedallions(character.companions)} />
         )}
@@ -108,6 +102,17 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
         <EffectNotices characterId={character.id} characterName={character.name} effects={character.state.effects} />
       </EditableOnly>
     </aside>
+  );
+}
+
+/** Nur das erste Bild kommt über die Karte; ändern und entfernen liegen in den Einstellungen. */
+function FirstPortraitUpload(props: { readonly characterId: string; readonly url: string | null }) {
+  return props.url !== null ? null : (
+    <EditableOnly>
+      <div className="absolute top-3 right-3">
+        <PortraitUpload characterId={props.characterId} />
+      </div>
+    </EditableOnly>
   );
 }
 
@@ -253,27 +258,18 @@ function CardValues({ view }: { readonly view: CharacterView }) {
         </dd>
       </dl>
       <ExhaustionAndInspiration exhaustion={sheet.exhaustion} inspiration={state.inspiration} />
-      <EditableOnly>
-        <div className="flex flex-wrap items-center gap-2 border-t pt-3">
-          {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (
+      {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (
+        <EditableOnly>
+          <div className="border-t pt-3">
             <Button asChild size="sm">
               <Link href={`/characters/${character.id}/level-up` as Route}>
                 <ArrowUpCircle aria-hidden />
                 {t('characters.sheet.levelUp')}
               </Link>
             </Button>
-          )}
-          <Button asChild size="sm" variant="outline">
-            <Link href={`/characters/${character.id}/edit` as Route}>
-              <Pencil aria-hidden />
-              {t('characters.sheet.edit')}
-            </Link>
-          </Button>
-          <span className="ml-auto">
-            <DeleteCharacterButton characterId={character.id} />
-          </span>
-        </div>
-      </EditableOnly>
+          </div>
+        </EditableOnly>
+      )}
     </div>
   );
 }

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { aUser, createHighElfWizard, registerViaPage } from './support';
+import { aUser, createHighElfWizard, editCharacter, registerViaPage } from './support';
 
 function card(page: Page): Locator {
   return page.getByRole('complementary', { name: 'Charakterkarte' });
@@ -74,7 +74,7 @@ test.describe('Stufenaufstieg', () => {
   }) => {
     await levelUpToWizard2(page);
 
-    await card(page).getByRole('link', { name: 'Bearbeiten' }).click();
+    await editCharacter(page);
     await page
       .getByRole('navigation', { name: 'Schritte' })
       .getByRole('button', { name: /Klasse/ })

@@ -1,6 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
 import { addSpellMissingFromCompendium, storeLegacyContentIds } from './database';
-import { aUser, createHighElfWizard, registerViaPage, type TestUser } from './support';
+import { aUser, createHighElfWizard, editCharacter, registerViaPage, type TestUser } from './support';
 
 function card(page: Page): Locator {
   return page.getByRole('complementary', { name: 'Charakterkarte' });
@@ -31,7 +31,7 @@ test.describe('Gespeicherte Verweise ins Kompendium', () => {
     await openSpells(page);
     await page.getByRole('button', { name: /^Feuerpfeil/ }).click();
     await expect(page.getByText('Zeitaufwand')).toBeVisible();
-    await card(page).getByRole('link', { name: 'Bearbeiten' }).click();
+    await editCharacter(page);
     await page
       .getByRole('navigation', { name: 'Schritte' })
       .getByRole('button', { name: /Abschluss/ })

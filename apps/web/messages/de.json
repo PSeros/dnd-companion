@@ -1065,6 +1065,11 @@
         "stunned": "Betäubt",
         "unconscious": "Bewusstlos"
       },
+      "settings": {
+        "character": "Charakter",
+        "portrait": "Bild",
+        "delete": "Charakter löschen"
+      },
       "tabs": {
         "label": "Bereiche des Bogens",
         "overview": "Übersicht",
@@ -1075,6 +1080,7 @@
         "inventory": "Inventar",
         "profile": "Profil",
         "notes": "Notizen",
+        "settings": "Einstellungen",
         "locked": "gesperrt"
       },
       "abilities": "Attribute",

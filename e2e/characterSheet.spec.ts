@@ -1,6 +1,6 @@
 import { fileURLToPath } from 'node:url';
 import { expect, type Page, test } from '@playwright/test';
-import { aUser, createHighElfWizard, registerViaPage } from './support';
+import { aUser, createHighElfWizard, openCharacterSettings, registerViaPage } from './support';
 
 const PORTRAIT = fileURLToPath(new URL('./fixtures/portrait.png', import.meta.url));
 
@@ -54,6 +54,39 @@ test.describe('Charakterbogen', () => {
     await expect(page.getByRole('img', { name: 'Bild von Elaria' })).toBeVisible();
     await page.getByRole('link', { name: 'Zurück zu meinen Charakteren' }).click();
     await expect(page.locator('a[href^="/characters/"] img')).toHaveCount(1);
+  });
+
+  test('Given ein Charakter, When die Einstellungen offen sind, Then liegen Bearbeiten und Löschen nur dort', async ({
+    page,
+  }) => {
+    const card = page.getByRole('complementary', { name: 'Charakterkarte' });
+
+    await openCharacterSettings(page);
+
+    await expect(card.getByRole('link', { name: 'Bearbeiten' })).toHaveCount(0);
+    await expect(card.getByRole('button', { name: 'Löschen' })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'Bearbeiten' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Löschen' })).toBeVisible();
+  });
+
+  test('Given ein Bild, When es in den Einstellungen gewechselt und entfernt wird, Then bietet die Karte erst danach wieder das Hochladen an', async ({
+    page,
+  }) => {
+    const portrait = page.getByRole('img', { name: 'Bild von Elaria' });
+    const upload = page.getByLabel('Bild hochladen');
+    await upload.setInputFiles(PORTRAIT);
+    await expect(portrait).toBeVisible();
+    await expect(upload).toHaveCount(0);
+    await openCharacterSettings(page);
+    const firstSource = (await portrait.getAttribute('src')) ?? '';
+
+    await page.getByLabel('Bild ändern').setInputFiles(PORTRAIT);
+    await expect(portrait).not.toHaveAttribute('src', firstSource);
+    await page.getByRole('button', { name: 'Bild entfernen' }).click();
+
+    await expect(portrait).toHaveCount(0);
+    await expect(upload).toBeAttached();
+    await expect(page.getByLabel('Bild ändern')).toHaveCount(0);
   });
 
   test('Given ein Handyfoto über der Anfragegrenze, When es hochgeladen wird, Then verkleinert der Browser es vorher', async ({

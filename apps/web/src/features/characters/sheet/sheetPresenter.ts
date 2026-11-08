@@ -21,6 +21,7 @@ export const SHEET_TABS = {
   inventory: 'inventar',
   profile: 'profil',
   notes: 'notizen',
+  settings: 'einstellungen',
 } as const;
 export type SheetTab = keyof typeof SHEET_TABS;
 

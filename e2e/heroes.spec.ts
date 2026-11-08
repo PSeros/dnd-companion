@@ -102,6 +102,7 @@ test.describe('Helden im Abenteuer', () => {
     await expect(gm.getByText('Du siehst diesen Bogen als Spielleitung')).toBeVisible();
     await expect(gm.getByRole('heading', { level: 1, name: 'Elaria' })).toBeVisible();
     await expect(gm.getByText('Bild hochladen')).toHaveCount(0);
+    await expect(gm.getByRole('link', { name: 'Einstellungen' })).toHaveCount(0);
     await gm.getByRole('link', { name: 'Notizen' }).click();
     await expect(gm.getByRole('button', { name: 'Notizen speichern' })).toHaveCount(0);
   });
