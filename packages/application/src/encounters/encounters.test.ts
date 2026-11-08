@@ -76,6 +76,41 @@ async function aRunningFight(table: Table): Promise<void> {
   await table.change({ kind: 'start' });
 }
 
+describe('Kampfleiste bei der TP-Stufe „nichts“', () => {
+  async function aFallenElaria() {
+    const table = await aTable();
+    await aRunningFight(table);
+    const { bed, mira, lyra, campaignId, characterId } = table;
+    await bed.changeState.execute({ actorId: lyra, characterId, change: { kind: 'damage', amount: 7 } });
+    await bed.updateCampaignRules.execute({
+      actorId: mira,
+      campaignId,
+      rules: { encumbrance: 'standard', wildShapeCreatures: 'beasts', hitPointVisibility: 'none' },
+    });
+    const heroDown = async (actorId: typeof lyra) =>
+      (await bed.getBattleBar.execute({ actorId })).bar?.tokens.find(({ kind }) => kind === 'hero')?.down;
+    return { ...table, heroDown };
+  }
+
+  it('Given Elaria auf 0 TP, When ein Mitspieler die Leiste sieht, Then verrät sie nichts', async () => {
+    const { morn, heroDown } = await aFallenElaria();
+
+    expect(await heroDown(morn)).toBe(false);
+  });
+
+  it('Given Elaria auf 0 TP, When Lyra die Leiste sieht, Then ist ihr Held am Boden', async () => {
+    const { lyra, heroDown } = await aFallenElaria();
+
+    expect(await heroDown(lyra)).toBe(true);
+  });
+
+  it('Given Elaria auf 0 TP, When die SL die Leiste sieht, Then ist der Held am Boden', async () => {
+    const { mira, heroDown } = await aFallenElaria();
+
+    expect(await heroDown(mira)).toBe(true);
+  });
+});
+
 describe('Wirkungen im Kampf', () => {
   const blessing = (anchorId: string, remaining: number): Omit<Effect, 'id'> => ({
     name: 'Segnen',

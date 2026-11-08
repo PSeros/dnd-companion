@@ -12,7 +12,7 @@ import { AssignCharacterForm } from '../../characters/components/AssignCharacter
 import { PortraitImage } from '../../characters/components/PortraitImage';
 import { SHEET_PARAM, SHEET_TABS } from '../../characters/sheet/sheetPresenter';
 import { signed } from '../../characters/wizard/wizardLabels';
-import { heroCompanionRing, heroProfileHref, profileTeaser } from './heroPresenter';
+import { healthRing, heroProfileHref, profileTeaser } from './heroPresenter';
 
 /** Variante A: große Bildkarten; die letzte Karte bringt einen eigenen Charakter ein. */
 export function HeroGallery(props: {
@@ -87,7 +87,7 @@ function HeroCompanionBadge({ companion }: { readonly companion: HeroCompanion }
       aria-label={label}
       title={label}
       className="block size-9 rounded-full p-0.5 shadow-lg"
-      style={{ background: heroCompanionRing(companion.health) }}
+      style={{ background: healthRing(companion.health) }}
     >
       <span className="flex size-full items-center justify-center rounded-full bg-secondary">
         <CompanionIconView icon={companionIconOf(companion.creature)} className="size-4 text-buff-foreground" />
@@ -131,7 +131,7 @@ function HeroDetails({ campaignId, hero }: { readonly campaignId: string; readon
 }
 
 function isDown(health: HeroHealth | null): boolean {
-  return health !== null && (health.kind === 'status' ? health.status === 'down' : health.current === 0);
+  return health?.kind === 'status' ? health.status === 'down' : health?.kind === 'exact' && health.current === 0;
 }
 
 const STATUS_SEGMENTS: Readonly<Record<HitPointStatus, { readonly filled: number; readonly color: string }>> = {
@@ -144,6 +144,9 @@ const STATUS_SEGMENTS: Readonly<Record<HitPointStatus, { readonly filled: number
 /** Fremde Helden: Farbe und Anzahl der Abschnitte zeigen dasselbe Drittel; eigene oder erlaubte: die Zahlen */
 function HealthBar({ health }: { readonly health: HeroHealth }) {
   const t = useTranslations('campaigns.heroes');
+  if (health.kind === 'hidden') {
+    return null;
+  }
   if (health.kind === 'exact') {
     return <HitPointLine current={health.current} maximum={health.maximum} />;
   }

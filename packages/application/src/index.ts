@@ -43,9 +43,10 @@ export {
   type CampaignHeroes,
   GetCampaignHeroes,
   type HeroCompanion,
-  type HeroHealth,
   type HeroView,
 } from './campaigns/getCampaignHeroes';
+export { type ComradeView, GetComrades } from './campaigns/getComrades';
+export type { HeroHealth } from './campaigns/heroHealth';
 export type { HeroStats } from './campaigns/heroStats';
 export { RemoveMember, type RemoveMemberInput } from './campaigns/removeMember';
 export { type BackgroundView, GetBackground } from './compendium/getBackground';

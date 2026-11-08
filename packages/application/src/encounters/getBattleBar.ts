@@ -132,10 +132,12 @@ function barOf(input: {
   const { actorId, encounter, campaign, heroes, prompts } = input;
   const gameMaster = hasCampaignPermission(requireRole(campaign, actorId), 'manageEncounters');
   const visible = (combatant: Combatant) => gameMaster || combatant.kind === 'hero' || !combatant.hidden;
+  const hitPointsHidden = campaign.rules.hitPointVisibility === 'none';
+  const shared = { encounter, heroes, actorId, gameMaster, hitPointsHidden };
   const tokens =
     encounter.status === 'running'
       ? turnQueue(encounter, visible).map(({ combatant, startsNextRound }) =>
-          tokenOf(combatant, { encounter, heroes, actorId, gameMaster, startsNextRound }),
+          tokenOf(combatant, { ...shared, startsNextRound }),
         )
       : [];
   return {
@@ -155,6 +157,7 @@ interface TokenContext {
   readonly actorId: UserId;
   readonly gameMaster: boolean;
   readonly startsNextRound: boolean;
+  readonly hitPointsHidden: boolean;
 }
 
 function tokenOf(combatant: Combatant, context: TokenContext): BattleBarToken {
@@ -182,13 +185,14 @@ function heroToken(
   context: TokenContext,
 ): BattleBarToken {
   const hero = context.heroes.find(({ id }) => id === characterId);
+  const own = hero?.ownerId === context.actorId;
   return {
     ...base,
     kind: 'hero',
     name: hero?.name ?? null,
     characterId,
     portraitVersion: hero === undefined ? null : summaryOf(hero).portraitVersion,
-    own: hero?.ownerId === context.actorId,
-    down: hero?.state.hitPoints === 0,
+    own,
+    down: hero?.state.hitPoints === 0 && (own || context.gameMaster || !context.hitPointsHidden),
   };
 }

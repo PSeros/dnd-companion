@@ -22,11 +22,18 @@ export function heroProfileHref(campaignId: string, characterId: string): string
   return `${heroesHref(campaignId)}/${characterId}`;
 }
 
-/** Genaue TP als Anteil, sonst nur die Farbe des Zustands */
-export function heroCompanionRing(health: HeroHealth): string {
-  const ring: HitPointRing =
-    health.kind === 'exact'
-      ? hitPointRingOf({ current: health.current, maximum: health.maximum, temporary: 0 })
-      : { current: health.status === 'down' ? 0 : 100, temporary: 0, status: health.status };
-  return ringBackground(ring);
+/** Genaue TP als Anteil, sonst nur die Farbe des Zustands; ist nichts sichtbar, bleibt der Ring neutral */
+export function healthRing(health: HeroHealth): string {
+  return ringBackground(ringOf(health));
+}
+
+function ringOf(health: HeroHealth): HitPointRing {
+  switch (health.kind) {
+    case 'exact':
+      return hitPointRingOf({ current: health.current, maximum: health.maximum, temporary: 0 });
+    case 'status':
+      return { current: health.status === 'down' ? 0 : 100, temporary: 0, status: health.status };
+    case 'hidden':
+      return { current: 0, temporary: 0, status: 'down' };
+  }
 }

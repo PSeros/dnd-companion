@@ -113,6 +113,55 @@ describe('TP fremder Helden', () => {
   });
 });
 
+describe('TP-Stufe „nichts“', () => {
+  const CATALOG = { ...CHARACTER_CATALOG, monsters: [aMonster({ name: 'Wolf' })] };
+
+  async function aSecretTable() {
+    const table = await aTable(CATALOG);
+    const { bed, mira, lyra, campaignId, characterId } = table;
+    await bed.updateCampaignRules.execute({
+      actorId: mira,
+      campaignId,
+      rules: { encumbrance: 'standard', wildShapeCreatures: 'beasts', hitPointVisibility: 'none' },
+    });
+    await bed.changeCompanions.execute({
+      actorId: lyra,
+      characterId,
+      change: { kind: 'favorite', creatureId: '2014:wolf' },
+    });
+    await bed.changeCompanions.execute({
+      actorId: lyra,
+      characterId,
+      change: { kind: 'call', creatureId: '2014:wolf', count: 1, bonded: false },
+    });
+    return table;
+  }
+
+  it('Given nichts erlaubt, When ein Mitspieler die Helden ansieht, Then erfährt er nichts über TP und Wesen', async () => {
+    const { bed, morn, campaignId } = await aSecretTable();
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: morn, campaignId });
+
+    expect([heroes[0]?.health, heroes[0]?.companions[0]?.health]).toEqual([{ kind: 'hidden' }, { kind: 'hidden' }]);
+  });
+
+  it('Given nichts erlaubt, When Lyra ihren eigenen Helden ansieht, Then sieht sie die TP', async () => {
+    const { bed, lyra, campaignId } = await aSecretTable();
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: lyra, campaignId });
+
+    expect(heroes[0]?.health).toEqual({ kind: 'exact', current: 7, maximum: 7 });
+  });
+
+  it('Given nichts erlaubt, When die SL die Helden ansieht, Then sieht sie die TP', async () => {
+    const { bed, mira, campaignId } = await aSecretTable();
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: mira, campaignId });
+
+    expect(heroes[0]?.health).toEqual({ kind: 'exact', current: 7, maximum: 7 });
+  });
+});
+
 describe('Sichtbarkeit des Bogens', () => {
   it('Given Elaria im Abenteuer, When die SL den Bogen öffnet, Then sieht sie ihn als Spielleitung', async () => {
     const { bed, mira, characterId } = await aTable();

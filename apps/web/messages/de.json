@@ -1534,6 +1534,10 @@
     "hitPointVisibility": {
       "title": "Trefferpunkte anderer Helden",
       "options": {
+        "none": {
+          "label": "Nichts",
+          "description": "Mitspieler sehen bei fremden Helden nichts über die TP, auch nicht, wer am Boden liegt."
+        },
         "status": {
           "label": "Nur Zustand (Standard)",
           "description": "Mitspieler sehen bei fremden Helden nur Grün, Orange oder Rot, je nach Drittel der TP."

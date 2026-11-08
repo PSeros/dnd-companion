@@ -34,7 +34,7 @@ export default async function CharacterPage({ params, searchParams }: Props) {
   const [inventory, profile, spells] = await Promise.all([
     tab === 'inventory' ? inventoryInput(view.character, query) : null,
     tab === 'profile' && owner ? profileInput(view.character.ownerId, view.character.edition) : null,
-    tab === 'spells' && owner ? spellsInput(view.character.ownerId, view.character.edition) : null,
+    tab === 'spells' && owner ? spellsInput(view.character) : null,
   ]);
   const back = backLink(view);
   return (
@@ -77,15 +77,18 @@ async function profileInput(ownerId: UserId, edition: Edition) {
   };
 }
 
-/** Die Zauber der Regelversion samt eigenem und geteiltem Homebrew für den Dialog „Zauber vorbereiten“ */
-async function spellsInput(ownerId: UserId, edition: Edition) {
-  const spells = await serverContainer().useCases.searchSpells.execute({
-    scope: { viewerId: ownerId },
-    filter: { edition },
-  });
+/** Die Zauber der Regelversion samt eigenem und geteiltem Homebrew und die möglichen Ziele der Zauber */
+async function spellsInput(character: CharacterView['character']) {
+  const { id, ownerId, edition } = character;
+  const { searchSpells, getComrades } = serverContainer().useCases;
+  const [spells, comrades] = await Promise.all([
+    searchSpells.execute({ scope: { viewerId: ownerId }, filter: { edition } }),
+    getComrades.execute({ actorId: ownerId, characterId: id }),
+  ]);
   return {
-    options: spells.map(({ id, name, level, classes, ritual, concentration }) => ({
-      id,
+    comrades,
+    options: spells.map(({ id: spellId, name, level, classes, ritual, concentration }) => ({
+      id: spellId,
       name,
       level,
       classes,

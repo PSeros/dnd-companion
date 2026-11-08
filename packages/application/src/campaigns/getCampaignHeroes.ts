@@ -2,8 +2,6 @@ import {
   type Character,
   type Companion,
   hasCampaignPermission,
-  hitPointStatus,
-  type HitPointStatus,
   type HitPointVisibility,
   type Monster,
   requireRole,
@@ -14,13 +12,9 @@ import { referencedItems } from '../characters/referencedItems';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { UserDirectory } from '../ports/userDirectory';
+import { type HealthViewer, healthOf, type HeroHealth, visibilityFor } from './heroHealth';
 import { type HeroStats, heroStatsOf, type StatsOf } from './heroStats';
 import { loadCampaignForMember } from './loadCampaignForMember';
-
-/** Wie es dem Helden geht: genau oder – für Mitspieler, wenn die SL es so will – nur in drei Stufen */
-export type HeroHealth =
-  | { readonly kind: 'exact'; readonly current: number; readonly maximum: number }
-  | { readonly kind: 'status'; readonly status: HitPointStatus };
 
 export interface HeroView {
   readonly summary: CharacterSummary;
@@ -75,7 +69,7 @@ export class GetCampaignHeroes {
       heroStatsOf(this.deps, { campaign, given }),
     ]);
     const names = new Map(users.map((user) => [user.id, user.displayName]));
-    const viewer: Viewer = { id: input.actorId, seesSheets, hitPoints: campaign.rules.hitPointVisibility };
+    const viewer: HealthViewer = { id: input.actorId, seesSheets, rule: campaign.rules.hitPointVisibility };
     return {
       heroes: heroes
         .map((hero) => heroView(hero, { viewer, playerName: names.get(hero.ownerId), statsOf }))
@@ -88,38 +82,26 @@ export class GetCampaignHeroes {
   }
 }
 
-interface Viewer {
-  readonly id: UserId;
-  readonly seesSheets: boolean;
-  readonly hitPoints: HitPointVisibility;
-}
-
 /** Werte nur für die Spielleitung; genaue TP fremder Helden nur, wenn die Abenteuer-Regel es erlaubt */
 function heroView(
   hero: Character,
-  context: { readonly viewer: Viewer; readonly playerName: string | undefined; readonly statsOf: StatsOf },
+  context: { readonly viewer: HealthViewer; readonly playerName: string | undefined; readonly statsOf: StatsOf },
 ): HeroView {
   const { viewer } = context;
-  const own = hero.ownerId === viewer.id;
   const stats = context.statsOf(hero);
-  const exact = own || viewer.seesSheets || viewer.hitPoints === 'exact';
+  const visibility = visibilityFor(hero.ownerId, viewer);
   return {
     summary: summaryOf(hero),
     playerName: context.playerName ?? null,
     profile: hero.profile,
-    own,
+    own: hero.ownerId === viewer.id,
     stats: viewer.seesSheets ? stats : null,
-    health: stats === null ? null : healthOf(stats.hitPoints, { maximum: stats.hitPointMaximum, exact }),
-    companions: heroCompanions(hero.companions, exact),
+    health: stats === null ? null : healthOf(stats.hitPoints, { maximum: stats.hitPointMaximum, visibility }),
+    companions: heroCompanions(hero.companions, visibility),
   };
 }
 
-function healthOf(current: number, scale: { readonly maximum: number; readonly exact: boolean }): HeroHealth {
-  const { maximum, exact } = scale;
-  return exact ? { kind: 'exact', current, maximum } : { kind: 'status', status: hitPointStatus(current, maximum) };
-}
-
-function heroCompanions(companions: readonly Companion[], exact: boolean): readonly HeroCompanion[] {
+function heroCompanions(companions: readonly Companion[], visibility: HitPointVisibility): readonly HeroCompanion[] {
   const byCreature = new Map<string, readonly Companion[]>();
   for (const companion of companions) {
     byCreature.set(companion.creature.id, [...(byCreature.get(companion.creature.id) ?? []), companion]);
@@ -133,7 +115,13 @@ function heroCompanions(companions: readonly Companion[], exact: boolean): reado
     const maximum = group.reduce((sum, { hitPoints }) => sum + hitPoints.maximum, 0);
     const { name, type, speeds } = first.creature;
     return [
-      { key, name, count: group.length, creature: { type, speeds }, health: healthOf(current, { maximum, exact }) },
+      {
+        key,
+        name,
+        count: group.length,
+        creature: { type, speeds },
+        health: healthOf(current, { maximum, visibility }),
+      },
     ];
   });
 }

@@ -15,6 +15,7 @@ import {
   EnterInitiative,
   GetBattleBar,
   GetCampaignHeroes,
+  GetComrades,
   GetCampaignNavigation,
   GetCharacter,
   GetCharacterPortrait,
@@ -216,6 +217,7 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly getProfile;
   readonly updateProfile;
   readonly getCampaignHeroes;
+  readonly getComrades;
   readonly levelUp;
   readonly changeAdjustments;
   readonly getLevelUpOptions;
@@ -265,6 +267,7 @@ export class CharacterTestbed extends CompendiumTestbed {
     this.getProfile = new GetCharacterProfile(deps);
     this.updateProfile = new UpdateCharacterProfile(deps);
     this.getCampaignHeroes = new GetCampaignHeroes(deps);
+    this.getComrades = new GetComrades(deps);
     this.levelUp = new LevelUpCharacter(deps);
     this.changeAdjustments = new ChangeAdjustments(deps);
     this.getLevelUpOptions = new GetLevelUpOptions(deps);

@@ -1,4 +1,5 @@
 import { type Browser, expect, type Page, test, type TestInfo } from '@playwright/test';
+import { addPreparedSpell } from './database';
 import { aUser, createCampaign, createHighElfWizard, registerViaPage } from './support';
 
 async function newPage(browser: Browser): Promise<Page> {
@@ -30,7 +31,8 @@ async function aTableWithElaria(browser: Browser, testInfo: TestInfo) {
   await registerViaPage(gm, aUser(testInfo, 'Mira'));
   await createCampaign(gm, { name: 'Grabmal der Vernichtung', edition: '2014' });
   const campaignUrl = gm.url();
-  await registerViaPage(lyra, aUser(testInfo, 'Lyra'));
+  const lyraUser = aUser(testInfo, 'Lyra');
+  await registerViaPage(lyra, lyraUser);
   await createHighElfWizard(lyra, 'Elaria');
   const sheetUrl = lyra.url();
   await joinWith(lyra, await inviteLink(gm, campaignUrl));
@@ -40,7 +42,14 @@ async function aTableWithElaria(browser: Browser, testInfo: TestInfo) {
   await lyra.getByRole('textbox', { name: 'Öffentliches Profil' }).fill('Sammelt **seltsame** Federn.');
   await lyra.getByRole('button', { name: 'Profil speichern' }).click();
   await expect(lyra.getByText('Profil gespeichert.')).toBeVisible();
-  return { gm, lyra, campaignUrl, sheetUrl };
+  return { gm, lyra, lyraUser, campaignUrl, sheetUrl };
+}
+
+async function setHitPointRule(gm: Page, campaignUrl: string, rule: RegExp): Promise<void> {
+  await gm.goto(`${campaignUrl}/rules`);
+  await gm.getByRole('radio', { name: rule }).check();
+  await gm.getByRole('button', { name: 'Speichern' }).click();
+  await expect(gm.getByText('Gespeichert.')).toBeVisible();
 }
 
 test.describe('Helden im Abenteuer', () => {
@@ -124,11 +133,61 @@ test.describe('Helden im Abenteuer', () => {
     await expect(card.getByRole('img', { name: 'Zustand: schwer verletzt' })).toBeVisible();
     await expect(card).not.toContainText('2 / 7');
 
-    await gm.goto(`${campaignUrl}/rules`);
-    await gm.getByRole('radio', { name: /Genaue Werte/ }).check();
-    await gm.getByRole('button', { name: 'Speichern' }).click();
-    await expect(gm.getByText('Gespeichert.')).toBeVisible();
+    await setHitPointRule(gm, campaignUrl, /Genaue Werte/);
     await morn.reload();
     await expect(card).toContainText('2 / 7');
+  });
+
+  test('Given die SL erlaubt nichts und Elaria liegt am Boden, When ein Mitspieler die Helden öffnet, Then verrät die Karte nichts', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTableWithElaria(browser, testInfo);
+    await lyra.goto(sheetUrl);
+    const sheetCard = lyra.getByRole('complementary', { name: 'Charakterkarte' });
+    await sheetCard.getByLabel('Betrag').fill('7');
+    await sheetCard.getByRole('button', { name: 'Schaden', exact: true }).click();
+    await expect(sheetCard.getByRole('progressbar', { name: 'Trefferpunkte' })).toHaveAttribute('aria-valuenow', '0');
+    await setHitPointRule(gm, campaignUrl, /^Nichts/);
+    const morn = await newPage(browser);
+    await registerViaPage(morn, aUser(testInfo, 'Morn'));
+    await joinWith(morn, await inviteLink(gm, campaignUrl));
+
+    await morn.getByRole('link', { name: 'Helden' }).click();
+
+    const card = morn.getByRole('listitem').filter({ hasText: 'Elaria' });
+    await expect(card).toContainText('Hochelf · Magier 1');
+    await expect(card.getByRole('img', { name: /^Zustand/ })).toHaveCount(0);
+    await expect(card.locator('svg.lucide-skull')).toHaveCount(0);
+    await expect(card).not.toContainText('0 / 7');
+  });
+
+  test('Given Elaria und Marik im Abenteuer, When Lyra Segnen wirken will, Then steht Marik nach der Abenteuer-Regel in der Zielliste', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, lyraUser, campaignUrl, sheetUrl } = await aTableWithElaria(browser, testInfo);
+    const morn = await newPage(browser);
+    await registerViaPage(morn, aUser(testInfo, 'Morn'));
+    await createHighElfWizard(morn, 'Marik');
+    const marikUrl = morn.url();
+    await joinWith(morn, await inviteLink(gm, campaignUrl));
+    await morn.goto(`${marikUrl}?reiter=profil`);
+    await morn.getByRole('button', { name: 'Einbringen' }).click();
+    await expect(morn.getByRole('link', { name: 'Grabmal der Vernichtung' }).first()).toBeVisible();
+    await addPreparedSpell(lyraUser, { id: '2014:segnen', name: 'Segnen', level: 1, className: 'Magier' });
+    await lyra.goto(`${sheetUrl}?reiter=zauber`);
+    const row = lyra.getByRole('listitem').filter({ has: lyra.getByRole('button', { name: /^Segnen/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+
+    const dialog = lyra.getByRole('dialog', { name: 'Segnen' });
+    await expect(dialog.getByRole('button', { name: /Elaria/ })).toContainText('7 / 7');
+    await expect(dialog.getByRole('button', { name: /Marik/ })).toBeVisible();
+    await expect(dialog.getByRole('button', { name: /Marik/ })).not.toContainText('7 / 7');
+
+    await setHitPointRule(gm, campaignUrl, /Genaue Werte/);
+    await lyra.reload();
+    await row.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog.getByRole('button', { name: /Marik/ })).toContainText('7 / 7');
   });
 });

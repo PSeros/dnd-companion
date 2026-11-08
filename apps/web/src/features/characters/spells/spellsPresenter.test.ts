@@ -1,8 +1,15 @@
 import type { CharacterSpellsView } from '@dnd/application';
-import { type DerivedSheet, NO_ENTRY_MECHANICS, type Spell } from '@dnd/domain';
+import { asCharacterId, type DerivedSheet, NO_ENTRY_MECHANICS, type Spell } from '@dnd/domain';
 import { aSpell } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
-import { castingTimingOf, endsConcentration, matchesSpellFilter, ownCastTarget, spellGroups } from './spellsPresenter';
+import {
+  castingTimingOf,
+  comradeTarget,
+  endsConcentration,
+  matchesSpellFilter,
+  ownCastTarget,
+  spellGroups,
+} from './spellsPresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
 
@@ -162,6 +169,22 @@ describe('ownCastTarget', () => {
     );
 
     expect([target.id, target.name, target.initials, target.hitPoints]).toEqual(['elaria', 'Elaria', 'EL', '7 / 14']);
+  });
+});
+
+describe('comradeTarget', () => {
+  const marik = { id: asCharacterId('marik'), name: 'Marik' };
+
+  it('Given genaue TP, Then stehen die Zahlen auf der Kachel', () => {
+    expect(comradeTarget({ ...marik, health: { kind: 'exact', current: 24, maximum: 52 } }).hitPoints).toBe('24 / 52');
+  });
+
+  it('Given nur der Zustand, Then stehen keine Zahlen auf der Kachel', () => {
+    expect(comradeTarget({ ...marik, health: { kind: 'status', status: 'wounded' } }).hitPoints).toBeNull();
+  });
+
+  it('Given nichts sichtbar, Then stehen keine Zahlen auf der Kachel', () => {
+    expect(comradeTarget({ ...marik, health: { kind: 'hidden' } }).hitPoints).toBeNull();
   });
 });
 

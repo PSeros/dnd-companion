@@ -1,4 +1,4 @@
-import type { CharacterSpellsView, CharacterSpellView } from '@dnd/application';
+import type { CharacterSpellsView, CharacterSpellView, ComradeView } from '@dnd/application';
 import {
   type ActionTargets,
   type DerivedSheet,
@@ -9,6 +9,7 @@ import {
   type SpellPreparationMode,
   targetsOf,
 } from '@dnd/domain';
+import { healthRing } from '../../campaigns/heroes/heroPresenter';
 import { effectText } from '../../items/editor/effectLabels';
 import { hitPointRingOf, ringBackground } from '../companions/companionPresenter';
 
@@ -57,7 +58,9 @@ export interface CastTarget {
   readonly initials: string;
   /** Der TP-Ring als CSS-Hintergrund */
   readonly ring: string;
-  readonly hitPoints: string;
+  /** Null, wenn die Abenteuer-Regel keine Zahlen erlaubt */
+  readonly hitPoints: string | null;
+  readonly selectable: boolean;
 }
 
 export interface SpellRowModel {
@@ -217,10 +220,28 @@ export function ownCastTarget(
   return {
     id: character.id,
     name: character.name,
-    initials: character.name.slice(0, 2).toUpperCase(),
+    initials: initialsOf(character.name),
     ring: ringBackground(hitPointRingOf(sheet.hitPoints)),
     hitPoints: `${current} / ${maximum}`,
+    selectable: true,
   };
+}
+
+/** Kameraden stehen schon in der Liste; wählbar werden sie, sobald Wirkungen sie erreichen können. */
+export function comradeTarget(comrade: ComradeView): CastTarget {
+  const { health } = comrade;
+  return {
+    id: comrade.id,
+    name: comrade.name,
+    initials: initialsOf(comrade.name),
+    ring: healthRing(health),
+    hitPoints: health.kind === 'exact' ? `${health.current} / ${health.maximum}` : null,
+    selectable: false,
+  };
+}
+
+function initialsOf(name: string): string {
+  return name.slice(0, 2).toUpperCase();
 }
 
 export function endsConcentration(

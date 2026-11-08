@@ -127,9 +127,10 @@ function TargetTile(props: { readonly target: CastTarget; readonly pressed: bool
     <button
       type="button"
       aria-pressed={pressed}
+      disabled={!target.selectable}
       onClick={props.onToggle}
       className={cn(
-        'flex flex-col items-center gap-1 rounded-xl border p-2.5 text-sm hover:border-primary',
+        'flex flex-col items-center gap-1 rounded-xl border p-2.5 text-sm enabled:hover:border-primary disabled:cursor-not-allowed disabled:opacity-60',
         pressed && 'border-primary bg-secondary font-semibold text-buff-foreground',
       )}
     >
@@ -139,7 +140,9 @@ function TargetTile(props: { readonly target: CastTarget; readonly pressed: bool
         </span>
       </span>
       {target.name}
-      <span className="text-xs font-normal text-muted-foreground">{target.hitPoints}</span>
+      {target.hitPoints !== null && (
+        <span className="text-xs font-normal text-muted-foreground">{target.hitPoints}</span>
+      )}
     </button>
   );
 }
