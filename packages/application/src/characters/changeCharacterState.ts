@@ -19,6 +19,7 @@ import {
   withCompanions,
   withState,
 } from '@dnd/domain';
+import { conditionNamesOf } from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
@@ -52,7 +53,10 @@ export class ChangeCharacterState {
   }): Promise<void> {
     const spells = await spellcastingContext(this.deps, input.actorId);
     const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
-    const catalogItems = await this.deps.catalog.items();
+    const [catalogItems, conditionRules] = await Promise.all([
+      this.deps.catalog.items(),
+      this.deps.catalog.conditions(),
+    ]);
     await retryOnConflict(() =>
       this.deps.unitOfWork.run(async (repositories) => {
         const character = await loadOwnCharacter(repositories.characters, input);
@@ -67,7 +71,8 @@ export class ChangeCharacterState {
         const { change } = input;
         const after = await this.changeParty(repositories, { character, change, context });
         const spellOnTargets = castReachesAnyone(change) ? castEntryNameOf(change, context) : null;
-        await recordHeroChange(repositories, { before: character, after, change, spellOnTargets });
+        const conditionName = conditionNamesOf(conditionRules, character.edition);
+        await recordHeroChange(repositories, { before: character, after, change, spellOnTargets, conditionName });
       }),
     );
   }

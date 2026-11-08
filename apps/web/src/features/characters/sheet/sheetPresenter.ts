@@ -128,10 +128,15 @@ export interface EffectRow {
 export function effectRows(effects: readonly Effect[], t: Translate): EffectRow[] {
   return effects.map((effect) => ({
     id: effect.id,
-    name: effect.name,
+    name: effectName(effect, t),
     duration: durationText(effect, t),
     concentration: effect.concentrationOf !== undefined,
   }));
+}
+
+/** Zustände tragen als Namen nur ihre Kennung. */
+export function effectName({ name, condition }: Effect, t: Translate): string {
+  return condition === undefined ? name : t(`characters.sheet.conditionNames.${condition}`);
 }
 
 export function durationText(effect: Effect, t: Translate): string {

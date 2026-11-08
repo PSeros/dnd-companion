@@ -1,6 +1,7 @@
 import type { CharacterState } from '../character/characterState';
 import {
   type Effect,
+  type EffectCondition,
   effectsAfterConcentrationEnds,
   effectsAfterTurnBoundary,
   ticksOn,
@@ -19,6 +20,26 @@ export function addEffect<T extends EffectHolder>(holder: T, effect: Effect): T 
 /** Ist die Wirkung schon abgelaufen, bleibt alles, wie es ist: Der Klick kam nur zu spät. */
 export function endEffect<T extends EffectHolder>(holder: T, effectId: string): T {
   return { ...holder, effects: holder.effects.filter((effect) => effect.id !== effectId) };
+}
+
+/** Ein Zustand liegt höchstens einmal an. Die Mechanik kommt aus dem Ruleset, darum bleiben die Änderungen leer. */
+export function addCondition<T extends EffectHolder>(holder: T, condition: EffectCondition, id: string): T {
+  return holder.effects.some((effect) => effect.condition === condition)
+    ? holder
+    : addEffect(holder, {
+        id,
+        name: condition,
+        source: 'condition',
+        condition,
+        changes: [],
+        duration: { kind: 'untilRemoved' },
+      });
+}
+
+export function removeCondition<T extends EffectHolder>(holder: T, condition: EffectCondition): T {
+  return holder.effects.some((effect) => effect.condition === condition)
+    ? { ...holder, effects: holder.effects.filter((effect) => effect.condition !== condition) }
+    : holder;
 }
 
 /** Ein Schalter: Liegt die Wirkung mit dieser Kennung schon an, verschwindet sie, sonst kommt sie dazu. */

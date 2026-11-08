@@ -67,6 +67,21 @@ describe('effectRows', () => {
   });
 });
 
+describe('effectRows bei Zuständen', () => {
+  it('nennt einen Zustand übersetzt statt mit seiner Kennung', () => {
+    const poisoned: Effect = {
+      id: 'z1',
+      name: 'poisoned',
+      source: 'condition',
+      condition: 'poisoned',
+      changes: [],
+      duration: { kind: 'untilRemoved' },
+    };
+
+    expect(effectRows([poisoned], t)[0]?.name).toBe('characters.sheet.conditionNames.poisoned()');
+  });
+});
+
 describe('featureGroupsOf', () => {
   it('bietet nur Gruppen an, die vorkommen', () => {
     const features = [{ group: 'species' }, { group: 'class' }] as unknown as CharacterFeature[];

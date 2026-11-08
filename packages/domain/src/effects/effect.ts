@@ -1,4 +1,4 @@
-import type { ConditionKey } from '../compendium/condition';
+import { CONDITION_KEYS, type ConditionKey } from '../compendium/condition';
 import type { RestKind } from '../rest/restKind';
 import type { EffectChange } from './effectChange';
 
@@ -7,6 +7,10 @@ export type EffectSource = (typeof EFFECT_SOURCES)[number];
 
 /** Erschöpfung ist kein Effekt, sondern eine Stufe im Spielstand. */
 export type EffectCondition = Exclude<ConditionKey, 'exhaustion'>;
+
+export const EFFECT_CONDITIONS: readonly EffectCondition[] = CONDITION_KEYS.filter(
+  (key): key is EffectCondition => key !== 'exhaustion',
+);
 
 export type TurnBoundary = 'startOfTurn' | 'endOfTurn';
 

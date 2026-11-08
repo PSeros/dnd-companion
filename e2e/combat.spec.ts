@@ -422,4 +422,27 @@ test.describe('Kampf', () => {
     await expect(details.getByText('8 von 10 Rd.')).toBeVisible();
     await expect(details.getByText('von Marik')).toBeVisible();
   });
+
+  test('Given Elaria im Kampf, When die SL ihr einen Zustand gibt und nimmt, Then folgen Tabelle, Bogen und Verlauf', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await startFight(gm, lyra, campaignUrl);
+    await lyra.goto(sheetUrl);
+    const order = gm.getByRole('list', { name: 'Reihenfolge' });
+    const badge = lyra.getByRole('button', { name: 'Liegend öffnen' });
+
+    await order.getByRole('button', { name: /Elaria/ }).click();
+    await gm.getByRole('button', { name: 'Zustand', exact: true }).click();
+    await gm.getByRole('menuitem', { name: 'Liegend' }).click();
+    await expect(order).toContainText('Liegend');
+    await expect(badge).toBeVisible(LIVE);
+
+    await gm.getByRole('button', { name: 'Liegend entfernen' }).click();
+    await expect(order).not.toContainText('Liegend');
+    await expect(badge).toHaveCount(0, LIVE);
+
+    await gm.getByRole('tab', { name: 'Verlauf' }).click();
+    await expect(gm.getByRole('list', { name: 'Verlauf' })).toContainText('Elaria: Liegend endet');
+  });
 });

@@ -1,21 +1,26 @@
 import {
+  addCondition,
   afterTurnBoundaries,
   asCharacterId,
   type Campaign,
   type CampaignId,
   type Character,
   type Combatant,
+  type Encounter,
   type EncounterId,
   heroCombatant,
   type HeroCombatant,
   type Monster,
+  removeCondition,
   turnBoundaries,
   type TurnBoundaryEvent,
   updateEffectHolders,
   type UserId,
+  withState,
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { referencedItems } from '../characters/referencedItems';
+import { effectConditionNamed } from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
@@ -48,6 +53,7 @@ export class ChangeEncounter {
         await repositories.encounters.save(after);
         const boundaries = input.change.kind === 'next' ? turnBoundaries(encounter, after) : [];
         await tickHeroEffects(repositories, { heroes, boundaries, now: this.deps.clock.now() });
+        await this.changeHeroConditions(repositories, { change: input.change, encounter, heroes, campaign });
         const heroName = (combatant: Combatant) => nameOfHero(combatant, heroes);
         const entries = logEntriesFor({ before: encounter, after, change: input.change, heroName });
         if (after.status !== 'preparing') {
@@ -55,6 +61,28 @@ export class ChangeEncounter {
         }
       }),
     );
+  }
+
+  /** Die Zustände der Helden liegen auf ihrem Bogen; das Kommando nennt sie beim Namen wie die der Gegner. */
+  private async changeHeroConditions(repositories: Pick<Repositories, 'characters'>, input: HeroConditionInput) {
+    const { change, encounter, heroes, campaign } = input;
+    if (change.kind !== 'addCondition' && change.kind !== 'removeCondition') {
+      return;
+    }
+    const rules = await this.deps.catalog.conditions();
+    const condition = effectConditionNamed(rules, { edition: campaign.edition, name: change.condition });
+    if (condition === null) {
+      return;
+    }
+    for (const hero of heroesAmong(encounter, heroes, change.ids)) {
+      const state =
+        change.kind === 'addCondition'
+          ? addCondition(hero.state, condition, this.deps.ids.next())
+          : removeCondition(hero.state, condition);
+      if (state !== hero.state) {
+        await repositories.characters.save(withState(hero, state, this.deps.clock.now()));
+      }
+    }
   }
 
   private async monsterFor(change: EncounterChange, campaign: Campaign): Promise<Monster | null> {
@@ -91,6 +119,24 @@ export class ChangeEncounter {
           initiative: change.initiative,
         };
   }
+}
+
+interface HeroConditionInput {
+  readonly change: EncounterChange;
+  readonly encounter: Encounter;
+  readonly heroes: readonly Character[];
+  readonly campaign: Campaign;
+}
+
+function heroesAmong(
+  encounter: Encounter,
+  heroes: readonly Character[],
+  combatantIds: readonly string[],
+): readonly Character[] {
+  const chosen = encounter.combatants.flatMap((combatant): readonly string[] =>
+    combatant.kind === 'hero' && combatantIds.includes(combatant.id) ? [combatant.characterId] : [],
+  );
+  return heroes.filter((hero) => chosen.includes(hero.id));
 }
 
 /** Nur wer eine betroffene Wirkung trägt, wird gespeichert: Alle anderen Bögen behalten ihre Version. */

@@ -1,14 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { type CharacterState, freshCharacterState } from '../character/characterState';
 import {
+  addCondition,
   addEffect,
   concentrationEnded,
   endEffect,
   afterTurnBoundaries,
+  removeCondition,
   toggleEffect,
   withoutConcentrationEffects,
 } from './effectHolder';
-import type { Effect } from './effect';
+import { EFFECT_CONDITIONS, type Effect } from './effect';
 
 const untilRemoved = (id: string, overrides: Partial<Effect> = {}): Effect => ({
   id,
@@ -24,6 +26,49 @@ const forRounds = (id: string, remaining: number): Effect =>
 
 const withEffects = (...effects: Effect[]): CharacterState => ({ ...freshCharacterState(20), effects });
 const idsOf = (state: CharacterState) => state.effects.map((effect) => effect.id);
+
+describe('EFFECT_CONDITIONS', () => {
+  it('Given die Zustände einer Kreatur, Then fehlt Erschöpfung, die eine Stufe im Spielstand ist', () => {
+    expect(EFFECT_CONDITIONS).not.toContain('exhaustion');
+  });
+});
+
+describe('addCondition', () => {
+  it('Given kein Zustand, When Vergiftet gesetzt wird, Then liegt er an, bis er entfernt wird', () => {
+    const result = addCondition(withEffects(), 'poisoned', 'z1');
+
+    expect(result.effects).toEqual([
+      {
+        id: 'z1',
+        name: 'poisoned',
+        source: 'condition',
+        condition: 'poisoned',
+        changes: [],
+        duration: { kind: 'untilRemoved' },
+      },
+    ]);
+  });
+
+  it('Given Vergiftet liegt an, When er noch einmal gesetzt wird, Then bleibt es dasselbe Objekt', () => {
+    const state = addCondition(withEffects(), 'poisoned', 'z1');
+
+    expect(addCondition(state, 'poisoned', 'z2')).toBe(state);
+  });
+});
+
+describe('removeCondition', () => {
+  it('Given Vergiftet und Segnen, When Vergiftet entfernt wird, Then bleibt Segnen', () => {
+    const state = addCondition(withEffects(untilRemoved('segnen')), 'poisoned', 'z1');
+
+    expect(idsOf(removeCondition(state, 'poisoned'))).toEqual(['segnen']);
+  });
+
+  it('Given der Zustand liegt nicht an, When er entfernt wird, Then bleibt es dasselbe Objekt', () => {
+    const state = withEffects(untilRemoved('segnen'));
+
+    expect(removeCondition(state, 'poisoned')).toBe(state);
+  });
+});
 
 describe('addEffect', () => {
   it('Given einen Effekt auf dem Bogen, When ein zweiter gesetzt wird, Then stehen beide darauf', () => {

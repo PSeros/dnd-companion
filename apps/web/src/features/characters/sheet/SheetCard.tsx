@@ -38,6 +38,7 @@ import { signed } from '../wizard/wizardLabels';
 import { CompanionMedallions } from '../companions/CompanionMedallions';
 import { companionMedallions } from '../companions/companionPresenter';
 import { cn } from '@/lib/utils';
+import { AddConditionMenu } from './AddConditionMenu';
 import { EffectBadges } from './EffectBadges';
 import { effectBadges } from './effectBadgePresenter';
 import { EffectNotices } from './EffectNotices';
@@ -208,7 +209,7 @@ function CardValues({ view }: { readonly view: CharacterView }) {
   return (
     <div className="space-y-4 p-4">
       <HitPointsSection view={view} sheet={sheet} />
-      {state.concentratingOn !== null && <ConcentrationChip characterId={character.id} spell={state.concentratingOn} />}
+      <ConcentrationAndConditions character={character} />
       <dl className="grid grid-cols-3 gap-2 text-center">
         <StatTile
           icon={<Shield aria-hidden className="mx-auto size-4.5 text-buff-foreground" />}
@@ -302,6 +303,19 @@ function ListValue(props: { readonly affected: boolean; readonly children: React
       {props.children}
       {props.affected && <span className="sr-only"> ({t('affected')})</span>}
     </dd>
+  );
+}
+
+/** Zusammen in einer Zeile; die Spielleitung sieht ohne Konzentration gar nichts davon. */
+function ConcentrationAndConditions({ character }: { readonly character: CharacterView['character'] }) {
+  const { id, state } = character;
+  return (
+    <div className="flex flex-wrap items-center gap-2 empty:hidden">
+      {state.concentratingOn !== null && <ConcentrationChip characterId={id} spell={state.concentratingOn} />}
+      <EditableOnly>
+        <AddConditionMenu characterId={id} effects={state.effects} />
+      </EditableOnly>
+    </div>
   );
 }
 

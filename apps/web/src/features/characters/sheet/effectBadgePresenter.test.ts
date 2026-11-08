@@ -1,6 +1,6 @@
 import type { Effect } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { effectBadges, effectsFromOthers } from './effectBadgePresenter';
+import { conditionOptions, effectBadges, effectsFromOthers } from './effectBadgePresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
 
@@ -14,6 +14,22 @@ const anEffect = (changes: Partial<Effect> = {}): Effect => ({
 });
 
 const eightOfTen = { kind: 'rounds', remaining: 8, total: 10, tickOn: 'startOfTurn', anchorId: 'elaria' } as const;
+
+describe('conditionOptions', () => {
+  const poisoned = anEffect({ name: 'poisoned', source: 'condition', condition: 'poisoned' });
+
+  it('Given Vergiftet liegt an, When das Menü aufgeht, Then steht es nicht mehr zur Wahl', () => {
+    const offered = conditionOptions([poisoned], t).map(({ condition }) => condition);
+
+    expect(offered).not.toContain('poisoned');
+  });
+
+  it('Given die Namen der Zustände, When das Menü aufgeht, Then stehen sie alphabetisch', () => {
+    const named = (key: string) => (key.endsWith('blinded') ? 'Zuletzt' : 'Anfang');
+
+    expect(conditionOptions([], named).at(-1)).toEqual({ condition: 'blinded', name: 'Zuletzt' });
+  });
+});
 
 describe('effectBadges', () => {
   it('Given eine Wirkung mit Runden, Then zeigt der Ring den Rest und die Dauer steht dabei', () => {

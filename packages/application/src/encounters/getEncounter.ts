@@ -30,6 +30,7 @@ import {
   conditionKeysOf,
   type ConditionNameOf,
   conditionNamesOf,
+  heroConditionNames,
 } from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import { EncounterNotFoundError } from '../errors';
@@ -99,6 +100,8 @@ export interface EncounterView {
   readonly absentHeroes: readonly CharacterSummary[];
   /** Namen der Zustände dieser Regelversion */
   readonly conditions: readonly string[];
+  /** Ohne Erschöpfung, die bei Helden eine Stufe im Spielstand ist */
+  readonly heroConditions: readonly string[];
   /** Neueste zuerst */
   readonly log: readonly EncounterLogEntry[];
 }
@@ -131,6 +134,7 @@ async function encounterViewOf(deps: CompendiumDeps, input: ViewInput): Promise<
     ),
     absentHeroes: heroes.filter((hero) => !present.includes(hero.id)).map(summaryOf),
     conditions: rules.filter((rule) => rule.edition === campaign.edition).map((rule) => rule.name),
+    heroConditions: heroConditionNames(rules, campaign.edition),
     log,
   };
 }

@@ -12,3 +12,16 @@ export function conditionNamesOf(rules: readonly ConditionRule[], edition: Editi
 export function conditionKeysOf(rules: readonly ConditionRule[], edition: Edition): ConditionKeyOf {
   return (name) => rules.find((rule) => rule.edition === edition && rule.name === name)?.key ?? null;
 }
+
+/** Erschöpfung ist bei Helden eine Stufe im Spielstand und lässt sich nicht als Zustand setzen. */
+export function heroConditionNames(rules: readonly ConditionRule[], edition: Edition): readonly string[] {
+  return rules.filter((rule) => rule.edition === edition && rule.key !== 'exhaustion').map((rule) => rule.name);
+}
+
+export function effectConditionNamed(
+  rules: readonly ConditionRule[],
+  input: { readonly edition: Edition; readonly name: string },
+): EffectCondition | null {
+  const key = conditionKeysOf(rules, input.edition)(input.name);
+  return key === 'exhaustion' ? null : key;
+}

@@ -1,5 +1,6 @@
-import type { Character } from '@dnd/domain';
+import type { Character, EffectCondition } from '@dnd/domain';
 import type { StateChange } from '../characters/stateChange';
+import type { ConditionNameOf } from '../compendium/conditionNames';
 import type { Repositories } from '../ports/unitOfWork';
 import type { EncounterLogEntry } from './encounterLog';
 import { rosterEntries } from './recordCompanionChange';
@@ -10,6 +11,7 @@ interface HeroChange {
   readonly change: StateChange;
   /** Name des Zaubers, wenn er jemanden erreicht oder gerufen hat */
   readonly spellOnTargets: string | null;
+  readonly conditionName: ConditionNameOf;
 }
 
 /** Läuft ein Kampf, sieht die Spielleitung die Änderung sofort und im Verlauf. */
@@ -33,6 +35,7 @@ function entriesOf(input: HeroChange, round: number): readonly EncounterLogEntry
   return [
     ...spellEntries(input, round),
     ...hitPointEntries(input, round),
+    ...conditionEntries(input, round),
     ...rosterEntries({ before: before.companions, after: after.companions, round }),
   ];
 }
@@ -41,6 +44,25 @@ function spellEntries(input: HeroChange, round: number): readonly EncounterLogEn
   return input.spellOnTargets === null
     ? []
     : [{ kind: 'effectCast', round, name: input.before.name, spell: input.spellOnTargets }];
+}
+
+function conditionEntries(input: HeroChange, round: number): readonly EncounterLogEntry[] {
+  const { before, after, conditionName } = input;
+  const { name } = before;
+  const held = conditionsOf(before);
+  const holds = conditionsOf(after);
+  return [
+    ...holds
+      .filter((condition) => !held.includes(condition))
+      .map((condition) => ({ kind: 'condition', round, name, condition: conditionName(condition) }) as const),
+    ...held
+      .filter((condition) => !holds.includes(condition))
+      .map((condition) => ({ kind: 'conditionEnded', round, name, condition: conditionName(condition) }) as const),
+  ];
+}
+
+function conditionsOf(hero: Character): readonly EffectCondition[] {
+  return hero.state.effects.flatMap(({ condition }) => (condition === undefined ? [] : [condition]));
 }
 
 function hitPointEntries(input: HeroChange, round: number): readonly EncounterLogEntry[] {

@@ -1,4 +1,5 @@
 import {
+  addCondition,
   addEffect,
   adjustDeathSaves,
   castSpell,
@@ -8,6 +9,7 @@ import {
   damageCharacter,
   type DerivedSheet,
   type DeathSaveMark,
+  type EffectCondition,
   endEffect,
   type Feature,
   featurePoolId,
@@ -50,6 +52,7 @@ export type StateChange =
   /** Setzt nur der Server aus der Mechanik eines Eintrags, der Client darf keine Wirkungen frei erfinden. */
   | { readonly kind: 'applyEffect'; readonly effect: NewEffect }
   | { readonly kind: 'endEffect'; readonly effectId: string }
+  | { readonly kind: 'addCondition'; readonly condition: EffectCondition }
   | { readonly kind: 'damage'; readonly amount: number }
   | { readonly kind: 'heal'; readonly amount: number }
   | { readonly kind: 'temporaryHitPoints'; readonly amount: number }
@@ -122,6 +125,8 @@ export function applyStateChange(
       return addEffect(state, { ...change.effect, id: context.ids.next() });
     case 'endEffect':
       return endEffect(state, change.effectId);
+    case 'addCondition':
+      return addCondition(state, change.condition, context.ids.next());
     default:
       return applyHitPointChange(state, change, context);
   }
@@ -204,7 +209,8 @@ type HitPointChange = Exclude<
       | 'toggleFeature'
       | 'endConcentration'
       | 'applyEffect'
-      | 'endEffect';
+      | 'endEffect'
+      | 'addCondition';
   }
 >;
 

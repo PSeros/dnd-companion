@@ -20,7 +20,7 @@ import { signed } from '../../characters/wizard/wizardLabels';
 import { cn } from '@/lib/utils';
 import type { EncounterCommands } from '../useEncounterChange';
 import { EffectDetails } from './CombatantEffects';
-import { ConditionMenu } from './ConditionMenu';
+import { ConditionMenu } from '../../shared/ConditionMenu';
 import { FoeAdjustDialog } from './FoeAdjustDialog';
 import { iconButton } from '../controlStyles';
 
@@ -30,6 +30,7 @@ type DetailTab = 'stats' | 'log';
 export function DetailPanel(props: {
   readonly row: EncounterRow | EncounterCompanionRow | null;
   readonly conditions: readonly string[];
+  readonly heroConditions: readonly string[];
   readonly log: readonly EncounterLogEntry[];
   readonly commands: EncounterCommands;
 }) {
@@ -57,7 +58,14 @@ export function DetailPanel(props: {
       {tab === 'log' ? (
         <CombatLog log={props.log} />
       ) : (
-        props.row !== null && <RowDetails row={props.row} conditions={props.conditions} commands={props.commands} />
+        props.row !== null && (
+          <RowDetails
+            row={props.row}
+            conditions={props.conditions}
+            heroConditions={props.heroConditions}
+            commands={props.commands}
+          />
+        )
       )}
     </section>
   );
@@ -66,6 +74,7 @@ export function DetailPanel(props: {
 function RowDetails(props: {
   readonly row: EncounterRow | EncounterCompanionRow;
   readonly conditions: readonly string[];
+  readonly heroConditions: readonly string[];
   readonly commands: EncounterCommands;
 }) {
   const { row } = props;
@@ -73,7 +82,7 @@ function RowDetails(props: {
     case 'foe':
       return <FoeDetails foe={row} conditions={props.conditions} commands={props.commands} />;
     case 'hero':
-      return <HeroDetails hero={row} />;
+      return <HeroDetails hero={row} conditions={props.heroConditions} commands={props.commands} />;
     case 'companion':
       return <CompanionDetails companion={row} />;
   }
@@ -171,8 +180,13 @@ function ConditionControls(props: {
   );
 }
 
-function HeroDetails({ hero }: { readonly hero: EncounterHeroRow }) {
+function HeroDetails(props: {
+  readonly hero: EncounterHeroRow;
+  readonly conditions: readonly string[];
+  readonly commands: EncounterCommands;
+}) {
   const t = useTranslations('combat');
+  const { hero } = props;
   const { stats } = hero;
   return (
     <aside className="space-y-4 rounded-2xl border border-buff-border bg-card p-5">
@@ -212,6 +226,7 @@ function HeroDetails({ hero }: { readonly hero: EncounterHeroRow }) {
           {hero.concentratingOn}
         </p>
       )}
+      <ConditionControls id={hero.id} active={namesOf(hero)} options={props.conditions} commands={props.commands} />
       <EffectDetails effects={hero.effects} />
     </aside>
   );

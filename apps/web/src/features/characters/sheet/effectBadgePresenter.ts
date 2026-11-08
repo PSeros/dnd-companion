@@ -1,6 +1,13 @@
-import type { ConditionKey, DeathSaveStatus, Effect, EffectSource } from '@dnd/domain';
+import {
+  type ConditionKey,
+  type DeathSaveStatus,
+  EFFECT_CONDITIONS,
+  type Effect,
+  type EffectCondition,
+  type EffectSource,
+} from '@dnd/domain';
 import { effectText } from '../../items/editor/effectLabels';
-import { durationText } from './sheetPresenter';
+import { durationText, effectName } from './sheetPresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -32,6 +39,18 @@ export function effectBadges(
   return isUnconsciousFromHitPoints(input) ? [...badges, unconsciousBadge(t)] : badges;
 }
 
+export interface ConditionOption {
+  readonly condition: EffectCondition;
+  readonly name: string;
+}
+
+/** Was das Menü „Zustand“ anbietet: alphabetisch und ohne das, was schon anliegt */
+export function conditionOptions(effects: readonly Effect[], t: Translate): ConditionOption[] {
+  return EFFECT_CONDITIONS.filter((condition) => !effects.some((effect) => effect.condition === condition))
+    .map((condition) => ({ condition, name: t(`characters.sheet.conditionNames.${condition}`) }))
+    .sort((first, second) => first.name.localeCompare(second.name, 'de'));
+}
+
 /** Nur was ein anderer gewirkt hat, wird angekündigt. */
 export function effectsFromOthers(effects: readonly Effect[], ownName: string): readonly Effect[] {
   return effects.filter(({ casterName }) => casterName !== undefined && casterName !== ownName);
@@ -42,7 +61,7 @@ function badgeOf(effect: Effect, t: Translate): EffectBadge {
   return {
     key: effect.id,
     effectId: effect.id,
-    name: condition === undefined ? effect.name : t(`characters.sheet.conditionNames.${condition}`),
+    name: effectName(effect, t),
     icon: condition ?? iconOfSource(effect.source),
     tone: condition === undefined ? 'buff' : 'condition',
     ring: ringOf(effect),

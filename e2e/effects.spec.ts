@@ -189,6 +189,24 @@ test.describe('Wirkungen auf der Karte', () => {
     await expect(card(page).getByText('Vergiftet', { exact: true })).toHaveCount(0);
   });
 
+  test('Given eine Karte, When ein Zustand gesetzt und beendet wird, Then steht er am Bild und ist danach wieder wählbar', async ({
+    page,
+  }) => {
+    const menu = card(page).getByRole('button', { name: 'Zustand', exact: true });
+    await menu.click();
+    await page.getByRole('menuitem', { name: 'Vergiftet' }).click();
+    const badge = badges(page).getByRole('button', { name: 'Vergiftet öffnen' });
+    await expect(badge).toBeVisible();
+    await expect(page.getByText('Vergiftet', { exact: true })).toBeVisible();
+
+    await badge.click();
+    await page.getByRole('dialog').getByRole('button', { name: 'Beenden' }).click();
+
+    await expect(badge).toHaveCount(0);
+    await menu.click();
+    await expect(page.getByRole('menuitem', { name: 'Vergiftet' })).toBeVisible();
+  });
+
   test('Given sieben Wirkungen, When die Karte erscheint, Then stehen fünf am Bild und der Rest als Zahl', async ({
     page,
   }) => {

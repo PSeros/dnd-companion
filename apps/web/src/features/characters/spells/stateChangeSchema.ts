@@ -1,5 +1,5 @@
 import type { StateChange } from '@dnd/application';
-import { HIT_DICE, MAX_CALLED_AT_ONCE } from '@dnd/domain';
+import { EFFECT_CONDITIONS, HIT_DICE, MAX_CALLED_AT_ONCE } from '@dnd/domain';
 import { z } from 'zod';
 
 const MAX_ID_LENGTH = 160;
@@ -41,6 +41,7 @@ const changeSchema = z.discriminatedUnion('kind', [
   }),
   z.strictObject({ kind: z.literal('endConcentration') }),
   z.strictObject({ kind: z.literal('endEffect'), effectId: z.string().min(1).max(MAX_ID_LENGTH) }),
+  z.strictObject({ kind: z.literal('addCondition'), condition: z.enum(EFFECT_CONDITIONS) }),
   z.strictObject({ kind: z.literal('damage'), amount }),
   z.strictObject({ kind: z.literal('heal'), amount }),
   z.strictObject({ kind: z.literal('temporaryHitPoints'), amount }),

@@ -12,7 +12,7 @@ import { shownRowOf } from '../encounterPresenter';
 import { useEncounterChange } from '../useEncounterChange';
 import { AmountField } from './AmountField';
 import { CombatantTable } from './CombatantTable';
-import { ConditionMenu } from './ConditionMenu';
+import { ConditionMenu } from '../../shared/ConditionMenu';
 import { DetailPanel } from './DetailPanel';
 import { EndEncounterButton } from './EndEncounterButton';
 import { FoeSearch } from './FoeSearch';
@@ -105,7 +105,13 @@ export function EncounterBoard(props: { readonly campaignId: string; readonly vi
             <BulkBar picks={livePicks} conditions={view.conditions} commands={commands} onDone={() => setPicks([])} />
           )}
         </div>
-        <DetailPanel row={shown} conditions={view.conditions} log={view.log} commands={commands} />
+        <DetailPanel
+          row={shown}
+          conditions={view.conditions}
+          heroConditions={view.heroConditions}
+          log={view.log}
+          commands={commands}
+        />
       </div>
     </div>
   );

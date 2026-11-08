@@ -5,6 +5,7 @@ import { ConcurrentModificationError, EncounterNotFoundError } from '../errors';
 import { retryOnConflict } from './encounterAccess';
 import type { EncounterChange } from './encounterChange';
 import type { CompanionChange } from '../characters/companionChange';
+import type { StateChange } from '../characters/stateChange';
 import type { EncounterFoeRow, EncounterHeroRow } from './getEncounter';
 
 const goblin = aMonster({ name: 'Goblin', hitPoints: 7, edition: '2014' });
@@ -699,6 +700,78 @@ describe('retryOnConflict', () => {
     await expect(
       retryOnConflict(() => Promise.reject(new ConcurrentModificationError('Encounter', 'e'))),
     ).rejects.toThrow(ConcurrentModificationError);
+  });
+});
+
+describe('Zustände der Helden', () => {
+  async function aFight() {
+    const table = await aTable();
+    await aRunningFight(table);
+    const elaria = async () => (await table.view()).rows.find((row): row is EncounterHeroRow => row.kind === 'hero');
+    const poison = async () =>
+      table.change({ kind: 'addCondition', ids: [(await elaria())?.id ?? ''], condition: 'Vergiftet' });
+    const cure = async () =>
+      table.change({ kind: 'removeCondition', ids: [(await elaria())?.id ?? ''], condition: 'Vergiftet' });
+    const changeOwn = (change: StateChange) =>
+      table.bed.changeState.execute({ actorId: table.lyra, characterId: table.characterId, change });
+    const effects = async () =>
+      (await table.bed.getCharacter.execute({ actorId: table.lyra, characterId: table.characterId })).character.state
+        .effects;
+    return { ...table, elaria, poison, cure, changeOwn, effects };
+  }
+
+  it('Given ein laufender Kampf, When die SL Elaria vergiftet, Then trägt ihr Bogen den Zustand', async () => {
+    const { poison, effects } = await aFight();
+
+    await poison();
+
+    expect((await effects()).map(({ condition }) => condition)).toEqual(['poisoned']);
+  });
+
+  it('Given Elaria ist vergiftet, When die SL den Zustand entfernt, Then ist er vom Bogen', async () => {
+    const { poison, cure, effects } = await aFight();
+    await poison();
+
+    await cure();
+
+    expect(await effects()).toEqual([]);
+  });
+
+  it('Given ein laufender Kampf, When die SL Elaria vergiftet, Then steht es im Verlauf', async () => {
+    const { poison, view } = await aFight();
+
+    await poison();
+
+    expect((await view()).log[0]).toEqual({ kind: 'condition', round: 1, name: 'Elaria', condition: 'Vergiftet' });
+  });
+
+  it('Given ein laufender Kampf, When Lyra Elaria selbst vergiftet, Then sieht die SL es im Verlauf', async () => {
+    const { changeOwn, view } = await aFight();
+
+    await changeOwn({ kind: 'addCondition', condition: 'poisoned' });
+
+    expect((await view()).log[0]).toEqual({ kind: 'condition', round: 1, name: 'Elaria', condition: 'Vergiftet' });
+  });
+
+  it('Given Lyra hat Elaria vergiftet, When sie den Zustand beendet, Then steht auch das im Verlauf', async () => {
+    const { changeOwn, effects, view } = await aFight();
+    await changeOwn({ kind: 'addCondition', condition: 'poisoned' });
+    const [poisoned] = await effects();
+
+    await changeOwn({ kind: 'endEffect', effectId: poisoned?.id ?? '' });
+
+    expect((await view()).log[0]).toEqual({
+      kind: 'conditionEnded',
+      round: 1,
+      name: 'Elaria',
+      condition: 'Vergiftet',
+    });
+  });
+
+  it('Given die Zustände der Regelversion, When die SL einen Helden wählt, Then fehlt Erschöpfung', async () => {
+    const { view } = await aFight();
+
+    expect((await view()).heroConditions).toEqual(['Vergiftet']);
   });
 });
 

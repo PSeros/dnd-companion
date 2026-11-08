@@ -24,6 +24,17 @@ describe('parseStateChange', () => {
     expect(parseStateChange(change)).toEqual(change);
   });
 
+  it('Given ein Zustand, When geprüft wird, Then bleibt er erhalten', () => {
+    expect(parseStateChange({ kind: 'addCondition', condition: 'poisoned' })).toEqual({
+      kind: 'addCondition',
+      condition: 'poisoned',
+    });
+  });
+
+  it('Given Erschöpfung als Zustand, When geprüft wird, Then wird abgelehnt', () => {
+    expect(parseStateChange({ kind: 'addCondition', condition: 'exhaustion' })).toBeNull();
+  });
+
   it('Given null Heilung, When geprüft wird, Then wird abgelehnt', () => {
     expect(parseStateChange({ kind: 'castSpell', spellId: '2014:x', poolId: null, healing: 0 })).toBeNull();
   });
