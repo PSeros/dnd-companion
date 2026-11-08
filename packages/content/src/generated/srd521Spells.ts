@@ -9894,7 +9894,25 @@ export const SRD521_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [
+            "Eidechse",
+            "Eule",
+            "Falke",
+            "Fledermaus",
+            "Frosch",
+            "Katze",
+            "Oktopus",
+            "Rabe",
+            "Ratte",
+            "Spinne",
+            "Wiesel"
+          ],
+          "count": 1
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -11077,7 +11095,16 @@ export const SRD521_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],

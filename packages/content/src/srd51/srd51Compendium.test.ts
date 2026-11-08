@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
+import { summonedCreatures } from '../spells/spellMechanics';
 import { SRD51_SPELL_MECHANICS } from './spellMechanics';
 import { buildSrd51Compendium } from './srd51Compendium';
 
@@ -23,6 +24,12 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
   it('kennt jeden Zauber der kuratierten Mechanik und gibt Segnen seine Wirkung', () => {
     expect(Object.keys(SRD51_SPELL_MECHANICS).filter((name) => spell(name) === undefined)).toEqual([]);
     expect(spell('Segnen')?.mechanics.actions).toHaveLength(1);
+  });
+
+  it('findet jede beschwörbare Kreatur im Bestiarium', () => {
+    const names = new Set(compendium.monsters.map(({ name }) => name));
+
+    expect(summonedCreatures(SRD51_SPELL_MECHANICS).filter((name) => !names.has(name))).toEqual([]);
   });
 
   it('liest Feuerball wie im Regelwerk', () => {

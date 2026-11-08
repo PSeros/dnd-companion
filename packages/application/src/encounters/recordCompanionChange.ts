@@ -28,10 +28,19 @@ export async function recordCompanionChange(
 function entriesOf(transition: CompanionTransition, round: number): readonly EncounterLogEntry[] {
   const before = transition.before.companions;
   const after = transition.after.companions;
+  return [...rosterEntries({ before, after, round }), ...amountEntries(transition, round)];
+}
+
+/** Wer neu dazukam oder gegangen ist */
+export function rosterEntries(input: {
+  readonly before: readonly Companion[];
+  readonly after: readonly Companion[];
+  readonly round: number;
+}): readonly EncounterLogEntry[] {
+  const { before, after, round } = input;
   return [
     ...missingFrom(before, after).map(({ name }) => ({ kind: 'joined' as const, round, name })),
     ...missingFrom(after, before).map(({ name }) => ({ kind: 'left' as const, round, name })),
-    ...amountEntries(transition, round),
   ];
 }
 

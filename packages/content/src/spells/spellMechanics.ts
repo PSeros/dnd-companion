@@ -18,3 +18,20 @@ export const BLESS: EntryMechanics = {
     },
   ],
 };
+
+/** Der Betrag wird am Tisch gewürfelt und eingetippt. */
+export const CURE_WOUNDS: EntryMechanics = {
+  ...NO_ENTRY_MECHANICS,
+  actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
+};
+
+export function findFamiliar(creatures: readonly string[]): EntryMechanics {
+  return { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures, count: 1 }] };
+}
+
+/** Für die Prüfung, dass jeder Name im Bestiarium steht */
+export function summonedCreatures(curated: CuratedSpellMechanics): readonly string[] {
+  return Object.values(curated).flatMap(({ actions }) =>
+    actions.flatMap((action) => (action.kind === 'summon' ? action.creatures : [])),
+  );
+}

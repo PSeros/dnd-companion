@@ -1,4 +1,4 @@
-import type { CharacterSpellsView, CharacterSpellView, ComradeView, HeroHealth } from '@dnd/application';
+import type { CharacterSpellsView, CharacterSpellView, ComradeView, HeroHealth, StateChange } from '@dnd/application';
 import {
   type ActionTargets,
   type Companion,
@@ -6,14 +6,17 @@ import {
   type EntryAction,
   type HitPoints,
   matchesSearch,
+  maximumTargets,
   type ResourceValue,
   type Spell,
   type SpellPreparationMode,
+  summonActionOf,
   targetsOf,
 } from '@dnd/domain';
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
 import { effectText } from '../../items/editor/effectLabels';
 import { hitPointRingOf, ringBackground } from '../companions/companionPresenter';
+import { creatureTile, type FormTileModel } from '../wildShape/wildShapePresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -50,7 +53,20 @@ export interface CastOption {
 export interface CastDialogModel {
   /** „+1W4 auf Angriffswürfe, +1W4 auf Rettungswürfe · Konzentration, bis zu 1 Minute“ */
   readonly summary: string;
-  readonly targets: ActionTargets;
+  /** null: Der Eintrag hat keine Ziele, er ruft nur etwas herbei. */
+  readonly targets: ActionTargets | null;
+  /** null: keine Heilung; `prefill` null heißt, der Betrag wird am Tisch gewürfelt und eingetippt. */
+  readonly healing: { readonly prefill: number | null } | null;
+  readonly summon: { readonly creatures: readonly FormTileModel[]; readonly maximum: number } | null;
+}
+
+/** Was im Dialog gerade gewählt ist */
+export interface CastChoice {
+  readonly option: CastOption | undefined;
+  readonly targetIds: readonly string[];
+  readonly healing: string;
+  readonly creatureId: string | null;
+  readonly count: string;
 }
 
 /** Eine Ziel-Kachel im Dialog */
@@ -158,7 +174,7 @@ function spellRow(
   const { entry, ready } = view;
   const { level } = entry.spell;
   const facts = factsOf(view.spell);
-  const dialog = view.spell === null ? null : castDialogOf(view.spell, context.t);
+  const dialog = view.spell === null ? null : castDialogOf(view, view.spell, context.t);
   return {
     key: `${entry.className}:${entry.spell.id}`,
     spellId: entry.spell.id,
@@ -200,9 +216,77 @@ function castOptionsFor(level: number, context: { readonly sheet: DerivedSheet; 
   });
 }
 
-function castDialogOf(spell: Spell, t: Translate): CastDialogModel | null {
+function castDialogOf(view: CharacterSpellView, spell: Spell, t: Translate): CastDialogModel | null {
   const targets = targetsOf(spell.mechanics);
-  return targets === null ? null : { targets, summary: summaryOf(spell, t) };
+  const summon = summonActionOf(spell.mechanics);
+  if (targets === null && summon === null) {
+    return null;
+  }
+  return {
+    targets,
+    summary: summaryOf(spell, t),
+    healing: healingOf(spell),
+    summon:
+      summon === null
+        ? null
+        : { creatures: view.summons.map((creature) => creatureTile(creature, t)), maximum: summon.count },
+  };
+}
+
+function healingOf(spell: Spell): CastDialogModel['healing'] {
+  const heal = spell.mechanics.actions.find((action) => action.kind === 'heal');
+  return heal === undefined ? null : { prefill: heal.amount === 'entered' ? null : heal.amount };
+}
+
+/** Wie viele Ziele der gewählte Platz erlaubt */
+export function maximumTargetsOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): number {
+  return dialog.targets === null
+    ? 0
+    : maximumTargets(dialog.targets, { spellLevel: level, slotLevel: option?.slotLevel ?? null });
+}
+
+/** Ist der eigene Charakter das einzige mögliche Ziel, ist er gleich gewählt; ein Zauber ohne Ziele wählt niemanden. */
+export function initialTargetIds(dialog: CastDialogModel, targets: readonly CastTarget[]): readonly string[] {
+  return dialog.targets !== null && targets.length === 1 ? targets.map(({ id }) => id) : [];
+}
+
+/** Ohne freien Platz, mit zu vielen Zielen oder einer offenen Pflichtangabe lässt sich nicht wirken. */
+export function castBlocked(dialog: CastDialogModel, level: number, choice: CastChoice): boolean {
+  return (
+    choice.option === undefined ||
+    choice.targetIds.length > maximumTargetsOf(dialog, level, choice.option) ||
+    (dialog.healing !== null && choice.targetIds.length > 0 && wholeNumber(choice.healing) === null) ||
+    (dialog.summon !== null && !isValidSummon(dialog.summon.maximum, choice))
+  );
+}
+
+function isValidSummon(maximum: number, choice: CastChoice): boolean {
+  const count = wholeNumber(choice.count);
+  return choice.creatureId !== null && count !== null && count <= maximum;
+}
+
+export function castChangeOf(
+  row: Pick<SpellRowModel, 'spellId'>,
+  dialog: CastDialogModel,
+  choice: CastChoice,
+): StateChange {
+  const healing = wholeNumber(choice.healing);
+  const count = wholeNumber(choice.count);
+  return {
+    kind: 'castSpell',
+    spellId: row.spellId,
+    poolId: choice.option?.poolId ?? null,
+    targetIds: choice.targetIds,
+    ...(dialog.healing === null || healing === null ? {} : { healing }),
+    ...(dialog.summon === null || choice.creatureId === null || count === null
+      ? {}
+      : { summon: { creatureId: choice.creatureId, count } }),
+  };
+}
+
+function wholeNumber(text: string): number | null {
+  const value = Number(text);
+  return text.trim() !== '' && Number.isInteger(value) && value >= 1 ? value : null;
 }
 
 function summaryOf(spell: Spell, t: Translate): string {
@@ -211,7 +295,16 @@ function summaryOf(spell: Spell, t: Translate): string {
 }
 
 function changeTextsOf(action: EntryAction, t: Translate): readonly string[] {
-  return action.kind === 'effect' ? action.changes.map((change) => effectText(change, t)) : [];
+  switch (action.kind) {
+    case 'effect':
+      return action.changes.map((change) => effectText(change, t));
+    case 'heal':
+      return [t('characters.spells.heals')];
+    case 'summon':
+      return [t('characters.spells.summons')];
+    case 'temporaryHitPoints':
+      return [];
+  }
 }
 
 /** Der eigene Charakter und seine Wesen stehen immer mit genauen TP da. */

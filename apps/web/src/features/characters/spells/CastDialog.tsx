@@ -1,16 +1,19 @@
 'use client';
 
-import { maximumTargets } from '@dnd/domain';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { cn } from '@/lib/utils';
+import { HealingField, SlotButton, SummonFields, TargetPicker } from './CastDialogFields';
 import { ChangeButton } from './ChangeButton';
 import {
+  castBlocked,
+  castChangeOf,
   type CastDialogModel,
   type CastOption,
   type CastTarget,
   endsConcentration,
+  initialTargetIds,
+  maximumTargetsOf,
   type SpellRowModel,
 } from './spellsPresenter';
 
@@ -22,7 +25,7 @@ interface CastDialogProps {
   readonly concentratingOn: string | null;
 }
 
-/** Zauber mit Wirkung: erst die Ziele und den Platz wählen, dann wirken */
+/** Zauber mit Wirkung: erst Ziele, Betrag oder Wesen und den Platz wählen, dann wirken */
 export function CastDialog(props: CastDialogProps) {
   const t = useTranslations('characters.spells');
   const [open, setOpen] = useState(false);
@@ -43,56 +46,52 @@ function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
   const t = useTranslations('characters.spells');
   const { row, dialog, targets, characterId } = props;
   const options = optionsOf(row, t);
-  const [chosen, setChosen] = useState(options.find((option) => option.remaining !== 0));
-  const [selected, setSelected] = useState(initialTargets(targets));
-  const maximum = maximumTargets(dialog.targets, { spellLevel: row.level, slotLevel: chosen?.slotLevel ?? null });
-  const tooMany = selected.length > maximum;
+  const [option, setOption] = useState(options.find(({ remaining }) => remaining !== 0));
+  const [targetIds, setTargetIds] = useState(initialTargetIds(dialog, targets));
+  const [healing, setHealing] = useState(dialog.healing?.prefill?.toString() ?? '');
+  const [creatureId, setCreatureId] = useState<string | null>(null);
+  const [count, setCount] = useState('1');
+  const choice = { option, targetIds, healing, creatureId, count };
   const toggle = (id: string) =>
-    setSelected(selected.includes(id) ? selected.filter((other) => other !== id) : [...selected, id]);
+    setTargetIds(targetIds.includes(id) ? targetIds.filter((other) => other !== id) : [...targetIds, id]);
   return (
     <>
       <div className="pr-8">
         <DialogTitle className="font-display text-xl">{row.name}</DialogTitle>
         <DialogDescription>{dialog.summary}</DialogDescription>
       </div>
-      <div className="flex justify-between text-xs text-muted-foreground">
-        <span>{t('targets')}</span>
-        <span className={cn('font-semibold', tooMany ? 'text-destructive' : 'text-buff-foreground')}>
-          {t('targetCount', { count: selected.length, maximum })}
-        </span>
-      </div>
-      <div role="group" aria-label={t('targets')} className="grid grid-cols-3 gap-2">
-        {targets.map((target) => (
-          <TargetTile
-            key={target.id}
-            target={target}
-            pressed={selected.includes(target.id)}
-            onToggle={() => toggle(target.id)}
-          />
-        ))}
-      </div>
+      {dialog.targets !== null && (
+        <TargetPicker
+          targets={targets}
+          selected={targetIds}
+          maximum={maximumTargetsOf(dialog, row.level, option)}
+          onToggle={toggle}
+        />
+      )}
+      {dialog.healing !== null && <HealingField value={healing} onChange={setHealing} />}
+      {dialog.summon !== null && (
+        <SummonFields
+          summon={dialog.summon}
+          creatureId={creatureId}
+          onSelect={setCreatureId}
+          count={count}
+          onCount={setCount}
+        />
+      )}
       <div className="flex flex-wrap items-center gap-2">
-        {options.map((option) => (
+        {options.map((candidate) => (
           <SlotButton
-            key={option.poolId ?? 'none'}
-            option={option}
-            pressed={option.poolId === chosen?.poolId}
-            onChoose={() => setChosen(option)}
+            key={candidate.poolId ?? 'none'}
+            option={candidate}
+            pressed={candidate.poolId === option?.poolId}
+            onChoose={() => setOption(candidate)}
           />
         ))}
         <span className="ml-auto">
           <ChangeButton
             characterId={characterId}
-            request={{
-              kind: 'state',
-              change: {
-                kind: 'castSpell',
-                spellId: row.spellId,
-                poolId: chosen?.poolId ?? null,
-                targetIds: selected,
-              },
-            }}
-            disabled={chosen === undefined || tooMany}
+            request={{ kind: 'state', change: castChangeOf(row, dialog, choice) }}
+            disabled={castBlocked(dialog, row.level, choice)}
             onDone={props.onDone}
             className="min-h-11 rounded-xl bg-primary px-5 font-semibold text-primary-foreground hover:bg-buff-foreground"
           >
@@ -114,59 +113,4 @@ function optionsOf(row: SpellRowModel, t: (key: string) => string): readonly Cas
         { poolId: null, label: t(row.ritual ? 'asRitual' : 'withoutSlot'), remaining: null, slotLevel: null },
       ]
     : row.castOptions;
-}
-
-/** Ist der eigene Charakter das einzige Ziel, ist er gleich gewählt. */
-function initialTargets(targets: readonly CastTarget[]): readonly string[] {
-  return targets.length === 1 ? targets.map(({ id }) => id) : [];
-}
-
-function TargetTile(props: { readonly target: CastTarget; readonly pressed: boolean; readonly onToggle: () => void }) {
-  const { target, pressed } = props;
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      onClick={props.onToggle}
-      className={cn(
-        'flex flex-col items-center gap-1 rounded-xl border p-2.5 text-sm hover:border-primary',
-        target.dashed && 'border-dashed border-buff-border',
-        pressed && 'border-primary bg-secondary font-semibold text-buff-foreground',
-      )}
-    >
-      <span className="size-11 rounded-full p-[3px]" style={{ background: target.ring }}>
-        <span className="flex size-full items-center justify-center rounded-full bg-background text-xs font-semibold text-buff-foreground">
-          {target.initials}
-        </span>
-      </span>
-      {target.name}
-      {target.hitPoints !== null && (
-        <span className="text-xs font-normal text-muted-foreground">{target.hitPoints}</span>
-      )}
-    </button>
-  );
-}
-
-function SlotButton(props: { readonly option: CastOption; readonly pressed: boolean; readonly onChoose: () => void }) {
-  const t = useTranslations('characters.spells');
-  const { option, pressed } = props;
-  return (
-    <button
-      type="button"
-      aria-pressed={pressed}
-      disabled={option.remaining === 0}
-      onClick={props.onChoose}
-      className={cn(
-        'min-h-11 rounded-[10px] border px-3 text-sm hover:border-primary disabled:cursor-not-allowed disabled:opacity-50',
-        pressed && 'border-primary bg-secondary font-semibold text-buff-foreground',
-      )}
-    >
-      {option.label}
-      {option.remaining !== null && (
-        <span className="ml-1.5 text-xs font-normal text-muted-foreground">
-          · {t('free', { count: option.remaining })}
-        </span>
-      )}
-    </button>
-  );
 }

@@ -1,4 +1,6 @@
+import type { Edition } from '../campaign/edition';
 import type { ActionDuration, ActionTargets, EntryAction, EntryMechanics } from '../compendium/entryMechanics';
+import type { Monster } from '../compendium/monster';
 import type { EffectDuration, EffectSource, NewEffect } from '../effects/effect';
 
 /** Wer wirkt: Die Runden zählen an seinem Zug, seine Konzentration hält die Wirkung. */
@@ -15,6 +17,7 @@ export class InvalidCastTargetsError extends Error {
 }
 
 type EffectAction = Extract<EntryAction, { readonly kind: 'effect' }>;
+type SummonAction = Extract<EntryAction, { readonly kind: 'summon' }>;
 
 /** Die Ziele der ersten Wirkung, die Ziele hat; null, wenn der Eintrag niemanden anvisiert */
 export function targetsOf(mechanics: EntryMechanics): ActionTargets | null {
@@ -26,6 +29,20 @@ export function targetsOf(mechanics: EntryMechanics): ActionTargets | null {
   return null;
 }
 
+export function summonActionOf(mechanics: EntryMechanics): SummonAction | null {
+  return mechanics.actions.find((action): action is SummonAction => action.kind === 'summon') ?? null;
+}
+
+/** Zauber nennen Kreaturen beim Namen; welche Werte dazu gehören, hängt von der Regelversion ab. */
+export function summonCandidates(
+  monsters: readonly Monster[],
+  input: { readonly names: readonly string[]; readonly edition: Edition },
+): readonly Monster[] {
+  return input.names.flatMap(
+    (name) => monsters.find((monster) => monster.name === name && monster.edition === input.edition) ?? [],
+  );
+}
+
 /** Ohne Platz (Ritual, Zaubertrick) bleibt es bei der Grundzahl. */
 export function maximumTargets(
   targets: ActionTargets,
@@ -34,17 +51,8 @@ export function maximumTargets(
   return targets.allies + targets.perSlotAbove * Math.max(0, (cast.slotLevel ?? cast.spellLevel) - cast.spellLevel);
 }
 
-/** Jedes Ziel bekommt eine eigene Kopie, so kann es seine Wirkung allein beenden. */
-export function effectsOfEntry(
-  entry: { readonly name: string; readonly mechanics: EntryMechanics },
-  context: { readonly source: EffectSource; readonly caster: EffectCaster },
-): readonly NewEffect[] {
-  return entry.mechanics.actions.flatMap((action) =>
-    action.kind === 'effect' ? [effectOf(action, { ...context, name: entry.name })] : [],
-  );
-}
-
-function effectOf(
+/** Die Wirkung, wie sie auf jedem Ziel liegt; jedes bekommt eine eigene Kopie und kann sie allein beenden. */
+export function effectOfAction(
   action: EffectAction,
   context: { readonly name: string; readonly source: EffectSource; readonly caster: EffectCaster },
 ): NewEffect {

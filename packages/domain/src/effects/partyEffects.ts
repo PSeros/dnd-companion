@@ -1,6 +1,9 @@
 import type { Character } from '../character/character';
+import { healCharacter } from '../combat/characterHitPoints';
+import type { Monster } from '../compendium/monster';
+import { healCompanion, newCompanions, withAddedCompanions, withFavoriteCreature } from '../companion/companion';
 import type { NewEffect } from './effect';
-import { addEffect, type EffectHolder } from './effectHolder';
+import { addEffect, type EffectHolder, withoutConcentrationEffects } from './effectHolder';
 
 type HolderUpdate = <T extends EffectHolder>(holder: T) => T;
 
@@ -24,6 +27,45 @@ export function deliverEffects(character: Character, delivery: EffectDelivery, n
   const state = reached(character.state, character.id);
   const companions = character.companions.map((companion) => reached(companion, companion.id));
   return withHolders(character, { state, companions }, now);
+}
+
+/** Endet die Konzentration, enden die gebundenen Wirkungen, und was sie gerufen hat, verschwindet. */
+export function endConcentrationOn(character: Character, concentratorId: string, now: Date): Character {
+  const cleared = updateEffectHolders(character, (holder) => withoutConcentrationEffects(holder, concentratorId), now);
+  const companions = cleared.companions.filter(({ concentrationOf }) => concentrationOf !== concentratorId);
+  return companions.length === cleared.companions.length ? cleared : { ...cleared, companions, updatedAt: now };
+}
+
+export function healTargets(
+  character: Character,
+  healing: { readonly targetIds: readonly string[]; readonly amount: number; readonly maximum: number },
+  now: Date,
+): Character {
+  const { targetIds, amount, maximum } = healing;
+  const state = targetIds.includes(character.id) ? healCharacter(character.state, amount, maximum) : character.state;
+  const companions = character.companions.map((companion) =>
+    targetIds.includes(companion.id) ? healCompanion(companion, amount) : companion,
+  );
+  return withHolders(character, { state, companions }, now);
+}
+
+/** Die gewählte Kreatur wird Favorit und gerufen; ist sie schon da, kommt keine zweite. */
+export function summonCreature(
+  character: Character,
+  summon: { readonly creature: Monster; readonly ids: readonly string[]; readonly concentrationOf: string | null },
+  now: Date,
+): Character {
+  const { creature, ids, concentrationOf } = summon;
+  const present = character.companions.some((companion) => companion.creature.id === creature.id);
+  const called = newCompanions(creature, ids).map((companion) =>
+    concentrationOf === null ? companion : { ...companion, concentrationOf },
+  );
+  return {
+    ...character,
+    favoriteCreatureIds: withFavoriteCreature(character.favoriteCreatureIds, creature.id),
+    companions: present ? character.companions : withAddedCompanions(character.companions, called),
+    updatedAt: now,
+  };
 }
 
 function withHolders(character: Character, holders: Pick<Character, 'state' | 'companions'>, now: Date): Character {

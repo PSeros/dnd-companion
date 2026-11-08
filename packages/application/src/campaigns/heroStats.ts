@@ -20,7 +20,7 @@ export type StatsOf = (character: Character) => HeroStats | null;
 /** Lädt einmal, was alle Bögen eines Abenteuers brauchen; null, solange ein Bogen nicht berechnet werden kann */
 export async function heroStatsOf(
   deps: Pick<CompendiumDeps, 'catalog'>,
-  input: { readonly campaign: Campaign; readonly given: readonly Item[] },
+  input: { readonly campaign: Pick<Campaign, 'edition' | 'rules'>; readonly given: readonly Item[] },
 ): Promise<StatsOf> {
   const { campaign, given } = input;
   const [catalog, catalogItems, monsters] = await Promise.all([

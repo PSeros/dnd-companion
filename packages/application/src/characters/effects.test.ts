@@ -26,6 +26,29 @@ const BLESS = aSpell({
 });
 
 const WOLF = aMonster({ name: 'Wolf' });
+const OWL = aMonster({ name: 'Eule' });
+const CURE_WOUNDS = aSpell({
+  name: 'Wunden heilen',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
+  },
+});
+const FIND_FAMILIAR = aSpell({
+  name: 'Vertrauten finden',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures: ['Eule'], count: 1 }] },
+});
+const SUMMON_SWARM = aSpell({
+  name: 'Schwarm rufen',
+  level: 1,
+  concentration: true,
+  classes: ['wizard'],
+  mechanics: { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures: ['Eule', 'Wolf'], count: 2 }] },
+});
 
 const learn = (spellId: string): SpellChange => ({ kind: 'learn', spellId, className: 'Magier' });
 const prepare = (spellId: string): SpellChange => ({
@@ -47,8 +70,8 @@ const blessing = (overrides: Partial<Effect> = {}): Omit<Effect, 'id'> => ({
 async function aParty() {
   const bed = new CharacterTestbed({
     ...CHARACTER_CATALOG,
-    spells: [...(CHARACTER_CATALOG.spells ?? []), BLESS],
-    monsters: [WOLF],
+    spells: [...(CHARACTER_CATALOG.spells ?? []), BLESS, CURE_WOUNDS, FIND_FAMILIAR, SUMMON_SWARM],
+    monsters: [WOLF, OWL],
   });
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
@@ -60,7 +83,8 @@ async function aParty() {
   const marik = await bed.characterOf(morn, 'Marik');
   await bed.assignToCampaign.execute({ actorId: lyra, characterId: elaria, campaignId });
   await bed.assignToCampaign.execute({ actorId: morn, characterId: marik, campaignId });
-  for (const change of [learn(DETECT_MAGIC), learn(BLESS.id), prepare(BLESS.id)]) {
+  const known = [BLESS, CURE_WOUNDS, FIND_FAMILIAR, SUMMON_SWARM].flatMap(({ id }) => [learn(id), prepare(id)]);
+  for (const change of [learn(DETECT_MAGIC), ...known]) {
     await bed.changeSpells.execute({ actorId: lyra, characterId: elaria, change });
   }
   const changeElaria = (change: StateChange) => bed.changeState.execute({ actorId: lyra, characterId: elaria, change });
@@ -427,5 +451,161 @@ describe('Wirkungen auf Wesen im Kampf', () => {
     const encounter = await bed.getEncounter.execute({ actorId: mira, campaignId });
 
     expect(encounter?.log[0]).toEqual({ kind: 'effectCast', round: 1, name: 'Elaria', spell: 'Segnen' });
+  });
+});
+
+describe('Heilen mit einem Zauber', () => {
+  const cureOn = (amount: number | undefined, ...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: CURE_WOUNDS.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+    ...(amount === undefined ? {} : { healing: amount }),
+  });
+
+  async function aWoundedParty() {
+    const party = await aParty();
+    await party.changeMarik({ kind: 'damage', amount: 5 });
+    const hitPointsOfMarik = async () =>
+      (await party.bed.getCharacter.execute({ actorId: party.morn, characterId: party.marik })).character.state
+        .hitPoints;
+    return { ...party, hitPointsOfMarik };
+  }
+
+  it('Given Marik ist verletzt, When Elaria ihn heilt, Then steigen seine TP um den Betrag', async () => {
+    const { marik, changeElaria, hitPointsOfMarik } = await aWoundedParty();
+
+    await changeElaria(cureOn(3, marik));
+
+    expect(await hitPointsOfMarik()).toBe(5);
+  });
+
+  it('Given ein großer Betrag, When Elaria heilt, Then endet es beim Maximum', async () => {
+    const { marik, changeElaria, hitPointsOfMarik } = await aWoundedParty();
+
+    await changeElaria(cureOn(50, marik));
+
+    expect(await hitPointsOfMarik()).toBe(7);
+  });
+
+  it('Given Heilung wirkt sofort, When sie erfolgt ist, Then bleibt keine Wirkung auf dem Bogen', async () => {
+    const { marik, changeElaria, mariksEffects } = await aWoundedParty();
+
+    await changeElaria(cureOn(3, marik));
+
+    expect(await mariksEffects()).toEqual([]);
+  });
+
+  it('Given ein Wesen ist Ziel, When geheilt wird, Then steigen dessen TP', async () => {
+    const { bed, morn, marik, callWolf, changeElaria } = await aWoundedParty();
+    const wolf = await callWolf(morn, marik);
+    await bed.changeCompanions.execute({
+      actorId: morn,
+      characterId: marik,
+      change: { kind: 'damage', companionId: wolf, amount: 4 },
+    });
+
+    await changeElaria(cureOn(3, wolf));
+
+    const { character } = await bed.getCharacter.execute({ actorId: morn, characterId: marik });
+    expect(character.companions[0]?.hitPoints.current).toBe(WOLF.hitPoints - 1);
+  });
+
+  it('Given ein Ziel, aber kein Betrag, When gewirkt wird, Then wird abgelehnt', async () => {
+    const { marik, changeElaria } = await aWoundedParty();
+
+    await expect(changeElaria(cureOn(undefined, marik))).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given zwei Ziele bei einem erlaubten, When gewirkt wird, Then wird abgelehnt', async () => {
+    const { elaria, marik, changeElaria } = await aWoundedParty();
+
+    await expect(changeElaria(cureOn(3, elaria, marik))).rejects.toThrow(InvalidCastTargetsError);
+  });
+});
+
+describe('Beschwören mit einem Zauber', () => {
+  const summon = (spell: typeof FIND_FAMILIAR, creatureId: string, count = 1): StateChange => ({
+    kind: 'castSpell',
+    spellId: spell.id,
+    poolId: 'spellSlot:1',
+    summon: { creatureId, count },
+  });
+
+  async function companionsOf({ bed, lyra, elaria }: Awaited<ReturnType<typeof aParty>>) {
+    const view = await bed.getCharacter.execute({ actorId: lyra, characterId: elaria });
+    return {
+      names: view.character.companions.map(({ name }) => name),
+      favorites: view.character.favoriteCreatureIds,
+    };
+  }
+
+  it('Given Vertrauten finden, When die Eule gewählt wird, Then steht sie da und ist Favorit', async () => {
+    const party = await aParty();
+
+    await party.changeElaria(summon(FIND_FAMILIAR, OWL.id));
+
+    expect(await companionsOf(party)).toEqual({ names: ['Eule'], favorites: [OWL.id] });
+  });
+
+  it('Given mehrere erlaubt, When zwei gewählt werden, Then stehen zwei da', async () => {
+    const party = await aParty();
+
+    await party.changeElaria(summon(SUMMON_SWARM, WOLF.id, 2));
+
+    expect((await companionsOf(party)).names).toEqual(['Wolf 1', 'Wolf 2']);
+  });
+
+  it('Given eine Kreatur außerhalb der Liste, When sie gewählt wird, Then wird abgelehnt', async () => {
+    const party = await aParty();
+
+    await expect(party.changeElaria(summon(FIND_FAMILIAR, WOLF.id))).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given zu viele Wesen, When sie gewählt werden, Then wird abgelehnt', async () => {
+    const party = await aParty();
+
+    await expect(party.changeElaria(summon(FIND_FAMILIAR, OWL.id, 2))).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given ein Zauber ohne Beschwörung, When ein Wesen mitkommt, Then wird abgelehnt', async () => {
+    const party = await aParty();
+
+    await expect(
+      party.changeElaria({
+        kind: 'castSpell',
+        spellId: BLESS.id,
+        poolId: 'spellSlot:1',
+        summon: { creatureId: OWL.id, count: 1 },
+      }),
+    ).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given ein Wesen aus einem Konzentrationszauber, When die Konzentration endet, Then verschwindet es', async () => {
+    const party = await aParty();
+    await party.changeElaria(summon(SUMMON_SWARM, WOLF.id));
+
+    await party.changeElaria({ kind: 'endConcentration' });
+
+    expect((await companionsOf(party)).names).toEqual([]);
+  });
+
+  it('Given ein Vertrauter ohne Konzentration, When eine andere Konzentration endet, Then bleibt er', async () => {
+    const party = await aParty();
+    await party.changeElaria(summon(FIND_FAMILIAR, OWL.id));
+    await party.changeElaria({ kind: 'castSpell', spellId: DETECT_MAGIC, poolId: null });
+
+    await party.changeElaria({ kind: 'endConcentration' });
+
+    expect((await companionsOf(party)).names).toEqual(['Eule']);
+  });
+
+  it('Given ein Wesen aus einem Konzentrationszauber, When der Zauber neu gewirkt wird, Then steht nur das neue da', async () => {
+    const party = await aParty();
+    await party.changeElaria(summon(SUMMON_SWARM, WOLF.id));
+
+    await party.changeElaria(summon(SUMMON_SWARM, OWL.id));
+
+    expect((await companionsOf(party)).names).toEqual(['Eule']);
   });
 });

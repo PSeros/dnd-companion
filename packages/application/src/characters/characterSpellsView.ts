@@ -3,13 +3,18 @@ import {
   type Character,
   type CharacterSpell,
   type DerivedSheet,
+  type Edition,
   isSpellReady,
+  type Monster,
   resolveBuild,
   rulesetFor,
   type Spell,
   type SpellcastingClassSummary,
   spellcastingSummaries,
+  summonActionOf,
+  summonCandidates,
 } from '@dnd/domain';
+import { type MonsterSummary, monsterSummary } from '../compendium/searchMonsters';
 
 export interface CharacterSpellView {
   readonly entry: CharacterSpell;
@@ -17,6 +22,8 @@ export interface CharacterSpellView {
   readonly spell: Spell | null;
   /** Ohne Vorbereitung im Zauberbuch wirkbar */
   readonly ready: boolean;
+  /** Was der Zauber rufen kann; leer ohne Beschwörung */
+  readonly summons: readonly MonsterSummary[];
 }
 
 export interface CharacterSpellsView {
@@ -26,9 +33,16 @@ export interface CharacterSpellsView {
   readonly entries: readonly CharacterSpellView[];
 }
 
+interface SpellsViewContext {
+  readonly catalog: BuildCatalog;
+  readonly sheet: DerivedSheet | null;
+  readonly spells: readonly Spell[];
+  readonly monsters: readonly Monster[];
+}
+
 export function characterSpellsView(
   character: Pick<Character, 'build' | 'edition' | 'spells'>,
-  context: { readonly catalog: BuildCatalog; readonly sheet: DerivedSheet | null; readonly spells: readonly Spell[] },
+  context: SpellsViewContext,
 ): CharacterSpellsView {
   const { sheet } = context;
   const classes =
@@ -41,10 +55,12 @@ export function characterSpellsView(
         });
   const byId = new Map(context.spells.map((spell) => [spell.id, spell]));
   const modeOf = (className: string) => classes.find((summary) => summary.className === className)?.mode ?? null;
+  const { monsters } = context;
   const entries = character.spells.map((entry) => ({
     entry,
     spell: byId.get(entry.spell.id) ?? null,
     ready: isSpellReady(entry, modeOf(entry.className)),
+    summons: summonsOf(byId.get(entry.spell.id) ?? null, { monsters, edition: character.edition }),
   }));
   return {
     classes,
@@ -52,4 +68,14 @@ export function characterSpellsView(
       (a, b) => a.entry.spell.level - b.entry.spell.level || a.entry.spell.name.localeCompare(b.entry.spell.name, 'de'),
     ),
   };
+}
+
+function summonsOf(
+  spell: Spell | null,
+  context: { readonly monsters: readonly Monster[]; readonly edition: Edition },
+): readonly MonsterSummary[] {
+  const action = spell === null ? null : summonActionOf(spell.mechanics);
+  return action === null
+    ? []
+    : summonCandidates(context.monsters, { names: action.creatures, edition: context.edition }).map(monsterSummary);
 }

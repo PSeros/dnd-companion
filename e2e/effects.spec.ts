@@ -103,6 +103,49 @@ test.describe('Wirkungen auf der Karte', () => {
     await expect(badge).toBeHidden();
   });
 
+  test('Given Wunden heilen vorbereitet, When 3 eingetippt und auf sich selbst gewirkt wird, Then steigen die TP', async ({
+    page,
+  }) => {
+    await addPreparedSpell(user, { id: '2014:wunden-heilen', name: 'Wunden heilen', level: 1, className: 'Magier' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    await card(page).getByLabel('Betrag').fill('5');
+    await card(page).getByRole('button', { name: 'Schaden', exact: true }).click();
+    const hitPoints = card(page).getByRole('progressbar', { name: 'Trefferpunkte' });
+    await expect(hitPoints).toHaveAttribute('aria-valuenow', '2');
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Wunden heilen/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Wunden heilen' });
+    await expect(dialog.getByRole('button', { name: 'Wirken' })).toBeDisabled();
+    await dialog.getByLabel('Betrag').fill('3');
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(hitPoints).toHaveAttribute('aria-valuenow', '5');
+  });
+
+  test('Given Vertrauten finden vorbereitet, When die Eule gewählt wird, Then steht sie als Medaillon am Bild', async ({
+    page,
+  }) => {
+    await addPreparedSpell(user, {
+      id: '2014:vertrauten-finden',
+      name: 'Vertrauten finden',
+      level: 1,
+      className: 'Magier',
+    });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Vertrauten finden/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Vertrauten finden' });
+    await expect(dialog.getByRole('button', { name: 'Wirken' })).toBeDisabled();
+    await dialog.getByRole('button', { name: /^Eule/ }).click();
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(card(page).getByRole('button', { name: 'Eule öffnen' })).toBeVisible();
+  });
+
   test('Given ein Zustand, When die Karte erscheint, Then steht er als Zeichen am Bild statt in der Textzeile', async ({
     page,
   }) => {

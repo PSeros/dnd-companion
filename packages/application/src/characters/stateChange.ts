@@ -15,6 +15,7 @@ import {
   healCharacter,
   healWildShapeWithSlot,
   type HitDie,
+  type Monster,
   type NewEffect,
   InvalidHitPointChangeError,
   regainResource,
@@ -40,6 +41,9 @@ export type StateChange =
       readonly poolId: string | null;
       /** Wen die Wirkung des Zaubers erreicht; ohne Ziele nur Platz und Konzentration */
       readonly targetIds?: readonly string[];
+      /** Eingetippte Heilung je Ziel */
+      readonly healing?: number;
+      readonly summon?: CastSummon;
     }
   | { readonly kind: 'endConcentration' }
   /** Setzt nur der Server aus der Mechanik eines Eintrags, der Client darf keine Wirkungen frei erfinden. */
@@ -56,6 +60,11 @@ export type StateChange =
   | { readonly kind: 'longRest' }
   /** Kampf-Tiergestalt: die Summe der gewürfelten W8 für einen Platz */
   | { readonly kind: 'slotHealing'; readonly poolId: string; readonly rolled: number };
+
+export interface CastSummon {
+  readonly creatureId: string;
+  readonly count: number;
+}
 
 export interface RolledHitDie {
   readonly die: HitDie;
@@ -75,6 +84,8 @@ export interface StateChangeContext {
   /** Aus Merkmalen wie Kampf-Tiergestalt; null ohne */
   readonly slotHealing: SlotHealing | null;
   readonly ids: IdGenerator;
+  /** Nur geladen, wenn der Zauber etwas beschwört */
+  readonly monsters: readonly Monster[];
 }
 
 export function applyStateChange(

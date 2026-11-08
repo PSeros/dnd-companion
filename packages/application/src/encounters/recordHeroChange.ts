@@ -1,13 +1,14 @@
-import { type Character, type CharacterState } from '@dnd/domain';
+import type { Character } from '@dnd/domain';
 import type { StateChange } from '../characters/stateChange';
 import type { Repositories } from '../ports/unitOfWork';
 import type { EncounterLogEntry } from './encounterLog';
+import { rosterEntries } from './recordCompanionChange';
 
 interface HeroChange {
-  readonly character: Character;
-  readonly state: CharacterState;
+  readonly before: Character;
+  readonly after: Character;
   readonly change: StateChange;
-  /** Name des Zaubers, wenn er Ziele erreicht hat */
+  /** Name des Zaubers, wenn er jemanden erreicht oder gerufen hat */
   readonly spellOnTargets: string | null;
 }
 
@@ -16,7 +17,7 @@ export async function recordHeroChange(
   repositories: Pick<Repositories, 'encounters' | 'events'>,
   input: HeroChange,
 ): Promise<void> {
-  const { campaignId } = input.character;
+  const { campaignId } = input.before;
   if (campaignId === null) {
     return;
   }
@@ -28,15 +29,27 @@ export async function recordHeroChange(
 }
 
 function entriesOf(input: HeroChange, round: number): readonly EncounterLogEntry[] {
-  const { character, state, change, spellOnTargets } = input;
-  const name = character.name;
-  if (spellOnTargets !== null) {
-    return [{ kind: 'effectCast', round, name, spell: spellOnTargets }];
-  }
+  const { before, after } = input;
+  return [
+    ...spellEntries(input, round),
+    ...hitPointEntries(input, round),
+    ...rosterEntries({ before: before.companions, after: after.companions, round }),
+  ];
+}
+
+function spellEntries(input: HeroChange, round: number): readonly EncounterLogEntry[] {
+  return input.spellOnTargets === null
+    ? []
+    : [{ kind: 'effectCast', round, name: input.before.name, spell: input.spellOnTargets }];
+}
+
+function hitPointEntries(input: HeroChange, round: number): readonly EncounterLogEntry[] {
+  const { before, after, change } = input;
   if (change.kind !== 'damage' && change.kind !== 'heal' && change.kind !== 'temporaryHitPoints') {
     return [];
   }
-  const dropped = character.state.hitPoints > 0 && state.hitPoints === 0;
+  const { name } = before;
+  const dropped = before.state.hitPoints > 0 && after.state.hitPoints === 0;
   return [
     { kind: change.kind, round, name, amount: change.amount },
     ...(dropped ? [{ kind: 'dropped', round, name } as const] : []),

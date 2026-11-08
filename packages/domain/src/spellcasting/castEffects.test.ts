@@ -1,6 +1,15 @@
 import { describe, expect, it } from 'vitest';
 import { type EntryMechanics, NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
-import { assertCastTargets, effectsOfEntry, InvalidCastTargetsError, maximumTargets, targetsOf } from './castEffects';
+import type { Monster } from '../compendium/monster';
+import {
+  assertCastTargets,
+  effectOfAction,
+  InvalidCastTargetsError,
+  maximumTargets,
+  summonActionOf,
+  summonCandidates,
+  targetsOf,
+} from './castEffects';
 
 const BLESS: EntryMechanics = {
   ...NO_ENTRY_MECHANICS,
@@ -47,9 +56,19 @@ describe('maximumTargets', () => {
   });
 });
 
-describe('effectsOfEntry', () => {
+describe('effectOfAction', () => {
+  const context = { name: 'Segnen', source: 'spell', caster: elaria } as const;
+
   it('Given Segnen, Then trägt die Wirkung Wirker, Konzentration und zehn Runden am Wirker', () => {
-    const [effect] = effectsOfEntry({ name: 'Segnen', mechanics: BLESS }, { source: 'spell', caster: elaria });
+    const effect = effectOfAction(
+      {
+        kind: 'effect',
+        targets: { allies: 3, perSlotAbove: 1 },
+        duration: { concentration: true, rounds: 10 },
+        changes: [{ kind: 'd20Dice', scope: { test: 'attackRoll' }, dice: '1W4' }],
+      },
+      context,
+    );
 
     expect(effect).toEqual({
       name: 'Segnen',
@@ -62,19 +81,15 @@ describe('effectsOfEntry', () => {
   });
 
   it('Given eine Wirkung ohne Runden und Konzentration, Then gilt sie bis zum Beenden und ist an nichts gebunden', () => {
-    const mechanics: EntryMechanics = {
-      ...NO_ENTRY_MECHANICS,
-      actions: [
-        {
-          kind: 'effect',
-          targets: { allies: 1, perSlotAbove: 0 },
-          duration: { concentration: false, rounds: null },
-          changes: [],
-        },
-      ],
-    };
-
-    const [effect] = effectsOfEntry({ name: 'Schutz', mechanics }, { source: 'spell', caster: elaria });
+    const effect = effectOfAction(
+      {
+        kind: 'effect',
+        targets: { allies: 1, perSlotAbove: 0 },
+        duration: { concentration: false, rounds: null },
+        changes: [],
+      },
+      { ...context, name: 'Schutz' },
+    );
 
     expect(effect).toEqual({
       name: 'Schutz',
@@ -84,9 +99,31 @@ describe('effectsOfEntry', () => {
       casterName: 'Elaria',
     });
   });
+});
 
-  it('Given nur eine Beschwörung, Then entsteht keine Wirkung auf einem Ziel', () => {
-    expect(effectsOfEntry({ name: 'Vertrauter', mechanics: SUMMON }, { source: 'spell', caster: elaria })).toEqual([]);
+describe('summonActionOf', () => {
+  it('Given eine Beschwörung, Then wird sie gefunden', () => {
+    expect(summonActionOf(SUMMON)).toEqual({ kind: 'summon', creatures: ['Eule'], count: 1 });
+  });
+
+  it('Given keine Beschwörung, Then gibt es keine', () => {
+    expect(summonActionOf(BLESS)).toBeNull();
+  });
+});
+
+describe('summonCandidates', () => {
+  const owl2014 = { id: '2014:eule', name: 'Eule', edition: '2014' } as Monster;
+  const owl2024 = { id: '2024:eule', name: 'Eule', edition: '2024' } as Monster;
+  const cat2014 = { id: '2014:katze', name: 'Katze', edition: '2014' } as Monster;
+
+  it('Given Namen, Then werden sie je Regelversion aufgelöst und folgen der Liste', () => {
+    const result = summonCandidates([owl2014, owl2024, cat2014], { names: ['Katze', 'Eule'], edition: '2014' });
+
+    expect(result).toEqual([cat2014, owl2014]);
+  });
+
+  it('Given ein Name fehlt im Bestiarium, Then fällt er weg', () => {
+    expect(summonCandidates([owl2014], { names: ['Greif'], edition: '2014' })).toEqual([]);
   });
 });
 

@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
+import { summonedCreatures } from '../spells/spellMechanics';
+import { SRD521_SPELL_MECHANICS } from './spellMechanics';
 import { buildSrd521Compendium } from './srd521Compendium';
 
 const SOURCE = readFileSync(new URL('../../sources/srd521-de/srd521-de.md', import.meta.url), 'utf8');
@@ -9,6 +11,15 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
   const compendium = buildSrd521Compendium(SOURCE);
   const spell = (name: string) => compendium.spells.find((candidate) => candidate.name === name);
   const feature = (id: string) => compendium.features.find((candidate) => candidate.id === id);
+
+  it('findet jede kuratierte Mechanik und jede beschwörbare Kreatur', () => {
+    const names = new Set(compendium.monsters.map(({ name }) => name));
+
+    expect([
+      Object.keys(SRD521_SPELL_MECHANICS).filter((name) => spell(name) === undefined),
+      summonedCreatures(SRD521_SPELL_MECHANICS).filter((name) => !names.has(name)),
+    ]).toEqual([[], []]);
+  });
 
   it('enthält alle 339 Zauber mit eindeutigen Kennungen und Klassen', () => {
     expect(compendium.spells).toHaveLength(339);

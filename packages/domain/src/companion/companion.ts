@@ -10,6 +10,8 @@ export interface Companion {
   readonly creature: Monster;
   readonly hitPoints: HitPoints;
   readonly effects: readonly Effect[];
+  /** Von einem Konzentrationszauber gerufen: Endet sie, verschwindet das Wesen. */
+  readonly concentrationOf?: string;
 }
 
 export type CompanionStatus = 'active' | 'fallen';

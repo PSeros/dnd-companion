@@ -12,6 +12,22 @@ describe('parseStateChange', () => {
     });
   });
 
+  it('Given Heilung und Beschwörung, When geprüft wird, Then bleiben Betrag und Kreatur erhalten', () => {
+    const change = {
+      kind: 'castSpell',
+      spellId: '2014:x',
+      poolId: null,
+      healing: 5,
+      summon: { creatureId: '2014:eule', count: 1 },
+    };
+
+    expect(parseStateChange(change)).toEqual(change);
+  });
+
+  it('Given null Heilung, When geprüft wird, Then wird abgelehnt', () => {
+    expect(parseStateChange({ kind: 'castSpell', spellId: '2014:x', poolId: null, healing: 0 })).toBeNull();
+  });
+
   it('Given das Ende einer Wirkung, When geprüft wird, Then kommt es unverändert durch', () => {
     expect(parseStateChange({ kind: 'endEffect', effectId: 'e1' })).toEqual({ kind: 'endEffect', effectId: 'e1' });
   });

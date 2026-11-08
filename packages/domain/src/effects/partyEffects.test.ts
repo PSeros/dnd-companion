@@ -1,10 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import type { Character } from '../character/character';
 import { freshCharacterState } from '../character/characterState';
+import type { Monster } from '../compendium/monster';
 import type { Companion } from '../companion/companion';
 import { addEffect } from './effectHolder';
 import type { Effect } from './effect';
-import { deliverEffects, effectTargetIds, updateEffectHolders } from './partyEffects';
+import {
+  deliverEffects,
+  effectTargetIds,
+  endConcentrationOn,
+  healTargets,
+  summonCreature,
+  updateEffectHolders,
+} from './partyEffects';
 
 const THEN = new Date('2026-01-01');
 const NOW = new Date('2026-02-02');
@@ -96,5 +104,87 @@ describe('effectTargetIds', () => {
     const party = [aCharacter({ companions: [aWolf('wolf')] }), aCharacter({ id: 'marik' })];
 
     expect(effectTargetIds(party)).toEqual(['elaria', 'wolf', 'marik']);
+  });
+});
+
+describe('endConcentrationOn', () => {
+  const bound = { ...anEffect('segnen'), concentrationOf: 'elaria' };
+  const summoned = { ...aWolf('wolf'), concentrationOf: 'elaria' } as Companion;
+
+  it('Given ein durch Konzentration gerufenes Wesen, When sie endet, Then verschwindet es', () => {
+    const character = aCharacter({ companions: [summoned, aWolf('treu')] });
+
+    const result = endConcentrationOn(character, 'elaria', NOW);
+
+    expect(result.companions.map(({ id }) => id)).toEqual(['treu']);
+  });
+
+  it('Given eine gebundene Wirkung auf einem Wesen, When die Konzentration endet, Then bleibt es ohne Wirkung', () => {
+    const character = aCharacter({ companions: [aWolf('treu', [bound])] });
+
+    const result = endConcentrationOn(character, 'elaria', NOW);
+
+    expect(result.companions.map(({ effects }) => effects)).toEqual([[]]);
+  });
+
+  it('Given nichts hängt an dieser Konzentration, When sie endet, Then bleibt es dasselbe Objekt', () => {
+    const character = aCharacter({ companions: [aWolf('treu')] });
+
+    expect(endConcentrationOn(character, 'elaria', NOW)).toBe(character);
+  });
+});
+
+describe('healTargets', () => {
+  const wounded = (companions: readonly Companion[] = []): Character => {
+    const character = aCharacter({ companions });
+    return { ...character, state: { ...character.state, hitPoints: 5 } };
+  };
+  const hurtWolf = {
+    ...aWolf('wolf'),
+    hitPoints: { current: 2, maximum: 10, temporary: 0 },
+  } as Companion;
+
+  it('Given der Charakter ist Ziel, When geheilt wird, Then steigen seine TP bis zum Maximum', () => {
+    const result = healTargets(wounded(), { targetIds: ['elaria'], amount: 30, maximum: 20 }, NOW);
+
+    expect(result.state.hitPoints).toBe(20);
+  });
+
+  it('Given sein Wesen ist Ziel, When geheilt wird, Then steigen nur dessen TP', () => {
+    const result = healTargets(wounded([hurtWolf]), { targetIds: ['wolf'], amount: 3, maximum: 20 }, NOW);
+
+    expect([result.state.hitPoints, result.companions[0]?.hitPoints.current]).toEqual([5, 5]);
+  });
+
+  it('Given kein Ziel dabei, When geheilt wird, Then bleibt es dasselbe Objekt', () => {
+    const character = wounded();
+
+    expect(healTargets(character, { targetIds: ['marik'], amount: 3, maximum: 20 }, NOW)).toBe(character);
+  });
+});
+
+describe('summonCreature', () => {
+  const owl = { id: '2014:eule', name: 'Eule', hitPoints: 1 } as Monster;
+  const summoner = (changes: { companions?: readonly Companion[] } = {}): Character =>
+    ({ ...aCharacter(changes), favoriteCreatureIds: [] }) as unknown as Character;
+
+  it('Given eine Kreatur, When sie gerufen wird, Then steht sie da und ist Favorit', () => {
+    const result = summonCreature(summoner(), { creature: owl, ids: ['e1'], concentrationOf: null }, NOW);
+
+    expect([result.companions.map(({ name }) => name), result.favoriteCreatureIds]).toEqual([['Eule'], ['2014:eule']]);
+  });
+
+  it('Given ein Konzentrationszauber, When gerufen wird, Then hängt das Wesen an der Konzentration', () => {
+    const result = summonCreature(summoner(), { creature: owl, ids: ['e1'], concentrationOf: 'elaria' }, NOW);
+
+    expect(result.companions[0]?.concentrationOf).toBe('elaria');
+  });
+
+  it('Given die Kreatur ist schon da, When sie noch einmal gerufen wird, Then kommt keine zweite', () => {
+    const first = summonCreature(summoner(), { creature: owl, ids: ['e1'], concentrationOf: null }, NOW);
+
+    const result = summonCreature(first, { creature: owl, ids: ['e2'], concentrationOf: null }, NOW);
+
+    expect(result.companions.map(({ id }) => id)).toEqual(['e1']);
   });
 });

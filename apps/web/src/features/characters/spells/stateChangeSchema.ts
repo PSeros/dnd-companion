@@ -1,5 +1,5 @@
 import type { StateChange } from '@dnd/application';
-import { HIT_DICE } from '@dnd/domain';
+import { HIT_DICE, MAX_CALLED_AT_ONCE } from '@dnd/domain';
 import { z } from 'zod';
 
 const MAX_ID_LENGTH = 160;
@@ -23,6 +23,10 @@ const changeSchema = z.discriminatedUnion('kind', [
     spellId: z.string().min(1).max(MAX_ID_LENGTH),
     poolId: poolId.nullable(),
     targetIds: z.array(z.string().min(1).max(MAX_ID_LENGTH)).max(MAX_TARGETS).optional(),
+    healing: amount.optional(),
+    summon: z
+      .strictObject({ creatureId: z.string().min(1).max(MAX_ID_LENGTH), count: z.int().min(1).max(MAX_CALLED_AT_ONCE) })
+      .optional(),
   }),
   z.strictObject({ kind: z.literal('endConcentration') }),
   z.strictObject({ kind: z.literal('endEffect'), effectId: z.string().min(1).max(MAX_ID_LENGTH) }),

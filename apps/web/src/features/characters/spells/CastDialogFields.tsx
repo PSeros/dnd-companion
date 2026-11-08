@@ -1,0 +1,187 @@
+'use client';
+
+import { Heart, Shield } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { Input } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
+import { MovementSpeeds } from '../../compendium/components/MovementSpeeds';
+import type { FormTileModel } from '../wildShape/wildShapePresenter';
+import type { CastDialogModel, CastOption, CastTarget } from './spellsPresenter';
+
+const CHOSEN = 'border-primary bg-secondary font-semibold text-buff-foreground';
+
+export function TargetPicker(props: {
+  readonly targets: readonly CastTarget[];
+  readonly selected: readonly string[];
+  readonly maximum: number;
+  readonly onToggle: (id: string) => void;
+}) {
+  const t = useTranslations('characters.spells');
+  const { selected, maximum } = props;
+  return (
+    <>
+      <div className="flex justify-between text-xs text-muted-foreground">
+        <span>{t('targets')}</span>
+        <span className={cn('font-semibold', selected.length > maximum ? 'text-destructive' : 'text-buff-foreground')}>
+          {t('targetCount', { count: selected.length, maximum })}
+        </span>
+      </div>
+      <div role="group" aria-label={t('targets')} className="grid grid-cols-3 gap-2">
+        {props.targets.map((target) => (
+          <TargetTile
+            key={target.id}
+            target={target}
+            pressed={selected.includes(target.id)}
+            onToggle={() => props.onToggle(target.id)}
+          />
+        ))}
+      </div>
+    </>
+  );
+}
+
+function TargetTile(props: { readonly target: CastTarget; readonly pressed: boolean; readonly onToggle: () => void }) {
+  const { target, pressed } = props;
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={props.onToggle}
+      className={cn(
+        'flex flex-col items-center gap-1 rounded-xl border p-2.5 text-sm hover:border-primary',
+        target.dashed && 'border-dashed border-buff-border',
+        pressed && CHOSEN,
+      )}
+    >
+      <span className="size-11 rounded-full p-[3px]" style={{ background: target.ring }}>
+        <span className="flex size-full items-center justify-center rounded-full bg-background text-xs font-semibold text-buff-foreground">
+          {target.initials}
+        </span>
+      </span>
+      {target.name}
+      {target.hitPoints !== null && (
+        <span className="text-xs font-normal text-muted-foreground">{target.hitPoints}</span>
+      )}
+    </button>
+  );
+}
+
+/** Der Betrag wird am Tisch gewürfelt und nur eingetippt. */
+export function HealingField(props: { readonly value: string; readonly onChange: (value: string) => void }) {
+  const t = useTranslations('characters.spells');
+  return (
+    <label className="flex items-center gap-2 text-sm text-muted-foreground">
+      <Heart aria-hidden className="size-4 shrink-0 text-destructive" />
+      <span className="sr-only">{t('amount')}</span>
+      <Input
+        inputMode="numeric"
+        value={props.value}
+        onChange={(event) => props.onChange(event.target.value)}
+        placeholder={t('amount')}
+      />
+    </label>
+  );
+}
+
+/** Kreatur wählen; ein Anzahlfeld gibt es nur, wenn der Zauber mehr als ein Wesen erlaubt. */
+export function SummonFields(props: {
+  readonly summon: NonNullable<CastDialogModel['summon']>;
+  readonly creatureId: string | null;
+  readonly onSelect: (id: string) => void;
+  readonly count: string;
+  readonly onCount: (value: string) => void;
+}) {
+  const t = useTranslations('characters.spells');
+  const { summon } = props;
+  return (
+    <>
+      <p className="text-xs text-muted-foreground">{t('creatures')}</p>
+      <div role="group" aria-label={t('creatures')} className="grid gap-1.5 sm:grid-cols-2">
+        {summon.creatures.map((creature) => (
+          <CreatureTile
+            key={creature.id}
+            creature={creature}
+            pressed={creature.id === props.creatureId}
+            onSelect={() => props.onSelect(creature.id)}
+          />
+        ))}
+      </div>
+      {summon.maximum > 1 && <CountField value={props.count} onChange={props.onCount} />}
+    </>
+  );
+}
+
+function CreatureTile(props: {
+  readonly creature: FormTileModel;
+  readonly pressed: boolean;
+  readonly onSelect: () => void;
+}) {
+  const { creature, pressed } = props;
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      onClick={props.onSelect}
+      className={cn('rounded-xl border px-2.5 py-2 text-left text-sm hover:border-primary', pressed && CHOSEN)}
+    >
+      <span className="flex justify-between gap-1.5">
+        <span className="font-semibold text-heading">{creature.name}</span>
+        <span className="text-xs font-normal text-buff-foreground">{creature.challenge}</span>
+      </span>
+      <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-xs font-normal text-muted-foreground">
+        <span className="inline-flex items-center gap-1">
+          <Shield aria-hidden className="size-3 text-buff-foreground" />
+          {creature.armorClass}
+        </span>
+        <span className="inline-flex items-center gap-1">
+          <Heart aria-hidden className="size-3 text-destructive" />
+          {creature.hitPoints}
+        </span>
+        <MovementSpeeds speeds={creature.speeds} />
+      </span>
+    </button>
+  );
+}
+
+function CountField(props: { readonly value: string; readonly onChange: (value: string) => void }) {
+  const t = useTranslations('characters.spells');
+  return (
+    <label className="flex items-center gap-2 text-sm text-muted-foreground">
+      {t('creatureCount')}
+      <Input
+        inputMode="numeric"
+        value={props.value}
+        onChange={(event) => props.onChange(event.target.value)}
+        className="w-20"
+      />
+    </label>
+  );
+}
+
+export function SlotButton(props: {
+  readonly option: CastOption;
+  readonly pressed: boolean;
+  readonly onChoose: () => void;
+}) {
+  const t = useTranslations('characters.spells');
+  const { option, pressed } = props;
+  return (
+    <button
+      type="button"
+      aria-pressed={pressed}
+      disabled={option.remaining === 0}
+      onClick={props.onChoose}
+      className={cn(
+        'min-h-11 rounded-[10px] border px-3 text-sm hover:border-primary disabled:cursor-not-allowed disabled:opacity-50',
+        pressed && CHOSEN,
+      )}
+    >
+      {option.label}
+      {option.remaining !== null && (
+        <span className="ml-1.5 text-xs font-normal text-muted-foreground">
+          · {t('free', { count: option.remaining })}
+        </span>
+      )}
+    </button>
+  );
+}

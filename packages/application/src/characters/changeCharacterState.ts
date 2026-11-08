@@ -6,7 +6,10 @@ import {
   castingBlockedByWildShape,
   companionsAfterLongRest,
   concentrationEnded,
+  DEFAULT_CAMPAIGN_RULES,
   druidLevelOf,
+  type Edition,
+  type Monster,
   type RestContext,
   resolveBuild,
   rulesetFor,
@@ -21,10 +24,12 @@ import type { IdGenerator } from '../ports/idGenerator';
 import type { Repositories } from '../ports/unitOfWork';
 import { retryOnConflict } from '../encounters/encounterAccess';
 import { recordHeroChange } from '../encounters/recordHeroChange';
+import { heroStatsOf } from '../campaigns/heroStats';
 import { buildCatalogFor } from './buildOptions';
-import { castTargetIdsOf, partyAfterChange, startsConcentration } from './castEffects';
+import { castReachesAnyone, castTargetIdsOf, partyAfterChange, startsConcentration } from './castEffects';
 import { characterSheet } from './characterSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
+import { referencedItems } from './referencedItems';
 import { spellcastingContext } from './spellcastingContext';
 import { applyStateChange, type StateChange, type StateChangeContext } from './stateChange';
 import { wildShapeRulesOf } from './wildShapeView';
@@ -39,6 +44,7 @@ export class ChangeCharacterState {
     readonly change: StateChange;
   }): Promise<void> {
     const spells = await spellcastingContext(this.deps, input.actorId);
+    const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
     await retryOnConflict(() =>
       this.deps.unitOfWork.run(async (repositories) => {
         const character = await loadOwnCharacter(repositories.characters, input);
@@ -47,42 +53,61 @@ export class ChangeCharacterState {
           catalog,
           spellById: spells.spellOf(character.edition),
           ids: this.deps.ids,
+          monsters,
         });
         const { change } = input;
-        const caster = await changeParty(repositories, { character, change, context, now: this.deps.clock.now() });
-        const spellOnTargets = castTargetIdsOf(change).length > 0 ? spellNameOf(change, context) : null;
-        await recordHeroChange(repositories, { character, state: caster.state, change, spellOnTargets });
+        const after = await this.changeParty(repositories, { character, change, context });
+        const spellOnTargets = castReachesAnyone(change) ? spellNameOf(change, context) : null;
+        await recordHeroChange(repositories, { before: character, after, change, spellOnTargets });
       }),
     );
   }
+
+  /** Speichert den Wirkenden und nur die Helden, die sich wirklich geändert haben; deren Bögen laden per Ereignis neu. */
+  private async changeParty(repositories: Repositories, input: PartyInput): Promise<Character> {
+    const { character, change, context } = input;
+    const now = this.deps.clock.now();
+    const state = applyStateChange(character.state, change, context);
+    const concentrationBroken = concentrationEnded(character.state, state) || startsConcentration(change, context);
+    const caster = withState(restedCompanions(character, { change, now }), state, now);
+    const others =
+      concentrationBroken || castTargetIdsOf(change).length > 0 ? await otherHeroes(repositories, caster) : [];
+    const party = [caster, ...others];
+    const hitPointMaximumOf = await this.hitPointMaximumOf(repositories, { party, change, edition: caster.edition });
+    const [changedCaster = caster, ...changedOthers] = partyAfterChange(party, {
+      caster,
+      concentrationBroken,
+      change,
+      context,
+      hitPointMaximumOf,
+      now,
+    });
+    await repositories.characters.save(changedCaster);
+    await saveReached(repositories, { before: others, after: changedOthers, campaignId: caster.campaignId });
+    return changedCaster;
+  }
+
+  /** Mit Ausrüstung: Mit dem nackten Maximum könnte Heilung die TP eines Helden mit passendem Gegenstand sogar senken. */
+  private async hitPointMaximumOf(
+    repositories: Repositories,
+    input: { readonly party: readonly Character[]; readonly change: StateChange; readonly edition: Edition },
+  ): Promise<(hero: Character) => number> {
+    const { party, change, edition } = input;
+    if (change.kind !== 'castSpell' || change.healing === undefined) {
+      return (hero) => hero.state.hitPoints;
+    }
+    const statsOf = await heroStatsOf(this.deps, {
+      campaign: { edition, rules: DEFAULT_CAMPAIGN_RULES },
+      given: await referencedItems(repositories, party),
+    });
+    return (hero) => statsOf(hero)?.hitPointMaximum ?? hero.state.hitPoints;
+  }
 }
 
-/** Speichert den Wirkenden und nur die Helden, die sich wirklich geändert haben; deren Bögen laden per Ereignis neu. */
-async function changeParty(
-  repositories: Pick<Repositories, 'characters' | 'events'>,
-  input: {
-    readonly character: Character;
-    readonly change: StateChange;
-    readonly context: StateChangeContext;
-    readonly now: Date;
-  },
-): Promise<Character> {
-  const { character, change, context, now } = input;
-  const state = applyStateChange(character.state, change, context);
-  const concentrationBroken = concentrationEnded(character.state, state) || startsConcentration(change, context);
-  const caster = withState(restedCompanions(character, { change, now }), state, now);
-  const others =
-    concentrationBroken || castTargetIdsOf(change).length > 0 ? await otherHeroes(repositories, caster) : [];
-  const [changedCaster = caster, ...changedOthers] = partyAfterChange([caster, ...others], {
-    caster,
-    concentrationBroken,
-    change,
-    context,
-    now,
-  });
-  await repositories.characters.save(changedCaster);
-  await saveReached(repositories, { before: others, after: changedOthers, campaignId: caster.campaignId });
-  return changedCaster;
+interface PartyInput {
+  readonly character: Character;
+  readonly change: StateChange;
+  readonly context: StateChangeContext;
 }
 
 async function saveReached(
@@ -116,6 +141,10 @@ function spellNameOf(change: StateChange, context: StateChangeContext): string |
   return change.kind === 'castSpell' ? (context.spellById(change.spellId)?.name ?? null) : null;
 }
 
+function summons(change: StateChange): boolean {
+  return change.kind === 'castSpell' && change.summon !== undefined;
+}
+
 /** Nach einer langen Rast kommen auch gebundene Gefährten heil zurück. */
 function restedCompanions(
   character: Character,
@@ -126,15 +155,15 @@ function restedCompanions(
     : character;
 }
 
+interface ChangeContextInput {
+  readonly catalog: BuildCatalog;
+  readonly spellById: (id: string) => Spell | null;
+  readonly ids: IdGenerator;
+  readonly monsters: readonly Monster[];
+}
+
 /** Was der berechnete Bogen und die Merkmale für die Änderung beisteuern */
-function changeContextOf(
-  character: Character,
-  context: {
-    readonly catalog: BuildCatalog;
-    readonly spellById: (id: string) => Spell | null;
-    readonly ids: IdGenerator;
-  },
-): StateChangeContext {
+function changeContextOf(character: Character, context: ChangeContextInput): StateChangeContext {
   const { catalog } = context;
   const sheet = characterSheet(character, catalog);
   const rest: RestContext | null =
@@ -155,5 +184,6 @@ function changeContextOf(
     constitutionModifier: sheet?.abilities.constitution.modifier ?? 0,
     slotHealing: wildShapeRulesOf(character, { catalog, campaignRules: null })?.boosts.slotHealing ?? null,
     ids: context.ids,
+    monsters: context.monsters,
   };
 }

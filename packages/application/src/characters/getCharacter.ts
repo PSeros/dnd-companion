@@ -76,7 +76,7 @@ export class GetCharacter {
       campaign: campaign === null ? null : { id: campaign.id, name: campaign.name },
       sheet,
       inventory,
-      spells: characterSpellsView(character, { catalog, sheet, spells }),
+      spells: characterSpellsView(character, { catalog, sheet, spells, monsters }),
       features: characterFeatures(character.build, catalog, features),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
       companionRoster: companionRosterOf(character, { monsters, catalog }),
