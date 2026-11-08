@@ -39,6 +39,18 @@ export interface ResourceValue {
   readonly remaining: number;
 }
 
+/** Werte auf der Charakterkarte, die eine aktive Wirkung verändern kann */
+export const AFFECTED_VALUES = [
+  'armorClass',
+  'initiative',
+  'speed',
+  'hitPointMaximum',
+  'passivePerception',
+  'spellSaveDc',
+  'spellAttack',
+] as const;
+export type AffectedValue = (typeof AFFECTED_VALUES)[number];
+
 /** Der berechnete Charakterbogen – alles, was die Oberfläche anzeigt */
 export interface DerivedSheet {
   readonly level: number;
@@ -63,4 +75,6 @@ export interface DerivedSheet {
   readonly conditions: readonly EffectCondition[];
   readonly exhaustion: number;
   readonly dead: boolean;
+  /** Was aktive Wirkungen gerade verändern; die Karte zeigt es golden. */
+  readonly affectedValues: readonly AffectedValue[];
 }

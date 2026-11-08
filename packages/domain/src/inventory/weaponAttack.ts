@@ -1,8 +1,8 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { DamageType } from '../combat/damage';
-import type { WeaponCondition } from '../compendium/feature';
 import type { DamagePart, Item, WeaponStats } from '../compendium/item';
 import { normalizeSearchText } from '../compendium/searchText';
+import type { WeaponCondition } from '../effects/weaponCondition';
 import type { DerivedSheet } from '../sheet/derivedSheet';
 
 export interface WeaponDamage {

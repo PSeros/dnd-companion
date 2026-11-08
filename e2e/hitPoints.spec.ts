@@ -39,7 +39,7 @@ test.describe('Trefferpunkte und Rasten', () => {
   }) => {
     await changeHitPoints(page, { amount: 7, action: 'Schaden' });
     const saves = card(page).getByRole('region', { name: 'Todesrettungswürfe' });
-    await expect(card(page).getByText('Bewusstlos')).toBeVisible();
+    await expect(card(page).getByRole('button', { name: 'Bewusstlos öffnen' })).toBeVisible();
 
     await saves.getByLabel('W20-Ergebnis').fill('14');
     await saves.getByRole('button', { name: 'Eintragen' }).click();

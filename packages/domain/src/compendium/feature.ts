@@ -1,6 +1,7 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { Edition } from '../campaign/edition';
 import type { EffectChange } from '../effects/effectChange';
+import type { WeaponCondition } from '../effects/weaponCondition';
 import type { RechargeTrigger } from '../rest/resourcePool';
 import type { CharacterClass } from './characterClass';
 import type { ContentSource } from './contentSource';
@@ -74,10 +75,6 @@ export interface FeatureChoice {
 /** Wovon eine Wirkung auf den Bogen abhängt: von der angelegten Rüstung */
 export const ARMOR_CONDITIONS = ['wearingArmor', 'noArmor', 'noArmorNoShield', 'noHeavyArmor'] as const;
 export type ArmorCondition = (typeof ARMOR_CONDITIONS)[number];
-
-/** Für welche Waffenangriffe eine Wirkung gilt (Bogenschießen, Duellieren) */
-export const WEAPON_CONDITIONS = ['rangedWeapon', 'meleeWeapon', 'oneHandedMeleeWeapon'] as const;
-export type WeaponCondition = (typeof WEAPON_CONDITIONS)[number];
 
 /** Werte, die mit der Stufe oder dem Übungsbonus wachsen (Zwergische Zähigkeit: +1 TP je Stufe) */
 export const EFFECT_SCALINGS = ['classLevel', 'characterLevel', 'proficiencyBonus'] as const;

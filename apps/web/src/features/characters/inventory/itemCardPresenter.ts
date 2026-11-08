@@ -89,7 +89,7 @@ function describedItem(
     kind: kindText(item, t),
     badges: badgesOf(item, { tracksWeight: context.inventory.encumbrance !== null, t }),
     stats: statsOf(item, view.attack, t),
-    effects: item.changes.map((change) => effectText(change, t)).filter((text) => text !== ''),
+    effects: item.changes.map((change) => effectText(change, t)),
     description: item.description,
     charges: item.charges === null ? null : { remaining: item.charges - entry.chargesUsed, maximum: item.charges },
     compendiumHref: inCompendium(view)

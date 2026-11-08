@@ -4,7 +4,7 @@ import { armorConditionMet } from '../armor/wornArmor';
 import type { CharacterState } from '../character/characterState';
 import { DAMAGE_DEFENSES, type DamageDefenses } from '../combat/damage';
 import type { D20Test } from '../effects/d20Scope';
-import type { EffectCondition } from '../effects/effect';
+import type { Effect, EffectCondition } from '../effects/effect';
 import { applyStatChanges, type EffectChange, type NumericStat, statChangesFor } from '../effects/effectChange';
 import { proficiencyBonus } from '../proficiency/proficiencyBonus';
 import { type ProficiencyLevel, proficiencyContribution } from '../proficiency/proficiencyLevel';
@@ -13,8 +13,9 @@ import { EXHAUSTION_DEATH_LEVEL } from '../ruleset/exhaustion';
 import type { Ruleset } from '../ruleset/ruleset';
 import { spellAttackBonus, spellSaveDc } from '../spellcasting/spellcastingProgression';
 import { d20AdjustmentFor } from './d20Adjustment';
+import { affectedValues } from './affectedValues';
 import type { AbilityValue, D20Value, DerivedSheet, SkillValue, SpellcastingValue } from './derivedSheet';
-import type { SheetInput } from './sheetInput';
+import type { SheetInput, WeaponEffect } from './sheetInput';
 import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
 
 const MIN_ABILITY_SCORE = 1;
@@ -36,17 +37,32 @@ interface SheetContext {
  * → manuelle Überschreibungen.
  */
 export function computeSheet(input: SheetInput, state: CharacterState, ruleset: Ruleset): DerivedSheet {
+  const sheet = sheetValues(input, state, ruleset);
+  return {
+    ...sheet,
+    affectedValues:
+      state.effects.length === 0 ? [] : affectedValues(sheet, sheetValues(input, { ...state, effects: [] }, ruleset)),
+  };
+}
+
+function sheetValues(input: SheetInput, state: CharacterState, ruleset: Ruleset): Omit<DerivedSheet, 'affectedValues'> {
   const context = sheetContext(input, state, ruleset);
   return {
     ...rollValues(context),
     ...survivalValues(context),
     ...spellcastingAndResources(context),
-    weaponEffects: input.weaponEffects,
+    weaponEffects: [...input.weaponEffects, ...state.effects.flatMap(weaponEffectsOf)],
     defenses: defensesOf(context.changes),
     conditions: activeConditions(state),
     exhaustion: state.exhaustion,
     dead: state.exhaustion >= EXHAUSTION_DEATH_LEVEL,
   };
+}
+
+function weaponEffectsOf({ name, changes }: Effect): WeaponEffect[] {
+  return changes.flatMap((change) =>
+    change.kind === 'weaponBonus' ? [{ name, attack: change.attack, damage: change.damage, when: change.when }] : [],
+  );
 }
 
 function sheetContext(input: SheetInput, state: CharacterState, ruleset: Ruleset): SheetContext {

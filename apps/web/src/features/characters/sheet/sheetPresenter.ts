@@ -133,7 +133,7 @@ export function effectRows(effects: readonly Effect[], t: Translate): EffectRow[
   }));
 }
 
-function durationText(effect: Effect, t: Translate): string {
+export function durationText(effect: Effect, t: Translate): string {
   const { duration } = effect;
   switch (duration.kind) {
     case 'rounds':

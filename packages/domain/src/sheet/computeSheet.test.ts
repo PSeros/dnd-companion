@@ -39,6 +39,61 @@ const anEffect = (changes: Partial<Effect>): Effect => ({
   ...changes,
 });
 
+describe('computeSheet – von Wirkungen veränderte Werte', () => {
+  const armor: Effect = anEffect({
+    changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 }],
+  });
+
+  it('Given keine Wirkung, Then ist kein Wert verändert', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.affectedValues).toEqual([]);
+  });
+
+  it('Given +2 auf die RK, Then ist nur die RK verändert', () => {
+    const sheet = computeSheet(aCleric(), withEffects(armor), ruleset2014);
+
+    expect(sheet.affectedValues).toEqual(['armorClass']);
+  });
+
+  it('Given Bonuswürfel auf die Initiative, Then gilt sie als verändert, obwohl die Zahl gleich bleibt', () => {
+    const dice = anEffect({ changes: [{ kind: 'd20Dice', scope: { test: 'initiative' }, dice: '1W4' }] });
+
+    const sheet = computeSheet(aCleric(), withEffects(dice), ruleset2014);
+
+    expect(sheet.affectedValues).toEqual(['initiative']);
+  });
+
+  it('Given ein von Hand gesetzter Wert, When eine Wirkung ihn ändern würde, Then ist er nicht verändert', () => {
+    const sheet = computeSheet(aCleric({ overrides: { armorClass: 20 } }), withEffects(armor), ruleset2014);
+
+    expect(sheet.affectedValues).toEqual([]);
+  });
+
+  it('Given eine schlechtere Rüstungsformel, When sie die RK nicht hebt, Then ist die RK nicht verändert', () => {
+    const weak = anEffect({
+      changes: [{ kind: 'armorClassFormula', formula: { name: 'Schwach', base: 5, abilities: [] } }],
+    });
+
+    const sheet = computeSheet(aCleric(), withEffects(weak), ruleset2014);
+
+    expect(sheet.affectedValues).toEqual([]);
+  });
+});
+
+describe('computeSheet – Waffenbonus aus Wirkungen', () => {
+  it('Given ein eingeschalteter Schalter, Then zählt sein Waffenbonus zu den Waffenwirkungen', () => {
+    const toggle = anEffect({
+      name: 'Probeschalter',
+      changes: [{ kind: 'weaponBonus', attack: -2, damage: 4, when: 'rangedWeapon' }],
+    });
+
+    const sheet = computeSheet(aCleric(), withEffects(toggle), ruleset2014);
+
+    expect(sheet.weaponEffects).toEqual([{ name: 'Probeschalter', attack: -2, damage: 4, when: 'rangedWeapon' }]);
+  });
+});
+
 describe('computeSheet – Grundwerte', () => {
   it('leitet Stufe und Übungsbonus aus den Klassen ab', () => {
     const sheet = computeSheet(aCleric(), rested, ruleset2014);

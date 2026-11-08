@@ -2,6 +2,7 @@ import { ABILITIES, type Ability } from '../abilities/abilityScore';
 import type { ArmorClassFormula } from '../armor/armorClassFormula';
 import type { DamageDefense, DamageType } from '../combat/damage';
 import type { D20Scope } from './d20Scope';
+import type { WeaponCondition } from './weaponCondition';
 
 export const NUMERIC_STATS = [
   'armorClass',
@@ -31,7 +32,9 @@ export type EffectChange =
       readonly value: number;
     }
   | { readonly kind: 'armorClassFormula'; readonly formula: ArmorClassFormula }
-  | { readonly kind: 'damageDefense'; readonly defense: DamageDefense; readonly damageType: DamageType | 'all' };
+  | { readonly kind: 'damageDefense'; readonly defense: DamageDefense; readonly damageType: DamageType | 'all' }
+  /** Bonus oder Abzug auf Angriff und Schaden mit passenden Waffen, etwa durch einen Schalter */
+  | { readonly kind: 'weaponBonus'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition };
 
 export type StatChange = Extract<EffectChange, { kind: 'stat' }>;
 

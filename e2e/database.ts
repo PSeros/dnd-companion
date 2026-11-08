@@ -70,3 +70,11 @@ export async function makeOldestAccount(user: TestUser): Promise<void> {
     await client.end();
   }
 }
+
+/** Wirkungen direkt auf den Bogen legen, solange der Test nicht das Wirken selbst prüft */
+export async function setEffects(user: TestUser, effects: readonly object[]): Promise<void> {
+  await updateCharactersOf(user, {
+    set: `state = jsonb_set(state, '{effects}', $2::jsonb)`,
+    values: [JSON.stringify(effects)],
+  });
+}

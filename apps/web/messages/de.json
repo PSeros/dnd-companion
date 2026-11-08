@@ -1045,7 +1045,7 @@
       "spellSaveDc": "Zauberrettungswurf-SG",
       "spellAttack": "Zauberangriff",
       "hitDiceTotal": "Trefferwürfel",
-      "noConditions": "Keine Zustände",
+      "affected": "durch Wirkung verändert",
       "exhaustion": "Erschöpfung {level}",
       "inspiration": "Inspiration",
       "conditionNames": {
@@ -1152,6 +1152,14 @@
       "calculated": "Rechnet mit",
       "chosen": "Gewählt",
       "notChosen": "Noch nicht gewählt."
+    },
+    "effects": {
+      "open": "{name} öffnen",
+      "rounds": "{remaining} von {total} Rd.",
+      "from": "von {name}",
+      "concentration": "hält mit Konzentration",
+      "end": "Beenden",
+      "more": "+{count}"
     },
     "spells": {
       "sidebar": "Zauberwirken und Ressourcen",
@@ -1681,6 +1689,13 @@
         "resistance": "Resistenz gegen {type}",
         "immunity": "Immunität gegen {type}",
         "vulnerability": "Anfällig für {type}"
+      },
+      "autoFailText": "Scheitert automatisch: {scope}",
+      "weaponBonusText": "{attack} auf Angriff, {damage} auf Schaden mit {weapons}",
+      "weaponConditions": {
+        "rangedWeapon": "Fernkampfwaffen",
+        "meleeWeapon": "Nahkampfwaffen",
+        "oneHandedMeleeWeapon": "einhändigen Nahkampfwaffen"
       }
     },
     "description": "Beschreibung",

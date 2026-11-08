@@ -1,8 +1,7 @@
 import type { CharacterView, WildShapeView } from '@dnd/application';
 import {
-  type DeathSaveStatus,
+  type AffectedValue,
   type DerivedSheet,
-  type EffectCondition,
   challengeRatingText,
   characterLevelOf,
   dyingStatusOf,
@@ -41,6 +40,8 @@ import { signed } from '../wizard/wizardLabels';
 import { CompanionMedallions } from '../companions/CompanionMedallions';
 import { companionMedallions } from '../companions/companionPresenter';
 import { cn } from '@/lib/utils';
+import { EffectBadges } from './EffectBadges';
+import { effectBadges } from './effectBadgePresenter';
 import { portraitUrl } from './portraitUrl';
 import { PortraitControls } from './PortraitControls';
 import { EditableOnly } from './SheetAccess';
@@ -52,6 +53,7 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
   const url = portraitUrl(summary);
   const shape = view.wildShape?.active ?? null;
   const dying = dyingStatusOf(character.state);
+  const badges = effectBadges({ effects: character.state.effects, dying }, t);
   return (
     <aside
       aria-label={t('characters.sheet.card')}
@@ -79,6 +81,7 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
             </span>
           </>
         )}
+        <EffectBadges characterId={character.id} badges={badges} belowTopLeft={shape !== null || dying === 'dead'} />
         <EditableOnly>
           <div className="absolute top-3 right-3">
             <PortraitControls characterId={character.id} hasPortrait={url !== null} />
@@ -192,7 +195,7 @@ function CardValues({ view }: { readonly view: CharacterView }) {
   const casting = sheet.spellcasting[0];
   const hitDice = sheet.hitDice.reduce((sum, pool) => sum + pool.total, 0);
   const spentDice = Object.values(state.hitDiceSpent).reduce((sum, spent) => sum + (spent ?? 0), 0);
-  const conditions = withUnconscious(sheet.conditions, dyingStatusOf(state));
+  const affected = (value: AffectedValue) => sheet.affectedValues.includes(value);
   return (
     <div className="space-y-4 p-4">
       <HitPointsSection view={view} sheet={sheet} />
@@ -202,16 +205,19 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           icon={<Shield aria-hidden className="mx-auto size-4.5 text-buff-foreground" />}
           label={t('characters.sheet.armorClass')}
           value={String(sheet.armorClass)}
+          affected={affected('armorClass')}
         />
         <StatTile
           icon={<Zap aria-hidden className="mx-auto size-4.5 text-buff-foreground" />}
           label={t('characters.sheet.initiative')}
           value={signed(sheet.initiative.modifier)}
+          affected={affected('initiative')}
         />
         <StatTile
           icon={<Footprints aria-hidden className="mx-auto size-4.5 text-buff-foreground" />}
           label={t('characters.sheet.speed')}
           value={speedText(sheet.speed)}
+          affected={affected('speed')}
         />
       </dl>
       {view.wildShape?.active != null && (
@@ -228,13 +234,13 @@ function CardValues({ view }: { readonly view: CharacterView }) {
         <dt className="text-muted-foreground">{t('characters.preview.proficiencyBonus')}</dt>
         <dd className="text-right text-heading">{signed(sheet.proficiencyBonus)}</dd>
         <dt className="text-muted-foreground">{t('characters.sheet.passivePerception')}</dt>
-        <dd className="text-right text-heading">{sheet.skills.perception.passive}</dd>
+        <ListValue affected={affected('passivePerception')}>{sheet.skills.perception.passive}</ListValue>
         {casting !== undefined && (
           <>
             <dt className="text-muted-foreground">{t('characters.sheet.spellSaveDc')}</dt>
-            <dd className="text-right text-heading">{casting.saveDc}</dd>
+            <ListValue affected={affected('spellSaveDc')}>{casting.saveDc}</ListValue>
             <dt className="text-muted-foreground">{t('characters.sheet.spellAttack')}</dt>
-            <dd className="text-right text-heading">{signed(casting.attackBonus)}</dd>
+            <ListValue affected={affected('spellAttack')}>{signed(casting.attackBonus)}</ListValue>
           </>
         )}
         <dt className="text-muted-foreground">{t('characters.sheet.hitDiceTotal')}</dt>
@@ -242,19 +248,7 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           {hitDice - spentDice} / {hitDice} {sheet.hitDice.map((pool) => `W${pool.die}`).join(' + ')}
         </dd>
       </dl>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
-        <span className="text-muted-foreground">
-          {conditions.length === 0
-            ? t('characters.sheet.noConditions')
-            : conditions.map((condition) => t(`characters.sheet.conditionNames.${condition}`)).join(', ')}
-          {sheet.exhaustion > 0 && ` · ${t('characters.sheet.exhaustion', { level: sheet.exhaustion })}`}
-        </span>
-        {state.inspiration && (
-          <span className="rounded-full border border-primary bg-secondary px-2.5 py-0.5 text-xs text-secondary-foreground">
-            {t('characters.sheet.inspiration')}
-          </span>
-        )}
-      </div>
+      <ExhaustionAndInspiration exhaustion={sheet.exhaustion} inspiration={state.inspiration} />
       <EditableOnly>
         <div className="flex flex-wrap items-center gap-2 border-t pt-3">
           {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (
@@ -280,14 +274,35 @@ function CardValues({ view }: { readonly view: CharacterView }) {
   );
 }
 
-/** Bei 0 TP ist der Charakter bewusstlos, solange er lebt (auch stabil). */
-function withUnconscious(
-  conditions: readonly EffectCondition[],
-  dying: DeathSaveStatus | null,
-): readonly EffectCondition[] {
-  return dying === null || dying === 'dead' || conditions.includes('unconscious')
-    ? conditions
-    : [...conditions, 'unconscious'];
+/** Was nicht als Zeichen am Bild steht */
+function ExhaustionAndInspiration(props: { readonly exhaustion: number; readonly inspiration: boolean }) {
+  const t = useTranslations('characters.sheet');
+  if (props.exhaustion === 0 && !props.inspiration) {
+    return null;
+  }
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
+      <span className="text-muted-foreground">
+        {props.exhaustion > 0 && t('exhaustion', { level: props.exhaustion })}
+      </span>
+      {props.inspiration && (
+        <span className="rounded-full border border-primary bg-secondary px-2.5 py-0.5 text-xs text-secondary-foreground">
+          {t('inspiration')}
+        </span>
+      )}
+    </div>
+  );
+}
+
+/** Golden, solange eine aktive Wirkung den Wert verändert */
+function ListValue(props: { readonly affected: boolean; readonly children: ReactNode }) {
+  const t = useTranslations('characters.sheet');
+  return (
+    <dd className={cn('text-right', props.affected ? 'text-buff-foreground' : 'text-heading')}>
+      {props.children}
+      {props.affected && <span className="sr-only"> ({t('affected')})</span>}
+    </dd>
+  );
 }
 
 function ConcentrationChip(props: { readonly characterId: string; readonly spell: string }) {
@@ -340,6 +355,7 @@ function HitPointsSection({ view, sheet }: { readonly view: CharacterView; reado
             icon={<Heart aria-hidden className="size-4 text-destructive" />}
             current={state.hitPoints}
             maximum={maximum}
+            maximumAffected={sheet.affectedValues.includes('hitPointMaximum')}
             temporary={state.temporaryHitPoints}
             tone="resting"
           />
@@ -351,6 +367,7 @@ function HitPointsSection({ view, sheet }: { readonly view: CharacterView; reado
           icon={<Heart aria-hidden className="size-4 text-destructive" />}
           current={state.hitPoints}
           maximum={maximum}
+          maximumAffected={sheet.affectedValues.includes('hitPointMaximum')}
           temporary={state.temporaryHitPoints}
           tone="own"
           action={rest}
@@ -399,6 +416,7 @@ function HitPointBar(props: {
   readonly icon: ReactNode;
   readonly current: number;
   readonly maximum: number;
+  readonly maximumAffected?: boolean;
   readonly temporary: number;
   readonly tone: keyof typeof BAR_TONES;
   /** Neben dem Wert, etwa das Mond-Icon zum Rasten */
@@ -416,7 +434,10 @@ function HitPointBar(props: {
         </span>
         <span className="inline-flex items-center gap-2.5">
           <span className={cn('font-semibold text-heading', tone.value)}>
-            {props.current} <span className="text-sm text-muted-foreground">/ {props.maximum}</span>
+            {props.current}{' '}
+            <span className={cn('text-sm', props.maximumAffected ? 'text-buff-foreground' : 'text-muted-foreground')}>
+              / {props.maximum}
+            </span>
             {props.temporary > 0 && <span className="ml-1 text-base text-buff-foreground">+{props.temporary}</span>}
           </span>
           {props.action}
@@ -442,14 +463,23 @@ function HitPointBar(props: {
   );
 }
 
-function StatTile(props: { readonly icon: ReactNode; readonly label: string; readonly value: string }) {
+function StatTile(props: {
+  readonly icon: ReactNode;
+  readonly label: string;
+  readonly value: string;
+  readonly affected: boolean;
+}) {
+  const t = useTranslations('characters.sheet');
   return (
-    <div className="rounded-xl border px-1 py-2">
+    <div className={cn('rounded-xl border px-1 py-2', props.affected && 'border-buff-border bg-secondary')}>
       <dt>
         {props.icon}
         <span className="sr-only">{props.label}</span>
       </dt>
-      <dd className="text-xl font-semibold text-heading">{props.value}</dd>
+      <dd className={cn('text-xl font-semibold', props.affected ? 'text-buff-foreground' : 'text-heading')}>
+        {props.value}
+        {props.affected && <span className="sr-only"> ({t('affected')})</span>}
+      </dd>
     </div>
   );
 }
