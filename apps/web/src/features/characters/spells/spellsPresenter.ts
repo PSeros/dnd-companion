@@ -1,4 +1,11 @@
-import type { CharacterSpellsView, CharacterSpellView, ComradeView, HeroHealth, StateChange } from '@dnd/application';
+import type {
+  CharacterSpellsView,
+  CharacterSpellView,
+  ComradeView,
+  HeroHealth,
+  MonsterSummary,
+  StateChange,
+} from '@dnd/application';
 import {
   type ActionTargets,
   type Companion,
@@ -12,6 +19,7 @@ import {
   type SpellPreparationMode,
   summonActionOf,
   targetsOf,
+  temporaryHitPointsAmount,
 } from '@dnd/domain';
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
 import { effectText } from '../../items/editor/effectLabels';
@@ -58,6 +66,17 @@ export interface CastDialogModel {
   /** null: keine Heilung; `prefill` null heißt, der Betrag wird am Tisch gewürfelt und eingetippt. */
   readonly healing: { readonly prefill: number | null } | null;
   readonly summon: { readonly creatures: readonly FormTileModel[]; readonly maximum: number } | null;
+}
+
+/** Was der Dialog wirkt: ein Zauber mit seinen Plätzen oder ein Merkmal, das seine Anwendung kostet */
+export interface CastEntryModel {
+  readonly target:
+    { readonly kind: 'spell'; readonly spellId: string } | { readonly kind: 'feature'; readonly featureId: string };
+  readonly name: string;
+  readonly level: number;
+  readonly concentration: boolean;
+  readonly options: readonly CastOption[];
+  readonly needsOption: boolean;
 }
 
 /** Was im Dialog gerade gewählt ist */
@@ -174,7 +193,7 @@ function spellRow(
   const { entry, ready } = view;
   const { level } = entry.spell;
   const facts = factsOf(view.spell);
-  const dialog = view.spell === null ? null : castDialogOf(view, view.spell, context.t);
+  const dialog = view.spell === null ? null : castDialogOf(view.spell, { ...context, summons: view.summons });
   return {
     key: `${entry.className}:${entry.spell.id}`,
     spellId: entry.spell.id,
@@ -216,25 +235,51 @@ function castOptionsFor(level: number, context: { readonly sheet: DerivedSheet; 
   });
 }
 
-function castDialogOf(view: CharacterSpellView, spell: Spell, t: Translate): CastDialogModel | null {
-  const targets = targetsOf(spell.mechanics);
-  const summon = summonActionOf(spell.mechanics);
+/** null: Der Eintrag hat keine ausgelöste Wirkung. */
+export function castDialogOf(
+  entry: Pick<Spell, 'mechanics'> & { readonly duration: string },
+  context: {
+    readonly summons: readonly MonsterSummary[];
+    readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>;
+    readonly t: Translate;
+  },
+): CastDialogModel | null {
+  const targets = targetsOf(entry.mechanics);
+  const summon = summonActionOf(entry.mechanics);
   if (targets === null && summon === null) {
     return null;
   }
   return {
     targets,
-    summary: summaryOf(spell, t),
-    healing: healingOf(spell),
+    summary: summaryOf(entry, context),
+    healing: healingOf(entry.mechanics),
     summon:
       summon === null
         ? null
-        : { creatures: view.summons.map((creature) => creatureTile(creature, t)), maximum: summon.count },
+        : { creatures: context.summons.map((creature) => creatureTile(creature, context.t)), maximum: summon.count },
   };
 }
 
-function healingOf(spell: Spell): CastDialogModel['healing'] {
-  const heal = spell.mechanics.actions.find((action) => action.kind === 'heal');
+/** Zauber aus der Liste: Plätze und, bei Ritualen und Zaubertricks, die Option ohne Platz */
+export function spellCastEntry(row: SpellRowModel, t: (key: string) => string): CastEntryModel {
+  const withoutSlot: CastOption = {
+    poolId: null,
+    label: t(row.ritual ? 'asRitual' : 'withoutSlot'),
+    remaining: null,
+    slotLevel: null,
+  };
+  return {
+    target: { kind: 'spell', spellId: row.spellId },
+    name: row.name,
+    level: row.level,
+    concentration: row.concentration,
+    options: row.castsWithoutSlot ? [...row.castOptions, withoutSlot] : row.castOptions,
+    needsOption: true,
+  };
+}
+
+function healingOf(mechanics: Spell['mechanics']): CastDialogModel['healing'] {
+  const heal = mechanics.actions.find((action) => action.kind === 'heal');
   return heal === undefined ? null : { prefill: heal.amount === 'entered' ? null : heal.amount };
 }
 
@@ -251,10 +296,14 @@ export function initialTargetIds(dialog: CastDialogModel, targets: readonly Cast
 }
 
 /** Ohne freien Platz, mit zu vielen Zielen oder einer offenen Pflichtangabe lässt sich nicht wirken. */
-export function castBlocked(dialog: CastDialogModel, level: number, choice: CastChoice): boolean {
+export function castBlocked(
+  dialog: CastDialogModel,
+  entry: Pick<CastEntryModel, 'level' | 'needsOption'>,
+  choice: CastChoice,
+): boolean {
   return (
-    choice.option === undefined ||
-    choice.targetIds.length > maximumTargetsOf(dialog, level, choice.option) ||
+    (entry.needsOption && choice.option === undefined) ||
+    choice.targetIds.length > maximumTargetsOf(dialog, entry.level, choice.option) ||
     (dialog.healing !== null && choice.targetIds.length > 0 && wholeNumber(choice.healing) === null) ||
     (dialog.summon !== null && !isValidSummon(dialog.summon.maximum, choice))
   );
@@ -265,23 +314,19 @@ function isValidSummon(maximum: number, choice: CastChoice): boolean {
   return choice.creatureId !== null && count !== null && count <= maximum;
 }
 
-export function castChangeOf(
-  row: Pick<SpellRowModel, 'spellId'>,
-  dialog: CastDialogModel,
-  choice: CastChoice,
-): StateChange {
+export function castChangeOf(entry: CastEntryModel, dialog: CastDialogModel, choice: CastChoice): StateChange {
   const healing = wholeNumber(choice.healing);
   const count = wholeNumber(choice.count);
-  return {
-    kind: 'castSpell',
-    spellId: row.spellId,
-    poolId: choice.option?.poolId ?? null,
+  const reach = {
     targetIds: choice.targetIds,
     ...(dialog.healing === null || healing === null ? {} : { healing }),
     ...(dialog.summon === null || choice.creatureId === null || count === null
       ? {}
       : { summon: { creatureId: choice.creatureId, count } }),
   };
+  return entry.target.kind === 'spell'
+    ? { kind: 'castSpell', spellId: entry.target.spellId, poolId: choice.option?.poolId ?? null, ...reach }
+    : { kind: 'useFeature', featureId: entry.target.featureId, ...reach };
 }
 
 function wholeNumber(text: string): number | null {
@@ -289,12 +334,19 @@ function wholeNumber(text: string): number | null {
   return text.trim() !== '' && Number.isInteger(value) && value >= 1 ? value : null;
 }
 
-function summaryOf(spell: Spell, t: Translate): string {
-  const changes = spell.mechanics.actions.flatMap((action) => changeTextsOf(action, t));
-  return [changes.join(', '), spell.duration].filter((part) => part !== '').join(' · ');
+function summaryOf(
+  entry: Pick<Spell, 'mechanics'> & { readonly duration: string },
+  context: { readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>; readonly t: Translate },
+): string {
+  const changes = entry.mechanics.actions.flatMap((action) => changeTextsOf(action, context));
+  return [changes.join(', '), entry.duration].filter((part) => part !== '').join(' · ');
 }
 
-function changeTextsOf(action: EntryAction, t: Translate): readonly string[] {
+function changeTextsOf(
+  action: EntryAction,
+  context: { readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>; readonly t: Translate },
+): readonly string[] {
+  const { t, sheet } = context;
   switch (action.kind) {
     case 'effect':
       return action.changes.map((change) => effectText(change, t));
@@ -303,7 +355,7 @@ function changeTextsOf(action: EntryAction, t: Translate): readonly string[] {
     case 'summon':
       return [t('characters.spells.summons')];
     case 'temporaryHitPoints':
-      return [];
+      return [t('characters.spells.temporaryHitPoints', { amount: temporaryHitPointsAmount(action.amount, sheet) })];
   }
 }
 

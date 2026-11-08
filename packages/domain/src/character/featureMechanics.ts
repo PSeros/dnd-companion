@@ -1,4 +1,6 @@
+import type { Ability } from '../abilities/abilityScore';
 import type { EffectScaling, Feature, FeatureUsesCount } from '../compendium/feature';
+import { slugify } from '../compendium/slug';
 import type { EffectChange } from '../effects/effectChange';
 import { proficiencyBonus } from '../proficiency/proficiencyBonus';
 import { type Skill, SKILLS } from '../proficiency/skill';
@@ -17,6 +19,7 @@ export interface FeatureMechanics {
   readonly features: readonly SheetFeature[];
   readonly weaponEffects: readonly WeaponEffect[];
   readonly resources: readonly FeatureResource[];
+  readonly savingThrows: readonly Ability[];
 }
 
 export function featureMechanics(owned: readonly CharacterFeature[], context: MechanicsContext): FeatureMechanics {
@@ -30,20 +33,45 @@ export function featureMechanics(owned: readonly CharacterFeature[], context: Me
           : [],
       ),
     ),
-    resources: features.flatMap((feature) => {
-      const { uses } = feature;
-      return uses === null
-        ? []
-        : [
-            {
-              id: `feature:${feature.id}`,
-              name: feature.name,
-              maximum: usesMaximum(uses.count, context),
-              recharges: [{ on: uses.recharge, amount: 'all' }],
-            },
-          ];
-    }),
+    resources: features.flatMap((feature) => [...usesResource(feature, context), ...grantedSpellResources(feature)]),
+    savingThrows: features.flatMap((feature) => feature.mechanics.grants.savingThrows),
   };
+}
+
+function usesResource(feature: Feature, context: MechanicsContext): readonly FeatureResource[] {
+  const { uses } = feature;
+  return uses === null
+    ? []
+    : [
+        {
+          id: featurePoolId(feature.id),
+          name: feature.name,
+          maximum: usesMaximum(uses.count, context),
+          recharges: [{ on: uses.recharge, amount: 'all' }],
+        },
+      ];
+}
+
+function grantedSpellResources(feature: Feature): readonly FeatureResource[] {
+  return feature.mechanics.grants.spells.map(({ name, uses, recharge }) => ({
+    id: grantPoolId(feature.id, name),
+    name,
+    maximum: uses,
+    recharges: [{ on: recharge, amount: 'all' }],
+  }));
+}
+
+/** Fest je Schalter: Liegt die Wirkung mit dieser Kennung an, ist er eingeschaltet. */
+export function toggleEffectId(featureId: string, toggleIndex: number): string {
+  return `toggle:${featureId}:${toggleIndex}`;
+}
+
+export function featurePoolId(featureId: string): string {
+  return `feature:${featureId}`;
+}
+
+export function grantPoolId(featureId: string, spellName: string): string {
+  return `grant:${featureId}:${slugify(spellName)}`;
 }
 
 function sheetFeaturesOf(feature: Feature, context: MechanicsContext): SheetFeature[] {

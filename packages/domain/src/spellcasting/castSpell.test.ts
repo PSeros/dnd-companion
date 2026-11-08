@@ -19,6 +19,32 @@ const sacredFlame = { name: 'Heilige Flamme', level: 0, concentration: false, ri
 const state = { ...freshCharacterState(30), resourcesUsed: { 'spellSlot:2': 1 }, concentratingOn: 'Segnen' };
 
 describe('castSpell', () => {
+  it('Given ein gewährter Vorrat, When der Zauber daraus gewirkt wird, Then ist eine Anwendung verbraucht', () => {
+    const pool: ResourcePool = {
+      kind: 'feature',
+      id: 'grant:gabe:wunden-heilen',
+      name: 'Wunden heilen',
+      maximum: 1,
+      recharges: [{ on: 'longRest', amount: 'all' }],
+    };
+
+    const result = castSpell(state, { spell: cureWounds, slot: pool, granted: true });
+
+    expect(result.resourcesUsed).toEqual({ 'spellSlot:2': 1, 'grant:gabe:wunden-heilen': 1 });
+  });
+
+  it('Given ein Merkmals-Vorrat ohne Gewährung, When der Zauber daraus gewirkt wird, Then wird abgelehnt', () => {
+    const pool: ResourcePool = {
+      kind: 'feature',
+      id: 'kampfrausch',
+      name: 'Kampfrausch',
+      maximum: 1,
+      recharges: [{ on: 'longRest', amount: 'all' }],
+    };
+
+    expect(() => castSpell(state, { spell: cureWounds, slot: pool })).toThrow(InvalidSpellSlotError);
+  });
+
   it('Given einen Platz höheren Grades, When ein Zauber damit gewirkt wird, Then ist ein Platz verbraucht', () => {
     const result = castSpell(state, { spell: cureWounds, slot: slot(2) });
 

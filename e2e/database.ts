@@ -92,3 +92,12 @@ export async function addPreparedSpell(
   };
   await updateCharactersOf(user, { set: 'spells = spells || $2::jsonb', values: [JSON.stringify([entry])] });
 }
+
+/** Ein Talent, wie es sonst ein Stufenaufstieg bringt */
+export async function addFeat(user: TestUser, feat: { readonly id: string; readonly name: string }): Promise<void> {
+  const levelUp = { level: 2, hitPointRoll: null, feat: { kind: 'feat', ...feat, ability: null }, skills: [] };
+  await updateCharactersOf(user, {
+    set: `build = jsonb_set(build, '{classes,0,levelUps}', $2::jsonb)`,
+    values: [JSON.stringify([levelUp])],
+  });
+}

@@ -9,20 +9,22 @@ import {
   castBlocked,
   castChangeOf,
   type CastDialogModel,
-  type CastOption,
+  type CastEntryModel,
   type CastTarget,
   endsConcentration,
   initialTargetIds,
   maximumTargetsOf,
-  type SpellRowModel,
 } from './spellsPresenter';
 
 interface CastDialogProps {
   readonly characterId: string;
-  readonly row: SpellRowModel;
+  readonly entry: CastEntryModel;
   readonly dialog: CastDialogModel;
   readonly targets: readonly CastTarget[];
   readonly concentratingOn: string | null;
+  /** Standard: „Wirken“; Merkmale werden ausgelöst */
+  readonly triggerLabel?: string;
+  readonly disabled?: boolean;
 }
 
 /** Zauber mit Wirkung: erst Ziele, Betrag oder Wesen und den Platz wählen, dann wirken */
@@ -31,8 +33,11 @@ export function CastDialog(props: CastDialogProps) {
   const [open, setOpen] = useState(false);
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className="min-h-9 rounded-lg border border-primary px-3 text-sm font-medium text-buff-foreground hover:bg-secondary">
-        {t('cast')}
+      <DialogTrigger
+        disabled={props.disabled}
+        className="min-h-9 rounded-lg border border-primary px-3 text-sm font-medium text-buff-foreground hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50"
+      >
+        {props.triggerLabel ?? t('cast')}
       </DialogTrigger>
       <DialogContent className="flex max-h-[90vh] flex-col gap-3.5 overflow-y-auto border-buff-border sm:max-w-xl">
         <CastForm {...props} onDone={() => setOpen(false)} />
@@ -44,8 +49,8 @@ export function CastDialog(props: CastDialogProps) {
 /** Lebt nur, solange der Dialog offen ist: Beim nächsten Öffnen beginnt die Auswahl neu. */
 function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
   const t = useTranslations('characters.spells');
-  const { row, dialog, targets, characterId } = props;
-  const options = optionsOf(row, t);
+  const { entry, dialog, targets, characterId } = props;
+  const { options } = entry;
   const [option, setOption] = useState(options.find(({ remaining }) => remaining !== 0));
   const [targetIds, setTargetIds] = useState(initialTargetIds(dialog, targets));
   const [healing, setHealing] = useState(dialog.healing?.prefill?.toString() ?? '');
@@ -57,14 +62,14 @@ function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
   return (
     <>
       <div className="pr-8">
-        <DialogTitle className="font-display text-xl">{row.name}</DialogTitle>
+        <DialogTitle className="font-display text-xl">{entry.name}</DialogTitle>
         <DialogDescription>{dialog.summary}</DialogDescription>
       </div>
       {dialog.targets !== null && (
         <TargetPicker
           targets={targets}
           selected={targetIds}
-          maximum={maximumTargetsOf(dialog, row.level, option)}
+          maximum={maximumTargetsOf(dialog, entry.level, option)}
           onToggle={toggle}
         />
       )}
@@ -90,27 +95,18 @@ function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
         <span className="ml-auto">
           <ChangeButton
             characterId={characterId}
-            request={{ kind: 'state', change: castChangeOf(row, dialog, choice) }}
-            disabled={castBlocked(dialog, row.level, choice)}
+            request={{ kind: 'state', change: castChangeOf(entry, dialog, choice) }}
+            disabled={castBlocked(dialog, entry, choice)}
             onDone={props.onDone}
             className="min-h-11 rounded-xl bg-primary px-5 font-semibold text-primary-foreground hover:bg-buff-foreground"
           >
-            {t('cast')}
+            {props.triggerLabel ?? t('cast')}
           </ChangeButton>
         </span>
       </div>
-      {endsConcentration(row, props.concentratingOn) && (
+      {endsConcentration(entry, props.concentratingOn) && (
         <p className="text-xs text-buff-foreground">{t('endsConcentration', { name: props.concentratingOn ?? '' })}</p>
       )}
     </>
   );
-}
-
-function optionsOf(row: SpellRowModel, t: (key: string) => string): readonly CastOption[] {
-  return row.castsWithoutSlot
-    ? [
-        ...row.castOptions,
-        { poolId: null, label: t(row.ritual ? 'asRitual' : 'withoutSlot'), remaining: null, slotLevel: null },
-      ]
-    : row.castOptions;
 }

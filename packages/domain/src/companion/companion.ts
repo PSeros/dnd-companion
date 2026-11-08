@@ -12,6 +12,8 @@ export interface Companion {
   readonly effects: readonly Effect[];
   /** Von einem Konzentrationszauber gerufen: Endet sie, verschwindet das Wesen. */
   readonly concentrationOf?: string;
+  /** Kennung des Eintrags, der das Wesen gerufen hat; von Hand Gerufene haben keine */
+  readonly summonedBy?: string;
 }
 
 export type CompanionStatus = 'active' | 'fallen';

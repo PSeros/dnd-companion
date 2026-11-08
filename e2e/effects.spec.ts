@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { addPreparedSpell, setEffects } from './database';
+import { addFeat, addPreparedSpell, setEffects } from './database';
 import { aUser, createHighElfWizard, registerViaPage, type TestUser } from './support';
 
 function card(page: Page): Locator {
@@ -144,6 +144,39 @@ test.describe('Wirkungen auf der Karte', () => {
 
     await expect(dialog).toBeHidden();
     await expect(card(page).getByRole('button', { name: 'Eule öffnen' })).toBeVisible();
+  });
+
+  test('Given ein Talent mit Schalter, Auslösen und Gewährtem, When es benutzt wird, Then wirken alle drei', async ({
+    page,
+  }) => {
+    await addFeat(user, { id: '2014:probetalent', name: 'Probetalent' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=merkmale`);
+    await card(page).getByLabel('Betrag').fill('5');
+    await card(page).getByRole('button', { name: 'Schaden', exact: true }).click();
+    const hitPoints = card(page).getByRole('progressbar', { name: 'Trefferpunkte' });
+    await expect(hitPoints).toHaveAttribute('aria-valuenow', '2');
+    await expect(page.getByText('Gewährt Übung: Rettungswürfe (Konstitution)')).toBeVisible();
+
+    const toggle = page.getByRole('button', { name: 'Probetalent schalten' });
+    await expect(toggle).toHaveCSS('cursor', 'pointer');
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(badges(page).getByRole('button', { name: 'Probetalent öffnen' })).toBeVisible();
+
+    await page.getByRole('button', { name: 'Auslösen' }).click();
+    const trigger = page.getByRole('dialog', { name: 'Probetalent' });
+    await expect(trigger.getByRole('button', { name: /Elaria/ })).toHaveAttribute('aria-pressed', 'true');
+    await trigger.getByRole('button', { name: 'Auslösen' }).click();
+    await expect(trigger).toBeHidden();
+    await expect(card(page).getByText('+4', { exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Auslösen' })).toBeDisabled();
+
+    await page.getByRole('button', { name: 'Wirken' }).click();
+    const cast = page.getByRole('dialog', { name: 'Wunden heilen' });
+    await cast.getByLabel('Betrag').fill('3');
+    await cast.getByRole('button', { name: 'Wirken' }).click();
+    await expect(cast).toBeHidden();
+    await expect(hitPoints).toHaveAttribute('aria-valuenow', '5');
   });
 
   test('Given ein Zustand, When die Karte erscheint, Then steht er als Zeichen am Bild statt in der Textzeile', async ({

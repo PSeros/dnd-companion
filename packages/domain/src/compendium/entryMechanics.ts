@@ -31,8 +31,16 @@ export type EntryAction =
   /** `entered`: Der Betrag wird am Tisch gewürfelt und eingetippt. */
   | { readonly kind: 'heal'; readonly targets: ActionTargets; readonly amount: 'entered' | number }
   | { readonly kind: 'temporaryHitPoints'; readonly targets: ActionTargets; readonly amount: TemporaryHitPointsAmount }
-  /** Namen je Regelversion, aufgelöst gegen das Bestiarium */
-  | { readonly kind: 'summon'; readonly creatures: readonly string[]; readonly count: number };
+  /**
+   * Namen je Regelversion, aufgelöst gegen das Bestiarium. `exclusive`: Neu gewirkt ersetzt der Eintrag, was er selbst
+   * gerufen hat (es gibt nur einen Vertrauten); andere Quellen bleiben unberührt.
+   */
+  | {
+      readonly kind: 'summon';
+      readonly creatures: readonly string[];
+      readonly count: number;
+      readonly exclusive: boolean;
+    };
 
 /** Ein Schalter im Reiter Merkmale; solange er an ist, gelten die Änderungen. */
 export interface EntryToggle {

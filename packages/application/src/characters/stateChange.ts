@@ -6,12 +6,16 @@ import {
   CharacterSpellNotFoundError,
   type CharacterState,
   damageCharacter,
+  type DerivedSheet,
   type DeathSaveMark,
   endEffect,
+  type Feature,
+  featurePoolId,
   findPool,
   finishLongRest,
   finishShortRest,
   grantCharacterTemporaryHitPoints,
+  grantPoolId,
   healCharacter,
   healWildShapeWithSlot,
   type HitDie,
@@ -26,8 +30,11 @@ import {
   type Spell,
   spendResource,
   spendRolledHitDie,
+  toggleEffect,
+  toggleEffectId,
   WildShapeError,
 } from '@dnd/domain';
+import { CompendiumEntryNotFoundError } from '../errors';
 import type { IdGenerator } from '../ports/idGenerator';
 
 /** Was am Tisch passiert – als Delta-Kommandos, damit gleichzeitige Änderungen nicht kollidieren */
@@ -35,16 +42,10 @@ export type StateChange =
   | { readonly kind: 'spendResource'; readonly poolId: string; readonly amount: number }
   | { readonly kind: 'regainResource'; readonly poolId: string; readonly amount: number }
   /** `poolId` null: Zaubertrick oder Ritual */
-  | {
-      readonly kind: 'castSpell';
-      readonly spellId: string;
-      readonly poolId: string | null;
-      /** Wen die Wirkung des Zaubers erreicht; ohne Ziele nur Platz und Konzentration */
-      readonly targetIds?: readonly string[];
-      /** Eingetippte Heilung je Ziel */
-      readonly healing?: number;
-      readonly summon?: CastSummon;
-    }
+  | ({ readonly kind: 'castSpell'; readonly spellId: string; readonly poolId: string | null } & CastReach)
+  /** Löst ein Merkmal aus: kostet seine Anwendung, wenn es welche hat */
+  | ({ readonly kind: 'useFeature'; readonly featureId: string } & CastReach)
+  | { readonly kind: 'toggleFeature'; readonly featureId: string; readonly toggleIndex: number }
   | { readonly kind: 'endConcentration' }
   /** Setzt nur der Server aus der Mechanik eines Eintrags, der Client darf keine Wirkungen frei erfinden. */
   | { readonly kind: 'applyEffect'; readonly effect: NewEffect }
@@ -60,6 +61,14 @@ export type StateChange =
   | { readonly kind: 'longRest' }
   /** Kampf-Tiergestalt: die Summe der gewürfelten W8 für einen Platz */
   | { readonly kind: 'slotHealing'; readonly poolId: string; readonly rolled: number };
+
+/** Was beim Wirken oder Auslösen gewählt wurde; ohne Ziele bleibt es bei den Kosten und der Konzentration. */
+export interface CastReach {
+  readonly targetIds?: readonly string[];
+  /** Eingetippte Heilung je Ziel */
+  readonly healing?: number;
+  readonly summon?: CastSummon;
+}
 
 export interface CastSummon {
   readonly creatureId: string;
@@ -86,6 +95,10 @@ export interface StateChangeContext {
   readonly ids: IdGenerator;
   /** Nur geladen, wenn der Zauber etwas beschwört */
   readonly monsters: readonly Monster[];
+  /** Die Merkmale des Charakters */
+  readonly features: readonly Feature[];
+  /** Für Wirkungen, die mit Stufe oder Attribut wachsen; null, solange der Bogen nicht berechnet werden kann */
+  readonly casterSheet: Pick<DerivedSheet, 'level' | 'abilities'> | null;
 }
 
 export function applyStateChange(
@@ -98,13 +111,11 @@ export function applyStateChange(
     case 'regainResource':
       return applyResourceChange(state, change, context);
     case 'castSpell':
-      if (context.castingBlocked) {
-        throw new WildShapeError('noSpellcasting');
-      }
-      return castSpell(state, {
-        spell: castableSpell(change.spellId, context),
-        slot: change.poolId === null ? null : findPool(context.pools, change.poolId),
-      });
+      return applyCast(state, change, context);
+    case 'useFeature':
+      return spendFeatureUse(state, change.featureId, context);
+    case 'toggleFeature':
+      return applyToggle(state, change, context);
     case 'endConcentration':
       return { ...state, concentratingOn: null };
     case 'applyEffect':
@@ -114,6 +125,61 @@ export function applyStateChange(
     default:
       return applyHitPointChange(state, change, context);
   }
+}
+
+function applyCast(
+  state: CharacterState,
+  change: Extract<StateChange, { readonly kind: 'castSpell' }>,
+  context: StateChangeContext,
+): CharacterState {
+  if (context.castingBlocked) {
+    throw new WildShapeError('noSpellcasting');
+  }
+  const spell = castableSpell(change.spellId, context);
+  const slot = change.poolId === null ? null : findPool(context.pools, change.poolId);
+  return castSpell(state, { spell, slot, granted: slot !== null && isGrantPool(spell.name, slot.id, context) });
+}
+
+function isGrantPool(spellName: string, poolId: string, context: StateChangeContext): boolean {
+  return context.features.some((feature) =>
+    feature.mechanics.grants.spells.some(({ name }) => name === spellName && grantPoolId(feature.id, name) === poolId),
+  );
+}
+
+function ownedFeature(featureId: string, context: StateChangeContext): Feature {
+  const feature = context.features.find(({ id }) => id === featureId);
+  if (feature === undefined) {
+    throw new CompendiumEntryNotFoundError('feature', featureId);
+  }
+  return feature;
+}
+
+function spendFeatureUse(state: CharacterState, featureId: string, context: StateChangeContext): CharacterState {
+  const feature = ownedFeature(featureId, context);
+  if (feature.uses === null) {
+    return state;
+  }
+  const pool = findPool(context.pools, featurePoolId(feature.id));
+  return { ...state, resourcesUsed: spendResource(pool, state.resourcesUsed, 1) };
+}
+
+function applyToggle(
+  state: CharacterState,
+  change: { readonly featureId: string; readonly toggleIndex: number },
+  context: StateChangeContext,
+): CharacterState {
+  const feature = ownedFeature(change.featureId, context);
+  const toggle = feature.mechanics.toggles[change.toggleIndex];
+  if (toggle === undefined) {
+    throw new CompendiumEntryNotFoundError('feature', change.featureId);
+  }
+  return toggleEffect(state, {
+    id: toggleEffectId(feature.id, change.toggleIndex),
+    name: feature.name,
+    source: 'feature',
+    changes: toggle.changes,
+    duration: { kind: 'untilRemoved' },
+  });
 }
 
 const RESOURCE_CHANGES = { spendResource, regainResource };
@@ -130,7 +196,15 @@ function applyResourceChange(
 type HitPointChange = Exclude<
   StateChange,
   {
-    readonly kind: 'spendResource' | 'regainResource' | 'castSpell' | 'endConcentration' | 'applyEffect' | 'endEffect';
+    readonly kind:
+      | 'spendResource'
+      | 'regainResource'
+      | 'castSpell'
+      | 'useFeature'
+      | 'toggleFeature'
+      | 'endConcentration'
+      | 'applyEffect'
+      | 'endEffect';
   }
 >;
 
@@ -190,11 +264,11 @@ function restContextOf(context: StateChangeContext): RestContext {
   return context.rest;
 }
 
-/** Nur Zauber des Charakters; fehlt der Eintrag im Kompendium, gilt der gespeicherte Grad. */
+/** Zauber des Charakters oder ein gewährter; fehlt der Eintrag im Kompendium, gilt der gespeicherte Grad. */
 function castableSpell(spellId: string, context: StateChangeContext) {
   const entry = context.spells.find((candidate) => candidate.spell.id === spellId);
   if (entry === undefined) {
-    throw new CharacterSpellNotFoundError(spellId);
+    return grantedSpell(spellId, context);
   }
   return (
     context.spellById(spellId) ?? {
@@ -204,4 +278,15 @@ function castableSpell(spellId: string, context: StateChangeContext) {
       ritual: false,
     }
   );
+}
+
+function grantedSpell(spellId: string, context: StateChangeContext): Spell {
+  const spell = context.spellById(spellId);
+  const granted = context.features.some(({ mechanics }) =>
+    mechanics.grants.spells.some(({ name }) => name === spell?.name),
+  );
+  if (spell === null || !granted) {
+    throw new CharacterSpellNotFoundError(spellId);
+  }
+  return spell;
 }

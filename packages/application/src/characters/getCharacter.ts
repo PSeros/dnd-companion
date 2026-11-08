@@ -18,7 +18,12 @@ import { type MonsterSummary, monsterSummary } from '../compendium/searchMonster
 import { type CompendiumDeps, visibleCompendium, visibleItems } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
 import { buildCatalogFor } from './buildOptions';
-import { type CharacterSpellsView, characterSpellsView } from './characterSpellsView';
+import {
+  type CharacterSpellsView,
+  characterSpellsView,
+  type GrantedSpellView,
+  grantedSpellsView,
+} from './characterSpellsView';
 import { equippedSheet, type InventoryView } from './equippedSheet';
 import { type CharacterSummary, summaryOf } from './listMyCharacters';
 import { loadVisibleCharacter } from './loadVisibleCharacter';
@@ -38,6 +43,7 @@ export interface CharacterView {
   readonly spells: CharacterSpellsView;
   /** Merkmale aus dem Kompendium samt Homebrew, das der Besitzer sehen darf */
   readonly features: readonly CharacterFeature[];
+  readonly grantedSpells: readonly GrantedSpellView[];
   /** null für Charaktere ohne Tiergestalt */
   readonly wildShape: WildShapeView | null;
   /** Die Favoriten als Liste der Gefährten und was man dazu suchen kann */
@@ -69,6 +75,7 @@ export class GetCharacter {
     const items = [...catalogItems, ...given];
     const form = activeFormOf(character, monsters);
     const { sheet, inventory } = equippedSheet(character, { catalog, items, encumbrance, form });
+    const owned = characterFeatures(character.build, catalog, features);
     return {
       character,
       summary: summaryOf(character),
@@ -77,7 +84,8 @@ export class GetCharacter {
       sheet,
       inventory,
       spells: characterSpellsView(character, { catalog, sheet, spells, monsters }),
-      features: characterFeatures(character.build, catalog, features),
+      features: owned,
+      grantedSpells: grantedSpellsView(owned, { spells, monsters, edition: character.edition }),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
       companionRoster: companionRosterOf(character, { monsters, catalog }),
     };

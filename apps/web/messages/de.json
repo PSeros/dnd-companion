@@ -1154,6 +1154,15 @@
       "chosen": "Gewählt",
       "notChosen": "Noch nicht gewählt."
     },
+    "features": {
+      "trigger": "Auslösen",
+      "on": "An",
+      "off": "Aus",
+      "toggle": "{name} schalten",
+      "grants": "Gewährt",
+      "grantsSave": "Gewährt Übung: Rettungswürfe ({ability})",
+      "freeCast": "Ohne Zauberplatz"
+    },
     "effects": {
       "open": "{name} öffnen",
       "rounds": "{remaining} von {total} Rd.",
@@ -1205,6 +1214,7 @@
       "targetCount": "{count} von {maximum}",
       "companionOf": "{creature} von {owner}",
       "heals": "Heilt Trefferpunkte",
+      "temporaryHitPoints": "{amount} temporäre TP",
       "summons": "Ruft ein Wesen",
       "amount": "Betrag",
       "creatures": "Wesen",

@@ -27,6 +27,7 @@ const BLESS = aSpell({
 
 const WOLF = aMonster({ name: 'Wolf' });
 const OWL = aMonster({ name: 'Eule' });
+const BEAR = aMonster({ name: 'Bär' });
 const CURE_WOUNDS = aSpell({
   name: 'Wunden heilen',
   level: 1,
@@ -40,14 +41,29 @@ const FIND_FAMILIAR = aSpell({
   name: 'Vertrauten finden',
   level: 1,
   classes: ['wizard'],
-  mechanics: { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures: ['Eule'], count: 1 }] },
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'summon', creatures: ['Eule', 'Wolf'], count: 1, exclusive: true }],
+  },
+});
+const SUMMON_NON_EXCLUSIVE = aSpell({
+  name: 'Tiere rufen',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'summon', creatures: ['Eule', 'Wolf'], count: 1, exclusive: false }],
+  },
 });
 const SUMMON_SWARM = aSpell({
   name: 'Schwarm rufen',
   level: 1,
   concentration: true,
   classes: ['wizard'],
-  mechanics: { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures: ['Eule', 'Wolf'], count: 2 }] },
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'summon', creatures: ['Eule', 'Wolf'], count: 2, exclusive: false }],
+  },
 });
 
 const learn = (spellId: string): SpellChange => ({ kind: 'learn', spellId, className: 'Magier' });
@@ -70,8 +86,15 @@ const blessing = (overrides: Partial<Effect> = {}): Omit<Effect, 'id'> => ({
 async function aParty() {
   const bed = new CharacterTestbed({
     ...CHARACTER_CATALOG,
-    spells: [...(CHARACTER_CATALOG.spells ?? []), BLESS, CURE_WOUNDS, FIND_FAMILIAR, SUMMON_SWARM],
-    monsters: [WOLF, OWL],
+    spells: [
+      ...(CHARACTER_CATALOG.spells ?? []),
+      BLESS,
+      CURE_WOUNDS,
+      FIND_FAMILIAR,
+      SUMMON_SWARM,
+      SUMMON_NON_EXCLUSIVE,
+    ],
+    monsters: [WOLF, OWL, BEAR],
   });
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
@@ -84,7 +107,7 @@ async function aParty() {
   await bed.assignToCampaign.execute({ actorId: lyra, characterId: elaria, campaignId });
   await bed.assignToCampaign.execute({ actorId: morn, characterId: marik, campaignId });
   const known = [BLESS, CURE_WOUNDS, FIND_FAMILIAR, SUMMON_SWARM].flatMap(({ id }) => [learn(id), prepare(id)]);
-  for (const change of [learn(DETECT_MAGIC), ...known]) {
+  for (const change of [learn(DETECT_MAGIC), learn(SUMMON_NON_EXCLUSIVE.id), ...known]) {
     await bed.changeSpells.execute({ actorId: lyra, characterId: elaria, change });
   }
   const changeElaria = (change: StateChange) => bed.changeState.execute({ actorId: lyra, characterId: elaria, change });
@@ -548,6 +571,33 @@ describe('Beschwören mit einem Zauber', () => {
     expect(await companionsOf(party)).toEqual({ names: ['Eule'], favorites: [OWL.id] });
   });
 
+  it('Given ein Vertrauter, When der Zauber mit einer anderen Kreatur neu gewirkt wird, Then gibt es nur den neuen', async () => {
+    const party = await aParty();
+    await party.changeElaria(summon(FIND_FAMILIAR, OWL.id));
+
+    await party.changeElaria(summon(FIND_FAMILIAR, WOLF.id));
+
+    expect((await companionsOf(party)).names).toEqual(['Wolf']);
+  });
+
+  it('Given ein Wesen von Hand gerufen, When der Vertraute gewirkt wird, Then bleibt es', async () => {
+    const party = await aParty();
+    await party.callWolf(party.lyra, party.elaria);
+
+    await party.changeElaria(summon(FIND_FAMILIAR, OWL.id));
+
+    expect((await companionsOf(party)).names).toEqual(['Wolf', 'Eule']);
+  });
+
+  it('Given ein Zauber ohne Ausschluss, When er zwei Kreaturen ruft, Then bleiben beide', async () => {
+    const party = await aParty();
+    await party.changeElaria(summon(SUMMON_NON_EXCLUSIVE, OWL.id));
+
+    await party.changeElaria(summon(SUMMON_NON_EXCLUSIVE, WOLF.id));
+
+    expect((await companionsOf(party)).names).toEqual(['Eule', 'Wolf']);
+  });
+
   it('Given mehrere erlaubt, When zwei gewählt werden, Then stehen zwei da', async () => {
     const party = await aParty();
 
@@ -559,7 +609,7 @@ describe('Beschwören mit einem Zauber', () => {
   it('Given eine Kreatur außerhalb der Liste, When sie gewählt wird, Then wird abgelehnt', async () => {
     const party = await aParty();
 
-    await expect(party.changeElaria(summon(FIND_FAMILIAR, WOLF.id))).rejects.toThrow(InvalidCastTargetsError);
+    await expect(party.changeElaria(summon(FIND_FAMILIAR, BEAR.id))).rejects.toThrow(InvalidCastTargetsError);
   });
 
   it('Given zu viele Wesen, When sie gewählt werden, Then wird abgelehnt', async () => {

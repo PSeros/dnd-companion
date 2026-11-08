@@ -1,7 +1,14 @@
 import type { Edition } from '../campaign/edition';
-import type { ActionDuration, ActionTargets, EntryAction, EntryMechanics } from '../compendium/entryMechanics';
+import type {
+  ActionDuration,
+  ActionTargets,
+  EntryAction,
+  EntryMechanics,
+  TemporaryHitPointsAmount,
+} from '../compendium/entryMechanics';
 import type { Monster } from '../compendium/monster';
 import type { EffectDuration, EffectSource, NewEffect } from '../effects/effect';
+import type { DerivedSheet } from '../sheet/derivedSheet';
 
 /** Wer wirkt: Die Runden zählen an seinem Zug, seine Konzentration hält die Wirkung. */
 export interface EffectCaster {
@@ -78,6 +85,15 @@ function durationOf(duration: ActionDuration, casterId: string): EffectDuration 
         tickOn: 'startOfTurn',
         anchorId: casterId,
       };
+}
+
+/** Stufe × `perLevel` plus Modifikator; negative Modifikatoren können nur auf 0 drücken. */
+export function temporaryHitPointsAmount(
+  amount: TemporaryHitPointsAmount,
+  sheet: Pick<DerivedSheet, 'level' | 'abilities'>,
+): number {
+  const modifier = amount.ability === null ? 0 : sheet.abilities[amount.ability].modifier;
+  return Math.max(0, amount.perLevel * sheet.level + modifier);
 }
 
 export function assertCastTargets(

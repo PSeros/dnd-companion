@@ -13,7 +13,7 @@ import {
 } from '@dnd/domain';
 import { parseDamageParts } from '@dnd/content/equipment';
 import { z } from 'zod';
-import { mechanicsFields } from './mechanicsSchema';
+import { actionsField, mechanicsFields } from './mechanicsSchema';
 
 const MAX_NAME_LENGTH = 80;
 const MAX_SHORT_TEXT_LENGTH = 200;
@@ -48,6 +48,7 @@ const spellSchema = z.strictObject({
   concentration: z.boolean().optional(),
   higherLevels: z.string().trim().min(1).optional(),
   replaces,
+  ...actionsField,
 });
 
 const classFeatureFields = {

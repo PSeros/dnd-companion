@@ -1,9 +1,11 @@
 import {
   type BuildCatalog,
   type Character,
+  type CharacterFeature,
   type CharacterSpell,
   type DerivedSheet,
   type Edition,
+  grantPoolId,
   isSpellReady,
   type Monster,
   resolveBuild,
@@ -78,4 +80,34 @@ function summonsOf(
   return action === null
     ? []
     : summonCandidates(context.monsters, { names: action.creatures, edition: context.edition }).map(monsterSummary);
+}
+
+/** Ein Zauber, den ein Merkmal gewährt, samt dem Vorrat, aus dem er kommt */
+export interface GrantedSpellView {
+  readonly featureId: string;
+  readonly poolId: string;
+  readonly name: string;
+  /** null, wenn der Zauber im Kompendium fehlt */
+  readonly spell: Spell | null;
+  readonly summons: readonly MonsterSummary[];
+}
+
+export function grantedSpellsView(
+  features: readonly Pick<CharacterFeature, 'feature'>[],
+  context: { readonly spells: readonly Spell[]; readonly monsters: readonly Monster[]; readonly edition: Edition },
+): readonly GrantedSpellView[] {
+  const { monsters, edition } = context;
+  return features.flatMap(({ feature }) =>
+    feature.mechanics.grants.spells.map(({ name }) => {
+      const spell =
+        context.spells.find((candidate) => candidate.name === name && candidate.edition === edition) ?? null;
+      return {
+        featureId: feature.id,
+        poolId: grantPoolId(feature.id, name),
+        name,
+        spell,
+        summons: summonsOf(spell, { monsters, edition }),
+      };
+    }),
+  );
 }

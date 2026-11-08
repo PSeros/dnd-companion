@@ -6,6 +6,7 @@ import {
   castBlocked,
   castChangeOf,
   type CastChoice,
+  type CastEntryModel,
   type CastTarget,
   castingTimingOf,
   comradeTargets,
@@ -13,6 +14,7 @@ import {
   initialTargetIds,
   matchesSpellFilter,
   ownCastTargets,
+  spellCastEntry,
   spellGroups,
 } from './spellsPresenter';
 
@@ -181,7 +183,10 @@ describe('Heilen und Beschwören im Dialog', () => {
   const familiar = aSpell({
     name: 'Vertrauten finden',
     duration: 'Unmittelbar',
-    mechanics: { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures: ['Eule'], count: 2 }] },
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'summon', creatures: ['Eule'], count: 2, exclusive: false }],
+    },
   });
   const owl = aMonster({ name: 'Eule' });
   const dialogOf = (spell: Spell, summons: readonly MonsterSummary[] = []) => {
@@ -200,6 +205,20 @@ describe('Heilen und Beschwören im Dialog', () => {
     hitPoints: null,
     dashed: false,
   });
+  const ENTRY: CastEntryModel = {
+    target: { kind: 'spell', spellId: '2014:x' },
+    name: 'X',
+    level: 1,
+    concentration: false,
+    options: [],
+    needsOption: true,
+  };
+  const FEATURE_ENTRY: CastEntryModel = {
+    ...ENTRY,
+    target: { kind: 'feature', featureId: 'talent' },
+    level: 0,
+    needsOption: false,
+  };
   const choice = (changes: Partial<CastChoice> = {}): CastChoice => ({
     option: { poolId: 'spellSlot:1', label: '1', remaining: 1, slotLevel: 1 },
     targetIds: [],
@@ -242,31 +261,45 @@ describe('Heilen und Beschwören im Dialog', () => {
   });
 
   it('Given Heilung auf ein Ziel ohne Betrag, Then ist Wirken gesperrt', () => {
-    expect(castBlocked(dialogOf(cure), 1, choice({ targetIds: ['elaria'] }))).toBe(true);
+    expect(castBlocked(dialogOf(cure), ENTRY, choice({ targetIds: ['elaria'] }))).toBe(true);
   });
 
   it('Given Heilung mit Betrag, Then lässt sich wirken', () => {
-    expect(castBlocked(dialogOf(cure), 1, choice({ targetIds: ['elaria'], healing: '5' }))).toBe(false);
+    expect(castBlocked(dialogOf(cure), ENTRY, choice({ targetIds: ['elaria'], healing: '5' }))).toBe(false);
   });
 
   it('Given keine Kreatur gewählt, Then ist Wirken gesperrt', () => {
-    expect(castBlocked(dialogOf(familiar, [owl]), 1, choice())).toBe(true);
+    expect(castBlocked(dialogOf(familiar, [owl]), ENTRY, choice())).toBe(true);
   });
 
   it('Given mehr Wesen als erlaubt, Then ist Wirken gesperrt', () => {
-    expect(castBlocked(dialogOf(familiar, [owl]), 1, choice({ creatureId: owl.id, count: '3' }))).toBe(true);
+    expect(castBlocked(dialogOf(familiar, [owl]), ENTRY, choice({ creatureId: owl.id, count: '3' }))).toBe(true);
+  });
+
+  it('Given ein Merkmal ohne wählbaren Platz, Then lässt es sich ohne Option auslösen', () => {
+    const entry: CastEntryModel = { ...FEATURE_ENTRY };
+
+    expect(castBlocked(dialogOf(cure), entry, choice({ option: undefined, targetIds: ['a'], healing: '2' }))).toBe(
+      false,
+    );
+  });
+
+  it('Given ein Merkmal, Then schickt das Kommando seine Kennung', () => {
+    const change = castChangeOf(
+      FEATURE_ENTRY,
+      dialogOf(cure),
+      choice({ option: undefined, targetIds: ['a'], healing: '2' }),
+    );
+
+    expect(change).toEqual({ kind: 'useFeature', featureId: 'talent', targetIds: ['a'], healing: 2 });
   });
 
   it('Given kein freier Platz, Then ist Wirken gesperrt', () => {
-    expect(castBlocked(dialogOf(cure), 1, choice({ option: undefined }))).toBe(true);
+    expect(castBlocked(dialogOf(cure), ENTRY, choice({ option: undefined }))).toBe(true);
   });
 
   it('Given eine Beschwörung, Then schickt das Kommando Kreatur und Anzahl', () => {
-    const change = castChangeOf(
-      { spellId: '2014:x' },
-      dialogOf(familiar, [owl]),
-      choice({ creatureId: owl.id, count: '2' }),
-    );
+    const change = castChangeOf(ENTRY, dialogOf(familiar, [owl]), choice({ creatureId: owl.id, count: '2' }));
 
     expect(change).toEqual({
       kind: 'castSpell',
@@ -278,7 +311,7 @@ describe('Heilen und Beschwören im Dialog', () => {
   });
 
   it('Given eine Heilung, Then schickt das Kommando den Betrag', () => {
-    const change = castChangeOf({ spellId: '2014:x' }, dialogOf(cure), choice({ targetIds: ['a'], healing: '7' }));
+    const change = castChangeOf(ENTRY, dialogOf(cure), choice({ targetIds: ['a'], healing: '7' }));
 
     expect(change).toEqual({
       kind: 'castSpell',
@@ -286,6 +319,21 @@ describe('Heilen und Beschwören im Dialog', () => {
       poolId: 'spellSlot:1',
       targetIds: ['a'],
       healing: 7,
+    });
+  });
+});
+
+describe('spellCastEntry', () => {
+  const row = spellGroups(spells([entry(detectMagic)]), sheet, t)[0]?.rows[0];
+
+  it('Given ein Ritual, Then steht neben den Plätzen die Option ohne Platz', () => {
+    const options = row === undefined ? [] : spellCastEntry(row, t).options;
+
+    expect(options.at(-1)).toEqual({
+      poolId: null,
+      label: 'asRitual()',
+      remaining: null,
+      slotLevel: null,
     });
   });
 });

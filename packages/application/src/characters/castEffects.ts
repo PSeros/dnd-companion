@@ -3,22 +3,35 @@ import {
   type Character,
   deliverEffects,
   effectOfAction,
+  type EffectSource,
   effectTargetIds,
   endConcentrationOn,
   type EntryAction,
+  type EntryMechanics,
   findPool,
+  grantTemporaryHitPointsTo,
   healTargets,
   InvalidCastTargetsError,
   maximumTargets,
-  type Spell,
   summonActionOf,
   summonCandidates,
   summonCreature,
   targetsOf,
+  temporaryHitPointsAmount,
 } from '@dnd/domain';
 import type { StateChange, StateChangeContext } from './stateChange';
 
-type CastChange = Extract<StateChange, { readonly kind: 'castSpell' }>;
+type CastChange = Extract<StateChange, { readonly kind: 'castSpell' | 'useFeature' }>;
+
+/** Was gewirkt wird: Zauber und Merkmale tragen dieselbe Mechanik. */
+interface CastEntry {
+  readonly id: string;
+  readonly name: string;
+  readonly level: number;
+  readonly concentration: boolean;
+  readonly mechanics: EntryMechanics;
+  readonly source: EffectSource;
+}
 
 export interface PartyChange {
   readonly caster: Character;
@@ -30,7 +43,7 @@ export interface PartyChange {
 }
 
 interface CastRun {
-  readonly spell: Spell;
+  readonly entry: CastEntry;
   readonly change: CastChange;
   readonly targetIds: readonly string[];
   readonly party: PartyChange;
@@ -41,13 +54,39 @@ export function startsConcentration(change: StateChange, context: StateChangeCon
   return change.kind === 'castSpell' && context.spellById(change.spellId)?.concentration === true;
 }
 
+function isCast(change: StateChange): change is CastChange {
+  return change.kind === 'castSpell' || change.kind === 'useFeature';
+}
+
 export function castTargetIdsOf(change: StateChange): readonly string[] {
-  return change.kind === 'castSpell' ? (change.targetIds ?? []) : [];
+  return isCast(change) ? (change.targetIds ?? []) : [];
+}
+
+export function castEntryNameOf(change: StateChange, context: StateChangeContext): string | null {
+  return isCast(change) ? (castEntryOf(change, context)?.name ?? null) : null;
+}
+
+function castEntryOf(change: CastChange, context: StateChangeContext): CastEntry | null {
+  if (change.kind === 'castSpell') {
+    const spell = context.spellById(change.spellId);
+    return spell === null ? null : { ...spell, source: 'spell' };
+  }
+  const feature = context.features.find(({ id }) => id === change.featureId);
+  return feature === undefined
+    ? null
+    : {
+        id: feature.id,
+        name: feature.name,
+        level: 0,
+        concentration: false,
+        mechanics: feature.mechanics,
+        source: 'feature',
+      };
 }
 
 /** Hat das Wirken jemanden erreicht oder gerufen? Dann gehört es in den Verlauf. */
 export function castReachesAnyone(change: StateChange): boolean {
-  return castTargetIdsOf(change).length > 0 || (change.kind === 'castSpell' && change.summon !== undefined);
+  return castTargetIdsOf(change).length > 0 || (isCast(change) && change.summon !== undefined);
 }
 
 /**
@@ -63,17 +102,17 @@ export function partyAfterChange(party: readonly Character[], input: PartyChange
 /** Schreiben auf fremde Bögen gibt es nur hier: Ziele müssen zur Gruppe gehören, die mit dem Wirkenden im Abenteuer ist. */
 function withCastActions(party: readonly Character[], input: PartyChange): readonly Character[] {
   const { change, context } = input;
-  if (change.kind !== 'castSpell' || !castReachesAnyone(change)) {
+  if (!isCast(change) || !castReachesAnyone(change)) {
     return party;
   }
-  const spell = context.spellById(change.spellId);
-  if (spell === null || (change.summon !== undefined && summonActionOf(spell.mechanics) === null)) {
+  const entry = castEntryOf(change, context);
+  if (entry === null || (change.summon !== undefined && summonActionOf(entry.mechanics) === null)) {
     throw new InvalidCastTargetsError();
   }
   const targetIds = castTargetIdsOf(change);
-  assertCastTargets(targetIds, { maximum: maximumOf(spell, change, context), allowed: effectTargetIds(party) });
-  const run: CastRun = { spell, change, targetIds, party: input };
-  return spell.mechanics.actions.reduce((current, action) => applyAction(current, action, run), party);
+  assertCastTargets(targetIds, { maximum: maximumOf(entry, change, context), allowed: effectTargetIds(party) });
+  const run: CastRun = { entry, change, targetIds, party: input };
+  return entry.mechanics.actions.reduce((current, action) => applyAction(current, action, run), party);
 }
 
 function applyAction(party: readonly Character[], action: EntryAction, run: CastRun): readonly Character[] {
@@ -85,7 +124,7 @@ function applyAction(party: readonly Character[], action: EntryAction, run: Cast
     case 'summon':
       return applySummon(party, action, run);
     case 'temporaryHitPoints':
-      return party;
+      return applyTemporaryHitPoints(party, action, run);
   }
 }
 
@@ -95,7 +134,7 @@ function applyEffect(
   run: CastRun,
 ): readonly Character[] {
   const { caster, context, now } = run.party;
-  const effects = [effectOfAction(action, { name: run.spell.name, source: 'spell', caster })];
+  const effects = [effectOfAction(action, { name: run.entry.name, source: run.entry.source, caster })];
   return party.map((hero) =>
     deliverEffects(hero, { targetIds: run.targetIds, effects, nextId: () => context.ids.next() }, now),
   );
@@ -114,6 +153,21 @@ function applyHealing(party: readonly Character[], run: CastRun): readonly Chara
   return party.map((hero) => healTargets(hero, { targetIds, amount, maximum: hitPointMaximumOf(hero) }, now));
 }
 
+function applyTemporaryHitPoints(
+  party: readonly Character[],
+  action: Extract<EntryAction, { readonly kind: 'temporaryHitPoints' }>,
+  run: CastRun,
+): readonly Character[] {
+  const { casterSheet } = run.party.context;
+  if (run.targetIds.length === 0 || casterSheet === null) {
+    return party;
+  }
+  const amount = temporaryHitPointsAmount(action.amount, casterSheet);
+  return amount === 0
+    ? party
+    : party.map((hero) => grantTemporaryHitPointsTo(hero, { targetIds: run.targetIds, amount }, run.party.now));
+}
+
 function applySummon(
   party: readonly Character[],
   action: Extract<EntryAction, { readonly kind: 'summon' }>,
@@ -130,20 +184,19 @@ function applySummon(
     throw new InvalidCastTargetsError();
   }
   const ids = Array.from({ length: summon.count }, () => context.ids.next());
-  const concentrationOf = run.spell.concentration ? caster.id : null;
-  return party.map((hero) =>
-    hero.id === caster.id ? summonCreature(hero, { creature, ids, concentrationOf }, now) : hero,
-  );
+  const concentrationOf = run.entry.concentration ? caster.id : null;
+  const summoning = { creature, ids, concentrationOf, summonedBy: run.entry.id, exclusive: action.exclusive };
+  return party.map((hero) => (hero.id === caster.id ? summonCreature(hero, summoning, now) : hero));
 }
 
-function maximumOf(spell: Spell, change: CastChange, context: StateChangeContext): number {
-  const targets = targetsOf(spell.mechanics);
+function maximumOf(entry: CastEntry, change: CastChange, context: StateChangeContext): number {
+  const targets = targetsOf(entry.mechanics);
   if (targets === null) {
     return 0;
   }
-  const slot = change.poolId === null ? null : findPool(context.pools, change.poolId);
+  const slot = change.kind === 'castSpell' && change.poolId !== null ? findPool(context.pools, change.poolId) : null;
   return maximumTargets(targets, {
-    spellLevel: spell.level,
+    spellLevel: entry.level,
     slotLevel: slot === null || slot.kind === 'feature' ? null : slot.slotLevel,
   });
 }

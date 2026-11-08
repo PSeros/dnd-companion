@@ -9,6 +9,7 @@ import {
   DEFAULT_CAMPAIGN_RULES,
   druidLevelOf,
   type Edition,
+  type Item,
   type Monster,
   type RestContext,
   resolveBuild,
@@ -26,8 +27,14 @@ import { retryOnConflict } from '../encounters/encounterAccess';
 import { recordHeroChange } from '../encounters/recordHeroChange';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { buildCatalogFor } from './buildOptions';
-import { castReachesAnyone, castTargetIdsOf, partyAfterChange, startsConcentration } from './castEffects';
-import { characterSheet } from './characterSheet';
+import {
+  castEntryNameOf,
+  castReachesAnyone,
+  castTargetIdsOf,
+  partyAfterChange,
+  startsConcentration,
+} from './castEffects';
+import { equippedSheet } from './equippedSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { referencedItems } from './referencedItems';
 import { spellcastingContext } from './spellcastingContext';
@@ -45,6 +52,7 @@ export class ChangeCharacterState {
   }): Promise<void> {
     const spells = await spellcastingContext(this.deps, input.actorId);
     const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
+    const catalogItems = await this.deps.catalog.items();
     await retryOnConflict(() =>
       this.deps.unitOfWork.run(async (repositories) => {
         const character = await loadOwnCharacter(repositories.characters, input);
@@ -54,10 +62,11 @@ export class ChangeCharacterState {
           spellById: spells.spellOf(character.edition),
           ids: this.deps.ids,
           monsters,
+          items: [...catalogItems, ...(await referencedItems(repositories, [character]))],
         });
         const { change } = input;
         const after = await this.changeParty(repositories, { character, change, context });
-        const spellOnTargets = castReachesAnyone(change) ? spellNameOf(change, context) : null;
+        const spellOnTargets = castReachesAnyone(change) ? castEntryNameOf(change, context) : null;
         await recordHeroChange(repositories, { before: character, after, change, spellOnTargets });
       }),
     );
@@ -93,7 +102,7 @@ export class ChangeCharacterState {
     input: { readonly party: readonly Character[]; readonly change: StateChange; readonly edition: Edition },
   ): Promise<(hero: Character) => number> {
     const { party, change, edition } = input;
-    if (change.kind !== 'castSpell' || change.healing === undefined) {
+    if ((change.kind !== 'castSpell' && change.kind !== 'useFeature') || change.healing === undefined) {
       return (hero) => hero.state.hitPoints;
     }
     const statsOf = await heroStatsOf(this.deps, {
@@ -137,12 +146,8 @@ async function otherHeroes(
   return (await repositories.characters.findByCampaign(caster.campaignId)).filter((hero) => hero.id !== caster.id);
 }
 
-function spellNameOf(change: StateChange, context: StateChangeContext): string | null {
-  return change.kind === 'castSpell' ? (context.spellById(change.spellId)?.name ?? null) : null;
-}
-
 function summons(change: StateChange): boolean {
-  return change.kind === 'castSpell' && change.summon !== undefined;
+  return (change.kind === 'castSpell' || change.kind === 'useFeature') && change.summon !== undefined;
 }
 
 /** Nach einer langen Rast kommen auch gebundene Gefährten heil zurück. */
@@ -160,12 +165,14 @@ interface ChangeContextInput {
   readonly spellById: (id: string) => Spell | null;
   readonly ids: IdGenerator;
   readonly monsters: readonly Monster[];
+  readonly items: readonly Item[];
 }
 
 /** Was der berechnete Bogen und die Merkmale für die Änderung beisteuern */
 function changeContextOf(character: Character, context: ChangeContextInput): StateChangeContext {
   const { catalog } = context;
-  const sheet = characterSheet(character, catalog);
+  const resolved = resolveBuild(character.build, catalog);
+  const sheet = equippedSheet(character, { catalog, items: context.items, encumbrance: 'standard', form: null }).sheet;
   const rest: RestContext | null =
     sheet === null
       ? null
@@ -179,11 +186,13 @@ function changeContextOf(character: Character, context: ChangeContextInput): Sta
     pools: rest?.resources ?? [],
     spells: character.spells,
     spellById: context.spellById,
-    castingBlocked: castingBlockedByWildShape(character.state, druidLevelOf(resolveBuild(character.build, catalog))),
+    castingBlocked: castingBlockedByWildShape(character.state, druidLevelOf(resolved)),
     rest,
     constitutionModifier: sheet?.abilities.constitution.modifier ?? 0,
     slotHealing: wildShapeRulesOf(character, { catalog, campaignRules: null })?.boosts.slotHealing ?? null,
     ids: context.ids,
     monsters: context.monsters,
+    features: resolved.features.map(({ feature }) => feature),
+    casterSheet: sheet,
   };
 }

@@ -1,7 +1,13 @@
 import type { Character } from '../character/character';
-import { healCharacter } from '../combat/characterHitPoints';
+import { grantCharacterTemporaryHitPoints, healCharacter } from '../combat/characterHitPoints';
 import type { Monster } from '../compendium/monster';
-import { healCompanion, newCompanions, withAddedCompanions, withFavoriteCreature } from '../companion/companion';
+import {
+  grantCompanionTemporaryHitPoints,
+  healCompanion,
+  newCompanions,
+  withAddedCompanions,
+  withFavoriteCreature,
+} from '../companion/companion';
 import type { NewEffect } from './effect';
 import { addEffect, type EffectHolder, withoutConcentrationEffects } from './effectHolder';
 
@@ -49,21 +55,47 @@ export function healTargets(
   return withHolders(character, { state, companions }, now);
 }
 
-/** Die gewählte Kreatur wird Favorit und gerufen; ist sie schon da, kommt keine zweite. */
-export function summonCreature(
+export function grantTemporaryHitPointsTo(
   character: Character,
-  summon: { readonly creature: Monster; readonly ids: readonly string[]; readonly concentrationOf: string | null },
+  grant: { readonly targetIds: readonly string[]; readonly amount: number },
   now: Date,
 ): Character {
-  const { creature, ids, concentrationOf } = summon;
-  const present = character.companions.some((companion) => companion.creature.id === creature.id);
-  const called = newCompanions(creature, ids).map((companion) =>
-    concentrationOf === null ? companion : { ...companion, concentrationOf },
+  const { targetIds, amount } = grant;
+  const state = targetIds.includes(character.id)
+    ? grantCharacterTemporaryHitPoints(character.state, amount)
+    : character.state;
+  const companions = character.companions.map((companion) =>
+    targetIds.includes(companion.id) ? grantCompanionTemporaryHitPoints(companion, amount) : companion,
   );
+  return withHolders(character, { state, companions }, now);
+}
+
+export interface CreatureSummon {
+  readonly creature: Monster;
+  readonly ids: readonly string[];
+  readonly concentrationOf: string | null;
+  /** Kennung des Eintrags, der ruft */
+  readonly summonedBy: string;
+  /** Neu gewirkt ersetzt der Eintrag, was er selbst gerufen hat. */
+  readonly exclusive: boolean;
+}
+
+/** Die gewählte Kreatur wird Favorit und gerufen; ist sie schon da, kommt keine zweite. */
+export function summonCreature(character: Character, summon: CreatureSummon, now: Date): Character {
+  const { creature, ids, concentrationOf, summonedBy, exclusive } = summon;
+  const remaining = exclusive
+    ? character.companions.filter((companion) => companion.summonedBy !== summonedBy)
+    : character.companions;
+  const called = newCompanions(creature, ids).map((companion) => ({
+    ...companion,
+    summonedBy,
+    ...(concentrationOf === null ? {} : { concentrationOf }),
+  }));
+  const present = remaining.some((companion) => companion.creature.id === creature.id);
   return {
     ...character,
     favoriteCreatureIds: withFavoriteCreature(character.favoriteCreatureIds, creature.id),
-    companions: present ? character.companions : withAddedCompanions(character.companions, called),
+    companions: present ? remaining : withAddedCompanions(remaining, called),
     updatedAt: now,
   };
 }

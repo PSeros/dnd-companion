@@ -9,6 +9,7 @@ import {
   deliverEffects,
   effectTargetIds,
   endConcentrationOn,
+  grantTemporaryHitPointsTo,
   healTargets,
   summonCreature,
   updateEffectHolders,
@@ -163,27 +164,72 @@ describe('healTargets', () => {
   });
 });
 
+describe('grantTemporaryHitPointsTo', () => {
+  const wolf = { ...aWolf('wolf'), hitPoints: { current: 2, maximum: 10, temporary: 0 } } as Companion;
+
+  it('Given Charakter und Wesen sind Ziele, When temporäre TP kommen, Then haben beide sie', () => {
+    const character = aCharacter({ companions: [wolf] });
+
+    const result = grantTemporaryHitPointsTo(character, { targetIds: ['elaria', 'wolf'], amount: 4 }, NOW);
+
+    expect([result.state.temporaryHitPoints, result.companions[0]?.hitPoints.temporary]).toEqual([4, 4]);
+  });
+
+  it('Given kein Ziel dabei, When temporäre TP kommen, Then bleibt es dasselbe Objekt', () => {
+    const character = aCharacter();
+
+    expect(grantTemporaryHitPointsTo(character, { targetIds: ['marik'], amount: 4 }, NOW)).toBe(character);
+  });
+});
+
 describe('summonCreature', () => {
   const owl = { id: '2014:eule', name: 'Eule', hitPoints: 1 } as Monster;
   const summoner = (changes: { companions?: readonly Companion[] } = {}): Character =>
     ({ ...aCharacter(changes), favoriteCreatureIds: [] }) as unknown as Character;
 
   it('Given eine Kreatur, When sie gerufen wird, Then steht sie da und ist Favorit', () => {
-    const result = summonCreature(summoner(), { creature: owl, ids: ['e1'], concentrationOf: null }, NOW);
+    const result = summonCreature(
+      summoner(),
+      { creature: owl, ids: ['e1'], concentrationOf: null, summonedBy: 'finden', exclusive: false },
+      NOW,
+    );
 
     expect([result.companions.map(({ name }) => name), result.favoriteCreatureIds]).toEqual([['Eule'], ['2014:eule']]);
   });
 
   it('Given ein Konzentrationszauber, When gerufen wird, Then hängt das Wesen an der Konzentration', () => {
-    const result = summonCreature(summoner(), { creature: owl, ids: ['e1'], concentrationOf: 'elaria' }, NOW);
+    const result = summonCreature(
+      summoner(),
+      { creature: owl, ids: ['e1'], concentrationOf: 'elaria', summonedBy: 'finden', exclusive: false },
+      NOW,
+    );
 
     expect(result.companions[0]?.concentrationOf).toBe('elaria');
   });
 
-  it('Given die Kreatur ist schon da, When sie noch einmal gerufen wird, Then kommt keine zweite', () => {
-    const first = summonCreature(summoner(), { creature: owl, ids: ['e1'], concentrationOf: null }, NOW);
+  it('Given ein ausschließender Zauber, When er neu wirkt, Then ersetzt das Neue nur seine eigenen Wesen', () => {
+    const cat = { id: '2014:katze', name: 'Katze', hitPoints: 1 } as Monster;
+    const summon = { concentrationOf: null, summonedBy: 'finden', exclusive: true };
+    const first = summonCreature(summoner(), { ...summon, creature: owl, ids: ['e1'] }, NOW);
+    const withOther = summonCreature(first, { ...summon, creature: cat, ids: ['k1'], summonedBy: 'rufen' }, NOW);
 
-    const result = summonCreature(first, { creature: owl, ids: ['e2'], concentrationOf: null }, NOW);
+    const result = summonCreature(withOther, { ...summon, creature: cat, ids: ['k2'] }, NOW);
+
+    expect(result.companions.map(({ id }) => id)).toEqual(['k1']);
+  });
+
+  it('Given die Kreatur ist schon da, When sie noch einmal gerufen wird, Then kommt keine zweite', () => {
+    const first = summonCreature(
+      summoner(),
+      { creature: owl, ids: ['e1'], concentrationOf: null, summonedBy: 'finden', exclusive: false },
+      NOW,
+    );
+
+    const result = summonCreature(
+      first,
+      { creature: owl, ids: ['e2'], concentrationOf: null, summonedBy: 'finden', exclusive: false },
+      NOW,
+    );
 
     expect(result.companions.map(({ id }) => id)).toEqual(['e1']);
   });

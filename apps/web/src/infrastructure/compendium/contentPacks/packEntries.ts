@@ -21,7 +21,7 @@ import type {
   SpeciesPackEntry,
   SpellPackEntry,
 } from './contentPackSchema';
-import { mechanicsOf } from './packMechanics';
+import { entryMechanicsOf, mechanicsOf } from './packMechanics';
 
 export function toSpell(entry: SpellPackEntry, description: string, pack: ContentPack): Spell {
   return {
@@ -37,7 +37,7 @@ export function toSpell(entry: SpellPackEntry, description: string, pack: Conten
     classes: entry.classes,
     description,
     higherLevels: entry.higherLevels?.trim() ?? null,
-    mechanics: NO_ENTRY_MECHANICS,
+    mechanics: entryMechanicsOf(entry),
   };
 }
 

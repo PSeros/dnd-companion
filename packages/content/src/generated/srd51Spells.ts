@@ -9336,7 +9336,8 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "Spinne",
             "Wiesel"
           ],
-          "count": 1
+          "count": 1,
+          "exclusive": true
         }
       ],
       "toggles": [],

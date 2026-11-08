@@ -1,4 +1,4 @@
-import type { CharacterView } from '@dnd/application';
+import type { CharacterView, ComradeView } from '@dnd/application';
 import type { CharacterFeatureGroup } from '@dnd/domain';
 import { Eye } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -24,6 +24,8 @@ interface CharacterSheetProps {
   readonly inventory: InventoryTabInput | null;
   /** Nur im Zauber-Reiter des Besitzers geladen: die Zauber der Regelversion für den Dialog „Zauber vorbereiten“ */
   readonly spells: SpellsTabInput | null;
+  /** Nur im Merkmale-Reiter des Besitzers geladen: mögliche Ziele für Merkmale mit Wirkung */
+  readonly comrades: readonly ComradeView[];
   /** Nur im Profil-Reiter des Besitzers geladen: die Abenteuer, in die der Charakter kann */
   readonly profile: ProfileTabInput | null;
   /** Die gewählte Gestalt im Reiter Tiergestalt */
@@ -69,7 +71,7 @@ function TabContent(props: CharacterSheetProps) {
     case 'overview':
       return <OverviewTab view={view} />;
     case 'features':
-      return <FeaturesTab view={view} group={props.group} />;
+      return <FeaturesTab view={view} group={props.group} comrades={props.comrades} />;
     case 'spells':
       return <SpellsTab view={view} input={props.spells} />;
     case 'wildShape':

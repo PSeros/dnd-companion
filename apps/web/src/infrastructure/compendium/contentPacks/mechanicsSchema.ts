@@ -147,9 +147,93 @@ export const usesSchema = z.strictObject({
   recharge: z.enum(RECHARGE_TRIGGERS),
 });
 
+const MAX_ROUNDS = 14400;
+const MAX_HEALING = 1000;
+const DICE = /^-?\d+W\d+$/;
+
+/** Fester Bonus oder Würfel wie bei Segnen: `attackRolls: 1W4` */
+const d20Value = z.union([bonus, z.string().regex(DICE)]);
+
+const APPLY_KEYS = ['attackRolls', 'savingThrows', 'armorClass', 'speed', 'hitPointMaximum', 'resistance'] as const;
+
+const applySchema = z
+  .strictObject({
+    attackRolls: d20Value.optional(),
+    savingThrows: d20Value.optional(),
+    armorClass: bonus.optional(),
+    speed: bonus.optional(),
+    hitPointMaximum: bonus.optional(),
+    resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
+  })
+  .refine((apply) => APPLY_KEYS.some((key) => apply[key] !== undefined), {
+    message: 'apply braucht mindestens einen Wert',
+  });
+
+const ACTION_KINDS = ['apply', 'heal', 'temporaryHitPoints', 'summon'] as const;
+
+/** Eine ausgelöste Wirkung: genau eins von `apply`, `heal`, `temporaryHitPoints` oder `summon` */
+export const actionSchema = z
+  .strictObject({
+    targets: z
+      .strictObject({ allies: z.int().min(1).max(MAX_COUNT), perSlotAbove: z.int().min(0).max(MAX_COUNT).default(0) })
+      .optional(),
+    duration: z
+      .strictObject({ concentration: z.boolean().default(false), rounds: z.int().min(1).max(MAX_ROUNDS).optional() })
+      .optional(),
+    apply: applySchema.optional(),
+    heal: z.union([z.literal('entered'), z.int().min(1).max(MAX_HEALING)]).optional(),
+    temporaryHitPoints: z
+      .strictObject({ perLevel: z.int().min(0).max(MAX_COUNT).default(1), ability: z.enum(ABILITIES).optional() })
+      .optional(),
+    summon: z
+      .strictObject({
+        creatures: z.array(name).min(1).max(MAX_COUNT),
+        count: z.int().min(1).max(MAX_COUNT).default(1),
+        /** Neu gewirkt ersetzt der Eintrag, was er selbst gerufen hat (es gibt nur einen Vertrauten). */
+        exclusive: z.boolean().default(false),
+      })
+      .optional(),
+  })
+  .refine((action) => ACTION_KINDS.filter((kind) => action[kind] !== undefined).length === 1, {
+    message: 'genau eins von apply, heal, temporaryHitPoints oder summon angeben',
+  })
+  .refine((action) => (action.summon === undefined) === (action.targets !== undefined), {
+    message: 'apply, heal und temporaryHitPoints brauchen targets, summon kommt ohne aus',
+  })
+  .refine((action) => action.duration === undefined || action.apply !== undefined, {
+    message: 'duration gilt nur zusammen mit apply',
+  });
+
+/** Ein Schalter für Waffenangriffe: `{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }` */
+export const toggleSchema = z
+  .strictObject({
+    weaponAttack: bonus.optional(),
+    weaponDamage: bonus.optional(),
+    when: z.enum(WEAPON_CONDITIONS),
+  })
+  .refine((toggle) => toggle.weaponAttack !== undefined || toggle.weaponDamage !== undefined, {
+    message: 'weaponAttack oder weaponDamage angeben',
+  });
+
+export const grantsSchema = z.strictObject({
+  spells: z
+    .array(
+      z.strictObject({ name, uses: z.int().min(1).max(MAX_COUNT).default(1), recharge: z.enum(RECHARGE_TRIGGERS) }),
+    )
+    .max(MAX_COUNT)
+    .default([]),
+  savingThrows: z.array(z.enum(ABILITIES)).max(ABILITIES.length).default([]),
+});
+
+/** Was auch ein Zauber haben darf */
+export const actionsField = { actions: z.array(actionSchema).max(MAX_COUNT).optional() };
+
 /** Die optionalen Felder für Wahl, Wirkung und Anwendungen, die jede Fähigkeit haben darf */
 export const mechanicsFields = {
   choice: choiceSchema.optional(),
   effects: z.array(effectSchema).max(MAX_COUNT).optional(),
   uses: usesSchema.optional(),
+  ...actionsField,
+  toggles: z.array(toggleSchema).max(MAX_COUNT).optional(),
+  grants: grantsSchema.optional(),
 };

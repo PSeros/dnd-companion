@@ -195,7 +195,7 @@ export function sheetInputOf(resolved: ResolvedBuild): SheetInput | null {
       hitDie: characterClass.hitDie,
       ...(characterClass.spellcasting === null ? {} : { spellcasting: characterClass.spellcasting }),
     })),
-    savingThrowProficiencies: first.characterClass.savingThrows,
+    savingThrowProficiencies: [...new Set([...first.characterClass.savingThrows, ...mechanics.savingThrows])],
     skillProficiencies: skillLevelsOf(resolved),
     baseSpeed: resolved.subspecies?.speed ?? resolved.species?.speed ?? DEFAULT_SPEED,
     hitPointBase: hitPointBase(classes),

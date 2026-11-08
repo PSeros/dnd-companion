@@ -21,6 +21,11 @@ export function endEffect<T extends EffectHolder>(holder: T, effectId: string): 
   return { ...holder, effects: holder.effects.filter((effect) => effect.id !== effectId) };
 }
 
+/** Ein Schalter: Liegt die Wirkung mit dieser Kennung schon an, verschwindet sie, sonst kommt sie dazu. */
+export function toggleEffect<T extends EffectHolder>(holder: T, effect: Effect): T {
+  return holder.effects.some(({ id }) => id === effect.id) ? endEffect(holder, effect.id) : addEffect(holder, effect);
+}
+
 /** Trifft es niemanden, bleibt es dasselbe Objekt: Nur wirklich Betroffene werden gespeichert. */
 export function withoutConcentrationEffects<T extends EffectHolder>(holder: T, concentratorId: string): T {
   const { active, expired } = effectsAfterConcentrationEnds(holder.effects, concentratorId);

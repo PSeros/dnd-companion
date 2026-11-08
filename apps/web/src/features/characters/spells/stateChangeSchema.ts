@@ -14,6 +14,15 @@ const MAX_SLOT_HEALING = 108;
 const poolId = z.string().min(1).max(MAX_ID_LENGTH);
 const amount = z.int().min(1).max(MAX_AMOUNT);
 
+/** Was beim Wirken und Auslösen gewählt wurde */
+const reach = {
+  targetIds: z.array(z.string().min(1).max(MAX_ID_LENGTH)).max(MAX_TARGETS).optional(),
+  healing: amount.optional(),
+  summon: z
+    .strictObject({ creatureId: z.string().min(1).max(MAX_ID_LENGTH), count: z.int().min(1).max(MAX_CALLED_AT_ONCE) })
+    .optional(),
+};
+
 /** Was der Client schicken darf; ob Pool, Zauber und Trefferwürfel zum Charakter passen, prüft der Use Case. */
 const changeSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('spendResource'), poolId, amount }),
@@ -22,11 +31,13 @@ const changeSchema = z.discriminatedUnion('kind', [
     kind: z.literal('castSpell'),
     spellId: z.string().min(1).max(MAX_ID_LENGTH),
     poolId: poolId.nullable(),
-    targetIds: z.array(z.string().min(1).max(MAX_ID_LENGTH)).max(MAX_TARGETS).optional(),
-    healing: amount.optional(),
-    summon: z
-      .strictObject({ creatureId: z.string().min(1).max(MAX_ID_LENGTH), count: z.int().min(1).max(MAX_CALLED_AT_ONCE) })
-      .optional(),
+    ...reach,
+  }),
+  z.strictObject({ kind: z.literal('useFeature'), featureId: z.string().min(1).max(MAX_ID_LENGTH), ...reach }),
+  z.strictObject({
+    kind: z.literal('toggleFeature'),
+    featureId: z.string().min(1).max(MAX_ID_LENGTH),
+    toggleIndex: z.int().min(0).max(MAX_TARGETS),
   }),
   z.strictObject({ kind: z.literal('endConcentration') }),
   z.strictObject({ kind: z.literal('endEffect'), effectId: z.string().min(1).max(MAX_ID_LENGTH) }),

@@ -31,10 +31,16 @@ export default async function CharacterPage({ params, searchParams }: Props) {
   const view = await loadCharacterView(id);
   const tab = sheetTabFromParams(query);
   const owner = view.access === 'owner';
-  const [inventory, profile, spells] = await Promise.all([
+  const [inventory, profile, spells, comrades] = await Promise.all([
     tab === 'inventory' ? inventoryInput(view.character, query) : null,
     tab === 'profile' && owner ? profileInput(view.character.ownerId, view.character.edition) : null,
     tab === 'spells' && owner ? spellsInput(view.character) : null,
+    tab === 'features' && owner
+      ? serverContainer().useCases.getComrades.execute({
+          actorId: view.character.ownerId,
+          characterId: view.character.id,
+        })
+      : [],
   ]);
   const back = backLink(view);
   return (
@@ -53,6 +59,7 @@ export default async function CharacterPage({ params, searchParams }: Props) {
         inventory={inventory}
         profile={profile}
         spells={spells}
+        comrades={comrades}
         wildShapeForm={wildShapeFormFromParams(query)}
         companion={companionFromParams(query)}
       />

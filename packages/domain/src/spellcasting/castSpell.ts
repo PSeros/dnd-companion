@@ -6,6 +6,8 @@ export interface SpellCast {
   readonly spell: Pick<Spell, 'name' | 'level' | 'concentration' | 'ritual'>;
   /** Der verbrauchte Zauber- oder Paktplatz; null bei Zaubertricks und Ritualen */
   readonly slot: ResourcePool | null;
+  /** Aus dem Vorrat eines Merkmals, das diesen Zauber gewährt: Der Grad spielt dann keine Rolle. */
+  readonly granted?: boolean;
 }
 
 export class InvalidSpellSlotError extends Error {
@@ -21,7 +23,7 @@ export class InvalidSpellSlotError extends Error {
  */
 export function castSpell(state: CharacterState, cast: SpellCast): CharacterState {
   const { spell, slot } = cast;
-  if (slot === null ? spell.level > 0 && !spell.ritual : !fitsSlot(spell, slot)) {
+  if (slot === null ? spell.level > 0 && !spell.ritual : cast.granted !== true && !fitsSlot(spell, slot)) {
     throw new InvalidSpellSlotError(spell.name);
   }
   return {

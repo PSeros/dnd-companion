@@ -9,7 +9,7 @@ describe('hasEntryMechanics', () => {
   it('Given eine ausgelöste Wirkung, Then ist Mechanik da', () => {
     const mechanics: EntryMechanics = {
       ...NO_ENTRY_MECHANICS,
-      actions: [{ kind: 'summon', creatures: ['Eule'], count: 1 }],
+      actions: [{ kind: 'summon', creatures: ['Eule'], count: 1, exclusive: false }],
     };
 
     expect(hasEntryMechanics(mechanics)).toBe(true);

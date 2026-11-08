@@ -15,6 +15,7 @@ import {
   type CastTarget,
   endsConcentration,
   matchesSpellFilter,
+  spellCastEntry,
   SPELL_FILTERS,
   type SpellFilter,
   type SpellGroupModel,
@@ -171,7 +172,7 @@ function CastControl(
   return row.dialog !== null ? (
     <CastDialog
       characterId={props.characterId}
-      row={row}
+      entry={spellCastEntry(row, t)}
       dialog={row.dialog}
       targets={props.targets}
       concentratingOn={props.concentratingOn}

@@ -1,9 +1,12 @@
 import {
+  type ActionTargets,
   ARMOR_CONDITIONS,
   type ArmorCondition,
   type ChoiceCount,
   type ChoiceSource,
   type EffectChange,
+  type EntryAction,
+  type EntryMechanics,
   type Feature,
   type FeatureEffect,
   type FeatureUsesCount,
@@ -12,13 +15,31 @@ import {
   type WildShapeEffect,
 } from '@dnd/domain';
 import type { z } from 'zod';
-import type { choiceSchema, PackEffect, usesSchema, wildShapeSchema } from './mechanicsSchema';
+import type {
+  actionSchema,
+  choiceSchema,
+  grantsSchema,
+  PackEffect,
+  toggleSchema,
+  usesSchema,
+  wildShapeSchema,
+} from './mechanicsSchema';
 
 type PackChoice = z.infer<typeof choiceSchema>;
 type PackUses = z.infer<typeof usesSchema>;
 type PackWildShape = z.infer<typeof wildShapeSchema>;
+type PackAction = z.infer<typeof actionSchema>;
+type PackApply = NonNullable<PackAction['apply']>;
+type PackToggle = z.infer<typeof toggleSchema>;
+type PackGrants = z.infer<typeof grantsSchema>;
 
-interface PackMechanics {
+interface PackEntryMechanics {
+  readonly actions?: readonly PackAction[];
+  readonly toggles?: readonly PackToggle[];
+  readonly grants?: PackGrants;
+}
+
+interface PackMechanics extends PackEntryMechanics {
   readonly name: string;
   readonly choice?: PackChoice;
   readonly effects?: readonly PackEffect[];
@@ -26,8 +47,9 @@ interface PackMechanics {
 }
 
 /** Übersetzt die Paketfelder `choice`, `effects` und `uses` in die Mechanik einer Fähigkeit. */
-export function mechanicsOf(entry: PackMechanics): Pick<Feature, 'choice' | 'effects' | 'uses'> {
+export function mechanicsOf(entry: PackMechanics): Pick<Feature, 'choice' | 'effects' | 'uses' | 'mechanics'> {
   return {
+    mechanics: entryMechanicsOf(entry),
     choice:
       entry.choice === undefined
         ? null
@@ -35,6 +57,76 @@ export function mechanicsOf(entry: PackMechanics): Pick<Feature, 'choice' | 'eff
     effects: (entry.effects ?? []).map((effect) => effectOf(effect, entry.name)),
     uses: entry.uses === undefined ? null : { count: usesCountOf(entry.uses.count), recharge: entry.uses.recharge },
   };
+}
+
+/** Ausgelöstes, Schalter und Gewährtes; Zauber haben nur `actions`. */
+export function entryMechanicsOf(entry: PackEntryMechanics): EntryMechanics {
+  return {
+    actions: (entry.actions ?? []).map(actionOf),
+    toggles: (entry.toggles ?? []).map((toggle) => ({
+      changes: [
+        {
+          kind: 'weaponBonus',
+          attack: toggle.weaponAttack ?? 0,
+          damage: toggle.weaponDamage ?? 0,
+          when: toggle.when,
+        },
+      ],
+    })),
+    grants: entry.grants ?? { spells: [], savingThrows: [] },
+  };
+}
+
+/** Das Schema lässt genau eine Wirkungsart zu und verlangt `targets` für alle außer `summon`. */
+function actionOf(action: PackAction): EntryAction {
+  if (action.summon !== undefined) {
+    return { kind: 'summon', ...action.summon };
+  }
+  const targets = action.targets ?? { allies: 1, perSlotAbove: 0 };
+  if (action.heal !== undefined) {
+    return { kind: 'heal', targets, amount: action.heal };
+  }
+  if (action.temporaryHitPoints !== undefined) {
+    const { perLevel, ability } = action.temporaryHitPoints;
+    return { kind: 'temporaryHitPoints', targets, amount: { perLevel, ability: ability ?? null } };
+  }
+  return effectActionOf(action, targets);
+}
+
+function effectActionOf(action: PackAction, targets: ActionTargets): EntryAction {
+  const { duration, apply } = action;
+  return {
+    kind: 'effect',
+    targets,
+    duration: { concentration: duration?.concentration ?? false, rounds: duration?.rounds ?? null },
+    changes: changesOf(apply ?? {}),
+  };
+}
+
+function changesOf(apply: PackApply): EffectChange[] {
+  const addTo = (stat: 'armorClass' | 'speed' | 'hitPointMaximum', value: number | undefined): EffectChange[] =>
+    value === undefined ? [] : [{ kind: 'stat', stat, operation: 'add', value }];
+  return [
+    ...d20ChangesOf('attackRoll', apply.attackRolls),
+    ...d20ChangesOf('savingThrow', apply.savingThrows),
+    ...addTo('armorClass', apply.armorClass),
+    ...addTo('speed', apply.speed),
+    ...addTo('hitPointMaximum', apply.hitPointMaximum),
+    ...(apply.resistance === undefined
+      ? []
+      : [{ kind: 'damageDefense', defense: 'resistance', damageType: apply.resistance } as const]),
+  ];
+}
+
+function d20ChangesOf(test: 'attackRoll' | 'savingThrow', value: number | string | undefined): EffectChange[] {
+  if (value === undefined) {
+    return [];
+  }
+  return [
+    typeof value === 'number'
+      ? { kind: 'd20Bonus', scope: { test }, amount: value }
+      : { kind: 'd20Dice', scope: { test }, dice: value },
+  ];
 }
 
 function sourceOf(choice: PackChoice): ChoiceSource {

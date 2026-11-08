@@ -9,6 +9,7 @@ import {
   summonActionOf,
   summonCandidates,
   targetsOf,
+  temporaryHitPointsAmount,
 } from './castEffects';
 
 const BLESS: EntryMechanics = {
@@ -25,7 +26,7 @@ const BLESS: EntryMechanics = {
 
 const SUMMON: EntryMechanics = {
   ...NO_ENTRY_MECHANICS,
-  actions: [{ kind: 'summon', creatures: ['Eule'], count: 1 }],
+  actions: [{ kind: 'summon', creatures: ['Eule'], count: 1, exclusive: false }],
 };
 
 const elaria = { id: 'elaria', name: 'Elaria' };
@@ -103,7 +104,7 @@ describe('effectOfAction', () => {
 
 describe('summonActionOf', () => {
   it('Given eine Beschwörung, Then wird sie gefunden', () => {
-    expect(summonActionOf(SUMMON)).toEqual({ kind: 'summon', creatures: ['Eule'], count: 1 });
+    expect(summonActionOf(SUMMON)).toEqual({ kind: 'summon', creatures: ['Eule'], count: 1, exclusive: false });
   });
 
   it('Given keine Beschwörung, Then gibt es keine', () => {
@@ -144,5 +145,20 @@ describe('assertCastTargets', () => {
 
   it('Given dasselbe Ziel zweimal, Then wird abgelehnt', () => {
     expect(() => assertCastTargets(['elaria', 'elaria'], { maximum: 3, allowed })).toThrow(InvalidCastTargetsError);
+  });
+});
+
+describe('temporaryHitPointsAmount', () => {
+  const sheet = {
+    level: 5,
+    abilities: { charisma: { score: 16, modifier: 3 } },
+  } as unknown as Parameters<typeof temporaryHitPointsAmount>[1];
+
+  it('Given Stufe und Attribut, Then zählen beide', () => {
+    expect(temporaryHitPointsAmount({ perLevel: 1, ability: 'charisma' }, sheet)).toBe(8);
+  });
+
+  it('Given kein Attribut, Then zählt nur die Stufe', () => {
+    expect(temporaryHitPointsAmount({ perLevel: 2, ability: null }, sheet)).toBe(10);
   });
 });

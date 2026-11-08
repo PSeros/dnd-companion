@@ -1,4 +1,4 @@
-import type { CharacterView } from '@dnd/application';
+import type { CharacterView, ComradeView } from '@dnd/application';
 import { type CharacterBuild, type CharacterFeatureGroup, type Feature, hasMechanics, picksOf } from '@dnd/domain';
 import { Calculator } from 'lucide-react';
 import type { Route } from 'next';
@@ -9,6 +9,9 @@ import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { featureSubtitle } from '../../compendium/presenters/featureLabels';
 import { AdjustmentsSection } from '../adjustments/AdjustmentsSection';
+import { comradeTargets, ownCastTargets } from '../spells/spellsPresenter';
+import { FeatureControls } from './FeatureControls';
+import { featureControlsOf } from './featureControlsPresenter';
 import { featureGroupsOf, featuresInGroup, SHEET_PARAM, SHEET_TABS } from './sheetPresenter';
 import { EditableOnly } from './SheetAccess';
 
@@ -16,7 +19,7 @@ import { EditableOnly } from './SheetAccess';
  * Die Merkmale aus Klasse, Volk und Hintergrund zum Aufklappen, filterbar nach Herkunft. Was mitrechnet, trägt ein
  * Zeichen; darunter stehen die eigenen Anpassungen für alles, was die App nicht rechnet.
  */
-export function FeaturesTab(props: { readonly view: CharacterView; readonly group: CharacterFeatureGroup | null }) {
+export function FeaturesTab(props: FeatureListProps) {
   const t = useTranslations();
   const { character } = props.view;
   return (
@@ -31,11 +34,26 @@ export function FeaturesTab(props: { readonly view: CharacterView; readonly grou
   );
 }
 
-function FeatureList(props: { readonly view: CharacterView; readonly group: CharacterFeatureGroup | null }) {
+interface FeatureListProps {
+  readonly view: CharacterView;
+  readonly group: CharacterFeatureGroup | null;
+  /** Die anderen Helden des Abenteuers als mögliche Ziele; nur für den Besitzer geladen */
+  readonly comrades: readonly ComradeView[];
+}
+
+function FeatureList(props: FeatureListProps) {
   const t = useTranslations();
   const { view, group } = props;
   const base = `/characters/${view.character.id}?${SHEET_PARAM.tab}=${SHEET_TABS.features}`;
   const features = featuresInGroup(view.features, group);
+  const { sheet } = view;
+  const targets =
+    sheet === null
+      ? []
+      : [
+          ...ownCastTargets(view.character, sheet, t),
+          ...props.comrades.flatMap((comrade) => comradeTargets(comrade, t)),
+        ];
   return (
     <div className="space-y-4">
       <nav aria-label={t('characters.sheet.featureFilter')} className="flex flex-wrap gap-2">
@@ -55,42 +73,58 @@ function FeatureList(props: { readonly view: CharacterView; readonly group: Char
         ))}
       </nav>
       <div className="space-y-2.5">
-        {features.map(({ feature }, index) => (
-          <details key={feature.id} open={index === 0} className="group rounded-2xl border bg-card">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
-              <span>
-                <span className="font-semibold text-heading">{feature.name}</span>{' '}
-                {hasMechanics(feature) && (
-                  <Calculator
-                    role="img"
-                    aria-label={t('characters.sheet.calculated')}
-                    className="inline size-3.5 align-[-2px] text-buff-foreground"
+        {features.map(({ feature }, index) => {
+          const controls = sheet === null ? null : featureControlsOf(feature, { view, sheet, t });
+          return (
+            <div key={feature.id} className="rounded-2xl border bg-card">
+              <details open={index === 0} className="group">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3">
+                  <span>
+                    <span className="font-semibold text-heading">{feature.name}</span>{' '}
+                    {hasMechanics(feature) && (
+                      <Calculator
+                        role="img"
+                        aria-label={t('characters.sheet.calculated')}
+                        className="inline size-3.5 align-[-2px] text-buff-foreground"
+                      >
+                        <title>{t('characters.sheet.calculated')}</title>
+                      </Calculator>
+                    )}{' '}
+                    <span className="text-xs text-muted-foreground">· {featureSubtitle(feature, t)}</span>
+                  </span>
+                  {feature.level !== null && (
+                    <span className="text-xs whitespace-nowrap text-buff-foreground">
+                      {t('abilities.level', { level: feature.level })}
+                    </span>
+                  )}
+                </summary>
+                <div className="space-y-2 px-4 pb-4">
+                  {feature.choice !== null && (
+                    <ChosenLine feature={feature} build={view.character.build} characterId={view.character.id} />
+                  )}
+                  <Markdown className="prose-sm">{feature.description}</Markdown>
+                  <Link
+                    href={compendiumHref({ kind: 'feature', slug: feature.slug, edition: feature.edition }) as Route}
+                    className="text-sm text-buff-foreground hover:underline"
                   >
-                    <title>{t('characters.sheet.calculated')}</title>
-                  </Calculator>
-                )}{' '}
-                <span className="text-xs text-muted-foreground">· {featureSubtitle(feature, t)}</span>
-              </span>
-              {feature.level !== null && (
-                <span className="text-xs whitespace-nowrap text-buff-foreground">
-                  {t('abilities.level', { level: feature.level })}
-                </span>
+                    {t('characters.sheet.openInCompendium')}
+                  </Link>
+                </div>
+              </details>
+              {controls !== null && (
+                <FeatureControls
+                  characterId={view.character.id}
+                  featureId={feature.id}
+                  featureName={feature.name}
+                  controls={controls}
+                  targets={targets}
+                  concentratingOn={view.character.state.concentratingOn}
+                  castingBlocked={view.wildShape?.castingBlocked === true}
+                />
               )}
-            </summary>
-            <div className="space-y-2 px-4 pb-4">
-              {feature.choice !== null && (
-                <ChosenLine feature={feature} build={view.character.build} characterId={view.character.id} />
-              )}
-              <Markdown className="prose-sm">{feature.description}</Markdown>
-              <Link
-                href={compendiumHref({ kind: 'feature', slug: feature.slug, edition: feature.edition }) as Route}
-                className="text-sm text-buff-foreground hover:underline"
-              >
-                {t('characters.sheet.openInCompendium')}
-              </Link>
             </div>
-          </details>
-        ))}
+          );
+        })}
       </div>
     </div>
   );

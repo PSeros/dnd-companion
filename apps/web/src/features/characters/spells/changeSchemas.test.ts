@@ -28,6 +28,18 @@ describe('parseStateChange', () => {
     expect(parseStateChange({ kind: 'castSpell', spellId: '2014:x', poolId: null, healing: 0 })).toBeNull();
   });
 
+  it('Given ein Merkmal wird ausgelöst, When geprüft wird, Then bleiben die Ziele erhalten', () => {
+    const change = { kind: 'useFeature', featureId: 'f', targetIds: ['a'] };
+
+    expect(parseStateChange(change)).toEqual(change);
+  });
+
+  it('Given ein Schalter, When geprüft wird, Then kommt er unverändert durch', () => {
+    const change = { kind: 'toggleFeature', featureId: 'f', toggleIndex: 0 };
+
+    expect(parseStateChange(change)).toEqual(change);
+  });
+
   it('Given das Ende einer Wirkung, When geprüft wird, Then kommt es unverändert durch', () => {
     expect(parseStateChange({ kind: 'endEffect', effectId: 'e1' })).toEqual({ kind: 'endEffect', effectId: 'e1' });
   });

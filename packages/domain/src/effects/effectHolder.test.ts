@@ -5,6 +5,7 @@ import {
   concentrationEnded,
   endEffect,
   afterTurnBoundaries,
+  toggleEffect,
   withoutConcentrationEffects,
 } from './effectHolder';
 import type { Effect } from './effect';
@@ -107,5 +108,22 @@ describe('afterTurnBoundaries', () => {
     const result = afterTurnBoundaries(state, startOfElaria);
 
     expect(result).toBe(state);
+  });
+});
+
+describe('toggleEffect', () => {
+  it('Given der Schalter ist aus, When er umgelegt wird, Then steht die Wirkung auf dem Bogen', () => {
+    const result = toggleEffect(withEffects(), untilRemoved('schalter'));
+
+    expect(idsOf(result)).toEqual(['schalter']);
+  });
+
+  it('Given der Schalter ist an, When er umgelegt wird, Then ist die Wirkung weg', () => {
+    const result = toggleEffect(
+      withEffects(untilRemoved('schalter'), untilRemoved('rüstung')),
+      untilRemoved('schalter'),
+    );
+
+    expect(idsOf(result)).toEqual(['rüstung']);
   });
 });

@@ -26,6 +26,118 @@ const SPELL = file(
 );
 
 describe('parseContentPack', () => {
+  it('Given ein Zauber mit Wirkung auf Ziele, When das Paket gelesen wird, Then trägt er die Mechanik', () => {
+    const pack = aPack([
+      file(
+        'zauber/x.md',
+        '---',
+        'type: spell',
+        'name: Probesegen',
+        'level: 1',
+        'school: enchantment',
+        'castingTime: 1 Aktion',
+        'range: 9 m',
+        'components: V',
+        'duration: Konzentration, bis zu 1 Minute',
+        'actions:',
+        '  - targets: { allies: 3, perSlotAbove: 1 }',
+        '    duration: { concentration: true, rounds: 10 }',
+        '    apply: { attackRolls: 1W4, armorClass: 2 }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.spells[0]?.entry.mechanics.actions).toEqual([
+      {
+        kind: 'effect',
+        targets: { allies: 3, perSlotAbove: 1 },
+        duration: { concentration: true, rounds: 10 },
+        changes: [
+          { kind: 'd20Dice', scope: { test: 'attackRoll' }, dice: '1W4' },
+          { kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 },
+        ],
+      },
+    ]);
+  });
+
+  it('Given Heilung und Beschwörung, When das Paket gelesen wird, Then werden sie zu Wirkungsarten', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probetalent',
+        'actions:',
+        '  - targets: { allies: 1 }',
+        '    heal: entered',
+        '  - summon: { creatures: [Eule, Katze], count: 1, exclusive: true }',
+        '  - targets: { allies: 6 }',
+        '    temporaryHitPoints: { perLevel: 1, ability: charisma }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.mechanics.actions).toEqual([
+      { kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' },
+      { kind: 'summon', creatures: ['Eule', 'Katze'], count: 1, exclusive: true },
+      {
+        kind: 'temporaryHitPoints',
+        targets: { allies: 6, perSlotAbove: 0 },
+        amount: { perLevel: 1, ability: 'charisma' },
+      },
+    ]);
+  });
+
+  it('Given Schalter und Gewährtes, When das Paket gelesen wird, Then stehen sie in der Mechanik', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probetalent',
+        'toggles:',
+        '  - { weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }',
+        'grants:',
+        '  spells: [{ name: Wunden heilen, uses: 1, recharge: longRest }]',
+        '  savingThrows: [constitution]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    const mechanics = pack.features[0]?.entry.mechanics;
+    expect([mechanics?.toggles, mechanics?.grants]).toEqual([
+      [{ changes: [{ kind: 'weaponBonus', attack: -2, damage: 4, when: 'rangedWeapon' }] }],
+      { spells: [{ name: 'Wunden heilen', uses: 1, recharge: 'longRest' }], savingThrows: ['constitution'] },
+    ]);
+  });
+
+  it('Given eine Wirkung ohne Ziele, When das Paket gelesen wird, Then ist das ein Problem', () => {
+    const pack = aPack([
+      file('talente/x.md', '---', 'type: feat', 'name: X', 'actions: [{ heal: entered }]', '---', 'Text.'),
+    ]);
+
+    expect(pack.problems).toHaveLength(1);
+  });
+
+  it('Given Heilung und Beschwörung in einer Wirkung, When das Paket gelesen wird, Then ist das ein Problem', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: X',
+        'actions: [{ targets: { allies: 1 }, heal: 3, summon: { creatures: [Eule] } }]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.problems).toHaveLength(1);
+  });
+
   it('beschreibt das Paket mit Kennung aus dem Ordnernamen', () => {
     expect(aPack([]).pack).toEqual({
       id: 'unser-buch',

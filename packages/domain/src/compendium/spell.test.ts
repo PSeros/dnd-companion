@@ -23,7 +23,10 @@ const aSpell = (changes: Partial<Spell> = {}): Spell => ({
   ...changes,
 });
 
-const summon = { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures: ['Eule'], count: 1 }] } as const;
+const summon = {
+  ...NO_ENTRY_MECHANICS,
+  actions: [{ kind: 'summon', creatures: ['Eule'], count: 1, exclusive: false }],
+} as const;
 
 describe('keepingSpellMechanics', () => {
   it('Given ein Paketzauber ohne Mechanik, When er das SRD ersetzt, Then bleibt die Wirkung des SRD', () => {
@@ -36,7 +39,7 @@ describe('keepingSpellMechanics', () => {
   });
 
   it('Given ein Paketzauber mit eigener Mechanik, When er das SRD ersetzt, Then gilt seine', () => {
-    const own = { ...summon, actions: [{ kind: 'summon', creatures: ['Katze'], count: 1 }] } as const;
+    const own = { ...summon, actions: [{ kind: 'summon', creatures: ['Katze'], count: 1, exclusive: false }] } as const;
     const srd = aSpell({ mechanics: summon });
     const pack = aSpell({ source: 'pack:vault', mechanics: own });
 

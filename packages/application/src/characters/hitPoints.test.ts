@@ -1,6 +1,7 @@
-import { DeathSaveNotPossibleError, RestNotPossibleError } from '@dnd/domain';
-import { CharacterTestbed } from '@dnd/testing';
+import { DeathSaveNotPossibleError, type InventoryEntryId, RestNotPossibleError } from '@dnd/domain';
+import { anItem, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
+import type { InventoryChange } from './inventoryChange';
 import type { StateChange } from './stateChange';
 
 /** Ein Magier der 1. Stufe: 7 TP, ein W6-Trefferwürfel, KON +1 */
@@ -85,5 +86,60 @@ describe('Rasten', () => {
     const { changeState } = await aWizardAfter(damage(7));
 
     await expect(changeState({ kind: 'longRest' })).rejects.toThrow(RestNotPossibleError);
+  });
+});
+
+describe('TP-Maximum mit Gegenständen', () => {
+  const AMULET = anItem({
+    name: 'Amulett',
+    slug: 'amulett',
+    category: 'ring',
+    rarity: 'rare',
+    attunement: true,
+    weight: null,
+    changes: [{ kind: 'stat', stat: 'hitPointMaximum', operation: 'add', value: 10 }],
+  });
+
+  /** Ein Magier mit 7 TP, dessen eingestimmtes Amulett das Maximum auf 17 hebt */
+  async function aWizardWithAmulet() {
+    const characters = new CharacterTestbed({
+      ...CHARACTER_CATALOG,
+      items: [...(CHARACTER_CATALOG.items ?? []), AMULET],
+    });
+    const lyra = characters.user('Lyra');
+    const characterId = await characters.characterOf(lyra);
+    const changeInventory = (change: InventoryChange) =>
+      characters.changeInventory.execute({ actorId: lyra, characterId, change });
+    await changeInventory({ kind: 'addItem', itemId: AMULET.id, quantity: 1, containerId: null, baseItemId: null });
+    const view = () => characters.getCharacter.execute({ actorId: lyra, characterId });
+    const [entry] = (await view()).inventory.entries;
+    await changeInventory({ kind: 'setAttunement', entryId: entry?.entry.id as InventoryEntryId, attuned: true });
+    const changeState = (change: StateChange) => characters.changeState.execute({ actorId: lyra, characterId, change });
+    return { changeState, hitPoints: async () => (await view()).character.state.hitPoints };
+  }
+
+  it('Given ein Gegenstand hebt das Maximum, When geheilt wird, Then gilt das höhere Maximum', async () => {
+    const { changeState, hitPoints } = await aWizardWithAmulet();
+
+    await changeState({ kind: 'heal', amount: 5 });
+
+    expect(await hitPoints()).toBe(12);
+  });
+
+  it('Given TP über dem Maximum ohne Gegenstand, When wenig geheilt wird, Then sinken sie nicht', async () => {
+    const { changeState, hitPoints } = await aWizardWithAmulet();
+    await changeState({ kind: 'heal', amount: 5 });
+
+    await changeState({ kind: 'heal', amount: 1 });
+
+    expect(await hitPoints()).toBe(13);
+  });
+
+  it('Given ein Gegenstand hebt das Maximum, When lang gerastet wird, Then füllt es bis dorthin auf', async () => {
+    const { changeState, hitPoints } = await aWizardWithAmulet();
+
+    await changeState({ kind: 'longRest' });
+
+    expect(await hitPoints()).toBe(17);
   });
 });

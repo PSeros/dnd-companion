@@ -107,6 +107,25 @@ Werte in `effects`: `armorClass`, `speed` (Meter), `hitPointMaximum`, `initiativ
 - `per`: wächst mit `classLevel`, `characterLevel` oder `proficiencyBonus` (Zwergische Zähigkeit: `hitPointMaximum: 1,
 per: characterLevel`).
 
+#### Mechanik: Wirkungen, Schalter, Gewährtes
+
+Zauber dürfen `actions` angeben, Fähigkeiten zusätzlich `toggles` und `grants`. Einträge mit `actions` öffnen beim Wirken
+oder Auslösen einen Dialog mit Zielen; Zauber kosten dabei einen Platz, Fähigkeiten ihre `uses`.
+
+| Feld                            | Beispiel                                                                                                                  | Bedeutung                                                                                                   |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| `actions`: `apply`              | `{ targets: { allies: 3, perSlotAbove: 1 }, duration: { concentration: true, rounds: 10 }, apply: { attackRolls: 1W4 } }` | Legt eine Wirkung auf die Ziele; `perSlotAbove`: mehr Ziele je Platz-Grad über dem Zaubergrad               |
+| `actions`: `heal`               | `{ targets: { allies: 1 }, heal: entered }`                                                                               | Heilt sofort; `entered` wird eingetippt, eine Zahl ist vorbelegt                                            |
+| `actions`: `temporaryHitPoints` | `{ targets: { allies: 6 }, temporaryHitPoints: { perLevel: 1, ability: charisma } }`                                      | Temporäre TP: Stufe × `perLevel` plus Modifikator                                                           |
+| `actions`: `summon`             | `{ summon: { creatures: [Eule, Katze], count: 1, exclusive: true } }`                                                     | Ruft eine der Kreaturen (Namen aus dem Bestiarium); `exclusive`: neu gewirkt ersetzt es seine eigenen Wesen |
+| `toggles`                       | `[{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }]`                                                             | Schalter im Reiter Merkmale; `when` wie bei `effects`                                                       |
+| `grants`: `spells`              | `{ spells: [{ name: Wunden heilen, uses: 1, recharge: longRest }] }`                                                      | Gewährt einen Zauber mit eigenem Vorrat; seine Wirkung kommt vom Zauber                                     |
+| `grants`: `savingThrows`        | `{ savingThrows: [constitution] }`                                                                                        | Übung in diesen Rettungswürfen                                                                              |
+
+Werte in `apply`: `attackRolls` und `savingThrows` (Zahl oder Würfel wie `1W4`), `armorClass`, `speed`, `hitPointMaximum`,
+`resistance`. Eine Wirkung aus einem Konzentrationszauber endet mit der Konzentration, ebenso gerufene Wesen. Wer eine
+Eigenschaft frei wählt (etwa ein Attribut), legt je Möglichkeit einen Eintrag an und nutzt `choice` wie bei Kampfstilen.
+
 Für Druidenzirkel ändert `wildShape` die Tiergestalt (ohne `when` und `per`, je Wirkung genau ein Wert):
 
 | Wert                                                           | Bedeutung                                                                                                                            |

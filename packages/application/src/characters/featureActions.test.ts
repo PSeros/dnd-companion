@@ -1,0 +1,222 @@
+import {
+  InvalidCastTargetsError,
+  InvalidSpellSlotError,
+  NO_ENTRY_MECHANICS,
+  NotEnoughResourceError,
+} from '@dnd/domain';
+import { aFeature, aSpell, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
+import { describe, expect, it } from 'vitest';
+import { CompendiumEntryNotFoundError } from '../errors';
+import type { StateChange } from './stateChange';
+
+const wizardFeature = (name: string, changes: Parameters<typeof aFeature>[0]) =>
+  aFeature({ ...changes, name, kind: 'classFeature', origin: 'Magier', characterClass: 'wizard', level: 1 });
+
+const SHARP_SHOT = wizardFeature('Probeschalter', {
+  name: '',
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    toggles: [{ changes: [{ kind: 'weaponBonus', attack: -2, damage: 4, when: 'rangedWeapon' }] }],
+  },
+});
+const RALLY = wizardFeature('Probeanführer', {
+  name: '',
+  uses: { count: { kind: 'fixed', count: 1 }, recharge: 'shortRest' },
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'temporaryHitPoints',
+        targets: { allies: 2, perSlotAbove: 0 },
+        amount: { perLevel: 1, ability: 'intelligence' },
+      },
+    ],
+  },
+});
+const CURE_WOUNDS = aSpell({
+  name: 'Wunden heilen',
+  level: 1,
+  classes: ['cleric'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
+  },
+});
+const GIFT = wizardFeature('Probegabe', {
+  name: '',
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    grants: {
+      spells: [{ name: 'Wunden heilen', uses: 1, recharge: 'longRest' }],
+      savingThrows: ['constitution'],
+    },
+  },
+});
+const FOREIGN = aFeature({ name: 'Fremd', kind: 'feat', origin: '', characterClass: null, level: null });
+
+const TOGGLE_POOL = 'feature:';
+const GIFT_POOL = `grant:${GIFT.id}:wunden-heilen`;
+
+/** Lyra spielt die Magierin Elaria, Morn spielt Marik; beide sind im selben Abenteuer. */
+async function aParty() {
+  const bed = new CharacterTestbed({
+    ...CHARACTER_CATALOG,
+    spells: [...(CHARACTER_CATALOG.spells ?? []), CURE_WOUNDS],
+    features: [...(CHARACTER_CATALOG.features ?? []), SHARP_SHOT, RALLY, GIFT, FOREIGN],
+  });
+  const mira = bed.user('Mira');
+  const lyra = bed.user('Lyra');
+  const morn = bed.user('Morn');
+  const campaignId = await bed.campaignLedBy(mira);
+  await bed.join(campaignId, { invitedBy: mira, userId: lyra });
+  await bed.join(campaignId, { invitedBy: mira, userId: morn });
+  const elaria = await bed.characterOf(lyra, 'Elaria');
+  const marik = await bed.characterOf(morn, 'Marik');
+  await bed.assignToCampaign.execute({ actorId: lyra, characterId: elaria, campaignId });
+  await bed.assignToCampaign.execute({ actorId: morn, characterId: marik, campaignId });
+  const change = (next: StateChange) => bed.changeState.execute({ actorId: lyra, characterId: elaria, change: next });
+  const changeMarik = (next: StateChange) =>
+    bed.changeState.execute({ actorId: morn, characterId: marik, change: next });
+  const view = () => bed.getCharacter.execute({ actorId: lyra, characterId: elaria });
+  const marikState = async () =>
+    (await bed.getCharacter.execute({ actorId: morn, characterId: marik })).character.state;
+  return { bed, lyra, morn, elaria, marik, change, changeMarik, view, marikState };
+}
+
+const toggle: StateChange = { kind: 'toggleFeature', featureId: SHARP_SHOT.id, toggleIndex: 0 };
+
+describe('Schalter', () => {
+  it('Given ein Schalter aus, When er eingeschaltet wird, Then gilt der Waffenbonus und ein Zeichen erscheint', async () => {
+    const { change, view } = await aParty();
+
+    await change(toggle);
+
+    const { character, sheet } = await view();
+    expect([
+      character.state.effects.map(({ name, source, casterName }) => [name, source, casterName]),
+      sheet?.weaponEffects.filter(({ name }) => name === 'Probeschalter').map(({ attack, damage }) => [attack, damage]),
+    ]).toEqual([[['Probeschalter', 'feature', undefined]], [[-2, 4]]]);
+  });
+
+  it('Given ein Schalter an, When er ausgeschaltet wird, Then ist die Wirkung weg', async () => {
+    const { change, view } = await aParty();
+    await change(toggle);
+
+    await change(toggle);
+
+    expect((await view()).character.state.effects).toEqual([]);
+  });
+
+  it('Given ein Merkmal, das der Charakter nicht hat, When es geschaltet wird, Then wird abgelehnt', async () => {
+    const { change } = await aParty();
+
+    await expect(change({ kind: 'toggleFeature', featureId: FOREIGN.id, toggleIndex: 0 })).rejects.toThrow(
+      CompendiumEntryNotFoundError,
+    );
+  });
+
+  it('Given einen unbekannten Schalter, When er geschaltet wird, Then wird abgelehnt', async () => {
+    const { change } = await aParty();
+
+    await expect(change({ kind: 'toggleFeature', featureId: SHARP_SHOT.id, toggleIndex: 3 })).rejects.toThrow(
+      CompendiumEntryNotFoundError,
+    );
+  });
+});
+
+describe('Auslösen', () => {
+  const rally = (...targetIds: string[]): StateChange => ({ kind: 'useFeature', featureId: RALLY.id, targetIds });
+
+  it('Given Anwendungen, When ausgelöst wird, Then bekommen Ziele temporäre TP aus Stufe und Attribut', async () => {
+    const { elaria, marik, change, view, marikState } = await aParty();
+
+    await change(rally(elaria, marik));
+
+    expect([(await view()).character.state.temporaryHitPoints, (await marikState()).temporaryHitPoints]).toEqual([
+      4, 4,
+    ]);
+  });
+
+  it('Given ein Auslösen, When es erfolgt ist, Then ist die Anwendung verbraucht', async () => {
+    const { elaria, change, view } = await aParty();
+
+    await change(rally(elaria));
+
+    const { sheet } = await view();
+    expect(sheet?.resources.find(({ pool }) => pool.id === `${TOGGLE_POOL}${RALLY.id}`)?.remaining).toBe(0);
+  });
+
+  it('Given keine Anwendung mehr, When ausgelöst wird, Then wird abgelehnt', async () => {
+    const { elaria, change } = await aParty();
+    await change(rally(elaria));
+
+    await expect(change(rally(elaria))).rejects.toThrow(NotEnoughResourceError);
+  });
+
+  it('Given zu viele Ziele, When ausgelöst wird, Then wird abgelehnt', async () => {
+    const { bed, lyra, elaria, marik, change, view } = await aParty();
+    const thirdId = (await view()).character.id;
+    await bed.characterOf(lyra, 'Thorek');
+
+    await expect(change(rally(elaria, marik, thirdId))).rejects.toThrow(InvalidCastTargetsError);
+  });
+
+  it('Given ein Merkmal ohne Wirkung, When ausgelöst wird, Then wird abgelehnt', async () => {
+    const { change } = await aParty();
+
+    await expect(change({ kind: 'useFeature', featureId: FOREIGN.id })).rejects.toThrow(CompendiumEntryNotFoundError);
+  });
+});
+
+describe('Gewährtes', () => {
+  const castGranted = (...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: CURE_WOUNDS.id,
+    poolId: GIFT_POOL,
+    targetIds,
+    healing: 3,
+  });
+
+  it('Given eine gewährte Übung, When der Bogen berechnet wird, Then ist der Rettungswurf geübt', async () => {
+    const { view } = await aParty();
+
+    expect((await view()).sheet?.savingThrows.constitution.proficiency).toBe('proficient');
+  });
+
+  it('Given ein gewährter Zauber, When der Bogen berechnet wird, Then gibt es seinen Vorrat', async () => {
+    const { view } = await aParty();
+
+    const value = (await view()).sheet?.resources.find(({ pool }) => pool.id === GIFT_POOL);
+
+    expect([value?.pool.kind === 'feature' ? value.pool.name : null, value?.remaining]).toEqual(['Wunden heilen', 1]);
+  });
+
+  it('Given ein gewährter Zauber, When er auf Marik gewirkt wird, Then heilt er ohne Zauberplatz', async () => {
+    const { marik, change, changeMarik, marikState, view } = await aParty();
+    await changeMarik({ kind: 'damage', amount: 5 });
+
+    await change(castGranted(marik));
+
+    const { sheet } = await view();
+    expect([
+      (await marikState()).hitPoints,
+      sheet?.resources.find(({ pool }) => pool.id === 'spellSlot:1')?.remaining,
+      sheet?.resources.find(({ pool }) => pool.id === GIFT_POOL)?.remaining,
+    ]).toEqual([5, 2, 0]);
+  });
+
+  it('Given der Vorrat ist leer, When gewirkt wird, Then wird abgelehnt', async () => {
+    const { marik, change } = await aParty();
+    await change(castGranted(marik));
+
+    await expect(change(castGranted(marik))).rejects.toThrow(NotEnoughResourceError);
+  });
+
+  it('Given ein Merkmals-Vorrat ohne Gewährung, When ein Zauber damit gewirkt wird, Then wird abgelehnt', async () => {
+    const { change } = await aParty();
+
+    await expect(
+      change({ kind: 'castSpell', spellId: CURE_WOUNDS.id, poolId: `${TOGGLE_POOL}${RALLY.id}` }),
+    ).rejects.toThrow(InvalidSpellSlotError);
+  });
+});

@@ -26,7 +26,7 @@ export const CURE_WOUNDS: EntryMechanics = {
 };
 
 export function findFamiliar(creatures: readonly string[]): EntryMechanics {
-  return { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures, count: 1 }] };
+  return { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures, count: 1, exclusive: true }] };
 }
 
 /** Für die Prüfung, dass jeder Name im Bestiarium steht */
