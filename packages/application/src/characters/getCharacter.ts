@@ -5,10 +5,13 @@ import {
   characterFeatures,
   type CharacterId,
   type DerivedSheet,
+  filterMonsters,
   type FullSheetAccess,
+  type Monster,
   seesFullSheet,
   type UserId,
 } from '@dnd/domain';
+import { type MonsterSummary, monsterSummary } from '../compendium/searchMonsters';
 import { type CompendiumDeps, visibleCompendium, visibleItems } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
 import { buildCatalogFor } from './buildOptions';
@@ -17,7 +20,7 @@ import { equippedSheet, type InventoryView } from './equippedSheet';
 import { type CharacterSummary, summaryOf } from './listMyCharacters';
 import { loadVisibleCharacter } from './loadVisibleCharacter';
 import { referencedItems } from './referencedItems';
-import { activeFormOf, type WildShapeView, wildShapeView } from './wildShapeView';
+import { activeFormOf, type WildShapeFormView, type WildShapeView, wildShapeView } from './wildShapeView';
 
 export interface CharacterView {
   readonly character: Character;
@@ -34,6 +37,11 @@ export interface CharacterView {
   readonly features: readonly CharacterFeature[];
   /** null für Charaktere ohne Tiergestalt */
   readonly wildShape: WildShapeView | null;
+  /** Die Favoriten als Liste der Gefährten und was man dazu suchen kann */
+  readonly companionRoster: {
+    readonly forms: readonly WildShapeFormView[];
+    readonly options: readonly MonsterSummary[];
+  };
 }
 
 /** Den ganzen Bogen sehen der Besitzer und die Spielleitung seines Abenteuers. */
@@ -41,10 +49,7 @@ export class GetCharacter {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<CharacterView> {
-    const { character, campaign, access, given } = await this.deps.unitOfWork.run(async (repositories) => {
-      const visible = await loadVisibleCharacter(repositories, input);
-      return { ...visible, given: await referencedItems(repositories, [visible.character]) };
-    });
+    const { character, campaign, access, given } = await this.loadVisible(input);
     if (!seesFullSheet(access)) {
       throw new CharacterNotFoundError(input.characterId);
     }
@@ -69,6 +74,22 @@ export class GetCharacter {
       spells: characterSpellsView(character, { catalog, sheet, spells }),
       features: characterFeatures(character.build, catalog, features),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
+      companionRoster: companionRosterOf(character, monsters),
     };
   }
+
+  private loadVisible(input: { readonly actorId: UserId; readonly characterId: CharacterId }) {
+    return this.deps.unitOfWork.run(async (repositories) => {
+      const visible = await loadVisibleCharacter(repositories, input);
+      return { ...visible, given: await referencedItems(repositories, [visible.character]) };
+    });
+  }
+}
+
+function companionRosterOf(character: Character, monsters: readonly Monster[]): CharacterView['companionRoster'] {
+  const byId = new Map(monsters.map((monster) => [monster.id, monster]));
+  return {
+    forms: character.favoriteCreatureIds.map((id) => ({ id, monster: byId.get(id) ?? null })),
+    options: filterMonsters(monsters, { edition: character.edition }).map(monsterSummary),
+  };
 }

@@ -3,12 +3,14 @@ import {
   type Character,
   type CharacterId,
   castingBlockedByWildShape,
+  companionsAfterLongRest,
   druidLevelOf,
   type RestContext,
   resolveBuild,
   rulesetFor,
   type Spell,
   type UserId,
+  withCompanions,
   withState,
 } from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
@@ -37,10 +39,21 @@ export class ChangeCharacterState {
       const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
       const context = changeContextOf(character, { catalog, spellById: spells.spellOf(character.edition) });
       const state = applyStateChange(character.state, input.change, context);
-      await characters.save(withState(character, state, this.deps.clock.now()));
+      const now = this.deps.clock.now();
+      await characters.save(withState(restedCompanions(character, { change: input.change, now }), state, now));
       await recordHeroChange(repositories, { character, state, change: input.change });
     });
   }
+}
+
+/** Nach einer langen Rast kommen auch gebundene Gefährten heil zurück. */
+function restedCompanions(
+  character: Character,
+  input: { readonly change: StateChange; readonly now: Date },
+): Character {
+  return input.change.kind === 'longRest'
+    ? withCompanions(character, companionsAfterLongRest(character.companions), input.now)
+    : character;
 }
 
 /** Was der berechnete Bogen und die Merkmale für die Änderung beisteuern */

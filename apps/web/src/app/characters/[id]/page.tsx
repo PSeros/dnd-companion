@@ -9,6 +9,7 @@ import { loadCharacterView } from '@/features/characters/loadCharacterView';
 import { CharacterSheet } from '@/features/characters/sheet/CharacterSheet';
 import { itemOptionsOf } from '@/features/characters/inventory/itemOptions';
 import {
+  companionFromParams,
   featureGroupFromParams,
   inventoryEntryFromParams,
   sheetTabFromParams,
@@ -53,6 +54,7 @@ export default async function CharacterPage({ params, searchParams }: Props) {
         profile={profile}
         spells={spells}
         wildShapeForm={wildShapeFormFromParams(query)}
+        companion={companionFromParams(query)}
       />
     </div>
   );

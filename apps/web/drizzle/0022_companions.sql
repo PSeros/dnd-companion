@@ -1,0 +1,1 @@
+ALTER TABLE "characters" ADD COLUMN "companions" jsonb DEFAULT '[]'::jsonb NOT NULL;

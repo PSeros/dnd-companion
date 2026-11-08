@@ -2,6 +2,7 @@ import { type Campaign, requireRole } from '../campaign/campaign';
 import type { Edition } from '../campaign/edition';
 import { EMPTY_INVENTORY, type Inventory } from '../inventory/inventory';
 import type { CampaignId, CharacterId, UserId } from '../shared/ids';
+import type { Companion } from '../companion/companion';
 import type { CharacterBuild } from './characterBuild';
 import { type CharacterNotes, EMPTY_NOTES } from './characterNotes';
 import { characterProfile } from './characterProfile';
@@ -23,6 +24,10 @@ export interface Character {
   readonly spells: readonly CharacterSpell[];
   /** Tiergestalt: 2024 die bekannten Gestalten, 2014 die Favoriten – Kennungen aus dem Bestiarium */
   readonly wildShapeForms: readonly string[];
+  /** Tiergefährten, Vertraute, Beschwörungen und andere Begleiter */
+  readonly companions: readonly Companion[];
+  /** Kennungen gemerkter Kreaturen aus dem Bestiarium */
+  readonly favoriteCreatureIds: readonly string[];
   readonly notes: CharacterNotes;
   /** Öffentliches Profil (Markdown) für die Gruppe */
   readonly profile: string;
@@ -80,6 +85,8 @@ export function createCharacter(input: NewCharacter): Character {
     inventory: EMPTY_INVENTORY,
     spells: [],
     wildShapeForms: [],
+    companions: [],
+    favoriteCreatureIds: [],
     notes: EMPTY_NOTES,
     profile: '',
     portraitUpdatedAt: null,
@@ -125,6 +132,18 @@ export function withSpells(character: Character, spells: readonly CharacterSpell
 
 export function withWildShapeForms(character: Character, forms: readonly string[], now: Date): Character {
   return { ...character, wildShapeForms: forms, updatedAt: now };
+}
+
+export function withCompanions(character: Character, companions: readonly Companion[], now: Date): Character {
+  return { ...character, companions, updatedAt: now };
+}
+
+export function withFavoriteCreatures(
+  character: Character,
+  favoriteCreatureIds: readonly string[],
+  now: Date,
+): Character {
+  return { ...character, favoriteCreatureIds, updatedAt: now };
 }
 
 export function withState(character: Character, state: CharacterState, now: Date): Character {

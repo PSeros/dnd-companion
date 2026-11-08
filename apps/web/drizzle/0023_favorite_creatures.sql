@@ -1,0 +1,1 @@
+ALTER TABLE "characters" ADD COLUMN "favorite_creature_ids" jsonb DEFAULT '[]'::jsonb NOT NULL;

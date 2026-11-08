@@ -1,0 +1,118 @@
+import { aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
+import { describe, expect, it } from 'vitest';
+import { CharacterNotFoundError, CompendiumEntryNotFoundError } from '../errors';
+import type { CompanionChange } from './changeCompanions';
+
+const WOLF = '2014:wolf';
+const WOLF_2024 = '2024:wolf';
+
+const CATALOG = {
+  ...CHARACTER_CATALOG,
+  monsters: [aMonster({ name: 'Wolf' }), aMonster({ name: 'Wolf', edition: '2024', source: 'srd521' })],
+};
+
+const favorite: CompanionChange = { kind: 'favorite', creatureId: WOLF };
+const callTwo: CompanionChange = { kind: 'call', creatureId: WOLF, count: 2 };
+
+/** Ein Charakter (2014) nach den genannten Änderungen an seinen Gefährten */
+async function aCharacterAfter(...changes: CompanionChange[]) {
+  const characters = new CharacterTestbed(CATALOG);
+  const lyra = characters.user('Lyra');
+  const characterId = await characters.characterOf(lyra);
+  const change = (next: CompanionChange) =>
+    characters.changeCompanions.execute({ actorId: lyra, characterId, change: next });
+  for (const next of changes) {
+    await change(next);
+  }
+  const view = () => characters.getCharacter.execute({ actorId: lyra, characterId });
+  const companions = async () => (await view()).character.companions;
+  const favorites = async () => (await view()).companionRoster.forms.map(({ id }) => id);
+  return { characters, characterId, lyra, change, companions, favorites, view };
+}
+
+describe('Favoriten sind die Liste', () => {
+  it('Given ein Charakter, When er den Wolf favorisiert, Then steht der Wolf in der Liste', async () => {
+    const { change, favorites } = await aCharacterAfter();
+
+    await change(favorite);
+
+    expect(await favorites()).toEqual([WOLF]);
+  });
+
+  it('Given ein Charakter, When er einen Wolf von 2024 favorisiert, Then wird abgelehnt', async () => {
+    const { change } = await aCharacterAfter();
+
+    await expect(change({ kind: 'favorite', creatureId: WOLF_2024 })).rejects.toThrow(CompendiumEntryNotFoundError);
+  });
+
+  it('Given ein Charakter nach 2014, When die Liste entsteht, Then bietet sie nur Kreaturen von 2014 an', async () => {
+    const { view } = await aCharacterAfter();
+
+    expect((await view()).companionRoster.options.map(({ id }) => id)).toEqual([WOLF]);
+  });
+
+  it('Given ein Favorit, When er entfernt wird, Then ist die Liste leer', async () => {
+    const { change, favorites } = await aCharacterAfter(favorite);
+
+    await change({ kind: 'unfavorite', creatureId: WOLF });
+
+    expect(await favorites()).toEqual([]);
+  });
+
+  it('Given ein gerufener Favorit, When er entfernt wird, Then ist auch das Wesen fort', async () => {
+    const { change, companions } = await aCharacterAfter(favorite, callTwo);
+
+    await change({ kind: 'unfavorite', creatureId: WOLF });
+
+    expect(await companions()).toEqual([]);
+  });
+});
+
+describe('Rufen und Wegschicken', () => {
+  it('Given ein Favorit, When zwei gerufen werden, Then sind zwei nummerierte Wesen mit vollen TP da', async () => {
+    const { change, companions } = await aCharacterAfter(favorite);
+
+    await change(callTwo);
+
+    expect((await companions()).map(({ name, hitPoints }) => [name, hitPoints.current])).toEqual([
+      ['Wolf 1', 11],
+      ['Wolf 2', 11],
+    ]);
+  });
+
+  it('Given gerufene Wesen, When noch einmal gerufen wird, Then bleiben es dieselben', async () => {
+    const { change, companions } = await aCharacterAfter(favorite, callTwo);
+
+    await change({ kind: 'call', creatureId: WOLF, count: 1 });
+
+    expect(await companions()).toHaveLength(2);
+  });
+
+  it('Given gerufene Wesen, When sie weggeschickt werden, Then bleibt der Favorit in der Liste', async () => {
+    const { change, companions, favorites } = await aCharacterAfter(favorite, callTwo);
+
+    await change({ kind: 'dismiss', creatureId: WOLF });
+
+    expect([await companions(), await favorites()]).toEqual([[], [WOLF]]);
+  });
+
+  it('Given ein fremder Charakter, When jemand ruft, Then wird abgelehnt', async () => {
+    const { characters, characterId } = await aCharacterAfter();
+    const mallory = characters.user('Mallory');
+
+    const call = characters.changeCompanions.execute({ actorId: mallory, characterId, change: callTwo });
+
+    await expect(call).rejects.toThrow(CharacterNotFoundError);
+  });
+});
+
+describe('Trefferpunkte der Gefährten', () => {
+  it('Given ein gerufener Wolf, When er Schaden nimmt, Then sinken seine TP', async () => {
+    const { change, companions } = await aCharacterAfter(favorite, { kind: 'call', creatureId: WOLF, count: 1 });
+    const companionId = (await companions())[0]?.id ?? '';
+
+    await change({ kind: 'damage', companionId, amount: 4 });
+
+    expect((await companions())[0]?.hitPoints.current).toBe(7);
+  });
+});

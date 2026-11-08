@@ -3,7 +3,6 @@ import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { signed } from '../../characters/wizard/wizardLabels';
 import { damageText, traitHeading } from '../presenters/monsterLabels';
-import { TraitHint } from './TraitHint';
 
 export type TraitSection = 'traits' | 'actions' | 'bonusActions' | 'reactions' | 'legendaryActions';
 
@@ -73,33 +72,5 @@ export function TraitEntry({ trait }: { readonly trait: MonsterTrait }) {
       </h3>
       <Markdown className="mt-1">{trait.description}</Markdown>
     </div>
-  );
-}
-
-/** Was die Kampfkarte als Namen zeigt; der Text erscheint beim Überfahren */
-const NAMED_SECTIONS: readonly TraitSection[] = ['traits', 'actions', 'bonusActions', 'reactions'];
-
-/** Merkmale und Aktionen nur mit Namen – für Karten, neben denen kein Platz für den vollen Wertekasten ist */
-export function MonsterTraitNames({ monster }: { readonly monster: Monster }) {
-  const t = useTranslations('monsters');
-  const sections = NAMED_SECTIONS.filter((section) => monster[section].length > 0);
-  if (sections.length === 0) {
-    return null;
-  }
-  return (
-    <dl className="space-y-2 text-sm">
-      {sections.map((section) => (
-        <div key={section}>
-          <dt className="text-[11px] tracking-wider text-muted-foreground uppercase">{t(`sections.${section}`)}</dt>
-          <dd className="mt-1 flex flex-wrap gap-1.5">
-            {monster[section].map((trait, index) => (
-              <TraitHint key={`${index}-${trait.name}`} label={traitHeading(trait.name).name}>
-                <TraitEntry trait={trait} />
-              </TraitHint>
-            ))}
-          </dd>
-        </div>
-      ))}
-    </dl>
   );
 }

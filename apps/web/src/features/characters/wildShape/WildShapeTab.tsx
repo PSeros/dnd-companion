@@ -1,44 +1,37 @@
 import type { CharacterView, WildShapeView } from '@dnd/application';
 import { type DerivedSheet, type Monster, transformationCost, WILD_SHAPE_POOL_ID } from '@dnd/domain';
-import { Ban, Clock, Heart, PawPrint, Shield } from 'lucide-react';
+import { Ban, Clock, PawPrint } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { compendiumHref } from '../../compendium/compendiumLinks';
-import { MonsterCard } from '../../compendium/components/MonsterCard';
-import { MonsterTraitList, MonsterTraitNames, type TraitSection } from '../../compendium/components/MonsterTraitList';
+import { MonsterTraitList } from '../../compendium/components/MonsterTraitList';
+import { AddCreatureDialog } from '../creatures/AddCreatureDialog';
+import { CREATURE_PRIMARY_ACTION } from '../creatures/creatureActionStyles';
+import { CreatureActions, CREATURE_SECTIONS, CreatureGallery, CreatureListHeader } from '../creatures/CreatureGallery';
 import { SHEET_PARAM, SHEET_TABS } from '../sheet/sheetPresenter';
 import { UsePips } from '../sheet/UsePips';
 import { ChangeButton } from '../spells/ChangeButton';
-import { AddFormDialog } from './AddFormDialog';
-import {
-  type FormTileModel,
-  formTile,
-  limitsModel,
-  missingFormName,
-  shapedAbilities,
-  shapedSkills,
-} from './wildShapePresenter';
+import { formTile, limitsModel, shapedAbilities, shapedSkills } from './wildShapePresenter';
 
-/** Was im Reiter in Tiergestalt steht; Merkmale zuerst wie im Wertekasten, legendäre Aktionen gibt es nicht. */
-const SHAPED_SECTIONS: readonly TraitSection[] = ['actions', 'bonusActions', 'reactions', 'traits'];
-
-/** Entwurf A in eigener Gestalt (Gestalten als Kacheln, rechts die Karte), Entwurf B verwandelt */
+/** Gestalten als Liste, rechts die gewählte; verwandelt die Ansicht mit Attributen */
 export function WildShapeTab(props: { readonly view: CharacterView; readonly selectedFormId: string | null }) {
   const { view } = props;
   const { wildShape, sheet } = view;
   if (wildShape === null || sheet === null) {
     return null;
   }
+  const header = <FormsHeader view={view} wildShape={wildShape} />;
   return (
     <div className="space-y-4">
       <WildShapeStatus view={view} wildShape={wildShape} sheet={sheet} />
       {wildShape.active === null ? (
-        <FormGallery view={view} wildShape={wildShape} selectedFormId={props.selectedFormId} />
+        <FormGallery view={view} wildShape={wildShape} selectedFormId={props.selectedFormId} header={header} />
       ) : (
-        <ShapedView view={view} wildShape={wildShape} sheet={sheet} />
+        <>
+          {header}
+          <ShapedView view={view} wildShape={wildShape} sheet={sheet} />
+        </>
       )}
     </div>
   );
@@ -57,7 +50,6 @@ function WildShapeStatus(props: {
   const { wildShape, view } = props;
   const uses = usesOf(props.sheet);
   const limits = limitsModel(wildShape.limits, t);
-  const known = wildShape.limits.knownForms;
   return (
     <div className="flex flex-wrap gap-2.5">
       {uses !== null && (
@@ -97,21 +89,6 @@ function WildShapeStatus(props: {
           </span>
         )}
       </StatusBox>
-      <StatusBox label={t(known === null ? 'characters.wildShape.favorites' : 'characters.wildShape.known')}>
-        <span className="font-semibold text-heading tabular-nums">
-          {known === null
-            ? wildShape.forms.length
-            : t('characters.wildShape.count', { count: wildShape.forms.length, limit: known })}
-        </span>
-        <span className="ml-auto">
-          <AddFormDialog
-            characterId={view.character.id}
-            options={wildShape.options.map((option) => formTile(option, { t, rules: wildShape }))}
-            rememberedIds={wildShape.forms.map((form) => form.id)}
-            limit={known}
-          />
-        </span>
-      </StatusBox>
     </div>
   );
 }
@@ -125,124 +102,63 @@ function StatusBox(props: { readonly label: string; readonly children: ReactNode
   );
 }
 
+/** 2014 Favoriten ohne Obergrenze, 2024 bekannte Gestalten bis zur Obergrenze */
+function FormsHeader(props: { readonly view: CharacterView; readonly wildShape: WildShapeView }) {
+  const t = useTranslations();
+  const { view, wildShape } = props;
+  const known = wildShape.limits.knownForms;
+  return (
+    <CreatureListHeader
+      label={t(known === null ? 'characters.wildShape.favorites' : 'characters.wildShape.known')}
+      count={
+        known === null
+          ? wildShape.forms.length
+          : t('characters.wildShape.count', { count: wildShape.forms.length, limit: known })
+      }
+    >
+      <AddCreatureDialog
+        characterId={view.character.id}
+        target="wildShape"
+        options={wildShape.options.map((option) => formTile(option, { t, rules: wildShape }))}
+        rememberedIds={wildShape.forms.map((form) => form.id)}
+        limit={known}
+      />
+    </CreatureListHeader>
+  );
+}
+
 function FormGallery(props: {
   readonly view: CharacterView;
   readonly wildShape: WildShapeView;
   readonly selectedFormId: string | null;
+  readonly header: ReactNode;
 }) {
   const t = useTranslations();
   const { view, wildShape } = props;
-  const selected = wildShape.forms.find((form) => form.id === props.selectedFormId) ?? wildShape.forms[0] ?? null;
-  if (selected === null) {
-    return (
-      <p className="rounded-2xl border border-dashed p-8 text-center text-muted-foreground">
-        {t('characters.wildShape.noForms')}
-      </p>
-    );
-  }
   return (
-    <div className="flex flex-wrap items-start gap-4">
-      <ul aria-label={t('characters.wildShape.forms')} className="grid min-w-0 flex-[1_1_24rem] gap-2.5 sm:grid-cols-2">
-        {wildShape.forms.map((form) => (
-          <li key={form.id}>
-            <FormTileLink
-              href={formHref(view.character.id, form.id)}
-              selected={form.id === selected.id}
-              tile={form.monster === null ? null : formTile(form.monster, { t, rules: wildShape })}
-              fallbackName={missingFormName(form.id)}
-            />
-          </li>
-        ))}
-      </ul>
-      <div className="min-w-0 flex-[1_1_20rem] space-y-3">
-        {selected.monster !== null && (
-          <MonsterCard
-            monster={selected.monster}
-            heading={<h2 className="font-display text-2xl font-semibold text-heading">{selected.monster.name}</h2>}
-          >
-            <MonsterTraitNames monster={selected.monster} />
-          </MonsterCard>
-        )}
+    <CreatureGallery
+      header={props.header}
+      forms={wildShape.forms}
+      selectedId={props.selectedFormId}
+      label={t('characters.wildShape.forms')}
+      empty={t('characters.wildShape.noForms')}
+      hrefOf={(id) => formHref(view.character.id, id)}
+      tileOf={(monster) => formTile(monster, { t, rules: wildShape })}
+      actionsOf={(form) => (
         <FormActions
           view={view}
-          formId={selected.id}
-          monster={selected.monster}
-          cost={selected.monster === null ? 1 : transformationCost(selected.monster, wildShape)}
+          formId={form.id}
+          monster={form.monster}
+          cost={form.monster === null ? 1 : transformationCost(form.monster, wildShape)}
         />
-      </div>
-    </div>
+      )}
+    />
   );
 }
 
 function formHref(characterId: string, formId: string): Route {
   const query = new URLSearchParams({ [SHEET_PARAM.tab]: SHEET_TABS.wildShape, [SHEET_PARAM.form]: formId });
   return `/characters/${characterId}?${query.toString()}` as Route;
-}
-
-function FormTileLink(props: {
-  readonly href: Route;
-  readonly selected: boolean;
-  readonly tile: FormTileModel | null;
-  readonly fallbackName: string;
-}) {
-  const t = useTranslations('characters.wildShape');
-  const { tile } = props;
-  return (
-    <Link
-      href={props.href}
-      scroll={false}
-      aria-current={props.selected ? 'true' : undefined}
-      className={cn(
-        'block h-full rounded-2xl border bg-card p-3.5 transition-colors hover:border-buff-border',
-        props.selected && 'border-primary ring-1 ring-primary',
-      )}
-    >
-      <span className="flex items-baseline justify-between gap-2">
-        <span className="min-w-0 font-display text-lg font-semibold break-words text-heading">
-          {tile?.name ?? props.fallbackName}
-        </span>
-        {tile !== null && (
-          <span className="shrink-0 rounded-full border border-buff-border bg-secondary px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-secondary-foreground">
-            {tile.challenge}
-          </span>
-        )}
-      </span>
-      {tile === null ? (
-        <span className="mt-1 block text-xs text-muted-foreground">{t('missing')}</span>
-      ) : (
-        <>
-          <span className="block text-xs text-muted-foreground">{tile.typeText}</span>
-          <span className="mt-2.5 flex flex-wrap gap-x-3 gap-y-1 text-sm">
-            <span className="inline-flex items-center gap-1" title={t('armorClass')}>
-              <Shield aria-hidden className="size-3.5 text-buff-foreground" />
-              {tile.armorClass}
-            </span>
-            <span className="inline-flex items-center gap-1" title={t('hitPoints')}>
-              <Heart aria-hidden className="size-3.5 text-destructive" />
-              {tile.hitPoints}
-            </span>
-            <span className="text-muted-foreground">{tile.speed}</span>
-          </span>
-          {tile.cost > 1 && (
-            <span className="mt-2 inline-block rounded-full border border-buff-border px-2 py-0.5 text-xs text-buff-foreground">
-              {t('cost', { count: tile.cost })}
-            </span>
-          )}
-          {tile.attack !== null && (
-            <span className="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
-              <span className="font-semibold text-heading">{tile.attack.name}</span>
-              <span className="rounded-md border border-buff-border bg-secondary px-1.5 text-secondary-foreground">
-                {tile.attack.bonus}
-              </span>
-              <span className="rounded-md border border-condition-border bg-condition px-1.5 text-condition-foreground">
-                {tile.attack.damage}
-              </span>
-            </span>
-          )}
-        </>
-      )}
-    </Link>
-  );
 }
 
 function FormActions(props: {
@@ -255,35 +171,24 @@ function FormActions(props: {
   const { view, monster } = props;
   const uses = view.sheet === null ? null : usesOf(view.sheet);
   return (
-    <div className="flex flex-wrap items-center gap-2">
+    <CreatureActions
+      characterId={view.character.id}
+      monster={monster}
+      removeRequest={{ kind: 'wildShape', change: { kind: 'removeForm', formId: props.formId } }}
+    >
       {monster !== null && (
         <ChangeButton
           characterId={view.character.id}
           request={{ kind: 'wildShape', change: { kind: 'transform', formId: props.formId } }}
           disabled={uses !== null && uses.remaining < props.cost}
-          className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-primary bg-primary px-4 font-semibold text-primary-foreground hover:bg-primary/90"
+          className={CREATURE_PRIMARY_ACTION}
         >
           <PawPrint aria-hidden className="size-4.5" />
           {t('transform')}
           {props.cost > 1 && <span className="text-xs font-normal">· {t('cost', { count: props.cost })}</span>}
         </ChangeButton>
       )}
-      <ChangeButton
-        characterId={view.character.id}
-        request={{ kind: 'wildShape', change: { kind: 'removeForm', formId: props.formId } }}
-        className="min-h-11 rounded-xl border px-4 text-sm text-muted-foreground hover:bg-secondary"
-      >
-        {t('remove')}
-      </ChangeButton>
-      {monster !== null && (
-        <Link
-          href={compendiumHref({ kind: 'monster', slug: monster.slug, edition: monster.edition }) as Route}
-          className="basis-full text-center text-sm text-muted-foreground hover:text-foreground"
-        >
-          {t('bestiary')}
-        </Link>
-      )}
-    </div>
+    </CreatureActions>
   );
 }
 
@@ -359,7 +264,7 @@ function ShapedView(props: {
       </div>
       <div className="min-w-0 flex-[1_1_22rem] space-y-4">
         {monster !== null &&
-          SHAPED_SECTIONS.map((section) => <MonsterTraitList key={section} section={section} monster={monster} />)}
+          CREATURE_SECTIONS.map((section) => <MonsterTraitList key={section} section={section} monster={monster} />)}
         {others.length > 0 && (
           <section className="rounded-2xl border bg-card p-5">
             <h2 className="mb-3 font-display text-lg font-semibold text-primary">

@@ -323,6 +323,12 @@
       "notTransformed": "Du bist schon in eigener Gestalt.",
       "noSpellcasting": "In Tiergestalt kannst du nicht zaubern."
     },
+    "companion": {
+      "unknown": "Diesen Gefährten gibt es nicht (mehr).",
+      "tooMany": "Mehr Gefährten passen nicht zu einem Charakter.",
+      "tooManyFavorites": "Mehr Favoriten passen nicht zu einem Charakter.",
+      "noneCalled": "Rufe mindestens ein Wesen."
+    },
     "deathSaveNotPossible": "Todesrettungswürfe gibt es nur bei 0 TP, solange der Charakter stirbt.",
     "restNotPossible": "Diese Rast geht so nicht – prüfe TP und Trefferwürfel.",
     "slotHealingRoll": "Der Wurf passt nicht zum Platz: je Grad ein Würfel.",
@@ -1063,6 +1069,7 @@
         "features": "Merkmale",
         "spells": "Zauber",
         "wildShape": "Tiergestalt",
+        "companions": "Gefährten",
         "inventory": "Inventar",
         "profile": "Profil",
         "notes": "Notizen",
@@ -1411,6 +1418,28 @@
         "rolled": "Wurf",
         "heal": "Heilen"
       }
+    },
+    "companions": {
+      "label": "Gefährten",
+      "favorites": "Favoriten",
+      "none": "Noch keine Favoriten.",
+      "add": "Wesen hinzufügen",
+      "dialogTitle": "Wesen wählen",
+      "search": "Wesen suchen",
+      "searchPlaceholder": "Wesen suchen …",
+      "empty": "Kein passendes Wesen.",
+      "done": "Fertig",
+      "favoriteOf": "{name} als Favorit",
+      "armorClass": "RK",
+      "hitPoints": "TP",
+      "call": "Rufen",
+      "dismiss": "Wegschicken",
+      "count": "Anzahl",
+      "statBlock": "Wertekasten",
+      "group": "{count} × {name}",
+      "members": "Gerufene Wesen",
+      "more": "+{count}",
+      "medallion": "{name} öffnen"
     },
     "hitPoints": {
       "amount": "Betrag",

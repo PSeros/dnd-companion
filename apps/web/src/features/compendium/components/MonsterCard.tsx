@@ -3,9 +3,8 @@ import { Heart, Shield, Zap } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { signed } from '../../characters/wizard/wizardLabels';
-import { speedText } from '../presenters/characterOptionLabels';
-import { armorNoteText, challengeText, isProficientSave, specialSpeeds } from '../presenters/monsterLabels';
-import { MOVEMENT_ICONS } from './movementIcons';
+import { armorNoteText, challengeText, isProficientSave } from '../presenters/monsterLabels';
+import { MovementSpeeds } from './MovementSpeeds';
 
 const NUMBER = new Intl.NumberFormat('de');
 
@@ -13,8 +12,10 @@ const NUMBER = new Intl.NumberFormat('de');
 export function MonsterCard(props: {
   readonly monster: Monster;
   readonly heading: ReactNode;
-  /** Unter den Eigenschaften, etwa Merkmale und Aktionen als Namen */
+  /** Unter den Eigenschaften */
   readonly children?: ReactNode;
+  /** Erfahrungspunkte braucht die Spielleitung, nicht wer ein Wesen am eigenen Bogen führt. */
+  readonly hideExperience?: boolean;
 }) {
   const { monster, heading } = props;
   const t = useTranslations();
@@ -29,10 +30,12 @@ export function MonsterCard(props: {
           <span className="rounded-full border border-buff-border bg-secondary px-2.5 py-0.5 font-semibold text-secondary-foreground">
             {challengeText(monster.challengeRating, t)}
           </span>
-          <span className="rounded-full border px-2.5 py-0.5 text-muted-foreground">
-            {t('monsters.experience', { value: NUMBER.format(monster.experience) })}
-          </span>
-          {monster.lairExperience !== null && (
+          {props.hideExperience !== true && (
+            <span className="rounded-full border px-2.5 py-0.5 text-muted-foreground">
+              {t('monsters.experience', { value: NUMBER.format(monster.experience) })}
+            </span>
+          )}
+          {props.hideExperience !== true && monster.lairExperience !== null && (
             <span className="rounded-full border px-2.5 py-0.5 text-muted-foreground">
               {t('monsters.lairExperience', { value: NUMBER.format(monster.lairExperience) })}
             </span>
@@ -87,21 +90,14 @@ function StatTile(props: {
 }
 
 function Speeds({ monster }: { readonly monster: Monster }) {
-  const t = useTranslations('monsters');
-  const speeds = [{ mode: 'walk' as const, text: speedText(monster.speeds.walk) }, ...specialSpeeds(monster.speeds)];
   return (
-    <ul aria-label={t('movement.walk')} className="flex flex-wrap gap-1.5 text-sm">
-      {speeds.map(({ mode, text }) => {
-        const Icon = MOVEMENT_ICONS[mode];
-        return (
-          <li key={mode} className="inline-flex items-center gap-1.5 rounded-lg border px-2.5 py-1">
-            <Icon aria-hidden className="size-3.5 text-muted-foreground" />
-            {mode === 'walk' ? text : `${t(`movement.${mode}`)} ${text}`}
-            {mode === 'fly' && monster.hover && <span className="text-muted-foreground">({t('hover')})</span>}
-          </li>
-        );
-      })}
-    </ul>
+    <div className="flex flex-wrap gap-1.5 text-sm">
+      <MovementSpeeds
+        speeds={monster.speeds}
+        hover={monster.hover}
+        itemClassName="gap-1.5 rounded-lg border px-2.5 py-1"
+      />
+    </div>
   );
 }
 

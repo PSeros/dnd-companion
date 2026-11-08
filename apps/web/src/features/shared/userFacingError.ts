@@ -25,6 +25,7 @@ import {
   CampaignPermissionError,
   CharacterPermissionError,
   CharacterSpellNotFoundError,
+  CompanionError,
   DeathSaveNotPossibleError,
   DuplicateSpellError,
   EncounterError,
@@ -136,6 +137,9 @@ export function userFacingMessageKey(error: unknown): string | null {
   }
   if (error instanceof WildShapeError) {
     return `errors.wildShape.${error.reason}`;
+  }
+  if (error instanceof CompanionError) {
+    return `errors.companion.${error.reason}`;
   }
   if (error instanceof EncounterError) {
     return `errors.encounter.${error.reason}`;

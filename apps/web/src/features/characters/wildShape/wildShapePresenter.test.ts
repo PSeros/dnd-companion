@@ -13,19 +13,6 @@ const panther = {
   armorClass: 12,
   hitPoints: 13,
   speeds: { walk: 15, climb: 12 },
-  actions: [
-    { name: 'Biss', description: '', attack: null },
-    {
-      name: 'Klauen',
-      description: '',
-      attack: {
-        kind: 'melee' as const,
-        attackBonus: 4,
-        reach: '1,5 m',
-        damage: [{ average: 4, dice: '1W4+2', type: 'slashing' as const }],
-      },
-    },
-  ],
 };
 
 const rules = {
@@ -36,15 +23,7 @@ const rules = {
 
 describe('formTile', () => {
   it('Given ein Panther, When die Kachel entsteht, Then nennt sie Bewegung samt Klettern', () => {
-    expect(formTile(panther, { t, rules }).speed).toBe('15 m · monsters.movement.climb 12 m');
-  });
-
-  it('Given ein Panther, When die Kachel entsteht, Then zeigt sie den ersten Angriff mit Angriffswurf', () => {
-    expect(formTile(panther, { t, rules }).attack).toEqual({
-      name: 'Klauen',
-      bonus: '+4',
-      damage: '4 (1W4+2) items.damageTypes.slashing',
-    });
+    expect(formTile(panther, { t, rules }).speeds).toEqual({ walk: 15, climb: 12 });
   });
 });
 

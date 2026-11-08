@@ -38,6 +38,8 @@ import { type HealingSlot, SlotHealingControls } from '../hitPoints/SlotHealingC
 import { Button } from '@/components/ui/button';
 import { ChangeButton } from '../spells/ChangeButton';
 import { signed } from '../wizard/wizardLabels';
+import { CompanionMedallions } from '../companions/CompanionMedallions';
+import { companionMedallions } from '../companions/companionPresenter';
 import { cn } from '@/lib/utils';
 import { portraitUrl } from './portraitUrl';
 import { PortraitControls } from './PortraitControls';
@@ -82,6 +84,9 @@ export function SheetCard({ view }: { readonly view: CharacterView }) {
             <PortraitControls characterId={character.id} hasPortrait={url !== null} />
           </div>
         </EditableOnly>
+        {character.companions.length > 0 && (
+          <CompanionMedallions characterId={character.id} medallions={companionMedallions(character.companions)} />
+        )}
         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-background via-background/85 to-transparent px-4 pt-12 pb-3">
           {shape === null ? (
             <>

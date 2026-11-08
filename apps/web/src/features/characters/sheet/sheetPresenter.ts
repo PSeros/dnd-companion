@@ -17,13 +17,20 @@ export const SHEET_TABS = {
   features: 'merkmale',
   spells: 'zauber',
   wildShape: 'tiergestalt',
+  companions: 'gefaehrten',
   inventory: 'inventar',
   profile: 'profil',
   notes: 'notizen',
 } as const;
 export type SheetTab = keyof typeof SHEET_TABS;
 
-export const SHEET_PARAM = { tab: 'reiter', group: 'gruppe', item: 'gegenstand', form: 'gestalt' } as const;
+export const SHEET_PARAM = {
+  tab: 'reiter',
+  group: 'gruppe',
+  item: 'gegenstand',
+  form: 'gestalt',
+  companion: 'gefaehrte',
+} as const;
 
 export function sheetTabFromParams(params: SearchParamValues): SheetTab {
   const value = firstParam(params[SHEET_PARAM.tab]);
@@ -39,6 +46,11 @@ export function inventoryEntryFromParams(params: SearchParamValues): string | nu
 /** Die gewählte Gestalt im Reiter Tiergestalt („?gestalt=<Kennung>“) */
 export function wildShapeFormFromParams(params: SearchParamValues): string | null {
   return firstParam(params[SHEET_PARAM.form]) ?? null;
+}
+
+/** Der gewählte Gefährte im Reiter Gefährten („?gefaehrte=<Kennung>“) */
+export function companionFromParams(params: SearchParamValues): string | null {
+  return firstParam(params[SHEET_PARAM.companion]) ?? null;
 }
 
 export function featureGroupFromParams(params: SearchParamValues): CharacterFeatureGroup | null {

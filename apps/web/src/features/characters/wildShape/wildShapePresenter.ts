@@ -12,8 +12,6 @@ import {
   type WildShapeLimits,
   type WildShapeRules,
 } from '@dnd/domain';
-import { speedText } from '../../compendium/presenters/characterOptionLabels';
-import { damageText, specialSpeeds } from '../../compendium/presenters/monsterLabels';
 import { signed } from '../wizard/wizardLabels';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -22,8 +20,7 @@ type Translate = (key: string, values?: Record<string, string | number>) => stri
 export type FormSummary = Pick<
   Monster,
   'id' | 'name' | 'type' | 'typeText' | 'challengeRating' | 'armorClass' | 'hitPoints' | 'speeds'
-> &
-  Partial<Pick<Monster, 'actions'>>;
+>;
 
 export interface FormTileModel {
   readonly id: string;
@@ -32,10 +29,7 @@ export interface FormTileModel {
   readonly challenge: string;
   readonly armorClass: number;
   readonly hitPoints: number;
-  /** „12 m · Klettern 9 m“ */
-  readonly speed: string;
-  /** Der erste Angriff der Gestalt, etwa „Biss +4 · 2W4+2 Stich“ */
-  readonly attack: { readonly name: string; readonly bonus: string; readonly damage: string } | null;
+  readonly speeds: MonsterSpeeds;
   /** Anwendungen je Verwandlung; Elementare kosten mehr */
   readonly cost: number;
 }
@@ -44,34 +38,21 @@ export function formTile(
   form: FormSummary,
   context: { readonly t: Translate; readonly rules: WildShapeRules },
 ): FormTileModel {
-  const { t } = context;
+  return { ...creatureTile(form, context.t), cost: transformationCost(form, context.rules) };
+}
+
+/** Eine Karte ohne Verwandlungskosten – so kommen auch Gefährten in die Liste. */
+export function creatureTile(form: FormSummary, t: Translate): FormTileModel {
   return {
-    cost: transformationCost(form, context.rules),
+    cost: 1,
     id: form.id,
     name: form.name,
     typeText: form.typeText,
     challenge: t('monsters.challenge', { value: challengeRatingText(form.challengeRating) }),
     armorClass: form.armorClass,
     hitPoints: form.hitPoints,
-    speed: formSpeedText(form.speeds, t),
-    attack: firstAttack(form, t),
+    speeds: form.speeds,
   };
-}
-
-export function formSpeedText(speeds: MonsterSpeeds, t: Translate): string {
-  return [
-    speedText(speeds.walk),
-    ...specialSpeeds(speeds).map(({ mode, text }) => `${t(`monsters.movement.${mode}`)} ${text}`),
-  ].join(' · ');
-}
-
-function firstAttack(form: FormSummary, t: Translate): FormTileModel['attack'] {
-  const trait = form.actions?.find((action) => action.attack !== null);
-  if (trait?.attack == null) {
-    return null;
-  }
-  const damage = trait.attack.damage.map((part) => damageText(part, t)).join(' + ');
-  return { name: trait.name, bonus: signed(trait.attack.attackBonus), damage };
 }
 
 /** Kennung ohne Regelversion als Name, wenn der Wertekasten fehlt: „2014:wolf“ → „wolf“ */

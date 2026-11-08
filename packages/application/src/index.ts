@@ -14,6 +14,7 @@ export { AssignCharacterToCampaign, UnassignCharacter } from './characters/chara
 export { type CharacterProfileView, GetCharacterProfile, UpdateCharacterProfile } from './characters/characterProfile';
 export { type AdjustmentChange, ChangeAdjustments } from './characters/changeAdjustments';
 export { ChangeCharacterState } from './characters/changeCharacterState';
+export { ChangeCompanions, type CompanionAmountKind, type CompanionChange } from './characters/changeCompanions';
 export { ChangeInventory } from './characters/changeInventory';
 export { ChangeSpells } from './characters/changeSpells';
 export { ChangeWildShape, type WildShapeChange } from './characters/changeWildShape';
@@ -53,7 +54,7 @@ export { ListContentPacks } from './compendium/listContentPacks';
 export { SearchCompendium, type CompendiumHit, type CompendiumHitKind } from './compendium/searchCompendium';
 export { type FeatureSearchResult, SearchFeatures, type FeatureSummary } from './compendium/searchFeatures';
 export { type ItemSummary, SearchItems } from './compendium/searchItems';
-export { type MonsterSummary, SearchMonsters } from './compendium/searchMonsters';
+export { type MonsterSummary, monsterSummary, SearchMonsters } from './compendium/searchMonsters';
 export { SearchSpells, type SpellSummary } from './compendium/searchSpells';
 export type { CompendiumEntryView, CompendiumScope } from './compendium/visibleCompendium';
 export {

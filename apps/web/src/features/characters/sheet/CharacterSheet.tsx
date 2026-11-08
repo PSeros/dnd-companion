@@ -13,6 +13,7 @@ import { SheetCard } from './SheetCard';
 import { SHEET_TABS, type SheetTab } from './sheetPresenter';
 import { SheetTabs } from './SheetTabs';
 import { WildShapeTab } from '../wildShape/WildShapeTab';
+import { CompanionsTab } from '../companions/CompanionsTab';
 
 /** Der Bogen: links die Charakterkarte, rechts der gewählte Reiter; die Spielleitung sieht ihn nur lesend. */
 interface CharacterSheetProps {
@@ -27,6 +28,8 @@ interface CharacterSheetProps {
   readonly profile: ProfileTabInput | null;
   /** Die gewählte Gestalt im Reiter Tiergestalt */
   readonly wildShapeForm: string | null;
+  /** Der gewählte Gefährte im Reiter Gefährten */
+  readonly companion: string | null;
 }
 
 export function CharacterSheet(props: CharacterSheetProps) {
@@ -71,6 +74,8 @@ function TabContent(props: CharacterSheetProps) {
       return <SpellsTab view={view} input={props.spells} />;
     case 'wildShape':
       return <WildShapeTab view={view} selectedFormId={props.wildShapeForm} />;
+    case 'companions':
+      return <CompanionsTab view={view} selectedId={props.companion} />;
     case 'inventory':
       return props.inventory === null ? null : <InventoryTab view={view} input={props.inventory} />;
     case 'profile':

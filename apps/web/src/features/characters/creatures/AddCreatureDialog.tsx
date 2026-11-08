@@ -8,22 +8,38 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
+import { MovementSpeeds } from '../../compendium/components/MovementSpeeds';
 import { useSheetEditable } from '../sheet/SheetAccess';
-import { ChangeButton } from '../spells/ChangeButton';
-import type { FormTileModel } from './wildShapePresenter';
+import { ChangeButton, type SheetRequest } from '../spells/ChangeButton';
+import type { FormTileModel } from '../wildShape/wildShapePresenter';
+
+type CreatureTarget = 'wildShape' | 'companions';
+
+const NAMESPACE = { wildShape: 'characters.wildShape', companions: 'characters.companions' } as const;
+
+function toggleRequest(
+  target: CreatureTarget,
+  input: { readonly id: string; readonly remembered: boolean },
+): SheetRequest {
+  const { id, remembered } = input;
+  return target === 'wildShape'
+    ? { kind: 'wildShape', change: { kind: remembered ? 'removeForm' : 'addForm', formId: id } }
+    : { kind: 'companions', change: { kind: remembered ? 'unfavorite' : 'favorite', creatureId: id } };
+}
 
 /**
  * Alle erlaubten Gestalten zum Durchsuchen. 2024 merkt man bekannte Gestalten bis zur Obergrenze; 2014 setzt man
- * Favoriten und kann sich auch direkt in jedes erlaubte Tier verwandeln.
+ * Favoriten und kann sich auch direkt in jedes erlaubte Tier verwandeln. Gefährten sind immer Favoriten.
  */
-export function AddFormDialog(props: {
+export function AddCreatureDialog(props: {
   readonly characterId: string;
+  readonly target: CreatureTarget;
   readonly options: readonly FormTileModel[];
   readonly rememberedIds: readonly string[];
   /** null = Favoriten ohne Obergrenze (2014) */
   readonly limit: number | null;
 }) {
-  const t = useTranslations('characters.wildShape');
+  const t = useTranslations(NAMESPACE[props.target]);
   const editable = useSheetEditable();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
@@ -56,6 +72,7 @@ export function AddFormDialog(props: {
             <OptionRow
               key={option.id}
               characterId={props.characterId}
+              target={props.target}
               option={option}
               remembered={remembered.has(option.id)}
               favorites={props.limit === null}
@@ -74,17 +91,16 @@ export function AddFormDialog(props: {
 
 function OptionRow(props: {
   readonly characterId: string;
+  readonly target: CreatureTarget;
   readonly option: FormTileModel;
   readonly remembered: boolean;
   readonly favorites: boolean;
   readonly full: boolean;
   readonly onTransformed: () => void;
 }) {
-  const t = useTranslations('characters.wildShape');
+  const t = useTranslations(NAMESPACE[props.target]);
   const { option, remembered } = props;
-  const toggle = remembered
-    ? { kind: 'removeForm' as const, formId: option.id }
-    : { kind: 'addForm' as const, formId: option.id };
+  const toggle = toggleRequest(props.target, { id: option.id, remembered });
   return (
     <li
       className={cn(
@@ -108,12 +124,14 @@ function OptionRow(props: {
           <Heart aria-hidden className="size-3.5 text-destructive" />
           {option.hitPoints}
         </span>
-        <span>{option.speed}</span>
+        <span className="inline-flex flex-wrap gap-x-2">
+          <MovementSpeeds speeds={option.speeds} />
+        </span>
       </span>
       {props.favorites ? (
         <ChangeButton
           characterId={props.characterId}
-          request={{ kind: 'wildShape', change: toggle }}
+          request={toggle}
           label={t('favoriteOf', { name: option.name })}
           pressed={remembered}
           className="inline-flex size-9 items-center justify-center rounded-lg text-muted-foreground hover:bg-secondary aria-pressed:text-primary"
@@ -123,7 +141,7 @@ function OptionRow(props: {
       ) : (
         <ChangeButton
           characterId={props.characterId}
-          request={{ kind: 'wildShape', change: toggle }}
+          request={toggle}
           pressed={remembered}
           disabled={!remembered && props.full}
           className="min-h-9 rounded-lg border border-buff-border px-3 text-xs text-buff-foreground aria-pressed:bg-secondary"
@@ -131,7 +149,7 @@ function OptionRow(props: {
           {t(remembered ? 'remembered' : props.full ? 'full' : 'remember')}
         </ChangeButton>
       )}
-      {props.favorites && (
+      {props.favorites && props.target === 'wildShape' && (
         <ChangeButton
           characterId={props.characterId}
           request={{ kind: 'wildShape', change: { kind: 'transform', formId: option.id } }}

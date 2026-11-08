@@ -134,18 +134,17 @@ test.describe('Tiergestalt', () => {
     await expect(page.getByRole('link', { name: /Braunbär/ })).toBeVisible();
   });
 
-  test('Given ein Wolf als Favorit, When auf seiner Karte die Aktion „Biss“ überfahren oder angetippt wird, Then erscheint ihr Text', async ({
+  test('Given ein Wolf als Favorit, When er gewählt ist, Then steht seine Aktion „Biss“ als ganzes Feld rechts', async ({
     page,
   }, testInfo) => {
     const user = aUser(testInfo, 'Liora');
     await registerViaPage(page, user);
     await aDruidOfLevel2(page, user);
+
     await addFavorite(page, 'Wolf');
-    const bite = page.getByRole('complementary', { name: 'Wertekasten' }).getByRole('button', { name: 'Biss' });
 
-    await (testInfo.project.name === 'mobile' ? bite.tap() : bite.hover());
-
-    await expect(page.getByRole('dialog').getByText(/Treffer/)).toBeVisible();
+    await expect(page.getByRole('heading', { level: 3, name: /^Biss/ })).toBeVisible();
+    await expect(page.getByText(/Nahkampfwaffenangriff/)).toBeVisible();
   });
 
   test('Given ein verwundeter Wolf mit Kampfprobe, When ein Platz des 1. Grades mit einer eingetippten 6 eingesetzt wird, Then heilt der Wolf', async ({

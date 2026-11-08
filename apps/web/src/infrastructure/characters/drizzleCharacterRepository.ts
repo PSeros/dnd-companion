@@ -87,6 +87,8 @@ function columns(character: Character) {
     inventory: character.inventory,
     spells: character.spells,
     wildShapeForms: character.wildShapeForms,
+    companions: character.companions,
+    favoriteCreatureIds: character.favoriteCreatureIds,
     notes: character.notes,
     profile: character.profile,
     portraitUpdatedAt: character.portraitUpdatedAt,
@@ -122,6 +124,8 @@ function toCharacter(row: CharacterRow): Character {
     inventory: inventoryWithCurrentIds(inventoryWithDefaults(row.inventory), row.edition),
     spells: spellsWithCurrentIds(row.spells, row.edition),
     wildShapeForms: row.wildShapeForms,
+    companions: row.companions,
+    favoriteCreatureIds: row.favoriteCreatureIds,
     // Ältere Zeilen haben nicht jedes Notizfeld.
     notes: characterNotes(row.notes),
     profile: row.profile,
