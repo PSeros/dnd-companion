@@ -25,7 +25,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:alarm",
@@ -50,7 +58,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:ansteckung",
@@ -75,7 +91,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:antimagisches-feld",
@@ -100,7 +124,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:antipathie-sympathie",
@@ -125,7 +157,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:arkane-hand",
@@ -149,7 +189,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 6. Grades oder höher nutzt, erhöht sich für jeden Grad über dem 5. der Schaden der geballten Faust um 2W8 und der Schaden der greifenden Hand um 2W6.",
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:arkane-spiegelung",
@@ -175,7 +223,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:arkanes-auge",
@@ -199,7 +255,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:arkanes-schloss",
@@ -223,7 +287,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:arkanes-schwert",
@@ -248,7 +320,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:astrale-projektion",
@@ -274,7 +354,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:aetherische-gestalten",
@@ -302,7 +390,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:attribut-verbessern",
@@ -329,7 +425,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:auf-wasser-gehen",
@@ -356,7 +460,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:auferstehung",
@@ -381,7 +493,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:aufloesung",
@@ -406,7 +526,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:ausbessern",
@@ -434,7 +562,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:aeusserlichkeiten",
@@ -460,7 +596,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:ausspaehung",
@@ -488,7 +632,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:befehl",
@@ -513,7 +665,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:beistand",
@@ -538,7 +698,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:bewegungsfreiheit",
@@ -565,7 +733,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:bindung-der-ebenen",
@@ -592,7 +768,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:blindheit-taubheit",
@@ -619,7 +803,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:blitz",
@@ -644,7 +836,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:blitze-herbeirufen",
@@ -668,7 +868,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 4. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 3. um 1W10.",
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:boeser-blick",
@@ -695,7 +903,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:botschaft",
@@ -721,7 +937,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:brandmarkendes-niederstrecken",
@@ -745,7 +969,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 3. Grades oder höher nutzt, steigt der zusätzliche Schaden für jeden Grad über dem 2. um 1W6.",
     "classes": [
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:brennende-haende",
@@ -770,7 +1002,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:celestisches-wesen-beschwoeren",
@@ -794,7 +1034,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 9. Grades nutzt, beschwörst du ein celestisches Wesen mit Herausforderungsgrad 5 oder niedriger.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:dauerhafte-flamme",
@@ -819,7 +1067,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:dimensionstuer",
@@ -846,7 +1102,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:donnerwoge",
@@ -873,7 +1137,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:dornenwand",
@@ -897,7 +1169,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 7. Grades oder höher nutzt, steigen beide Schadensarten für jeden Grad über dem 6. um 1W8.",
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:dornenwuchs",
@@ -922,7 +1202,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:druidenkunst",
@@ -946,7 +1234,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:dunkelheit",
@@ -972,7 +1268,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:dunkelsicht",
@@ -999,7 +1303,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:ebenenwechsel",
@@ -1027,7 +1339,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:einfache-illusion",
@@ -1054,7 +1374,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:einfluesterung",
@@ -1081,7 +1409,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:einkerkerung",
@@ -1106,7 +1442,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:einswerden-mit-der-natur",
@@ -1131,7 +1475,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:eissturm",
@@ -1157,7 +1509,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:eiswand",
@@ -1181,7 +1541,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 7. Grades oder höher nutzt, steigt der Schaden, den die Wand beim Erscheinen verursacht, für jeden Grad über dem 6. um 2W6, und der Schaden für das Durchqueren der eisigen Luftschicht um 1W6.",
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:elementar-beschwoeren",
@@ -1206,7 +1574,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:energiekaefig",
@@ -1232,7 +1608,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:energiewand",
@@ -1256,7 +1640,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:erdbeben",
@@ -1282,7 +1674,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:erde-bewegen",
@@ -1308,7 +1708,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:erinnerung-veraendern",
@@ -1333,7 +1741,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:erschaffung",
@@ -1358,7 +1774,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:erwecken",
@@ -1383,7 +1807,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fallen-finden",
@@ -1409,7 +1841,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:falsches-leben",
@@ -1434,7 +1874,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:federfall",
@@ -1460,7 +1908,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feenfeuer",
@@ -1485,7 +1941,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feenwesen-beschwoeren",
@@ -1510,7 +1974,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "warlock"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fesseln",
@@ -1535,7 +2007,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "warlock"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feuerball",
@@ -1560,7 +2040,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feuerpfeil",
@@ -1585,7 +2073,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feuerschild",
@@ -1609,7 +2105,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feuersturm",
@@ -1635,7 +2139,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:feuerwand",
@@ -1661,7 +2173,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:finger-des-todes",
@@ -1687,7 +2207,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:flammen-erzeugen",
@@ -1711,7 +2239,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:flammende-wolke",
@@ -1736,7 +2272,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:flammenklinge",
@@ -1760,7 +2304,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wenn du diesen Zauber wirkst, indem du einen Zauberplatz des 4. Grades oder höher nutzt, steigt der Schaden alle zwei Grade über dem 2. um 1W6.",
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:flammenkugel",
@@ -1785,7 +2337,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:flammenschlag",
@@ -1809,7 +2369,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 6. Grades oder höher nutzt, steigt der Feuerschaden oder der gleißende Schaden (deine Wahl) für jeden Grad über dem 5. um 1W6.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fleisch-zu-stein",
@@ -1834,7 +2402,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fliegen",
@@ -1860,7 +2436,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:flimmern",
@@ -1885,7 +2469,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fluch",
@@ -1911,7 +2503,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fluch-brechen",
@@ -1938,7 +2538,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:frostsphaere",
@@ -1962,7 +2570,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 7. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 6. um 1W6.",
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:furcht",
@@ -1989,7 +2605,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:fuerchterlicher-lachanfall",
@@ -2014,7 +2638,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gasfoermige-gestalt",
@@ -2040,7 +2672,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:geas",
@@ -2068,7 +2708,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gebet-der-heilung",
@@ -2092,7 +2740,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 3. Grades oder höher nutzt, steigt die Heilung für jeden Grad über dem 2. um 1W8.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gedanken-wahrnehmen",
@@ -2118,7 +2774,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gedankenleere",
@@ -2143,7 +2807,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gefuehle-besaenftigen",
@@ -2168,7 +2840,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gegenstand-aufspueren",
@@ -2197,7 +2877,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "paladin",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gegenstaende-beleben",
@@ -2223,7 +2911,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gegenzauber",
@@ -2249,7 +2945,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gehaessiger-spott",
@@ -2273,7 +2977,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "bard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:geheime-truhe",
@@ -2297,7 +3009,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:geisterross",
@@ -2321,7 +3041,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gestalt-veraendern",
@@ -2346,7 +3074,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gestaltwandel",
@@ -2371,7 +3107,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gift-und-krankheit-entdecken",
@@ -2398,7 +3142,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "paladin",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gift-verspruehen",
@@ -2425,7 +3177,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:glyphe-des-schutzes",
@@ -2451,7 +3211,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:goettliche-fuehrung",
@@ -2476,7 +3244,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:goettliche-gunst",
@@ -2500,7 +3276,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:goettliches-wort",
@@ -2524,7 +3308,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gute-beeren",
@@ -2549,7 +3341,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gutes-und-boeses-bannen",
@@ -2574,7 +3374,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:gutes-und-boeses-entdecken",
@@ -2599,7 +3407,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:halbebene",
@@ -2624,7 +3440,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:hast",
@@ -2649,7 +3473,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heilendes-wort",
@@ -2675,7 +3507,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heilige-aura",
@@ -2699,7 +3539,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heilige-flamme",
@@ -2723,7 +3571,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heiliges-gespraech",
@@ -2747,7 +3603,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heiligtum",
@@ -2771,7 +3635,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heilung",
@@ -2796,7 +3668,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heldenmahl",
@@ -2821,7 +3701,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:heldenmut",
@@ -2846,7 +3734,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:hellsehen",
@@ -2873,7 +3769,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:herrliches-herrenhaus",
@@ -2898,7 +3802,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:hoellischer-tadel",
@@ -2922,7 +3834,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 2. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 1. um 1W10.",
     "classes": [
       "warlock"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:hoelzerner-weg",
@@ -2947,7 +3867,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:hueter-des-glaubens",
@@ -2971,7 +3899,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:hypnotisches-muster",
@@ -2998,7 +3934,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:identifizieren",
@@ -3023,7 +3967,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:illusionsschrift",
@@ -3049,7 +4001,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:insektenplage",
@@ -3075,7 +4035,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:irrgarten",
@@ -3099,7 +4067,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kalte-hand",
@@ -3125,7 +4101,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kaeltekegel",
@@ -3150,7 +4134,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kaeltestrahl",
@@ -3175,7 +4167,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kettenblitz",
@@ -3200,7 +4200,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:klingenbarriere",
@@ -3224,7 +4232,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:klon",
@@ -3248,7 +4264,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:klopfen",
@@ -3274,7 +4298,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kontakt-zu-anderen-ebenen",
@@ -3299,7 +4331,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kreatur-aufspueren",
@@ -3328,7 +4368,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "paladin",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kreis-der-teleportation",
@@ -3354,7 +4402,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:kugel-der-unverwundbarkeit",
@@ -3379,7 +4435,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:lange-schritte",
@@ -3406,7 +4470,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:lautloses-trugbild",
@@ -3432,7 +4504,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:leid",
@@ -3456,7 +4536,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:lenkendes-geschoss",
@@ -3480,7 +4568,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 2. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 1. um 1W6.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:leuchtfeuer-der-hoffnung",
@@ -3504,7 +4600,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:licht",
@@ -3531,7 +4635,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:maechtige-unsichtbarkeit",
@@ -3557,7 +4669,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:maechtiges-trugbild",
@@ -3584,7 +4704,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magie-bannen",
@@ -3614,7 +4742,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "paladin",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magie-entdecken",
@@ -3644,7 +4780,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magierhand",
@@ -3671,7 +4815,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magierruestung",
@@ -3696,7 +4848,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magische-aura-des-arkanisten",
@@ -3720,7 +4880,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magische-waffe",
@@ -3745,7 +4913,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magischer-mund",
@@ -3770,7 +4946,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magisches-gefaess",
@@ -3794,7 +4978,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:magisches-geschoss",
@@ -3819,7 +5011,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:massen-einfluesterung",
@@ -3846,7 +5046,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:massen-heilendes-wort",
@@ -3870,7 +5078,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 4. Grades oder höher nutzt, steigt die Heilung für jeden Grad über dem 3. um 1W4.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:massen-heilung",
@@ -3894,7 +5110,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:massen-wunden-heilen",
@@ -3920,7 +5144,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:metall-erhitzen",
@@ -3945,7 +5177,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:meteoritenschwarm",
@@ -3970,7 +5210,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:mit-pflanzen-sprechen",
@@ -3996,7 +5244,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:mit-stein-verschmelzen",
@@ -4021,7 +5277,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:mit-tieren-sprechen",
@@ -4047,7 +5311,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:mit-toten-sprechen",
@@ -4072,7 +5344,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:mondstrahl",
@@ -4096,7 +5376,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 3. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 2. um 1W10.",
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:monster-beherrschen",
@@ -4123,7 +5411,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:monster-festhalten",
@@ -4150,7 +5446,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:nahrung-und-wasser-erschaffen",
@@ -4175,7 +5479,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:nahrung-und-wasser-reinigen",
@@ -4201,7 +5513,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:nebelschritt",
@@ -4227,7 +5547,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:nebelwolke",
@@ -4254,7 +5582,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:netz",
@@ -4279,7 +5615,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:notfall",
@@ -4303,7 +5647,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:person-beherrschen",
@@ -4329,7 +5681,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:person-bezaubern",
@@ -4357,7 +5717,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:person-festhalten",
@@ -4386,7 +5754,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:pflanzentor",
@@ -4410,7 +5786,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:pflanzenwachstum",
@@ -4436,7 +5820,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:plage",
@@ -4463,7 +5855,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:privates-heiligtum",
@@ -4487,7 +5887,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 5. Grades oder höher nutzt, kannst du für jeden Grad über dem 4. die Größe des Würfels um 30 Meter erweitern. Somit könntest du mit einem Zauberplatz des 5. Grades einen Würfel mit 60 Metern Kantenlänge schützen.",
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:rascher-rueckzug",
@@ -4513,7 +5921,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:redegewandtheit",
@@ -4538,7 +5954,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "warlock"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:regenbogenspiel",
@@ -4563,7 +5987,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:regenbogenwand",
@@ -4587,7 +6019,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:regeneration",
@@ -4613,7 +6053,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:reittier-finden",
@@ -4637,7 +6085,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:rieseninsekt",
@@ -4661,7 +6117,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:rindenhaut",
@@ -4686,7 +6150,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:rueckruf",
@@ -4710,7 +6182,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sagenkunde",
@@ -4736,7 +6216,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sanfte-ruhe",
@@ -4761,7 +6249,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:saeurepfeil",
@@ -4785,7 +6281,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 3. Grades oder höher nutzt, steigt der Schaden (sowohl der anfängliche als auch der spätere) für jeden Grad über dem 2. um 1W4.",
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:saeurespritzer",
@@ -4810,7 +6314,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:scheingelaende",
@@ -4837,7 +6349,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schild",
@@ -4862,7 +6382,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schild-des-glaubens",
@@ -4887,7 +6415,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schlaf",
@@ -4913,7 +6449,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schmieren",
@@ -4937,7 +6481,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schneesturm",
@@ -4963,7 +6515,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schockgriff",
@@ -4988,7 +6548,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schutz-vor-energie",
@@ -5016,7 +6584,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schutz-vor-gift",
@@ -5043,7 +6619,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "paladin",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schutz-vor-gut-und-boese",
@@ -5070,7 +6654,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schuetzendes-band",
@@ -5094,7 +6686,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schutzhuelle-gegen-lebendes",
@@ -5118,7 +6718,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schutzkreis",
@@ -5145,7 +6753,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwache-elementare-beschwoeren",
@@ -5170,7 +6786,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwache-genesung",
@@ -5198,7 +6822,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "paladin",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwaechestrahl",
@@ -5223,7 +6855,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwachsinn",
@@ -5250,7 +6890,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwarze-tentakel",
@@ -5274,7 +6922,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schweben",
@@ -5299,7 +6955,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwebende-scheibe",
@@ -5323,7 +6987,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:schwerkraft-umkehren",
@@ -5349,7 +7021,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:segnen",
@@ -5374,7 +7054,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:seiltrick",
@@ -5398,7 +7086,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:selbstverkleidung",
@@ -5424,7 +7120,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sengender-strahl",
@@ -5449,7 +7153,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:shillelagh",
@@ -5473,7 +7185,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:simulakrum",
@@ -5497,7 +7217,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sofortige-beschwoerung",
@@ -5521,7 +7249,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sonnenfeuer",
@@ -5547,7 +7283,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sonnenstrahl",
@@ -5573,7 +7317,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:spaetzuendender-feuerball",
@@ -5598,7 +7350,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:spiegelbilder",
@@ -5624,7 +7384,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:spinnenklettern",
@@ -5650,7 +7418,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sprachen-verstehen",
@@ -5677,7 +7453,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:springen",
@@ -5704,7 +7488,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:spruehende-farben",
@@ -5729,7 +7521,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:spurloses-gehen",
@@ -5754,7 +7554,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:stein-formen",
@@ -5780,7 +7588,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:steinhaut",
@@ -5807,7 +7623,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:steinwand",
@@ -5833,7 +7657,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:stille",
@@ -5859,7 +7691,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:stinkende-wolke",
@@ -5885,7 +7725,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:sturm-der-vergeltung",
@@ -5909,7 +7757,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:symbol",
@@ -5935,7 +7791,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tageslicht",
@@ -5963,7 +7827,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tanzende-lichter",
@@ -5989,7 +7861,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:taschenspielerei",
@@ -6016,7 +7896,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:telekinese",
@@ -6041,7 +7929,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:telepathische-bindung",
@@ -6065,7 +7961,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:teleportieren",
@@ -6091,7 +7995,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:thaumaturgie",
@@ -6115,7 +8027,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tier-beherrschen",
@@ -6140,7 +8060,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tierbote",
@@ -6166,7 +8094,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tiere-beschwoeren",
@@ -6191,7 +8127,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tiere-oder-pflanzen-aufspueren",
@@ -6217,7 +8161,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tierform",
@@ -6241,7 +8193,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tierfreundschaft",
@@ -6267,7 +8227,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:todeskreis",
@@ -6293,7 +8261,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:todesschutz",
@@ -6318,7 +8294,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:todeswolke",
@@ -6343,7 +8327,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:toedliches-phantom",
@@ -6367,7 +8359,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 5. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 4. um 1W10.",
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tor",
@@ -6393,7 +8393,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tote-beleben",
@@ -6418,7 +8426,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:tote-erwecken",
@@ -6444,7 +8460,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:traum",
@@ -6470,7 +8494,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:treuer-hund",
@@ -6494,7 +8526,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:trugbild-projizieren",
@@ -6519,7 +8559,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unauffindbarkeit",
@@ -6545,7 +8593,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unheimlicher-strahl",
@@ -6569,7 +8625,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "warlock"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unheimliches-schicksal",
@@ -6593,7 +8657,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unsichtbarer-diener",
@@ -6619,7 +8691,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unsichtbares-sehen",
@@ -6645,7 +8725,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unsichtbarkeit",
@@ -6672,7 +8760,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:untote-erschaffen",
@@ -6698,7 +8794,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unverwuestliche-sphaere",
@@ -6722,7 +8826,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:unwiderstehlicher-tanz",
@@ -6747,7 +8859,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:vampirgriff",
@@ -6772,7 +8892,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verarbeitung",
@@ -6796,7 +8924,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verbannung",
@@ -6824,7 +8960,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "paladin",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verbergen",
@@ -6848,7 +8992,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verbuendeter-aus-den-ebenen",
@@ -6872,7 +9024,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verderben",
@@ -6897,7 +9057,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:vergroessern-verkleinern",
@@ -6922,7 +9090,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verlangsamen",
@@ -6947,7 +9123,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verschonung-der-sterbenden",
@@ -6971,7 +9155,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verschwimmen",
@@ -6996,7 +9188,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verstaendigung",
@@ -7022,7 +9222,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verstricken",
@@ -7046,7 +9254,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:vertrauten-finden",
@@ -7070,7 +9286,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verwandlung",
@@ -7097,7 +9321,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:verwirrung",
@@ -7124,7 +9356,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:vollstaendige-genesung",
@@ -7150,7 +9390,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:vorahnung",
@@ -7174,7 +9422,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:voraussicht",
@@ -7201,7 +9457,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:vorbestimmtes-trugbild",
@@ -7226,7 +9490,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:waechter-und-hueter",
@@ -7251,7 +9523,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:waechtergeister",
@@ -7275,7 +9555,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 4. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 3. um 1W8.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:waffe-des-glaubens",
@@ -7299,7 +9587,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 3. Grades oder höher nutzt, erhöht sich der Schaden alle zwei Grade über dem 2. um 1W8.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wahre-auferstehung",
@@ -7324,7 +9620,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wahre-verwandlung",
@@ -7350,7 +9654,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "warlock",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wahrer-blick",
@@ -7378,7 +9690,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:waende-passieren",
@@ -7402,7 +9722,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wasser-atmen",
@@ -7429,7 +9757,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard",
       "ranger",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wasser-erschaffen-oder-zerstoeren",
@@ -7454,7 +9790,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wasser-kontrollieren",
@@ -7480,7 +9824,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:weg-finden",
@@ -7506,7 +9858,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:weihen",
@@ -7530,7 +9890,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:weissagung",
@@ -7554,7 +9922,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wesen-des-waldes-beschwoeren",
@@ -7579,7 +9955,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wetterkontrolle",
@@ -7605,7 +9989,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "cleric",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:widerstand",
@@ -7630,7 +10022,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wiederbeleben",
@@ -7655,7 +10055,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wiedergeburt",
@@ -7679,7 +10087,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:windstoss",
@@ -7705,7 +10121,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:windwall",
@@ -7730,7 +10154,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "druid",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:windwandeln",
@@ -7754,7 +10186,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "druid"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:winzige-huette",
@@ -7779,7 +10219,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "bard",
       "wizard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wort-der-macht-betaeubung",
@@ -7806,7 +10254,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wort-der-macht-tod",
@@ -7833,7 +10289,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wunden-heilen",
@@ -7861,7 +10325,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "paladin",
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wunden-verursachen",
@@ -7885,7 +10357,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 2. Grades oder höher nutzt, steigt der Schaden für jeden Grad über dem 1. um 1W10.",
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:wunsch",
@@ -7910,7 +10390,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zeichen-des-jaegers",
@@ -7934,7 +10422,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": "Wirkst du diesen Zauber, indem du einen Zauberplatz des 3. oder 4. Grades nutzt, kannst du die Konzentration auf diesen Zauber bis zu acht Stunden aufrechterhalten.\n\nBei einem Zauberplatz des 5. Grades oder höher kannst du die Konzentration auf diesen Zauber bis zu 24 Stunden aufrechterhalten.",
     "classes": [
       "ranger"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zeitstopp",
@@ -7959,7 +10455,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "classes": [
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zerbersten",
@@ -7986,7 +10490,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zielsicherer-schlag",
@@ -8013,7 +10525,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zone-der-wahrheit",
@@ -8039,7 +10559,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "bard",
       "cleric",
       "paladin"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zungen",
@@ -8067,7 +10595,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric",
       "wizard",
       "sorcerer"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zutritt-verwehren",
@@ -8091,7 +10627,15 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "cleric"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   },
   {
     "id": "2014:zwang",
@@ -8115,6 +10659,14 @@ export const SRD51_SPELLS: readonly Spell[] = [
     "higherLevels": null,
     "classes": [
       "bard"
-    ]
+    ],
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    }
   }
 ];

@@ -4,6 +4,7 @@ import type { EffectChange } from '../effects/effectChange';
 import type { RechargeTrigger } from '../rest/resourcePool';
 import type { CharacterClass } from './characterClass';
 import type { ContentSource } from './contentSource';
+import { type EntryMechanics, hasEntryMechanics, NO_ENTRY_MECHANICS } from './entryMechanics';
 import { slugify } from './slug';
 
 /**
@@ -42,6 +43,8 @@ export interface Feature {
   readonly effects: readonly FeatureEffect[];
   /** Begrenzte Anwendungen; null = keine */
   readonly uses: FeatureUses | null;
+  /** Ausgelöste und gewährte Wirkungen */
+  readonly mechanics: EntryMechanics;
 }
 
 /** Wie viele Optionen ein Merkmal auf einer Stufe zulässt */
@@ -121,15 +124,19 @@ export interface FeatureUses {
   readonly recharge: RechargeTrigger;
 }
 
+type MechanicsFields = Pick<Feature, 'choice' | 'effects' | 'uses' | 'mechanics'>;
+
 /** Ein Merkmal ohne Mechanik: keine Wahl, keine Wirkung, keine Anwendungen */
-export const NO_MECHANICS = { choice: null, effects: [], uses: null } as const satisfies Pick<
-  Feature,
-  'choice' | 'effects' | 'uses'
->;
+export const NO_MECHANICS: MechanicsFields = { choice: null, effects: [], uses: null, mechanics: NO_ENTRY_MECHANICS };
 
 /** Hat das Merkmal etwas, das die App rechnet oder abfragt? */
-export function hasMechanics(feature: Pick<Feature, 'choice' | 'effects' | 'uses'>): boolean {
-  return feature.choice !== null || feature.effects.length > 0 || feature.uses !== null;
+export function hasMechanics(feature: MechanicsFields): boolean {
+  return (
+    feature.choice !== null ||
+    feature.effects.length > 0 ||
+    feature.uses !== null ||
+    hasEntryMechanics(feature.mechanics)
+  );
 }
 
 /** Talente heißen eindeutig; alle anderen Merkmale werden über ihre Herkunft eindeutig („zwerg-dunkelsicht“). */
@@ -148,6 +155,12 @@ export function keepingMechanics(base: readonly Feature[], combined: readonly Fe
     const original = originals.get(keyOf(feature));
     return original === undefined || hasMechanics(feature)
       ? feature
-      : { ...feature, choice: original.choice, effects: original.effects, uses: original.uses };
+      : {
+          ...feature,
+          choice: original.choice,
+          effects: original.effects,
+          uses: original.uses,
+          mechanics: original.mechanics,
+        };
   });
 }

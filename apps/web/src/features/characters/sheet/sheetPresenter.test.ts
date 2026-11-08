@@ -57,7 +57,7 @@ describe('effectRows', () => {
       name: 'Segnen',
       source: 'spell',
       changes: [],
-      duration: { kind: 'rounds', remaining: 7, tickOn: 'endOfTurn', anchorId: 'aldric' },
+      duration: { kind: 'rounds', remaining: 7, total: 10, tickOn: 'endOfTurn', anchorId: 'aldric' },
       concentrationOf: 'aldric',
     };
 

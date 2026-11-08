@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ENTRY_MECHANICS } from './entryMechanics';
 import type { Feature } from './feature';
 import { type Species, speciesTraitsOf, subspeciesOf } from './species';
 
@@ -34,6 +35,7 @@ function aTrait(changes: Partial<Feature>): Feature {
     choice: null,
     effects: [],
     uses: null,
+    mechanics: NO_ENTRY_MECHANICS,
     description: '',
     ...changes,
   };

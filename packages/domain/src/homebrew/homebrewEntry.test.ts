@@ -93,6 +93,7 @@ describe('createHomebrewEntry', () => {
 describe('Homebrew als Kompendium-Eintrag', () => {
   it('erhält eine lesbare, eindeutige Kennung mit Quelle Homebrew', () => {
     expect(homebrewSpell(anEntry())).toMatchObject({
+      mechanics: { actions: [], toggles: [], grants: { spells: [], savingThrows: [] } },
       id: 'homebrew:feenstaub-1a2b3c4d',
       slug: 'feenstaub-1a2b3c4d',
       source: 'homebrew',

@@ -1,4 +1,5 @@
 import {
+  addEffect,
   adjustDeathSaves,
   castSpell,
   type CharacterSpell,
@@ -6,6 +7,8 @@ import {
   type CharacterState,
   damageCharacter,
   type DeathSaveMark,
+  type Effect,
+  endEffect,
   findPool,
   finishLongRest,
   finishShortRest,
@@ -24,6 +27,7 @@ import {
   spendRolledHitDie,
   WildShapeError,
 } from '@dnd/domain';
+import type { IdGenerator } from '../ports/idGenerator';
 
 /** Was am Tisch passiert – als Delta-Kommandos, damit gleichzeitige Änderungen nicht kollidieren */
 export type StateChange =
@@ -32,6 +36,9 @@ export type StateChange =
   /** `poolId` null: Zaubertrick oder Ritual */
   | { readonly kind: 'castSpell'; readonly spellId: string; readonly poolId: string | null }
   | { readonly kind: 'endConcentration' }
+  /** Setzt nur der Server aus der Mechanik eines Eintrags, der Client darf keine Wirkungen frei erfinden. */
+  | { readonly kind: 'applyEffect'; readonly effect: Omit<Effect, 'id'> }
+  | { readonly kind: 'endEffect'; readonly effectId: string }
   | { readonly kind: 'damage'; readonly amount: number }
   | { readonly kind: 'heal'; readonly amount: number }
   | { readonly kind: 'temporaryHitPoints'; readonly amount: number }
@@ -61,6 +68,7 @@ export interface StateChangeContext {
   readonly constitutionModifier: number;
   /** Aus Merkmalen wie Kampf-Tiergestalt; null ohne */
   readonly slotHealing: SlotHealing | null;
+  readonly ids: IdGenerator;
 }
 
 export function applyStateChange(
@@ -70,15 +78,8 @@ export function applyStateChange(
 ): CharacterState {
   switch (change.kind) {
     case 'spendResource':
-      return {
-        ...state,
-        resourcesUsed: spendResource(findPool(context.pools, change.poolId), state.resourcesUsed, change.amount),
-      };
     case 'regainResource':
-      return {
-        ...state,
-        resourcesUsed: regainResource(findPool(context.pools, change.poolId), state.resourcesUsed, change.amount),
-      };
+      return applyResourceChange(state, change, context);
     case 'castSpell':
       if (context.castingBlocked) {
         throw new WildShapeError('noSpellcasting');
@@ -89,14 +90,31 @@ export function applyStateChange(
       });
     case 'endConcentration':
       return { ...state, concentratingOn: null };
+    case 'applyEffect':
+      return addEffect(state, { ...change.effect, id: context.ids.next() });
+    case 'endEffect':
+      return endEffect(state, change.effectId);
     default:
       return applyHitPointChange(state, change, context);
   }
 }
 
+const RESOURCE_CHANGES = { spendResource, regainResource };
+
+function applyResourceChange(
+  state: CharacterState,
+  change: { readonly kind: keyof typeof RESOURCE_CHANGES; readonly poolId: string; readonly amount: number },
+  context: StateChangeContext,
+): CharacterState {
+  const pool = findPool(context.pools, change.poolId);
+  return { ...state, resourcesUsed: RESOURCE_CHANGES[change.kind](pool, state.resourcesUsed, change.amount) };
+}
+
 type HitPointChange = Exclude<
   StateChange,
-  { readonly kind: 'spendResource' | 'regainResource' | 'castSpell' | 'endConcentration' }
+  {
+    readonly kind: 'spendResource' | 'regainResource' | 'castSpell' | 'endConcentration' | 'applyEffect' | 'endEffect';
+  }
 >;
 
 function applyHitPointChange(state: CharacterState, change: HitPointChange, context: StateChangeContext) {

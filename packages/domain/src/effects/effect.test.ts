@@ -14,6 +14,7 @@ function anEffect(id: string, duration: EffectDuration, overrides: Partial<Effec
 const rounds = (remaining: number, anchorId = 'marik'): EffectDuration => ({
   kind: 'rounds',
   remaining,
+  total: 10,
   tickOn: 'startOfTurn',
   anchorId,
 });
@@ -21,7 +22,7 @@ const rounds = (remaining: number, anchorId = 'marik'): EffectDuration => ({
 describe('effectsAfterTurnBoundary', () => {
   it('zählt Effekte des Ankers um eine Runde herunter', () => {
     const { active } = effectsAfterTurnBoundary([anEffect('segnen', rounds(10))], {
-      combatantId: 'marik',
+      anchorId: 'marik',
       boundary: 'startOfTurn',
     });
 
@@ -30,7 +31,7 @@ describe('effectsAfterTurnBoundary', () => {
 
   it('lässt einen Effekt mit der letzten Runde ablaufen', () => {
     const { expired } = effectsAfterTurnBoundary([anEffect('schild', rounds(1))], {
-      combatantId: 'marik',
+      anchorId: 'marik',
       boundary: 'startOfTurn',
     });
 
@@ -40,7 +41,7 @@ describe('effectsAfterTurnBoundary', () => {
   it('ignoriert Züge anderer Kampfteilnehmer und andere Zuggrenzen', () => {
     const effects = [anEffect('segnen', rounds(3)), anEffect('hast', rounds(3, 'goblin'))];
 
-    const { active } = effectsAfterTurnBoundary(effects, { combatantId: 'goblin', boundary: 'endOfTurn' });
+    const { active } = effectsAfterTurnBoundary(effects, { anchorId: 'goblin', boundary: 'endOfTurn' });
 
     expect(active).toEqual(effects);
   });

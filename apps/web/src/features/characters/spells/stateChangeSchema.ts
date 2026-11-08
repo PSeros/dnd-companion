@@ -23,6 +23,7 @@ const changeSchema = z.discriminatedUnion('kind', [
     poolId: poolId.nullable(),
   }),
   z.strictObject({ kind: z.literal('endConcentration') }),
+  z.strictObject({ kind: z.literal('endEffect'), effectId: z.string().min(1).max(MAX_ID_LENGTH) }),
   z.strictObject({ kind: z.literal('damage'), amount }),
   z.strictObject({ kind: z.literal('heal'), amount }),
   z.strictObject({ kind: z.literal('temporaryHitPoints'), amount }),

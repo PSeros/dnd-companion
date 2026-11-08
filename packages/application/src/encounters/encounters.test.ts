@@ -1,4 +1,4 @@
-import { CampaignPermissionError, EncounterError } from '@dnd/domain';
+import { CampaignPermissionError, type Effect, EncounterError } from '@dnd/domain';
 import { aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { ConcurrentModificationError, EncounterNotFoundError } from '../errors';
@@ -75,6 +75,57 @@ async function aRunningFight(table: Table): Promise<void> {
   });
   await table.change({ kind: 'start' });
 }
+
+describe('Wirkungen im Kampf', () => {
+  const blessing = (anchorId: string, remaining: number): Omit<Effect, 'id'> => ({
+    name: 'Segnen',
+    source: 'spell',
+    changes: [],
+    duration: { kind: 'rounds', remaining, total: 10, tickOn: 'startOfTurn', anchorId },
+  });
+
+  async function aBlessedFight(remaining: number) {
+    const table = await aTable();
+    await aRunningFight(table);
+    await table.bed.changeState.execute({
+      actorId: table.lyra,
+      characterId: table.characterId,
+      change: { kind: 'applyEffect', effect: blessing(table.characterId, remaining) },
+    });
+    const effects = async () =>
+      (await table.bed.getCharacter.execute({ actorId: table.lyra, characterId: table.characterId })).character.state
+        .effects;
+    return { ...table, effects };
+  }
+
+  it('Given eine Wirkung von Elaria, When ein Gegner dran ist, Then läuft sie noch nicht herunter', async () => {
+    const { change, effects } = await aBlessedFight(2);
+
+    await change({ kind: 'next' });
+
+    expect((await effects()).map(({ duration }) => duration)).toMatchObject([{ remaining: 2 }]);
+  });
+
+  it('Given eine Wirkung von Elaria, When ihr Zug wieder beginnt, Then ist sie eine Runde kürzer', async () => {
+    const { change, effects } = await aBlessedFight(2);
+    await change({ kind: 'next' });
+    await change({ kind: 'next' });
+
+    await change({ kind: 'next' });
+
+    expect((await effects()).map(({ duration }) => duration)).toMatchObject([{ remaining: 1, total: 10 }]);
+  });
+
+  it('Given die letzte Runde, When Elarias Zug wieder beginnt, Then endet die Wirkung', async () => {
+    const { change, effects } = await aBlessedFight(1);
+    await change({ kind: 'next' });
+    await change({ kind: 'next' });
+
+    await change({ kind: 'next' });
+
+    expect(await effects()).toEqual([]);
+  });
+});
 
 describe('Gespeicherte Kämpfe', () => {
   it('Given zwei gespeicherte Kämpfe, When die SL die Liste öffnet, Then stehen beide mit Gegnern darin', async () => {

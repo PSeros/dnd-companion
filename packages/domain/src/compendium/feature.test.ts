@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { type Feature, featureSlug, keepingMechanics, NO_MECHANICS } from './feature';
+import { NO_ENTRY_MECHANICS } from './entryMechanics';
+import { type Feature, featureSlug, hasMechanics, keepingMechanics, NO_MECHANICS } from './feature';
 
 const aFeature = (changes: Pick<Feature, 'name'>): Feature => ({
   id: `2014:paladin-${changes.name.toLowerCase()}`,
@@ -28,7 +29,28 @@ describe('featureSlug', () => {
   });
 });
 
+describe('hasMechanics', () => {
+  it('Given nur einen Schalter, Then hat das Merkmal Mechanik', () => {
+    const feature = {
+      ...aFeature({ name: 'Schalter' }),
+      mechanics: { ...NO_ENTRY_MECHANICS, toggles: [{ changes: [] }] },
+    };
+
+    expect(hasMechanics(feature)).toBe(true);
+  });
+});
+
 describe('keepingMechanics', () => {
+  it('Given ein Paketmerkmal ohne Mechanik, When es das SRD ersetzt, Then bleiben die Wirkungen des SRD', () => {
+    const mechanics = { ...NO_ENTRY_MECHANICS, toggles: [{ changes: [] }] };
+    const srd = { ...aFeature({ name: 'Wut' }), mechanics };
+    const pack = { ...aFeature({ name: 'Wut' }), source: 'pack:vault' as const };
+
+    const [result] = keepingMechanics([srd], [pack]);
+
+    expect(result?.mechanics).toEqual(mechanics);
+  });
+
   it('Given ein Paketmerkmal ohne Mechanik mit gleicher Kennung, When es das SRD ersetzt, Then bleibt die Wahl des SRD', () => {
     const choice = {
       source: { kind: 'options', origin: 'Kampfstil', names: null },

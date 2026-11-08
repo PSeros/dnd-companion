@@ -7,6 +7,7 @@ import {
   type Feature,
   featureSlug,
   type Item,
+  NO_ENTRY_MECHANICS,
   parseSpellComponents,
   slugify,
   type Species,
@@ -36,6 +37,7 @@ export function toSpell(entry: SpellPackEntry, description: string, pack: Conten
     classes: entry.classes,
     description,
     higherLevels: entry.higherLevels?.trim() ?? null,
+    mechanics: NO_ENTRY_MECHANICS,
   };
 }
 
@@ -65,6 +67,7 @@ const NO_OWNER = {
   choice: null,
   effects: [],
   uses: null,
+  mechanics: NO_ENTRY_MECHANICS,
 } as const;
 
 function featureFields(entry: FeaturePackEntry, edition: Edition): FeatureFields {

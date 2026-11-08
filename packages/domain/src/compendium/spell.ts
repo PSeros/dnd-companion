@@ -1,5 +1,6 @@
 import type { Edition } from '../campaign/edition';
 import type { ContentSource } from './contentSource';
+import type { EntryMechanics } from './entryMechanics';
 
 export const SPELL_SCHOOLS = [
   'abjuration',
@@ -55,6 +56,8 @@ export interface Spell {
   readonly description: string;
   /** Markdown, null = keine Verstärkung auf höheren Graden */
   readonly higherLevels: string | null;
+  /** Leer: Der Zauber wirkt nur als Text. */
+  readonly mechanics: EntryMechanics;
 }
 
 /** Komponenten in der Schreibweise des Regelwerks: „V, G, M (eine Prise Schwefel)“ */

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { NO_ARMOR, type WornArmor } from '../armor/wornArmor';
 import type { ClassDescription } from '../compendium/classDescription';
+import { NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
 import type { Feature } from '../compendium/feature';
 import type { Species } from '../compendium/species';
 import { rulesetFor } from '../ruleset/rulesetFor';
@@ -29,6 +30,7 @@ const aFeature = (changes: Partial<Feature> & Pick<Feature, 'name'>): Feature =>
   choice: null,
   effects: [],
   uses: null,
+  mechanics: NO_ENTRY_MECHANICS,
   ...changes,
 });
 

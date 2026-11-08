@@ -4,17 +4,23 @@ import {
   type CharacterId,
   castingBlockedByWildShape,
   companionsAfterLongRest,
+  concentrationEnded,
   druidLevelOf,
+  effectsAfterConcentrationEnds,
   type RestContext,
   resolveBuild,
   rulesetFor,
   type Spell,
   type UserId,
   withCompanions,
+  withoutConcentrationEffects,
   withState,
 } from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
+import type { IdGenerator } from '../ports/idGenerator';
+import type { Repositories } from '../ports/unitOfWork';
+import { retryOnConflict } from '../encounters/encounterAccess';
 import { recordHeroChange } from '../encounters/recordHeroChange';
 import { buildCatalogFor } from './buildOptions';
 import { characterSheet } from './characterSheet';
@@ -25,7 +31,7 @@ import { wildShapeRulesOf } from './wildShapeView';
 
 /** Plätze und Ressourcen abhaken, Zauber wirken, TP ändern, Todesrettungswürfe, Rasten – nur der Besitzer */
 export class ChangeCharacterState {
-  constructor(private readonly deps: CompendiumDeps & { readonly clock: Clock }) {}
+  constructor(private readonly deps: CompendiumDeps & { readonly clock: Clock; readonly ids: IdGenerator }) {}
 
   async execute(input: {
     readonly actorId: UserId;
@@ -33,16 +39,47 @@ export class ChangeCharacterState {
     readonly change: StateChange;
   }): Promise<void> {
     const spells = await spellcastingContext(this.deps, input.actorId);
-    await this.deps.unitOfWork.run(async (repositories) => {
-      const { characters } = repositories;
-      const character = await loadOwnCharacter(characters, input);
-      const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
-      const context = changeContextOf(character, { catalog, spellById: spells.spellOf(character.edition) });
-      const state = applyStateChange(character.state, input.change, context);
-      const now = this.deps.clock.now();
-      await characters.save(withState(restedCompanions(character, { change: input.change, now }), state, now));
-      await recordHeroChange(repositories, { character, state, change: input.change });
-    });
+    await retryOnConflict(() =>
+      this.deps.unitOfWork.run(async (repositories) => {
+        const { characters } = repositories;
+        const character = await loadOwnCharacter(characters, input);
+        const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
+        const context = changeContextOf(character, {
+          catalog,
+          spellById: spells.spellOf(character.edition),
+          ids: this.deps.ids,
+        });
+        const changed = applyStateChange(character.state, input.change, context);
+        const ended = concentrationEnded(character.state, changed);
+        const state = ended ? withoutConcentrationEffects(changed, character.id) : changed;
+        const now = this.deps.clock.now();
+        await characters.save(withState(restedCompanions(character, { change: input.change, now }), state, now));
+        if (ended) {
+          await endEffectsOnOtherTargets(repositories, { caster: character, now });
+        }
+        await recordHeroChange(repositories, { character, state, change: input.change });
+      }),
+    );
+  }
+}
+
+/** Die übrigen Ziele im Abenteuer verlieren die gebundenen Wirkungen; das Weck-Ereignis lädt ihre Bögen neu. */
+async function endEffectsOnOtherTargets(
+  repositories: Pick<Repositories, 'characters' | 'events'>,
+  input: { readonly caster: Character; readonly now: Date },
+): Promise<void> {
+  const { id, campaignId } = input.caster;
+  if (campaignId === null) {
+    return;
+  }
+  const targets = (await repositories.characters.findByCampaign(campaignId)).filter(
+    (hero) => hero.id !== id && effectsAfterConcentrationEnds(hero.state.effects, id).expired.length > 0,
+  );
+  for (const target of targets) {
+    await repositories.characters.save(withState(target, withoutConcentrationEffects(target.state, id), input.now));
+  }
+  if (targets.length > 0) {
+    await repositories.events.record(campaignId, []);
   }
 }
 
@@ -59,7 +96,11 @@ function restedCompanions(
 /** Was der berechnete Bogen und die Merkmale für die Änderung beisteuern */
 function changeContextOf(
   character: Character,
-  context: { readonly catalog: BuildCatalog; readonly spellById: (id: string) => Spell | null },
+  context: {
+    readonly catalog: BuildCatalog;
+    readonly spellById: (id: string) => Spell | null;
+    readonly ids: IdGenerator;
+  },
 ): StateChangeContext {
   const { catalog } = context;
   const sheet = characterSheet(character, catalog);
@@ -80,5 +121,6 @@ function changeContextOf(
     rest,
     constitutionModifier: sheet?.abilities.constitution.modifier ?? 0,
     slotHealing: wildShapeRulesOf(character, { catalog, campaignRules: null })?.boosts.slotHealing ?? null,
+    ids: context.ids,
   };
 }

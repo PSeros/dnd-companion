@@ -3,6 +3,14 @@ import { parseSpellChange } from './spellChangeSchema';
 import { parseStateChange } from './stateChangeSchema';
 
 describe('parseStateChange', () => {
+  it('Given das Ende einer Wirkung, When geprüft wird, Then kommt es unverändert durch', () => {
+    expect(parseStateChange({ kind: 'endEffect', effectId: 'e1' })).toEqual({ kind: 'endEffect', effectId: 'e1' });
+  });
+
+  it('Given eine selbst gebaute Wirkung, When geprüft wird, Then wird sie abgelehnt', () => {
+    expect(parseStateChange({ kind: 'applyEffect', effect: { name: 'Allmacht' } })).toBeNull();
+  });
+
   it('Given ein Zauber mit Platz, When geprüft wird, Then kommt er unverändert durch', () => {
     expect(parseStateChange({ kind: 'castSpell', spellId: '2014:licht', poolId: 'spellSlot:1' })).toEqual({
       kind: 'castSpell',

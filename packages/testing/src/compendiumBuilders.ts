@@ -6,6 +6,7 @@ import {
   type Feature,
   type Item,
   type Monster,
+  NO_ENTRY_MECHANICS,
   type Species,
   type Spell,
 } from '@dnd/domain';
@@ -28,6 +29,7 @@ export function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
     classes: ['wizard'],
     description: 'Beschreibung.',
     higherLevels: null,
+    mechanics: NO_ENTRY_MECHANICS,
     ...overrides,
   };
 }
@@ -61,6 +63,7 @@ export function aFeature(overrides: Partial<Feature> & Pick<Feature, 'name'>): F
     choice: null,
     effects: [],
     uses: null,
+    mechanics: NO_ENTRY_MECHANICS,
     description: 'Beschreibung.',
     ...overrides,
   };

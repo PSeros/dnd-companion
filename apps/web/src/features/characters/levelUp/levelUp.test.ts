@@ -1,4 +1,11 @@
-import { type BuildCatalog, type CharacterBuild, EMPTY_BUILD, freshCharacterState, type LevelUp } from '@dnd/domain';
+import {
+  type BuildCatalog,
+  type CharacterBuild,
+  EMPTY_BUILD,
+  freshCharacterState,
+  type LevelUp,
+  NO_ENTRY_MECHANICS,
+} from '@dnd/domain';
 import { aClass } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import type { SpellOption } from '../spells/PrepareSpellsDialog';
@@ -154,6 +161,7 @@ describe('newFeaturesAt', () => {
         choice: null,
         effects: [],
         uses: null,
+        mechanics: NO_ENTRY_MECHANICS,
       }) as const;
     const features = [
       feature('Tiergestalt', 2),

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ENTRY_MECHANICS } from './entryMechanics';
 import { type ClassTable, classFeaturesOf, classGroupsOf, classTableValue } from './classDescription';
 import type { Feature } from './feature';
 
@@ -19,6 +20,7 @@ function aFeature(changes: Partial<Feature>): Feature {
     choice: null,
     effects: [],
     uses: null,
+    mechanics: NO_ENTRY_MECHANICS,
     description: '',
     ...changes,
   };

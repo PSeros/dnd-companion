@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
 import type { Background } from '../compendium/background';
 import type { ClassDescription } from '../compendium/classDescription';
 import type { Feature } from '../compendium/feature';
@@ -23,6 +24,7 @@ function aFeature(changes: Partial<Feature> & Pick<Feature, 'name'>): Feature {
     choice: null,
     effects: [],
     uses: null,
+    mechanics: NO_ENTRY_MECHANICS,
     description: '',
     ...changes,
   };

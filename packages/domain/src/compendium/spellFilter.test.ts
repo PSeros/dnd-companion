@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ENTRY_MECHANICS } from './entryMechanics';
 import type { Spell } from './spell';
 import { filterSpells } from './spellFilter';
 
@@ -19,6 +20,7 @@ function aSpell(overrides: Partial<Spell> & Pick<Spell, 'name'>): Spell {
     classes: ['wizard'],
     description: '',
     higherLevels: null,
+    mechanics: NO_ENTRY_MECHANICS,
     ...overrides,
   };
 }

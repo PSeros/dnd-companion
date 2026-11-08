@@ -7,6 +7,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-kampfrausch",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 1,
@@ -25,6 +33,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-ungeruestete-verteidigung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 1,
@@ -60,6 +76,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-ruecksichtsloser-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 2,
@@ -78,6 +102,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-gefahrengespuer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 2,
@@ -96,6 +128,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-urtuemlicher-pfad",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 3,
@@ -114,6 +154,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 4,
@@ -132,6 +180,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-zusaetzlicher-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 5,
@@ -150,6 +206,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-schnelle-bewegung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 5,
@@ -180,6 +244,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-wilder-instinkt",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 7,
@@ -198,6 +270,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-brutaler-kritischer-treffer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 9,
@@ -216,6 +296,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-unerbittlicher-kampfrausch",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 11,
@@ -234,6 +322,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-anhaltender-kampfrausch",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 15,
@@ -252,6 +348,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-unbaendige-staerke",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 18,
@@ -270,6 +374,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barbar-meister-der-wildnis",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 20,
@@ -288,6 +400,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "pfad-des-berserkers-raserei",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 3,
@@ -306,6 +426,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "pfad-des-berserkers-geistloser-kampfrausch",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 6,
@@ -324,6 +452,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "pfad-des-berserkers-einschuechternde-praesenz",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 10,
@@ -342,6 +478,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "pfad-des-berserkers-vergeltung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "barbarian",
     "species": null,
     "level": 14,
@@ -360,6 +504,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 1,
@@ -378,6 +530,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-bardische-inspiration",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 1,
@@ -396,6 +556,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-alleskoenner",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 2,
@@ -414,6 +582,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-lied-der-erholung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 2,
@@ -432,6 +608,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-bardenschule",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -450,6 +634,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-expertise",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -486,6 +678,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 4,
@@ -504,6 +704,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-quelle-der-inspiration",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 5,
@@ -522,6 +730,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-bannlied",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 6,
@@ -540,6 +756,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-magische-geheimnisse",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 10,
@@ -558,6 +782,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "barde-ueberlegene-inspiration",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 20,
@@ -576,6 +808,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-des-wissens-zusaetzliches-wissen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -594,6 +834,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-des-wissens-schneidende-worte",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -612,6 +860,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-des-wissens-zusaetzliche-magische-geheimnisse",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 6,
@@ -630,6 +886,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-des-wissens-grenzenlose-begabung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "bard",
     "species": null,
     "level": 14,
@@ -648,6 +912,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kleriker-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -666,6 +938,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kleriker-goettliche-domaene",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -684,6 +964,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kleriker-goettliche-macht-fokussieren",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 2,
@@ -702,6 +990,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kleriker-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 4,
@@ -720,6 +1016,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kleriker-untote-zerstoeren",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 5,
@@ -738,6 +1042,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kleriker-goettliche-intervention",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 10,
@@ -756,6 +1068,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "domaene-des-lebens-zusaetzliche-uebung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -774,6 +1094,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "domaene-des-lebens-juenger-des-lebens",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -792,6 +1120,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "domaene-des-lebens-goettliche-macht-fokussieren-leben-erhalten",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 2,
@@ -810,6 +1146,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "domaene-des-lebens-gesegneter-heiler",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 6,
@@ -828,6 +1172,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "domaene-des-lebens-goettlicher-schlag",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 8,
@@ -846,6 +1198,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "domaene-des-lebens-hoechste-heilung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "cleric",
     "species": null,
     "level": 17,
@@ -864,6 +1224,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-druidisch",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -882,6 +1250,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -900,6 +1276,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-tiergestalt",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 2,
@@ -918,6 +1302,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-druidenzirkel",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 2,
@@ -936,6 +1328,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 4,
@@ -954,6 +1354,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-zeitloser-koerper",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 18,
@@ -972,6 +1380,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-in-tiergestalt-zaubern",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 18,
@@ -990,6 +1406,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "druide-erzdruide",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 20,
@@ -1008,6 +1432,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zirkel-des-landes-zusaetzlicher-zaubertrick",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 2,
@@ -1026,6 +1458,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zirkel-des-landes-natuerliche-erholung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 2,
@@ -1044,6 +1484,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zirkel-des-landes-zauber-des-zirkels",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -1062,6 +1510,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zirkel-des-landes-sicherer-schritt",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 6,
@@ -1080,6 +1536,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zirkel-des-landes-schutz-der-natur",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 10,
@@ -1098,6 +1562,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zirkel-des-landes-heiligtum-der-natur",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "druid",
     "species": null,
     "level": 14,
@@ -1116,6 +1588,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-kampfstil",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1152,6 +1632,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kampfstil-bogenschiessen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1177,6 +1665,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kampfstil-duellieren",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1202,6 +1698,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kampfstil-kampf-mit-grossen-waffen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1220,6 +1724,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kampfstil-leibwache",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1238,6 +1750,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kampfstil-verteidigung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1268,6 +1788,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kampfstil-zwei-waffen-kampf",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1286,6 +1814,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-durchschnaufen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -1304,6 +1840,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-tatendrang",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 2,
@@ -1322,6 +1866,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-kampfarchetypen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 3,
@@ -1340,6 +1892,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 4,
@@ -1358,6 +1918,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-zusaetzlicher-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 5,
@@ -1376,6 +1944,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "kaempfer-unbeugsamkeit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 9,
@@ -1394,6 +1970,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "champion-verbesserter-kritischer-treffer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 3,
@@ -1412,6 +1996,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "champion-bemerkenswerter-athlet",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 7,
@@ -1430,6 +2022,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "champion-weiterer-kampfstil",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 10,
@@ -1459,6 +2059,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "champion-ueberlegener-kritischer-treffer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 15,
@@ -1477,6 +2085,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "champion-ueberlebender",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "fighter",
     "species": null,
     "level": 18,
@@ -1495,6 +2111,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-ungeruestete-verteidigung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 1,
@@ -1530,6 +2154,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-kampfkuenste",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 1,
@@ -1548,6 +2180,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-ki",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 2,
@@ -1566,6 +2206,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-ungeruestete-bewegung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 2,
@@ -1584,6 +2232,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-klostertradition",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 3,
@@ -1602,6 +2258,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-geschosse-abwehren",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 3,
@@ -1620,6 +2284,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 8,
@@ -1638,6 +2310,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-sturz-abfedern",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 4,
@@ -1656,6 +2336,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-zusaetzlicher-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 5,
@@ -1674,6 +2362,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-betaeubender-schlag",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 5,
@@ -1692,6 +2388,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-ki-schlaege",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 6,
@@ -1710,6 +2414,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-entrinnen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 7,
@@ -1728,6 +2440,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-ruhiger-geist",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 7,
@@ -1746,6 +2466,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-reinheit-des-koerpers",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 10,
@@ -1764,6 +2492,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-sprache-von-sonne-und-mond",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 13,
@@ -1782,6 +2518,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-diamantseele",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 14,
@@ -1800,6 +2544,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-zeitloser-koerper",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 15,
@@ -1818,6 +2570,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-geist-ueber-koerper",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 18,
@@ -1836,6 +2596,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "moench-perfektes-selbst",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 20,
@@ -1854,6 +2622,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "weg-der-offenen-hand-technik-der-offenen-hand",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 3,
@@ -1872,6 +2648,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "weg-der-offenen-hand-unversehrtheit-des-koerpers",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 6,
@@ -1890,6 +2674,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "weg-der-offenen-hand-innere-ruhe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 11,
@@ -1908,6 +2700,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "weg-der-offenen-hand-vibrierende-handflaeche",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "monk",
     "species": null,
     "level": 17,
@@ -1926,6 +2726,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-goettliches-gespuer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 1,
@@ -1944,6 +2752,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-handauflegen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 1,
@@ -1962,6 +2778,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-kampfstil",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 2,
@@ -1996,6 +2820,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 2,
@@ -2014,6 +2846,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-goettliches-niederstrecken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 2,
@@ -2032,6 +2872,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-goettliche-gesundheit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -2050,6 +2898,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-heiliger-schwur",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -2068,6 +2924,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 4,
@@ -2086,6 +2950,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-zusaetzlicher-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 5,
@@ -2104,6 +2976,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-aura-des-schutzes",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 6,
@@ -2122,6 +3002,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-aura-der-tapferkeit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 10,
@@ -2140,6 +3028,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-verbessertes-goettliches-niederstrecken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 11,
@@ -2158,6 +3054,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "paladin-reinigende-beruehrung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 14,
@@ -2176,6 +3080,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schwur-der-hingabe-lehren-der-hingabe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -2194,6 +3106,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schwur-der-hingabe-schwurzauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -2212,6 +3132,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schwur-der-hingabe-goettliche-macht-fokussieren",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -2230,6 +3158,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schwur-der-hingabe-aura-der-hingabe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 7,
@@ -2248,6 +3184,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schwur-der-hingabe-reinheit-des-geistes",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 15,
@@ -2266,6 +3210,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schwur-der-hingabe-heiliger-nimbus",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "paladin",
     "species": null,
     "level": 20,
@@ -2284,6 +3236,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-erzfeind",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 1,
@@ -2302,6 +3262,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-bevorzugtes-gelaende",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 1,
@@ -2320,6 +3288,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-kampfstil",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 2,
@@ -2354,6 +3330,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 2,
@@ -2372,6 +3356,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-waldlaeuferarchetyp",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 3,
@@ -2390,6 +3382,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-urtuemliche-wahrnehmung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 3,
@@ -2408,6 +3408,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 4,
@@ -2426,6 +3434,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-zusaetzlicher-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 5,
@@ -2444,6 +3460,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-sicherer-schritt",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 8,
@@ -2462,6 +3486,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-tarnung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 10,
@@ -2480,6 +3512,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-verschwinden",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 14,
@@ -2498,6 +3538,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-wildes-gespuer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 18,
@@ -2516,6 +3564,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "waldlaeufer-feindestoeter",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 20,
@@ -2534,6 +3590,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "jaeger-des-jaegers-beute",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 3,
@@ -2552,6 +3616,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "jaeger-defensive-taktiken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 7,
@@ -2570,6 +3642,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "jaeger-mehrfachangriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 11,
@@ -2588,6 +3668,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "jaeger-ausserordentliche-verteidigung-des-jaegers",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "ranger",
     "species": null,
     "level": 15,
@@ -2606,6 +3694,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-expertise",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -2642,6 +3738,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-hinterhaeltiger-angriff",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -2660,6 +3764,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-diebessprache",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -2678,6 +3790,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-raffinierte-aktion",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 2,
@@ -2696,6 +3816,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-schurkenarchetyp",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -2714,6 +3842,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 4,
@@ -2732,6 +3868,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-unglaubliches-ausweichen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 5,
@@ -2750,6 +3894,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-entrinnen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 7,
@@ -2768,6 +3920,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-verlaessliches-talent",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 11,
@@ -2786,6 +3946,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-blindgespuer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 14,
@@ -2804,6 +3972,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-entschluepfender-geist",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 15,
@@ -2822,6 +3998,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-schwer-zu-fassen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 18,
@@ -2840,6 +4024,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schurke-glueckstreffer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 20,
@@ -2858,6 +4050,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "dieb-flinke-finger",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -2876,6 +4076,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "dieb-kletteraffe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -2894,6 +4102,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "dieb-ausserordentliches-schleichen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 9,
@@ -2912,6 +4128,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "dieb-magischen-gegenstand-benutzen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 13,
@@ -2930,6 +4154,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "dieb-die-reflexe-des-diebes",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "rogue",
     "species": null,
     "level": 17,
@@ -2948,6 +4180,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zauberer-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 1,
@@ -2966,6 +4206,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zauberer-ursprung-der-zauberei",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 1,
@@ -2984,6 +4232,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zauberer-quelle-der-magie",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 2,
@@ -3002,6 +4258,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zauberer-metamagie",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3044,6 +4308,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-bedachter-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3062,6 +4334,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-beschleunigter-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3080,6 +4360,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-gespiegelter-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3098,6 +4386,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-konzentrierter-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3116,6 +4412,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-maechtiger-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3134,6 +4438,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-subtiler-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3152,6 +4464,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-verlaengerter-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3170,6 +4490,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "metamagie-weitreichender-zauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -3188,6 +4516,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zauberer-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 4,
@@ -3206,6 +4542,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zauberer-zaubereiauffrischung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 20,
@@ -3224,6 +4568,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drakonische-blutlinie-drachenvorfahren",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 1,
@@ -3242,6 +4594,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drakonische-blutlinie-drakonische-widerstandskraft",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 1,
@@ -3287,6 +4647,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drakonische-blutlinie-elementare-affinitaet",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -3305,6 +4673,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drakonische-blutlinie-drachenfluegel",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 14,
@@ -3323,6 +4699,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drakonische-blutlinie-drakonische-praesenz",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "sorcerer",
     "species": null,
     "level": 18,
@@ -3341,6 +4725,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-ausserweltlicher-schutzherr",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 1,
@@ -3359,6 +4751,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-paktmagie",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 1,
@@ -3377,6 +4777,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-schauerliche-anrufungen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -3406,6 +4814,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-segen-des-pakts",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -3435,6 +4851,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "segen-des-pakts-pakt-der-kette",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -3453,6 +4877,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "segen-des-pakts-pakt-der-klinge",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -3471,6 +4903,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "segen-des-pakts-pakt-des-buches",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -3489,6 +4929,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 4,
@@ -3507,6 +4955,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-mystisches-arkanum",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 11,
@@ -3525,6 +4981,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hexenmeister-mystischer-meister",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 20,
@@ -3543,6 +5007,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "der-unhold-erweiterte-zauberliste",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 1,
@@ -3561,6 +5033,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "der-unhold-segen-des-dunklen-meisters",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 1,
@@ -3579,6 +5059,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "der-unhold-schicksal-des-dunklen-meisters",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 6,
@@ -3597,6 +5085,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "der-unhold-widerstandskraft-des-unholds",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 10,
@@ -3615,6 +5111,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "der-unhold-schlund-des-wahnsinns",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 14,
@@ -3633,6 +5137,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "magier-zauberwirken",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 1,
@@ -3651,6 +5163,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "magier-arkane-erholung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 1,
@@ -3669,6 +5189,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "magier-arkane-tradition",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 2,
@@ -3687,6 +5215,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "magier-attributswerterhoehung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 4,
@@ -3705,6 +5241,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "magier-zaubermeisterschaft",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 18,
@@ -3723,6 +5267,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "magier-lieblingszauber",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 20,
@@ -3741,6 +5293,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-der-hervorrufungsmagie-gelehrter-der-hervorrufungsmagie",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 2,
@@ -3759,6 +5319,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-der-hervorrufungsmagie-zauber-formen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 2,
@@ -3777,6 +5345,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-der-hervorrufungsmagie-kraftvolle-zaubertricks",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 6,
@@ -3795,6 +5371,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-der-hervorrufungsmagie-maechtige-hervorrufungsmagie",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 10,
@@ -3813,6 +5397,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schule-der-hervorrufungsmagie-ueberladen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "wizard",
     "species": null,
     "level": 14,
@@ -3831,6 +5423,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-ausserweltlicher-sprung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -3849,6 +5449,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-aufsteigender-schritt",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -3867,6 +5475,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-auge-des-runenwaechters",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -3885,6 +5501,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-buch-der-uralten-geheimnisse",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -3903,6 +5527,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-dieb-der-fuenf-schicksale",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -3921,6 +5553,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-duerstende-klinge",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -3939,6 +5579,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-fleischbildhauer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 7,
@@ -3957,6 +5605,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-fuerchterliches-wort",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 7,
@@ -3975,6 +5631,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-gedankenblick",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -3993,6 +5657,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-grabesfluestern",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -4011,6 +5683,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-hexensicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 15,
@@ -4029,6 +5709,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-ketten-von-carceri",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 15,
@@ -4047,6 +5735,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-lebenstrinker",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 12,
@@ -4065,6 +5761,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-maske-der-vielen-gesichter",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4083,6 +5787,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-meister-der-myriaden-formen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 15,
@@ -4101,6 +5813,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-mit-den-schatten-verschmelzen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -4119,6 +5839,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-neblige-visionen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4137,6 +5865,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-qualvoller-strahl",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4155,6 +5891,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-schattenruestung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4173,6 +5917,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-stimme-des-kettenmeisters",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4191,6 +5943,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-teufelssicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4209,6 +5969,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-tiersprache",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4227,6 +5995,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-unheimliche-sicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4245,6 +6021,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-unheimlicher-speer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4263,6 +6047,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-unholde-vitalitaet",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4281,6 +6073,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-untergebene-des-chaos",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -4299,6 +6099,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-verfuehrerischer-einfluss",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4317,6 +6125,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-verhexendes-fluestern",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 7,
@@ -4335,6 +6151,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-versumpfen-lassen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -4353,6 +6177,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-visionen-von-fernen-reichen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 15,
@@ -4371,6 +6203,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-zeichen-des-schlechten-omens",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -4389,6 +6229,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "schauerliche-anrufung-zurueckdraengender-strahl",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -4407,6 +6255,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "elf-dunkelsicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -4425,6 +6281,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "elf-scharfe-sinne",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -4443,6 +6307,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "elf-feenblut",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -4461,6 +6333,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "elf-trance",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -4479,6 +6359,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hochelf-elfische-waffenvertrautheit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -4497,6 +6385,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "hochelf-zaubertrick",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -4515,6 +6411,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbling-halblingsglueck",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -4533,6 +6437,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbling-tapferkeit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -4551,6 +6463,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbling-halblingsgewandheit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -4569,6 +6489,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "leichtfuss-halbling-angeborene-verstohlenheit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -4587,6 +6515,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zwerg-dunkelsicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -4605,6 +6541,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zwerg-zwergische-unverwuestlichkeit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -4623,6 +6567,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zwerg-zwergisches-kampftraining",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -4641,6 +6593,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zwerg-handwerkliches-geschick",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -4659,6 +6619,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "zwerg-steingespuer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -4677,6 +6645,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "huegelzwerg-zwergische-zaehigkeit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -4707,6 +6683,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drachenbluetiger-drakonische-abstammung",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -4725,6 +6709,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drachenbluetiger-odemwaffe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -4749,6 +6741,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "drachenbluetiger-schadensresistenz",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -4767,6 +6767,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "gnom-dunkelsicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -4785,6 +6793,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "gnom-gnomische-gerissenheit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -4803,6 +6819,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "felsengnom-artefaktkunde",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -4821,6 +6845,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "felsengnom-tueftler",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -4839,6 +6871,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbelf-dunkelsicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbelf",
     "level": null,
@@ -4857,6 +6897,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbelf-feenblut",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbelf",
     "level": null,
@@ -4875,6 +6923,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbelf-vielseitigkeit",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbelf",
     "level": null,
@@ -4893,6 +6949,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbork-dunkelsicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbork",
     "level": null,
@@ -4911,6 +6975,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbork-bedrohlich",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbork",
     "level": null,
@@ -4929,6 +7001,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbork-unermuedliches-durchhaltevermoegen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbork",
     "level": null,
@@ -4947,6 +7027,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "halbork-wilde-angriffe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Halbork",
     "level": null,
@@ -4965,6 +7053,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "tiefling-dunkelsicht",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -4983,6 +7079,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "tiefling-hoellische-resistenz",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -5001,6 +7105,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "tiefling-infernalisches-erbe",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -5019,6 +7131,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "ringer",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": null,
     "level": null,
@@ -5037,6 +7157,14 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "slug": "tempeldiener-zufluchtsort-der-glaeubigen",
     "source": "srd51",
     "edition": "2014",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
     "characterClass": null,
     "species": null,
     "level": null,

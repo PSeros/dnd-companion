@@ -6,6 +6,7 @@ import {
   type Feature,
   type Item,
   type Monster,
+  NO_ENTRY_MECHANICS,
   type Species,
   type Spell,
   slugify,
@@ -72,20 +73,21 @@ function parseSpells(document: StructuredDocument): Spell[] {
         higherLevelLabels: HIGHER_LEVEL_LABELS,
       });
       return {
-        id: contentId('2024', slugify(name)),
-        slug: slugify(name),
-        source: SOURCE,
-        edition: EDITION,
-        name,
+        ...spellIdentity(name),
         level,
         school,
         ritual: text.castingTime.includes('Ritual'),
         concentration: text.duration.startsWith('Konzentration'),
         ...text,
         classes,
+        mechanics: NO_ENTRY_MECHANICS,
       };
     },
   );
+}
+
+function spellIdentity(name: string): Pick<Spell, 'id' | 'slug' | 'source' | 'edition' | 'name'> {
+  return { id: contentId('2024', slugify(name)), slug: slugify(name), source: SOURCE, edition: EDITION, name };
 }
 
 const CONDITION_TITLE = /^(.+) \(Zustand\)$/;

@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ENTRY_MECHANICS } from './entryMechanics';
 import { backgroundFeaturesOf, originFeatOf } from './background';
 import type { Feature } from './feature';
 
@@ -20,6 +21,7 @@ function aFeature(changes: Partial<Feature>): Feature {
     choice: null,
     effects: [],
     uses: null,
+    mechanics: NO_ENTRY_MECHANICS,
     ...changes,
   };
 }

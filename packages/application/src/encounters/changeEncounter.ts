@@ -8,11 +8,16 @@ import {
   heroCombatant,
   type HeroCombatant,
   type Monster,
+  stateAfterTurnBoundaries,
+  turnBoundaries,
+  type TurnBoundaryEvent,
   type UserId,
+  withState,
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { referencedItems } from '../characters/referencedItems';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
+import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { Repositories } from '../ports/unitOfWork';
 import { loadCampaignForGameMaster, loadEncounterById, retryOnConflict } from './encounterAccess';
@@ -20,7 +25,7 @@ import { applyEncounterChange, type EncounterChange, logEntriesFor } from './enc
 
 /** Kommandos der Spielleitung: Gegner, Initiative, TP der Gegner und der Zug */
 export class ChangeEncounter {
-  constructor(private readonly deps: CompendiumDeps & { readonly ids: IdGenerator }) {}
+  constructor(private readonly deps: CompendiumDeps & { readonly clock: Clock; readonly ids: IdGenerator }) {}
 
   async execute(input: {
     readonly actorId: UserId;
@@ -41,6 +46,8 @@ export class ChangeEncounter {
           hero: await this.heroFor(input.change, { repositories, campaign, heroes }),
         });
         await repositories.encounters.save(after);
+        const boundaries = input.change.kind === 'next' ? turnBoundaries(encounter, after) : [];
+        await tickHeroEffects(repositories, { heroes, boundaries, now: this.deps.clock.now() });
         const heroName = (combatant: Combatant) => nameOfHero(combatant, heroes);
         const entries = logEntriesFor({ before: encounter, after, change: input.change, heroName });
         if (after.status !== 'preparing') {
@@ -83,6 +90,23 @@ export class ChangeEncounter {
           ...heroCombatant({ id: this.deps.ids.next(), characterId, dexterity: stats.dexterity }),
           initiative: change.initiative,
         };
+  }
+}
+
+/** Nur wer eine betroffene Wirkung trägt, wird gespeichert: Alle anderen Bögen behalten ihre Version. */
+async function tickHeroEffects(
+  repositories: Pick<Repositories, 'characters'>,
+  input: {
+    readonly heroes: readonly Character[];
+    readonly boundaries: readonly TurnBoundaryEvent[];
+    readonly now: Date;
+  },
+): Promise<void> {
+  for (const hero of input.heroes) {
+    const state = stateAfterTurnBoundaries(hero.state, input.boundaries);
+    if (state !== hero.state) {
+      await repositories.characters.save(withState(hero, state, input.now));
+    }
   }
 }
 

@@ -6,6 +6,7 @@ import {
   type Feature,
   type Item,
   type Monster,
+  NO_ENTRY_MECHANICS,
   type Species,
   type Spell,
   slugify,
@@ -84,6 +85,7 @@ function parseSpells(document: StructuredDocument): Spell[] {
       concentration: text.duration.startsWith('Konzentration'),
       ...text,
       classes: [],
+      mechanics: NO_ENTRY_MECHANICS,
     };
   });
 }

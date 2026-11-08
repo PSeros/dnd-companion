@@ -2,6 +2,7 @@ import type { Campaign } from '../campaign/campaign';
 import { roleOf } from '../campaign/campaign';
 import type { Edition } from '../campaign/edition';
 import { homebrewId } from '../compendium/contentSource';
+import { NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
 import { type Feature, NO_MECHANICS } from '../compendium/feature';
 import { slugify } from '../compendium/slug';
 import type { Spell } from '../compendium/spell';
@@ -131,7 +132,7 @@ export function homebrewSpell(entry: HomebrewEntry): Spell | null {
   if (entry.content.kind !== 'spell') {
     return null;
   }
-  return { ...entry.content.spell, ...identity(entry) };
+  return { ...entry.content.spell, mechanics: NO_ENTRY_MECHANICS, ...identity(entry) };
 }
 
 export function homebrewFeature(entry: HomebrewEntry): Feature | null {

@@ -1,4 +1,5 @@
 import { initiativeOrder } from '../combat/initiative';
+import type { TurnBoundary, TurnBoundaryEvent } from '../effects/effect';
 import { type Combatant, type Encounter, EncounterError, isDefeated } from './encounter';
 
 /** Die ganze Reihenfolge, auch besiegte Gegner */
@@ -52,6 +53,23 @@ export function startEncounter(encounter: Encounter): Encounter {
 
 export function advanceTurn(encounter: Encounter): Encounter {
   return moveTurn(encounter, 1);
+}
+
+/** Welche Zuggrenzen ein Zugwechsel überschreitet; ohne Wechsel keine */
+export function turnBoundaries(before: Encounter, after: Encounter): readonly TurnBoundaryEvent[] {
+  if (before.turnId === after.turnId && before.round === after.round) {
+    return [];
+  }
+  return [...boundaryOf(before, 'endOfTurn'), ...boundaryOf(after, 'startOfTurn')];
+}
+
+function boundaryOf(encounter: Encounter, boundary: TurnBoundary): readonly TurnBoundaryEvent[] {
+  const combatant = encounter.combatants.find(({ id }) => id === encounter.turnId);
+  return combatant === undefined ? [] : [{ anchorId: anchorIdOf(combatant), boundary }];
+}
+
+function anchorIdOf(combatant: Combatant): string {
+  return combatant.kind === 'hero' ? combatant.characterId : combatant.id;
 }
 
 /** Zurück, falls die Spielleitung sich verklickt hat */

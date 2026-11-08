@@ -56,6 +56,7 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Epische Gabe (2024, Stufe 19)                                                 | `epicBoon` (`FeatGrant`)                                                       |                              |
 | Wahl eines Merkmals (Kampfstil, Anrufungen, Expertise)                        | `FeatureChoice`; gewählt: `CharacterBuild.featureChoices` (`FeatureSelection`) |                              |
 | Wirkung eines Merkmals (rechnet mit)                                          | `FeatureEffect` (Bedingung `ArmorCondition`/`WeaponCondition`)                 |                              |
+| Mechanik eines Eintrags (ausgelöst, gewährt)                                  | `EntryMechanics`                                                               |                              |
 | Anwendungen eines Merkmals                                                    | `FeatureUses`                                                                  |                              |
 | Eigene Anpassung                                                              | `CustomAdjustment`                                                             |                              |
 | Klassenoptionen (Schritt im Stufenaufstieg)                                   | `options` (`LevelUpStep`)                                                      |                              |

@@ -16,6 +16,8 @@ export type EffectDuration =
   | {
       readonly kind: 'rounds';
       readonly remaining: number;
+      /** Die volle Dauer: Mit `remaining` ergibt sie den Anteil, den die Karte als Ring zeigt. */
+      readonly total: number;
       readonly tickOn: TurnBoundary;
       readonly anchorId: string;
     }
@@ -33,6 +35,8 @@ export interface Effect {
   readonly duration: EffectDuration;
   /** ID der Kreatur, deren Konzentration den Effekt aufrechterhält */
   readonly concentrationOf?: string;
+  /** Wer die Wirkung ausgelöst hat, als Name zum Zeitpunkt des Wirkens („von Elaria“) */
+  readonly casterName?: string;
 }
 
 export interface EffectExpiry {
@@ -41,7 +45,8 @@ export interface EffectExpiry {
 }
 
 export interface TurnBoundaryEvent {
-  readonly combatantId: string;
+  /** Woran die Dauer hängt: bei Helden die Charakter-ID, weil Effekte länger leben als ein Kampf */
+  readonly anchorId: string;
   readonly boundary: TurnBoundary;
 }
 
@@ -50,9 +55,9 @@ export function effectsAfterTurnBoundary(effects: readonly Effect[], event: Turn
   return partition(ticked, (effect) => effect.duration.kind === 'rounds' && effect.duration.remaining <= 0);
 }
 
-function ticksOn(effect: Effect, event: TurnBoundaryEvent): boolean {
+export function ticksOn(effect: Effect, event: TurnBoundaryEvent): boolean {
   const { duration } = effect;
-  return duration.kind === 'rounds' && duration.anchorId === event.combatantId && duration.tickOn === event.boundary;
+  return duration.kind === 'rounds' && duration.anchorId === event.anchorId && duration.tickOn === event.boundary;
 }
 
 function countDown(effect: Effect): Effect {

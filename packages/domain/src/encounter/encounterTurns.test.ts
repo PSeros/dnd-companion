@@ -18,6 +18,7 @@ import {
   requestInitiative,
   revertTurn,
   startEncounter,
+  turnBoundaries,
   turnQueue,
   withoutMissingHeroes,
 } from './encounterTurns';
@@ -44,8 +45,33 @@ function aPreparedFight(): Encounter {
 }
 
 const aRunningFight = () => startEncounter(aPreparedFight());
+const renamedHero = (encounter: Encounter): Encounter['combatants'] =>
+  encounter.combatants.map((combatant) =>
+    combatant.id === 'lyra' && combatant.kind === 'hero'
+      ? { ...combatant, characterId: asCharacterId('lyra-charakter') }
+      : combatant,
+  );
 const after = (encounter: Encounter, turns: number): Encounter =>
   Array.from({ length: turns }).reduce<Encounter>((current) => advanceTurn(current), encounter);
+
+describe('turnBoundaries', () => {
+  it('Given ein Held ist dran, When ein Gegner folgt, Then endet der Zug über die Charakter-ID', () => {
+    const fight = { ...aRunningFight(), combatants: renamedHero(aRunningFight()) };
+
+    const result = turnBoundaries(fight, advanceTurn(fight));
+
+    expect(result).toEqual([
+      { anchorId: 'lyra-charakter', boundary: 'endOfTurn' },
+      { anchorId: 'g1', boundary: 'startOfTurn' },
+    ]);
+  });
+
+  it('Given niemand kann handeln, When der Zug nicht wechselt, Then gibt es keine Zuggrenze', () => {
+    const fight = aRunningFight();
+
+    expect(turnBoundaries(fight, fight)).toEqual([]);
+  });
+});
 
 describe('startEncounter', () => {
   it('beginnt mit der höchsten Initiative in Runde 1', () => {
