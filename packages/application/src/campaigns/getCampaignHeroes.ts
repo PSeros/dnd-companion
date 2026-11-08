@@ -1,9 +1,11 @@
 import {
   type Character,
+  type Companion,
   hasCampaignPermission,
   hitPointStatus,
   type HitPointStatus,
   type HitPointVisibility,
+  type Monster,
   requireRole,
   type CampaignId,
   type UserId,
@@ -32,6 +34,16 @@ export interface HeroView {
   readonly stats: HeroStats | null;
   /** null, solange der Bogen nicht berechnet werden kann */
   readonly health: HeroHealth | null;
+  /** Gerufene Wesen je Kreatur; ihre TP sind so sichtbar wie die des Helden */
+  readonly companions: readonly HeroCompanion[];
+}
+
+export interface HeroCompanion {
+  readonly key: string;
+  readonly name: string;
+  readonly count: number;
+  readonly creature: Pick<Monster, 'type' | 'speeds'>;
+  readonly health: HeroHealth;
 }
 
 export interface CampaignHeroes {
@@ -90,18 +102,38 @@ function heroView(
   const { viewer } = context;
   const own = hero.ownerId === viewer.id;
   const stats = context.statsOf(hero);
+  const exact = own || viewer.seesSheets || viewer.hitPoints === 'exact';
   return {
     summary: summaryOf(hero),
     playerName: context.playerName ?? null,
     profile: hero.profile,
     own,
     stats: viewer.seesSheets ? stats : null,
-    health: stats === null ? null : healthOf(stats, own || viewer.seesSheets || viewer.hitPoints === 'exact'),
+    health: stats === null ? null : healthOf(stats.hitPoints, { maximum: stats.hitPointMaximum, exact }),
+    companions: heroCompanions(hero.companions, exact),
   };
 }
 
-function healthOf(stats: HeroStats, exact: boolean): HeroHealth {
-  return exact
-    ? { kind: 'exact', current: stats.hitPoints, maximum: stats.hitPointMaximum }
-    : { kind: 'status', status: hitPointStatus(stats.hitPoints, stats.hitPointMaximum) };
+function healthOf(current: number, scale: { readonly maximum: number; readonly exact: boolean }): HeroHealth {
+  const { maximum, exact } = scale;
+  return exact ? { kind: 'exact', current, maximum } : { kind: 'status', status: hitPointStatus(current, maximum) };
+}
+
+function heroCompanions(companions: readonly Companion[], exact: boolean): readonly HeroCompanion[] {
+  const byCreature = new Map<string, readonly Companion[]>();
+  for (const companion of companions) {
+    byCreature.set(companion.creature.id, [...(byCreature.get(companion.creature.id) ?? []), companion]);
+  }
+  return [...byCreature].flatMap(([key, group]) => {
+    const [first] = group;
+    if (first === undefined) {
+      return [];
+    }
+    const current = group.reduce((sum, { hitPoints }) => sum + hitPoints.current, 0);
+    const maximum = group.reduce((sum, { hitPoints }) => sum + hitPoints.maximum, 0);
+    const { name, type, speeds } = first.creature;
+    return [
+      { key, name, count: group.length, creature: { type, speeds }, health: healthOf(current, { maximum, exact }) },
+    ];
+  });
 }

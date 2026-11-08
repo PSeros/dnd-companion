@@ -71,6 +71,9 @@ function effectOf(effect: PackEffect, name: string): FeatureEffect {
   if (effect.wildShape !== undefined) {
     return { target: 'wildShape', effect: wildShapeEffectOf(effect.wildShape) };
   }
+  if (effect.companion !== undefined) {
+    return { target: 'companion', effect: effect.companion };
+  }
   const weapon = WEAPON_CONDITIONS.find((condition): condition is WeaponCondition => condition === effect.when);
   if (weapon !== undefined) {
     return { target: 'weapon', attack: effect.weaponAttack ?? 0, damage: effect.weaponDamage ?? 0, when: weapon };

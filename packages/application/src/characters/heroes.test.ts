@@ -1,13 +1,13 @@
 import { CampaignEditionMismatchError } from '@dnd/domain';
-import { CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from '@dnd/testing';
+import { aMonster, CHARACTER_CATALOG, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError } from '../errors';
 
 const PNG = { bytes: new Uint8Array([137, 80, 78, 71]), contentType: 'image/png' };
 
 /** Mira leitet, Lyra und Morn spielen mit; Lyras Elaria spielt im Abenteuer. */
-async function aTable() {
-  const bed = new CharacterTestbed();
+async function aTable(catalog = CHARACTER_CATALOG) {
+  const bed = new CharacterTestbed(catalog);
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
   const morn = bed.user('Morn');
@@ -46,6 +46,38 @@ describe('GetCampaignHeroes', () => {
     const { bringable } = await bed.getCampaignHeroes.execute({ actorId: lyra, campaignId });
 
     expect(bringable.map((character) => character.name)).toEqual(['Thorek']);
+  });
+});
+
+describe('Gefährten in der Helden-Übersicht', () => {
+  const wolf = aMonster({ name: 'Wolf' });
+
+  async function aTableWithWolves() {
+    const table = await aTable({ ...CHARACTER_CATALOG, monsters: [wolf] });
+    await table.bed.changeCompanions.execute({
+      actorId: table.lyra,
+      characterId: table.characterId,
+      change: { kind: 'call', creatureId: wolf.id, count: 2, bonded: false },
+    });
+    return table;
+  }
+
+  it('Given zwei gerufene Wölfe, When ein Mitspieler die Helden ansieht, Then sieht er sie mit Zustand statt TP', async () => {
+    const { bed, morn, campaignId } = await aTableWithWolves();
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: morn, campaignId });
+
+    expect(heroes[0]?.companions.map(({ name, count, health }) => [name, count, health])).toEqual([
+      ['Wolf', 2, { kind: 'status', status: 'healthy' }],
+    ]);
+  });
+
+  it('Given zwei gerufene Wölfe, When die SL die Helden ansieht, Then sieht sie die summierten TP', async () => {
+    const { bed, mira, campaignId } = await aTableWithWolves();
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: mira, campaignId });
+
+    expect(heroes[0]?.companions[0]?.health).toEqual({ kind: 'exact', current: 22, maximum: 22 });
   });
 });
 

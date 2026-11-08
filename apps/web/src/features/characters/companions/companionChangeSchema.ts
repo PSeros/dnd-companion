@@ -13,7 +13,12 @@ const changeSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('favorite'), creatureId: id }),
   z.strictObject({ kind: z.literal('unfavorite'), creatureId: id }),
   z.strictObject({ kind: z.literal('dismiss'), creatureId: id }),
-  z.strictObject({ kind: z.literal('call'), creatureId: id, count: z.int().min(1).max(MAX_CALLED_AT_ONCE) }),
+  z.strictObject({
+    kind: z.literal('call'),
+    creatureId: id,
+    count: z.int().min(1).max(MAX_CALLED_AT_ONCE),
+    bonded: z.boolean(),
+  }),
   z.strictObject({ kind: z.literal('damage'), companionId: id, amount }),
   z.strictObject({ kind: z.literal('heal'), companionId: id, amount }),
   z.strictObject({ kind: z.literal('temporaryHitPoints'), companionId: id, amount }),

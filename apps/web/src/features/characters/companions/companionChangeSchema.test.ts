@@ -9,7 +9,7 @@ describe('parseCompanionChange', () => {
   });
 
   it('Given ein Ruf nach 21 Wesen, When er geprüft wird, Then wird er abgelehnt', () => {
-    const change = parseCompanionChange({ kind: 'call', creatureId: '2014:wolf', count: 21 });
+    const change = parseCompanionChange({ kind: 'call', creatureId: '2014:wolf', count: 21, bonded: false });
 
     expect(change).toBeNull();
   });

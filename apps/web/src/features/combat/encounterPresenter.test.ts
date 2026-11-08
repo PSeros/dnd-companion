@@ -7,6 +7,7 @@ import {
   foeGroups,
   hitPointBar,
   parseInitiative,
+  shownRowOf,
   parseWholeNumber,
 } from './encounterPresenter';
 
@@ -90,5 +91,24 @@ describe('parseWholeNumber', () => {
 
   it('fällt bei leerer Eingabe zurück', () => {
     expect(parseWholeNumber(' ', 3)).toBe(3);
+  });
+});
+
+describe('shownRowOf', () => {
+  const companion = {
+    kind: 'companion' as const,
+    id: 'wolf',
+    name: 'Wolf',
+    monster: aMonster({ name: 'Wolf' }),
+    hitPoints: { current: 11, maximum: 11, temporary: 0 },
+  };
+  const hero = { kind: 'hero', id: 'held', companions: [companion] } as unknown as EncounterRow;
+
+  it('Given die Kennung eines Gefährten, When die Zeile gesucht wird, Then ist es der Gefährte', () => {
+    expect(shownRowOf([hero], 'wolf')).toBe(companion);
+  });
+
+  it('Given eine unbekannte Kennung, When die Zeile gesucht wird, Then ist es die erste Zeile', () => {
+    expect(shownRowOf([hero], 'fremd')).toBe(hero);
   });
 });

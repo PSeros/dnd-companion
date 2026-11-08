@@ -1,4 +1,4 @@
-import type { EncounterFoeRow, EncounterRow } from '@dnd/application';
+import type { EncounterCompanionRow, EncounterFoeRow, EncounterRow } from '@dnd/application';
 import { type FoeAdjustment, hitPointStatus, type HitPointStatus, type Monster } from '@dnd/domain';
 
 const STATUS_COLORS: Readonly<Record<HitPointStatus, string>> = {
@@ -18,6 +18,15 @@ export function hitPointBar(current: number, maximum: number): HitPointBar {
     percent: Math.round((current / Math.max(1, maximum)) * 100),
     color: STATUS_COLORS[hitPointStatus(current, maximum)],
   };
+}
+
+/** Die gewählte Zeile, auch ein Gefährte unter seinem Helden; ohne gültige Wahl die erste */
+export function shownRowOf(
+  rows: readonly EncounterRow[],
+  id: string | null,
+): EncounterRow | EncounterCompanionRow | null {
+  const companions = rows.flatMap((row) => (row.kind === 'hero' ? row.companions : []));
+  return [...rows, ...companions].find((row) => row.id === id) ?? rows[0] ?? null;
 }
 
 export interface FoeGroup {

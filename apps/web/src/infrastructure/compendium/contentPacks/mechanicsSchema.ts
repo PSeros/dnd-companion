@@ -99,6 +99,7 @@ export const effectSchema = z
       .optional(),
     resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
     wildShape: wildShapeSchema.optional(),
+    companion: z.strictObject({ hitPointsPerLevel: z.int().min(1).max(MAX_COUNT) }).optional(),
     when: z.enum([...ARMOR_CONDITIONS, ...WEAPON_CONDITIONS]).optional(),
     per: z.enum(EFFECT_SCALINGS).optional(),
   })
@@ -107,6 +108,9 @@ export const effectSchema = z
   })
   .refine((effect) => effect.wildShape === undefined || (effect.when === undefined && effect.per === undefined), {
     message: 'wildShape gilt ohne when und per',
+  })
+  .refine((effect) => effect.companion === undefined || (effect.when === undefined && effect.per === undefined), {
+    message: 'companion gilt ohne when und per',
   })
   .refine((effect) => weaponConditionFits(effect), {
     message: 'weaponAttack/weaponDamage brauchen when: rangedWeapon, meleeWeapon oder oneHandedMeleeWeapon',

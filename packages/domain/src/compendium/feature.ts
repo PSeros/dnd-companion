@@ -91,7 +91,9 @@ export type FeatureEffect =
   /** Ein Bonus auf Angriff und Schaden mit passenden Waffen */
   | { readonly target: 'weapon'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition }
   /** Stärkt die Tiergestalt (Zirkel des Mondes) */
-  | { readonly target: 'wildShape'; readonly effect: WildShapeEffect };
+  | { readonly target: 'wildShape'; readonly effect: WildShapeEffect }
+  /** Erlaubt den Tiergefährten-Bund: Übungsbonus auf das Wesen, TP mindestens Klassenstufe × `hitPointsPerLevel` */
+  | { readonly target: 'companion'; readonly effect: { readonly hitPointsPerLevel: number } };
 
 /** Was ein Merkmal an der Tiergestalt ändert */
 export type WildShapeEffect =

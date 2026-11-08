@@ -118,6 +118,8 @@ Für Druidenzirkel ändert `wildShape` die Tiergestalt (ohne `when` und `per`, j
 | `wildShape: { savingThrow: constitution, bonus: wisdom }`      | In Tiergestalt kommt der WEI-Modifikator auf KON-Rettungswürfe                                                                       |
 | `wildShape: { slotHealing: 8 }`                                | Verwandelt einen Zauberplatz verbrauchen: 1W8 TP je Grad (Kampf-Tiergestalt); der Bogen zeigt dafür eine Heilung per Platz           |
 
+Für Tiergefährten erlaubt `companion` den Bund (ohne `when` und `per`): `companion: { hitPointsPerLevel: 4 }` zeigt neben „Rufen“ den Schalter „Als Tiergefährte“. Das Wesen bekommt dann den Übungsbonus auf RK, Angriff, Schaden, geübte Rettungswürfe und Fertigkeiten, und sein TP-Maximum ist mindestens Klassenstufe × 4.
+
 ```markdown
 ---
 type: subclassFeature

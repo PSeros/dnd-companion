@@ -147,6 +147,28 @@ test.describe('Tiergestalt', () => {
     await expect(page.getByText(/Nahkampfwaffenangriff/)).toBeVisible();
   });
 
+  test('Given ein Merkmal mit Tierbund, When ein Wolf als Tiergefährte gerufen wird, Then steigt seine RK um den Übungsbonus', async ({
+    page,
+  }, testInfo) => {
+    const user = aUser(testInfo, 'Liora');
+    await registerViaPage(page, user);
+    await aDruidOfLevel2(page, user, 'Zirkel der Probe');
+    await tabs(page).getByRole('link', { name: 'Gefährten' }).click();
+    await page.getByRole('button', { name: 'Wesen hinzufügen' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Wesen wählen' });
+    await dialog.getByLabel('Wesen suchen').fill('Wolf');
+    const favorite = dialog.getByRole('button', { name: 'Wolf als Favorit', exact: true });
+    await favorite.click();
+    await expect(favorite).toHaveAttribute('aria-pressed', 'true');
+    await dialog.getByRole('button', { name: 'Fertig' }).click();
+
+    await page.getByLabel('Als Tiergefährte').check();
+    await page.getByRole('button', { name: 'Rufen' }).click();
+
+    await expect(page.getByRole('button', { name: 'Wegschicken' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'Gefährten' }).getByTitle('RK')).toHaveText('15');
+  });
+
   test('Given ein verwundeter Wolf mit Kampfprobe, When ein Platz des 1. Grades mit einer eingetippten 6 eingesetzt wird, Then heilt der Wolf', async ({
     page,
   }, testInfo) => {

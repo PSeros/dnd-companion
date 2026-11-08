@@ -22,9 +22,14 @@ import {
 export function CompanionsTab(props: { readonly view: CharacterView; readonly selectedId: string | null }) {
   const t = useTranslations();
   const { character, companionRoster } = props.view;
-  const { forms, options } = companionRoster;
+  const { options, canBond } = companionRoster;
   const characterId = character.id;
   const medallions = new Map(companionMedallions(character.companions).map((entry) => [entry.key, entry]));
+  // Gerufene Wesen zeigen ihre eigene Kopie: Ein Bund hat ihre Werte verändert.
+  const forms = companionRoster.forms.map((form) => ({
+    ...form,
+    monster: medallions.get(form.id)?.creature ?? form.monster,
+  }));
   return (
     <CreatureGallery
       forms={forms}
@@ -60,7 +65,12 @@ export function CompanionsTab(props: { readonly view: CharacterView; readonly se
           removeRequest={{ kind: 'companions', change: { kind: 'unfavorite', creatureId: form.id } }}
         >
           {form.monster !== null && (
-            <Presence characterId={characterId} creatureId={form.id} called={medallions.has(form.id)} />
+            <Presence
+              characterId={characterId}
+              creatureId={form.id}
+              called={medallions.has(form.id)}
+              canBond={canBond}
+            />
           )}
         </CreatureActions>
       )}
@@ -69,11 +79,21 @@ export function CompanionsTab(props: { readonly view: CharacterView; readonly se
 }
 
 /** Rufen, das beim gerufenen Wesen zu Wegschicken wird */
-function Presence(props: { readonly characterId: string; readonly creatureId: string; readonly called: boolean }) {
+function Presence(props: {
+  readonly characterId: string;
+  readonly creatureId: string;
+  readonly called: boolean;
+  readonly canBond: boolean;
+}) {
   const t = useTranslations('characters.companions');
   if (!props.called) {
     return (
-      <CallCompanionControls key={props.creatureId} characterId={props.characterId} creatureId={props.creatureId} />
+      <CallCompanionControls
+        key={props.creatureId}
+        characterId={props.characterId}
+        creatureId={props.creatureId}
+        canBond={props.canBond}
+      />
     );
   }
   return (

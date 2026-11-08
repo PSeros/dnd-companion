@@ -3,6 +3,7 @@ import {
   type CampaignId,
   canRequestInitiative,
   type Character,
+  type Companion,
   type DeathSaveStatus,
   dyingStatusOf,
   type Edition,
@@ -37,6 +38,16 @@ export interface EncounterHeroRow {
   readonly temporaryHitPoints: number;
   readonly concentratingOn: string | null;
   readonly dying: DeathSaveStatus | null;
+  /** Gerufene Wesen handeln mit ihrem Helden und stehen unter ihm. */
+  readonly companions: readonly EncounterCompanionRow[];
+}
+
+export interface EncounterCompanionRow {
+  readonly kind: 'companion';
+  readonly id: string;
+  readonly name: string;
+  readonly monster: Monster;
+  readonly hitPoints: HitPoints;
 }
 
 export interface EncounterFoeRow {
@@ -158,6 +169,16 @@ function foeRow(encounter: Encounter, foe: FoeCombatant): EncounterFoeRow {
   };
 }
 
+function companionRow(companion: Companion): EncounterCompanionRow {
+  return {
+    kind: 'companion',
+    id: companion.id,
+    name: companion.name,
+    monster: companion.creature,
+    hitPoints: companion.hitPoints,
+  };
+}
+
 /** Ein Held, dessen Bogen sich nicht berechnen lässt, fehlt in der Tabelle. */
 function heroRows(
   combatant: HeroCombatant,
@@ -178,6 +199,7 @@ function heroRows(
           temporaryHitPoints: hero.state.temporaryHitPoints,
           concentratingOn: hero.state.concentratingOn,
           dying: dyingStatusOf(hero.state),
+          companions: hero.companions.map(companionRow),
         },
       ];
 }

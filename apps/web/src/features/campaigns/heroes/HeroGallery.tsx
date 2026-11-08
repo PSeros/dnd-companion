@@ -1,4 +1,4 @@
-import type { CampaignHeroes, HeroHealth, HeroStats, HeroView } from '@dnd/application';
+import type { CampaignHeroes, HeroCompanion, HeroHealth, HeroStats, HeroView } from '@dnd/application';
 import type { Edition, HitPointStatus } from '@dnd/domain';
 import { Plus, Skull } from 'lucide-react';
 import type { Route } from 'next';
@@ -6,11 +6,13 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { characterLine } from '../../characters/characterLabels';
+import { CompanionIconView } from '../../characters/companions/CompanionIconView';
+import { companionIconOf } from '../../characters/companions/companionPresenter';
 import { AssignCharacterForm } from '../../characters/components/AssignCharacterForm';
 import { PortraitImage } from '../../characters/components/PortraitImage';
 import { SHEET_PARAM, SHEET_TABS } from '../../characters/sheet/sheetPresenter';
 import { signed } from '../../characters/wizard/wizardLabels';
-import { heroProfileHref, profileTeaser } from './heroPresenter';
+import { heroCompanionRing, heroProfileHref, profileTeaser } from './heroPresenter';
 
 /** Variante A: große Bildkarten; die letzte Karte bringt einen eigenen Charakter ein. */
 export function HeroGallery(props: {
@@ -50,6 +52,13 @@ function HeroCard({ campaignId, hero }: { readonly campaignId: string; readonly 
         className="relative block aspect-[3/4] bg-gradient-to-br from-secondary to-card"
       >
         <HeroPortrait hero={hero} down={down} />
+        {hero.companions.length > 0 && (
+          <span className="absolute top-3 right-3 flex flex-col gap-2">
+            {hero.companions.map((companion) => (
+              <HeroCompanionBadge key={companion.key} companion={companion} />
+            ))}
+          </span>
+        )}
         {hero.own && (
           <span className="absolute top-3 left-3 rounded-full border border-buff-border bg-secondary px-2 py-0.5 text-[11px] text-buff-foreground">
             {t('yours')}
@@ -65,6 +74,25 @@ function HeroCard({ campaignId, hero }: { readonly campaignId: string; readonly 
       </Link>
       <HeroDetails campaignId={campaignId} hero={hero} />
     </li>
+  );
+}
+
+function HeroCompanionBadge({ companion }: { readonly companion: HeroCompanion }) {
+  const t = useTranslations('characters.companions');
+  const { name, count } = companion;
+  const label = count > 1 ? t('group', { count, name }) : name;
+  return (
+    <span
+      role="img"
+      aria-label={label}
+      title={label}
+      className="block size-9 rounded-full p-0.5 shadow-lg"
+      style={{ background: heroCompanionRing(companion.health) }}
+    >
+      <span className="flex size-full items-center justify-center rounded-full bg-secondary">
+        <CompanionIconView icon={companionIconOf(companion.creature)} className="size-4 text-buff-foreground" />
+      </span>
+    </span>
   );
 }
 

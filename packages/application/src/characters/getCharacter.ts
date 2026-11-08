@@ -1,6 +1,8 @@
 import {
+  type BuildCatalog,
   type CampaignId,
   type Character,
+  companionBondOf,
   type CharacterFeature,
   characterFeatures,
   type CharacterId,
@@ -8,6 +10,7 @@ import {
   filterMonsters,
   type FullSheetAccess,
   type Monster,
+  resolveBuild,
   seesFullSheet,
   type UserId,
 } from '@dnd/domain';
@@ -41,6 +44,8 @@ export interface CharacterView {
   readonly companionRoster: {
     readonly forms: readonly WildShapeFormView[];
     readonly options: readonly MonsterSummary[];
+    /** Ein Merkmal erlaubt den Tiergefährten-Bund beim Rufen. */
+    readonly canBond: boolean;
   };
 }
 
@@ -74,7 +79,7 @@ export class GetCharacter {
       spells: characterSpellsView(character, { catalog, sheet, spells }),
       features: characterFeatures(character.build, catalog, features),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
-      companionRoster: companionRosterOf(character, monsters),
+      companionRoster: companionRosterOf(character, { monsters, catalog }),
     };
   }
 
@@ -86,10 +91,14 @@ export class GetCharacter {
   }
 }
 
-function companionRosterOf(character: Character, monsters: readonly Monster[]): CharacterView['companionRoster'] {
+function companionRosterOf(
+  character: Character,
+  { monsters, catalog }: { readonly monsters: readonly Monster[]; readonly catalog: BuildCatalog },
+): CharacterView['companionRoster'] {
   const byId = new Map(monsters.map((monster) => [monster.id, monster]));
   return {
     forms: character.favoriteCreatureIds.map((id) => ({ id, monster: byId.get(id) ?? null })),
     options: filterMonsters(monsters, { edition: character.edition }).map(monsterSummary),
+    canBond: companionBondOf(resolveBuild(character.build, catalog)) !== null,
   };
 }

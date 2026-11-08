@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { shownRowOf } from '../encounterPresenter';
 import { useEncounterChange } from '../useEncounterChange';
 import { AmountField } from './AmountField';
 import { CombatantTable } from './CombatantTable';
@@ -32,7 +33,7 @@ export function EncounterBoard(props: { readonly campaignId: string; readonly vi
     setSelectedId(null);
   }
   const shownId = selectedId ?? view.turnId;
-  const shown = view.rows.find((row) => row.id === shownId) ?? view.rows[0] ?? null;
+  const shown = shownRowOf(view.rows, shownId);
   const livePicks = picks.filter((id) => view.rows.some((row) => row.id === id));
   const togglePick = (id: string) =>
     setPicks(livePicks.includes(id) ? livePicks.filter((other) => other !== id) : [...livePicks, id]);

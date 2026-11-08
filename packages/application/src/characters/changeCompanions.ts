@@ -1,13 +1,18 @@
 import {
+  bondedCreature,
   type Character,
   type CharacterId,
   type Companion,
+  type CompanionBond,
+  companionBondOf,
+  CompanionError,
   damageCompanion,
   grantCompanionTemporaryHitPoints,
   healCompanion,
   MAX_CALLED_AT_ONCE,
   type Monster,
   newCompanions,
+  resolveBuild,
   updateCompanion,
   type UserId,
   withAddedCompanions,
@@ -18,18 +23,13 @@ import {
   withoutFavoriteCreature,
 } from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
+import { recordCompanionChange } from '../encounters/recordCompanionChange';
 import { CompendiumEntryNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
+import type { CompanionAmountKind, CompanionChange } from './companionChange';
+import { buildCatalogFor } from './buildOptions';
 import { loadOwnCharacter } from './loadOwnCharacter';
-
-export type CompanionAmountKind = 'damage' | 'heal' | 'temporaryHitPoints';
-
-/** Die Favoriten sind die Liste; aus ihr ruft man 1 bis n Wesen und schickt sie wieder weg. */
-export type CompanionChange =
-  | { readonly kind: 'favorite' | 'unfavorite' | 'dismiss'; readonly creatureId: string }
-  | { readonly kind: 'call'; readonly creatureId: string; readonly count: number }
-  | { readonly kind: CompanionAmountKind; readonly companionId: string; readonly amount: number };
 
 const AMOUNTS: Readonly<Record<CompanionAmountKind, (companion: Companion, amount: number) => Companion>> = {
   damage: damageCompanion,
@@ -40,6 +40,7 @@ const AMOUNTS: Readonly<Record<CompanionAmountKind, (companion: Companion, amoun
 interface ChangeContext {
   readonly change: CompanionChange;
   readonly monsters: readonly Monster[];
+  readonly bond: CompanionBond | null;
 }
 
 /** Nur der Besitzer; die Kreaturen kommen aus dem Bestiarium der Regelversion des Charakters. */
@@ -53,14 +54,17 @@ export class ChangeCompanions {
   }): Promise<void> {
     const needsBestiary = input.change.kind === 'favorite' || input.change.kind === 'call';
     const monsters = needsBestiary ? await this.deps.catalog.monsters() : [];
-    await this.deps.unitOfWork.run(async ({ characters }) => {
-      const character = await loadOwnCharacter(characters, input);
-      await characters.save(this.changed(character, { change: input.change, monsters }));
+    await this.deps.unitOfWork.run(async (repositories) => {
+      const before = await loadOwnCharacter(repositories.characters, input);
+      const bond = await this.bondFor(before, input.change);
+      const after = this.changed(before, { change: input.change, monsters, bond });
+      await repositories.characters.save(after);
+      await recordCompanionChange(repositories, { before, after, change: input.change });
     });
   }
 
   private changed(character: Character, context: ChangeContext): Character {
-    const { change, monsters } = context;
+    const { change, monsters, bond } = context;
     const { favoriteCreatureIds, companions } = character;
     const now = this.deps.clock.now();
     switch (change.kind) {
@@ -73,7 +77,7 @@ export class ChangeCompanions {
         return withFavoriteCreatures(remaining, withoutFavoriteCreature(favoriteCreatureIds, change.creatureId), now);
       }
       case 'call':
-        return withCompanions(character, this.called(character, { ...change, monsters }), now);
+        return withCompanions(character, this.called(character, { ...change, monsters, bond }), now);
       case 'dismiss':
         return withCompanions(character, withoutCreature(companions, change.creatureId), now);
       default:
@@ -91,7 +95,12 @@ export class ChangeCompanions {
   /** Sind schon Wesen dieser Kreatur da, bleibt es dabei: Ein doppelter Klick ruft nicht nach. */
   private called(
     character: Character,
-    call: { readonly creatureId: string; readonly count: number; readonly monsters: readonly Monster[] },
+    call: {
+      readonly creatureId: string;
+      readonly count: number;
+      readonly monsters: readonly Monster[];
+      readonly bond: CompanionBond | null;
+    },
   ): readonly Companion[] {
     const { companions } = character;
     if (companions.some(({ creature }) => creature.id === call.creatureId)) {
@@ -100,7 +109,24 @@ export class ChangeCompanions {
     const creature = creatureOf(call.creatureId, { character, monsters: call.monsters });
     const count = Math.min(Math.max(1, call.count), MAX_CALLED_AT_ONCE);
     const ids = Array.from({ length: count }, () => this.deps.ids.next());
-    return withAddedCompanions(companions, newCompanions(creature, ids));
+    return withAddedCompanions(
+      companions,
+      newCompanions(call.bond === null ? creature : bondedCreature(creature, call.bond), ids),
+    );
+  }
+
+  /** null ohne Bund; wer ihn verlangt, ohne das Merkmal zu haben, bekommt eine Absage. */
+  private async bondFor(character: Character, change: CompanionChange): Promise<CompanionBond | null> {
+    if (change.kind !== 'call' || !change.bonded) {
+      return null;
+    }
+    const bond = companionBondOf(
+      resolveBuild(character.build, await buildCatalogFor(this.deps.catalog, character.edition)),
+    );
+    if (bond === null) {
+      throw new CompanionError('noBond');
+    }
+    return bond;
   }
 }
 

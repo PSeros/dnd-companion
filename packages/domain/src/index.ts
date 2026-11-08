@@ -35,6 +35,7 @@ export * from './encounter/encounter';
 export * from './encounter/encounterTurns';
 export * from './encounter/foeAdjustment';
 export * from './companion/companion';
+export * from './companion/companionBond';
 export * from './combat/characterHitPoints';
 export * from './combat/damage';
 export * from './combat/hitPointStatus';

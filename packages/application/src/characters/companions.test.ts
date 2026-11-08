@@ -1,7 +1,8 @@
-import { aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
+import { CompanionError } from '@dnd/domain';
+import { aFeature, aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError, CompendiumEntryNotFoundError } from '../errors';
-import type { CompanionChange } from './changeCompanions';
+import type { CompanionChange } from './companionChange';
 
 const WOLF = '2014:wolf';
 const WOLF_2024 = '2024:wolf';
@@ -12,7 +13,7 @@ const CATALOG = {
 };
 
 const favorite: CompanionChange = { kind: 'favorite', creatureId: WOLF };
-const callTwo: CompanionChange = { kind: 'call', creatureId: WOLF, count: 2 };
+const callTwo: CompanionChange = { kind: 'call', creatureId: WOLF, count: 2, bonded: false };
 
 /** Ein Charakter (2014) nach den genannten Änderungen an seinen Gefährten */
 async function aCharacterAfter(...changes: CompanionChange[]) {
@@ -83,7 +84,7 @@ describe('Rufen und Wegschicken', () => {
   it('Given gerufene Wesen, When noch einmal gerufen wird, Then bleiben es dieselben', async () => {
     const { change, companions } = await aCharacterAfter(favorite, callTwo);
 
-    await change({ kind: 'call', creatureId: WOLF, count: 1 });
+    await change({ kind: 'call', creatureId: WOLF, count: 1, bonded: false });
 
     expect(await companions()).toHaveLength(2);
   });
@@ -106,9 +107,59 @@ describe('Rufen und Wegschicken', () => {
   });
 });
 
+describe('Bund eines Tiergefährten', () => {
+  const callBonded: CompanionChange = { kind: 'call', creatureId: WOLF, count: 1, bonded: true };
+  const bondFeature = aFeature({
+    name: 'Bund',
+    origin: 'Magier',
+    characterClass: 'wizard',
+    level: 1,
+    effects: [{ target: 'companion', effect: { hitPointsPerLevel: 4 } }],
+  });
+
+  async function aBondedCharacter() {
+    const characters = new CharacterTestbed({
+      ...CATALOG,
+      features: [...(CATALOG.features ?? []), bondFeature],
+    });
+    const lyra = characters.user('Lyra');
+    const characterId = await characters.characterOf(lyra);
+    const view = () => characters.getCharacter.execute({ actorId: lyra, characterId });
+    const change = (next: CompanionChange) =>
+      characters.changeCompanions.execute({ actorId: lyra, characterId, change: next });
+    return { view, change };
+  }
+
+  it('Given das Merkmal, When die Liste entsteht, Then ist der Bund erlaubt', async () => {
+    const { view } = await aBondedCharacter();
+
+    expect((await view()).companionRoster.canBond).toBe(true);
+  });
+
+  it('Given das Merkmal, When ein Wolf mit Bund gerufen wird, Then bekommt er den Übungsbonus auf die RK', async () => {
+    const { change, view } = await aBondedCharacter();
+    const armorClass = (await view()).companionRoster.options[0]?.armorClass ?? 0;
+
+    await change(callBonded);
+
+    expect((await view()).character.companions[0]?.creature.armorClass).toBe(armorClass + 2);
+  });
+
+  it('Given kein Merkmal, When ein Wolf mit Bund gerufen wird, Then wird abgelehnt', async () => {
+    const { change } = await aCharacterAfter();
+
+    await expect(change(callBonded)).rejects.toThrow(CompanionError);
+  });
+});
+
 describe('Trefferpunkte der Gefährten', () => {
   it('Given ein gerufener Wolf, When er Schaden nimmt, Then sinken seine TP', async () => {
-    const { change, companions } = await aCharacterAfter(favorite, { kind: 'call', creatureId: WOLF, count: 1 });
+    const { change, companions } = await aCharacterAfter(favorite, {
+      kind: 'call',
+      creatureId: WOLF,
+      count: 1,
+      bonded: false,
+    });
     const companionId = (await companions())[0]?.id ?? '';
 
     await change({ kind: 'damage', companionId, amount: 4 });

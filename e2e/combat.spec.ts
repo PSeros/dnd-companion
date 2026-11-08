@@ -271,6 +271,29 @@ test.describe('Kampf', () => {
     );
   });
 
+  test('Given ein laufender Kampf, When Lyra einen Wolf ruft, Then steht er ohne Neuladen in der Tabelle der SL', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await lyra.goto(`${sheetUrl}?reiter=gefaehrten`);
+    await startFight(gm, lyra, campaignUrl);
+    await lyra.getByRole('button', { name: 'Wesen hinzufügen' }).click();
+    const dialog = lyra.getByRole('dialog', { name: 'Wesen wählen' });
+    await dialog.getByLabel('Wesen suchen').fill('Wolf');
+    const favorite = dialog.getByRole('button', { name: 'Wolf als Favorit', exact: true });
+    await favorite.click();
+    await expect(favorite).toHaveAttribute('aria-pressed', 'true');
+    await dialog.getByRole('button', { name: 'Fertig' }).click();
+
+    await lyra.getByRole('button', { name: 'Rufen' }).click();
+
+    await expect(gm.getByRole('progressbar', { name: 'Trefferpunkte von Wolf' })).toHaveAttribute(
+      'aria-valuenow',
+      '11',
+      LIVE,
+    );
+  });
+
   test('Given ein angepasster Goblin, When die SL Werte und Merkmal ändert, Then zeigt der Wertekasten sie nur für ihn', async ({
     browser,
   }, testInfo) => {

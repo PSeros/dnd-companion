@@ -14,7 +14,8 @@ export { AssignCharacterToCampaign, UnassignCharacter } from './characters/chara
 export { type CharacterProfileView, GetCharacterProfile, UpdateCharacterProfile } from './characters/characterProfile';
 export { type AdjustmentChange, ChangeAdjustments } from './characters/changeAdjustments';
 export { ChangeCharacterState } from './characters/changeCharacterState';
-export { ChangeCompanions, type CompanionAmountKind, type CompanionChange } from './characters/changeCompanions';
+export { ChangeCompanions } from './characters/changeCompanions';
+export type { CompanionAmountKind, CompanionChange } from './characters/companionChange';
 export { ChangeInventory } from './characters/changeInventory';
 export { ChangeSpells } from './characters/changeSpells';
 export { ChangeWildShape, type WildShapeChange } from './characters/changeWildShape';
@@ -38,7 +39,13 @@ export { UpdateCharacterNotes } from './characters/updateCharacterNotes';
 export { CreateCampaign, type CreateCampaignInput } from './campaigns/createCampaign';
 export { GetCampaignOverview, type CampaignMemberView, type CampaignOverview } from './campaigns/getCampaignOverview';
 export { ListMyCampaigns, type CampaignSummary } from './campaigns/listMyCampaigns';
-export { type CampaignHeroes, GetCampaignHeroes, type HeroHealth, type HeroView } from './campaigns/getCampaignHeroes';
+export {
+  type CampaignHeroes,
+  GetCampaignHeroes,
+  type HeroCompanion,
+  type HeroHealth,
+  type HeroView,
+} from './campaigns/getCampaignHeroes';
 export type { HeroStats } from './campaigns/heroStats';
 export { RemoveMember, type RemoveMemberInput } from './campaigns/removeMember';
 export { type BackgroundView, GetBackground } from './compendium/getBackground';
@@ -148,6 +155,7 @@ export {
 export { type CampaignNavigation, GetCampaignNavigation } from './encounters/getCampaignNavigation';
 export {
   type EncounterFoeRow,
+  type EncounterCompanionRow,
   type EncounterHeroRow,
   type EncounterRow,
   type EncounterView,

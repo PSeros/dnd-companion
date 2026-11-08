@@ -1,6 +1,12 @@
 'use client';
 
-import type { EncounterFoeRow, EncounterHeroRow, EncounterLogEntry, EncounterRow } from '@dnd/application';
+import type {
+  EncounterCompanionRow,
+  EncounterFoeRow,
+  EncounterHeroRow,
+  EncounterLogEntry,
+  EncounterRow,
+} from '@dnd/application';
 import { ChevronRight, Eye, EyeOff, Heart, Shield, Target, X, Zap } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -20,7 +26,7 @@ type DetailTab = 'stats' | 'log';
 
 /** Rechts neben der Tabelle: der Wertekasten wie bei der Tiergestalt, daneben der Verlauf nur für die Spielleitung */
 export function DetailPanel(props: {
-  readonly row: EncounterRow | null;
+  readonly row: EncounterRow | EncounterCompanionRow | null;
   readonly conditions: readonly string[];
   readonly log: readonly EncounterLogEntry[];
   readonly commands: EncounterCommands;
@@ -49,14 +55,40 @@ export function DetailPanel(props: {
       {tab === 'log' ? (
         <CombatLog log={props.log} />
       ) : (
-        props.row !== null &&
-        (props.row.kind === 'foe' ? (
-          <FoeDetails foe={props.row} conditions={props.conditions} commands={props.commands} />
-        ) : (
-          <HeroDetails hero={props.row} />
-        ))
+        props.row !== null && <RowDetails row={props.row} conditions={props.conditions} commands={props.commands} />
       )}
     </section>
+  );
+}
+
+function RowDetails(props: {
+  readonly row: EncounterRow | EncounterCompanionRow;
+  readonly conditions: readonly string[];
+  readonly commands: EncounterCommands;
+}) {
+  const { row } = props;
+  switch (row.kind) {
+    case 'foe':
+      return <FoeDetails foe={row} conditions={props.conditions} commands={props.commands} />;
+    case 'hero':
+      return <HeroDetails hero={row} />;
+    case 'companion':
+      return <CompanionDetails companion={row} />;
+  }
+}
+
+function CompanionDetails({ companion }: { readonly companion: EncounterCompanionRow }) {
+  return (
+    <>
+      <MonsterCard
+        monster={companion.monster}
+        hideExperience
+        heading={<h2 className="font-display text-2xl font-semibold text-heading">{companion.name}</h2>}
+      />
+      {MONSTER_SECTIONS.map((section) => (
+        <MonsterTraitList key={section} section={section} monster={companion.monster} />
+      ))}
+    </>
   );
 }
 

@@ -327,7 +327,8 @@
       "unknown": "Diesen Gefährten gibt es nicht (mehr).",
       "tooMany": "Mehr Gefährten passen nicht zu einem Charakter.",
       "tooManyFavorites": "Mehr Favoriten passen nicht zu einem Charakter.",
-      "noneCalled": "Rufe mindestens ein Wesen."
+      "noneCalled": "Rufe mindestens ein Wesen.",
+      "noBond": "Dieser Charakter kann keinen Tiergefährten binden."
     },
     "deathSaveNotPossible": "Todesrettungswürfe gibt es nur bei 0 TP, solange der Charakter stirbt.",
     "restNotPossible": "Diese Rast geht so nicht – prüfe TP und Trefferwürfel.",
@@ -1435,6 +1436,7 @@
       "call": "Rufen",
       "dismiss": "Wegschicken",
       "count": "Anzahl",
+      "bonded": "Als Tiergefährte",
       "statBlock": "Wertekasten",
       "group": "{count} × {name}",
       "members": "Gerufene Wesen",

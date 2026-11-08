@@ -17,7 +17,7 @@ export const MAX_COMPANIONS = 40;
 export const MAX_CALLED_AT_ONCE = 20;
 export const MAX_FAVORITE_CREATURES = 40;
 
-export type CompanionRefusal = 'unknown' | 'tooMany' | 'tooManyFavorites' | 'noneCalled';
+export type CompanionRefusal = 'unknown' | 'tooMany' | 'tooManyFavorites' | 'noneCalled' | 'noBond';
 
 export class CompanionError extends Error {
   constructor(readonly reason: CompanionRefusal) {

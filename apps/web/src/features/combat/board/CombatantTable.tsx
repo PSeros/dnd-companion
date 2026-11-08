@@ -1,8 +1,11 @@
 'use client';
 
-import type { EncounterFoeRow, EncounterHeroRow, EncounterRow } from '@dnd/application';
-import { EyeOff, Shield, Skull, Target } from 'lucide-react';
+import type { EncounterCompanionRow, EncounterHeroRow, EncounterRow } from '@dnd/application';
+import { CornerDownRight, EyeOff, Shield, Skull, Target } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { Fragment } from 'react';
+import { CompanionIconView } from '../../characters/companions/CompanionIconView';
+import { companionIconOf } from '../../characters/companions/companionPresenter';
 import { PortraitImage } from '../../characters/components/PortraitImage';
 import { cn } from '@/lib/utils';
 import { FoeIcon } from '../FoeIcon';
@@ -12,6 +15,10 @@ import { AmountField } from './AmountField';
 import { InitiativeField } from './InitiativeField';
 
 const FOE_AMOUNTS = ['damage', 'heal', 'temporaryHitPoints'] as const;
+
+const ROW_COLUMNS = 'grid grid-cols-[1.75rem_3rem_minmax(0,1fr)_2.5rem_5.25rem_13rem] items-center gap-x-2';
+
+type TableRow = EncounterRow | EncounterCompanionRow;
 
 /** Schmal genug für den Wertekasten daneben; auf dem Handy scrollt sie seitlich. */
 export function CombatantTable(props: {
@@ -28,16 +35,27 @@ export function CombatantTable(props: {
     <div className="overflow-x-auto rounded-2xl border bg-card">
       <ul aria-label={t('order')} className="min-w-[35.5rem]">
         {props.rows.map((row) => (
-          <Row
-            key={row.id}
-            row={row}
-            active={row.id === props.turnId}
-            selected={row.id === props.selectedId}
-            picked={props.picks.includes(row.id)}
-            commands={props.commands}
-            onSelect={() => props.onSelect(row.id)}
-            onTogglePick={() => props.onTogglePick(row.id)}
-          />
+          <Fragment key={row.id}>
+            <Row
+              row={row}
+              active={row.id === props.turnId}
+              selected={row.id === props.selectedId}
+              picked={props.picks.includes(row.id)}
+              commands={props.commands}
+              onSelect={() => props.onSelect(row.id)}
+              onTogglePick={() => props.onTogglePick(row.id)}
+            />
+            {row.kind === 'hero' &&
+              row.companions.map((companion) => (
+                <CompanionRow
+                  key={companion.id}
+                  companion={companion}
+                  active={row.id === props.turnId}
+                  selected={companion.id === props.selectedId}
+                  onSelect={() => props.onSelect(companion.id)}
+                />
+              ))}
+          </Fragment>
         ))}
       </ul>
     </div>
@@ -59,7 +77,8 @@ function Row(props: {
     <li
       aria-current={active ? 'true' : undefined}
       className={cn(
-        'grid min-h-16 grid-cols-[1.75rem_3rem_minmax(0,1fr)_2.5rem_5.25rem_13rem] items-center gap-x-2 border-b px-2.5 py-1.5 first:rounded-t-[15px] last:rounded-b-[15px] last:border-b-0',
+        ROW_COLUMNS,
+        'min-h-16 border-b px-2.5 py-1.5 first:rounded-t-[15px] last:rounded-b-[15px] last:border-b-0',
         active && 'bg-secondary shadow-[inset_0_0_0_1px_var(--primary),0_0_18px_rgba(214,168,79,0.14)]',
       )}
     >
@@ -97,10 +116,39 @@ function Row(props: {
   );
 }
 
-function RowName(props: { readonly row: EncounterRow; readonly selected: boolean; readonly onSelect: () => void }) {
+/** Handelt mit dem Helden: ohne eigene Initiative, seine TP pflegt der Spieler auf dem Bogen. */
+function CompanionRow(props: {
+  readonly companion: EncounterCompanionRow;
+  readonly active: boolean;
+  readonly selected: boolean;
+  readonly onSelect: () => void;
+}) {
+  const { companion } = props;
+  return (
+    <li
+      className={cn(
+        ROW_COLUMNS,
+        'min-h-12 border-b px-2.5 py-1 last:rounded-b-[15px] last:border-b-0',
+        props.active && 'bg-secondary',
+      )}
+    >
+      <span />
+      <span className="flex justify-end text-muted-foreground">
+        <CornerDownRight aria-hidden className="size-4" />
+      </span>
+      <RowName row={companion} selected={props.selected} onSelect={props.onSelect} />
+      <ArmorClass row={companion} />
+      <HitPointCell row={companion} />
+      <span />
+    </li>
+  );
+}
+
+function RowName(props: { readonly row: TableRow; readonly selected: boolean; readonly onSelect: () => void }) {
   const t = useTranslations('combat');
   const { row } = props;
   const foe = row.kind === 'foe' ? row : null;
+  const defeated = foe?.defeated === true || (row.kind === 'companion' && row.hitPoints.current === 0);
   return (
     <button
       type="button"
@@ -109,7 +157,7 @@ function RowName(props: { readonly row: EncounterRow; readonly selected: boolean
       className={cn(
         'flex min-h-11 min-w-0 items-center gap-2 rounded-lg border border-transparent p-0.5 text-left transition-colors hover:border-primary/50 hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none',
         props.selected && 'border-buff-border',
-        foe?.defeated === true && 'opacity-50',
+        defeated && 'opacity-50',
       )}
     >
       <Avatar row={row} />
@@ -119,9 +167,7 @@ function RowName(props: { readonly row: EncounterRow; readonly selected: boolean
           {foe?.hidden === true && (
             <EyeOff aria-label={t('hidden')} className="size-3.5 shrink-0 text-buff-foreground" />
           )}
-          {foe?.defeated === true && (
-            <Skull aria-label={t('defeated')} className="size-3.5 shrink-0 text-muted-foreground" />
-          )}
+          {defeated && <Skull aria-label={t('defeated')} className="size-3.5 shrink-0 text-muted-foreground" />}
         </span>
         <RowLine row={row} />
       </span>
@@ -129,7 +175,14 @@ function RowName(props: { readonly row: EncounterRow; readonly selected: boolean
   );
 }
 
-function Avatar({ row }: { readonly row: EncounterRow }) {
+function Avatar({ row }: { readonly row: TableRow }) {
+  if (row.kind === 'companion') {
+    return (
+      <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary">
+        <CompanionIconView icon={companionIconOf(row.monster)} className="size-4.5 text-buff-foreground" />
+      </span>
+    );
+  }
   if (row.kind === 'foe') {
     return (
       <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-condition text-condition-foreground">
@@ -144,8 +197,11 @@ function Avatar({ row }: { readonly row: EncounterRow }) {
   );
 }
 
-function RowLine({ row }: { readonly row: EncounterRow }) {
+function RowLine({ row }: { readonly row: TableRow }) {
   const t = useTranslations('combat');
+  if (row.kind === 'companion') {
+    return null;
+  }
   if (row.kind === 'foe') {
     return row.conditions.length === 0 ? null : (
       <span className="block truncate text-xs text-condition-foreground">{row.conditions.join(', ')}</span>
@@ -166,9 +222,9 @@ function HeroLine({ hero, unconscious }: { readonly hero: EncounterHeroRow; read
   );
 }
 
-function ArmorClass({ row }: { readonly row: EncounterRow }) {
+function ArmorClass({ row }: { readonly row: TableRow }) {
   const t = useTranslations('combat');
-  const armorClass = row.kind === 'foe' ? row.monster.armorClass : row.stats.armorClass;
+  const armorClass = row.kind === 'hero' ? row.stats.armorClass : row.monster.armorClass;
   return (
     <span className="inline-flex items-center gap-0.5 font-semibold text-muted-foreground" title={t('armorClass')}>
       <Shield aria-hidden className="size-3.5" />
@@ -177,7 +233,7 @@ function ArmorClass({ row }: { readonly row: EncounterRow }) {
   );
 }
 
-function HitPointCell({ row }: { readonly row: EncounterRow }) {
+function HitPointCell({ row }: { readonly row: TableRow }) {
   const t = useTranslations('combat');
   const { current, maximum, temporary } = hitPointsOf(row);
   const bar = hitPointBar(current, maximum);
@@ -200,12 +256,8 @@ function HitPointCell({ row }: { readonly row: EncounterRow }) {
   );
 }
 
-function hitPointsOf(row: EncounterRow): { current: number; maximum: number; temporary: number } {
-  return row.kind === 'foe'
-    ? foeHitPoints(row)
-    : { current: row.stats.hitPoints, maximum: row.stats.hitPointMaximum, temporary: row.temporaryHitPoints };
-}
-
-function foeHitPoints(row: EncounterFoeRow) {
-  return { current: row.hitPoints.current, maximum: row.hitPoints.maximum, temporary: row.hitPoints.temporary };
+function hitPointsOf(row: TableRow): { current: number; maximum: number; temporary: number } {
+  return row.kind === 'hero'
+    ? { current: row.stats.hitPoints, maximum: row.stats.hitPointMaximum, temporary: row.temporaryHitPoints }
+    : row.hitPoints;
 }

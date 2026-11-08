@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { ConcurrentModificationError, EncounterNotFoundError } from '../errors';
 import { retryOnConflict } from './encounterAccess';
 import type { EncounterChange } from './encounterChange';
-import type { EncounterFoeRow } from './getEncounter';
+import type { CompanionChange } from '../characters/companionChange';
+import type { EncounterFoeRow, EncounterHeroRow } from './getEncounter';
 
 const goblin = aMonster({ name: 'Goblin', hitPoints: 7, edition: '2014' });
 const ogre = aMonster({ name: 'Oger', hitPoints: 59, edition: '2014' });
@@ -559,5 +560,75 @@ describe('retryOnConflict', () => {
     await expect(
       retryOnConflict(() => Promise.reject(new ConcurrentModificationError('Encounter', 'e'))),
     ).rejects.toThrow(ConcurrentModificationError);
+  });
+});
+
+describe('Gefährten im Kampf', () => {
+  /** Lyra hat im laufenden Kampf einen Goblin gerufen. */
+  async function aFightWithCompanion() {
+    const table = await aTable();
+    await aRunningFight(table);
+    const changeCompanions = (change: CompanionChange) =>
+      table.bed.changeCompanions.execute({ actorId: table.lyra, characterId: table.characterId, change });
+    await changeCompanions({ kind: 'call', creatureId: goblin.id, count: 1, bonded: false });
+    const hero = async () => (await table.view()).rows.find((row): row is EncounterHeroRow => row.kind === 'hero');
+    return { table, changeCompanions, hero };
+  }
+
+  it('Given ein laufender Kampf, When Lyra ein Wesen ruft, Then hängt es unter Elaria und steht im Verlauf', async () => {
+    const { table, hero } = await aFightWithCompanion();
+
+    const [companion] = (await hero())?.companions ?? [];
+
+    expect([companion?.name, companion?.hitPoints.current, (await table.view()).log[0]]).toEqual([
+      'Goblin',
+      7,
+      { kind: 'joined', round: 1, name: 'Goblin' },
+    ]);
+  });
+
+  it('Given ein gerufenes Wesen, When es auf 0 TP fällt, Then sieht die SL Schaden und Sturz', async () => {
+    const { table, changeCompanions, hero } = await aFightWithCompanion();
+    const companionId = (await hero())?.companions[0]?.id ?? '';
+
+    await changeCompanions({ kind: 'damage', companionId, amount: 7 });
+
+    expect((await table.view()).log.slice(0, 2)).toEqual([
+      { kind: 'dropped', round: 1, name: 'Goblin' },
+      { kind: 'damage', round: 1, name: 'Goblin', amount: 7 },
+    ]);
+  });
+
+  it('Given ein gerufenes Wesen, When es weggeschickt wird, Then ist es fort und steht im Verlauf', async () => {
+    const { table, changeCompanions, hero } = await aFightWithCompanion();
+
+    await changeCompanions({ kind: 'dismiss', creatureId: goblin.id });
+
+    expect([(await hero())?.companions, (await table.view()).log[0]]).toEqual([
+      [],
+      { kind: 'left', round: 1, name: 'Goblin' },
+    ]);
+  });
+
+  it('Given nur ein gespeicherter Kampf, When Lyra ein Wesen ruft, Then entsteht kein Ereignis', async () => {
+    const { bed, lyra, characterId, campaignId } = await aTable();
+    const before = await bed.latestCampaignEvent.execute({ campaignIds: [campaignId] });
+
+    await bed.changeCompanions.execute({
+      actorId: lyra,
+      characterId,
+      change: { kind: 'call', creatureId: goblin.id, count: 1, bonded: false },
+    });
+
+    expect(await bed.latestCampaignEvent.execute({ campaignIds: [campaignId] })).toBe(before);
+  });
+
+  it('Given ein laufender Kampf, When Lyra nur einen Favoriten setzt, Then entsteht kein Ereignis', async () => {
+    const { table, changeCompanions } = await aFightWithCompanion();
+    const before = await table.bed.latestCampaignEvent.execute({ campaignIds: [table.campaignId] });
+
+    await changeCompanions({ kind: 'favorite', creatureId: ogre.id });
+
+    expect(await table.bed.latestCampaignEvent.execute({ campaignIds: [table.campaignId] })).toBe(before);
   });
 });
