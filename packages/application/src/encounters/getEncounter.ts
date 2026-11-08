@@ -4,8 +4,10 @@ import {
   canRequestInitiative,
   type Character,
   type Companion,
+  type ConditionKey,
   type DeathSaveStatus,
   dyingStatusOf,
+  type Effect,
   type Edition,
   type Encounter,
   encounterOrder,
@@ -23,10 +25,22 @@ import {
 import { type HeroStats, heroStatsOf, type StatsOf } from '../campaigns/heroStats';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
 import { referencedItems } from '../characters/referencedItems';
+import {
+  type ConditionKeyOf,
+  conditionKeysOf,
+  type ConditionNameOf,
+  conditionNamesOf,
+} from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import { EncounterNotFoundError } from '../errors';
 import { loadCampaignForGameMaster, loadEncounterById, loadLiveEncounter } from './encounterAccess';
 import type { EncounterLogEntry } from './encounterLog';
+
+/** Der Name wie im Regeltext; die Art bestimmt das Zeichen, unbekannte Namen haben keine. */
+export interface EncounterCondition {
+  readonly name: string;
+  readonly key: ConditionKey | null;
+}
 
 export interface EncounterHeroRow {
   readonly kind: 'hero';
@@ -37,6 +51,8 @@ export interface EncounterHeroRow {
   readonly stats: HeroStats;
   readonly temporaryHitPoints: number;
   readonly concentratingOn: string | null;
+  readonly effects: readonly Effect[];
+  readonly conditions: readonly EncounterCondition[];
   readonly dying: DeathSaveStatus | null;
   /** Gerufene Wesen handeln mit ihrem Helden und stehen unter ihm. */
   readonly companions: readonly EncounterCompanionRow[];
@@ -48,6 +64,8 @@ export interface EncounterCompanionRow {
   readonly name: string;
   readonly monster: Monster;
   readonly hitPoints: HitPoints;
+  readonly effects: readonly Effect[];
+  readonly conditions: readonly EncounterCondition[];
 }
 
 export interface EncounterFoeRow {
@@ -58,7 +76,7 @@ export interface EncounterFoeRow {
   readonly groupId: string;
   readonly monster: Monster;
   readonly hitPoints: HitPoints;
-  readonly conditions: readonly string[];
+  readonly conditions: readonly EncounterCondition[];
   readonly hidden: boolean;
   readonly defeated: boolean;
 }
@@ -95,7 +113,8 @@ interface ViewInput {
 
 async function encounterViewOf(deps: CompendiumDeps, input: ViewInput): Promise<EncounterView> {
   const { campaign, encounter, heroes, given, log } = input;
-  const [statsOf, conditions] = await Promise.all([heroStatsOf(deps, { campaign, given }), deps.catalog.conditions()]);
+  const [statsOf, rules] = await Promise.all([heroStatsOf(deps, { campaign, given }), deps.catalog.conditions()]);
+  const conditionName = conditionNamesOf(rules, campaign.edition);
   const present = encounter.combatants.flatMap((c) => (c.kind === 'hero' ? [c.characterId as string] : []));
   return {
     id: encounter.id,
@@ -106,10 +125,12 @@ async function encounterViewOf(deps: CompendiumDeps, input: ViewInput): Promise<
     turnId: encounter.turnId,
     canRequestInitiative: canRequestInitiative(encounter),
     rows: encounterOrder(encounter).flatMap((combatant): readonly EncounterRow[] =>
-      combatant.kind === 'foe' ? [foeRow(encounter, combatant)] : heroRows(combatant, { heroes, statsOf }),
+      combatant.kind === 'foe'
+        ? [foeRow(encounter, combatant, conditionKeysOf(rules, campaign.edition))]
+        : heroRows(combatant, { heroes, statsOf, conditionName }),
     ),
     absentHeroes: heroes.filter((hero) => !present.includes(hero.id)).map(summaryOf),
-    conditions: conditions.filter((rule) => rule.edition === campaign.edition).map((rule) => rule.name),
+    conditions: rules.filter((rule) => rule.edition === campaign.edition).map((rule) => rule.name),
     log,
   };
 }
@@ -154,7 +175,7 @@ export class GetSavedEncounter {
   }
 }
 
-function foeRow(encounter: Encounter, foe: FoeCombatant): EncounterFoeRow {
+function foeRow(encounter: Encounter, foe: FoeCombatant, conditionKey: ConditionKeyOf): EncounterFoeRow {
   return {
     kind: 'foe',
     id: foe.id,
@@ -163,26 +184,41 @@ function foeRow(encounter: Encounter, foe: FoeCombatant): EncounterFoeRow {
     groupId: foe.groupId,
     monster: foe.monster,
     hitPoints: foe.hitPoints,
-    conditions: foe.conditions,
+    conditions: foe.conditions.map((name) => ({ name, key: conditionKey(name) })),
     hidden: foe.hidden,
     defeated: isDefeated(foe),
   };
 }
 
-function companionRow(companion: Companion): EncounterCompanionRow {
+/** Zustände nennt die Tabelle beim Namen wie die der Gegner; alles andere läuft als Wirkung mit Dauer. */
+function effectsAndConditions(effects: readonly Effect[], conditionName: ConditionNameOf) {
+  return {
+    effects: effects.filter(({ condition }) => condition === undefined),
+    conditions: effects.flatMap(({ condition }) =>
+      condition === undefined ? [] : [{ name: conditionName(condition), key: condition }],
+    ),
+  };
+}
+
+function companionRow(companion: Companion, conditionName: ConditionNameOf): EncounterCompanionRow {
   return {
     kind: 'companion',
     id: companion.id,
     name: companion.name,
     monster: companion.creature,
     hitPoints: companion.hitPoints,
+    ...effectsAndConditions(companion.effects, conditionName),
   };
 }
 
 /** Ein Held, dessen Bogen sich nicht berechnen lässt, fehlt in der Tabelle. */
 function heroRows(
   combatant: HeroCombatant,
-  context: { readonly heroes: readonly Character[]; readonly statsOf: StatsOf },
+  context: {
+    readonly heroes: readonly Character[];
+    readonly statsOf: StatsOf;
+    readonly conditionName: ConditionNameOf;
+  },
 ): readonly EncounterHeroRow[] {
   const hero = context.heroes.find((other) => other.id === combatant.characterId);
   const stats = hero === undefined ? null : context.statsOf(hero);
@@ -198,8 +234,9 @@ function heroRows(
           stats,
           temporaryHitPoints: hero.state.temporaryHitPoints,
           concentratingOn: hero.state.concentratingOn,
+          ...effectsAndConditions(hero.state.effects, context.conditionName),
           dying: dyingStatusOf(hero.state),
-          companions: hero.companions.map(companionRow),
+          companions: hero.companions.map((companion) => companionRow(companion, context.conditionName)),
         },
       ];
 }

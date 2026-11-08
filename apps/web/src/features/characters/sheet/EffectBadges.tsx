@@ -1,57 +1,16 @@
 'use client';
 
-import {
-  ArrowDownToLine,
-  Ban,
-  CircleDot,
-  Crosshair,
-  Droplet,
-  EarOff,
-  EyeOff,
-  Gem,
-  Ghost,
-  Grab,
-  Heart,
-  Link2,
-  type LucideIcon,
-  Moon,
-  Mountain,
-  Snowflake,
-  Sparkles,
-  VenetianMask,
-  ZapOff,
-} from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
 import { cn } from '@/lib/utils';
 import { ChangeButton } from '../spells/ChangeButton';
-import type { EffectBadge, EffectIcon } from './effectBadgePresenter';
+import type { EffectBadge } from './effectBadgePresenter';
+import { EFFECT_ICONS } from './effectIcons';
 
 /** Mehr passen nicht neben das Bild; alle stehen in der Übersicht. */
 const VISIBLE_BADGES = 5;
-
-const ICONS: Readonly<Record<EffectIcon, LucideIcon>> = {
-  spell: Sparkles,
-  feature: Crosshair,
-  item: Gem,
-  custom: CircleDot,
-  blinded: EyeOff,
-  charmed: Heart,
-  deafened: EarOff,
-  frightened: Ghost,
-  grappled: Grab,
-  incapacitated: Ban,
-  invisible: VenetianMask,
-  paralyzed: Snowflake,
-  petrified: Mountain,
-  poisoned: Droplet,
-  prone: ArrowDownToLine,
-  restrained: Link2,
-  stunned: ZapOff,
-  unconscious: Moon,
-};
 
 const TONES = {
   buff: { face: 'bg-secondary text-buff-foreground', border: 'border-buff-border' },
@@ -97,7 +56,7 @@ function Badge(props: { readonly characterId: string; readonly badge: EffectBadg
   const t = useTranslations('characters.effects');
   const { badge } = props;
   const tone = TONES[badge.tone];
-  const Icon = ICONS[badge.icon];
+  const Icon = EFFECT_ICONS[badge.icon];
   return (
     <Popover>
       <PopoverTrigger

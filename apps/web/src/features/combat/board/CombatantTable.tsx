@@ -12,6 +12,7 @@ import { FoeIcon } from '../FoeIcon';
 import { hitPointBar } from '../encounterPresenter';
 import type { EncounterCommands } from '../useEncounterChange';
 import { AmountField } from './AmountField';
+import { RowConditions, RowEffects } from './CombatantEffects';
 import { InitiativeField } from './InitiativeField';
 
 const FOE_AMOUNTS = ['damage', 'heal', 'temporaryHitPoints'] as const;
@@ -112,6 +113,7 @@ function Row(props: {
           />
         )}
       </span>
+      <RowStatus row={row} />
     </li>
   );
 }
@@ -140,7 +142,17 @@ function CompanionRow(props: {
       <ArmorClass row={companion} />
       <HitPointCell row={companion} />
       <span />
+      <RowStatus row={companion} />
     </li>
+  );
+}
+
+function RowStatus({ row }: { readonly row: TableRow }) {
+  return (
+    <>
+      {row.kind !== 'foe' && <RowEffects effects={row.effects} />}
+      <RowConditions conditions={row.conditions} />
+    </>
   );
 }
 
@@ -199,15 +211,7 @@ function Avatar({ row }: { readonly row: TableRow }) {
 
 function RowLine({ row }: { readonly row: TableRow }) {
   const t = useTranslations('combat');
-  if (row.kind === 'companion') {
-    return null;
-  }
-  if (row.kind === 'foe') {
-    return row.conditions.length === 0 ? null : (
-      <span className="block truncate text-xs text-condition-foreground">{row.conditions.join(', ')}</span>
-    );
-  }
-  return <HeroLine hero={row} unconscious={t('unconscious')} />;
+  return row.kind === 'hero' ? <HeroLine hero={row} unconscious={t('unconscious')} /> : null;
 }
 
 function HeroLine({ hero, unconscious }: { readonly hero: EncounterHeroRow; readonly unconscious: string }) {

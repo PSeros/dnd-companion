@@ -1,5 +1,5 @@
 import { CampaignPermissionError, type Effect, EncounterError } from '@dnd/domain';
-import { aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
+import { aCondition, aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { ConcurrentModificationError, EncounterNotFoundError } from '../errors';
 import { retryOnConflict } from './encounterAccess';
@@ -10,10 +10,18 @@ import type { EncounterFoeRow, EncounterHeroRow } from './getEncounter';
 const goblin = aMonster({ name: 'Goblin', hitPoints: 7, edition: '2014' });
 const ogre = aMonster({ name: 'Oger', hitPoints: 59, edition: '2014' });
 const modernOgre = aMonster({ name: 'Oger 2024', hitPoints: 68, edition: '2024' });
+const CONDITIONS = [
+  aCondition({ name: 'Erschöpfung', key: 'exhaustion' }),
+  aCondition({ name: 'Vergiftet', key: 'poisoned' }),
+];
 
 /** Mira leitet, Lyra spielt Elaria, Morn hat keinen Charakter im Abenteuer. „Hinterhalt“ ist gespeichert. */
 async function aTable() {
-  const bed = new CharacterTestbed({ ...CHARACTER_CATALOG, monsters: [goblin, ogre, modernOgre] });
+  const bed = new CharacterTestbed({
+    ...CHARACTER_CATALOG,
+    monsters: [goblin, ogre, modernOgre],
+    conditions: CONDITIONS,
+  });
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
   const morn = bed.user('Morn');
@@ -132,6 +140,51 @@ describe('Wirkungen im Kampf', () => {
         .effects;
     return { ...table, effects };
   }
+
+  it('Given eine Wirkung auf Elaria, When die SL den Kampf sieht, Then steht sie in Elarias Zeile', async () => {
+    const { view } = await aBlessedFight(8);
+
+    const row = (await view()).rows.find((entry): entry is EncounterHeroRow => entry.kind === 'hero');
+
+    expect(row?.effects.map(({ name }) => name)).toEqual(['Segnen']);
+  });
+
+  it('Given ein Zustand auf Elaria, When die SL den Kampf sieht, Then steht er getrennt von den Wirkungen', async () => {
+    const { bed, lyra, characterId, view } = await aBlessedFight(8);
+    const poisoned: Omit<Effect, 'id'> = {
+      name: 'poisoned',
+      source: 'condition',
+      condition: 'poisoned',
+      changes: [],
+      duration: { kind: 'untilRemoved' },
+    };
+    await bed.changeState.execute({ actorId: lyra, characterId, change: { kind: 'applyEffect', effect: poisoned } });
+
+    const row = (await view()).rows.find((entry): entry is EncounterHeroRow => entry.kind === 'hero');
+
+    expect([row?.conditions, row?.effects.map(({ name }) => name)]).toEqual([
+      [{ name: 'Vergiftet', key: 'poisoned' }],
+      ['Segnen'],
+    ]);
+  });
+
+  it('Given ein Goblin mit Zustand, When die SL den Kampf sieht, Then kennt die Zeile die Art des Zustands', async () => {
+    const { change, foes, foeIds } = await aBlessedFight(8);
+    await change({ kind: 'addCondition', ids: (await foeIds()).slice(0, 1), condition: 'Vergiftet' });
+
+    const [goblinRow] = await foes();
+
+    expect(goblinRow?.conditions).toEqual([{ name: 'Vergiftet', key: 'poisoned' }]);
+  });
+
+  it('Given ein Zustand ohne Regeltext, When die SL den Kampf sieht, Then steht nur sein Name da', async () => {
+    const { change, foes, foeIds } = await aBlessedFight(8);
+    await change({ kind: 'addCondition', ids: (await foeIds()).slice(0, 1), condition: 'Verflucht' });
+
+    const [goblinRow] = await foes();
+
+    expect(goblinRow?.conditions).toEqual([{ name: 'Verflucht', key: null }]);
+  });
 
   it('Given eine Wirkung von Elaria, When ein Gegner dran ist, Then läuft sie noch nicht herunter', async () => {
     const { change, effects } = await aBlessedFight(2);

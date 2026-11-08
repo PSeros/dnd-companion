@@ -1,10 +1,10 @@
-import type { DeathSaveStatus, Effect, EffectCondition, EffectSource } from '@dnd/domain';
+import type { ConditionKey, DeathSaveStatus, Effect, EffectSource } from '@dnd/domain';
 import { effectText } from '../../items/editor/effectLabels';
 import { durationText } from './sheetPresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-export type EffectIcon = Exclude<EffectSource, 'condition'> | EffectCondition;
+export type EffectIcon = Exclude<EffectSource, 'condition'> | ConditionKey;
 
 /** Ein Zeichen links am Bild und was sein Popover zeigt */
 export interface EffectBadge {
@@ -17,6 +17,8 @@ export interface EffectBadge {
   /** Die Restdauer als CSS-Hintergrund; null, wenn keine Runden laufen */
   readonly ring: string | null;
   readonly duration: string | null;
+  /** Für knappe Anzeigen wie die Kampftabelle */
+  readonly roundsLeft: number | null;
   readonly casterName: string | null;
   readonly concentration: boolean;
   readonly lines: readonly string[];
@@ -45,6 +47,7 @@ function badgeOf(effect: Effect, t: Translate): EffectBadge {
     tone: condition === undefined ? 'buff' : 'condition',
     ring: ringOf(effect),
     duration: badgeDuration(effect, t),
+    roundsLeft: effect.duration.kind === 'rounds' ? effect.duration.remaining : null,
     casterName: effect.casterName ?? null,
     concentration: effect.concentrationOf !== undefined,
     lines: effect.changes.map((change) => effectText(change, t)),
@@ -92,6 +95,7 @@ function unconsciousBadge(t: Translate): EffectBadge {
     tone: 'condition',
     ring: null,
     duration: null,
+    roundsLeft: null,
     casterName: null,
     concentration: false,
     lines: [],

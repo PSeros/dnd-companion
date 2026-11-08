@@ -1,5 +1,6 @@
-import type { EncounterCompanionRow, EncounterFoeRow, EncounterRow } from '@dnd/application';
-import { type FoeAdjustment, hitPointStatus, type HitPointStatus, type Monster } from '@dnd/domain';
+import type { EncounterCompanionRow, EncounterCondition, EncounterFoeRow, EncounterRow } from '@dnd/application';
+import { type Effect, type FoeAdjustment, hitPointStatus, type HitPointStatus, type Monster } from '@dnd/domain';
+import { type EffectIcon, effectBadges } from '../characters/sheet/effectBadgePresenter';
 
 const STATUS_COLORS: Readonly<Record<HitPointStatus, string>> = {
   healthy: 'bg-hp-high',
@@ -27,6 +28,28 @@ export function shownRowOf(
 ): EncounterRow | EncounterCompanionRow | null {
   const companions = rows.flatMap((row) => (row.kind === 'hero' ? row.companions : []));
   return [...rows, ...companions].find((row) => row.id === id) ?? rows[0] ?? null;
+}
+
+export interface RowEffect {
+  readonly key: string;
+  readonly text: string;
+  readonly icon: EffectIcon;
+}
+
+/** Knapp für die Zeile der Tabelle; Einzelheiten stehen im Detailbereich. */
+export function rowEffects(
+  effects: readonly Effect[],
+  t: (key: string, values?: Record<string, string | number>) => string,
+): readonly RowEffect[] {
+  return effectBadges({ effects, dying: null }, t).map(({ key, name, roundsLeft, icon }) => ({
+    key,
+    text: roundsLeft === null ? name : t('combat.effectRounds', { name, rounds: roundsLeft }),
+    icon,
+  }));
+}
+
+export function rowConditions(conditions: readonly EncounterCondition[]): readonly RowEffect[] {
+  return conditions.map(({ name, key }) => ({ key: name, text: name, icon: key ?? 'custom' }));
 }
 
 export interface FoeGroup {

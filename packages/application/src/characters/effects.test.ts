@@ -458,6 +458,15 @@ describe('Wirkungen auf Wesen im Kampf', () => {
     return { ...party, change };
   }
 
+  it('Given Segnen auf einem Wesen, When die SL den Kampf sieht, Then steht es in der Zeile des Wesens', async () => {
+    const { bed, mira, campaignId } = await aFightWithBlessedWolf();
+
+    const encounter = await bed.getEncounter.execute({ actorId: mira, campaignId });
+
+    const companions = encounter?.rows.flatMap((row) => (row.kind === 'hero' ? row.companions : []));
+    expect(companions?.flatMap(({ effects }) => effects.map(({ name }) => name))).toEqual(['Segnen']);
+  });
+
   it('Given Segnen auf einem Wesen, When Elarias Zug wieder beginnt, Then läuft es eine Runde kürzer', async () => {
     const { morn, marik, wolfEffectsOf, change } = await aFightWithBlessedWolf();
     await change({ kind: 'next' });

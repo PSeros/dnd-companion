@@ -1,4 +1,5 @@
 import { type Browser, expect, type Locator, type Page, test, type TestInfo } from '@playwright/test';
+import { setEffects } from './database';
 import { aUser, createCampaign, createHighElfWizard, registerViaPage } from './support';
 
 const LIVE = { timeout: 15_000 };
@@ -14,7 +15,8 @@ async function aTable(browser: Browser, testInfo: TestInfo) {
   await registerViaPage(gm, aUser(testInfo, 'Mira'));
   await createCampaign(gm, { name: 'Grabmal der Vernichtung', edition: '2014' });
   const campaignUrl = gm.url();
-  await registerViaPage(lyra, aUser(testInfo, 'Lyra'));
+  const lyraUser = aUser(testInfo, 'Lyra');
+  await registerViaPage(lyra, lyraUser);
   await createHighElfWizard(lyra, 'Elaria');
   const sheetUrl = lyra.url();
   await gm.goto(`${campaignUrl}/members`);
@@ -26,7 +28,7 @@ async function aTable(browser: Browser, testInfo: TestInfo) {
   await lyra.goto(`${sheetUrl}?reiter=profil`);
   await lyra.getByRole('button', { name: 'Einbringen' }).click();
   await expect(lyra.getByRole('link', { name: 'Grabmal der Vernichtung' }).first()).toBeVisible();
-  return { gm, lyra, campaignUrl, sheetUrl };
+  return { gm, lyra, lyraUser, campaignUrl, sheetUrl };
 }
 
 async function newFight(gm: Page, campaignUrl: string, name: string): Promise<void> {
@@ -399,5 +401,25 @@ test.describe('Kampf', () => {
     await gm.getByRole('button', { name: 'Wirklich beenden' }).click();
 
     await expect(bar(lyra)).toHaveCount(0, LIVE);
+  });
+
+  test('Given eine Wirkung auf Elaria, When die SL die Tabelle sieht, Then steht sie unter dem Namen und Einzelheiten im Detailbereich', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, lyraUser, campaignUrl } = await aTable(browser, testInfo);
+    await startFight(gm, lyra, campaignUrl);
+    const duration = { kind: 'rounds', remaining: 8, total: 10, tickOn: 'startOfTurn', anchorId: 'elaria' };
+    await setEffects(lyraUser, [
+      { id: 'segnen', name: 'Segnen', source: 'spell', changes: [], duration, casterName: 'Marik' },
+    ]);
+
+    await gm.reload();
+
+    const order = gm.getByRole('list', { name: 'Reihenfolge' });
+    await expect(order.getByText('Segnen · 8 Rd.')).toBeVisible();
+    await order.getByRole('button', { name: /Elaria/ }).click();
+    const details = gm.getByRole('list', { name: 'Aktive Effekte' });
+    await expect(details.getByText('8 von 10 Rd.')).toBeVisible();
+    await expect(details.getByText('von Marik')).toBeVisible();
   });
 });

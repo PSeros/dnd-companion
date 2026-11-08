@@ -2,6 +2,7 @@
 
 import type {
   EncounterCompanionRow,
+  EncounterCondition,
   EncounterFoeRow,
   EncounterHeroRow,
   EncounterLogEntry,
@@ -18,6 +19,7 @@ import { characterLine } from '../../characters/characterLabels';
 import { signed } from '../../characters/wizard/wizardLabels';
 import { cn } from '@/lib/utils';
 import type { EncounterCommands } from '../useEncounterChange';
+import { EffectDetails } from './CombatantEffects';
 import { ConditionMenu } from './ConditionMenu';
 import { FoeAdjustDialog } from './FoeAdjustDialog';
 import { iconButton } from '../controlStyles';
@@ -84,7 +86,9 @@ function CompanionDetails({ companion }: { readonly companion: EncounterCompanio
         monster={companion.monster}
         hideExperience
         heading={<h2 className="font-display text-2xl font-semibold text-heading">{companion.name}</h2>}
-      />
+      >
+        <EffectDetails effects={companion.effects} />
+      </MonsterCard>
       {MONSTER_SECTIONS.map((section) => (
         <MonsterTraitList key={section} section={section} monster={companion.monster} />
       ))}
@@ -121,31 +125,49 @@ function FoeDetails(props: {
           </div>
         }
       >
-        <div className="flex flex-wrap items-center gap-1.5">
-          {foe.conditions.map((condition) => (
-            <button
-              key={condition}
-              type="button"
-              aria-label={t('removeCondition', { condition })}
-              disabled={commands.pending}
-              onClick={() => commands.run({ kind: 'removeCondition', ids, condition })}
-              className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-condition-border bg-condition px-2.5 text-sm text-condition-foreground transition-colors hover:border-condition-foreground/60 hover:bg-condition/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-            >
-              {condition}
-              <X aria-hidden className="size-3.5" />
-            </button>
-          ))}
-          <ConditionMenu
-            conditions={props.conditions.filter((condition) => !foe.conditions.includes(condition))}
-            disabled={commands.pending}
-            onPick={(condition) => commands.run({ kind: 'addCondition', ids, condition })}
-          />
-        </div>
+        <ConditionControls id={foe.id} active={namesOf(foe)} options={props.conditions} commands={commands} />
       </MonsterCard>
       {MONSTER_SECTIONS.map((section) => (
         <MonsterTraitList key={section} section={section} monster={foe.monster} />
       ))}
     </>
+  );
+}
+
+function namesOf(row: { readonly conditions: readonly EncounterCondition[] }): readonly string[] {
+  return row.conditions.map(({ name }) => name);
+}
+
+function ConditionControls(props: {
+  readonly id: string;
+  readonly active: readonly string[];
+  readonly options: readonly string[];
+  readonly commands: EncounterCommands;
+}) {
+  const t = useTranslations('combat');
+  const { commands } = props;
+  const ids = [props.id];
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      {props.active.map((condition) => (
+        <button
+          key={condition}
+          type="button"
+          aria-label={t('removeCondition', { condition })}
+          disabled={commands.pending}
+          onClick={() => commands.run({ kind: 'removeCondition', ids, condition })}
+          className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-condition-border bg-condition px-2.5 text-sm text-condition-foreground transition-colors hover:border-condition-foreground/60 hover:bg-condition/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          {condition}
+          <X aria-hidden className="size-3.5" />
+        </button>
+      ))}
+      <ConditionMenu
+        conditions={props.options.filter((condition) => !props.active.includes(condition))}
+        disabled={commands.pending}
+        onPick={(condition) => commands.run({ kind: 'addCondition', ids, condition })}
+      />
+    </div>
   );
 }
 
@@ -190,6 +212,7 @@ function HeroDetails({ hero }: { readonly hero: EncounterHeroRow }) {
           {hero.concentratingOn}
         </p>
       )}
+      <EffectDetails effects={hero.effects} />
     </aside>
   );
 }

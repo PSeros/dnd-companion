@@ -1,4 +1,5 @@
 import type { EncounterFoeRow, EncounterRow } from '@dnd/application';
+import type { Effect } from '@dnd/domain';
 import { aMonster } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import {
@@ -7,6 +8,8 @@ import {
   foeGroups,
   hitPointBar,
   parseInitiative,
+  rowConditions,
+  rowEffects,
   shownRowOf,
   parseWholeNumber,
 } from './encounterPresenter';
@@ -110,5 +113,43 @@ describe('shownRowOf', () => {
 
   it('Given eine unbekannte Kennung, When die Zeile gesucht wird, Then ist es die erste Zeile', () => {
     expect(shownRowOf([hero], 'fremd')).toBe(hero);
+  });
+});
+
+describe('rowConditions', () => {
+  it('Given ein bekannter Zustand, When die Zeile ihn zeigt, Then trägt er sein eigenes Zeichen', () => {
+    expect(rowConditions([{ name: 'Vergiftet', key: 'poisoned' }])).toEqual([
+      { key: 'Vergiftet', text: 'Vergiftet', icon: 'poisoned' },
+    ]);
+  });
+
+  it('Given ein Zustand ohne Regeltext, When die Zeile ihn zeigt, Then trägt er das allgemeine Zeichen', () => {
+    expect(rowConditions([{ name: 'Verflucht', key: null }])).toEqual([
+      { key: 'Verflucht', text: 'Verflucht', icon: 'custom' },
+    ]);
+  });
+});
+
+describe('rowEffects', () => {
+  const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
+  const anEffect = (changes: Partial<Effect> = {}): Effect => ({
+    id: 'e1',
+    name: 'Segnen',
+    source: 'spell',
+    changes: [],
+    duration: { kind: 'untilRemoved' },
+    ...changes,
+  });
+
+  it('Given eine Wirkung mit Runden, When die Zeile sie zeigt, Then steht nur der Rest dabei', () => {
+    const duration = { kind: 'rounds', remaining: 8, total: 10, tickOn: 'startOfTurn', anchorId: 'a' } as const;
+
+    expect(rowEffects([anEffect({ duration })], t)).toEqual([
+      { key: 'e1', text: 'combat.effectRounds(Segnen|8)', icon: 'spell' },
+    ]);
+  });
+
+  it('Given eine Wirkung ohne Runden, When die Zeile sie zeigt, Then steht nur ihr Name da', () => {
+    expect(rowEffects([anEffect()], t)).toEqual([{ key: 'e1', text: 'Segnen', icon: 'spell' }]);
   });
 });

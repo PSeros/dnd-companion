@@ -157,6 +157,7 @@ export { type CampaignNavigation, GetCampaignNavigation } from './encounters/get
 export {
   type EncounterFoeRow,
   type EncounterCompanionRow,
+  type EncounterCondition,
   type EncounterHeroRow,
   type EncounterRow,
   type EncounterView,
