@@ -1,12 +1,12 @@
 'use client';
 
-import { Heart, Shield } from 'lucide-react';
+import { Heart, Shield, ShieldPlus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { MovementSpeeds } from '../../compendium/components/MovementSpeeds';
 import type { FormTileModel } from '../wildShape/wildShapePresenter';
-import type { CastDialogModel, CastOption, CastTarget } from './spellsPresenter';
+import { type CastDialogModel, type CastOption, type CastTarget, isUnlimited } from './spellsPresenter';
 
 const CHOSEN = 'border-primary bg-secondary font-semibold text-buff-foreground';
 
@@ -23,7 +23,9 @@ export function TargetPicker(props: {
       <div className="flex justify-between text-xs text-muted-foreground">
         <span>{t('targets')}</span>
         <span className={cn('font-semibold', selected.length > maximum ? 'text-destructive' : 'text-buff-foreground')}>
-          {t('targetCount', { count: selected.length, maximum })}
+          {isUnlimited(maximum)
+            ? t('targetCountUnlimited', { count: selected.length })
+            : t('targetCount', { count: selected.length, maximum })}
         </span>
       </div>
       <div role="group" aria-label={t('targets')} className="grid grid-cols-3 gap-2">
@@ -83,9 +85,57 @@ export function HealingField(props: { readonly value: string; readonly onChange:
   );
 }
 
+/** Temporäre TP, am Tisch gewürfelt */
+export function TemporaryHitPointsField(props: { readonly value: string; readonly onChange: (value: string) => void }) {
+  const t = useTranslations('characters.spells');
+  return (
+    <label className="flex items-center gap-2 text-sm text-muted-foreground">
+      <ShieldPlus aria-hidden className="size-4 shrink-0 text-buff-foreground" />
+      <span className="sr-only">{t('temporaryAmount')}</span>
+      <Input
+        inputMode="numeric"
+        value={props.value}
+        onChange={(event) => props.onChange(event.target.value)}
+        placeholder={t('temporaryAmount')}
+      />
+    </label>
+  );
+}
+
+/** Genau eine Möglichkeit wählen: Variante einer Wirkung oder der Zustand, der enden soll */
+export function ChoicePicker<Key extends string>(props: {
+  readonly label: string;
+  readonly options: readonly { readonly key: Key; readonly name: string }[];
+  readonly selected: Key | null;
+  readonly onChoose: (key: Key) => void;
+}) {
+  return (
+    <>
+      <p className="text-xs text-muted-foreground">{props.label}</p>
+      <div role="group" aria-label={props.label} className="flex flex-wrap gap-1.5">
+        {props.options.map((option) => (
+          <button
+            key={option.key}
+            type="button"
+            aria-pressed={option.key === props.selected}
+            onClick={() => props.onChoose(option.key)}
+            className={cn(
+              'min-h-9 rounded-[10px] border px-3 text-sm hover:border-primary',
+              option.key === props.selected && CHOSEN,
+            )}
+          >
+            {option.name}
+          </button>
+        ))}
+      </div>
+    </>
+  );
+}
+
 /** Kreatur wählen; ein Anzahlfeld gibt es nur, wenn der Zauber mehr als ein Wesen erlaubt. */
 export function SummonFields(props: {
   readonly summon: NonNullable<CastDialogModel['summon']>;
+  readonly maximum: number;
   readonly creatureId: string | null;
   readonly onSelect: (id: string) => void;
   readonly count: string;
@@ -106,7 +156,7 @@ export function SummonFields(props: {
           />
         ))}
       </div>
-      {summon.maximum > 1 && <CountField value={props.count} onChange={props.onCount} />}
+      {props.maximum > 1 && <CountField value={props.count} onChange={props.onCount} />}
     </>
   );
 }

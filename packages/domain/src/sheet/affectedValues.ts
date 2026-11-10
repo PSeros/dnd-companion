@@ -5,7 +5,7 @@ type SheetValues = Omit<DerivedSheet, 'affectedValues'>;
 const READERS: Readonly<Record<AffectedValue, (sheet: SheetValues) => unknown>> = {
   armorClass: (sheet) => sheet.armorClass,
   initiative: (sheet) => sheet.initiative,
-  speed: (sheet) => sheet.speed,
+  speed: (sheet) => [sheet.speed, sheet.otherSpeeds],
   hitPointMaximum: (sheet) => sheet.hitPoints.maximum,
   passivePerception: (sheet) => sheet.skills.perception.passive,
   spellSaveDc: (sheet) => sheet.spellcasting[0]?.saveDc,

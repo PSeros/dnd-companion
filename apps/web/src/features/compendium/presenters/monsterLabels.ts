@@ -4,7 +4,6 @@ import {
   challengeRatingText,
   type Monster,
   type MonsterDamage,
-  type MonsterSpeeds,
   MOVEMENT_MODES,
   type MovementMode,
 } from '@dnd/domain';
@@ -15,7 +14,9 @@ type Translate = (key: string, values?: Record<string, string | number>) => stri
 export type SpecialMovement = Exclude<MovementMode, 'walk'>;
 
 /** Fliegen, Schwimmen, Klettern, Graben – alles außer der Schrittbewegungsrate, in Regelwerk-Reihenfolge */
-export function specialSpeeds(speeds: MonsterSpeeds): { readonly mode: SpecialMovement; readonly text: string }[] {
+export function specialSpeeds(
+  speeds: Readonly<Partial<Record<MovementMode, number>>>,
+): { readonly mode: SpecialMovement; readonly text: string }[] {
   return MOVEMENT_MODES.flatMap((mode) => {
     const meters = mode === 'walk' ? undefined : speeds[mode];
     return mode === 'walk' || meters === undefined ? [] : [{ mode, text: speedText(meters) }];

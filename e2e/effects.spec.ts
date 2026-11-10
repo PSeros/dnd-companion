@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { addFeat, addPreparedSpell, setEffects } from './database';
+import { addFeat, addPreparedSpell, setEffects, setFirstClassLevel } from './database';
 import { aUser, createHighElfWizard, registerViaPage, type TestUser } from './support';
 
 function card(page: Page): Locator {
@@ -144,6 +144,100 @@ test.describe('Wirkungen auf der Karte', () => {
 
     await expect(dialog).toBeHidden();
     await expect(card(page).getByRole('button', { name: 'Eule öffnen' })).toBeVisible();
+  });
+
+  test('Given Schutz vor Energie auf Stufe 5, When Kälte gewählt und gewirkt wird, Then trägt die Karte die Resistenz gegen Kälte', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 5);
+    await addPreparedSpell(user, {
+      id: '2014:schutz-vor-energie',
+      name: 'Schutz vor Energie',
+      level: 3,
+      className: 'Magier',
+    });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Schutz vor Energie/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schutz vor Energie' });
+    await expect(dialog.getByRole('button', { name: 'Wirken' })).toBeDisabled();
+    const cold = dialog.getByRole('group', { name: 'Wahl' }).getByRole('button', { name: 'Kälte' });
+    await expect(cold).toHaveCSS('cursor', 'pointer');
+    await cold.click();
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await badges(page).getByRole('button', { name: 'Schutz vor Energie (Kälte) öffnen' }).click();
+    await expect(page.getByRole('dialog').getByText('Resistenz gegen Kälte')).toBeVisible();
+  });
+
+  test('Given Elaria ist vergiftet, When sie Schwache Genesung mit Vergiftet wirkt, Then ist der Zustand weg', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 3);
+    await setEffects(user, [POISONED]);
+    await addPreparedSpell(user, {
+      id: '2014:schwache-genesung',
+      name: 'Schwache Genesung',
+      level: 2,
+      className: 'Magier',
+    });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const poisoned = badges(page).getByRole('button', { name: 'Vergiftet öffnen' });
+    await expect(poisoned).toBeVisible();
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Schwache Genesung/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Schwache Genesung' });
+    await expect(dialog.getByRole('button', { name: 'Wirken' })).toBeDisabled();
+    await dialog.getByRole('group', { name: 'Endet' }).getByRole('button', { name: 'Vergiftet' }).click();
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(poisoned).toBeHidden();
+  });
+
+  test('Given Falsches Leben mit 7 temporären TP, When Elaria 7 Schaden nimmt, Then endet das Zeichen mit den TP', async ({
+    page,
+  }) => {
+    await addPreparedSpell(user, { id: '2014:falsches-leben', name: 'Falsches Leben', level: 1, className: 'Magier' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Falsches Leben/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Falsches Leben' });
+    await expect(dialog.getByRole('button', { name: 'Wirken' })).toBeDisabled();
+    await dialog.getByLabel('Temporäre TP').fill('7');
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    const badge = badges(page).getByRole('button', { name: 'Falsches Leben öffnen' });
+    await badge.click();
+    await expect(page.getByRole('dialog').getByText('solange temporäre TP da sind')).toBeVisible();
+    await page.keyboard.press('Escape');
+
+    await card(page).getByLabel('Betrag').fill('7');
+    await card(page).getByRole('button', { name: 'Schaden', exact: true }).click();
+
+    await expect(badge).toBeHidden();
+  });
+
+  test('Given Fliegen auf Stufe 5, When Elaria es auf sich wirkt, Then steht die Flugrate bei der Bewegung', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 5);
+    await addPreparedSpell(user, { id: '2014:fliegen', name: 'Fliegen', level: 3, className: 'Magier' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Fliegen/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Fliegen' });
+    await expect(dialog.getByText('Fliegen 18 m')).toBeVisible();
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(card(page).getByRole('definition').filter({ hasText: 'Fliegen' })).toContainText('18 m');
   });
 
   test('Given ein Talent mit Schalter, Auslösen und Gewährtem, When es benutzt wird, Then wirken alle drei', async ({

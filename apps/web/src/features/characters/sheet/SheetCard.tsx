@@ -25,6 +25,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
+import { SpecialSpeeds } from '../../compendium/components/MovementSpeeds';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
 import { DeathSavesPanel } from '../hitPoints/DeathSavesPanel';
@@ -228,6 +229,13 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           label={t('characters.sheet.speed')}
           value={speedText(sheet.speed)}
           affected={affected('speed')}
+          extra={
+            Object.keys(sheet.otherSpeeds).length > 0 && (
+              <span className="flex flex-wrap justify-center gap-x-2 text-xs font-normal text-muted-foreground">
+                <SpecialSpeeds speeds={sheet.otherSpeeds} />
+              </span>
+            )
+          }
         />
       </dl>
       {view.wildShape?.active != null && (
@@ -482,6 +490,8 @@ function StatTile(props: {
   readonly label: string;
   readonly value: string;
   readonly affected: boolean;
+  /** Was unter dem Wert steht, etwa Flug- und Kletterraten */
+  readonly extra?: ReactNode;
 }) {
   const t = useTranslations('characters.sheet');
   return (
@@ -493,6 +503,7 @@ function StatTile(props: {
       <dd className={cn('text-xl font-semibold', props.affected ? 'text-buff-foreground' : 'text-heading')}>
         {props.value}
         {props.affected && <span className="sr-only"> ({t('affected')})</span>}
+        {props.extra}
       </dd>
     </div>
   );

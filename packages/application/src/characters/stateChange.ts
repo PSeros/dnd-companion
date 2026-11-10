@@ -70,7 +70,13 @@ export interface CastReach {
   readonly targetIds?: readonly string[];
   /** Eingetippte Heilung je Ziel */
   readonly healing?: number;
+  /** Eingetippte temporäre TP je Ziel (Falsches Leben) */
+  readonly temporaryHitPoints?: number;
   readonly summon?: CastSummon;
+  /** Die gewählte Variante einer Wirkung, etwa die Schadensart */
+  readonly variant?: string;
+  /** Der gewählte Zustand, der enden soll (Schwache Genesung) */
+  readonly condition?: EffectCondition;
 }
 
 export interface CastSummon {

@@ -33,7 +33,7 @@ export { RollAbilityScores } from './characters/rollAbilityScores';
 export { RollHitPoints } from './characters/rollHitPoints';
 export { DiceRoller, DIE_SIDES, type DieSides } from './dice/diceRoller';
 export type { SpellChange } from './characters/spellChange';
-export type { RolledHitDie, StateChange } from './characters/stateChange';
+export type { CastReach, RolledHitDie, StateChange } from './characters/stateChange';
 export { UpdateCharacter, type UpdateCharacterInput } from './characters/updateCharacter';
 export { UpdateCharacterNotes } from './characters/updateCharacterNotes';
 export { CreateCampaign, type CreateCampaignInput } from './campaigns/createCampaign';

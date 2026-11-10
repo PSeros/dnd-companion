@@ -27,7 +27,22 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [],
+          "condition": "invisible"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -392,7 +407,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 3
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -427,7 +456,100 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 1
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [],
+          "variants": [
+            {
+              "name": "Anmut der Katze",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "dexterity"
+                  },
+                  "mode": "advantage"
+                }
+              ]
+            },
+            {
+              "name": "Ausdauer des Bären",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "constitution"
+                  },
+                  "mode": "advantage"
+                }
+              ]
+            },
+            {
+              "name": "Gerissenheit des Fuchses",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "intelligence"
+                  },
+                  "mode": "advantage"
+                }
+              ]
+            },
+            {
+              "name": "Pracht des Adlers",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "charisma"
+                  },
+                  "mode": "advantage"
+                }
+              ]
+            },
+            {
+              "name": "Stärke des Stiers",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "strength"
+                  },
+                  "mode": "advantage"
+                }
+              ]
+            },
+            {
+              "name": "Weisheit der Eule",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "wisdom"
+                  },
+                  "mode": "advantage"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -462,7 +584,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 10,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -495,7 +630,42 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "attackRoll"
+              },
+              "amount": -4
+            },
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "abilityCheck"
+              },
+              "amount": -4
+            },
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "amount": -4
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -700,7 +870,116 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 3,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "hitPointMaximum",
+              "operation": "add",
+              "value": 5
+            }
+          ],
+          "higherSlots": [
+            {
+              "minSlot": 3,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 10
+                }
+              ]
+            },
+            {
+              "minSlot": 4,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 15
+                }
+              ]
+            },
+            {
+              "minSlot": 5,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 20
+                }
+              ]
+            },
+            {
+              "minSlot": 6,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 25
+                }
+              ]
+            },
+            {
+              "minSlot": 7,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 30
+                }
+              ]
+            },
+            {
+              "minSlot": 8,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 35
+                }
+              ]
+            },
+            {
+              "minSlot": 9,
+              "changes": [
+                {
+                  "kind": "stat",
+                  "stat": "hitPointMaximum",
+                  "operation": "add",
+                  "value": 40
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 3,
+            "perSlotAbove": 0
+          },
+          "amount": 5,
+          "perSlotAbove": 5
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -735,7 +1014,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -1305,7 +1597,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -1876,7 +2182,31 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "temporaryHitPoints",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": "entered"
+        },
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "whileTemporaryHitPoints": true
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -1910,7 +2240,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 5,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -2107,7 +2450,43 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [],
+          "variants": [
+            {
+              "name": "Wärmeschild",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "cold"
+                }
+              ]
+            },
+            {
+              "name": "Kälteschild",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "fire"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -2438,7 +2817,26 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 1
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 18
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -2674,7 +3072,50 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 3
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "strength"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "dexterity"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "constitution"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -2742,7 +3183,16 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 6,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -2809,7 +3259,27 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": [
+            {
+              "kind": "damageDefense",
+              "defense": "immunity",
+              "damageType": "psychic"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3043,7 +3513,16 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [
+            "Reitpferd"
+          ],
+          "count": 1,
+          "exclusive": true
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3076,7 +3555,41 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [],
+          "variants": [
+            {
+              "name": "Aquatische Anpassung",
+              "changes": [
+                {
+                  "kind": "movement",
+                  "mode": "swim",
+                  "value": "walking"
+                }
+              ]
+            },
+            {
+              "name": "Aussehen ändern",
+              "changes": []
+            },
+            {
+              "name": "Natürliche Waffen",
+              "changes": []
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3246,7 +3759,28 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "d20Dice",
+              "scope": {
+                "test": "abilityCheck"
+              },
+              "dice": "1W4"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3278,7 +3812,27 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "weaponDamageDice",
+              "dice": "1W4",
+              "damageType": "radiant"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3376,7 +3930,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3475,7 +4043,41 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "speed",
+              "operation": "multiply",
+              "value": 2
+            },
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 2
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "dexterity"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3509,7 +4111,16 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3541,7 +4152,28 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3637,7 +4269,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3670,7 +4315,29 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": 70,
+          "perSlotAbove": 10
+        },
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "conditions": [
+            "blinded",
+            "deafened"
+          ],
+          "pick": "all"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3703,7 +4370,35 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 13,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": [
+            {
+              "kind": "damageDefense",
+              "defense": "immunity",
+              "damageType": "poison"
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "wisdom"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3736,7 +4431,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 1
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4472,7 +5180,27 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 1
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "speed",
+              "operation": "add",
+              "value": 3
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4602,7 +5330,29 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "wisdom"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4671,7 +5421,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [],
+          "condition": "invisible"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4850,7 +5614,32 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": [
+            {
+              "kind": "armorClassFormula",
+              "formula": {
+                "name": "Magierrüstung",
+                "base": 13,
+                "abilities": [
+                  "dexterity"
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4915,7 +5704,69 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "weaponBonus",
+              "attack": 1,
+              "damage": 1,
+              "when": "meleeWeapon"
+            },
+            {
+              "kind": "weaponBonus",
+              "attack": 1,
+              "damage": 1,
+              "when": "rangedWeapon"
+            }
+          ],
+          "higherSlots": [
+            {
+              "minSlot": 4,
+              "changes": [
+                {
+                  "kind": "weaponBonus",
+                  "attack": 2,
+                  "damage": 2,
+                  "when": "meleeWeapon"
+                },
+                {
+                  "kind": "weaponBonus",
+                  "attack": 2,
+                  "damage": 2,
+                  "when": "rangedWeapon"
+                }
+              ]
+            },
+            {
+              "minSlot": 6,
+              "changes": [
+                {
+                  "kind": "weaponBonus",
+                  "attack": 3,
+                  "damage": 3,
+                  "when": "meleeWeapon"
+                },
+                {
+                  "kind": "weaponBonus",
+                  "attack": 3,
+                  "damage": 3,
+                  "when": "rangedWeapon"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5080,7 +5931,16 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 6,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5112,7 +5972,28 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        },
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "conditions": [
+            "blinded",
+            "deafened"
+          ],
+          "pick": "all"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5146,7 +6027,16 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 6,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5956,7 +6846,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6055,7 +6959,28 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        },
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6087,7 +7012,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [
+            "Dogge",
+            "Elch",
+            "Kamel",
+            "Pony",
+            "Streitross"
+          ],
+          "count": 1,
+          "exclusive": true
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6152,7 +7090,27 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "atLeast",
+              "value": 16
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6384,7 +7342,28 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 1
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 5
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6417,7 +7396,27 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 2
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6586,7 +7585,72 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [],
+          "variants": [
+            {
+              "name": "Blitz",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "lightning"
+                }
+              ]
+            },
+            {
+              "name": "Feuer",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "fire"
+                }
+              ]
+            },
+            {
+              "name": "Kälte",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "cold"
+                }
+              ]
+            },
+            {
+              "name": "Säure",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "acid"
+                }
+              ]
+            },
+            {
+              "name": "Schall",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "thunder"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6621,7 +7685,37 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "conditions": [
+            "poisoned"
+          ],
+          "pick": "all"
+        },
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "poison"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6656,7 +7750,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 100
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6688,7 +7795,39 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 1
+            },
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "amount": 1
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "all"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -6824,7 +7963,22 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "conditions": [
+            "blinded",
+            "deafened",
+            "paralyzed",
+            "poisoned"
+          ],
+          "pick": "one"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7448,7 +8602,26 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "climb",
+              "value": "walking"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7518,7 +8691,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7584,7 +8770,29 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "abilityCheck",
+                "skill": "stealth"
+              },
+              "amount": 10
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7653,7 +8861,36 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "bludgeoning"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "piercing"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "slashing"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7991,7 +9228,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 8,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8324,7 +9574,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8456,7 +9720,18 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [
+            "Skelett",
+            "Zombie"
+          ],
+          "count": 1,
+          "exclusive": false,
+          "perSlotAbove": 2
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8490,7 +9765,50 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "attackRoll"
+              },
+              "amount": -4
+            },
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "abilityCheck"
+              },
+              "amount": -4
+            },
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "amount": -4
+            }
+          ]
+        },
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": 1
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8623,7 +9941,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8755,7 +10087,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8790,7 +10136,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 1
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": null
+          },
+          "changes": [],
+          "condition": "invisible"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8824,7 +10184,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [
+            "Ghul",
+            "Grul",
+            "Gruftschrecken",
+            "Mumie"
+          ],
+          "count": 3,
+          "exclusive": false,
+          "perSlotAbove": 1
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8922,7 +10295,30 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": "entered"
+        },
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9120,7 +10516,69 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [],
+          "variants": [
+            {
+              "name": "Vergrößern",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "strength"
+                  },
+                  "mode": "advantage"
+                },
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "savingThrow",
+                    "ability": "strength"
+                  },
+                  "mode": "advantage"
+                },
+                {
+                  "kind": "weaponDamageDice",
+                  "dice": "1W4",
+                  "damageType": null
+                }
+              ]
+            },
+            {
+              "name": "Verkleinern",
+              "changes": [
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "abilityCheck",
+                    "ability": "strength"
+                  },
+                  "mode": "disadvantage"
+                },
+                {
+                  "kind": "rollMode",
+                  "scope": {
+                    "test": "savingThrow",
+                    "ability": "strength"
+                  },
+                  "mode": "disadvantage"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9218,7 +10676,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9443,7 +10915,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "conditions": [
+            "charmed",
+            "petrified"
+          ],
+          "pick": "one"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9510,7 +10995,43 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "attackRoll"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "abilityCheck"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9743,7 +11264,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9810,7 +11344,21 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 10,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -10075,7 +11623,28 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": true,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "d20Dice",
+              "scope": {
+                "test": "savingThrow"
+              },
+              "dice": "1W4"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -10108,7 +11677,16 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "paladin"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": 1
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -10239,7 +11817,27 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "druid"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 11,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null,
+            "endsOnRest": "longRest"
+          },
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 90
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -10657,7 +12255,20 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "sorcerer"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],

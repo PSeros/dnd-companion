@@ -1,4 +1,5 @@
 import type {
+  CastReach,
   CharacterSpellsView,
   CharacterSpellView,
   ComradeView,
@@ -8,17 +9,24 @@ import type {
 } from '@dnd/application';
 import {
   type ActionTargets,
+  ANY_NUMBER_OF_ALLIES,
+  type CastLevel,
   type Companion,
   type DerivedSheet,
+  type EffectCondition,
   type EntryAction,
+  type EntryMechanics,
   type HitPoints,
   matchesSearch,
   maximumTargets,
   type ResourceValue,
+  slotsAbove,
   type Spell,
   type SpellPreparationMode,
+  type SummonAction,
   summonActionOf,
   targetsOf,
+  type TemporaryHitPointsAction,
   temporaryHitPointsAmount,
 } from '@dnd/domain';
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
@@ -64,8 +72,23 @@ export interface CastDialogModel {
   /** null: Der Eintrag hat keine Ziele, er ruft nur etwas herbei. */
   readonly targets: ActionTargets | null;
   /** null: keine Heilung; `prefill` null heißt, der Betrag wird am Tisch gewürfelt und eingetippt. */
-  readonly healing: { readonly prefill: number | null } | null;
-  readonly summon: { readonly creatures: readonly FormTileModel[]; readonly maximum: number } | null;
+  readonly healing: { readonly prefill: number | null; readonly perSlotAbove: number } | null;
+  /** Temporäre TP, die am Tisch gewürfelt und eingetippt werden (Falsches Leben) */
+  readonly enteredTemporaryHitPoints: boolean;
+  readonly summon: {
+    readonly creatures: readonly FormTileModel[];
+    readonly count: number;
+    readonly perSlotAbove: number;
+  } | null;
+  /** Die Namen, aus denen beim Wirken genau einer gewählt wird; leer ohne Wahl */
+  readonly variants: readonly string[];
+  /** Zustände, von denen beim Wirken einer endet; leer, wenn nichts oder alles endet */
+  readonly conditionChoices: readonly ConditionChoice[];
+}
+
+export interface ConditionChoice {
+  readonly condition: EffectCondition;
+  readonly name: string;
 }
 
 /** Was der Dialog wirkt: ein Zauber mit seinen Plätzen oder ein Merkmal, das seine Anwendung kostet */
@@ -84,8 +107,11 @@ export interface CastChoice {
   readonly option: CastOption | undefined;
   readonly targetIds: readonly string[];
   readonly healing: string;
+  readonly temporaryHitPoints: string;
   readonly creatureId: string | null;
   readonly count: string;
+  readonly variant: string | null;
+  readonly condition: EffectCondition | null;
 }
 
 /** Eine Ziel-Kachel im Dialog */
@@ -244,20 +270,48 @@ export function castDialogOf(
     readonly t: Translate;
   },
 ): CastDialogModel | null {
-  const targets = targetsOf(entry.mechanics);
-  const summon = summonActionOf(entry.mechanics);
+  const { mechanics } = entry;
+  const targets = targetsOf(mechanics);
+  const summon = summonActionOf(mechanics);
   if (targets === null && summon === null) {
     return null;
   }
   return {
     targets,
     summary: summaryOf(entry, context),
-    healing: healingOf(entry.mechanics),
-    summon:
-      summon === null
-        ? null
-        : { creatures: context.summons.map((creature) => creatureTile(creature, context.t)), maximum: summon.count },
+    healing: healingOf(mechanics),
+    enteredTemporaryHitPoints: mechanics.actions.some(
+      (action) => action.kind === 'temporaryHitPoints' && action.amount === 'entered',
+    ),
+    summon: summon === null ? null : summonModelOf(summon, context),
+    variants: mechanics.actions.flatMap((action) =>
+      action.kind === 'effect' ? (action.variants ?? []).map(({ name }) => name) : [],
+    ),
+    conditionChoices: conditionChoicesOf(mechanics, context.t),
   };
+}
+
+function summonModelOf(
+  summon: SummonAction,
+  context: { readonly summons: readonly MonsterSummary[]; readonly t: Translate },
+): CastDialogModel['summon'] {
+  return {
+    creatures: context.summons.map((creature) => creatureTile(creature, context.t)),
+    count: summon.count,
+    perSlotAbove: summon.perSlotAbove ?? 0,
+  };
+}
+
+function conditionChoicesOf(mechanics: EntryMechanics, t: Translate): readonly ConditionChoice[] {
+  return mechanics.actions.flatMap((action) =>
+    action.kind === 'removeConditions' && action.pick === 'one'
+      ? action.conditions.map((condition) => ({ condition, name: conditionName(condition, t) }))
+      : [],
+  );
+}
+
+function conditionName(condition: EffectCondition, t: Translate): string {
+  return t(`characters.sheet.conditionNames.${condition}`);
 }
 
 /** Zauber aus der Liste: Plätze und, bei Ritualen und Zaubertricks, die Option ohne Platz */
@@ -280,14 +334,46 @@ export function spellCastEntry(row: SpellRowModel, t: (key: string) => string): 
 
 function healingOf(mechanics: Spell['mechanics']): CastDialogModel['healing'] {
   const heal = mechanics.actions.find((action) => action.kind === 'heal');
-  return heal === undefined ? null : { prefill: heal.amount === 'entered' ? null : heal.amount };
+  return heal === undefined
+    ? null
+    : { prefill: heal.amount === 'entered' ? null : heal.amount, perSlotAbove: heal.perSlotAbove ?? 0 };
+}
+
+function castLevelOf(level: number, option: CastOption | undefined): CastLevel {
+  return { spellLevel: level, slotLevel: option?.slotLevel ?? null };
 }
 
 /** Wie viele Ziele der gewählte Platz erlaubt */
 export function maximumTargetsOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): number {
-  return dialog.targets === null
+  return dialog.targets === null ? 0 : maximumTargets(dialog.targets, castLevelOf(level, option));
+}
+
+/** „Jede Kreatur deiner Wahl“ nennt keine Höchstzahl. */
+export function isUnlimited(maximum: number): boolean {
+  return maximum >= ANY_NUMBER_OF_ALLIES;
+}
+
+/** Wie viele Wesen der gewählte Platz erlaubt */
+export function summonMaximumOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): number {
+  return dialog.summon === null
     ? 0
-    : maximumTargets(dialog.targets, { spellLevel: level, slotLevel: option?.slotLevel ?? null });
+    : dialog.summon.count + dialog.summon.perSlotAbove * slotsAbove(castLevelOf(level, option));
+}
+
+/** Eine feste Heilung wächst mit dem Platz; gewürfelte bleibt leer. */
+export function healingPrefillOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): string {
+  const prefill = dialog.healing?.prefill ?? null;
+  return prefill === null
+    ? ''
+    : String(prefill + (dialog.healing?.perSlotAbove ?? 0) * slotsAbove(castLevelOf(level, option)));
+}
+
+/** Reichweite „Selbst“ lässt nur den eigenen Charakter als Ziel zu. */
+export function reachableTargets(
+  dialog: CastDialogModel,
+  input: { readonly targets: readonly CastTarget[]; readonly characterId: string },
+): readonly CastTarget[] {
+  return dialog.targets?.self === true ? input.targets.filter(({ id }) => id === input.characterId) : input.targets;
 }
 
 /** Ist der eigene Charakter das einzige mögliche Ziel, ist er gleich gewählt; ein Zauber ohne Ziele wählt niemanden. */
@@ -304,8 +390,18 @@ export function castBlocked(
   return (
     (entry.needsOption && choice.option === undefined) ||
     choice.targetIds.length > maximumTargetsOf(dialog, entry.level, choice.option) ||
-    (dialog.healing !== null && choice.targetIds.length > 0 && wholeNumber(choice.healing) === null) ||
-    (dialog.summon !== null && !isValidSummon(dialog.summon.maximum, choice))
+    (choice.targetIds.length > 0 && missesTargetChoice(dialog, choice)) ||
+    (dialog.summon !== null && !isValidSummon(summonMaximumOf(dialog, entry.level, choice.option), choice))
+  );
+}
+
+/** Was mit Zielen zusätzlich feststehen muss: Betrag, Wahl, Zustand */
+function missesTargetChoice(dialog: CastDialogModel, choice: CastChoice): boolean {
+  return (
+    (dialog.healing !== null && wholeNumber(choice.healing) === null) ||
+    (dialog.enteredTemporaryHitPoints && wholeNumber(choice.temporaryHitPoints) === null) ||
+    (dialog.variants.length > 0 && choice.variant === null) ||
+    (dialog.conditionChoices.length > 0 && choice.condition === null)
   );
 }
 
@@ -315,18 +411,32 @@ function isValidSummon(maximum: number, choice: CastChoice): boolean {
 }
 
 export function castChangeOf(entry: CastEntryModel, dialog: CastDialogModel, choice: CastChoice): StateChange {
+  const reach = { targetIds: choice.targetIds, ...amountsOf(dialog, choice), ...selectionsOf(dialog, choice) };
+  return entry.target.kind === 'spell'
+    ? { kind: 'castSpell', spellId: entry.target.spellId, poolId: choice.option?.poolId ?? null, ...reach }
+    : { kind: 'useFeature', featureId: entry.target.featureId, ...reach };
+}
+
+/** Eingetippte Beträge: Heilung, temporäre TP, Zahl der Wesen */
+function amountsOf(dialog: CastDialogModel, choice: CastChoice): Partial<CastReach> {
   const healing = wholeNumber(choice.healing);
+  const temporaryHitPoints = wholeNumber(choice.temporaryHitPoints);
   const count = wholeNumber(choice.count);
-  const reach = {
-    targetIds: choice.targetIds,
+  return {
     ...(dialog.healing === null || healing === null ? {} : { healing }),
+    ...(!dialog.enteredTemporaryHitPoints || temporaryHitPoints === null ? {} : { temporaryHitPoints }),
     ...(dialog.summon === null || choice.creatureId === null || count === null
       ? {}
       : { summon: { creatureId: choice.creatureId, count } }),
   };
-  return entry.target.kind === 'spell'
-    ? { kind: 'castSpell', spellId: entry.target.spellId, poolId: choice.option?.poolId ?? null, ...reach }
-    : { kind: 'useFeature', featureId: entry.target.featureId, ...reach };
+}
+
+/** Was aus einer Liste gewählt wurde: Variante und Zustand */
+function selectionsOf(dialog: CastDialogModel, choice: CastChoice): Partial<CastReach> {
+  return {
+    ...(dialog.variants.length === 0 || choice.variant === null ? {} : { variant: choice.variant }),
+    ...(dialog.conditionChoices.length === 0 || choice.condition === null ? {} : { condition: choice.condition }),
+  };
 }
 
 function wholeNumber(text: string): number | null {
@@ -349,14 +459,36 @@ function changeTextsOf(
   const { t, sheet } = context;
   switch (action.kind) {
     case 'effect':
-      return action.changes.map((change) => effectText(change, t));
+      return [
+        ...(action.condition === undefined ? [] : [conditionName(action.condition, t)]),
+        ...action.changes.map((change) => effectText(change, t)),
+      ];
     case 'heal':
       return [t('characters.spells.heals')];
     case 'summon':
       return [t('characters.spells.summons')];
     case 'temporaryHitPoints':
-      return [t('characters.spells.temporaryHitPoints', { amount: temporaryHitPointsAmount(action.amount, sheet) })];
+      return [temporaryHitPointsText(action, { sheet, t })];
+    case 'removeConditions':
+      return [
+        t(`characters.spells.endsConditions.${action.pick}`, {
+          conditions: action.conditions.map((condition) => conditionName(condition, t)).join(', '),
+        }),
+      ];
   }
+}
+
+/** Ohne Platz gerechnet; ein höherer Grad zeigt sich erst beim Wirken. */
+function temporaryHitPointsText(
+  action: TemporaryHitPointsAction,
+  context: { readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>; readonly t: Translate },
+): string {
+  const { sheet, t } = context;
+  return action.amount === 'entered'
+    ? t('characters.spells.temporaryHitPointsEntered')
+    : t('characters.spells.temporaryHitPoints', {
+        amount: temporaryHitPointsAmount(action.amount, { sheet, level: { spellLevel: 0, slotLevel: null } }),
+      });
 }
 
 /** Der eigene Charakter und seine Wesen stehen immer mit genauen TP da. */

@@ -8,8 +8,8 @@ import {
   withAddedCompanions,
   withFavoriteCreature,
 } from '../companion/companion';
-import type { NewEffect } from './effect';
-import { addEffect, type EffectHolder, withoutConcentrationEffects } from './effectHolder';
+import { type EffectCondition, effectsAfterTemporaryHitPoints, type NewEffect } from './effect';
+import { addEffect, type EffectHolder, removeCondition, withoutConcentrationEffects } from './effectHolder';
 
 type HolderUpdate = <T extends EffectHolder>(holder: T) => T;
 
@@ -24,14 +24,39 @@ export interface EffectDelivery {
   readonly nextId: () => string;
 }
 
-/** Legt die Wirkungen auf Charakter und Wesen, die zu den Zielen gehören; jedes Ziel bekommt eigene Kennungen. */
+/**
+ * Legt die Wirkungen auf Charakter und Wesen, die zu den Zielen gehören; jedes Ziel bekommt eigene Kennungen. Wirkt
+ * derselbe Wirker denselben Zauber neu, ersetzt die neue Wirkung die alte.
+ */
 export function deliverEffects(character: Character, delivery: EffectDelivery, now: Date): Character {
   const reached = <T extends EffectHolder>(holder: T, id: string): T =>
     delivery.targetIds.includes(id)
-      ? delivery.effects.reduce((current, effect) => addEffect(current, { ...effect, id: delivery.nextId() }), holder)
+      ? delivery.effects.reduce(
+          (current, effect) => addEffect(withoutRecast(current, effect), { ...effect, id: delivery.nextId() }),
+          holder,
+        )
       : holder;
   const state = reached(character.state, character.id);
   const companions = character.companions.map((companion) => reached(companion, companion.id));
+  return withHolders(character, { state, companions }, now);
+}
+
+function withoutRecast<T extends EffectHolder>(holder: T, effect: NewEffect): T {
+  const recast = (existing: NewEffect) =>
+    existing.casterName !== undefined && existing.casterName === effect.casterName && existing.name === effect.name;
+  return holder.effects.some(recast)
+    ? { ...holder, effects: holder.effects.filter((existing) => !recast(existing)) }
+    : holder;
+}
+
+/** Wer keine temporären TP mehr hat, verliert die Wirkungen, die an ihnen hängen; bei Charakter und Wesen. */
+export function endEffectsWithoutTemporaryHitPoints(character: Character, now: Date): Character {
+  const lapsed = <T extends EffectHolder>(holder: T, temporary: number): T => {
+    const { active, expired } = effectsAfterTemporaryHitPoints(holder.effects, temporary);
+    return expired.length === 0 ? holder : { ...holder, effects: active };
+  };
+  const state = lapsed(character.state, character.state.temporaryHitPoints);
+  const companions = character.companions.map((companion) => lapsed(companion, companion.hitPoints.temporary));
   return withHolders(character, { state, companions }, now);
 }
 
@@ -67,6 +92,21 @@ export function grantTemporaryHitPointsTo(
   const companions = character.companions.map((companion) =>
     targetIds.includes(companion.id) ? grantCompanionTemporaryHitPoints(companion, amount) : companion,
   );
+  return withHolders(character, { state, companions }, now);
+}
+
+/** Schwache Genesung und Verwandte: Die Zustände enden bei Charakter und Wesen, die zu den Zielen gehören. */
+export function removeConditionsFrom(
+  character: Character,
+  cure: { readonly targetIds: readonly string[]; readonly conditions: readonly EffectCondition[] },
+  now: Date,
+): Character {
+  const cured = <T extends EffectHolder>(holder: T, id: string): T =>
+    cure.targetIds.includes(id)
+      ? cure.conditions.reduce((current, condition) => removeCondition(current, condition), holder)
+      : holder;
+  const state = cured(character.state, character.id);
+  const companions = character.companions.map((companion) => cured(companion, companion.id));
   return withHolders(character, { state, companions }, now);
 }
 

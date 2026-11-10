@@ -66,6 +66,76 @@ const SUMMON_SWARM = aSpell({
   },
 });
 
+const SHIELD = aSpell({
+  name: 'Schild',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'effect',
+        targets: { allies: 1, perSlotAbove: 0, self: true },
+        duration: { concentration: false, rounds: 1 },
+        changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 5 }],
+      },
+    ],
+  },
+});
+const PROTECTION_FROM_ENERGY = aSpell({
+  name: 'Schutz vor Energie',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'effect',
+        targets: { allies: 1, perSlotAbove: 0 },
+        duration: { concentration: false, rounds: null },
+        changes: [],
+        variants: [
+          { name: 'Feuer', changes: [{ kind: 'damageDefense', defense: 'resistance', damageType: 'fire' }] },
+          { name: 'Kälte', changes: [{ kind: 'damageDefense', defense: 'resistance', damageType: 'cold' }] },
+        ],
+      },
+    ],
+  },
+});
+const LESSER_RESTORATION = aSpell({
+  name: 'Schwache Genesung',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'removeConditions',
+        targets: { allies: 1, perSlotAbove: 0 },
+        conditions: ['blinded', 'poisoned'],
+        pick: 'one',
+      },
+    ],
+  },
+});
+const FALSE_LIFE = aSpell({
+  name: 'Falsches Leben',
+  level: 1,
+  classes: ['wizard'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      { kind: 'temporaryHitPoints', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' },
+      {
+        kind: 'effect',
+        targets: { allies: 1, perSlotAbove: 0, self: true },
+        duration: { concentration: false, rounds: null, whileTemporaryHitPoints: true },
+        changes: [],
+      },
+    ],
+  },
+});
+
 const learn = (spellId: string): SpellChange => ({ kind: 'learn', spellId, className: 'Magier' });
 const prepare = (spellId: string): SpellChange => ({
   kind: 'setPrepared',
@@ -93,6 +163,10 @@ async function aParty() {
       FIND_FAMILIAR,
       SUMMON_SWARM,
       SUMMON_NON_EXCLUSIVE,
+      SHIELD,
+      PROTECTION_FROM_ENERGY,
+      LESSER_RESTORATION,
+      FALSE_LIFE,
     ],
     monsters: [WOLF, OWL, BEAR],
   });
@@ -106,7 +180,16 @@ async function aParty() {
   const marik = await bed.characterOf(morn, 'Marik');
   await bed.assignToCampaign.execute({ actorId: lyra, characterId: elaria, campaignId });
   await bed.assignToCampaign.execute({ actorId: morn, characterId: marik, campaignId });
-  const known = [BLESS, CURE_WOUNDS, FIND_FAMILIAR, SUMMON_SWARM].flatMap(({ id }) => [learn(id), prepare(id)]);
+  const known = [
+    BLESS,
+    CURE_WOUNDS,
+    FIND_FAMILIAR,
+    SUMMON_SWARM,
+    SHIELD,
+    PROTECTION_FROM_ENERGY,
+    LESSER_RESTORATION,
+    FALSE_LIFE,
+  ].flatMap(({ id }) => [learn(id), prepare(id)]);
   for (const change of [learn(DETECT_MAGIC), learn(SUMMON_NON_EXCLUSIVE.id), ...known]) {
     await bed.changeSpells.execute({ actorId: lyra, characterId: elaria, change });
   }
@@ -666,5 +749,123 @@ describe('Beschwören mit einem Zauber', () => {
     await party.changeElaria(summon(SUMMON_SWARM, OWL.id));
 
     expect((await companionsOf(party)).names).toEqual(['Eule']);
+  });
+});
+
+describe('Wirken mit Reichweite Selbst', () => {
+  const shieldOn = (...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: SHIELD.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+  });
+
+  it('Given Schild, When Elaria es auf sich wirkt, Then trägt sie es eine Runde', async () => {
+    const { elaria, changeElaria, elariasEffects } = await aParty();
+
+    await changeElaria(shieldOn(elaria));
+
+    expect((await elariasEffects()).map(({ name, duration }) => [name, duration.kind])).toEqual([['Schild', 'rounds']]);
+  });
+
+  it('Given Schild, When Elaria es auf Marik wirkt, Then wird abgelehnt', async () => {
+    const { marik, changeElaria } = await aParty();
+
+    await expect(changeElaria(shieldOn(marik))).rejects.toThrow(InvalidCastTargetsError);
+  });
+});
+
+describe('Wirken mit Wahl', () => {
+  const protectionOn = (variant: string | undefined, ...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: PROTECTION_FROM_ENERGY.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+    ...(variant === undefined ? {} : { variant }),
+  });
+
+  it('Given Schutz vor Energie mit Kälte, When Elaria es auf Marik wirkt, Then trägt er Resistenz gegen Kälte', async () => {
+    const { marik, changeElaria, mariksEffects } = await aParty();
+
+    await changeElaria(protectionOn('Kälte', marik));
+
+    expect((await mariksEffects()).map(({ name, changes }) => [name, changes])).toEqual([
+      ['Schutz vor Energie (Kälte)', [{ kind: 'damageDefense', defense: 'resistance', damageType: 'cold' }]],
+    ]);
+  });
+
+  it('Given Schutz vor Energie ohne Wahl, When auf ein Ziel gewirkt wird, Then wird abgelehnt', async () => {
+    const { marik, changeElaria } = await aParty();
+
+    await expect(changeElaria(protectionOn(undefined, marik))).rejects.toThrow(InvalidCastTargetsError);
+  });
+});
+
+describe('Zustände beenden mit einem Zauber', () => {
+  const restorationOn = (condition: 'poisoned' | 'charmed', ...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: LESSER_RESTORATION.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+    condition,
+  });
+
+  it('Given Marik ist vergiftet und geblendet, When Elaria Vergiftet beendet, Then bleibt er nur geblendet', async () => {
+    const { marik, changeElaria, changeMarik, mariksEffects } = await aParty();
+    await changeMarik({ kind: 'addCondition', condition: 'poisoned' });
+    await changeMarik({ kind: 'addCondition', condition: 'blinded' });
+
+    await changeElaria(restorationOn('poisoned', marik));
+
+    expect((await mariksEffects()).map(({ condition }) => condition)).toEqual(['blinded']);
+  });
+
+  it('Given ein Zustand, den der Zauber nicht beendet, When er gewählt wird, Then wird abgelehnt', async () => {
+    const { marik, changeElaria } = await aParty();
+
+    await expect(changeElaria(restorationOn('charmed', marik))).rejects.toThrow(InvalidCastTargetsError);
+  });
+});
+
+describe('Eingetippte temporäre TP', () => {
+  const falseLife = (amount: number | undefined, ...targetIds: string[]): StateChange => ({
+    kind: 'castSpell',
+    spellId: FALSE_LIFE.id,
+    poolId: 'spellSlot:1',
+    targetIds,
+    ...(amount === undefined ? {} : { temporaryHitPoints: amount }),
+  });
+
+  it('Given Falsches Leben mit 7, When Elaria es wirkt, Then hat sie 7 temporäre TP', async () => {
+    const { bed, lyra, elaria, changeElaria } = await aParty();
+
+    await changeElaria(falseLife(7, elaria));
+
+    const { character } = await bed.getCharacter.execute({ actorId: lyra, characterId: elaria });
+    expect(character.state.temporaryHitPoints).toBe(7);
+  });
+
+  it('Given Falsches Leben mit 7, When Elaria 7 Schaden nimmt, Then endet das Zeichen mit den temporären TP', async () => {
+    const { elaria, changeElaria, elariasEffects } = await aParty();
+    await changeElaria(falseLife(7, elaria));
+
+    await changeElaria({ kind: 'damage', amount: 7 });
+
+    expect(await elariasEffects()).toEqual([]);
+  });
+
+  it('Given Falsches Leben mit 7, When Elaria 3 Schaden nimmt, Then bleibt das Zeichen', async () => {
+    const { elaria, changeElaria, elariasEffects } = await aParty();
+    await changeElaria(falseLife(7, elaria));
+
+    await changeElaria({ kind: 'damage', amount: 3 });
+
+    expect(namesOf(await elariasEffects())).toEqual(['Falsches Leben']);
+  });
+
+  it('Given Falsches Leben ohne Betrag, When Elaria es wirkt, Then wird abgelehnt', async () => {
+    const { elaria, changeElaria } = await aParty();
+
+    await expect(changeElaria(falseLife(undefined, elaria))).rejects.toThrow(InvalidCastTargetsError);
   });
 });

@@ -8,6 +8,7 @@ import {
   concentrationEnded,
   DEFAULT_CAMPAIGN_RULES,
   druidLevelOf,
+  endEffectsWithoutTemporaryHitPoints,
   type Edition,
   type Item,
   type Monster,
@@ -95,7 +96,7 @@ export class ChangeCharacterState {
       context,
       hitPointMaximumOf,
       now,
-    });
+    }).map((hero) => endEffectsWithoutTemporaryHitPoints(hero, now));
     await repositories.characters.save(changedCaster);
     await saveReached(repositories, { before: others, after: changedOthers, campaignId: caster.campaignId });
     return changedCaster;

@@ -1,8 +1,9 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { HitDicePool } from '../character/hitDice';
-import type { DamageDefenses } from '../combat/damage';
+import type { DamageDefenses, DamageType } from '../combat/damage';
 import type { HitPoints } from '../combat/hitPoints';
 import type { EffectCondition } from '../effects/effect';
+import type { SpecialMovementMode } from '../effects/effectChange';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import type { Skill } from '../proficiency/skill';
 import type { ResourcePool } from '../rest/resourcePool';
@@ -31,6 +32,13 @@ export interface SpellcastingValue {
   readonly ability: Ability;
   readonly saveDc: number;
   readonly attackBonus: number;
+}
+
+export type OtherSpeeds = Readonly<Partial<Record<SpecialMovementMode, number>>>;
+
+export interface ExtraWeaponDamage {
+  readonly dice: string;
+  readonly type: DamageType | null;
 }
 
 export interface ResourceValue {
@@ -63,6 +71,8 @@ export interface DerivedSheet {
   readonly attackRolls: D20Adjustment;
   readonly armorClass: number;
   readonly speed: number;
+  /** Fliegen, Klettern, Schwimmen, Graben in Metern; nur was eine Wirkung gibt */
+  readonly otherSpeeds: OtherSpeeds;
   readonly hitPoints: HitPoints;
   readonly hitDice: readonly HitDicePool[];
   readonly casterLevel: number;
@@ -71,6 +81,8 @@ export interface DerivedSheet {
   readonly resources: readonly ResourceValue[];
   /** Für die Waffenangriffe im Inventar */
   readonly weaponEffects: readonly WeaponEffect[];
+  /** Kommt bei jedem Waffentreffer dazu; ohne Schadensart zählt die der Waffe */
+  readonly extraWeaponDamage: readonly ExtraWeaponDamage[];
   readonly defenses: DamageDefenses;
   readonly conditions: readonly EffectCondition[];
   readonly exhaustion: number;

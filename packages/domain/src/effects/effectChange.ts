@@ -1,6 +1,7 @@
 import { ABILITIES, type Ability } from '../abilities/abilityScore';
 import type { ArmorClassFormula } from '../armor/armorClassFormula';
 import type { DamageDefense, DamageType } from '../combat/damage';
+import type { MovementMode } from '../compendium/monster';
 import type { D20Scope } from './d20Scope';
 import type { WeaponCondition } from './weaponCondition';
 
@@ -18,6 +19,8 @@ export type NumericStat = (typeof NUMERIC_STATS)[number];
 export const STAT_OPERATIONS = ['add', 'multiply', 'atLeast', 'set'] as const;
 export type StatOperation = (typeof STAT_OPERATIONS)[number];
 
+export type SpecialMovementMode = Exclude<MovementMode, 'walk'>;
+
 /** Eine mechanische Änderung durch einen Effekt, ein Merkmal oder einen Gegenstand. */
 export type EffectChange =
   | { readonly kind: 'd20Bonus'; readonly scope: D20Scope; readonly amount: number }
@@ -34,7 +37,11 @@ export type EffectChange =
   | { readonly kind: 'armorClassFormula'; readonly formula: ArmorClassFormula }
   | { readonly kind: 'damageDefense'; readonly defense: DamageDefense; readonly damageType: DamageType | 'all' }
   /** Bonus oder Abzug auf Angriff und Schaden mit passenden Waffen, etwa durch einen Schalter */
-  | { readonly kind: 'weaponBonus'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition };
+  | { readonly kind: 'weaponBonus'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition }
+  /** Mindestens diese Rate in Metern; `walking`: so schnell wie zu Fuß (Spinnenklettern) */
+  | { readonly kind: 'movement'; readonly mode: SpecialMovementMode; readonly value: number | 'walking' }
+  /** Zusätzliche Würfel bei jedem Waffentreffer; ohne Schadensart zählt die der Waffe (Vergrößern). */
+  | { readonly kind: 'weaponDamageDice'; readonly dice: string; readonly damageType: DamageType | null };
 
 export type StatChange = Extract<EffectChange, { kind: 'stat' }>;
 

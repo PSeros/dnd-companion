@@ -2,9 +2,12 @@ import {
   ABILITIES,
   ARMOR_CONDITIONS,
   DAMAGE_TYPES,
+  EFFECT_CONDITIONS,
   EFFECT_SCALINGS,
   FEAT_CATEGORIES,
+  MAX_SPELL_LEVEL,
   RECHARGE_TRIGGERS,
+  REST_KINDS,
   WEAPON_CONDITIONS,
 } from '@dnd/domain';
 import { z } from 'zod';
@@ -154,36 +157,86 @@ const DICE = /^-?\d+W\d+$/;
 /** Fester Bonus oder Würfel wie bei Segnen: `attackRolls: 1W4` */
 const d20Value = z.union([bonus, z.string().regex(DICE)]);
 
-const APPLY_KEYS = ['attackRolls', 'savingThrows', 'armorClass', 'speed', 'hitPointMaximum', 'resistance'] as const;
+const MAX_SPEED = 300;
+/** `fly: 18` oder `climb: walking` (so schnell wie zu Fuß) */
+const movementValue = z.union([z.int().min(1).max(MAX_SPEED), z.literal('walking')]);
 
-const applySchema = z
-  .strictObject({
-    attackRolls: d20Value.optional(),
-    savingThrows: d20Value.optional(),
-    armorClass: bonus.optional(),
-    speed: bonus.optional(),
-    hitPointMaximum: bonus.optional(),
-    resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
-  })
-  .refine((apply) => APPLY_KEYS.some((key) => apply[key] !== undefined), {
-    message: 'apply braucht mindestens einen Wert',
-  });
+/** Was eine Wirkung ändert; leer ist sie nur ein Zeichen mit Dauer (Todesschutz). */
+const changesSchema = z.strictObject({
+  attackRolls: d20Value.optional(),
+  savingThrows: d20Value.optional(),
+  armorClass: bonus.optional(),
+  speed: bonus.optional(),
+  hitPointMaximum: bonus.optional(),
+  resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
+  fly: movementValue.optional(),
+  climb: movementValue.optional(),
+  swim: movementValue.optional(),
+  burrow: movementValue.optional(),
+  /** Zusatzwürfel bei jedem Waffentreffer; ohne `type` in der Schadensart der Waffe */
+  weaponDice: z.strictObject({ dice: z.string().regex(DICE), type: z.enum(DAMAGE_TYPES).optional() }).optional(),
+});
 
-const ACTION_KINDS = ['apply', 'heal', 'temporaryHitPoints', 'summon'] as const;
+/** Dazu der Zustand, den die Wirkung legt (Unsichtbarkeit) */
+const applySchema = changesSchema.extend({ condition: z.enum(EFFECT_CONDITIONS).optional() });
 
-/** Eine ausgelöste Wirkung: genau eins von `apply`, `heal`, `temporaryHitPoints` oder `summon` */
+const ACTION_KINDS = ['apply', 'heal', 'temporaryHitPoints', 'summon', 'cure'] as const;
+
+const fixedAmount = z.int().min(1).max(MAX_HEALING);
+
+/** Eine ausgelöste Wirkung: genau eins von `apply`, `heal`, `temporaryHitPoints`, `summon` oder `cure` */
 export const actionSchema = z
   .strictObject({
     targets: z
-      .strictObject({ allies: z.int().min(1).max(MAX_COUNT), perSlotAbove: z.int().min(0).max(MAX_COUNT).default(0) })
+      .strictObject({
+        /** `any`: jede Kreatur deiner Wahl */
+        allies: z.union([z.int().min(1).max(MAX_COUNT), z.literal('any')]).default(1),
+        perSlotAbove: z.int().min(0).max(MAX_COUNT).default(0),
+        /** Reichweite „Selbst“ */
+        self: z.literal(true).optional(),
+      })
       .optional(),
     duration: z
-      .strictObject({ concentration: z.boolean().default(false), rounds: z.int().min(1).max(MAX_ROUNDS).optional() })
+      .strictObject({
+        concentration: z.boolean().default(false),
+        rounds: z.int().min(1).max(MAX_ROUNDS).optional(),
+        endsOnRest: z.enum(REST_KINDS).optional(),
+        /** Endet, sobald das Ziel keine temporären TP mehr hat (Rüstung von Agathys) */
+        whileTemporaryHitPoints: z.literal(true).optional(),
+      })
+      .refine((duration) => duration.rounds === undefined || duration.endsOnRest === undefined, {
+        message: 'rounds und endsOnRest schließen sich aus',
+      })
       .optional(),
     apply: applySchema.optional(),
-    heal: z.union([z.literal('entered'), z.int().min(1).max(MAX_HEALING)]).optional(),
+    /** Genau eine davon wird beim Wirken gewählt. */
+    variants: z
+      .array(z.strictObject({ name, apply: changesSchema }))
+      .min(2)
+      .max(MAX_COUNT)
+      .optional(),
+    /** Ab diesem Platz-Grad gelten diese Werte statt `apply`. */
+    higherSlots: z
+      .array(z.strictObject({ minSlot: z.int().min(2).max(MAX_SPELL_LEVEL), apply: changesSchema }))
+      .max(MAX_SPELL_LEVEL)
+      .optional(),
+    heal: z
+      .union([
+        z.literal('entered'),
+        fixedAmount,
+        z.strictObject({ amount: fixedAmount, perSlotAbove: z.int().min(0).max(MAX_HEALING) }),
+      ])
+      .optional(),
     temporaryHitPoints: z
-      .strictObject({ perLevel: z.int().min(0).max(MAX_COUNT).default(1), ability: z.enum(ABILITIES).optional() })
+      .union([
+        z.literal('entered'),
+        z.strictObject({
+          perLevel: z.int().min(0).max(MAX_COUNT).default(1),
+          ability: z.enum(ABILITIES).optional(),
+          base: z.int().min(0).max(MAX_HEALING).optional(),
+          perSlotAbove: z.int().min(0).max(MAX_HEALING).optional(),
+        }),
+      ])
       .optional(),
     summon: z
       .strictObject({
@@ -191,18 +244,29 @@ export const actionSchema = z
         count: z.int().min(1).max(MAX_COUNT).default(1),
         /** Neu gewirkt ersetzt der Eintrag, was er selbst gerufen hat (es gibt nur einen Vertrauten). */
         exclusive: z.boolean().default(false),
+        perSlotAbove: z.int().min(0).max(MAX_COUNT).optional(),
+      })
+      .optional(),
+    /** Beendet die Zustände: alle oder, mit `pick: one`, den beim Wirken gewählten */
+    cure: z
+      .strictObject({
+        conditions: z.array(z.enum(EFFECT_CONDITIONS)).min(1).max(EFFECT_CONDITIONS.length),
+        pick: z.enum(['one', 'all']).default('all'),
       })
       .optional(),
   })
   .refine((action) => ACTION_KINDS.filter((kind) => action[kind] !== undefined).length === 1, {
-    message: 'genau eins von apply, heal, temporaryHitPoints oder summon angeben',
+    message: 'genau eins von apply, heal, temporaryHitPoints, summon oder cure angeben',
   })
   .refine((action) => (action.summon === undefined) === (action.targets !== undefined), {
-    message: 'apply, heal und temporaryHitPoints brauchen targets, summon kommt ohne aus',
+    message: 'apply, heal, temporaryHitPoints und cure brauchen targets, summon kommt ohne aus',
   })
-  .refine((action) => action.duration === undefined || action.apply !== undefined, {
-    message: 'duration gilt nur zusammen mit apply',
-  });
+  .refine(
+    (action) =>
+      action.apply !== undefined ||
+      [action.duration, action.variants, action.higherSlots].every((field) => field === undefined),
+    { message: 'duration, variants und higherSlots gelten nur zusammen mit apply' },
+  );
 
 /** Ein Schalter für Waffenangriffe: `{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }` */
 export const toggleSchema = z

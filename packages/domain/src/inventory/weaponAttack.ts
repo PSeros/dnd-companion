@@ -24,7 +24,10 @@ export interface WeaponAttack {
   readonly extraDamage: readonly DamagePart[];
 }
 
-type AttackSheet = Pick<DerivedSheet, 'abilities' | 'proficiencyBonus' | 'attackRolls' | 'weaponEffects'>;
+type AttackSheet = Pick<
+  DerivedSheet,
+  'abilities' | 'proficiencyBonus' | 'attackRolls' | 'weaponEffects' | 'extraWeaponDamage'
+>;
 
 /**
  * Angriff und Schaden mit einer Waffe: Finesse nimmt das bessere von Stärke und Geschicklichkeit,
@@ -54,8 +57,16 @@ export function weaponAttackOf(
       weapon.damage === null || weapon.versatileDice === null
         ? null
         : { dice: weapon.versatileDice, modifier, type: weapon.damage.type },
-    extraDamage: weapon.extraDamage,
+    extraDamage: [...weapon.extraDamage, ...extraDamageFromEffects(weapon, sheet)],
   };
+}
+
+/** Ohne eigenen Schaden (Netz) kommt nichts dazu; ohne Schadensart zählt die der Waffe. */
+function extraDamageFromEffects(weapon: WeaponStats, sheet: AttackSheet): DamagePart[] {
+  const { damage } = weapon;
+  return damage === null
+    ? []
+    : sheet.extraWeaponDamage.map((extra) => ({ dice: extra.dice, type: extra.type ?? damage.type }));
 }
 
 /** Einhändig heißt hier: Nahkampfwaffe ohne „Zweihändig“; zweihändig geführt (Vielseitig) zählt nicht. */

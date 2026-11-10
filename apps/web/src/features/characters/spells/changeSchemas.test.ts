@@ -24,6 +24,26 @@ describe('parseStateChange', () => {
     expect(parseStateChange(change)).toEqual(change);
   });
 
+  it('Given Wahl, Zustand und temporäre TP, When geprüft wird, Then bleiben alle erhalten', () => {
+    const change = {
+      kind: 'castSpell',
+      spellId: '2014:x',
+      poolId: null,
+      targetIds: ['a'],
+      temporaryHitPoints: 7,
+      variant: 'Kälte',
+      condition: 'poisoned',
+    };
+
+    expect(parseStateChange(change)).toEqual(change);
+  });
+
+  it('Given Erschöpfung als zu beendender Zustand, When geprüft wird, Then wird abgelehnt', () => {
+    expect(
+      parseStateChange({ kind: 'castSpell', spellId: '2014:x', poolId: null, condition: 'exhaustion' }),
+    ).toBeNull();
+  });
+
   it('Given ein Zustand, When geprüft wird, Then bleibt er erhalten', () => {
     expect(parseStateChange({ kind: 'addCondition', condition: 'poisoned' })).toEqual({
       kind: 'addCondition',

@@ -60,6 +60,24 @@ describe('effectBadges', () => {
     ]);
   });
 
+  it('Given Unsichtbarkeit legt den Zustand, Then trägt das Zeichen den Zaubernamen und nennt den Zustand als Zeile', () => {
+    const effect = anEffect({ name: 'Unsichtbarkeit', condition: 'invisible' });
+
+    const [badge] = effectBadges({ effects: [effect], dying: null }, t);
+
+    expect([badge?.name, badge?.icon, badge?.lines]).toEqual([
+      'Unsichtbarkeit',
+      'invisible',
+      ['characters.sheet.conditionNames.invisible()'],
+    ]);
+  });
+
+  it('Given eine Wirkung an temporären TP, Then nennt das Zeichen das als Dauer', () => {
+    const [badge] = effectBadges({ effects: [anEffect({ endsWithTemporaryHitPoints: true })], dying: null }, t);
+
+    expect(badge?.duration).toBe('characters.sheet.duration.whileTemporaryHitPoints()');
+  });
+
   it('Given Wirker und Konzentration, Then stehen sie im Zeichen', () => {
     const effect = anEffect({ casterName: 'Elaria', concentrationOf: 'elaria' });
 

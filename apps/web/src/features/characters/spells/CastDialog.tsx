@@ -3,18 +3,30 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import { HealingField, SlotButton, SummonFields, TargetPicker } from './CastDialogFields';
+import {
+  ChoicePicker,
+  HealingField,
+  SlotButton,
+  SummonFields,
+  TargetPicker,
+  TemporaryHitPointsField,
+} from './CastDialogFields';
 import { ChangeButton } from './ChangeButton';
 import {
   castBlocked,
   castChangeOf,
   type CastDialogModel,
   type CastEntryModel,
+  type CastOption,
   type CastTarget,
   endsConcentration,
+  healingPrefillOf,
   initialTargetIds,
   maximumTargetsOf,
+  reachableTargets,
+  summonMaximumOf,
 } from './spellsPresenter';
+import type { EffectCondition } from '@dnd/domain';
 
 interface CastDialogProps {
   readonly characterId: string;
@@ -49,16 +61,26 @@ export function CastDialog(props: CastDialogProps) {
 /** Lebt nur, solange der Dialog offen ist: Beim nächsten Öffnen beginnt die Auswahl neu. */
 function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
   const t = useTranslations('characters.spells');
-  const { entry, dialog, targets, characterId } = props;
+  const { entry, dialog, characterId } = props;
   const { options } = entry;
+  const targets = reachableTargets(dialog, { targets: props.targets, characterId });
   const [option, setOption] = useState(options.find(({ remaining }) => remaining !== 0));
   const [targetIds, setTargetIds] = useState(initialTargetIds(dialog, targets));
-  const [healing, setHealing] = useState(dialog.healing?.prefill?.toString() ?? '');
+  const [healing, setHealing] = useState(healingPrefillOf(dialog, entry.level, option));
+  const [temporaryHitPoints, setTemporaryHitPoints] = useState('');
   const [creatureId, setCreatureId] = useState<string | null>(null);
   const [count, setCount] = useState('1');
-  const choice = { option, targetIds, healing, creatureId, count };
+  const [variant, setVariant] = useState<string | null>(null);
+  const [condition, setCondition] = useState<EffectCondition | null>(null);
+  const choice = { option, targetIds, healing, temporaryHitPoints, creatureId, count, variant, condition };
   const toggle = (id: string) =>
     setTargetIds(targetIds.includes(id) ? targetIds.filter((other) => other !== id) : [...targetIds, id]);
+  const chooseSlot = (candidate: CastOption) => {
+    setOption(candidate);
+    if (dialog.healing?.prefill != null) {
+      setHealing(healingPrefillOf(dialog, entry.level, candidate));
+    }
+  };
   return (
     <>
       <div className="pr-8">
@@ -73,10 +95,30 @@ function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
           onToggle={toggle}
         />
       )}
+      {dialog.variants.length > 0 && (
+        <ChoicePicker
+          label={t('variant')}
+          options={dialog.variants.map((name) => ({ key: name, name }))}
+          selected={variant}
+          onChoose={setVariant}
+        />
+      )}
+      {dialog.conditionChoices.length > 0 && (
+        <ChoicePicker
+          label={t('conditionToEnd')}
+          options={dialog.conditionChoices.map(({ condition: key, name }) => ({ key, name }))}
+          selected={condition}
+          onChoose={setCondition}
+        />
+      )}
       {dialog.healing !== null && <HealingField value={healing} onChange={setHealing} />}
+      {dialog.enteredTemporaryHitPoints && (
+        <TemporaryHitPointsField value={temporaryHitPoints} onChange={setTemporaryHitPoints} />
+      )}
       {dialog.summon !== null && (
         <SummonFields
           summon={dialog.summon}
+          maximum={summonMaximumOf(dialog, entry.level, option)}
           creatureId={creatureId}
           onSelect={setCreatureId}
           count={count}
@@ -89,7 +131,7 @@ function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
             key={candidate.poolId ?? 'none'}
             option={candidate}
             pressed={candidate.poolId === option?.poolId}
-            onChoose={() => setOption(candidate)}
+            onChoose={() => chooseSlot(candidate)}
           />
         ))}
         <span className="ml-auto">

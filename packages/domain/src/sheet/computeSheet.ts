@@ -14,7 +14,7 @@ import type { Ruleset } from '../ruleset/ruleset';
 import { spellAttackBonus, spellSaveDc } from '../spellcasting/spellcastingProgression';
 import { d20AdjustmentFor } from './d20Adjustment';
 import { affectedValues } from './affectedValues';
-import type { AbilityValue, D20Value, DerivedSheet, SkillValue, SpellcastingValue } from './derivedSheet';
+import type { AbilityValue, D20Value, DerivedSheet, OtherSpeeds, SkillValue, SpellcastingValue } from './derivedSheet';
 import type { SheetInput, WeaponEffect } from './sheetInput';
 import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
 
@@ -52,6 +52,9 @@ function sheetValues(input: SheetInput, state: CharacterState, ruleset: Ruleset)
     ...survivalValues(context),
     ...spellcastingAndResources(context),
     weaponEffects: [...input.weaponEffects, ...state.effects.flatMap(weaponEffectsOf)],
+    extraWeaponDamage: context.changes.flatMap((change) =>
+      change.kind === 'weaponDamageDice' ? [{ dice: change.dice, type: change.damageType }] : [],
+    ),
     defenses: defensesOf(context.changes),
     conditions: activeConditions(state),
     exhaustion: state.exhaustion,
@@ -98,12 +101,25 @@ function rollValues(context: SheetContext) {
 function survivalValues(context: SheetContext) {
   const maximum = hitPointMaximumOf(context);
   const { state, input } = context;
+  const speed = finalStat(context, 'speed', input.baseSpeed);
   return {
     armorClass: armorClassOf(context),
-    speed: finalStat(context, 'speed', input.baseSpeed),
+    speed,
+    otherSpeeds: otherSpeedsOf(context.changes, speed),
     hitPoints: { current: Math.min(state.hitPoints, maximum), maximum, temporary: state.temporaryHitPoints },
     hitDice: hitDicePools(input.classes),
   };
+}
+
+/** Gibt es mehrere Raten derselben Art, gilt die höchste; `walking` folgt der fertigen Gehrate. */
+function otherSpeedsOf(changes: readonly EffectChange[], walking: number): OtherSpeeds {
+  return changes.reduce<OtherSpeeds>((speeds, change) => {
+    if (change.kind !== 'movement') {
+      return speeds;
+    }
+    const value = change.value === 'walking' ? walking : change.value;
+    return { ...speeds, [change.mode]: Math.max(speeds[change.mode] ?? 0, value) };
+  }, {});
 }
 
 function spellcastingAndResources(context: SheetContext) {

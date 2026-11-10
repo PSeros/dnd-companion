@@ -4,6 +4,7 @@ import {
   type EffectDuration,
   effectsAfterConcentrationEnds,
   effectsAfterRest,
+  effectsAfterTemporaryHitPoints,
   effectsAfterTurnBoundary,
 } from './effect';
 
@@ -77,5 +78,20 @@ describe('effectsAfterConcentrationEnds', () => {
     const { active } = effectsAfterConcentrationEnds(effects, 'kleriker');
 
     expect(active.map((effect) => effect.id)).toEqual(['hast']);
+  });
+});
+
+describe('effectsAfterTemporaryHitPoints', () => {
+  const armor = anEffect('agathys', { kind: 'untilRemoved' }, { endsWithTemporaryHitPoints: true });
+  const blessing = anEffect('segnen', { kind: 'untilRemoved' });
+
+  it('Given keine temporären TP mehr, Then endet nur die gebundene Wirkung', () => {
+    const { active, expired } = effectsAfterTemporaryHitPoints([armor, blessing], 0);
+
+    expect([active.map(({ id }) => id), expired.map(({ id }) => id)]).toEqual([['segnen'], ['agathys']]);
+  });
+
+  it('Given noch temporäre TP, Then bleibt alles', () => {
+    expect(effectsAfterTemporaryHitPoints([armor], 3).expired).toEqual([]);
   });
 });

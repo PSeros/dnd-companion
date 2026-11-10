@@ -8,6 +8,7 @@ import {
   CompanionError,
   damageCompanion,
   endEffect,
+  endEffectsWithoutTemporaryHitPoints,
   grantCompanionTemporaryHitPoints,
   healCompanion,
   MAX_CALLED_AT_ONCE,
@@ -66,7 +67,8 @@ export class ChangeCompanions {
     await this.deps.unitOfWork.run(async (repositories) => {
       const before = await loadOwnCharacter(repositories.characters, input);
       const bond = await this.bondFor(before, input.change);
-      const after = this.changed(before, { change: input.change, monsters, bond });
+      const changed = this.changed(before, { change: input.change, monsters, bond });
+      const after = endEffectsWithoutTemporaryHitPoints(changed, this.deps.clock.now());
       await repositories.characters.save(after);
       await recordCompanionChange(repositories, { before, after, change: input.change });
     });

@@ -41,6 +41,8 @@ export interface Effect {
   readonly concentrationOf?: string;
   /** Wer die Wirkung ausgelöst hat, als Name zum Zeitpunkt des Wirkens („von Elaria“) */
   readonly casterName?: string;
+  /** Gilt nur, solange der Träger temporäre TP hat (Rüstung von Agathys); bei 0 endet sie. */
+  readonly endsWithTemporaryHitPoints?: true;
 }
 
 /** Eine Wirkung, bevor sie eine Kennung hat */
@@ -78,6 +80,11 @@ export function effectsAfterRest(effects: readonly Effect[], rest: RestKind): Ef
     effects,
     ({ duration }) => duration.kind === 'untilRest' && (rest === 'longRest' || duration.rest === 'shortRest'),
   );
+}
+
+/** Sind die temporären TP verbraucht, enden die Wirkungen, die an ihnen hängen. */
+export function effectsAfterTemporaryHitPoints(effects: readonly Effect[], temporary: number): EffectExpiry {
+  return partition(effects, (effect) => temporary === 0 && effect.endsWithTemporaryHitPoints === true);
 }
 
 /** Endet die Konzentration einer Kreatur, enden alle Effekte, die daran hängen. */

@@ -2,12 +2,17 @@ import type { Edition } from '../campaign/edition';
 import type {
   ActionDuration,
   ActionTargets,
-  EntryAction,
+  EffectAction,
+  EffectVariant,
   EntryMechanics,
+  HealAction,
+  RemoveConditionsAction,
+  SummonAction,
   TemporaryHitPointsAmount,
 } from '../compendium/entryMechanics';
 import type { Monster } from '../compendium/monster';
-import type { EffectDuration, EffectSource, NewEffect } from '../effects/effect';
+import type { EffectCondition, EffectDuration, EffectSource, NewEffect } from '../effects/effect';
+import type { EffectChange } from '../effects/effectChange';
 import type { DerivedSheet } from '../sheet/derivedSheet';
 
 /** Wer wirkt: Die Runden zählen an seinem Zug, seine Konzentration hält die Wirkung. */
@@ -23,8 +28,16 @@ export class InvalidCastTargetsError extends Error {
   }
 }
 
-type EffectAction = Extract<EntryAction, { readonly kind: 'effect' }>;
-type SummonAction = Extract<EntryAction, { readonly kind: 'summon' }>;
+/** Zaubergrad und gewählter Platz; ohne Platz (Ritual, Zaubertrick, Merkmal) ist `slotLevel` null. */
+export interface CastLevel {
+  readonly spellLevel: number;
+  readonly slotLevel: number | null;
+}
+
+/** Wie viele Grade der Platz über dem Zaubergrad liegt; ohne Platz keiner */
+export function slotsAbove(cast: CastLevel): number {
+  return Math.max(0, (cast.slotLevel ?? cast.spellLevel) - cast.spellLevel);
+}
 
 /** Die Ziele der ersten Wirkung, die Ziele hat; null, wenn der Eintrag niemanden anvisiert */
 export function targetsOf(mechanics: EntryMechanics): ActionTargets | null {
@@ -50,50 +63,109 @@ export function summonCandidates(
   );
 }
 
-/** Ohne Platz (Ritual, Zaubertrick) bleibt es bei der Grundzahl. */
-export function maximumTargets(
-  targets: ActionTargets,
-  cast: { readonly spellLevel: number; readonly slotLevel: number | null },
-): number {
-  return targets.allies + targets.perSlotAbove * Math.max(0, (cast.slotLevel ?? cast.spellLevel) - cast.spellLevel);
+/** Ohne Platz (Ritual, Zaubertrick) bleibt es bei der Grundzahl; „Selbst“ erreicht immer nur einen. */
+export function maximumTargets(targets: ActionTargets, cast: CastLevel): number {
+  return targets.self === true ? 1 : targets.allies + targets.perSlotAbove * slotsAbove(cast);
+}
+
+export interface EffectContext {
+  readonly name: string;
+  readonly source: EffectSource;
+  readonly caster: EffectCaster;
+  readonly level: CastLevel;
+  /** Name der gewählten Variante; null, wenn die Wirkung keine hat */
+  readonly variant: string | null;
 }
 
 /** Die Wirkung, wie sie auf jedem Ziel liegt; jedes bekommt eine eigene Kopie und kann sie allein beenden. */
-export function effectOfAction(
-  action: EffectAction,
-  context: { readonly name: string; readonly source: EffectSource; readonly caster: EffectCaster },
-): NewEffect {
-  const { name, source, caster } = context;
+export function effectOfAction(action: EffectAction, context: EffectContext): NewEffect {
+  const { source, caster } = context;
+  const variant = chosenVariant(action, context.variant);
   return {
-    name,
+    name: variant === null ? context.name : `${context.name} (${variant.name})`,
     source,
-    changes: action.changes,
+    ...(action.condition === undefined ? {} : { condition: action.condition }),
+    changes: [...changesAt(action, context.level), ...(variant?.changes ?? [])],
     duration: durationOf(action.duration, caster.id),
     ...(action.duration.concentration ? { concentrationOf: caster.id } : {}),
     casterName: caster.name,
+    ...(action.duration.whileTemporaryHitPoints === true ? { endsWithTemporaryHitPoints: true } : {}),
   };
+}
+
+function chosenVariant(action: EffectAction, name: string | null): EffectVariant | null {
+  const variants = action.variants ?? [];
+  if (variants.length === 0) {
+    return null;
+  }
+  const variant = variants.find((candidate) => candidate.name === name);
+  if (variant === undefined) {
+    throw new InvalidCastTargetsError();
+  }
+  return variant;
+}
+
+/** Der höchste erreichte Grad ersetzt die festen Änderungen. */
+function changesAt(action: EffectAction, cast: CastLevel): readonly EffectChange[] {
+  const slotLevel = cast.slotLevel ?? cast.spellLevel;
+  const reached = (action.higherSlots ?? [])
+    .filter(({ minSlot }) => minSlot <= slotLevel)
+    .toSorted((first, second) => second.minSlot - first.minSlot);
+  return reached[0]?.changes ?? action.changes;
 }
 
 /** Der Zug des Wirkenden taktet die Runden: Gewirkt in seinem Zug, endet die Wirkung genau n Züge später. */
 function durationOf(duration: ActionDuration, casterId: string): EffectDuration {
-  return duration.rounds === null
+  if (duration.rounds !== null) {
+    return {
+      kind: 'rounds',
+      remaining: duration.rounds,
+      total: duration.rounds,
+      tickOn: 'startOfTurn',
+      anchorId: casterId,
+    };
+  }
+  return duration.endsOnRest === undefined
     ? { kind: 'untilRemoved' }
-    : {
-        kind: 'rounds',
-        remaining: duration.rounds,
-        total: duration.rounds,
-        tickOn: 'startOfTurn',
-        anchorId: casterId,
-      };
+    : { kind: 'untilRest', rest: duration.endsOnRest };
 }
 
-/** Stufe × `perLevel` plus Modifikator; negative Modifikatoren können nur auf 0 drücken. */
+/**
+ * Stufe × `perLevel` plus Modifikator plus fester Grundbetrag samt Zuwachs je Grad; negative Modifikatoren können nur
+ * auf 0 drücken.
+ */
 export function temporaryHitPointsAmount(
   amount: TemporaryHitPointsAmount,
-  sheet: Pick<DerivedSheet, 'level' | 'abilities'>,
+  context: { readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>; readonly level: CastLevel },
 ): number {
+  const { sheet, level } = context;
   const modifier = amount.ability === null ? 0 : sheet.abilities[amount.ability].modifier;
-  return Math.max(0, amount.perLevel * sheet.level + modifier);
+  const fixed = (amount.base ?? 0) + (amount.perSlotAbove ?? 0) * slotsAbove(level);
+  return Math.max(0, amount.perLevel * sheet.level + modifier + fixed);
+}
+
+/** Der vorbelegte Betrag einer festen Heilung; null, wenn er am Tisch gewürfelt wird */
+export function fixedHealing(heal: HealAction, cast: CastLevel): number | null {
+  return heal.amount === 'entered' ? null : heal.amount + (heal.perSlotAbove ?? 0) * slotsAbove(cast);
+}
+
+/** Wie viele Wesen der Platz erlaubt */
+export function summonMaximum(summon: SummonAction, cast: CastLevel): number {
+  return summon.count + (summon.perSlotAbove ?? 0) * slotsAbove(cast);
+}
+
+/** Was endet: alle genannten Zustände oder nur der gewählte, der dann zur Liste gehören muss */
+export function conditionsToRemove(
+  action: RemoveConditionsAction,
+  chosen: EffectCondition | null,
+): readonly EffectCondition[] {
+  if (action.pick === 'all') {
+    return action.conditions;
+  }
+  if (chosen === null || !action.conditions.includes(chosen)) {
+    throw new InvalidCastTargetsError();
+  }
+  return [chosen];
 }
 
 export function assertCastTargets(

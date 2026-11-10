@@ -94,6 +94,51 @@ describe('computeSheet – Waffenbonus aus Wirkungen', () => {
   });
 });
 
+describe('computeSheet – Bewegungsarten aus Wirkungen', () => {
+  it('Given Fliegen mit 18 m, Then hat der Bogen eine Flugrate und die Bewegung gilt als verändert', () => {
+    const fly = anEffect({ changes: [{ kind: 'movement', mode: 'fly', value: 18 }] });
+
+    const sheet = computeSheet(aCleric(), withEffects(fly), ruleset2014);
+
+    expect([sheet.otherSpeeds, sheet.affectedValues]).toEqual([{ fly: 18 }, ['speed']]);
+  });
+
+  it('Given Spinnenklettern und eine höhere Gehrate, Then klettert der Charakter so schnell, wie er geht', () => {
+    const climb = anEffect({
+      changes: [
+        { kind: 'movement', mode: 'climb', value: 'walking' },
+        { kind: 'stat', stat: 'speed', operation: 'add', value: 3 },
+      ],
+    });
+
+    const sheet = computeSheet(aCleric(), withEffects(climb), ruleset2014);
+
+    expect(sheet.otherSpeeds).toEqual({ climb: 12 });
+  });
+
+  it('Given zwei Flugraten, Then gilt die höhere', () => {
+    const slow = anEffect({ id: 'langsam', changes: [{ kind: 'movement', mode: 'fly', value: 3 }] });
+    const fast = anEffect({ id: 'schnell', changes: [{ kind: 'movement', mode: 'fly', value: 18 }] });
+
+    const sheet = computeSheet(aCleric(), withEffects(slow, fast), ruleset2014);
+
+    expect(sheet.otherSpeeds).toEqual({ fly: 18 });
+  });
+});
+
+describe('computeSheet – Zusatzwürfel auf Waffentreffer', () => {
+  it('Given Göttliche Gunst, Then trägt der Bogen 1W4 gleißenden Schaden für Waffenangriffe', () => {
+    const favor = anEffect({
+      name: 'Göttliche Gunst',
+      changes: [{ kind: 'weaponDamageDice', dice: '1W4', damageType: 'radiant' }],
+    });
+
+    const sheet = computeSheet(aCleric(), withEffects(favor), ruleset2014);
+
+    expect(sheet.extraWeaponDamage).toEqual([{ dice: '1W4', type: 'radiant' }]);
+  });
+});
+
 describe('computeSheet – Grundwerte', () => {
   it('leitet Stufe und Übungsbonus aus den Klassen ab', () => {
     const sheet = computeSheet(aCleric(), rested, ruleset2014);

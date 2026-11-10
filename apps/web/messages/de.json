@@ -1112,7 +1112,8 @@
         "rounds": "{count, plural, one {noch # Runde} other {noch # Runden}}",
         "shortRest": "bis zur kurzen Rast",
         "longRest": "bis zur langen Rast",
-        "untilRemoved": "bis entfernt"
+        "untilRemoved": "bis entfernt",
+        "whileTemporaryHitPoints": "solange temporäre TP da sind"
       },
       "favorites": "Favoriten",
       "noFavorites": "Gegenstände, die du im Inventar mit dem Stern markierst, stehen hier.",
@@ -1218,11 +1219,20 @@
       "castWith": "Welchen Platz verbrauchen?",
       "targets": "Ziele",
       "targetCount": "{count} von {maximum}",
+      "targetCountUnlimited": "{count} gewählt",
       "companionOf": "{creature} von {owner}",
       "heals": "Heilt Trefferpunkte",
       "temporaryHitPoints": "{amount} temporäre TP",
+      "temporaryHitPointsEntered": "Temporäre TP",
+      "endsConditions": {
+        "one": "Beendet einen Zustand: {conditions}",
+        "all": "Beendet {conditions}"
+      },
       "summons": "Ruft ein Wesen",
       "amount": "Betrag",
+      "temporaryAmount": "Temporäre TP",
+      "variant": "Wahl",
+      "conditionToEnd": "Endet",
       "creatures": "Wesen",
       "creatureCount": "Anzahl",
       "pactOption": "Paktplatz {grade}",
@@ -1723,6 +1733,10 @@
       },
       "autoFailText": "Scheitert automatisch: {scope}",
       "weaponBonusText": "{attack} auf Angriff, {damage} auf Schaden mit {weapons}",
+      "movementText": "{mode} {value}",
+      "walkingSpeed": "wie zu Fuß",
+      "weaponDiceText": "{dice} Schaden bei Waffentreffern",
+      "weaponTypedDiceText": "{dice} {type} bei Waffentreffern",
       "weaponConditions": {
         "rangedWeapon": "Fernkampfwaffen",
         "meleeWeapon": "Nahkampfwaffen",

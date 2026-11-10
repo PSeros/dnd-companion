@@ -1,15 +1,19 @@
 import {
+  type ActionDuration,
   type ActionTargets,
+  ANY_NUMBER_OF_ALLIES,
   ARMOR_CONDITIONS,
   type ArmorCondition,
   type ChoiceCount,
   type ChoiceSource,
+  type EffectAction,
   type EffectChange,
   type EntryAction,
   type EntryMechanics,
   type Feature,
   type FeatureEffect,
   type FeatureUsesCount,
+  type TemporaryHitPointsAction,
   WEAPON_CONDITIONS,
   type WeaponCondition,
   type WildShapeEffect,
@@ -30,6 +34,7 @@ type PackUses = z.infer<typeof usesSchema>;
 type PackWildShape = z.infer<typeof wildShapeSchema>;
 type PackAction = z.infer<typeof actionSchema>;
 type PackApply = NonNullable<PackAction['apply']>;
+type PackTargets = NonNullable<PackAction['targets']>;
 type PackToggle = z.infer<typeof toggleSchema>;
 type PackGrants = z.infer<typeof grantsSchema>;
 
@@ -82,28 +87,74 @@ function actionOf(action: PackAction): EntryAction {
   if (action.summon !== undefined) {
     return { kind: 'summon', ...action.summon };
   }
-  const targets = action.targets ?? { allies: 1, perSlotAbove: 0 };
+  const targets = targetsOf(action.targets ?? { allies: 1, perSlotAbove: 0 });
   if (action.heal !== undefined) {
-    return { kind: 'heal', targets, amount: action.heal };
+    return typeof action.heal === 'object'
+      ? { kind: 'heal', targets, ...action.heal }
+      : { kind: 'heal', targets, amount: action.heal };
   }
   if (action.temporaryHitPoints !== undefined) {
-    const { perLevel, ability } = action.temporaryHitPoints;
-    return { kind: 'temporaryHitPoints', targets, amount: { perLevel, ability: ability ?? null } };
+    return { kind: 'temporaryHitPoints', targets, amount: temporaryHitPointsOf(action.temporaryHitPoints) };
+  }
+  if (action.cure !== undefined) {
+    return { kind: 'removeConditions', targets, ...action.cure };
   }
   return effectActionOf(action, targets);
 }
 
+function targetsOf(targets: PackTargets): ActionTargets {
+  const allies = targets.allies === 'any' ? ANY_NUMBER_OF_ALLIES : targets.allies;
+  return { allies, perSlotAbove: targets.perSlotAbove, ...(targets.self === true ? { self: true } : {}) };
+}
+
+function temporaryHitPointsOf(
+  amount: NonNullable<PackAction['temporaryHitPoints']>,
+): TemporaryHitPointsAction['amount'] {
+  if (amount === 'entered') {
+    return 'entered';
+  }
+  const { ability, ...rest } = amount;
+  return { ...rest, ability: ability ?? null };
+}
+
 function effectActionOf(action: PackAction, targets: ActionTargets): EntryAction {
-  const { duration, apply } = action;
+  const { apply = {} } = action;
   return {
     kind: 'effect',
     targets,
-    duration: { concentration: duration?.concentration ?? false, rounds: duration?.rounds ?? null },
-    changes: changesOf(apply ?? {}),
+    duration: durationOf(action.duration),
+    ...(apply.condition === undefined ? {} : { condition: apply.condition }),
+    changes: changesOf(apply),
+    ...alternativesOf(action),
   };
 }
 
-function changesOf(apply: PackApply): EffectChange[] {
+/** Ohne Angabe gilt die Wirkung ohne Konzentration, bis jemand sie beendet. */
+function durationOf(duration: PackAction['duration']): ActionDuration {
+  return {
+    concentration: duration?.concentration ?? false,
+    rounds: duration?.rounds ?? null,
+    ...(duration?.endsOnRest === undefined ? {} : { endsOnRest: duration.endsOnRest }),
+    ...(duration?.whileTemporaryHitPoints === true ? { whileTemporaryHitPoints: true } : {}),
+  };
+}
+
+/** Wahl beim Wirken und Werte für höhere Grade */
+function alternativesOf(action: PackAction): Pick<EffectAction, 'variants' | 'higherSlots'> {
+  const { variants, higherSlots } = action;
+  return {
+    ...(variants === undefined
+      ? {}
+      : { variants: variants.map((variant) => ({ name: variant.name, changes: changesOf(variant.apply) })) }),
+    ...(higherSlots === undefined
+      ? {}
+      : { higherSlots: higherSlots.map((slot) => ({ minSlot: slot.minSlot, changes: changesOf(slot.apply) })) }),
+  };
+}
+
+const MOVEMENT_KEYS = ['fly', 'climb', 'swim', 'burrow'] as const;
+
+function changesOf(apply: Omit<PackApply, 'condition'>): EffectChange[] {
   const addTo = (stat: 'armorClass' | 'speed' | 'hitPointMaximum', value: number | undefined): EffectChange[] =>
     value === undefined ? [] : [{ kind: 'stat', stat, operation: 'add', value }];
   return [
@@ -115,6 +166,15 @@ function changesOf(apply: PackApply): EffectChange[] {
     ...(apply.resistance === undefined
       ? []
       : [{ kind: 'damageDefense', defense: 'resistance', damageType: apply.resistance } as const]),
+    ...MOVEMENT_KEYS.flatMap((mode): EffectChange[] => {
+      const value = apply[mode];
+      return value === undefined ? [] : [{ kind: 'movement', mode, value }];
+    }),
+    ...(apply.weaponDice === undefined
+      ? []
+      : [
+          { kind: 'weaponDamageDice', dice: apply.weaponDice.dice, damageType: apply.weaponDice.type ?? null } as const,
+        ]),
   ];
 }
 

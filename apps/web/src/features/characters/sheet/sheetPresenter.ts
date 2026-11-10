@@ -134,13 +134,17 @@ export function effectRows(effects: readonly Effect[], t: Translate): EffectRow[
   }));
 }
 
-/** Zustände tragen als Namen nur ihre Kennung. */
-export function effectName({ name, condition }: Effect, t: Translate): string {
-  return condition === undefined ? name : t(`characters.sheet.conditionNames.${condition}`);
+/** Gesetzte Zustände tragen als Namen nur ihre Kennung; ein Zauber mit Zustand behält seinen Namen. */
+export function effectName({ name, condition, source }: Effect, t: Translate): string {
+  return condition === undefined || source !== 'condition' ? name : t(`characters.sheet.conditionNames.${condition}`);
 }
 
+/** Hängt eine Wirkung an temporären TP, ist das ihre eigentliche Dauer. */
 export function durationText(effect: Effect, t: Translate): string {
   const { duration } = effect;
+  if (effect.endsWithTemporaryHitPoints === true && duration.kind === 'untilRemoved') {
+    return t('characters.sheet.duration.whileTemporaryHitPoints');
+  }
   switch (duration.kind) {
     case 'rounds':
       return t('characters.sheet.duration.rounds', { count: duration.remaining });

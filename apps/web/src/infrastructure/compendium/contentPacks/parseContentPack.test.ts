@@ -90,6 +90,134 @@ describe('parseContentPack', () => {
     ]);
   });
 
+  it('Given ein Zauber nur auf sich mit festen temporären TP je Grad und gebundenem Zeichen, When das Paket gelesen wird, Then trägt er alles', () => {
+    const pack = aPack([
+      file(
+        'zauber/x.md',
+        '---',
+        'type: spell',
+        'name: Probefrost',
+        'level: 1',
+        'school: abjuration',
+        'castingTime: 1 Aktion',
+        'range: Selbst',
+        'components: V',
+        'duration: 1 Stunde',
+        'actions:',
+        '  - targets: { self: true }',
+        '    temporaryHitPoints: { perLevel: 0, base: 5, perSlotAbove: 5 }',
+        '  - targets: { self: true }',
+        '    duration: { whileTemporaryHitPoints: true }',
+        '    apply: {}',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.spells[0]?.entry.mechanics.actions).toEqual([
+      {
+        kind: 'temporaryHitPoints',
+        targets: { allies: 1, perSlotAbove: 0, self: true },
+        amount: { perLevel: 0, ability: null, base: 5, perSlotAbove: 5 },
+      },
+      {
+        kind: 'effect',
+        targets: { allies: 1, perSlotAbove: 0, self: true },
+        duration: { concentration: false, rounds: null, whileTemporaryHitPoints: true },
+        changes: [],
+      },
+    ]);
+  });
+
+  it('Given Wahl, Zustand, Bewegung, Waffenwürfel und Rast-Ende, When das Paket gelesen wird, Then stehen sie in der Wirkung', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probetalent',
+        'actions:',
+        '  - targets: { allies: any }',
+        '    duration: { endsOnRest: longRest }',
+        '    apply: { condition: invisible, fly: 18, climb: walking, weaponDice: { dice: 1W4, type: radiant } }',
+        '    variants:',
+        '      - { name: Feuer, apply: { resistance: fire } }',
+        '      - { name: Kälte, apply: { resistance: cold } }',
+        '    higherSlots: [{ minSlot: 4, apply: { armorClass: 2 } }]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.mechanics.actions).toEqual([
+      {
+        kind: 'effect',
+        targets: { allies: 99, perSlotAbove: 0 },
+        duration: { concentration: false, rounds: null, endsOnRest: 'longRest' },
+        condition: 'invisible',
+        changes: [
+          { kind: 'movement', mode: 'fly', value: 18 },
+          { kind: 'movement', mode: 'climb', value: 'walking' },
+          { kind: 'weaponDamageDice', dice: '1W4', damageType: 'radiant' },
+        ],
+        variants: [
+          { name: 'Feuer', changes: [{ kind: 'damageDefense', defense: 'resistance', damageType: 'fire' }] },
+          { name: 'Kälte', changes: [{ kind: 'damageDefense', defense: 'resistance', damageType: 'cold' }] },
+        ],
+        higherSlots: [{ minSlot: 4, changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 }] }],
+      },
+    ]);
+  });
+
+  it('Given Zustände beenden, feste Heilung je Grad, eingetippte temporäre TP und mehr Wesen je Grad, When das Paket gelesen wird, Then werden sie zu Wirkungsarten', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probetalent',
+        'actions:',
+        '  - targets: { allies: 1 }',
+        '    cure: { conditions: [blinded, poisoned], pick: one }',
+        '  - targets: { allies: 1 }',
+        '    heal: { amount: 70, perSlotAbove: 10 }',
+        '  - targets: { self: true }',
+        '    temporaryHitPoints: entered',
+        '  - summon: { creatures: [Skelett], perSlotAbove: 2 }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.mechanics.actions).toEqual([
+      {
+        kind: 'removeConditions',
+        targets: { allies: 1, perSlotAbove: 0 },
+        conditions: ['blinded', 'poisoned'],
+        pick: 'one',
+      },
+      { kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 70, perSlotAbove: 10 },
+      { kind: 'temporaryHitPoints', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' },
+      { kind: 'summon', creatures: ['Skelett'], count: 1, exclusive: false, perSlotAbove: 2 },
+    ]);
+  });
+
+  it('Given eine Wirkung ohne Werte, When das Paket gelesen wird, Then ist sie ein Zeichen ohne Änderungen', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probetalent',
+        'actions: [{ targets: { allies: 1 }, duration: { rounds: 10 }, apply: {} }]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.mechanics.actions[0]).toMatchObject({ kind: 'effect', changes: [] });
+  });
+
   it('Given Schalter und Gewährtes, When das Paket gelesen wird, Then stehen sie in der Mechanik', () => {
     const pack = aPack([
       file(

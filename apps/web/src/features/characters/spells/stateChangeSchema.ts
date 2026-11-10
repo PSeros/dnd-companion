@@ -8,6 +8,7 @@ const D20 = 20;
 const MAX_HIT_DICE = 40;
 const MAX_ROLL = 12;
 const MAX_TARGETS = 20;
+const MAX_VARIANT_LENGTH = 80;
 /** 9. Grad × W12 */
 const MAX_SLOT_HEALING = 108;
 
@@ -18,9 +19,12 @@ const amount = z.int().min(1).max(MAX_AMOUNT);
 const reach = {
   targetIds: z.array(z.string().min(1).max(MAX_ID_LENGTH)).max(MAX_TARGETS).optional(),
   healing: amount.optional(),
+  temporaryHitPoints: amount.optional(),
   summon: z
     .strictObject({ creatureId: z.string().min(1).max(MAX_ID_LENGTH), count: z.int().min(1).max(MAX_CALLED_AT_ONCE) })
     .optional(),
+  variant: z.string().min(1).max(MAX_VARIANT_LENGTH).optional(),
+  condition: z.enum(EFFECT_CONDITIONS).optional(),
 };
 
 /** Was der Client schicken darf; ob Pool, Zauber und Trefferwürfel zum Charakter passen, prüft der Use Case. */

@@ -53,6 +53,7 @@ const sheet = {
   proficiencyBonus: 3,
   attackRolls: { bonus: 0, dice: [], mode: 'normal' as const, autoFail: false },
   weaponEffects: [],
+  extraWeaponDamage: [],
 };
 
 const ARCHERY = { name: 'Bogenschießen', attack: 2, damage: 0, when: 'rangedWeapon' } as const;
@@ -109,6 +110,27 @@ describe('weaponAttackOf', () => {
       { dice: '1W6', modifier: 4, type: 'slashing' },
       [{ dice: '1W4', type: 'poison' }],
     ]);
+  });
+
+  it('Given Göttliche Gunst und Vergrößern, When angegriffen wird, Then kommen beide Würfel dazu, Vergrößern in der Schadensart der Waffe', () => {
+    const extraWeaponDamage = [
+      { dice: '1W4', type: 'radiant' },
+      { dice: '1W4', type: null },
+    ] as const;
+
+    const result = weaponAttackOf(aWeapon('Kurzschwert', {}), { ...sheet, extraWeaponDamage }, { proficient: true });
+
+    expect(result?.extraDamage).toEqual([
+      { dice: '1W4', type: 'radiant' },
+      { dice: '1W4', type: 'slashing' },
+    ]);
+  });
+
+  it('Given ein Netz ohne Schaden und Göttliche Gunst, When angegriffen wird, Then gibt es keinen Zusatzschaden', () => {
+    const net = aWeapon('Netz', { damage: null });
+    const extraWeaponDamage = [{ dice: '1W4', type: 'radiant' }] as const;
+
+    expect(weaponAttackOf(net, { ...sheet, extraWeaponDamage }, { proficient: true })?.extraDamage).toEqual([]);
   });
 
   it('Given eine schwere Armbrust, When angegriffen wird, Then zählt Geschicklichkeit', () => {

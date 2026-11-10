@@ -9,8 +9,10 @@ import {
   deliverEffects,
   effectTargetIds,
   endConcentrationOn,
+  endEffectsWithoutTemporaryHitPoints,
   grantTemporaryHitPointsTo,
   healTargets,
+  removeConditionsFrom,
   summonCreature,
   updateEffectHolders,
 } from './partyEffects';
@@ -97,6 +99,30 @@ describe('deliverEffects', () => {
     const character = aCharacter({ companions: [aWolf('wolf')] });
 
     expect(deliverEffects(character, delivery('marik'), NOW)).toBe(character);
+  });
+
+  it('Given dieselbe Wirkung desselben Wirkers liegt schon an, When sie neu geliefert wird, Then ersetzt sie die alte', () => {
+    const armor = { ...blessing, name: 'Magierrüstung', casterName: 'Elaria' };
+    const character = aCharacter();
+    const armored = { ...character, state: { ...character.state, effects: [{ ...armor, id: 'alt' }] } };
+
+    const result = deliverEffects(armored, { ...delivery('elaria'), effects: [armor] }, NOW);
+
+    expect(result.state.effects.map(({ id }) => id)).not.toContain('alt');
+  });
+
+  it('Given dieselbe Wirkung eines anderen Wirkers liegt an, When sie geliefert wird, Then bleiben beide', () => {
+    const fromMarik = { ...blessing, id: 'marik', casterName: 'Marik' };
+    const character = aCharacter();
+    const blessed = { ...character, state: { ...character.state, effects: [fromMarik] } };
+
+    const result = deliverEffects(
+      blessed,
+      { ...delivery('elaria'), effects: [{ ...blessing, casterName: 'Elaria' }] },
+      NOW,
+    );
+
+    expect(result.state.effects).toHaveLength(2);
   });
 });
 
@@ -232,5 +258,61 @@ describe('summonCreature', () => {
     );
 
     expect(result.companions.map(({ id }) => id)).toEqual(['e1']);
+  });
+});
+
+describe('removeConditionsFrom', () => {
+  const poisoned: Effect = { ...anEffect('gift'), source: 'condition', condition: 'poisoned' };
+  const blinded: Effect = { ...anEffect('blind'), source: 'condition', condition: 'blinded' };
+
+  it('Given ein vergiftetes und geblendetes Ziel, When Vergiftet endet, Then bleibt nur Geblendet', () => {
+    const character = aCharacter();
+    const affected = { ...character, state: { ...character.state, effects: [poisoned, blinded] } };
+
+    const result = removeConditionsFrom(affected, { targetIds: ['elaria'], conditions: ['poisoned'] }, NOW);
+
+    expect(result.state.effects).toEqual([blinded]);
+  });
+
+  it('Given ein vergiftetes Wesen als Ziel, When Vergiftet endet, Then ist es geheilt', () => {
+    const character = aCharacter({ companions: [aWolf('wolf', [poisoned])] });
+
+    const result = removeConditionsFrom(character, { targetIds: ['wolf'], conditions: ['poisoned'] }, NOW);
+
+    expect(result.companions[0]?.effects).toEqual([]);
+  });
+
+  it('Given das Ziel hat keinen der Zustände, Then bleibt es dasselbe Objekt', () => {
+    const character = aCharacter();
+
+    const result = removeConditionsFrom(character, { targetIds: ['elaria'], conditions: ['poisoned'] }, NOW);
+
+    expect(result).toBe(character);
+  });
+});
+
+describe('endEffectsWithoutTemporaryHitPoints', () => {
+  const armor: Effect = { ...anEffect('agathys'), endsWithTemporaryHitPoints: true };
+
+  it('Given die temporären TP sind verbraucht, Then endet die gebundene Wirkung', () => {
+    const character = aCharacter();
+    const armored = { ...character, state: { ...character.state, temporaryHitPoints: 0, effects: [armor] } };
+
+    expect(endEffectsWithoutTemporaryHitPoints(armored, NOW).state.effects).toEqual([]);
+  });
+
+  it('Given noch temporäre TP, Then bleibt es dasselbe Objekt', () => {
+    const character = aCharacter();
+    const armored = { ...character, state: { ...character.state, temporaryHitPoints: 4, effects: [armor] } };
+
+    expect(endEffectsWithoutTemporaryHitPoints(armored, NOW)).toBe(armored);
+  });
+
+  it('Given ein Wesen ohne temporäre TP trägt die Wirkung, Then endet sie dort', () => {
+    const wolf = { ...aWolf('wolf', [armor]), hitPoints: { current: 5, maximum: 11, temporary: 0 } } as Companion;
+
+    const result = endEffectsWithoutTemporaryHitPoints(aCharacter({ companions: [wolf] }), NOW);
+
+    expect(result.companions[0]?.effects).toEqual([]);
   });
 });

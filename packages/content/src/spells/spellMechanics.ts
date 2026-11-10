@@ -1,33 +1,24 @@
-import { type EntryMechanics, NO_ENTRY_MECHANICS } from '@dnd/domain';
+import {
+  type Ability,
+  type ActionDuration,
+  type ActionTargets,
+  ANY_NUMBER_OF_ALLIES,
+  type D20Scope,
+  type DamageType,
+  type EffectChange,
+  type EffectCondition,
+  type EffectVariant,
+  type EntryAction,
+  type EntryMechanics,
+  NO_ENTRY_MECHANICS,
+  type NumericStat,
+  type Skill,
+  SKILLS,
+  type SpecialMovementMode,
+} from '@dnd/domain';
 
 /** Was die App an einem Zauber rechnet, nach Zaubername; alles andere bleibt Text. */
 export type CuratedSpellMechanics = Readonly<Record<string, EntryMechanics>>;
-
-/** In beiden Regelversionen gleich: bis zu drei Ziele, je Grad darüber eines mehr, eine Minute mit Konzentration */
-export const BLESS: EntryMechanics = {
-  ...NO_ENTRY_MECHANICS,
-  actions: [
-    {
-      kind: 'effect',
-      targets: { allies: 3, perSlotAbove: 1 },
-      duration: { concentration: true, rounds: 10 },
-      changes: [
-        { kind: 'd20Dice', scope: { test: 'attackRoll' }, dice: '1W4' },
-        { kind: 'd20Dice', scope: { test: 'savingThrow' }, dice: '1W4' },
-      ],
-    },
-  ],
-};
-
-/** Der Betrag wird am Tisch gewürfelt und eingetippt. */
-export const CURE_WOUNDS: EntryMechanics = {
-  ...NO_ENTRY_MECHANICS,
-  actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
-};
-
-export function findFamiliar(creatures: readonly string[]): EntryMechanics {
-  return { ...NO_ENTRY_MECHANICS, actions: [{ kind: 'summon', creatures, count: 1, exclusive: true }] };
-}
 
 /** Für die Prüfung, dass jeder Name im Bestiarium steht */
 export function summonedCreatures(curated: CuratedSpellMechanics): readonly string[] {
@@ -35,3 +26,453 @@ export function summonedCreatures(curated: CuratedSpellMechanics): readonly stri
     actions.flatMap((action) => (action.kind === 'summon' ? action.creatures : [])),
   );
 }
+
+// Bausteine. Dauern in Runden: 1 Minute = 10, 10 Minuten = 100; ab einer Stunde läuft nichts herunter.
+
+const ONE_ROUND = 1;
+const ONE_MINUTE = 10;
+const TEN_MINUTES = 100;
+
+const ONE_ALLY: ActionTargets = { allies: 1, perSlotAbove: 0 };
+const SELF: ActionTargets = { allies: 1, perSlotAbove: 0, self: true };
+const ANY_ALLIES: ActionTargets = { allies: ANY_NUMBER_OF_ALLIES, perSlotAbove: 0 };
+
+function allies(count: number, perSlotAbove: number): ActionTargets {
+  return { allies: count, perSlotAbove };
+}
+
+function concentration(rounds: number | null): ActionDuration {
+  return { concentration: true, rounds };
+}
+
+function lasting(rounds: number | null): ActionDuration {
+  return { concentration: false, rounds };
+}
+
+/** 8 oder 24 Stunden ohne Konzentration: endet spätestens mit der langen Rast */
+const UNTIL_LONG_REST: ActionDuration = { concentration: false, rounds: null, endsOnRest: 'longRest' };
+
+function spell(...actions: EntryAction[]): EntryMechanics {
+  return { ...NO_ENTRY_MECHANICS, actions };
+}
+
+function effect(targets: ActionTargets, duration: ActionDuration, changes: readonly EffectChange[]): EntryAction {
+  return { kind: 'effect', targets, duration, changes };
+}
+
+/** Nur ein Zeichen mit Dauer und Konzentration: Die Wirkung selbst rechnet die App nicht. */
+function marker(targets: ActionTargets, duration: ActionDuration): EntryAction {
+  return effect(targets, duration, []);
+}
+
+function withCondition(action: EntryAction, condition: EffectCondition): EntryAction {
+  return action.kind === 'effect' ? { ...action, condition } : action;
+}
+
+function withVariants(action: EntryAction, variants: readonly EffectVariant[]): EntryAction {
+  return action.kind === 'effect' ? { ...action, variants } : action;
+}
+
+function heal(targets: ActionTargets, amount: 'entered' | number): EntryAction {
+  return { kind: 'heal', targets, amount };
+}
+
+function cure(targets: ActionTargets, conditions: readonly EffectCondition[], pick: 'one' | 'all'): EntryAction {
+  return { kind: 'removeConditions', targets, conditions, pick };
+}
+
+function add(stat: NumericStat, value: number): EffectChange {
+  return { kind: 'stat', stat, operation: 'add', value };
+}
+
+function advantage(scope: D20Scope): EffectChange {
+  return { kind: 'rollMode', scope, mode: 'advantage' };
+}
+
+function disadvantage(scope: D20Scope): EffectChange {
+  return { kind: 'rollMode', scope, mode: 'disadvantage' };
+}
+
+function resistance(damageType: DamageType | 'all'): EffectChange {
+  return { kind: 'damageDefense', defense: 'resistance', damageType };
+}
+
+function immunity(damageType: DamageType): EffectChange {
+  return { kind: 'damageDefense', defense: 'immunity', damageType };
+}
+
+function speed(mode: SpecialMovementMode, value: number | 'walking'): EffectChange {
+  return { kind: 'movement', mode, value };
+}
+
+function weaponBonus(value: number): readonly EffectChange[] {
+  return [
+    { kind: 'weaponBonus', attack: value, damage: value, when: 'meleeWeapon' },
+    { kind: 'weaponBonus', attack: value, damage: value, when: 'rangedWeapon' },
+  ];
+}
+
+const PHYSICAL_RESISTANCES = [resistance('bludgeoning'), resistance('piercing'), resistance('slashing')];
+
+const SKILL_NAMES: Readonly<Record<Skill, string>> = {
+  acrobatics: 'Akrobatik',
+  animalHandling: 'Mit Tieren umgehen',
+  arcana: 'Arkane Kunde',
+  athletics: 'Athletik',
+  deception: 'Täuschen',
+  history: 'Geschichte',
+  insight: 'Motiv erkennen',
+  intimidation: 'Einschüchtern',
+  investigation: 'Nachforschungen',
+  medicine: 'Heilkunde',
+  nature: 'Naturkunde',
+  perception: 'Wahrnehmung',
+  performance: 'Auftreten',
+  persuasion: 'Überzeugen',
+  religion: 'Religion',
+  sleightOfHand: 'Fingerfertigkeit',
+  stealth: 'Heimlichkeit',
+  survival: 'Überlebenskunst',
+};
+
+const checkAdvantage = (name: string, ability: Ability): EffectVariant => ({
+  name,
+  changes: [advantage({ test: 'abilityCheck', ability })],
+});
+
+// In beiden Regelversionen gleich
+
+export const BLESS = spell(
+  effect(allies(3, 1), concentration(ONE_MINUTE), [
+    { kind: 'd20Dice', scope: { test: 'attackRoll' }, dice: '1W4' },
+    { kind: 'd20Dice', scope: { test: 'savingThrow' }, dice: '1W4' },
+  ]),
+);
+
+/** Der Betrag wird am Tisch gewürfelt und eingetippt. */
+export const CURE_WOUNDS = spell(heal(ONE_ALLY, 'entered'));
+export const HEALING_WORD = CURE_WOUNDS;
+export const MASS_HEALING_WORD = spell(heal(allies(6, 0), 'entered'));
+export const MASS_CURE_WOUNDS = MASS_HEALING_WORD;
+/** Die erste Heilung wird eingetippt; das Zeichen erinnert eine Stunde lang an 1 TP zu Beginn jedes Zuges. */
+export const REGENERATE = spell(heal(ONE_ALLY, 'entered'), marker(ONE_ALLY, lasting(null)));
+/** Das Zeichen hält mit der Konzentration: So lange lässt sich der Angriff wiederholen. */
+export const VAMPIRIC_TOUCH = spell(heal(SELF, 'entered'), marker(SELF, concentration(ONE_MINUTE)));
+/** Zurück mit 1 TP; die Heilung setzt auch die Todesrettungswürfe zurück. */
+export const REVIVIFY = spell(heal(ONE_ALLY, 1));
+
+export function prayerOfHealing(targets: number): EntryMechanics {
+  return spell(heal(allies(targets, 0), 'entered'));
+}
+
+/** Das Zeichen hält, solange die temporären TP da sind (2014 höchstens eine Stunde); 2024 wirkt der Zauber nur sofort. */
+export const FALSE_LIFE_2014 = spell(
+  { kind: 'temporaryHitPoints', targets: SELF, amount: 'entered' },
+  marker(SELF, { concentration: false, rounds: null, whileTemporaryHitPoints: true }),
+);
+export const FALSE_LIFE_2024 = spell({ kind: 'temporaryHitPoints', targets: SELF, amount: 'entered' });
+
+export const FEATHER_FALL = spell(marker(allies(5, 0), lasting(ONE_MINUTE)));
+export const SANCTUARY = spell(marker(ONE_ALLY, lasting(ONE_MINUTE)));
+export const HEROISM = spell(marker(allies(1, 1), concentration(ONE_MINUTE)));
+export const LONGSTRIDER = spell(effect(allies(1, 1), lasting(null), [add('speed', 3)]));
+export const MAGE_ARMOR = spell(
+  effect(ONE_ALLY, UNTIL_LONG_REST, [
+    { kind: 'armorClassFormula', formula: { name: 'Magierrüstung', base: 13, abilities: ['dexterity'] } },
+  ]),
+);
+export const SHIELD = spell(effect(SELF, lasting(ONE_ROUND), [add('armorClass', 5)]));
+export const SHIELD_OF_FAITH = spell(effect(ONE_ALLY, concentration(TEN_MINUTES), [add('armorClass', 2)]));
+export const PROTECTION_FROM_EVIL_AND_GOOD = spell(marker(ONE_ALLY, concentration(TEN_MINUTES)));
+export const DARKVISION = spell(marker(ONE_ALLY, UNTIL_LONG_REST));
+
+/** TP-Maximum und aktuelle TP steigen um 5, je Grad über dem 2. um 5 mehr. */
+export const AID = spell(
+  {
+    kind: 'effect',
+    targets: allies(3, 0),
+    duration: UNTIL_LONG_REST,
+    changes: [add('hitPointMaximum', 5)],
+    higherSlots: [3, 4, 5, 6, 7, 8, 9].map((minSlot) => ({
+      minSlot,
+      changes: [add('hitPointMaximum', 5 * (minSlot - 1))],
+    })),
+  },
+  { kind: 'heal', targets: allies(3, 0), amount: 5, perSlotAbove: 5 },
+);
+
+export const PROTECTION_FROM_POISON = spell(
+  cure(ONE_ALLY, ['poisoned'], 'all'),
+  effect(ONE_ALLY, lasting(null), [resistance('poison')]),
+);
+export const LESSER_RESTORATION = spell(cure(ONE_ALLY, ['blinded', 'deafened', 'paralyzed', 'poisoned'], 'one'));
+export const GREATER_RESTORATION = spell(cure(ONE_ALLY, ['charmed', 'petrified'], 'one'));
+export const WARDING_BOND = spell(
+  effect(ONE_ALLY, lasting(null), [
+    add('armorClass', 1),
+    { kind: 'd20Bonus', scope: { test: 'savingThrow' }, amount: 1 },
+    resistance('all'),
+  ]),
+);
+export const PASS_WITHOUT_TRACE = spell(
+  effect(ANY_ALLIES, concentration(null), [
+    { kind: 'd20Bonus', scope: { test: 'abilityCheck', skill: 'stealth' }, amount: 10 },
+  ]),
+);
+export const SEE_INVISIBILITY = spell(marker(SELF, lasting(null)));
+export const INVISIBILITY = spell(withCondition(marker(allies(1, 1), concentration(null)), 'invisible'));
+export const ENLARGE_REDUCE = spell(
+  withVariants(marker(ONE_ALLY, concentration(ONE_MINUTE)), [
+    {
+      name: 'Vergrößern',
+      changes: [
+        advantage({ test: 'abilityCheck', ability: 'strength' }),
+        advantage({ test: 'savingThrow', ability: 'strength' }),
+        { kind: 'weaponDamageDice', dice: '1W4', damageType: null },
+      ],
+    },
+    {
+      name: 'Verkleinern',
+      changes: [
+        disadvantage({ test: 'abilityCheck', ability: 'strength' }),
+        disadvantage({ test: 'savingThrow', ability: 'strength' }),
+      ],
+    },
+  ]),
+);
+export const BLUR = spell(marker(SELF, concentration(ONE_MINUTE)));
+export const WATER_WALK = spell(marker(allies(10, 0), lasting(null)));
+export const FLY = spell(effect(allies(1, 1), concentration(TEN_MINUTES), [speed('fly', 18)]));
+export const PHANTOM_STEED = spell({ kind: 'summon', creatures: ['Reitpferd'], count: 1, exclusive: true });
+export const HASTE = spell(
+  effect(ONE_ALLY, concentration(ONE_MINUTE), [
+    { kind: 'stat', stat: 'speed', operation: 'multiply', value: 2 },
+    add('armorClass', 2),
+    advantage({ test: 'savingThrow', ability: 'dexterity' }),
+  ]),
+);
+export const BEACON_OF_HOPE = spell(
+  effect(ANY_ALLIES, concentration(ONE_MINUTE), [advantage({ test: 'savingThrow', ability: 'wisdom' })]),
+);
+export const PROTECTION_FROM_ENERGY = spell(
+  withVariants(marker(ONE_ALLY, concentration(null)), [
+    { name: 'Blitz', changes: [resistance('lightning')] },
+    { name: 'Feuer', changes: [resistance('fire')] },
+    { name: 'Kälte', changes: [resistance('cold')] },
+    { name: 'Säure', changes: [resistance('acid')] },
+    { name: 'Schall', changes: [resistance('thunder')] },
+  ]),
+);
+export const TONGUES = spell(marker(ONE_ALLY, lasting(null)));
+export const NONDETECTION = spell(marker(ONE_ALLY, UNTIL_LONG_REST));
+export const WATER_BREATHING = spell(marker(allies(10, 0), UNTIL_LONG_REST));
+export const ANIMATE_DEAD = spell({
+  kind: 'summon',
+  creatures: ['Skelett', 'Zombie'],
+  count: 1,
+  exclusive: false,
+  perSlotAbove: 2,
+});
+export const FIRE_SHIELD = spell(
+  withVariants(marker(SELF, lasting(TEN_MINUTES)), [
+    { name: 'Wärmeschild', changes: [resistance('cold')] },
+    { name: 'Kälteschild', changes: [resistance('fire')] },
+  ]),
+);
+export const GREATER_INVISIBILITY = spell(withCondition(marker(ONE_ALLY, concentration(ONE_MINUTE)), 'invisible'));
+export const STONESKIN = spell(effect(ONE_ALLY, concentration(null), PHYSICAL_RESISTANCES));
+export const DEATH_WARD = spell(marker(ONE_ALLY, UNTIL_LONG_REST));
+export const MISLEAD = spell(withCondition(marker(SELF, concentration(null)), 'invisible'));
+export const DISPEL_EVIL_AND_GOOD = spell(marker(SELF, concentration(ONE_MINUTE)));
+export const TELEPATHIC_BOND = spell(marker(allies(8, 0), lasting(null)));
+export const CREATE_UNDEAD = spell({
+  kind: 'summon',
+  creatures: ['Ghul', 'Grul', 'Gruftschrecken', 'Mumie'],
+  count: 3,
+  exclusive: false,
+  perSlotAbove: 1,
+});
+export const TRUE_SEEING = spell(marker(ONE_ALLY, lasting(null)));
+export const ETHEREALNESS = spell(marker(allies(1, 3), UNTIL_LONG_REST));
+export const MIND_BLANK = spell(effect(ONE_ALLY, UNTIL_LONG_REST, [immunity('psychic')]));
+export const HOLY_AURA = spell(effect(ANY_ALLIES, concentration(ONE_MINUTE), [advantage({ test: 'savingThrow' })]));
+export const GLIBNESS = spell(marker(SELF, lasting(null)));
+
+// Bausteine für Zauber, die sich zwischen den Regelversionen unterscheiden
+
+/** Einmal vor dem Ende darf das Ziel 1W4 dazurechnen; das Zeichen erinnert daran, bis es beendet wird. */
+export const GUIDANCE_2014 = spell(
+  effect(ONE_ALLY, concentration(ONE_MINUTE), [{ kind: 'd20Dice', scope: { test: 'abilityCheck' }, dice: '1W4' }]),
+);
+
+/** 2024: Die Fertigkeit wird beim Wirken gewählt. */
+export const GUIDANCE_2024 = spell(
+  withVariants(
+    marker(ONE_ALLY, concentration(ONE_MINUTE)),
+    SKILLS.map((skill) => ({
+      name: SKILL_NAMES[skill],
+      changes: [{ kind: 'd20Dice', scope: { test: 'abilityCheck', skill }, dice: '1W4' }],
+    })),
+  ),
+);
+
+export const RESISTANCE_2014 = spell(
+  effect(ONE_ALLY, concentration(ONE_MINUTE), [{ kind: 'd20Dice', scope: { test: 'savingThrow' }, dice: '1W4' }]),
+);
+export const RESISTANCE_2024 = spell(marker(ONE_ALLY, concentration(ONE_MINUTE)));
+
+const RADIANT_WEAPON_DICE: EffectChange = { kind: 'weaponDamageDice', dice: '1W4', damageType: 'radiant' };
+
+export const DIVINE_FAVOR_2014 = spell(effect(SELF, concentration(ONE_MINUTE), [RADIANT_WEAPON_DICE]));
+export const DIVINE_FAVOR_2024 = spell(effect(SELF, lasting(ONE_MINUTE), [RADIANT_WEAPON_DICE]));
+
+export function jump(perSlotAbove: number): EntryMechanics {
+  return spell(marker(allies(1, perSlotAbove), lasting(ONE_MINUTE)));
+}
+
+export const ENHANCE_ABILITY_2014 = spell(
+  withVariants(marker(allies(1, 1), concentration(null)), [
+    checkAdvantage('Anmut der Katze', 'dexterity'),
+    checkAdvantage('Ausdauer des Bären', 'constitution'),
+    checkAdvantage('Gerissenheit des Fuchses', 'intelligence'),
+    checkAdvantage('Pracht des Adlers', 'charisma'),
+    checkAdvantage('Stärke des Stiers', 'strength'),
+    checkAdvantage('Weisheit der Eule', 'wisdom'),
+  ]),
+);
+export const ENHANCE_ABILITY_2024 = spell(
+  withVariants(marker(allies(1, 1), concentration(null)), [
+    checkAdvantage('Charisma', 'charisma'),
+    checkAdvantage('Geschicklichkeit', 'dexterity'),
+    checkAdvantage('Intelligenz', 'intelligence'),
+    checkAdvantage('Stärke', 'strength'),
+    checkAdvantage('Weisheit', 'wisdom'),
+  ]),
+);
+
+/** Nur die Wasseranpassung rechnet die App; die anderen Gestalten stehen zur Wahl, damit das Zeichen sie nennt. */
+function alterSelf(appearance: string): EntryMechanics {
+  return spell(
+    withVariants(marker(SELF, concentration(null)), [
+      { name: 'Aquatische Anpassung', changes: [speed('swim', 'walking')] },
+      { name: appearance, changes: [] },
+      { name: 'Natürliche Waffen', changes: [] },
+    ]),
+  );
+}
+
+export const ALTER_SELF_2014 = alterSelf('Aussehen ändern');
+export const ALTER_SELF_2024 = alterSelf('Erscheinungsbild ändern');
+
+/** Der Bonus gehört der Waffe; welche das ist, weiß nur der Tisch, darum gilt er für Nah- und Fernkampf. */
+function magicWeapon(input: { readonly duration: ActionDuration; readonly plusTwoFrom: number }): EntryMechanics {
+  return spell({
+    kind: 'effect',
+    targets: ONE_ALLY,
+    duration: input.duration,
+    changes: weaponBonus(1),
+    higherSlots: [
+      { minSlot: input.plusTwoFrom, changes: weaponBonus(2) },
+      { minSlot: 6, changes: weaponBonus(3) },
+    ],
+  });
+}
+
+export const MAGIC_WEAPON_2014 = magicWeapon({ duration: concentration(null), plusTwoFrom: 4 });
+export const MAGIC_WEAPON_2024 = magicWeapon({ duration: lasting(null), plusTwoFrom: 3 });
+
+export const BARKSKIN_2014 = spell(
+  effect(ONE_ALLY, concentration(null), [{ kind: 'stat', stat: 'armorClass', operation: 'atLeast', value: 16 }]),
+);
+export const BARKSKIN_2024 = spell(
+  effect(ONE_ALLY, lasting(null), [{ kind: 'stat', stat: 'armorClass', operation: 'atLeast', value: 17 }]),
+);
+
+export function spiderClimb(perSlotAbove: number): EntryMechanics {
+  return spell(effect(allies(1, perSlotAbove), concentration(null), [speed('climb', 'walking')]));
+}
+
+const GASEOUS_SAVES = [
+  advantage({ test: 'savingThrow', ability: 'strength' }),
+  advantage({ test: 'savingThrow', ability: 'dexterity' }),
+  advantage({ test: 'savingThrow', ability: 'constitution' }),
+];
+
+/** 2014 gilt die Resistenz nur gegen nichtmagischen Schaden; das kann die App nicht unterscheiden. */
+export const GASEOUS_FORM_2014 = spell(effect(ONE_ALLY, concentration(null), [speed('fly', 3), ...GASEOUS_SAVES]));
+export const GASEOUS_FORM_2024 = spell(
+  effect(allies(1, 1), concentration(null), [speed('fly', 3), ...GASEOUS_SAVES, ...PHYSICAL_RESISTANCES]),
+);
+
+export const FREEDOM_OF_MOVEMENT_2014 = spell(marker(ONE_ALLY, lasting(null)));
+export const FREEDOM_OF_MOVEMENT_2024 = spell(effect(allies(1, 1), lasting(null), [speed('swim', 'walking')]));
+
+export const AURA_OF_LIFE = spell(effect(ANY_ALLIES, concentration(TEN_MINUTES), [resistance('necrotic')]));
+
+export const DRAGONS_BREATH = spell(marker(ONE_ALLY, concentration(ONE_MINUTE)));
+
+/** Der Malus sinkt mit jeder langen Rast um 1; die App zeigt ihn, bis jemand ihn beendet. */
+function revivalPenalty(changes: readonly EffectChange[]): EntryAction {
+  return effect(ONE_ALLY, lasting(null), changes);
+}
+
+const PENALTY_2014: readonly EffectChange[] = [
+  { kind: 'd20Bonus', scope: { test: 'attackRoll' }, amount: -4 },
+  { kind: 'd20Bonus', scope: { test: 'abilityCheck' }, amount: -4 },
+  { kind: 'd20Bonus', scope: { test: 'savingThrow' }, amount: -4 },
+];
+const PENALTY_2024: readonly EffectChange[] = [{ kind: 'd20Bonus', scope: {}, amount: -4 }];
+
+export const RAISE_DEAD_2014 = spell(revivalPenalty(PENALTY_2014), heal(ONE_ALLY, 1));
+export const RAISE_DEAD_2024 = spell(revivalPenalty(PENALTY_2024), heal(ONE_ALLY, 1));
+export const RESURRECTION_2014 = spell(revivalPenalty(PENALTY_2014));
+export const RESURRECTION_2024 = spell(revivalPenalty(PENALTY_2024));
+
+export function healSpell(endedConditions: readonly EffectCondition[]): EntryMechanics {
+  return spell(
+    { kind: 'heal', targets: ONE_ALLY, amount: 70, perSlotAbove: 10 },
+    cure(ONE_ALLY, endedConditions, 'all'),
+  );
+}
+
+/** Die 700 TP verteilt der Tisch; der Dialog nimmt einen Betrag für alle Ziele. */
+export function massHeal(endedConditions: readonly EffectCondition[]): EntryMechanics {
+  return spell(heal(ANY_ALLIES, 'entered'), cure(ANY_ALLIES, endedConditions, 'all'));
+}
+
+export const HEROES_FEAST_2014 = spell(
+  effect(allies(13, 0), UNTIL_LONG_REST, [immunity('poison'), advantage({ test: 'savingThrow', ability: 'wisdom' })]),
+);
+export const HEROES_FEAST_2024 = spell(effect(allies(12, 0), UNTIL_LONG_REST, [resistance('poison')]));
+
+export function windWalk(changes: readonly EffectChange[]): EntryMechanics {
+  return spell(effect(allies(11, 0), UNTIL_LONG_REST, [speed('fly', 90), ...changes]));
+}
+
+export const WIND_WALK_2014 = windWalk([]);
+export const WIND_WALK_2024 = windWalk(PHYSICAL_RESISTANCES);
+
+export const FORESIGHT_2014 = spell(
+  effect(ONE_ALLY, UNTIL_LONG_REST, [
+    advantage({ test: 'attackRoll' }),
+    advantage({ test: 'abilityCheck' }),
+    advantage({ test: 'savingThrow' }),
+  ]),
+);
+export const FORESIGHT_2024 = spell(effect(ONE_ALLY, UNTIL_LONG_REST, [advantage({})]));
+
+export const POWER_WORD_HEAL = spell(
+  heal(ONE_ALLY, 'entered'),
+  cure(ONE_ALLY, ['charmed', 'frightened', 'paralyzed', 'poisoned', 'stunned'], 'all'),
+);
+
+export function findFamiliar(creatures: readonly string[]): EntryMechanics {
+  return spell({ kind: 'summon', creatures, count: 1, exclusive: true });
+}
+
+export const FIND_STEED_2014 = spell({
+  kind: 'summon',
+  creatures: ['Dogge', 'Elch', 'Kamel', 'Pony', 'Streitross'],
+  count: 1,
+  exclusive: true,
+});

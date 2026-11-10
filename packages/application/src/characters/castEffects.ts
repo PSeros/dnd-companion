@@ -1,11 +1,14 @@
 import {
   assertCastTargets,
+  type CastLevel,
   type Character,
+  conditionsToRemove,
   deliverEffects,
   effectOfAction,
   type EffectSource,
   effectTargetIds,
   endConcentrationOn,
+  type EffectAction,
   type EntryAction,
   type EntryMechanics,
   findPool,
@@ -13,10 +16,15 @@ import {
   healTargets,
   InvalidCastTargetsError,
   maximumTargets,
+  type RemoveConditionsAction,
+  removeConditionsFrom,
+  type SummonAction,
   summonActionOf,
   summonCandidates,
   summonCreature,
+  summonMaximum,
   targetsOf,
+  type TemporaryHitPointsAction,
   temporaryHitPointsAmount,
 } from '@dnd/domain';
 import type { StateChange, StateChangeContext } from './stateChange';
@@ -46,6 +54,7 @@ interface CastRun {
   readonly entry: CastEntry;
   readonly change: CastChange;
   readonly targetIds: readonly string[];
+  readonly level: CastLevel;
   readonly party: PartyChange;
 }
 
@@ -110,9 +119,15 @@ function withCastActions(party: readonly Character[], input: PartyChange): reado
     throw new InvalidCastTargetsError();
   }
   const targetIds = castTargetIdsOf(change);
-  assertCastTargets(targetIds, { maximum: maximumOf(entry, change, context), allowed: effectTargetIds(party) });
-  const run: CastRun = { entry, change, targetIds, party: input };
+  const level = castLevelOf(entry, change, context);
+  assertCastTargets(targetIds, { maximum: maximumOf(entry, level), allowed: allowedTargets(entry, party, input) });
+  const run: CastRun = { entry, change, targetIds, level, party: input };
   return entry.mechanics.actions.reduce((current, action) => applyAction(current, action, run), party);
+}
+
+/** Reichweite „Selbst“ erlaubt nur den Wirkenden, sonst jeden aus der Gruppe samt Wesen. */
+function allowedTargets(entry: CastEntry, party: readonly Character[], input: PartyChange): readonly string[] {
+  return targetsOf(entry.mechanics)?.self === true ? [input.caster.id] : effectTargetIds(party);
 }
 
 function applyAction(party: readonly Character[], action: EntryAction, run: CastRun): readonly Character[] {
@@ -125,16 +140,19 @@ function applyAction(party: readonly Character[], action: EntryAction, run: Cast
       return applySummon(party, action, run);
     case 'temporaryHitPoints':
       return applyTemporaryHitPoints(party, action, run);
+    case 'removeConditions':
+      return applyRemoveConditions(party, action, run);
   }
 }
 
-function applyEffect(
-  party: readonly Character[],
-  action: Extract<EntryAction, { readonly kind: 'effect' }>,
-  run: CastRun,
-): readonly Character[] {
+function applyEffect(party: readonly Character[], action: EffectAction, run: CastRun): readonly Character[] {
+  if (run.targetIds.length === 0) {
+    return party;
+  }
   const { caster, context, now } = run.party;
-  const effects = [effectOfAction(action, { name: run.entry.name, source: run.entry.source, caster })];
+  const { name, source } = run.entry;
+  const variant = run.change.variant ?? null;
+  const effects = [effectOfAction(action, { name, source, caster, level: run.level, variant })];
   return party.map((hero) =>
     deliverEffects(hero, { targetIds: run.targetIds, effects, nextId: () => context.ids.next() }, now),
   );
@@ -155,24 +173,44 @@ function applyHealing(party: readonly Character[], run: CastRun): readonly Chara
 
 function applyTemporaryHitPoints(
   party: readonly Character[],
-  action: Extract<EntryAction, { readonly kind: 'temporaryHitPoints' }>,
+  action: TemporaryHitPointsAction,
   run: CastRun,
 ): readonly Character[] {
-  const { casterSheet } = run.party.context;
-  if (run.targetIds.length === 0 || casterSheet === null) {
-    return party;
-  }
-  const amount = temporaryHitPointsAmount(action.amount, casterSheet);
+  const amount = temporaryHitPointsOf(action, run);
   return amount === 0
     ? party
     : party.map((hero) => grantTemporaryHitPointsTo(hero, { targetIds: run.targetIds, amount }, run.party.now));
 }
 
-function applySummon(
+/** Eingetippt kommt der Betrag aus dem Dialog, sonst rechnet ihn der Bogen des Wirkenden. */
+function temporaryHitPointsOf(action: TemporaryHitPointsAction, run: CastRun): number {
+  const { casterSheet } = run.party.context;
+  if (run.targetIds.length === 0) {
+    return 0;
+  }
+  if (action.amount === 'entered') {
+    if (run.change.temporaryHitPoints === undefined) {
+      throw new InvalidCastTargetsError();
+    }
+    return run.change.temporaryHitPoints;
+  }
+  return casterSheet === null ? 0 : temporaryHitPointsAmount(action.amount, { sheet: casterSheet, level: run.level });
+}
+
+function applyRemoveConditions(
   party: readonly Character[],
-  action: Extract<EntryAction, { readonly kind: 'summon' }>,
+  action: RemoveConditionsAction,
   run: CastRun,
 ): readonly Character[] {
+  if (run.targetIds.length === 0) {
+    return party;
+  }
+  const conditions = conditionsToRemove(action, run.change.condition ?? null);
+  const cure = { targetIds: run.targetIds, conditions };
+  return party.map((hero) => removeConditionsFrom(hero, cure, run.party.now));
+}
+
+function applySummon(party: readonly Character[], action: SummonAction, run: CastRun): readonly Character[] {
   const { summon } = run.change;
   if (summon === undefined) {
     return party;
@@ -180,7 +218,7 @@ function applySummon(
   const { caster, context, now } = run.party;
   const candidates = summonCandidates(context.monsters, { names: action.creatures, edition: caster.edition });
   const creature = candidates.find(({ id }) => id === summon.creatureId);
-  if (creature === undefined || summon.count < 1 || summon.count > action.count) {
+  if (creature === undefined || summon.count < 1 || summon.count > summonMaximum(action, run.level)) {
     throw new InvalidCastTargetsError();
   }
   const ids = Array.from({ length: summon.count }, () => context.ids.next());
@@ -189,14 +227,16 @@ function applySummon(
   return party.map((hero) => (hero.id === caster.id ? summonCreature(hero, summoning, now) : hero));
 }
 
-function maximumOf(entry: CastEntry, change: CastChange, context: StateChangeContext): number {
+function maximumOf(entry: CastEntry, level: CastLevel): number {
   const targets = targetsOf(entry.mechanics);
-  if (targets === null) {
-    return 0;
-  }
+  return targets === null ? 0 : maximumTargets(targets, level);
+}
+
+/** Merkmale und Zauber ohne Platz bleiben auf ihrem Grad. */
+function castLevelOf(entry: CastEntry, change: CastChange, context: StateChangeContext): CastLevel {
   const slot = change.kind === 'castSpell' && change.poolId !== null ? findPool(context.pools, change.poolId) : null;
-  return maximumTargets(targets, {
+  return {
     spellLevel: entry.level,
     slotLevel: slot === null || slot.kind === 'feature' ? null : slot.slotLevel,
-  });
+  };
 }

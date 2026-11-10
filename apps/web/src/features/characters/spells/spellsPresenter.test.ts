@@ -11,11 +11,15 @@ import {
   castingTimingOf,
   comradeTargets,
   endsConcentration,
+  healingPrefillOf,
   initialTargetIds,
+  isUnlimited,
   matchesSpellFilter,
   ownCastTargets,
+  reachableTargets,
   spellCastEntry,
   spellGroups,
+  summonMaximumOf,
 } from './spellsPresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
@@ -154,7 +158,10 @@ describe('Wirken mit Dialog', () => {
       targets: { allies: 3, perSlotAbove: 1 },
       summary: 'itemEditor.effects.statOperations.add(itemEditor.effects.stats.armorClass()|+2) · Eine Minute',
       healing: null,
+      enteredTemporaryHitPoints: false,
       summon: null,
+      variants: [],
+      conditionChoices: [],
     });
   });
 
@@ -223,8 +230,11 @@ describe('Heilen und Beschwören im Dialog', () => {
     option: { poolId: 'spellSlot:1', label: '1', remaining: 1, slotLevel: 1 },
     targetIds: [],
     healing: '',
+    temporaryHitPoints: '',
     creatureId: null,
     count: '1',
+    variant: null,
+    condition: null,
     ...changes,
   });
 
@@ -232,7 +242,7 @@ describe('Heilen und Beschwören im Dialog', () => {
     const dialog = dialogOf(cure);
 
     expect([dialog.healing, dialog.summon, dialog.summary]).toEqual([
-      { prefill: null },
+      { prefill: null, perSlotAbove: 0 },
       null,
       'characters.spells.heals() · Unmittelbar',
     ]);
@@ -241,7 +251,7 @@ describe('Heilen und Beschwören im Dialog', () => {
   it('Given Vertrauten finden, Then zeigt der Dialog Kreaturen statt Ziele', () => {
     const dialog = dialogOf(familiar, [owl]);
 
-    expect([dialog.targets, dialog.summon?.maximum, dialog.summon?.creatures.map(({ name }) => name)]).toEqual([
+    expect([dialog.targets, dialog.summon?.count, dialog.summon?.creatures.map(({ name }) => name)]).toEqual([
       null,
       2,
       ['Eule'],
@@ -320,6 +330,158 @@ describe('Heilen und Beschwören im Dialog', () => {
       targetIds: ['a'],
       healing: 7,
     });
+  });
+});
+
+describe('Wahl, Zustände, Selbst und höhere Grade im Dialog', () => {
+  const dialogOf = (spell: Spell) => {
+    const dialog = spellGroups(spells([entry(spell)]), sheet, t)[0]?.rows[0]?.dialog;
+    if (dialog === null || dialog === undefined) {
+      throw new Error('Kein Dialog');
+    }
+    return dialog;
+  };
+  const targets = { allies: 1, perSlotAbove: 0 };
+  const protection = aSpell({
+    name: 'Schutz vor Energie',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [
+        {
+          kind: 'effect',
+          targets,
+          duration: { concentration: true, rounds: null },
+          changes: [],
+          variants: [
+            { name: 'Feuer', changes: [] },
+            { name: 'Kälte', changes: [] },
+          ],
+        },
+      ],
+    },
+  });
+  const restoration = aSpell({
+    name: 'Schwache Genesung',
+    duration: 'Unmittelbar',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'removeConditions', targets, conditions: ['blinded', 'poisoned'], pick: 'one' }],
+    },
+  });
+  const heal = aSpell({
+    name: 'Heilung',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'heal', targets, amount: 70, perSlotAbove: 10 }],
+    },
+  });
+  const falseLife = aSpell({
+    name: 'Falsches Leben',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'temporaryHitPoints', targets: { ...targets, self: true }, amount: 'entered' }],
+    },
+  });
+  const animateDead = aSpell({
+    name: 'Tote beleben',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'summon', creatures: ['Skelett'], count: 1, exclusive: false, perSlotAbove: 2 }],
+    },
+  });
+  const ENTRY: CastEntryModel = {
+    target: { kind: 'spell', spellId: '2014:x' },
+    name: 'X',
+    level: 1,
+    concentration: false,
+    options: [],
+    needsOption: true,
+  };
+  const option = (slotLevel: number) => ({ poolId: `spellSlot:${slotLevel}`, label: '', remaining: 1, slotLevel });
+  const choice = (changes: Partial<CastChoice> = {}): CastChoice => ({
+    option: option(1),
+    targetIds: ['elaria'],
+    healing: '',
+    temporaryHitPoints: '',
+    creatureId: null,
+    count: '1',
+    variant: null,
+    condition: null,
+    ...changes,
+  });
+  const aTarget = (id: string): CastTarget => ({
+    id,
+    name: id,
+    initials: 'XX',
+    ring: '',
+    hitPoints: null,
+    dashed: false,
+  });
+
+  it('Given Schutz vor Energie, Then bietet der Dialog die Schadensarten zur Wahl', () => {
+    expect(dialogOf(protection).variants).toEqual(['Feuer', 'Kälte']);
+  });
+
+  it('Given ein Ziel, aber keine Wahl, Then ist Wirken gesperrt', () => {
+    expect(castBlocked(dialogOf(protection), ENTRY, choice())).toBe(true);
+  });
+
+  it('Given eine Wahl, Then schickt das Kommando sie mit', () => {
+    const change = castChangeOf(ENTRY, dialogOf(protection), choice({ variant: 'Kälte' }));
+
+    expect(change).toEqual({
+      kind: 'castSpell',
+      spellId: '2014:x',
+      poolId: 'spellSlot:1',
+      targetIds: ['elaria'],
+      variant: 'Kälte',
+    });
+  });
+
+  it('Given Schwache Genesung, Then stehen die Zustände zur Wahl und die Zusammenfassung nennt sie', () => {
+    const dialog = dialogOf(restoration);
+
+    expect([dialog.conditionChoices.map(({ condition }) => condition), dialog.summary]).toEqual([
+      ['blinded', 'poisoned'],
+      'characters.spells.endsConditions.one(characters.sheet.conditionNames.blinded(), characters.sheet.conditionNames.poisoned()) · Unmittelbar',
+    ]);
+  });
+
+  it('Given Schwache Genesung mit gewähltem Zustand, Then schickt das Kommando ihn mit', () => {
+    const change = castChangeOf(ENTRY, dialogOf(restoration), choice({ condition: 'poisoned' }));
+
+    expect(change).toMatchObject({ condition: 'poisoned' });
+  });
+
+  it('Given Heilung auf einem Platz einen Grad höher, Then ist der Betrag um 10 höher vorbelegt', () => {
+    expect(healingPrefillOf(dialogOf(heal), 6, option(7))).toBe('80');
+  });
+
+  it('Given Falsches Leben ohne Betrag, Then ist Wirken gesperrt', () => {
+    expect(castBlocked(dialogOf(falseLife), ENTRY, choice())).toBe(true);
+  });
+
+  it('Given Falsches Leben mit Betrag, Then schickt das Kommando die temporären TP', () => {
+    const change = castChangeOf(ENTRY, dialogOf(falseLife), choice({ temporaryHitPoints: '9' }));
+
+    expect(change).toMatchObject({ temporaryHitPoints: 9 });
+  });
+
+  it('Given Reichweite Selbst, Then bleibt nur der eigene Charakter als Ziel', () => {
+    const reachable = reachableTargets(dialogOf(falseLife), {
+      targets: [aTarget('elaria'), aTarget('marik')],
+      characterId: 'elaria',
+    });
+
+    expect(reachable.map(({ id }) => id)).toEqual(['elaria']);
+  });
+
+  it('Given Tote beleben auf einem Platz einen Grad höher, Then sind drei Wesen erlaubt', () => {
+    expect(summonMaximumOf(dialogOf(animateDead), 1, option(2))).toBe(3);
+  });
+
+  it('Given beliebig viele Ziele, Then gilt die Höchstzahl als unbegrenzt', () => {
+    expect(isUnlimited(99)).toBe(true);
   });
 });
 

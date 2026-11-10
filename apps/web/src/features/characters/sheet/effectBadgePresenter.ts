@@ -69,8 +69,13 @@ function badgeOf(effect: Effect, t: Translate): EffectBadge {
     roundsLeft: effect.duration.kind === 'rounds' ? effect.duration.remaining : null,
     casterName: effect.casterName ?? null,
     concentration: effect.concentrationOf !== undefined,
-    lines: effect.changes.map((change) => effectText(change, t)),
+    lines: [...conditionLine(effect, t), ...effect.changes.map((change) => effectText(change, t))],
   };
+}
+
+/** Legt ein Zauber einen Zustand, nennt das Popover ihn als Wirkung. */
+function conditionLine({ condition, source }: Effect, t: Translate): readonly string[] {
+  return condition === undefined || source === 'condition' ? [] : [t(`characters.sheet.conditionNames.${condition}`)];
 }
 
 function iconOfSource(source: EffectSource): EffectIcon {

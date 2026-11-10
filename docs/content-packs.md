@@ -112,19 +112,35 @@ per: characterLevel`).
 Zauber dürfen `actions` angeben, Fähigkeiten zusätzlich `toggles` und `grants`. Einträge mit `actions` öffnen beim Wirken
 oder Auslösen einen Dialog mit Zielen; Zauber kosten dabei einen Platz, Fähigkeiten ihre `uses`.
 
-| Feld                            | Beispiel                                                                                                                  | Bedeutung                                                                                                   |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| `actions`: `apply`              | `{ targets: { allies: 3, perSlotAbove: 1 }, duration: { concentration: true, rounds: 10 }, apply: { attackRolls: 1W4 } }` | Legt eine Wirkung auf die Ziele; `perSlotAbove`: mehr Ziele je Platz-Grad über dem Zaubergrad               |
-| `actions`: `heal`               | `{ targets: { allies: 1 }, heal: entered }`                                                                               | Heilt sofort; `entered` wird eingetippt, eine Zahl ist vorbelegt                                            |
-| `actions`: `temporaryHitPoints` | `{ targets: { allies: 6 }, temporaryHitPoints: { perLevel: 1, ability: charisma } }`                                      | Temporäre TP: Stufe × `perLevel` plus Modifikator                                                           |
-| `actions`: `summon`             | `{ summon: { creatures: [Eule, Katze], count: 1, exclusive: true } }`                                                     | Ruft eine der Kreaturen (Namen aus dem Bestiarium); `exclusive`: neu gewirkt ersetzt es seine eigenen Wesen |
-| `toggles`                       | `[{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }]`                                                             | Schalter im Reiter Merkmale; `when` wie bei `effects`                                                       |
-| `grants`: `spells`              | `{ spells: [{ name: Wunden heilen, uses: 1, recharge: longRest }] }`                                                      | Gewährt einen Zauber mit eigenem Vorrat; seine Wirkung kommt vom Zauber                                     |
-| `grants`: `savingThrows`        | `{ savingThrows: [constitution] }`                                                                                        | Übung in diesen Rettungswürfen                                                                              |
+| Feld                            | Beispiel                                                                                                                  | Bedeutung                                                                                                     |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
+| `actions`: `apply`              | `{ targets: { allies: 3, perSlotAbove: 1 }, duration: { concentration: true, rounds: 10 }, apply: { attackRolls: 1W4 } }` | Legt eine Wirkung auf die Ziele; `perSlotAbove`: mehr Ziele je Platz-Grad über dem Zaubergrad                 |
+| `actions`: `heal`               | `{ targets: { allies: 1 }, heal: entered }`                                                                               | Heilt sofort; `entered` wird eingetippt, eine Zahl ist vorbelegt, `{ amount: 70, perSlotAbove: 10 }` wächst   |
+| `actions`: `temporaryHitPoints` | `{ targets: { allies: 6 }, temporaryHitPoints: { perLevel: 1, ability: charisma } }`                                      | Temporäre TP: Stufe × `perLevel` plus Modifikator plus `base`, dazu `perSlotAbove`; `entered` wird eingetippt |
+| `actions`: `summon`             | `{ summon: { creatures: [Eule, Katze], count: 1, exclusive: true } }`                                                     | Ruft eine der Kreaturen (Namen aus dem Bestiarium); `exclusive`: neu gewirkt ersetzt es seine eigenen Wesen   |
+| `actions`: `cure`               | `{ targets: { allies: 1 }, cure: { conditions: [blinded, poisoned], pick: one } }`                                        | Beendet die Zustände; `pick: one` (Standard `all`): der Spieler wählt beim Wirken einen                       |
+| `toggles`                       | `[{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }]`                                                             | Schalter im Reiter Merkmale; `when` wie bei `effects`                                                         |
+| `grants`: `spells`              | `{ spells: [{ name: Wunden heilen, uses: 1, recharge: longRest }] }`                                                      | Gewährt einen Zauber mit eigenem Vorrat; seine Wirkung kommt vom Zauber                                       |
+| `grants`: `savingThrows`        | `{ savingThrows: [constitution] }`                                                                                        | Übung in diesen Rettungswürfen                                                                                |
+
+Ziele: `allies` (Standard 1, `any` für jede Kreatur deiner Wahl), `perSlotAbove`, `self: true` für Reichweite „Selbst“
+(nur der Wirkende). Dauer: `concentration`, `rounds` (1 Minute = 10) oder für 8 und 24 Stunden `endsOnRest: longRest`;
+ohne beides gilt die Wirkung, bis jemand sie beendet. `whileTemporaryHitPoints: true` beendet sie, sobald das Ziel keine
+temporären TP mehr hat (Rüstung von Agathys). `summon` kennt zusätzlich `perSlotAbove` für mehr Wesen je Grad.
 
 Werte in `apply`: `attackRolls` und `savingThrows` (Zahl oder Würfel wie `1W4`), `armorClass`, `speed`, `hitPointMaximum`,
-`resistance`. Eine Wirkung aus einem Konzentrationszauber endet mit der Konzentration, ebenso gerufene Wesen. Wer eine
-Eigenschaft frei wählt (etwa ein Attribut), legt je Möglichkeit einen Eintrag an und nutzt `choice` wie bei Kampfstilen.
+`resistance`, Bewegungsarten `fly`, `climb`, `swim`, `burrow` (Meter oder `walking` für „so schnell wie zu Fuß“),
+`weaponDice: { dice: 1W4, type: radiant }` (ohne `type` in der Schadensart der Waffe) und `condition: invisible` für
+einen Zustand auf den Zielen. `apply: {}` ist nur ein Zeichen mit Dauer und Konzentration (Todesschutz). Neben `apply`
+dürfen stehen:
+
+- `variants: [{ name: Feuer, apply: { resistance: fire } }, …]`: Beim Wirken wird genau eine gewählt, ihre Werte kommen
+  dazu, der Name steht in Klammern hinter dem Zauber.
+- `higherSlots: [{ minSlot: 4, apply: { … } }]`: Ab diesem Platz-Grad gelten diese Werte statt `apply`.
+
+Eine Wirkung aus einem Konzentrationszauber endet mit der Konzentration, ebenso gerufene Wesen. Wer bei einer Fähigkeit
+eine Eigenschaft frei wählt (etwa ein Attribut), legt je Möglichkeit einen Eintrag an und nutzt `choice` wie bei
+Kampfstilen.
 
 Für Druidenzirkel ändert `wildShape` die Tiergestalt (ohne `when` und `per`, je Wirkung genau ein Wert):
 
