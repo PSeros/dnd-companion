@@ -75,10 +75,11 @@ function prepareClasses(spells: CharacterSpellsView): PrepareClass[] {
     ...summary,
     entries: spells.entries
       .filter(({ entry }) => entry.className === summary.className)
-      .map(({ entry }) => ({
+      .map(({ entry, grantedBy }) => ({
         spellId: entry.spell.id,
         level: entry.spell.level,
         alwaysPrepared: entry.alwaysPrepared,
+        locked: grantedBy !== null,
       })),
   }));
 }

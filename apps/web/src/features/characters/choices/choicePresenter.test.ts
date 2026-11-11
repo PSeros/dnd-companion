@@ -1,6 +1,6 @@
 import type { ChoiceDemand, Feature } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { slugOfPick, toggledPick } from './choicePresenter';
+import { shownOptions, slugOfPick, toggledPick } from './choicePresenter';
 
 const demand = (picks: readonly string[]): ChoiceDemand => ({
   feature: { id: '2014:kaempfer-kampfstil' } as Feature,
@@ -13,6 +13,7 @@ const demand = (picks: readonly string[]): ChoiceDemand => ({
   count: 1,
   picks: picks.map((name) => ({ id: name, name })),
   options: ['Verteidigung', 'Bogenschießen'].map((name) => ({ id: name, name })),
+  widerOptions: ['Verteidigung', 'Bogenschießen', 'Schutz'].map((name) => ({ id: name, name })),
 });
 
 describe('toggledPick', () => {
@@ -32,5 +33,23 @@ describe('toggledPick', () => {
 describe('slugOfPick', () => {
   it('Given eine Kompendium-Kennung, When der Slug gelesen wird, Then ist es der letzte Teil', () => {
     expect(slugOfPick({ id: '2014:teufelssicht', name: 'Teufelssicht' })).toBe('teufelssicht');
+  });
+});
+
+describe('shownOptions', () => {
+  it('Given „Auch andere“ aus, Then stehen nur die Kampfstile der Liste da', () => {
+    expect(shownOptions(demand([]), false).map(({ name }) => name)).toEqual(['Verteidigung', 'Bogenschießen']);
+  });
+
+  it('Given „Auch andere“ an, Then steht auch ein Kampfstil außerhalb der Liste da', () => {
+    expect(shownOptions(demand([]), true).map(({ name }) => name)).toEqual(['Verteidigung', 'Bogenschießen', 'Schutz']);
+  });
+
+  it('Given ein Kampfstil außerhalb der Liste ist gewählt, When „Auch andere“ aus ist, Then bleibt er sichtbar', () => {
+    expect(shownOptions(demand(['Schutz']), false).map(({ name }) => name)).toEqual([
+      'Verteidigung',
+      'Bogenschießen',
+      'Schutz',
+    ]);
   });
 });

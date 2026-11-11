@@ -1,5 +1,6 @@
 import { type ClassTable, classTableValue } from '../compendium/classDescription';
 import type { ChoiceCount, ChoiceSource, Feature, FeatureChoice } from '../compendium/feature';
+import { type Skill, SKILLS } from '../proficiency/skill';
 import type { CharacterBuild, ChoicePick, FeatureSelection } from './characterBuild';
 import type { CharacterFeatureGroup } from './characterFeatures';
 import { featureLevel, type ResolvedBuild, skillProficienciesOf } from './resolvedBuild';
@@ -14,6 +15,11 @@ export interface ChoiceDemand {
   readonly picks: readonly ChoicePick[];
   /** Was zur Wahl steht – ohne das, was andere Merkmale schon gewählt haben (kein Kampfstil doppelt) */
   readonly options: readonly ChoicePick[];
+  /**
+   * Dasselbe ohne Einschränkung („Auch andere“): ohne Namensliste und Stufengrenze, alle Talente, alle Fertigkeiten.
+   * Enthält `options`.
+   */
+  readonly widerOptions: readonly ChoicePick[];
 }
 
 export function choiceDemands(resolved: ResolvedBuild): ChoiceDemand[] {
@@ -28,6 +34,8 @@ export function choiceDemands(resolved: ResolvedBuild): ChoiceDemand[] {
         .filter((selection) => selection.featureId !== feature.id)
         .flatMap((selection) => selection.picks.map(({ id }) => id)),
     );
+    const open = (option: ChoicePick) => !taken.has(option.id);
+    const context = { resolved, level, featureId: feature.id };
     return [
       {
         feature,
@@ -35,17 +43,20 @@ export function choiceDemands(resolved: ResolvedBuild): ChoiceDemand[] {
         choice,
         count: countAt(choice.count, { level, table: tableOf(resolved, feature) }),
         picks: picksOf(resolved.build, feature.id),
-        options: optionsOf(choice.source, { resolved, level }).filter((option) => !taken.has(option.id)),
+        options: optionsOf(choice.source, context).filter(open),
+        widerOptions: widerOptionsOf(choice.source, context).filter(open),
       },
     ];
   });
 }
 
-/** So viele wie erlaubt (oder alle, die es gibt), jede aus der Auswahl */
+/** So viele wie erlaubt (oder alle, die es gibt), jede aus der Auswahl; auch über „Auch andere“ gewählt */
 export function choiceComplete(demand: ChoiceDemand): boolean {
-  const allowed = new Set(demand.options.map(({ id }) => id));
+  const allowed = new Set(demand.widerOptions.map(({ id }) => id));
+  const { length } = demand.picks;
   return (
-    demand.picks.length === Math.min(demand.count, demand.options.length) &&
+    length >= Math.min(demand.count, demand.options.length) &&
+    length <= demand.count &&
     demand.picks.every((pick) => allowed.has(pick.id))
   );
 }
@@ -85,10 +96,14 @@ function tableOf(resolved: ResolvedBuild, feature: Feature): ClassTable | null {
   return resolved.classes.find(({ details }) => details?.key === feature.characterClass)?.details?.table ?? null;
 }
 
-function optionsOf(
-  source: ChoiceSource,
-  context: { readonly resolved: ResolvedBuild; readonly level: number },
-): ChoicePick[] {
+interface OptionsContext {
+  readonly resolved: ResolvedBuild;
+  readonly level: number;
+  /** Das wählende Merkmal: Seine eigenen Fertigkeiten bleiben wählbar. */
+  readonly featureId: string;
+}
+
+function optionsOf(source: ChoiceSource, context: OptionsContext): ChoicePick[] {
   const { resolved, level } = context;
   switch (source.kind) {
     case 'options':
@@ -106,8 +121,37 @@ function optionsOf(
         .filter((feature) => feature.kind === 'feat' && feature.featCategory === source.category)
         .map(pickOf);
     case 'expertise':
-      return skillProficienciesOf(resolved).map((skill) => ({ id: skill, name: skill }));
+      return skillProficienciesOf(resolved).map(skillPick);
+    case 'skills':
+      return untrainedSkills(source.from ?? SKILLS, context).map(skillPick);
   }
+}
+
+function widerOptionsOf(source: ChoiceSource, context: OptionsContext): ChoicePick[] {
+  const { resolved } = context;
+  switch (source.kind) {
+    case 'options':
+      return resolved.catalog.features
+        .filter((feature) => feature.kind !== 'feat' && feature.origin === source.origin)
+        .map(pickOf);
+    case 'feats':
+      return resolved.catalog.features.filter((feature) => feature.kind === 'feat').map(pickOf);
+    case 'expertise':
+      return SKILLS.map(skillPick);
+    case 'skills':
+      return untrainedSkills(SKILLS, context).map(skillPick);
+  }
+}
+
+/** Was der Charakter schon anders geübt hat, steht nicht noch einmal zur Wahl. */
+function untrainedSkills(candidates: readonly Skill[], context: OptionsContext): Skill[] {
+  const own = new Set(picksOf(context.resolved.build, context.featureId).map(({ id }) => id));
+  const trained = new Set(skillProficienciesOf(context.resolved).filter((skill) => !own.has(skill)));
+  return candidates.filter((skill) => !trained.has(skill));
+}
+
+function skillPick(skill: Skill): ChoicePick {
+  return { id: skill, name: skill };
 }
 
 function pickOf(feature: Feature): ChoicePick {

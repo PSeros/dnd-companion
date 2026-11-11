@@ -1,6 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { buildSrd51Compendium } from '../srd51/srd51Compendium';
 import { buildSrd521Compendium } from '../srd521/srd521Compendium';
+import { composedText } from './composedText';
 
 export interface GeneratedModule {
   /** Pfad relativ zu packages/content */
@@ -60,7 +61,7 @@ function module(spec: { path: string; type: string; name: string; data: readonly
     HEADER,
     `import type { ${spec.type} } from '@dnd/domain';`,
     '',
-    `export const ${spec.name}: readonly ${spec.type}[] = ${JSON.stringify(spec.data, null, 2)};`,
+    `export const ${spec.name}: readonly ${spec.type}[] = ${JSON.stringify(spec.data, composedText, 2)};`,
     '',
   ].join('\n');
   return { path: spec.path, source };

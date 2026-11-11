@@ -8,6 +8,8 @@ export interface SpellCast {
   readonly slot: ResourcePool | null;
   /** Aus dem Vorrat eines Merkmals, das diesen Zauber gewährt: Der Grad spielt dann keine Rolle. */
   readonly granted?: boolean;
+  /** Ein Merkmal gewährt ihn beliebig oft: ohne Platz, auch ab Grad 1 (Schauerliche Anrufungen) */
+  readonly atWill?: boolean;
 }
 
 export class InvalidSpellSlotError extends Error {
@@ -23,7 +25,7 @@ export class InvalidSpellSlotError extends Error {
  */
 export function castSpell(state: CharacterState, cast: SpellCast): CharacterState {
   const { spell, slot } = cast;
-  if (slot === null ? spell.level > 0 && !spell.ritual : cast.granted !== true && !fitsSlot(spell, slot)) {
+  if (slot === null ? !castableWithoutSlot(cast) : cast.granted !== true && !fitsSlot(spell, slot)) {
     throw new InvalidSpellSlotError(spell.name);
   }
   return {
@@ -31,6 +33,10 @@ export function castSpell(state: CharacterState, cast: SpellCast): CharacterStat
     resourcesUsed: slot === null ? state.resourcesUsed : spendResource(slot, state.resourcesUsed, 1),
     concentratingOn: spell.concentration ? spell.name : state.concentratingOn,
   };
+}
+
+function castableWithoutSlot({ spell, atWill }: SpellCast): boolean {
+  return spell.level === 0 || spell.ritual || atWill === true;
 }
 
 function fitsSlot(spell: SpellCast['spell'], slot: ResourcePool): boolean {

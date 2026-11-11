@@ -22,11 +22,13 @@ export interface WeaponAttack {
   readonly versatileDamage: WeaponDamage | null;
   /** Kommt bei jedem Treffer dazu, ohne Modifikator */
   readonly extraDamage: readonly DamagePart[];
+  /** Ab diesem W20-Ergebnis kritisch (Verbesserter kritischer Treffer: 19) */
+  readonly criticalRange: number;
 }
 
 type AttackSheet = Pick<
   DerivedSheet,
-  'abilities' | 'proficiencyBonus' | 'attackRolls' | 'weaponEffects' | 'extraWeaponDamage'
+  'abilities' | 'proficiencyBonus' | 'attackRolls' | 'weaponEffects' | 'extraWeaponDamage' | 'criticalRange'
 >;
 
 /**
@@ -46,7 +48,8 @@ export function weaponAttackOf(
   const bonus = item.bonus ?? 0;
   const modifier = sheet.abilities[ability].modifier + bonus;
   const proficiency = training.proficient ? sheet.proficiencyBonus : 0;
-  const effects = sheet.weaponEffects.filter((effect) => weaponConditionMet(effect.when, weapon));
+  const wielded = { weapon, ability };
+  const effects = sheet.weaponEffects.filter((effect) => weaponConditionMet(effect.when, wielded));
   const sum = (part: 'attack' | 'damage') => effects.reduce((total, effect) => total + effect[part], 0);
   return {
     ability,
@@ -57,20 +60,32 @@ export function weaponAttackOf(
       weapon.damage === null || weapon.versatileDice === null
         ? null
         : { dice: weapon.versatileDice, modifier, type: weapon.damage.type },
-    extraDamage: [...weapon.extraDamage, ...extraDamageFromEffects(weapon, sheet)],
+    extraDamage: [...weapon.extraDamage, ...extraDamageFromEffects(wielded, sheet)],
+    criticalRange: sheet.criticalRange,
   };
 }
 
-/** Ohne eigenen Schaden (Netz) kommt nichts dazu; ohne Schadensart zählt die der Waffe. */
-function extraDamageFromEffects(weapon: WeaponStats, sheet: AttackSheet): DamagePart[] {
-  const { damage } = weapon;
-  return damage === null
-    ? []
-    : sheet.extraWeaponDamage.map((extra) => ({ dice: extra.dice, type: extra.type ?? damage.type }));
+/** Die Waffe und das Attribut, mit dem sie gerade geführt wird */
+interface WieldedWeapon {
+  readonly weapon: WeaponStats;
+  readonly ability: Ability;
 }
 
-/** Einhändig heißt hier: Nahkampfwaffe ohne „Zweihändig“; zweihändig geführt (Vielseitig) zählt nicht. */
-function weaponConditionMet(condition: WeaponCondition, weapon: WeaponStats): boolean {
+/** Ohne eigenen Schaden (Netz) kommt nichts dazu; ohne Schadensart zählt die der Waffe. */
+function extraDamageFromEffects(wielded: WieldedWeapon, sheet: AttackSheet): DamagePart[] {
+  const { damage } = wielded.weapon;
+  return damage === null
+    ? []
+    : sheet.extraWeaponDamage
+        .filter((extra) => extra.when === undefined || weaponConditionMet(extra.when, wielded))
+        .map((extra) => ({ dice: extra.dice, type: extra.type ?? damage.type }));
+}
+
+/**
+ * Einhändig heißt hier: Nahkampfwaffe ohne „Zweihändig“; zweihändig geführt (Vielseitig) zählt nicht. Wurfwaffen
+ * zählen auch, wenn sie im Nahkampf geführt werden.
+ */
+function weaponConditionMet(condition: WeaponCondition, { weapon, ability }: WieldedWeapon): boolean {
   switch (condition) {
     case 'rangedWeapon':
       return weapon.kind === 'ranged';
@@ -78,6 +93,12 @@ function weaponConditionMet(condition: WeaponCondition, weapon: WeaponStats): bo
       return weapon.kind === 'melee';
     case 'oneHandedMeleeWeapon':
       return weapon.kind === 'melee' && !weapon.properties.includes('twoHanded');
+    case 'heavyWeapon':
+      return weapon.properties.includes('heavy');
+    case 'thrownWeapon':
+      return weapon.properties.includes('thrown');
+    case 'strengthMeleeWeapon':
+      return weapon.kind === 'melee' && ability === 'strength';
   }
 }
 

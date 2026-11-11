@@ -3,12 +3,22 @@ import { speedText } from '../../compendium/presenters/characterOptionLabels';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
-type D20Change = Extract<EffectChange, { readonly kind: 'd20Bonus' | 'd20Dice' | 'rollMode' | 'autoFail' }>;
-type WeaponChange = Extract<EffectChange, { readonly kind: 'weaponBonus' | 'weaponDamageDice' }>;
+type D20Change = Extract<
+  EffectChange,
+  { readonly kind: 'd20Bonus' | 'd20Dice' | 'rollMode' | 'autoFail' | 'halfProficiency' | 'minimumRoll' }
+>;
+type WeaponChange = Extract<EffectChange, { readonly kind: 'weaponBonus' | 'weaponDamageDice' | 'criticalRange' }>;
 type ValueChange = Exclude<EffectChange, D20Change | WeaponChange>;
 
-const D20_KINDS: readonly EffectChange['kind'][] = ['d20Bonus', 'd20Dice', 'rollMode', 'autoFail'];
-const WEAPON_KINDS: readonly EffectChange['kind'][] = ['weaponBonus', 'weaponDamageDice'];
+const D20_KINDS: readonly EffectChange['kind'][] = [
+  'd20Bonus',
+  'd20Dice',
+  'rollMode',
+  'autoFail',
+  'halfProficiency',
+  'minimumRoll',
+];
+const WEAPON_KINDS: readonly EffectChange['kind'][] = ['weaponBonus', 'weaponDamageDice', 'criticalRange'];
 
 /** „Rüstungsklasse +1“, „Vorteil auf Rettungswürfe (Konstitution)“, „Resistenz gegen Gift“ */
 export function effectText(change: EffectChange, t: Translate): string {
@@ -37,21 +47,53 @@ function d20Text(change: D20Change, t: Translate): string {
       return t(`itemEditor.effects.rollModeText.${change.mode}`, { scope });
     case 'autoFail':
       return t('itemEditor.effects.autoFailText', { scope });
+    case 'halfProficiency':
+      return t(`itemEditor.effects.halfProficiencyText.${change.rounding}`, { scope });
+    case 'minimumRoll':
+      return t(`itemEditor.effects.minimumRollText.${change.proficientOnly ? 'proficient' : 'any'}`, {
+        value: change.value,
+        scope,
+      });
   }
 }
 
 function weaponText(change: WeaponChange, t: Translate): string {
-  if (change.kind === 'weaponBonus') {
-    return t('itemEditor.effects.weaponBonusText', {
-      attack: signed(change.attack),
-      damage: signed(change.damage),
-      weapons: t(`itemEditor.effects.weaponConditions.${change.when}`),
-    });
+  switch (change.kind) {
+    case 'weaponBonus':
+      return weaponBonusText(change, t);
+    case 'criticalRange':
+      return t('itemEditor.effects.criticalRangeText', { value: change.minimum });
+    case 'weaponDamageDice':
+      return weaponDiceText(change, t);
   }
+}
+
+/** Was null ist, nennt der Text nicht: „+2 auf Schaden mit Nahkampfwaffen mit Stärke“ */
+function weaponBonusText(change: Extract<EffectChange, { readonly kind: 'weaponBonus' }>, t: Translate): string {
+  const weapons = t(`itemEditor.effects.weaponConditions.${change.when}`);
+  if (change.attack === 0) {
+    return t('itemEditor.effects.weaponDamageText', { damage: signed(change.damage), weapons });
+  }
+  if (change.damage === 0) {
+    return t('itemEditor.effects.weaponAttackText', { attack: signed(change.attack), weapons });
+  }
+  return t('itemEditor.effects.weaponBonusText', {
+    attack: signed(change.attack),
+    damage: signed(change.damage),
+    weapons,
+  });
+}
+
+/** Mit Waffenbedingung heißt es „bei Treffern mit Nahkampfwaffen“, sonst „bei Waffentreffern“. */
+function weaponDiceText(change: Extract<EffectChange, { readonly kind: 'weaponDamageDice' }>, t: Translate): string {
+  const dice = signedDice(change.dice);
+  const when = change.when === undefined ? '' : 'When';
+  const weapons = change.when === undefined ? '' : t(`itemEditor.effects.weaponConditions.${change.when}`);
   return change.damageType === null
-    ? t('itemEditor.effects.weaponDiceText', { dice: signedDice(change.dice) })
-    : t('itemEditor.effects.weaponTypedDiceText', {
-        dice: signedDice(change.dice),
+    ? t(`itemEditor.effects.weaponDice${when}Text`, { dice, weapons })
+    : t(`itemEditor.effects.weaponTypedDice${when}Text`, {
+        dice,
+        weapons,
         type: t(`items.damageTypes.${change.damageType}`),
       });
 }
@@ -72,6 +114,15 @@ function valueText(change: ValueChange, t: Translate): string {
         mode: t(`monsters.movement.${change.mode}`),
         value: change.value === 'walking' ? t('itemEditor.effects.walkingSpeed') : speedText(change.value),
       });
+    case 'sense':
+      return t('itemEditor.effects.senseText', {
+        sense: t(`itemEditor.effects.senses.${change.sense}`),
+        value: speedText(change.value),
+      });
+    case 'conditionImmunity':
+      return t('itemEditor.effects.conditionImmunityText', {
+        condition: t(`characters.sheet.conditionNames.${change.condition}`),
+      });
   }
 }
 
@@ -89,8 +140,16 @@ function armorFormulaText(formula: ArmorClassFormula, t: Translate): string {
   });
 }
 
-/** Die Fertigkeit ist genauer als ihr Attribut und steht darum statt ihm in Klammern. */
+/** „Rettungswürfe (Konstitution) gegen Gift“ */
 function scopeText(scope: D20Scope, t: Translate): string {
+  const tested = testText(scope, t);
+  return scope.against === undefined
+    ? tested
+    : t('itemEditor.effects.againstText', { scope: tested, threat: t(`itemEditor.effects.threats.${scope.against}`) });
+}
+
+/** Die Fertigkeit ist genauer als ihr Attribut und steht darum statt ihm in Klammern. */
+function testText(scope: D20Scope, t: Translate): string {
   const test = t(`itemEditor.effects.tests.${scope.test ?? 'all'}`);
   if (scope.skill !== undefined) {
     return `${test} (${t(`skills.${scope.skill}`)})`;

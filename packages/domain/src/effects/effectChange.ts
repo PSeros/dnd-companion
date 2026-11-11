@@ -1,6 +1,7 @@
 import { ABILITIES, type Ability } from '../abilities/abilityScore';
 import type { ArmorClassFormula } from '../armor/armorClassFormula';
 import type { DamageDefense, DamageType } from '../combat/damage';
+import type { ConditionKey } from '../compendium/condition';
 import type { MovementMode } from '../compendium/monster';
 import type { D20Scope } from './d20Scope';
 import type { WeaponCondition } from './weaponCondition';
@@ -21,6 +22,12 @@ export type StatOperation = (typeof STAT_OPERATIONS)[number];
 
 export type SpecialMovementMode = Exclude<MovementMode, 'walk'>;
 
+export const SENSES = ['darkvision', 'blindsight', 'tremorsense', 'truesight'] as const;
+export type Sense = (typeof SENSES)[number];
+
+/** Halber Übungsbonus, abgerundet (Alleskönner) oder aufgerundet (Bemerkenswerter Athlet 2014) */
+export type HalfRounding = 'down' | 'up';
+
 /** Eine mechanische Änderung durch einen Effekt, ein Merkmal oder einen Gegenstand. */
 export type EffectChange =
   | { readonly kind: 'd20Bonus'; readonly scope: D20Scope; readonly amount: number }
@@ -40,8 +47,26 @@ export type EffectChange =
   | { readonly kind: 'weaponBonus'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition }
   /** Mindestens diese Rate in Metern; `walking`: so schnell wie zu Fuß (Spinnenklettern) */
   | { readonly kind: 'movement'; readonly mode: SpecialMovementMode; readonly value: number | 'walking' }
-  /** Zusätzliche Würfel bei jedem Waffentreffer; ohne Schadensart zählt die der Waffe (Vergrößern). */
-  | { readonly kind: 'weaponDamageDice'; readonly dice: string; readonly damageType: DamageType | null };
+  /**
+   * Zusätzliche Würfel bei jedem Waffentreffer; ohne Schadensart zählt die der Waffe (Vergrößern), ohne `when` jede
+   * Waffe.
+   */
+  | {
+      readonly kind: 'weaponDamageDice';
+      readonly dice: string;
+      readonly damageType: DamageType | null;
+      readonly when?: WeaponCondition;
+    }
+  /** Sinne in Metern; gibt es mehrere derselben Art, gilt der weiteste. */
+  | { readonly kind: 'sense'; readonly sense: Sense; readonly value: number }
+  /** Der Zustand wirkt nicht, auch wenn er gesetzt ist (Reinheit des Körpers). */
+  | { readonly kind: 'conditionImmunity'; readonly condition: Exclude<ConditionKey, 'exhaustion'> }
+  /** Halber Übungsbonus auf passende Würfe ohne Übung (Alleskönner) */
+  | { readonly kind: 'halfProficiency'; readonly scope: D20Scope; readonly rounding: HalfRounding }
+  /** Ein W20 unter `value` zählt als `value` (Verlässliches Talent); `proficientOnly`: nur bei geübten Würfen */
+  | { readonly kind: 'minimumRoll'; readonly scope: D20Scope; readonly value: number; readonly proficientOnly: boolean }
+  /** Waffenangriffe treffen ab diesem W20-Ergebnis kritisch (Verbesserter kritischer Treffer: 19). */
+  | { readonly kind: 'criticalRange'; readonly minimum: number };
 
 export type StatChange = Extract<EffectChange, { kind: 'stat' }>;
 

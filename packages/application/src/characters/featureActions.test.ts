@@ -52,6 +52,55 @@ const GIFT = wizardFeature('Probegabe', {
     },
   },
 });
+const RECOVERY_SHIELD = wizardFeature('Probeschild', {
+  name: '',
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'effect',
+        targets: { allies: 1, perSlotAbove: 0, self: true },
+        duration: { concentration: false, rounds: 10 },
+        changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 }],
+      },
+    ],
+    cost: { pool: 'wizard.arcaneRecovery', amount: 1 },
+  },
+});
+const RECOVERY_HANDS = wizardFeature('Probehände', {
+  name: '',
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
+    cost: { pool: 'wizard.arcaneRecovery', amount: 'entered' },
+  },
+});
+const MAGE_ARMOR = aSpell({ name: 'Magierrüstung', level: 1 });
+const SHIELD_OF_FAITH = aSpell({ name: 'Schild des Glaubens', level: 1, classes: ['cleric'] });
+const DARKNESS = aSpell({ name: 'Dunkelheit', level: 2 });
+const SLEEP = aSpell({ name: 'Schlaf', level: 1, classes: ['bard'] });
+const grantsOf = (grants: Partial<(typeof NO_ENTRY_MECHANICS)['grants']>) => ({
+  ...NO_ENTRY_MECHANICS,
+  grants: { ...NO_ENTRY_MECHANICS.grants, ...grants },
+});
+const AT_WILL = wizardFeature('Probequelle', {
+  name: '',
+  mechanics: grantsOf({ spells: [{ name: 'Magierrüstung', uses: 'atWill', recharge: 'longRest' }] }),
+});
+const FROM_RECOVERY = wizardFeature('Probeglaube', {
+  name: '',
+  mechanics: grantsOf({
+    spells: [{ name: 'Schild des Glaubens', uses: { resource: 'wizard.arcaneRecovery' }, recharge: 'longRest' }],
+  }),
+});
+const LATER = wizardFeature('Probeerbe', {
+  name: '',
+  mechanics: grantsOf({ spells: [{ name: 'Dunkelheit', uses: 1, recharge: 'longRest', minLevel: 3 }] }),
+});
+const DOMAIN = wizardFeature('Probedomäne', {
+  name: '',
+  mechanics: grantsOf({ preparedSpells: [{ minLevel: 1, names: ['Schlaf'] }] }),
+});
 const FOREIGN = aFeature({ name: 'Fremd', kind: 'feat', origin: '', characterClass: null, level: null });
 
 const TOGGLE_POOL = 'feature:';
@@ -61,8 +110,20 @@ const GIFT_POOL = `grant:${GIFT.id}:wunden-heilen`;
 async function aParty() {
   const bed = new CharacterTestbed({
     ...CHARACTER_CATALOG,
-    spells: [...(CHARACTER_CATALOG.spells ?? []), CURE_WOUNDS],
-    features: [...(CHARACTER_CATALOG.features ?? []), SHARP_SHOT, RALLY, GIFT, FOREIGN],
+    spells: [...(CHARACTER_CATALOG.spells ?? []), CURE_WOUNDS, MAGE_ARMOR, SHIELD_OF_FAITH, DARKNESS, SLEEP],
+    features: [
+      ...(CHARACTER_CATALOG.features ?? []),
+      SHARP_SHOT,
+      RALLY,
+      GIFT,
+      RECOVERY_SHIELD,
+      RECOVERY_HANDS,
+      AT_WILL,
+      FROM_RECOVERY,
+      LATER,
+      DOMAIN,
+      FOREIGN,
+    ],
   });
   const mira = bed.user('Mira');
   const lyra = bed.user('Lyra');
@@ -168,6 +229,35 @@ describe('Auslösen', () => {
   });
 });
 
+describe('Auslösen mit Kosten aus einer Klassenressource', () => {
+  const recoveryLeft = async (view: () => ReturnType<CharacterTestbed['getCharacter']['execute']>) =>
+    (await view()).sheet?.resources.find(({ pool }) => pool.id === 'wizard.arcaneRecovery')?.remaining;
+
+  it('Given ein Merkmal, das Arkane Erholung kostet, When es ausgelöst wird, Then ist der Punkt verbraucht', async () => {
+    const { elaria, change, view } = await aParty();
+
+    await change({ kind: 'useFeature', featureId: RECOVERY_SHIELD.id, targetIds: [elaria] });
+
+    expect(await recoveryLeft(view)).toBe(0);
+  });
+
+  it('Given Kosten nach eingetippter Heilung, When 2 TP mit nur einem Punkt geheilt werden sollen, Then wird abgelehnt', async () => {
+    const { elaria, change } = await aParty();
+
+    await expect(
+      change({ kind: 'useFeature', featureId: RECOVERY_HANDS.id, targetIds: [elaria], healing: 2 }),
+    ).rejects.toThrow(NotEnoughResourceError);
+  });
+
+  it('Given Kosten nach eingetippter Heilung, When 1 TP geheilt wird, Then kostet es einen Punkt', async () => {
+    const { elaria, change, view } = await aParty();
+
+    await change({ kind: 'useFeature', featureId: RECOVERY_HANDS.id, targetIds: [elaria], healing: 1 });
+
+    expect(await recoveryLeft(view)).toBe(0);
+  });
+});
+
 describe('Gewährtes', () => {
   const castGranted = (...targetIds: string[]): StateChange => ({
     kind: 'castSpell',
@@ -218,5 +308,50 @@ describe('Gewährtes', () => {
     await expect(
       change({ kind: 'castSpell', spellId: CURE_WOUNDS.id, poolId: `${TOGGLE_POOL}${RALLY.id}` }),
     ).rejects.toThrow(InvalidSpellSlotError);
+  });
+});
+
+describe('Gewährte Zauber: beliebig oft, aus Klassenressource, ab Stufe, immer vorbereitet', () => {
+  const remaining = async (view: () => ReturnType<CharacterTestbed['getCharacter']['execute']>, poolId: string) =>
+    (await view()).sheet?.resources.find(({ pool }) => pool.id === poolId)?.remaining;
+
+  it('Given Magierrüstung beliebig oft, When sie zweimal ohne Platz gewirkt wird, Then bleiben die Plätze voll', async () => {
+    const { change, view } = await aParty();
+    const cast: StateChange = { kind: 'castSpell', spellId: MAGE_ARMOR.id, poolId: null };
+
+    await change(cast);
+    await change(cast);
+
+    expect(await remaining(view, 'spellSlot:1')).toBe(2);
+  });
+
+  it('Given ein Zauber aus Arkaner Erholung, When er gewirkt wird, Then kostet er deren Punkt statt eines Platzes', async () => {
+    const { change, view } = await aParty();
+
+    await change({ kind: 'castSpell', spellId: SHIELD_OF_FAITH.id, poolId: 'wizard.arcaneRecovery' });
+
+    expect([await remaining(view, 'wizard.arcaneRecovery'), await remaining(view, 'spellSlot:1')]).toEqual([0, 2]);
+  });
+
+  it('Given ein Zauber ab Stufe 3, When die Magierin Stufe 1 hat, Then gibt es seinen Vorrat noch nicht', async () => {
+    const { view } = await aParty();
+
+    expect(await remaining(view, `grant:${LATER.id}:dunkelheit`)).toBeUndefined();
+  });
+
+  it('Given ein immer vorbereiteter Zauber, When er mit einem Platz gewirkt wird, Then kostet er den Platz', async () => {
+    const { change, view } = await aParty();
+
+    await change({ kind: 'castSpell', spellId: SLEEP.id, poolId: 'spellSlot:1' });
+
+    expect(await remaining(view, 'spellSlot:1')).toBe(1);
+  });
+
+  it('Given ein immer vorbereiteter Zauber, Then steht er in der Zauberliste der Klasse', async () => {
+    const { view } = await aParty();
+
+    const entry = (await view()).spells.entries.find(({ entry: candidate }) => candidate.spell.id === SLEEP.id);
+
+    expect([entry?.entry.alwaysPrepared, entry?.grantedBy]).toEqual([true, 'Probedomäne']);
   });
 });

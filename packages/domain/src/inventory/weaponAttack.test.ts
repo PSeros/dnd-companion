@@ -51,9 +51,10 @@ const sheet = {
     charisma: { score: 8, modifier: -1 },
   },
   proficiencyBonus: 3,
-  attackRolls: { bonus: 0, dice: [], mode: 'normal' as const, autoFail: false },
+  attackRolls: { bonus: 0, dice: [], mode: 'normal' as const, autoFail: false, conditional: [] },
   weaponEffects: [],
   extraWeaponDamage: [],
+  criticalRange: 20,
 };
 
 const ARCHERY = { name: 'Bogenschießen', attack: 2, damage: 0, when: 'rangedWeapon' } as const;
@@ -77,6 +78,7 @@ describe('weaponAttackOf', () => {
       damage: { dice: '1W8', modifier: 3, type: 'slashing' },
       versatileDamage: { dice: '1W10', modifier: 3, type: 'slashing' },
       extraDamage: [],
+      criticalRange: 20,
     });
   });
 
@@ -194,5 +196,62 @@ describe('isTrainedWith', () => {
     );
 
     expect(modifiers).toEqual([5, 3]);
+  });
+
+  it('Given Meister großer Waffen, When ein Zweihandschwert und ein Langschwert geführt werden, Then trifft nur das schwere schlechter', () => {
+    const greatsword = aWeapon('Zweihandschwert', { properties: ['heavy', 'twoHanded'] });
+    const master = {
+      ...sheet,
+      weaponEffects: [{ name: 'Meister', attack: -5, damage: 10, when: 'heavyWeapon' as const }],
+    };
+
+    const bonuses = [greatsword, longsword].map(
+      (weapon) => weaponAttackOf(weapon, master, { proficient: true })?.attackBonus,
+    );
+
+    expect(bonuses).toEqual([1, 6]);
+  });
+
+  it('Given Wurfwaffenkampf, When ein Speer und ein Langschwert geführt werden, Then trifft nur der Speer härter', () => {
+    const spear = aWeapon('Speer', { properties: ['thrown', 'versatile'] });
+    const thrower = {
+      ...sheet,
+      weaponEffects: [{ name: 'Wurf', attack: 0, damage: 2, when: 'thrownWeapon' as const }],
+    };
+
+    const modifiers = [spear, longsword].map(
+      (weapon) => weaponAttackOf(weapon, thrower, { proficient: true })?.damage?.modifier,
+    );
+
+    expect(modifiers).toEqual([5, 3]);
+  });
+
+  it('Given Kampfrausch, When ein Dolch mit Geschicklichkeit geführt wird, Then gibt es keinen Schadensbonus', () => {
+    const nimble = { ...sheet, abilities: { ...sheet.abilities, dexterity: { score: 18, modifier: 4 } } };
+    const dagger = aWeapon('Dolch', { properties: ['finesse'] });
+    const raging = {
+      ...nimble,
+      weaponEffects: [{ name: 'Rausch', attack: 0, damage: 2, when: 'strengthMeleeWeapon' as const }],
+    };
+
+    const modifiers = [dagger, longsword].map(
+      (weapon) => weaponAttackOf(weapon, raging, { proficient: true })?.damage?.modifier,
+    );
+
+    expect(modifiers).toEqual([4, 5]);
+  });
+
+  it('Given gleißende Zusatzwürfel nur im Nahkampf, When mit einer Armbrust angegriffen wird, Then kommen sie nicht dazu', () => {
+    const crossbow = aWeapon('Leichte Armbrust', { kind: 'ranged', damage: { dice: '1W8', type: 'piercing' } });
+    const smiting = {
+      ...sheet,
+      extraWeaponDamage: [{ dice: '1W8', type: 'radiant' as const, when: 'meleeWeapon' as const }],
+    };
+
+    const extra = [crossbow, longsword].map(
+      (weapon) => weaponAttackOf(weapon, smiting, { proficient: true })?.extraDamage,
+    );
+
+    expect(extra).toEqual([[], [{ dice: '1W8', type: 'radiant' }]]);
   });
 });

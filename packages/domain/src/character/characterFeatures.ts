@@ -1,6 +1,6 @@
 import { backgroundFeaturesOf, originFeatOf } from '../compendium/background';
 import { classFeaturesOf } from '../compendium/classDescription';
-import type { Feature } from '../compendium/feature';
+import { choosesSkills, type Feature } from '../compendium/feature';
 import { type Species, speciesTraitsOf } from '../compendium/species';
 import type { BuildCatalog, CharacterBuild, ClassLevels } from './characterBuild';
 import { characterLevelOf } from './characterLevel';
@@ -34,19 +34,31 @@ export function characterFeatures(
   return owned.flatMap((entry) => [entry, ...chosenFor(entry, { build, features })]);
 }
 
-/** Gewählte Optionen und Talente stehen direkt nach dem Merkmal, das die Wahl stellt (Kampfstil → Verteidigung). */
+/**
+ * Gewählte Optionen und Talente stehen direkt nach dem Merkmal, das die Wahl stellt (Kampfstil → Verteidigung), samt
+ * dem, was sie selbst wählen lassen (Lektionen der Ältesten → Herkunftstalent).
+ */
 function chosenFor(
   { group, feature }: CharacterFeature,
-  context: { readonly build: CharacterBuild; readonly features: readonly Feature[] },
+  context: {
+    readonly build: CharacterBuild;
+    readonly features: readonly Feature[];
+    /** Was auf dem Weg schon gewählt ist; eine Wahl im Kreis endet dort */
+    readonly seen?: ReadonlySet<string>;
+  },
 ): CharacterFeature[] {
-  if (feature.choice === null || feature.choice.source.kind === 'expertise') {
+  if (feature.choice === null || choosesSkills(feature.choice.source)) {
     return [];
   }
+  const seen = new Set([...(context.seen ?? []), feature.id]);
   const picks = context.build.featureChoices.find((selection) => selection.featureId === feature.id)?.picks ?? [];
-  return grouped(
+  const chosen = grouped(
     group,
-    picks.flatMap((pick) => context.features.filter((candidate) => candidate.id === pick.id)),
+    picks.flatMap((pick) =>
+      context.features.filter((candidate) => candidate.id === pick.id && !seen.has(candidate.id)),
+    ),
   );
+  return chosen.flatMap((entry) => [entry, ...chosenFor(entry, { ...context, seen })]);
 }
 
 /** Talente aus Stufenaufstiegen; die Attributswerterhöhung steht schon bei den Klassenmerkmalen. */

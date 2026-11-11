@@ -242,6 +242,191 @@ describe('parseContentPack', () => {
     ]);
   });
 
+  it('Given Sinne, Vorteil gegen Gift, halbe Übung und Werte nach Stufe, When das Paket gelesen wird, Then stehen sie als passive Wirkungen da', () => {
+    const pack = aPack([
+      file(
+        'spezies/x.md',
+        '---',
+        'type: speciesTrait',
+        'name: Probeblut',
+        'origin: Probevolk',
+        'effects:',
+        '  - darkvision: 18',
+        '  - advantage: { test: savingThrow, against: poison }',
+        '  - conditionImmunity: poisoned',
+        '  - halfProficiency: { test: abilityCheck, ability: strength, rounding: up }',
+        '  - minimumRoll: { value: 10, test: abilityCheck, proficientOnly: true }',
+        '  - criticalRange: 19',
+        '  - climb: walking',
+        '  - weaponDice: { dice: 1W8, type: radiant }',
+        '    when: meleeWeapon',
+        '  - speed: { steps: { 2: 3, 6: 4.5 } }',
+        '    when: noArmorNoShield',
+        '  - savingThrows: { ability: charisma, minimum: 1 }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    const sheet = (change: object, extra: object = {}) => ({
+      target: 'sheet',
+      change,
+      when: null,
+      per: null,
+      ...extra,
+    });
+    expect(pack.features[0]?.entry.effects).toEqual([
+      sheet({ kind: 'sense', sense: 'darkvision', value: 18 }),
+      sheet({ kind: 'rollMode', scope: { test: 'savingThrow', against: 'poison' }, mode: 'advantage' }),
+      sheet({ kind: 'conditionImmunity', condition: 'poisoned' }),
+      sheet({ kind: 'halfProficiency', scope: { test: 'abilityCheck', ability: 'strength' }, rounding: 'up' }),
+      sheet({ kind: 'minimumRoll', scope: { test: 'abilityCheck' }, value: 10, proficientOnly: true }),
+      sheet({ kind: 'criticalRange', minimum: 19 }),
+      sheet({ kind: 'movement', mode: 'climb', value: 'walking' }),
+      sheet({ kind: 'weaponDamageDice', dice: '1W8', damageType: 'radiant', when: 'meleeWeapon' }),
+      {
+        ...sheet(
+          { kind: 'stat', stat: 'speed', operation: 'add', value: 0 },
+          {
+            scale: {
+              kind: 'steps',
+              steps: [
+                [2, 3],
+                [6, 4.5],
+              ],
+            },
+          },
+        ),
+        when: 'noArmorNoShield',
+      },
+      sheet(
+        { kind: 'd20Bonus', scope: { test: 'savingThrow' }, amount: 0 },
+        { scale: { kind: 'abilityModifier', ability: 'charisma', minimum: 1 } },
+      ),
+    ]);
+  });
+
+  it('Given Kampfrausch mit Kosten, Schaden nach Stufe und Schalter, When das Paket gelesen wird, Then trägt er alles', () => {
+    const pack = aPack([
+      file(
+        'klassen/x.md',
+        '---',
+        'type: classFeature',
+        'name: Proberausch',
+        'origin: Barbar',
+        'class: barbarian',
+        'cost: { pool: barbarian.rage, amount: 1 }',
+        'actions:',
+        '  - targets: { self: true }',
+        '    duration: { rounds: 10 }',
+        '    apply:',
+        '      resistance: [bludgeoning, piercing]',
+        '      advantage: { test: savingThrow, ability: strength }',
+        '      weapon: { damage: { steps: { 1: 2, 9: 3 } }, when: strengthMeleeWeapon }',
+        'toggles:',
+        '  - { apply: { conditionImmunity: [charmed, frightened] } }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    const mechanics = pack.features[0]?.entry.mechanics;
+    expect(mechanics).toEqual({
+      actions: [
+        {
+          kind: 'effect',
+          targets: { allies: 1, perSlotAbove: 0, self: true },
+          duration: { concentration: false, rounds: 10 },
+          changes: [
+            { kind: 'damageDefense', defense: 'resistance', damageType: 'bludgeoning' },
+            { kind: 'damageDefense', defense: 'resistance', damageType: 'piercing' },
+            { kind: 'rollMode', scope: { test: 'savingThrow', ability: 'strength' }, mode: 'advantage' },
+          ],
+          scaled: [
+            {
+              change: { kind: 'weaponBonus', attack: 0, damage: 0, when: 'strengthMeleeWeapon' },
+              value: {
+                kind: 'steps',
+                steps: [
+                  [1, 2],
+                  [9, 3],
+                ],
+              },
+            },
+          ],
+        },
+      ],
+      toggles: [
+        {
+          changes: [
+            { kind: 'conditionImmunity', condition: 'charmed' },
+            { kind: 'conditionImmunity', condition: 'frightened' },
+          ],
+        },
+      ],
+      grants: { spells: [], savingThrows: [] },
+      cost: { pool: 'barbarian.rage', amount: 1 },
+    });
+  });
+
+  it('Given Zauber beliebig oft, ab Stufe, aus einer Ressource, immer vorbereitete Zauber und Fertigkeiten, When das Paket gelesen wird, Then stehen sie im Gewährten', () => {
+    const pack = aPack([
+      file(
+        'unterklassen/x.md',
+        '---',
+        'type: subclassFeature',
+        'name: Probeschwur',
+        'origin: Schwur der Probe',
+        'class: paladin',
+        'choice: { skills: [nature, survival], count: 1 }',
+        'grants:',
+        '  spells:',
+        '    - { name: Magierhand, uses: atWill }',
+        '    - { name: Schweben, uses: proficiencyBonus, minLevel: 3 }',
+        '    - { name: Vertrauten finden, uses: { resource: druid.wildShape } }',
+        '  preparedSpells: { 5: [Nebelschritt], 3: [Segnen, Verderben] }',
+        '  skills: [athletics]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    const { entry } = pack.features[0] ?? {};
+    expect([entry?.choice?.source, entry?.mechanics.grants]).toEqual([
+      { kind: 'skills', from: ['nature', 'survival'] },
+      {
+        spells: [
+          { name: 'Magierhand', uses: 'atWill', recharge: 'longRest' },
+          { name: 'Schweben', uses: 'proficiencyBonus', recharge: 'longRest', minLevel: 3 },
+          { name: 'Vertrauten finden', uses: { resource: 'druid.wildShape' }, recharge: 'longRest' },
+        ],
+        savingThrows: [],
+        preparedSpells: [
+          { minLevel: 3, names: ['Segnen', 'Verderben'] },
+          { minLevel: 5, names: ['Nebelschritt'] },
+        ],
+        skills: ['athletics'],
+      },
+    ]);
+  });
+
+  it('Given ein Wert nach Stufe in einem Schalter, When das Paket gelesen wird, Then ist das ein Problem', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probeschalter',
+        'toggles:',
+        '  - { apply: { armorClass: { steps: { 1: 1, 5: 2 } } } }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect([pack.features.length, pack.problems.length]).toEqual([0, 1]);
+  });
+
   it('Given eine Wirkung ohne Ziele, When das Paket gelesen wird, Then ist das ein Problem', () => {
     const pack = aPack([
       file('talente/x.md', '---', 'type: feat', 'name: X', 'actions: [{ heal: entered }]', '---', 'Text.'),

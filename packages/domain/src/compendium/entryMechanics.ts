@@ -1,6 +1,8 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { EffectCondition } from '../effects/effect';
 import type { EffectChange } from '../effects/effectChange';
+import type { ScaledChange } from '../effects/scaledChange';
+import type { Skill } from '../proficiency/skill';
 import type { RechargeTrigger } from '../rest/resourcePool';
 import type { RestKind } from '../rest/restKind';
 
@@ -63,6 +65,8 @@ export type EntryAction =
       /** Genau eine davon wird beim Wirken gewählt. */
       readonly variants?: readonly EffectVariant[];
       readonly higherSlots?: readonly SlotChanges[];
+      /** Kommen zu `changes` dazu, sobald Stufe und Attribute des Wirkenden feststehen (Kampfrausch-Schaden) */
+      readonly scaled?: readonly ScaledChange[];
     }
   /** `entered`: Der Betrag wird am Tisch gewürfelt und eingetippt. Ein fester Betrag steigt um `perSlotAbove` je Grad. */
   | {
@@ -100,16 +104,42 @@ export interface EntryToggle {
   readonly changes: readonly EffectChange[];
 }
 
+/**
+ * Wie oft ein gewährter Zauber geht: so oft wie angegeben oder wie der Übungsbonus (eigener Vorrat), beliebig oft oder
+ * mit Punkten einer Klassenressource (Wilder Gefährte: eine Anwendung der Tiergestalt)
+ */
+export type GrantedSpellUses = number | 'proficiencyBonus' | 'atWill' | { readonly resource: string };
+
 /** Ein gewährter Zauber bringt seine eigene Wirkung mit. */
 export interface GrantedSpell {
   readonly name: string;
-  readonly uses: number;
+  readonly uses: GrantedSpellUses;
   readonly recharge: RechargeTrigger;
+  /** Erst ab dieser Stufe des Merkmals: Klassenstufe, sonst Charakterstufe (Höllischer Tadel ab Stufe 3) */
+  readonly minLevel?: number;
+}
+
+/** Zauber, die ab einer Stufe immer vorbereitet sind und mit normalen Plätzen gewirkt werden (Domänenzauber) */
+export interface PreparedSpellGrant {
+  readonly minLevel: number;
+  readonly names: readonly string[];
 }
 
 export interface EntryGrants {
   readonly spells: readonly GrantedSpell[];
   readonly savingThrows: readonly Ability[];
+  readonly preparedSpells?: readonly PreparedSpellGrant[];
+  /** Übung in diesen Fertigkeiten (Scharfe Sinne: Wahrnehmung) */
+  readonly skills?: readonly Skill[];
+}
+
+/**
+ * Was das Auslösen aus einer Klassenressource kostet (Kampfrausch, Göttliche Macht fokussieren); `entered`: so viele
+ * Punkte, wie Heilung oder temporäre TP eingetippt werden, je Ziel (Handauflegen).
+ */
+export interface ResourceCost {
+  readonly pool: string;
+  readonly amount: number | 'entered';
 }
 
 /** Was ein Zauber oder Merkmal über seinen Text hinaus tut: ausgelöst (`actions`, `toggles`) und gewährt (`grants`) */
@@ -117,6 +147,8 @@ export interface EntryMechanics {
   readonly actions: readonly EntryAction[];
   readonly toggles: readonly EntryToggle[];
   readonly grants: EntryGrants;
+  /** Statt der eigenen Anwendungen kostet das Auslösen Punkte aus dieser Ressource. */
+  readonly cost?: ResourceCost;
 }
 
 export const NO_ENTRY_MECHANICS: EntryMechanics = {
@@ -126,5 +158,12 @@ export const NO_ENTRY_MECHANICS: EntryMechanics = {
 };
 
 export function hasEntryMechanics({ actions, toggles, grants }: EntryMechanics): boolean {
-  return [actions, toggles, grants.spells, grants.savingThrows].some((entries) => entries.length > 0);
+  return [actions, toggles, grants.spells, grants.savingThrows, grants.preparedSpells ?? [], grants.skills ?? []].some(
+    (entries) => entries.length > 0,
+  );
+}
+
+/** Die Namen der Zauber, die das Merkmal auf seiner Stufe immer vorbereitet hält */
+export function preparedSpellNames(grants: EntryGrants): string[] {
+  return (grants.preparedSpells ?? []).flatMap(({ names }) => names);
 }

@@ -3,7 +3,8 @@ import type { HitDicePool } from '../character/hitDice';
 import type { DamageDefenses, DamageType } from '../combat/damage';
 import type { HitPoints } from '../combat/hitPoints';
 import type { EffectCondition } from '../effects/effect';
-import type { SpecialMovementMode } from '../effects/effectChange';
+import type { Sense, SpecialMovementMode } from '../effects/effectChange';
+import type { WeaponCondition } from '../effects/weaponCondition';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import type { Skill } from '../proficiency/skill';
 import type { ResourcePool } from '../rest/resourcePool';
@@ -19,6 +20,8 @@ export interface AbilityValue {
 export interface D20Value extends Omit<D20Adjustment, 'bonus'> {
   readonly modifier: number;
   readonly proficiency: ProficiencyLevel;
+  /** Ein W20 darunter zählt als dieser Wert (Verlässliches Talent); null = keiner */
+  readonly minimumRoll: number | null;
 }
 
 export interface SkillValue extends D20Value {
@@ -36,9 +39,14 @@ export interface SpellcastingValue {
 
 export type OtherSpeeds = Readonly<Partial<Record<SpecialMovementMode, number>>>;
 
+/** Dunkelsicht, Blindsicht … in Metern; nur was ein Merkmal oder eine Wirkung gibt */
+export type Senses = Readonly<Partial<Record<Sense, number>>>;
+
 export interface ExtraWeaponDamage {
   readonly dice: string;
   readonly type: DamageType | null;
+  /** Nur bei passenden Waffen (Verbessertes Göttliches Niederstrecken: Nahkampf); fehlt = jede */
+  readonly when?: WeaponCondition;
 }
 
 export interface ResourceValue {
@@ -73,6 +81,7 @@ export interface DerivedSheet {
   readonly speed: number;
   /** Fliegen, Klettern, Schwimmen, Graben in Metern; nur was eine Wirkung gibt */
   readonly otherSpeeds: OtherSpeeds;
+  readonly senses: Senses;
   readonly hitPoints: HitPoints;
   readonly hitDice: readonly HitDicePool[];
   readonly casterLevel: number;
@@ -84,6 +93,10 @@ export interface DerivedSheet {
   /** Kommt bei jedem Waffentreffer dazu; ohne Schadensart zählt die der Waffe */
   readonly extraWeaponDamage: readonly ExtraWeaponDamage[];
   readonly defenses: DamageDefenses;
+  /** Zustände, die nicht wirken, auch wenn sie gesetzt sind */
+  readonly conditionImmunities: readonly EffectCondition[];
+  /** Waffenangriffe treffen ab diesem W20-Ergebnis kritisch */
+  readonly criticalRange: number;
   readonly conditions: readonly EffectCondition[];
   readonly exhaustion: number;
   readonly dead: boolean;

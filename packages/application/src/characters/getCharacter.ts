@@ -4,7 +4,6 @@ import {
   type Character,
   companionBondOf,
   type CharacterFeature,
-  characterFeatures,
   type CharacterId,
   type DerivedSheet,
   filterMonsters,
@@ -75,7 +74,8 @@ export class GetCharacter {
     const items = [...catalogItems, ...given];
     const form = activeFormOf(character, monsters);
     const { sheet, inventory } = equippedSheet(character, { catalog, items, encumbrance, form });
-    const owned = characterFeatures(character.build, catalog, features);
+    // Aufgelöst, damit Werte nach Stufe und Attribut als feste Zahlen dastehen
+    const owned = resolveBuild(character.build, { ...catalog, features }).features;
     return {
       character,
       summary: summaryOf(character),

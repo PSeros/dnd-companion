@@ -33,6 +33,8 @@ export interface PrepareClass {
     readonly spellId: string;
     readonly level: number;
     readonly alwaysPrepared: boolean;
+    /** Ein Merkmal hält ihn vorbereitet: nicht abwählbar */
+    readonly locked: boolean;
   }[];
 }
 
@@ -166,7 +168,7 @@ function OptionRow(props: {
   readonly characterId: string;
   readonly className: string;
   readonly option: SpellOption;
-  readonly entry: { readonly alwaysPrepared: boolean } | null;
+  readonly entry: { readonly alwaysPrepared: boolean; readonly locked: boolean } | null;
   readonly full: boolean;
 }) {
   const t = useTranslations('characters.spells');
@@ -197,7 +199,7 @@ function OptionRow(props: {
         <input
           type="checkbox"
           checked={checked}
-          disabled={pending || (!checked && props.full)}
+          disabled={pending || props.entry?.locked === true || (!checked && props.full)}
           onChange={toggle}
           className="size-4 shrink-0 accent-primary"
         />
@@ -213,7 +215,7 @@ function OptionRow(props: {
           )}
         </span>
       </label>
-      {props.entry !== null && option.level > 0 && (
+      {props.entry !== null && !props.entry.locked && option.level > 0 && (
         <button
           type="button"
           aria-pressed={props.entry.alwaysPrepared}

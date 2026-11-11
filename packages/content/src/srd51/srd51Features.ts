@@ -1,6 +1,7 @@
 import type { CharacterClass, FeatureChoice } from '@dnd/domain';
 import { boldOptionsOf } from '../features/boldOptions';
 import { withCuratedMechanics } from '../features/featureMechanics';
+import { SRD51_FEATURE_OPTIONS } from './featureOptions';
 import { levelMentioned, type ParsedFeature, runInTraits, splitPrerequisite } from '../features/parsedFeature';
 import type { Heading, StructuredDocument } from '../structured/structuredDocument';
 import { toMarkdown } from '../text/markdown';
@@ -75,6 +76,7 @@ export function parseSrd51Features(document: StructuredDocument): ParsedFeature[
       ...SRD51_SPECIES.flatMap((name) => speciesTraits(document, name)),
       ...feats(document),
       ...backgroundFeatures(document),
+      ...SRD51_FEATURE_OPTIONS,
     ],
     SRD51_FEATURE_MECHANICS,
   );

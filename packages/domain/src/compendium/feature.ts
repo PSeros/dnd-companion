@@ -1,6 +1,8 @@
 import type { Ability } from '../abilities/abilityScore';
 import type { Edition } from '../campaign/edition';
 import type { EffectChange } from '../effects/effectChange';
+import type { Skill } from '../proficiency/skill';
+import type { ScaledValue } from '../effects/scaledChange';
 import type { WeaponCondition } from '../effects/weaponCondition';
 import type { RechargeTrigger } from '../rest/resourcePool';
 import type { CharacterClass } from './characterClass';
@@ -63,7 +65,14 @@ export type ChoiceSource =
   /** Talente einer Kategorie (2024: Kampfstil-Talente) */
   | { readonly kind: 'feats'; readonly category: FeatCategory }
   /** Geübte Fertigkeiten, die Expertise bekommen */
-  | { readonly kind: 'expertise' };
+  | { readonly kind: 'expertise' }
+  /** Übung in Fertigkeiten: aus `from`, ohne Liste in jeder (Vielseitigkeit) */
+  | { readonly kind: 'skills'; readonly from: readonly Skill[] | null };
+
+/** Expertise und Fertigkeitswahlen wählt man bei den Übungen; ihre Picks sind Fertigkeiten. */
+export function choosesSkills(source: ChoiceSource): boolean {
+  return source.kind === 'expertise' || source.kind === 'skills';
+}
 
 export interface FeatureChoice {
   readonly source: ChoiceSource;
@@ -81,12 +90,16 @@ export const EFFECT_SCALINGS = ['classLevel', 'characterLevel', 'proficiencyBonu
 export type EffectScaling = (typeof EFFECT_SCALINGS)[number];
 
 export type FeatureEffect =
-  /** Eine Änderung am Bogen, auf Wunsch nur mit passender Rüstung und mit der Stufe wachsend */
+  /**
+   * Eine Änderung am Bogen, auf Wunsch nur mit passender Rüstung und mit der Stufe wachsend; `scale` setzt den Hauptwert
+   * nach Stufenschritten oder Attributsmodifikator (Ungerüstete Bewegung, Aura des Schutzes).
+   */
   | {
       readonly target: 'sheet';
       readonly change: EffectChange;
       readonly when: ArmorCondition | null;
       readonly per: EffectScaling | null;
+      readonly scale?: ScaledValue;
     }
   /** Ein Bonus auf Angriff und Schaden mit passenden Waffen */
   | { readonly target: 'weapon'; readonly attack: number; readonly damage: number; readonly when: WeaponCondition }

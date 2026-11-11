@@ -1,5 +1,6 @@
 import type { CharacterClass, FeatCategory } from '@dnd/domain';
 import { withCuratedMechanics } from '../features/featureMechanics';
+import { SRD521_FEATURE_OPTIONS } from './featureOptions';
 import { type ParsedFeature, runInTraits, splitPrerequisite } from '../features/parsedFeature';
 import { paragraphsOf } from '../structured/paragraphs';
 import type { Heading, StructuredDocument } from '../structured/structuredDocument';
@@ -59,6 +60,7 @@ export function parseSrd521Features(document: StructuredDocument): ParsedFeature
       ...CLASS_OPTIONS.flatMap((options) => classOptions(document, options)),
       ...speciesTraits(document),
       ...feats(document),
+      ...SRD521_FEATURE_OPTIONS,
     ],
     SRD521_FEATURE_MECHANICS,
   );

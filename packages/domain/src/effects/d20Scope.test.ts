@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { scopeApplies } from './d20Scope';
+import { scopeApplies, scopeAppliesAgainst } from './d20Scope';
 
 describe('scopeApplies', () => {
   it('gilt mit leerem Geltungsbereich für jede W20-Prüfung', () => {
@@ -34,5 +34,29 @@ describe('scopeApplies', () => {
 
   it('gilt bei Angriffen mit Attribut nur für passende Angriffe', () => {
     expect(scopeApplies({ test: 'attackRoll', ability: 'strength' }, { test: 'attackRoll' })).toBe(false);
+  });
+
+  it('Given ein Vorteil gegen Gift, Then gilt er nicht für jeden Rettungswurf', () => {
+    expect(
+      scopeApplies({ test: 'savingThrow', against: 'poison' }, { test: 'savingThrow', ability: 'constitution' }),
+    ).toBe(false);
+  });
+});
+
+describe('scopeAppliesAgainst', () => {
+  it('Given ein Vorteil gegen Gift, Then gilt er bei Rettungswürfen als Hinweis', () => {
+    expect(
+      scopeAppliesAgainst({ test: 'savingThrow', against: 'poison' }, { test: 'savingThrow', ability: 'constitution' }),
+    ).toBe(true);
+  });
+
+  it('Given ein Vorteil ohne Gegner, Then ist er kein Hinweis', () => {
+    expect(scopeAppliesAgainst({ test: 'savingThrow' }, { test: 'savingThrow', ability: 'constitution' })).toBe(false);
+  });
+
+  it('Given ein Vorteil gegen Bezauberung auf Weisheit, Then ist er bei Stärke kein Hinweis', () => {
+    const scope = { test: 'savingThrow', ability: 'wisdom', against: 'charmed' } as const;
+
+    expect(scopeAppliesAgainst(scope, { test: 'savingThrow', ability: 'strength' })).toBe(false);
   });
 });

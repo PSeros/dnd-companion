@@ -313,3 +313,153 @@ describe('Wahlen beim Stufenaufstieg', () => {
     expect(lowered.featureChoices[0]?.picks.map(({ name }) => name)).toEqual(['Teufelssicht', 'Schauriger Speer']);
   });
 });
+
+describe('Werte nach Stufe und Attribut', () => {
+  const MOVEMENT = aFeature({
+    name: 'Flinkheit',
+    effects: [
+      {
+        target: 'sheet',
+        change: { kind: 'stat', stat: 'speed', operation: 'add', value: 0 },
+        when: null,
+        per: null,
+        scale: {
+          kind: 'steps',
+          steps: [
+            [1, 3],
+            [6, 4.5],
+          ],
+        },
+      },
+    ],
+  });
+  const AURA = aFeature({
+    name: 'Aura',
+    effects: [
+      {
+        target: 'sheet',
+        change: { kind: 'd20Bonus', scope: { test: 'savingThrow' }, amount: 0 },
+        when: null,
+        per: null,
+        scale: { kind: 'abilityModifier', ability: 'charisma', minimum: 1 },
+      },
+    ],
+  });
+  const RAGE = aFeature({
+    name: 'Rausch',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [
+        {
+          kind: 'effect',
+          targets: { allies: 1, perSlotAbove: 0, self: true },
+          duration: { concentration: false, rounds: 10 },
+          changes: [],
+          scaled: [
+            {
+              change: { kind: 'weaponBonus', attack: 0, damage: 0, when: 'strengthMeleeWeapon' },
+              value: {
+                kind: 'steps',
+                steps: [
+                  [1, 2],
+                  [9, 3],
+                ],
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+  const catalog: BuildCatalog = { ...CATALOG, features: [...CATALOG.features, MOVEMENT, AURA, RAGE] };
+  const resolvedAt = (level: number) =>
+    resolveBuild(
+      buildOf(
+        FIGHTER.id,
+        { featureChoices: [{ featureId: FIGHTING_STYLE.id, picks: picksOf(['Verteidigung']) }] },
+        level,
+      ),
+      catalog,
+    );
+  const sheetAt = (level: number) => {
+    const input = sheetInputOf(resolvedAt(level));
+    if (input === null) {
+      throw new Error('Kein Bogen');
+    }
+    return computeSheet(input, freshCharacterState(0), rulesetFor('2014'));
+  };
+
+  it('Given Bewegung in Stufenschritten, When der Kämpfer Stufe 6 erreicht, Then läuft er 4,5 m schneller', () => {
+    expect([sheetAt(1).speed, sheetAt(6).speed]).toEqual([12, 13.5]);
+  });
+
+  it('Given eine Aura mit Charisma 14, Then kommt +2 auf jeden Rettungswurf', () => {
+    expect(sheetAt(1).savingThrows.wisdom.modifier).toBe(2);
+  });
+
+  it('Given Kampfrausch-Schaden nach Stufe, When der Kämpfer Stufe 9 hat, Then bringt das Auslösen +3 Schaden', () => {
+    const rage = resolvedAt(9).features.find(({ feature }) => feature.id === RAGE.id)?.feature;
+
+    expect(rage?.mechanics.actions[0]).toEqual({
+      kind: 'effect',
+      targets: { allies: 1, perSlotAbove: 0, self: true },
+      duration: { concentration: false, rounds: 10 },
+      changes: [{ kind: 'weaponBonus', attack: 0, damage: 3, when: 'strengthMeleeWeapon' }],
+    });
+  });
+});
+
+describe('Fertigkeiten aus Merkmalen und überbrückbare Wahlen', () => {
+  const KEEN_SENSES = aFeature({
+    name: 'Sinne',
+    mechanics: { ...NO_ENTRY_MECHANICS, grants: { ...NO_ENTRY_MECHANICS.grants, skills: ['perception'] } },
+  });
+  const LORE = aFeature({
+    name: 'Kunde',
+    choice: {
+      source: { kind: 'skills', from: ['nature', 'survival'] },
+      count: { kind: 'fixed', count: 1 },
+      swappable: false,
+    },
+  });
+  const catalog: BuildCatalog = { ...CATALOG, features: [...CATALOG.features, KEEN_SENSES, LORE] };
+  const resolvedWith = (choices: CharacterBuild['featureChoices']) =>
+    resolveBuild(
+      buildOf(FIGHTER.id, {
+        featureChoices: [{ featureId: FIGHTING_STYLE.id, picks: picksOf(['Verteidigung']) }, ...choices],
+      }),
+      catalog,
+    );
+  const sheetWith = (choices: CharacterBuild['featureChoices']) => {
+    const input = sheetInputOf(resolvedWith(choices));
+    if (input === null) {
+      throw new Error('Kein Bogen');
+    }
+    return computeSheet(input, freshCharacterState(0), rulesetFor('2014'));
+  };
+
+  it('Given ein Merkmal mit Wahrnehmung, Then ist Wahrnehmung geübt', () => {
+    expect(sheetWith([]).skills.perception.proficiency).toBe('proficient');
+  });
+
+  it('Given eine Fertigkeitswahl, When Natur gewählt ist, Then ist Natur geübt', () => {
+    const sheet = sheetWith([{ featureId: LORE.id, picks: [{ id: 'nature', name: 'nature' }] }]);
+
+    expect(sheet.skills.nature.proficiency).toBe('proficient');
+  });
+
+  it('Given eine Fertigkeitswahl aus einer Liste, Then stehen die beiden zur Wahl, die übrigen ungeübten als weitere', () => {
+    const demand = choiceDemands(resolvedWith([])).find(({ feature }) => feature.id === LORE.id);
+
+    expect([demand?.options.map(({ id }) => id), demand?.widerOptions.length]).toEqual([['nature', 'survival'], 16]);
+  });
+
+  it('Given ein Kampfstil außerhalb der Liste, When er über „Auch andere“ gewählt ist, Then ist die Wahl erledigt', () => {
+    const resolved = resolveBuild(
+      buildOf(FIGHTER.id, { featureChoices: [{ featureId: FIGHTING_STYLE.id, picks: picksOf(['Schutz']) }] }),
+      CATALOG,
+    );
+
+    expect(buildProblems(resolved)).not.toContain('featureChoicesOpen');
+  });
+});

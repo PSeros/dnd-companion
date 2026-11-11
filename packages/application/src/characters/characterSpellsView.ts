@@ -5,9 +5,12 @@ import {
   type CharacterSpell,
   type DerivedSheet,
   type Edition,
+  type GrantedSpellUses,
   grantPoolId,
   isSpellReady,
   type Monster,
+  preparedSpellNames,
+  type ResolvedBuild,
   resolveBuild,
   rulesetFor,
   type Spell,
@@ -26,6 +29,8 @@ export interface CharacterSpellView {
   readonly ready: boolean;
   /** Was der Zauber rufen kann; leer ohne Beschwörung */
   readonly summons: readonly MonsterSummary[];
+  /** Das Merkmal, das den Zauber immer vorbereitet hält (Domänenzauber); null bei selbst gewählten */
+  readonly grantedBy: string | null;
 }
 
 export interface CharacterSpellsView {
@@ -47,29 +52,82 @@ export function characterSpellsView(
   context: SpellsViewContext,
 ): CharacterSpellsView {
   const { sheet } = context;
+  const resolved = resolveBuild(character.build, context.catalog);
   const classes =
     sheet === null
       ? []
-      : spellcastingSummaries(resolveBuild(character.build, context.catalog), {
-          sheet,
-          spells: character.spells,
-          ruleset: rulesetFor(character.edition),
-        });
-  const byId = new Map(context.spells.map((spell) => [spell.id, spell]));
-  const modeOf = (className: string) => classes.find((summary) => summary.className === className)?.mode ?? null;
-  const { monsters } = context;
-  const entries = character.spells.map((entry) => ({
-    entry,
-    spell: byId.get(entry.spell.id) ?? null,
-    ready: isSpellReady(entry, modeOf(entry.className)),
-    summons: summonsOf(byId.get(entry.spell.id) ?? null, { monsters, edition: character.edition }),
-  }));
+      : spellcastingSummaries(resolved, { sheet, spells: character.spells, ruleset: rulesetFor(character.edition) });
+  const viewOf = spellViewOf(character.edition, { context, classes });
+  const entries = [
+    ...character.spells.map((entry) => viewOf(entry, null)),
+    ...preparedByFeatures(resolved, {
+      known: character.spells,
+      spells: context.spells,
+      edition: character.edition,
+    }).map(({ entry, featureName }) => viewOf(entry, featureName)),
+  ];
   return {
     classes,
     entries: entries.sort(
       (a, b) => a.entry.spell.level - b.entry.spell.level || a.entry.spell.name.localeCompare(b.entry.spell.name, 'de'),
     ),
   };
+}
+
+function spellViewOf(
+  edition: Edition,
+  { context, classes }: { readonly context: SpellsViewContext; readonly classes: readonly SpellcastingClassSummary[] },
+) {
+  const byId = new Map(context.spells.map((spell) => [spell.id, spell]));
+  const modeOf = (className: string) => classes.find((summary) => summary.className === className)?.mode ?? null;
+  return (entry: CharacterSpell, grantedBy: string | null): CharacterSpellView => ({
+    entry,
+    spell: byId.get(entry.spell.id) ?? null,
+    ready: isSpellReady(entry, modeOf(entry.className)),
+    summons: summonsOf(byId.get(entry.spell.id) ?? null, { monsters: context.monsters, edition }),
+    grantedBy,
+  });
+}
+
+/**
+ * Was Merkmale auf ihrer Stufe immer vorbereitet halten, als Eintrag ihrer Klasse; was der Charakter schon selbst führt,
+ * steht nicht doppelt da.
+ */
+function preparedByFeatures(
+  resolved: ResolvedBuild,
+  context: PreparedContext,
+): { readonly entry: CharacterSpell; readonly featureName: string }[] {
+  return resolved.features.flatMap(({ feature }) => {
+    const className = resolved.classes.find(({ details }) => details?.key === feature.characterClass)?.characterClass
+      ?.name;
+    return className === undefined
+      ? []
+      : preparedSpellNames(feature.mechanics.grants).flatMap((name) =>
+          preparedEntry(name, { ...context, className }).map((entry) => ({ entry, featureName: feature.name })),
+        );
+  });
+}
+
+interface PreparedContext {
+  readonly known: readonly CharacterSpell[];
+  readonly spells: readonly Spell[];
+  readonly edition: Edition;
+}
+
+function preparedEntry(name: string, context: PreparedContext & { readonly className: string }): CharacterSpell[] {
+  const { className } = context;
+  const spell = context.spells.find((candidate) => candidate.name === name && candidate.edition === context.edition);
+  const known = context.known.some((entry) => entry.spell.id === spell?.id && entry.className === className);
+  return spell === undefined || known
+    ? []
+    : [
+        {
+          spell: { id: spell.id, name: spell.name, level: spell.level },
+          className,
+          prepared: true,
+          alwaysPrepared: true,
+        },
+      ];
 }
 
 function summonsOf(
@@ -85,7 +143,8 @@ function summonsOf(
 /** Ein Zauber, den ein Merkmal gewährt, samt dem Vorrat, aus dem er kommt */
 export interface GrantedSpellView {
   readonly featureId: string;
-  readonly poolId: string;
+  /** Eigener Vorrat oder Klassenressource; null, wenn der Zauber beliebig oft geht */
+  readonly poolId: string | null;
   readonly name: string;
   /** null, wenn der Zauber im Kompendium fehlt */
   readonly spell: Spell | null;
@@ -98,16 +157,24 @@ export function grantedSpellsView(
 ): readonly GrantedSpellView[] {
   const { monsters, edition } = context;
   return features.flatMap(({ feature }) =>
-    feature.mechanics.grants.spells.map(({ name }) => {
+    feature.mechanics.grants.spells.map(({ name, uses }) => {
       const spell =
         context.spells.find((candidate) => candidate.name === name && candidate.edition === edition) ?? null;
       return {
         featureId: feature.id,
-        poolId: grantPoolId(feature.id, name),
+        poolId: grantedPoolId({ featureId: feature.id, name, uses }),
         name,
         spell,
         summons: summonsOf(spell, { monsters, edition }),
       };
     }),
   );
+}
+
+function grantedPoolId(grant: { readonly featureId: string; readonly name: string; readonly uses: GrantedSpellUses }) {
+  const { uses } = grant;
+  if (uses === 'atWill') {
+    return null;
+  }
+  return typeof uses === 'object' ? uses.resource : grantPoolId(grant.featureId, grant.name);
 }

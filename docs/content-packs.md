@@ -95,22 +95,41 @@ Eintrag nur den Text eines SRD-Eintrags gleicher Kennung, behält er dessen Mech
 |           | `{ from: Schauerliche Anrufung, count: { column: Bekannte Anrufungen }, swappable: true }` | Anzahl aus der Klassentabelle; mit jedem Aufstieg eine tauschbar                                                                           |
 |           | `{ from: Metamagie, count: { steps: { 3: 2, 10: 3, 17: 4 } } }`                            | Anzahl nach Klassenstufe                                                                                                                   |
 |           | `{ feats: fightingStyle, count: 1 }` · `{ expertise: true, count: 2 }`                     | Talente einer Kategorie · Expertise in geübten Fertigkeiten                                                                                |
+|           | `{ skills: [nature, survival], count: 1 }` · `{ skills: any, count: 2 }`                   | Übung in Fertigkeiten aus der Liste oder in beliebigen                                                                                     |
 | `effects` | `[{ armorClass: 1, when: wearingArmor }]`                                                  | Liste von Wirkungen, je **ein** Wert (siehe unten)                                                                                         |
 | `uses`    | `{ count: proficiencyBonus, recharge: longRest }`                                          | Anwendungen zum Abhaken; `count` auch Zahl oder `{ ability: charisma, bonus: 1, minimum: 1 }`; `recharge`: `shortRest`, `longRest`, `dawn` |
 
-Werte in `effects`: `armorClass`, `speed` (Meter), `hitPointMaximum`, `initiative`, `savingThrows`, `attackRolls`,
-`armorClassFormula: { base: 10, abilities: [dexterity, constitution] }`, `resistance: fire` (oder `all`) sowie
-`weaponAttack`/`weaponDamage` für Waffenangriffe. Dazu optional:
+Werte in `effects`:
 
-- `when`: Rüstung `wearingArmor`, `noArmor`, `noArmorNoShield`, `noHeavyArmor`; Waffen (für `weaponAttack`/`weaponDamage`
-  Pflicht) `rangedWeapon`, `meleeWeapon`, `oneHandedMeleeWeapon`.
+- Zahlen: `armorClass`, `speed` (Meter), `hitPointMaximum`, `initiative`, `savingThrows`, `attackRolls`. Statt einer Zahl
+  geht ein Wert nach Stufe, `{ steps: { 2: 3, 6: 4.5 } }` (Klassenstufe, bei Volk und Talent Charakterstufe), oder nach
+  Attributsmodifikator, `{ ability: charisma, minimum: 1 }` (Aura des Schutzes).
+- `armorClassFormula: { base: 10, abilities: [dexterity, constitution] }`, `resistance: fire` (oder `all`),
+  `immunity: poison`, `conditionImmunity: poisoned`.
+- Sinne in Metern: `darkvision`, `blindsight`, `tremorsense`, `truesight`. Bewegungsarten: `fly`, `climb`, `swim`,
+  `burrow` (Meter oder `walking` für „so schnell wie zu Fuß“).
+- `advantage` und `disadvantage` mit Geltungsbereich `{ test, ability, skill, against }` (jedes Feld optional, `{}` =
+  alle W20-Würfe). `against` macht daraus einen Hinweis am Bogen statt eines festen Vorteils: ein Zustand (`charmed`,
+  `frightened`, `poisoned` …) oder `poison`, `magic`, `spells`, `concentration`, `traps`, `secretDoors`, `disguise`,
+  `visibleEffects`, `fiendsAndUndead`, `magicalPlants`.
+- `halfProficiency: { test: abilityCheck, rounding: down }` (halber Übungsbonus auf ungeübte Würfe, `rounding: up`
+  rundet auf), `minimumRoll: { value: 10, test: abilityCheck, proficientOnly: true }`, `criticalRange: 19`.
+- `weaponAttack`/`weaponDamage` für Waffenangriffe, `weaponDice: { dice: 1W8, type: radiant }` für Zusatzwürfel bei
+  Treffern.
+
+Dazu optional:
+
+- `when`: Rüstung `wearingArmor`, `noArmor`, `noArmorNoShield`, `noHeavyArmor`; Waffen `rangedWeapon`, `meleeWeapon`,
+  `oneHandedMeleeWeapon`, `heavyWeapon`, `thrownWeapon`, `strengthMeleeWeapon` (Pflicht für `weaponAttack`/
+  `weaponDamage`, erlaubt bei `weaponDice`).
 - `per`: wächst mit `classLevel`, `characterLevel` oder `proficiencyBonus` (Zwergische Zähigkeit: `hitPointMaximum: 1,
-per: characterLevel`).
+per: characterLevel`). Nicht zusammen mit einem Wert nach Stufe oder Attribut.
 
 #### Mechanik: Wirkungen, Schalter, Gewährtes
 
-Zauber dürfen `actions` angeben, Fähigkeiten zusätzlich `toggles` und `grants`. Einträge mit `actions` öffnen beim Wirken
-oder Auslösen einen Dialog mit Zielen; Zauber kosten dabei einen Platz, Fähigkeiten ihre `uses`.
+Zauber dürfen `actions` angeben, Fähigkeiten zusätzlich `toggles`, `grants` und `cost`. Einträge mit `actions` öffnen beim
+Wirken oder Auslösen einen Dialog mit Zielen; Zauber kosten dabei einen Platz, Fähigkeiten ihre `uses` oder, mit `cost`,
+Punkte einer Klassenressource.
 
 | Feld                            | Beispiel                                                                                                                  | Bedeutung                                                                                                     |
 | ------------------------------- | ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------- |
@@ -119,9 +138,14 @@ oder Auslösen einen Dialog mit Zielen; Zauber kosten dabei einen Platz, Fähigk
 | `actions`: `temporaryHitPoints` | `{ targets: { allies: 6 }, temporaryHitPoints: { perLevel: 1, ability: charisma } }`                                      | Temporäre TP: Stufe × `perLevel` plus Modifikator plus `base`, dazu `perSlotAbove`; `entered` wird eingetippt |
 | `actions`: `summon`             | `{ summon: { creatures: [Eule, Katze], count: 1, exclusive: true } }`                                                     | Ruft eine der Kreaturen (Namen aus dem Bestiarium); `exclusive`: neu gewirkt ersetzt es seine eigenen Wesen   |
 | `actions`: `cure`               | `{ targets: { allies: 1 }, cure: { conditions: [blinded, poisoned], pick: one } }`                                        | Beendet die Zustände; `pick: one` (Standard `all`): der Spieler wählt beim Wirken einen                       |
+| `cost`                          | `{ pool: barbarian.rage, amount: 1 }`                                                                                     | Auslösen kostet Punkte der Klassenressource statt `uses`; `amount: entered` = eingetippte Heilung je Ziel     |
 | `toggles`                       | `[{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }]`                                                             | Schalter im Reiter Merkmale; `when` wie bei `effects`                                                         |
+|                                 | `[{ apply: { conditionImmunity: [charmed, frightened] } }]`                                                               | Schalter mit Werten wie bei `apply`, ohne Werte nach Stufe                                                    |
 | `grants`: `spells`              | `{ spells: [{ name: Wunden heilen, uses: 1, recharge: longRest }] }`                                                      | Gewährt einen Zauber mit eigenem Vorrat; seine Wirkung kommt vom Zauber                                       |
+|                                 | `uses: atWill` · `uses: proficiencyBonus` · `uses: { resource: druid.wildShape }` · `minLevel: 3`                         | Beliebig oft · Übungsbonus-mal · aus einer Klassenressource · erst ab Stufe 3; `recharge` Standard `longRest` |
+| `grants`: `preparedSpells`      | `{ preparedSpells: { 3: [Segnen, Wunden heilen], 5: [Beistand] } }`                                                       | Immer vorbereitet ab Klassenstufe, mit normalen Plätzen gewirkt; steht im Reiter Zauber                       |
 | `grants`: `savingThrows`        | `{ savingThrows: [constitution] }`                                                                                        | Übung in diesen Rettungswürfen                                                                                |
+| `grants`: `skills`              | `{ skills: [athletics] }`                                                                                                 | Übung in diesen Fertigkeiten                                                                                  |
 
 Ziele: `allies` (Standard 1, `any` für jede Kreatur deiner Wahl), `perSlotAbove`, `self: true` für Reichweite „Selbst“
 (nur der Wirkende). Dauer: `concentration`, `rounds` (1 Minute = 10) oder für 8 und 24 Stunden `endsOnRest: longRest`;
@@ -130,8 +154,12 @@ temporären TP mehr hat (Rüstung von Agathys). `summon` kennt zusätzlich `perS
 
 Werte in `apply`: `attackRolls` und `savingThrows` (Zahl oder Würfel wie `1W4`), `armorClass`, `speed`, `hitPointMaximum`,
 `resistance`, Bewegungsarten `fly`, `climb`, `swim`, `burrow` (Meter oder `walking` für „so schnell wie zu Fuß“),
-`weaponDice: { dice: 1W4, type: radiant }` (ohne `type` in der Schadensart der Waffe) und `condition: invisible` für
-einen Zustand auf den Zielen. `apply: {}` ist nur ein Zeichen mit Dauer und Konzentration (Todesschutz). Neben `apply`
+`weaponDice: { dice: 1W4, type: radiant, when: meleeWeapon }` (ohne `type` in der Schadensart der Waffe, ohne `when` bei
+jeder Waffe), `weapon: { attack: 0, damage: 2, when: strengthMeleeWeapon }`, `resistance` und `conditionImmunity` (einer
+oder eine Liste), `advantage` und `disadvantage` (Geltungsbereich wie bei `effects` oder eine Liste davon) und
+`condition: invisible` für einen Zustand auf den Zielen. Zahlen und Würfel dürfen nach Stufe wachsen, `{ steps: { 1: 2,
+9: 3 } }` bzw. `{ steps: { 1: 1W6, 5: 1W8 } }` (Kampfrausch-Schaden, Inspirationswürfel), oder einem
+Attributsmodifikator folgen, `{ ability: charisma, minimum: 1 }`. `apply: {}` ist nur ein Zeichen mit Dauer und Konzentration (Todesschutz). Neben `apply`
 dürfen stehen:
 
 - `variants: [{ name: Feuer, apply: { resistance: fire } }, …]`: Beim Wirken wird genau eine gewählt, ihre Werte kommen
@@ -179,6 +207,26 @@ uses: { count: proficiencyBonus, recharge: longRest }
 ---
 
 Als Bonusaktion kannst du dich …
+```
+
+```markdown
+---
+type: classFeature
+name: Kampfwut
+origin: Probeklasse
+class: barbarian
+level: 1
+cost: { pool: barbarian.rage, amount: 1 }
+actions:
+  - targets: { self: true }
+    duration: { rounds: 10 }
+    apply:
+      resistance: [bludgeoning, piercing, slashing]
+      advantage: { test: savingThrow, ability: strength }
+      weapon: { damage: { steps: { 1: 2, 9: 3, 16: 4 } }, when: strengthMeleeWeapon }
+---
+
+Als Bonusaktion …
 ```
 
 ```markdown

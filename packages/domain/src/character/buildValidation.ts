@@ -1,4 +1,5 @@
 import { ABILITIES, type Ability } from '../abilities/abilityScore';
+import { choosesSkills } from '../compendium/feature';
 import { abilityScoresFitMethod } from './abilityScoreGeneration';
 import type { BuildBackground } from './characterBuild';
 import { choiceComplete, choiceDemands } from './featureChoices';
@@ -54,10 +55,10 @@ export function problemsOfStep(problems: readonly BuildProblem[], step: BuildSte
   return problems.filter((problem) => BUILD_PROBLEMS[problem] === step);
 }
 
-/** Expertise wählt man bei den Übungen, alle anderen Wahlen bei der Klasse. */
+/** Expertise und Fertigkeiten wählt man bei den Übungen, alle anderen Wahlen bei der Klasse. */
 function choiceProblems(resolved: ResolvedBuild): BuildProblem[] {
   const open = choiceDemands(resolved).filter((demand) => !choiceComplete(demand));
-  const expertise = (demand: (typeof open)[number]) => demand.choice.source.kind === 'expertise';
+  const expertise = (demand: (typeof open)[number]) => choosesSkills(demand.choice.source);
   return [
     ...(open.some((demand) => !expertise(demand)) ? (['featureChoicesOpen'] as const) : []),
     ...(open.some(expertise) ? (['expertiseOpen'] as const) : []),

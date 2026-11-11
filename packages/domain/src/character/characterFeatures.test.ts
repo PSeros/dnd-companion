@@ -121,4 +121,41 @@ describe('characterFeatures', () => {
 
     expect(characterFeatures(build, catalog, features)).toEqual([]);
   });
+
+  it('Given eine gewählte Option, die selbst ein Talent wählen lässt, When Merkmale gesammelt werden, Then gehört das Talent dazu', () => {
+    const lessons = aFeature({
+      name: 'Lektionen',
+      origin: 'Anrufung',
+      level: null,
+      choice: { source: { kind: 'feats', category: 'origin' }, count: { kind: 'fixed', count: 1 }, swappable: false },
+    });
+    const invocations = aFeature({
+      name: 'Anrufungen',
+      choice: {
+        source: { kind: 'options', origin: 'Anrufung', names: null },
+        count: { kind: 'fixed', count: 1 },
+        swappable: false,
+      },
+    });
+    const alert = aFeature({ name: 'Wachsam', kind: 'feat', origin: '', characterClass: null, level: null });
+    const build = {
+      ...EMPTY_BUILD,
+      classes: [
+        {
+          characterClass: { source: 'compendium', id: cleric.id, name: cleric.name },
+          level: 1,
+          subclass: null,
+          levelUps: [],
+        },
+      ],
+      featureChoices: [
+        { featureId: invocations.id, picks: [{ id: lessons.id, name: lessons.name }] },
+        { featureId: lessons.id, picks: [{ id: alert.id, name: alert.name }] },
+      ],
+    } as const;
+
+    const result = characterFeatures(build, catalog, [invocations, lessons, alert]);
+
+    expect(result.map(({ feature }) => feature.name)).toEqual(['Anrufungen', 'Lektionen', 'Wachsam']);
+  });
 });

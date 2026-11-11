@@ -14,7 +14,7 @@ export interface FeatureToggleModel {
 export interface FeatureActionModel {
   readonly entry: CastEntryModel;
   readonly dialog: CastDialogModel;
-  /** null: Das Merkmal kostet nichts. */
+  /** Eigene Anwendungen oder die Klassenressource, aus der es kostet; null: Das Merkmal kostet nichts. */
   readonly uses: PoolModel | null;
 }
 
@@ -22,7 +22,8 @@ export interface GrantedSpellModel {
   readonly name: string;
   readonly slug: string | null;
   readonly edition: Feature['edition'];
-  readonly pool: PoolModel;
+  /** null: beliebig oft */
+  readonly pool: PoolModel | null;
   readonly entry: CastEntryModel;
   readonly dialog: CastDialogModel | null;
 }
@@ -71,7 +72,7 @@ function actionOf(
     ? null
     : {
         dialog,
-        uses: poolOf(sheet, featurePoolId(feature.id)),
+        uses: poolOf(sheet, feature.mechanics.cost?.pool ?? featurePoolId(feature.id)),
         entry: {
           target: { kind: 'feature', featureId: feature.id },
           name: feature.name,
@@ -88,9 +89,9 @@ function grantedSpellOf(
   context: { readonly feature: Feature; readonly sheet: DerivedSheet; readonly t: Translate },
 ): readonly GrantedSpellModel[] {
   const { sheet, t } = context;
-  const pool = poolOf(sheet, granted.poolId);
+  const pool = granted.poolId === null ? null : poolOf(sheet, granted.poolId);
   const { spell } = granted;
-  if (pool === null || spell === null) {
+  if ((granted.poolId !== null && pool === null) || spell === null) {
     return [];
   }
   return [
@@ -100,15 +101,17 @@ function grantedSpellOf(
       edition: spell.edition,
       pool,
       dialog: castDialogOf(spell, { summons: granted.summons, sheet, t }),
-      entry: grantedEntry(spell, { poolId: granted.poolId, remaining: pool.remaining, t }),
+      entry: grantedEntry(spell, { pool, t }),
     },
   ];
 }
 
+/** Aus dem Vorrat ohne Zauberplatz oder, ohne Vorrat, beliebig oft */
 function grantedEntry(
   spell: Spell,
-  context: { readonly poolId: string; readonly remaining: number; readonly t: Translate },
+  context: { readonly pool: PoolModel | null; readonly t: Translate },
 ): CastEntryModel {
+  const { pool, t } = context;
   return {
     target: { kind: 'spell', spellId: spell.id },
     name: spell.name,
@@ -116,9 +119,9 @@ function grantedEntry(
     concentration: spell.concentration,
     options: [
       {
-        poolId: context.poolId,
-        label: context.t('characters.features.freeCast'),
-        remaining: context.remaining,
+        poolId: pool?.poolId ?? null,
+        label: t(pool === null ? 'characters.features.atWill' : 'characters.features.freeCast'),
+        remaining: pool?.remaining ?? null,
         slotLevel: null,
       },
     ],

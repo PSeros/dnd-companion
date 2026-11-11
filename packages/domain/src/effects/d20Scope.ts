@@ -1,14 +1,38 @@
 import type { Ability } from '../abilities/abilityScore';
+import { CONDITION_KEYS, type ConditionKey } from '../compendium/condition';
 import type { Skill } from '../proficiency/skill';
 
 export const D20_TESTS = ['attackRoll', 'abilityCheck', 'savingThrow', 'initiative'] as const;
 export type D20TestKind = (typeof D20_TESTS)[number];
+
+const OTHER_THREATS = [
+  'poison',
+  'magic',
+  'spells',
+  'concentration',
+  'traps',
+  'secretDoors',
+  'disguise',
+  'visibleEffects',
+  'fiendsAndUndead',
+  'magicalPlants',
+] as const;
+
+/** Wogegen ein bedingter Wurf gilt: ein Zustand oder eine der übrigen Quellen */
+export type D20Threat = Exclude<ConditionKey, 'exhaustion'> | (typeof OTHER_THREATS)[number];
+
+export const D20_THREATS: readonly D20Threat[] = [
+  ...CONDITION_KEYS.filter((key): key is Exclude<ConditionKey, 'exhaustion'> => key !== 'exhaustion'),
+  ...OTHER_THREATS,
+];
 
 /** Für welche W20-Prüfungen eine Änderung gilt. Fehlende Felder schränken nicht ein: `{}` = alle. */
 export interface D20Scope {
   readonly test?: D20TestKind;
   readonly ability?: Ability;
   readonly skill?: Skill;
+  /** Gilt nur gegen das hier (Vorteil gegen Gift): Der Bogen nennt es als Hinweis und rechnet es nicht ein. */
+  readonly against?: D20Threat;
 }
 
 /** Eine konkrete W20-Prüfung, für die Modifikatoren gesammelt werden. */
@@ -25,6 +49,15 @@ interface Matchable {
 }
 
 export function scopeApplies(scope: D20Scope, test: D20Test): boolean {
+  return scope.against === undefined && scopeMatches(scope, test);
+}
+
+/** Ein bedingter Wurf, der zu dieser Prüfung passt und darum als Hinweis dabeisteht */
+export function scopeAppliesAgainst(scope: D20Scope, test: D20Test): boolean {
+  return scope.against !== undefined && scopeMatches(scope, test);
+}
+
+function scopeMatches(scope: D20Scope, test: D20Test): boolean {
   const target = matchable(test);
   return (
     (scope.test === undefined || target.kinds.includes(scope.test)) &&

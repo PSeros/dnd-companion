@@ -1,16 +1,18 @@
 'use client';
 
-import type { ChoiceDemand, ChoicePick, FeatureSelection } from '@dnd/domain';
+import { type ChoiceDemand, type ChoicePick, choosesSkills, type FeatureSelection } from '@dnd/domain';
 import { Check, Info } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { RuleTooltip } from '../../compendium/components/RuleTooltip';
-import { requiredPicks, slugOfPick, toggledPick } from './choicePresenter';
+import { canWiden, requiredPicks, shownOptions, slugOfPick, toggledPick } from './choicePresenter';
 
 /**
  * Wahlen zu Merkmalen (Kampfstil, Anrufungen, Expertise …): je Merkmal ein Abschnitt mit Zähler und Optionen zum
- * Anklicken. `locked` sperrt eine bereits gewählte Option gegen Abwählen (Tauschregel beim Aufstieg).
+ * Anklicken. „Auch andere“ hebt Namensliste und Stufengrenze auf, wie bei den Zaubern anderer Klassen. `locked`
+ * sperrt eine bereits gewählte Option gegen Abwählen (Tauschregel beim Aufstieg).
  */
 export function FeatureChoiceList(props: {
   readonly demands: readonly ChoiceDemand[];
@@ -36,24 +38,38 @@ function ChoiceSection(props: {
 }) {
   const t = useTranslations();
   const { demand } = props;
-  const expertise = demand.choice.source.kind === 'expertise';
+  const [wide, setWide] = useState(false);
+  const skills = choosesSkills(demand.choice.source);
   const required = requiredPicks(demand);
   const full = demand.picks.length >= demand.count;
   return (
     <section aria-label={demand.feature.name} className="space-y-3">
-      <div className="flex items-baseline justify-between gap-3">
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
         <h3 className="text-base font-semibold">{demand.feature.name}</h3>
-        <span
-          className={cn(
-            'text-sm tabular-nums',
-            demand.picks.length >= required ? 'text-buff-foreground' : 'text-muted-foreground',
+        <span className="flex items-center gap-4">
+          {canWiden(demand) && (
+            <label className="flex cursor-pointer items-center gap-2 text-sm text-muted-foreground">
+              <input
+                type="checkbox"
+                checked={wide}
+                onChange={(event) => setWide(event.target.checked)}
+                className="size-4 cursor-pointer accent-primary"
+              />
+              {t('characters.choices.widen')}
+            </label>
           )}
-        >
-          {demand.picks.length} / {required}
+          <span
+            className={cn(
+              'text-sm tabular-nums',
+              demand.picks.length >= required ? 'text-buff-foreground' : 'text-muted-foreground',
+            )}
+          >
+            {demand.picks.length} / {required}
+          </span>
         </span>
       </div>
       <ul className="flex flex-wrap gap-2">
-        {demand.options.map((option) => {
+        {shownOptions(demand, wide).map((option) => {
           const chosen = demand.picks.some((pick) => pick.id === option.id);
           const blocked = chosen ? (props.locked?.(demand, option) ?? false) : full;
           return (
@@ -65,14 +81,14 @@ function ChoiceSection(props: {
                 disabled={blocked}
                 onClick={() => props.onChange(toggledPick(demand, option))}
                 className={cn(
-                  'inline-flex min-h-9 items-center gap-1.5 rounded-full border px-3 text-sm transition-colors disabled:opacity-40',
+                  'inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full border px-3 text-sm transition-colors disabled:cursor-default disabled:opacity-40',
                   chosen ? 'border-primary bg-secondary text-secondary-foreground' : 'enabled:hover:border-primary/50',
                 )}
               >
                 {chosen && <Check aria-hidden className="size-3.5" />}
-                {expertise ? t(`skills.${option.id}`) : option.name}
+                {skills ? t(`skills.${option.id}`) : option.name}
               </button>
-              {!expertise && (
+              {!skills && (
                 <RuleTooltip
                   kind="feature"
                   slug={slugOfPick(option)}

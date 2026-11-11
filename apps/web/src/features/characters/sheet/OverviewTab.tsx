@@ -11,6 +11,7 @@ import { inventoryHref } from '../inventory/inventoryHref';
 import { signed } from '../wizard/wizardLabels';
 import { Pips } from './Pips';
 import { effectRows, resourceRows, slotRows } from './sheetPresenter';
+import { type RollHint, rollHints } from './traitsPresenter';
 import { UsePips } from './UsePips';
 
 /** Bento-Grid: Attribute oben über die ganze Breite, Fertigkeiten als hohe Spalte, daneben je zwei Kacheln. */
@@ -42,6 +43,11 @@ function Tile(props: { readonly title: ReactNode; readonly className?: string; r
 
 function Abilities({ sheet }: { readonly sheet: DerivedSheet }) {
   const t = useTranslations('characters');
+  const tAll = useTranslations();
+  const hints = rollHints(
+    ABILITIES.map((ability) => ({ label: t(`abilityShort.${ability}`), value: sheet.savingThrows[ability] })),
+    { all: t('sheet.savingThrows'), t: tAll },
+  );
   return (
     <Tile title={t('sheet.abilities')} className="lg:col-span-6">
       <dl className="grid grid-cols-3 gap-2.5 sm:grid-cols-6">
@@ -66,13 +72,31 @@ function Abilities({ sheet }: { readonly sheet: DerivedSheet }) {
           );
         })}
       </dl>
+      <Hints hints={hints} />
     </Tile>
+  );
+}
+
+/** Was nur unter Bedingungen gilt und darum nicht in den Zahlen steckt */
+function Hints({ hints }: { readonly hints: readonly RollHint[] }) {
+  return hints.length === 0 ? null : (
+    <ul className="space-y-0.5 text-xs text-muted-foreground">
+      {hints.map((hint) => (
+        <li key={`${hint.label}:${hint.text}`}>
+          <span className="text-buff-foreground">{hint.label}:</span> {hint.text}
+        </li>
+      ))}
+    </ul>
   );
 }
 
 function Skills({ sheet }: { readonly sheet: DerivedSheet }) {
   const t = useTranslations();
   const skills = [...SKILLS].sort((a, b) => t(`skills.${a}`).localeCompare(t(`skills.${b}`), 'de'));
+  const hints = rollHints(
+    skills.map((skill) => ({ label: t(`skills.${skill}`), value: sheet.skills[skill] })),
+    { all: t('characters.sheet.skills'), t },
+  );
   return (
     <Tile title={t('characters.sheet.skills')} className="lg:col-span-2 lg:row-span-2">
       <ul className="space-y-1.5 text-sm">
@@ -82,26 +106,37 @@ function Skills({ sheet }: { readonly sheet: DerivedSheet }) {
             <li key={skill} className="flex items-center gap-2">
               <span
                 aria-hidden
-                className={cn(
-                  'size-2.5 shrink-0 rounded-full border',
-                  value.proficiency === 'none' ? 'border-buff-border' : 'border-primary bg-primary',
-                )}
+                className={cn('size-2.5 shrink-0 rounded-full border', PROFICIENCY_DOTS[value.proficiency])}
               />
               <span className="flex-1">
                 {t(`skills.${skill}`)}{' '}
                 <span className="text-[10px] text-muted-foreground">
                   {t(`characters.abilityShort.${SKILL_ABILITIES[skill]}`)}
                 </span>
-                {value.proficiency !== 'none' && <span className="sr-only"> ({t('characters.sheet.proficient')})</span>}
+                {value.proficiency === 'half' && (
+                  <span className="sr-only"> ({t('characters.sheet.halfProficient')})</span>
+                )}
+                {(value.proficiency === 'proficient' || value.proficiency === 'expertise') && (
+                  <span className="sr-only"> ({t('characters.sheet.proficient')})</span>
+                )}
               </span>
               <span className="text-heading tabular-nums">{signed(value.modifier)}</span>
             </li>
           );
         })}
       </ul>
+      <Hints hints={hints} />
     </Tile>
   );
 }
+
+/** Halbe Übung als halb gefüllter Punkt */
+const PROFICIENCY_DOTS = {
+  none: 'border-buff-border',
+  half: 'border-primary bg-linear-to-r from-primary from-50% to-transparent to-50%',
+  proficient: 'border-primary bg-primary',
+  expertise: 'border-primary bg-primary',
+} as const;
 
 function SpellSlots({ view, sheet }: { readonly view: CharacterView; readonly sheet: DerivedSheet }) {
   const t = useTranslations();

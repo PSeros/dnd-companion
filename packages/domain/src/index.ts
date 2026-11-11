@@ -74,6 +74,7 @@ export * from './effects/partyEffects';
 export * from './effects/d20Scope';
 export * from './effects/effect';
 export * from './effects/effectChange';
+export * from './effects/scaledChange';
 export * from './effects/weaponCondition';
 export * from './homebrew/homebrewContent';
 export * from './homebrew/homebrewEntry';

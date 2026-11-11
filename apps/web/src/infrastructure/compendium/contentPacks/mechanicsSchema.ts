@@ -1,6 +1,8 @@
 import {
   ABILITIES,
   ARMOR_CONDITIONS,
+  D20_TESTS,
+  D20_THREATS,
   DAMAGE_TYPES,
   EFFECT_CONDITIONS,
   EFFECT_SCALINGS,
@@ -8,6 +10,7 @@ import {
   MAX_SPELL_LEVEL,
   RECHARGE_TRIGGERS,
   REST_KINDS,
+  SKILLS,
   WEAPON_CONDITIONS,
 } from '@dnd/domain';
 import { z } from 'zod';
@@ -19,6 +22,41 @@ const MAX_LEVEL = 20;
 
 const name = z.string().trim().min(1).max(MAX_NAME_LENGTH);
 const bonus = z.number().min(-MAX_BONUS).max(MAX_BONUS);
+const level = z.coerce.number().int().min(1).max(MAX_LEVEL);
+const DICE = /^-?\d+W\d+$/;
+const dice = z.string().regex(DICE);
+
+/** Eine Zahl nach Stufe (`{ steps: { 1: 2, 9: 3 } }`) oder nach Attributsmodifikator (`{ ability: charisma }`) */
+export const numberScaleSchema = z.union([
+  z.strictObject({ steps: z.record(level, bonus) }),
+  z.strictObject({ ability: z.enum(ABILITIES), minimum: z.int().min(-5).max(MAX_BONUS).default(0) }),
+]);
+/** Würfel nach Stufe: `{ steps: { 1: 1W6, 5: 1W8 } }` */
+export const diceScaleSchema = z.strictObject({ steps: z.record(level, dice) });
+
+const scalableNumber = z.union([bonus, numberScaleSchema]);
+const scalableD20 = z.union([bonus, dice, numberScaleSchema, diceScaleSchema]);
+
+/** Für welche W20-Würfe; jedes Feld schränkt ein, `{}` = alle. `against`: nur gegen das (Hinweis am Bogen). */
+export const scopeSchema = z.strictObject({
+  test: z.enum(D20_TESTS).optional(),
+  ability: z.enum(ABILITIES).optional(),
+  skill: z.enum(SKILLS).optional(),
+  against: z.enum(D20_THREATS).optional(),
+});
+
+const MAX_SPEED = 300;
+/** `fly: 18` oder `climb: walking` (so schnell wie zu Fuß) */
+const movementValue = z.union([z.int().min(1).max(MAX_SPEED), z.literal('walking')]);
+
+const MAX_RANGE = 300;
+const range = z.number().min(0).max(MAX_RANGE);
+const MAX_D20 = 20;
+
+/** Einer oder eine Liste: `resistance: fire` oder `resistance: [fire, cold]` */
+function oneOrMore<T extends z.ZodType>(schema: T) {
+  return z.union([schema, z.array(schema).min(1).max(MAX_COUNT)]);
+}
 
 /** `count: 2`, `count: { column: Bekannte Anrufungen }` oder `count: { steps: { 3: 2, 10: 3 } }` */
 const countSchema = z.union([
@@ -33,6 +71,8 @@ export const choiceSchema = z
     from: name.optional(),
     feats: z.enum(FEAT_CATEGORIES).optional(),
     expertise: z.literal(true).optional(),
+    /** Übung in Fertigkeiten: aus dieser Liste oder `any` */
+    skills: z.union([z.array(z.enum(SKILLS)).min(1), z.literal('any')]).optional(),
     /** Nur einige Optionen der Liste, z. B. die Kampfstile des Paladins */
     names: z.array(name).min(1).optional(),
     count: countSchema,
@@ -40,8 +80,10 @@ export const choiceSchema = z
     swappable: z.boolean().default(false),
   })
   .refine(
-    (choice) => [choice.from, choice.feats, choice.expertise].filter((source) => source !== undefined).length === 1,
-    { message: 'genau eins von from, feats oder expertise angeben' },
+    (choice) =>
+      [choice.from, choice.feats, choice.expertise, choice.skills].filter((source) => source !== undefined).length ===
+      1,
+    { message: 'genau eins von from, feats, expertise oder skills angeben' },
   );
 
 const WEAPON_VALUES = ['weaponAttack', 'weaponDamage'] as const;
@@ -86,21 +128,42 @@ export const wildShapeSchema = z
     message: 'savingThrow braucht bonus (das Attribut, dessen Modifikator dazukommt)',
   });
 
-/** Eine Wirkung: genau ein Wert, auf Wunsch mit Bedingung (`when`) und Wachstum (`per`) */
+/**
+ * Eine Wirkung: genau ein Wert, auf Wunsch mit Bedingung (`when`) und Wachstum (`per` multipliziert, eine Skala im Wert
+ * ersetzt ihn)
+ */
 export const effectSchema = z
   .strictObject({
-    armorClass: bonus.optional(),
-    speed: bonus.optional(),
-    hitPointMaximum: bonus.optional(),
-    initiative: bonus.optional(),
-    savingThrows: bonus.optional(),
-    attackRolls: bonus.optional(),
+    armorClass: scalableNumber.optional(),
+    speed: scalableNumber.optional(),
+    hitPointMaximum: scalableNumber.optional(),
+    initiative: scalableNumber.optional(),
+    savingThrows: scalableNumber.optional(),
+    attackRolls: scalableNumber.optional(),
     weaponAttack: bonus.optional(),
     weaponDamage: bonus.optional(),
     armorClassFormula: z
       .strictObject({ base: z.int().min(0).max(MAX_BONUS), abilities: z.array(z.enum(ABILITIES)).max(3) })
       .optional(),
     resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
+    immunity: z.enum(DAMAGE_TYPES).optional(),
+    conditionImmunity: z.enum(EFFECT_CONDITIONS).optional(),
+    fly: movementValue.optional(),
+    climb: movementValue.optional(),
+    swim: movementValue.optional(),
+    burrow: movementValue.optional(),
+    darkvision: range.optional(),
+    blindsight: range.optional(),
+    tremorsense: range.optional(),
+    truesight: range.optional(),
+    advantage: scopeSchema.optional(),
+    disadvantage: scopeSchema.optional(),
+    halfProficiency: scopeSchema.extend({ rounding: z.enum(['down', 'up']).default('down') }).optional(),
+    minimumRoll: scopeSchema
+      .extend({ value: z.int().min(2).max(MAX_D20), proficientOnly: z.boolean().default(false) })
+      .optional(),
+    criticalRange: z.int().min(2).max(MAX_D20).optional(),
+    weaponDice: z.strictObject({ dice, type: z.enum(DAMAGE_TYPES).optional() }).optional(),
     wildShape: wildShapeSchema.optional(),
     companion: z.strictObject({ hitPointsPerLevel: z.int().min(1).max(MAX_COUNT) }).optional(),
     when: z.enum([...ARMOR_CONDITIONS, ...WEAPON_CONDITIONS]).optional(),
@@ -116,24 +179,41 @@ export const effectSchema = z
     message: 'companion gilt ohne when und per',
   })
   .refine((effect) => weaponConditionFits(effect), {
-    message: 'weaponAttack/weaponDamage brauchen when: rangedWeapon, meleeWeapon oder oneHandedMeleeWeapon',
+    message:
+      'weaponAttack/weaponDamage brauchen when mit einer Waffenbedingung, weaponDice darf eine haben, alle anderen nicht',
+  })
+  .refine((effect) => effect.per === undefined || !hasScale(effect), {
+    message: 'per und ein Wert nach Stufe oder Attribut schließen sich aus',
   });
 
 export type PackEffect = z.infer<typeof effectSchema>;
 
+const NOT_VALUES = new Set(['when', 'per']);
+
 function valueKeysOf(effect: Record<string, unknown>): string[] {
-  return Object.keys(effect).filter((key) => key !== 'when' && key !== 'per' && effect[key] !== undefined);
+  return Object.keys(effect).filter((key) => !NOT_VALUES.has(key) && effect[key] !== undefined);
 }
 
-/** Waffenwerte gelten nur mit Waffenbedingung, alle anderen nur ohne */
+function hasScale(effect: Record<string, unknown>): boolean {
+  return Object.values(effect).some((value) => typeof value === 'object' && value !== null && isScale(value));
+}
+
+function isScale(value: object): boolean {
+  return 'steps' in value || ('ability' in value && !('base' in value));
+}
+
+/** Waffenwerte gelten nur mit Waffenbedingung, Zusatzwürfel mit oder ohne, alle anderen nur ohne */
 function weaponConditionFits(effect: {
   readonly weaponAttack?: number;
   readonly weaponDamage?: number;
+  readonly weaponDice?: unknown;
   readonly when?: string;
 }): boolean {
-  const forWeapons = WEAPON_VALUES.some((key) => effect[key] !== undefined);
   const weaponCondition = (WEAPON_CONDITIONS as readonly string[]).includes(effect.when ?? '');
-  return forWeapons === weaponCondition;
+  if (WEAPON_VALUES.some((key) => effect[key] !== undefined)) {
+    return weaponCondition;
+  }
+  return effect.weaponDice !== undefined ? effect.when === undefined || weaponCondition : !weaponCondition;
 }
 
 /** `uses: { count: proficiencyBonus, recharge: longRest }` – Anzahl als Zahl, Übungsbonus oder Attribut */
@@ -152,30 +232,40 @@ export const usesSchema = z.strictObject({
 
 const MAX_ROUNDS = 14400;
 const MAX_HEALING = 1000;
-const DICE = /^-?\d+W\d+$/;
 
-/** Fester Bonus oder Würfel wie bei Segnen: `attackRolls: 1W4` */
-const d20Value = z.union([bonus, z.string().regex(DICE)]);
-
-const MAX_SPEED = 300;
-/** `fly: 18` oder `climb: walking` (so schnell wie zu Fuß) */
-const movementValue = z.union([z.int().min(1).max(MAX_SPEED), z.literal('walking')]);
-
-/** Was eine Wirkung ändert; leer ist sie nur ein Zeichen mit Dauer (Todesschutz). */
-const changesSchema = z.strictObject({
-  attackRolls: d20Value.optional(),
-  savingThrows: d20Value.optional(),
-  armorClass: bonus.optional(),
-  speed: bonus.optional(),
-  hitPointMaximum: bonus.optional(),
-  resistance: z.union([z.enum(DAMAGE_TYPES), z.literal('all')]).optional(),
+/**
+ * Was eine Wirkung ändert; leer ist sie nur ein Zeichen mit Dauer (Todesschutz). Zahlen und Würfel dürfen nach Stufe
+ * wachsen oder einem Attributsmodifikator folgen.
+ */
+export const changesSchema = z.strictObject({
+  attackRolls: scalableD20.optional(),
+  savingThrows: scalableD20.optional(),
+  armorClass: scalableNumber.optional(),
+  speed: scalableNumber.optional(),
+  hitPointMaximum: scalableNumber.optional(),
+  resistance: oneOrMore(z.union([z.enum(DAMAGE_TYPES), z.literal('all')])).optional(),
+  conditionImmunity: oneOrMore(z.enum(EFFECT_CONDITIONS)).optional(),
+  advantage: oneOrMore(scopeSchema).optional(),
+  disadvantage: oneOrMore(scopeSchema).optional(),
   fly: movementValue.optional(),
   climb: movementValue.optional(),
   swim: movementValue.optional(),
   burrow: movementValue.optional(),
-  /** Zusatzwürfel bei jedem Waffentreffer; ohne `type` in der Schadensart der Waffe */
-  weaponDice: z.strictObject({ dice: z.string().regex(DICE), type: z.enum(DAMAGE_TYPES).optional() }).optional(),
+  /** Zusatzwürfel bei jedem Waffentreffer; ohne `type` in der Schadensart der Waffe, ohne `when` bei jeder Waffe */
+  weaponDice: z
+    .strictObject({
+      dice: z.union([dice, diceScaleSchema]),
+      type: z.enum(DAMAGE_TYPES).optional(),
+      when: z.enum(WEAPON_CONDITIONS).optional(),
+    })
+    .optional(),
+  /** Bonus auf Angriff und Schaden mit passenden Waffen (Kampfrausch) */
+  weapon: z
+    .strictObject({ attack: bonus.default(0), damage: scalableNumber.default(0), when: z.enum(WEAPON_CONDITIONS) })
+    .optional(),
 });
+
+export type PackChanges = z.infer<typeof changesSchema>;
 
 /** Dazu der Zustand, den die Wirkung legt (Unsichtbarkeit) */
 const applySchema = changesSchema.extend({ condition: z.enum(EFFECT_CONDITIONS).optional() });
@@ -269,7 +359,7 @@ export const actionSchema = z
   );
 
 /** Ein Schalter für Waffenangriffe: `{ weaponAttack: -2, weaponDamage: 4, when: rangedWeapon }` */
-export const toggleSchema = z
+const weaponToggleSchema = z
   .strictObject({
     weaponAttack: bonus.optional(),
     weaponDamage: bonus.optional(),
@@ -279,14 +369,47 @@ export const toggleSchema = z
     message: 'weaponAttack oder weaponDamage angeben',
   });
 
+/** Oder beliebige Werte wie bei einer Wirkung, ohne Wachstum: `{ apply: { conditionImmunity: [charmed] } }` */
+export const toggleSchema = z.union([
+  weaponToggleSchema,
+  z
+    .strictObject({ apply: changesSchema })
+    .refine((toggle) => !hasScale(toggle.apply) && !Object.values(toggle.apply).some(hasNestedScale), {
+      message: 'Schalter kennen keine Werte nach Stufe oder Attribut',
+    }),
+]);
+
+function hasNestedScale(value: unknown): boolean {
+  return (
+    typeof value === 'object' && value !== null && !Array.isArray(value) && hasScale(value as Record<string, unknown>)
+  );
+}
+
+/** Wie oft ein gewährter Zauber geht: Anzahl, Übungsbonus, beliebig oft oder aus einer Klassenressource */
+const grantedUsesSchema = z.union([
+  z.int().min(1).max(MAX_COUNT),
+  z.literal('proficiencyBonus'),
+  z.literal('atWill'),
+  z.strictObject({ resource: name }),
+]);
+
 export const grantsSchema = z.strictObject({
   spells: z
     .array(
-      z.strictObject({ name, uses: z.int().min(1).max(MAX_COUNT).default(1), recharge: z.enum(RECHARGE_TRIGGERS) }),
+      z.strictObject({
+        name,
+        uses: grantedUsesSchema.default(1),
+        recharge: z.enum(RECHARGE_TRIGGERS).default('longRest'),
+        /** Erst ab dieser Stufe (Klassenstufe, sonst Charakterstufe) */
+        minLevel: z.int().min(1).max(MAX_LEVEL).optional(),
+      }),
     )
     .max(MAX_COUNT)
     .default([]),
+  /** Immer vorbereitet ab Klassenstufe: `{ 3: [Segnen, Wunden heilen], 5: [Beistand] }` */
+  preparedSpells: z.record(level, z.array(name).min(1).max(MAX_COUNT)).optional(),
   savingThrows: z.array(z.enum(ABILITIES)).max(ABILITIES.length).default([]),
+  skills: z.array(z.enum(SKILLS)).max(SKILLS.length).optional(),
 });
 
 /** Was auch ein Zauber haben darf */
@@ -300,4 +423,8 @@ export const mechanicsFields = {
   ...actionsField,
   toggles: z.array(toggleSchema).max(MAX_COUNT).optional(),
   grants: grantsSchema.optional(),
+  /** Auslösen kostet Punkte einer Klassenressource statt eigener Anwendungen; `entered`: so viele wie eingetippt */
+  cost: z
+    .strictObject({ pool: name, amount: z.union([z.int().min(1).max(MAX_HEALING), z.literal('entered')]).default(1) })
+    .optional(),
 };

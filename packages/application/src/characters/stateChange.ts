@@ -12,6 +12,7 @@ import {
   type EffectCondition,
   endEffect,
   type Feature,
+  type GrantedSpell,
   featurePoolId,
   findPool,
   finishLongRest,
@@ -23,8 +24,10 @@ import {
   type HitDie,
   type Monster,
   type NewEffect,
+  preparedSpellNames,
   InvalidHitPointChangeError,
   regainResource,
+  type ResourceCost,
   type ResourcePool,
   type RestContext,
   rollDeathSaveFor,
@@ -122,7 +125,7 @@ export function applyStateChange(
     case 'castSpell':
       return applyCast(state, change, context);
     case 'useFeature':
-      return spendFeatureUse(state, change.featureId, context);
+      return spendFeatureUse(state, change, context);
     case 'toggleFeature':
       return applyToggle(state, change, context);
     case 'endConcentration':
@@ -148,13 +151,27 @@ function applyCast(
   }
   const spell = castableSpell(change.spellId, context);
   const slot = change.poolId === null ? null : findPool(context.pools, change.poolId);
-  return castSpell(state, { spell, slot, granted: slot !== null && isGrantPool(spell.name, slot.id, context) });
+  return castSpell(state, {
+    spell,
+    slot,
+    granted: slot !== null && isGrantPool(spell.name, slot.id, context),
+    atWill: slot === null && grantsOf(spell.name, context).some(({ uses }) => uses === 'atWill'),
+  });
 }
 
+/** Der eigene Vorrat eines gewährten Zaubers oder die Klassenressource, aus der er kommt */
 function isGrantPool(spellName: string, poolId: string, context: StateChangeContext): boolean {
   return context.features.some((feature) =>
-    feature.mechanics.grants.spells.some(({ name }) => name === spellName && grantPoolId(feature.id, name) === poolId),
+    feature.mechanics.grants.spells.some(
+      ({ name, uses }) =>
+        name === spellName &&
+        (grantPoolId(feature.id, name) === poolId || (typeof uses === 'object' && uses.resource === poolId)),
+    ),
   );
+}
+
+function grantsOf(spellName: string, context: StateChangeContext): GrantedSpell[] {
+  return context.features.flatMap(({ mechanics }) => mechanics.grants.spells.filter(({ name }) => name === spellName));
 }
 
 function ownedFeature(featureId: string, context: StateChangeContext): Feature {
@@ -165,13 +182,29 @@ function ownedFeature(featureId: string, context: StateChangeContext): Feature {
   return feature;
 }
 
-function spendFeatureUse(state: CharacterState, featureId: string, context: StateChangeContext): CharacterState {
-  const feature = ownedFeature(featureId, context);
-  if (feature.uses === null) {
+/** Kosten aus einer Klassenressource gehen vor; sonst kostet es eine eigene Anwendung, wenn es welche gibt. */
+function spendFeatureUse(
+  state: CharacterState,
+  change: Extract<StateChange, { readonly kind: 'useFeature' }>,
+  context: StateChangeContext,
+): CharacterState {
+  const feature = ownedFeature(change.featureId, context);
+  const { cost } = feature.mechanics;
+  if (cost === undefined && feature.uses === null) {
     return state;
   }
-  const pool = findPool(context.pools, featurePoolId(feature.id));
-  return { ...state, resourcesUsed: spendResource(pool, state.resourcesUsed, 1) };
+  const pool = findPool(context.pools, cost?.pool ?? featurePoolId(feature.id));
+  const amount = cost === undefined ? 1 : costAmount(cost, change);
+  return { ...state, resourcesUsed: spendResource(pool, state.resourcesUsed, amount) };
+}
+
+/** Eingetippte Beträge gelten je Ziel; ohne Ziel kostet es nichts. */
+function costAmount(cost: ResourceCost, change: CastReach): number {
+  if (cost.amount !== 'entered') {
+    return cost.amount;
+  }
+  const entered = change.healing ?? change.temporaryHitPoints ?? 0;
+  return entered * (change.targetIds?.length ?? 0);
 }
 
 function applyToggle(
@@ -292,10 +325,13 @@ function castableSpell(spellId: string, context: StateChangeContext) {
   );
 }
 
+/** Gewährt oder immer vorbereitet durch ein Merkmal, ohne in der Zauberliste zu stehen */
 function grantedSpell(spellId: string, context: StateChangeContext): Spell {
   const spell = context.spellById(spellId);
-  const granted = context.features.some(({ mechanics }) =>
-    mechanics.grants.spells.some(({ name }) => name === spell?.name),
+  const granted = context.features.some(
+    ({ mechanics }) =>
+      mechanics.grants.spells.some(({ name }) => name === spell?.name) ||
+      preparedSpellNames(mechanics.grants).some((name) => name === spell?.name),
   );
   if (spell === null || !granted) {
     throw new CharacterSpellNotFoundError(spellId);

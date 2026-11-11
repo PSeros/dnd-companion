@@ -8,11 +8,88 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "abilityCheck",
+                "ability": "strength"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "ability": "strength"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "bludgeoning"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "piercing"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "slashing"
+            }
+          ],
+          "scaled": [
+            {
+              "change": {
+                "kind": "weaponBonus",
+                "attack": 0,
+                "damage": 0,
+                "when": "strengthMeleeWeapon"
+              },
+              "value": {
+                "kind": "steps",
+                "steps": [
+                  [
+                    1,
+                    2
+                  ],
+                  [
+                    9,
+                    3
+                  ],
+                  [
+                    16,
+                    4
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "barbarian.rage",
+        "amount": 1
       }
     },
     "characterClass": "barbarian",
@@ -116,7 +193,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "ability": "dexterity"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Barbar",
@@ -129,7 +220,30 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 1
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "attackRoll",
+                "ability": "strength"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -193,7 +307,24 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 3,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "skills",
+        "from": [
+          "animalHandling",
+          "athletics",
+          "intimidation",
+          "nature",
+          "perception",
+          "survival"
+        ]
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "classFeature",
@@ -336,7 +467,20 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "initiative"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Barbar",
@@ -544,7 +688,30 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "strength",
+          "operation": "add",
+          "value": 4
+        },
+        "when": null,
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "constitution",
+          "operation": "add",
+          "value": 4
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Barbar",
@@ -584,7 +751,20 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "edition": "2024",
     "mechanics": {
       "actions": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "conditionImmunity",
+              "condition": "charmed"
+            },
+            {
+              "kind": "conditionImmunity",
+              "condition": "frightened"
+            }
+          ]
+        }
+      ],
       "grants": {
         "spells": [],
         "savingThrows": []
@@ -649,7 +829,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Pfad des Berserkers",
     "name": "Einschüchternde Präsenz",
@@ -661,11 +847,58 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [],
+          "scaled": [
+            {
+              "change": {
+                "kind": "d20Dice",
+                "scope": {},
+                "dice": "1W6"
+              },
+              "value": {
+                "kind": "steps",
+                "steps": [
+                  [
+                    1,
+                    "1W6"
+                  ],
+                  [
+                    5,
+                    "1W8"
+                  ],
+                  [
+                    10,
+                    "1W10"
+                  ],
+                  [
+                    15,
+                    "1W12"
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "bard.inspiration",
+        "amount": 1
       }
     },
     "characterClass": "bard",
@@ -726,7 +959,20 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "halfProficiency",
+          "scope": {
+            "test": "abilityCheck"
+          },
+          "rounding": "down"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Barde",
@@ -969,7 +1215,16 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 20,
+            "names": [
+              "Wort der Macht: Heilung",
+              "Wort der Macht: Tod"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "bard",
@@ -1029,7 +1284,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 3,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "skills",
+        "from": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 3
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "subclassFeature",
@@ -1133,7 +1398,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 1,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Göttliche Ordnung",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "classFeature",
@@ -1147,11 +1423,24 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "cleric.channelDivinity",
+        "amount": 1
       }
     },
     "characterClass": "cleric",
@@ -1385,7 +1674,39 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Beistand",
+              "Schwache Genesung",
+              "Segnen",
+              "Wunden heilen"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Massen-Heilendes Wort",
+              "Wiederbeleben"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Aura des Lebens",
+              "Todesschutz"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Massen-Wunden heilen",
+              "Vollständige Genesung"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "cleric",
@@ -1433,11 +1754,24 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "cleric.channelDivinity",
+        "amount": 1
       }
     },
     "characterClass": "cleric",
@@ -1541,7 +1875,15 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 1,
+            "names": [
+              "Mit Tieren sprechen"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "druid",
@@ -1575,7 +1917,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 1,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Urtümliche Ordnung",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "classFeature",
@@ -1618,7 +1971,15 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Vertrauten finden",
+            "uses": {
+              "resource": "druid.wildShape"
+            },
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -1707,7 +2068,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "classFeature",
     "origin": "Druide",
     "name": "Wilde Wiederkehr",
@@ -1731,7 +2098,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 7,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Elementare Wut",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "classFeature",
@@ -1861,7 +2239,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 3,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Zirkelzauber des Landes",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": true
+    },
     "effects": [],
     "uses": null,
     "kind": "subclassFeature",
@@ -1875,11 +2264,24 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "druid.wildShape",
+        "amount": 1
       }
     },
     "characterClass": "druid",
@@ -1915,7 +2317,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Zirkel des Landes",
     "name": "Natürliche Erholung",
@@ -1940,7 +2348,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "conditionImmunity",
+          "condition": "poisoned"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Zirkel des Landes",
@@ -1953,11 +2371,28 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 99,
+            "perSlotAbove": 0
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 10
+          },
+          "changes": []
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "druid.wildShape",
+        "amount": 1
       }
     },
     "characterClass": "druid",
@@ -1979,11 +2414,25 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "fighter.secondWind",
+        "amount": 1
       }
     },
     "characterClass": "fighter",
@@ -2392,7 +2841,34 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "initiative"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "abilityCheck",
+            "ability": "strength",
+            "skill": "athletics"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Champion",
@@ -2418,7 +2894,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "criticalRange",
+          "minimum": 19
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Champion",
@@ -2506,7 +2992,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "criticalRange",
+          "minimum": 18
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Champion",
@@ -2653,7 +3149,44 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "speed",
+          "operation": "add",
+          "value": 0
+        },
+        "when": "noArmorNoShield",
+        "per": null,
+        "scale": {
+          "kind": "steps",
+          "steps": [
+            [
+              2,
+              3
+            ],
+            [
+              6,
+              4.5
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              14,
+              7.5
+            ],
+            [
+              18,
+              9
+            ]
+          ]
+        }
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Mönch",
@@ -2680,7 +3213,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "classFeature",
     "origin": "Mönch",
     "name": "Unglaublicher Stoffwechsel",
@@ -2952,7 +3491,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "conditions": [
+            "charmed",
+            "frightened",
+            "poisoned"
+          ],
+          "pick": "one"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3008,7 +3562,14 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ]
       }
     },
     "characterClass": "monk",
@@ -3056,11 +3617,90 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "acid"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "bludgeoning"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "cold"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "fire"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "lightning"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "necrotic"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "piercing"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "poison"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "psychic"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "radiant"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "slashing"
+            },
+            {
+              "kind": "damageDefense",
+              "defense": "resistance",
+              "damageType": "thunder"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "monk.focus",
+        "amount": 3
       }
     },
     "characterClass": "monk",
@@ -3121,7 +3761,30 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "dexterity",
+          "operation": "add",
+          "value": 4
+        },
+        "when": null,
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "wisdom",
+          "operation": "add",
+          "value": 4
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Mönch",
@@ -3160,7 +3823,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3174,7 +3847,15 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "abilityModifier",
+        "ability": "wisdom",
+        "bonus": 0,
+        "minimum": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Krieger der Offenen Hand",
     "name": "Unversehrtheit des Körpers",
@@ -3238,11 +3919,24 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "heal",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "paladin.layOnHands",
+        "amount": "entered"
       }
     },
     "characterClass": "paladin",
@@ -3355,8 +4049,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
-        "savingThrows": []
+        "spells": [
+          {
+            "name": "Göttliches Niederstrecken",
+            "uses": 1,
+            "recharge": "longRest"
+          }
+        ],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 2,
+            "names": [
+              "Göttliches Niederstrecken"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "paladin",
@@ -3485,8 +4193,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
-        "savingThrows": []
+        "spells": [
+          {
+            "name": "Reittier finden",
+            "uses": 1,
+            "recharge": "longRest"
+          }
+        ],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 5,
+            "names": [
+              "Reittier finden"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "paladin",
@@ -3521,7 +4243,25 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "d20Bonus",
+          "scope": {
+            "test": "savingThrow"
+          },
+          "amount": 0
+        },
+        "when": null,
+        "per": null,
+        "scale": {
+          "kind": "abilityModifier",
+          "ability": "charisma",
+          "minimum": 1
+        }
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Paladin",
@@ -3573,7 +4313,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "conditionImmunity",
+          "condition": "frightened"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Paladin",
@@ -3599,7 +4349,19 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "weaponDamageDice",
+          "dice": "1W8",
+          "damageType": "radiant",
+          "when": "meleeWeapon"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Paladin",
@@ -3612,11 +4374,32 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "removeConditions",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0
+          },
+          "conditions": [
+            "stunned",
+            "charmed",
+            "blinded",
+            "paralyzed",
+            "deafened",
+            "frightened"
+          ],
+          "pick": "one"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "paladin.layOnHands",
+        "amount": 5
       }
     },
     "characterClass": "paladin",
@@ -3690,11 +4473,45 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [],
+          "scaled": [
+            {
+              "change": {
+                "kind": "d20Bonus",
+                "scope": {
+                  "test": "attackRoll"
+                },
+                "amount": 0
+              },
+              "value": {
+                "kind": "abilityModifier",
+                "ability": "charisma",
+                "minimum": 1
+              }
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "paladin.channelDivinity",
+        "amount": 1
       }
     },
     "characterClass": "paladin",
@@ -3720,7 +4537,44 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Schild des Glaubens",
+              "Schutz vor Gut und Böse"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Beistand",
+              "Zone der Wahrheit"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Leuchtfeuer der Hoffnung",
+              "Magie bannen"
+            ]
+          },
+          {
+            "minLevel": 13,
+            "names": [
+              "Bewegungsfreiheit",
+              "Hüter des Glaubens"
+            ]
+          },
+          {
+            "minLevel": 17,
+            "names": [
+              "Flammenschlag",
+              "Heiliges Gespräch"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "paladin",
@@ -3755,7 +4609,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "conditionImmunity",
+          "condition": "charmed"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Schwur der Hingabe",
@@ -3794,7 +4658,30 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "savingThrow",
+                "against": "fiendsAndUndead"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -3808,7 +4695,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Schwur der Hingabe",
     "name": "Heiliger Nimbus",
@@ -3823,8 +4716,24 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
-        "savingThrows": []
+        "spells": [
+          {
+            "name": "Zeichen des Jägers",
+            "uses": {
+              "resource": "ranger.favoredEnemy"
+            },
+            "recharge": "longRest"
+          }
+        ],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 1,
+            "names": [
+              "Zeichen des Jägers"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "ranger",
@@ -3910,7 +4819,16 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 2,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "expertise"
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "classFeature",
@@ -4051,7 +4969,39 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "speed",
+          "operation": "add",
+          "value": 3
+        },
+        "when": "noHeavyArmor",
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "movement",
+          "mode": "climb",
+          "value": "walking"
+        },
+        "when": "noHeavyArmor",
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "movement",
+          "mode": "swim",
+          "value": "walking"
+        },
+        "when": "noHeavyArmor",
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Waldläufer",
@@ -4099,7 +5049,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "temporaryHitPoints",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4113,7 +5073,15 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "abilityModifier",
+        "ability": "wisdom",
+        "bonus": 0,
+        "minimum": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "classFeature",
     "origin": "Waldläufer",
     "name": "Unermüdlichkeit",
@@ -4151,7 +5119,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 1
+          },
+          "changes": [],
+          "condition": "invisible"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4165,7 +5148,15 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "abilityModifier",
+        "ability": "wisdom",
+        "bonus": 0,
+        "minimum": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "classFeature",
     "origin": "Waldläufer",
     "name": "Naturschleier",
@@ -4216,7 +5207,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "blindsight",
+          "value": 9
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Waldläufer",
@@ -4585,7 +5587,35 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 1
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "attackRoll"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "stat",
+              "stat": "speed",
+              "operation": "set",
+              "value": 0
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -4728,7 +5758,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "minimumRoll",
+          "scope": {
+            "test": "abilityCheck"
+          },
+          "value": 10,
+          "proficientOnly": true
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "classFeature",
     "origin": "Schurke",
@@ -4797,7 +5841,10 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [
+          "wisdom",
+          "charisma"
+        ]
       }
     },
     "characterClass": "rogue",
@@ -4936,7 +5983,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "movement",
+          "mode": "climb",
+          "value": "walking"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Dieb",
@@ -5053,11 +6111,36 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 10
+          },
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "spellSaveDc",
+              "operation": "add",
+              "value": 1
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
         "savingThrows": []
+      },
+      "cost": {
+        "pool": "sorcerer.innateSorcery",
+        "amount": 1
       }
     },
     "characterClass": "sorcerer",
@@ -5221,7 +6304,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "classFeature",
     "origin": "Zauberer",
     "name": "Zaubereiauffrischung",
@@ -5369,7 +6458,39 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Befehl",
+              "Chromatische Kugel",
+              "Drachenodem",
+              "Gestalt verändern"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Flug",
+              "Furcht"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Arkanes Auge",
+              "Monster bezaubern"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Drachen herbeirufen",
+              "Sagenkunde"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "sorcerer",
@@ -5403,7 +6524,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 6,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Elementare Affinität",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "subclassFeature",
@@ -5417,7 +6549,27 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 18
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5431,10 +6583,16 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Drakonische Zauberei",
-    "name": "Drachenflügel",
+    "name": "Drachenflügel",
     "description": "Als Bonusaktion kannst du drakonische Flügel auf deinem Rücken erscheinen lassen. Sie bleiben eine Stunde lang bestehen, oder bis du sie verwirfst (keine Aktion erforderlich). Für die Wirkungsdauer hast du eine Flugbewegungsrate von 18 Metern.\n\nDu kannst dieses Merkmal erst nach einer langen Rast erneut verwenden, es sei denn, du verbrauchst 3 Zaubereipunkte (keine Aktion erforderlich), um die Anwendung wiederherzustellen."
   },
   {
@@ -5446,7 +6604,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Drachen herbeirufen",
+            "uses": 1,
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -5613,8 +6777,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
-        "savingThrows": []
+        "spells": [
+          {
+            "name": "Kontakt zu anderen Ebenen",
+            "uses": 1,
+            "recharge": "longRest"
+          }
+        ],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 9,
+            "names": [
+              "Kontakt zu anderen Ebenen"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "warlock",
@@ -5714,7 +6892,20 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "temporaryHitPoints",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": {
+            "perLevel": 1,
+            "ability": "charisma"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5744,7 +6935,39 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "toggles": [],
       "grants": {
         "spells": [],
-        "savingThrows": []
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Befehl",
+              "Brennende Hände",
+              "Einflüsterung",
+              "Sengender Strahl"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Feuerball",
+              "Stinkende Wolke"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Feuerschild",
+              "Feuerwand"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Geas",
+              "Insektenplage"
+            ]
+          }
+        ]
       }
     },
     "characterClass": "warlock",
@@ -5780,7 +7003,15 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "abilityModifier",
+        "ability": "charisma",
+        "bonus": 0,
+        "minimum": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Unhold-Schutzherr",
     "name": "Schicksal des Dunklen Meisters",
@@ -5792,7 +7023,143 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [],
+          "variants": [
+            {
+              "name": "Säure",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "acid"
+                }
+              ]
+            },
+            {
+              "name": "Wucht",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "bludgeoning"
+                }
+              ]
+            },
+            {
+              "name": "Kälte",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "cold"
+                }
+              ]
+            },
+            {
+              "name": "Feuer",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "fire"
+                }
+              ]
+            },
+            {
+              "name": "Blitz",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "lightning"
+                }
+              ]
+            },
+            {
+              "name": "Nekrotisch",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "necrotic"
+                }
+              ]
+            },
+            {
+              "name": "Stich",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "piercing"
+                }
+              ]
+            },
+            {
+              "name": "Gift",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "poison"
+                }
+              ]
+            },
+            {
+              "name": "Psychisch",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "psychic"
+                }
+              ]
+            },
+            {
+              "name": "Gleißend",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "radiant"
+                }
+              ]
+            },
+            {
+              "name": "Hieb",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "slashing"
+                }
+              ]
+            },
+            {
+              "name": "Schall",
+              "changes": [
+                {
+                  "kind": "damageDefense",
+                  "defense": "resistance",
+                  "damageType": "thunder"
+                }
+              ]
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -5832,7 +7199,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "kind": "subclassFeature",
     "origin": "Unhold-Schutzherr",
     "name": "Schlund des Wahnsinns",
@@ -5934,7 +7307,16 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 2,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "expertise"
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "kind": "classFeature",
@@ -6237,7 +7619,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Schweben",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6263,7 +7651,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Sprung",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6326,7 +7720,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": "Ab 9. Hexenmeisterstufe, Anrufung Pakt des Buches",
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "name": "Gabe der Beschützer",
     "kind": "classFeature",
     "origin": "Schauerliche Anrufung",
@@ -6367,7 +7767,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Wasser atmen",
+            "uses": 1,
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6377,7 +7783,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": "Ab 5. Hexenmeisterstufe",
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "movement",
+          "mode": "swim",
+          "value": "walking"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Gabe der Tiefen",
     "kind": "classFeature",
@@ -6419,7 +7836,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Mit Toten sprechen",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6431,7 +7854,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "choice": null,
     "effects": [],
     "uses": null,
-    "name": "Grabesflüstern",
+    "name": "Grabesflüstern",
     "kind": "classFeature",
     "origin": "Schauerliche Anrufung",
     "description": "Du kannst Mit Toten sprechen wirken, ohne einen Zauberplatz zu verbrauchen."
@@ -6455,7 +7878,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": "Ab 15. Hexenmeisterstufe",
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "truesight",
+          "value": 9
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Hexensicht",
     "kind": "classFeature",
@@ -6506,7 +7940,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": 2,
     "featCategory": null,
     "prerequisite": "Ab 2. Hexenmeisterstufe",
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "feats",
+        "category": "origin"
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Lektionen der Ältesten",
@@ -6523,7 +7967,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Selbstverkleidung",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6549,7 +7999,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Gestalt verändern",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6575,7 +8031,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Unsichtbarkeit",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6601,7 +8063,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Lautloses Trugbild",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6653,7 +8121,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Vertrauten finden",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6731,7 +8205,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Magierrüstung",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6793,7 +8273,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "ability": "constitution",
+            "against": "concentration"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Schauerlicher Verstand",
     "kind": "classFeature",
@@ -6819,7 +8314,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": "Ab 2. Hexenmeisterstufe",
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 36
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Teufelssicht",
     "kind": "classFeature",
@@ -6861,7 +8367,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Falsches Leben",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -6913,7 +8425,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Arkanes Auge",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -7234,7 +8752,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Drakonische Abstammung",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Drakonische Abstammung",
@@ -7248,7 +8777,27 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": "walking"
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7262,7 +8811,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "name": "Drakonischer Flug",
     "kind": "speciesTrait",
     "origin": "Drachenblütiger",
@@ -7287,7 +8842,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 18
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Dunkelsicht",
     "kind": "speciesTrait",
@@ -7370,7 +8936,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 18
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Dunkelsicht",
     "kind": "speciesTrait",
@@ -7395,7 +8972,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Elfische Abstammung",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Elfische Abstammung",
@@ -7422,7 +9010,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "against": "charmed"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Feenblut",
     "kind": "speciesTrait",
@@ -7447,7 +9049,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "skills",
+        "from": [
+          "insight",
+          "survival",
+          "perception"
+        ]
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Scharfe Sinne",
@@ -7500,7 +9116,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 18
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Dunkelsicht",
     "kind": "speciesTrait",
@@ -7525,7 +9152,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Gnomische Abstammung",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Gnomische Abstammung",
@@ -7534,15 +9172,26 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "description": "Du bist Teil einer Abstammungslinie, die dir übernatürliche Fähigkeiten gewährt. Wähle eine der folgenden Optionen aus. Charisma, Intelligenz oder Weisheit ist dein Attribut zum Wirken der Zauber dieser Abstammungslinie (wähle das Attribut aus, wenn du dich für eine Linie entscheidest)."
   },
   {
-    "id": "2024:gnom-felsengnom",
-    "slug": "gnom-felsengnom",
+    "id": "2024:gnomische-abstammung-felsengnom",
+    "slug": "gnomische-abstammung-felsengnom",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Ausbessern",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Taschenspielerei",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -7556,19 +9205,30 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Felsengnom",
     "kind": "speciesTrait",
-    "origin": "Gnom",
+    "origin": "Gnomische Abstammung",
     "description": "Du kennst die Zaubertricks Ausbessern und Taschenspielerei. Außerdem kannst du zehn Minuten mit dem Zaubertrick Taschenspielerei verbringen, um ein winziges Uhrwerkgerät (RK 5, 1 TP) zu bauen, beispielsweise ein Spielzeug, einen Anzünder oder eine Spieluhr. Bestimme die Funktion des Geräts, indem du einen Effekt von Taschenspielerei auswählst. Das Gerät erzeugt den Effekt, wann immer du – oder eine andere Kreatur – eine Bonusaktion ausführst, um es mit einer Berührung zu aktivieren. Wenn der ausgewählte Effekt Optionen aufweist, entscheidest du dich für eine dieser Optionen, wenn du das Gerät baust. Beispiel: Wenn du den Entfachen- und Löschen-Effekt des Zaubers auswählst, entscheidest du, ob das Gerät Feuer entfacht oder löscht – das Gerät tut nicht beides. Du kannst bis zu drei dieser Geräte gleichzeitig verfügbar haben. Jedes Gerät fällt entweder acht Stunden nach seiner Erschaffung oder dann auseinander, wenn du es mit einer Berührung (eine Verwenden-Aktion) zerlegst."
   },
   {
-    "id": "2024:gnom-waldgnom",
-    "slug": "gnom-waldgnom",
+    "id": "2024:gnomische-abstammung-waldgnom",
+    "slug": "gnomische-abstammung-waldgnom",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Einfache Illusion",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Mit Tieren sprechen",
+            "uses": "proficiencyBonus",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -7582,7 +9242,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Waldgnom",
     "kind": "speciesTrait",
-    "origin": "Gnom",
+    "origin": "Gnomische Abstammung",
     "description": "Du kennst den Zaubertrick Einfache Illusion. Außerdem hast du den Zauber Mit Tieren sprechen stets vorbereitet. Die Anzahl der Male, die du den Zauber ohne Zauberplatz wirken kannst, entspricht deinem Übungsbonus.\n\nDu erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück. Du kannst den Zauber auch mit einem verfügbaren Zauberplatz wirken."
   },
   {
@@ -7604,7 +9264,47 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "ability": "charisma"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "ability": "intelligence"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "ability": "wisdom"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Gnomische Gerissenheit",
     "kind": "speciesTrait",
@@ -7617,7 +9317,36 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "abilityCheck",
+                "ability": "strength"
+              },
+              "mode": "advantage"
+            },
+            {
+              "kind": "stat",
+              "stat": "speed",
+              "operation": "add",
+              "value": 3
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7631,7 +9360,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "name": "Große Gestalt",
     "kind": "speciesTrait",
     "origin": "Goliath",
@@ -7656,7 +9391,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "abilityCheck",
+            "against": "grappled"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Kräftiger Körperbau",
     "kind": "speciesTrait",
@@ -7681,17 +9430,33 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Riesische Abstammung",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "proficiencyBonus"
+      },
+      "recharge": "longRest"
+    },
     "name": "Riesische Abstammung",
     "kind": "speciesTrait",
     "origin": "Goliath",
     "description": "Du stammst von Riesen ab. Wähle einen der folgenden Vorzüge als übernatürliche Gabe durch deine Abstammung aus. Die Anzahl der möglichen Anwendungen dieses Vorzugs entspricht deinem Übungsbonus. Du erhältst alle verbrauchten Anwendungen nach einer langen Rast zurück."
   },
   {
-    "id": "2024:goliath-eiseskaelte-frostriese",
-    "slug": "goliath-eiseskaelte-frostriese",
+    "id": "2024:riesische-abstammung-eiseskaelte-frostriese",
+    "slug": "riesische-abstammung-eiseskaelte-frostriese",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
@@ -7712,12 +9477,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Eiseskälte (Frostriese)",
     "kind": "speciesTrait",
-    "origin": "Goliath",
+    "origin": "Riesische Abstammung",
     "description": "Wenn du ein Ziel mit einem Angriffswurf triffst und ihm Schaden zufügst, kannst du ihm zusätzlich 1W6 Kälteschaden zufügen und seine Bewegungsrate bis zum Beginn deines nächsten Zugs um drei Meter verringern."
   },
   {
-    "id": "2024:goliath-felsenfestigkeit-steinriese",
-    "slug": "goliath-felsenfestigkeit-steinriese",
+    "id": "2024:riesische-abstammung-felsenfestigkeit-steinriese",
+    "slug": "riesische-abstammung-felsenfestigkeit-steinriese",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
@@ -7738,12 +9503,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Felsenfestigkeit (Steinriese)",
     "kind": "speciesTrait",
-    "origin": "Goliath",
+    "origin": "Riesische Abstammung",
     "description": "Wenn du Schaden erleidest, kannst du eine Reaktion ausführen, um mit 1W12 zu würfeln. Füge dem Ergebnis deinen Konstitutionsmodifikator hinzu und ziehe die Summe vom erlittenen Schaden ab."
   },
   {
-    "id": "2024:goliath-feuersbrunst-feuerriese",
-    "slug": "goliath-feuersbrunst-feuerriese",
+    "id": "2024:riesische-abstammung-feuersbrunst-feuerriese",
+    "slug": "riesische-abstammung-feuersbrunst-feuerriese",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
@@ -7764,12 +9529,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Feuersbrunst (Feuerriese)",
     "kind": "speciesTrait",
-    "origin": "Goliath",
+    "origin": "Riesische Abstammung",
     "description": "Wenn du ein Ziel mit einem Angriffswurf triffst und ihm Schaden zufügst, kannst du ihm zusätzlich 1W10 Feuerschaden zufügen."
   },
   {
-    "id": "2024:goliath-huegelsturz-huegelriese",
-    "slug": "goliath-huegelsturz-huegelriese",
+    "id": "2024:riesische-abstammung-huegelsturz-huegelriese",
+    "slug": "riesische-abstammung-huegelsturz-huegelriese",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
@@ -7790,12 +9555,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Hügelsturz (Hügelriese)",
     "kind": "speciesTrait",
-    "origin": "Goliath",
+    "origin": "Riesische Abstammung",
     "description": "Wenn du eine Kreatur von höchstens großer Größe mit einem Angriffswurf triffst und ihr Schaden zufügst, kannst du sie außerdem umstoßen."
   },
   {
-    "id": "2024:goliath-sturmdonner-sturmriese",
-    "slug": "goliath-sturmdonner-sturmriese",
+    "id": "2024:riesische-abstammung-sturmdonner-sturmriese",
+    "slug": "riesische-abstammung-sturmdonner-sturmriese",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
@@ -7816,12 +9581,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Sturmdonner (Sturmriese)",
     "kind": "speciesTrait",
-    "origin": "Goliath",
+    "origin": "Riesische Abstammung",
     "description": "Wenn dir eine Kreatur im Abstand von bis zu 18 Metern von dir Schaden zufügt, kannst du eine Reaktion ausführen, um dieser Kreatur 1W8 Schallschaden zuzufügen."
   },
   {
-    "id": "2024:goliath-wolkensprung-wolkenriese",
-    "slug": "goliath-wolkensprung-wolkenriese",
+    "id": "2024:riesische-abstammung-wolkensprung-wolkenriese",
+    "slug": "riesische-abstammung-wolkensprung-wolkenriese",
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
@@ -7842,7 +9607,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "uses": null,
     "name": "Wolkensprung (Wolkenriese)",
     "kind": "speciesTrait",
-    "origin": "Goliath",
+    "origin": "Riesische Abstammung",
     "description": "Als Bonusaktion kannst du dich auf magische Art bis zu neun Meter weit in einen freien Bereich teleportieren, den du sehen kannst."
   },
   {
@@ -7942,7 +9707,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "against": "frightened"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Tapferkeit",
     "kind": "speciesTrait",
@@ -7993,7 +9772,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "skills",
+        "from": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Geschickt",
@@ -8019,7 +9808,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "feats",
+        "category": "origin"
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Vielseitig",
@@ -8033,7 +9832,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "temporaryHitPoints",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "amount": "entered"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8047,7 +9856,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "proficiencyBonus"
+      },
+      "recharge": "shortRest"
+    },
     "name": "Adrenalinrausch",
     "kind": "speciesTrait",
     "origin": "Ork",
@@ -8072,7 +9886,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 36
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Dunkelsicht",
     "kind": "speciesTrait",
@@ -8099,7 +9924,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "recharge": "longRest"
+    },
     "name": "Durchhaltevermögen",
     "kind": "speciesTrait",
     "origin": "Ork",
@@ -8114,7 +9945,13 @@ export const SRD521_FEATURES: readonly Feature[] = [
       "actions": [],
       "toggles": [],
       "grants": {
-        "spells": [],
+        "spells": [
+          {
+            "name": "Thaumaturgie",
+            "uses": "atWill",
+            "recharge": "longRest"
+          }
+        ],
         "savingThrows": []
       }
     },
@@ -8150,7 +9987,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 18
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Dunkelsicht",
     "kind": "speciesTrait",
@@ -8175,7 +10023,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": null,
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "options",
+        "origin": "Unholdisches Erbe",
+        "names": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "name": "Unholdisches Erbe",
@@ -8202,7 +10061,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 36
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Dunkelsicht",
     "kind": "speciesTrait",
@@ -8215,7 +10085,27 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": 100
+          },
+          "changes": [
+            {
+              "kind": "sense",
+              "sense": "tremorsense",
+              "value": 18
+            }
+          ]
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8229,7 +10119,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "prerequisite": null,
     "choice": null,
     "effects": [],
-    "uses": null,
+    "uses": {
+      "count": {
+        "kind": "proficiencyBonus"
+      },
+      "recharge": "longRest"
+    },
     "name": "Steingespür",
     "kind": "speciesTrait",
     "origin": "Zwerg",
@@ -8254,7 +10149,31 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "poison"
+        },
+        "when": null,
+        "per": null
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "rollMode",
+          "scope": {
+            "test": "savingThrow",
+            "against": "poisoned"
+          },
+          "mode": "advantage"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Zwergische Unverwüstlichkeit",
     "kind": "speciesTrait",
@@ -8317,7 +10236,17 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": "origin",
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "skills",
+        "from": null
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 3
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "description": "Du bist in drei Fertigkeiten oder Werkzeugen deiner Wahl in beliebiger Kombination geübt.\n\n**Kann wiederholt werden:** Du kannst dieses Talent mehr als einmal verwenden.",
@@ -8649,7 +10578,22 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "source": "srd521",
     "edition": "2024",
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "effect",
+          "targets": {
+            "allies": 1,
+            "perSlotAbove": 0,
+            "self": true
+          },
+          "duration": {
+            "concentration": false,
+            "rounds": null
+          },
+          "changes": [],
+          "condition": "invisible"
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -8740,7 +10684,18 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": "epicBoon",
     "prerequisite": "min. 19. Stufe",
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "truesight",
+          "value": 18
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "description": "Du erhältst folgende Vorzüge:\n\n**Attributswerterhöhung:** Ein Attributswert deiner Wahl wird um 1 Punkt erhöht (auf höchstens 30).\n\n**Wahrer Blick:** Du hast Wahrer Blick mit einer Reichweite von 18 Metern.",
     "name": "Gabe des Wahren Blicks",
@@ -8772,5 +10727,1325 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "name": "Gabe der Zaubererinnerung",
     "kind": "feat",
     "origin": ""
+  },
+  {
+    "id": "2024:urtuemliche-ordnung-magier",
+    "slug": "urtuemliche-ordnung-magier",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 1,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "d20Bonus",
+          "scope": {
+            "test": "abilityCheck",
+            "skill": "arcana"
+          },
+          "amount": 0
+        },
+        "when": null,
+        "per": null,
+        "scale": {
+          "kind": "abilityModifier",
+          "ability": "wisdom",
+          "minimum": 1
+        }
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "d20Bonus",
+          "scope": {
+            "test": "abilityCheck",
+            "skill": "nature"
+          },
+          "amount": 0
+        },
+        "when": null,
+        "per": null,
+        "scale": {
+          "kind": "abilityModifier",
+          "ability": "wisdom",
+          "minimum": 1
+        }
+      }
+    ],
+    "uses": null,
+    "kind": "classFeature",
+    "origin": "Urtümliche Ordnung",
+    "name": "Magier",
+    "description": "**Magier:** Du kennst einen zusätzlichen Zaubertrick aus der Zauberliste des Druiden. Außerdem gibt dir deine mystische Verbindung mit der Natur einen Bonus auf deine Intelligenzwürfe (Arkane Kunde oder Naturkunde). Dieser Bonus entspricht deinem Weisheitsmodifikator (mindestens +1)."
+  },
+  {
+    "id": "2024:urtuemliche-ordnung-waechter",
+    "slug": "urtuemliche-ordnung-waechter",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 1,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "classFeature",
+    "origin": "Urtümliche Ordnung",
+    "name": "Wächter",
+    "description": "**Wächter:** Du wurdest für den Kampf ausgebildet, daher hast du Übung im Umgang mit Kriegswaffen und Vertrautheit mit mittelschwerer Rüstung."
+  },
+  {
+    "id": "2024:elementare-wut-verstaerkte-zaubertricks",
+    "slug": "elementare-wut-verstaerkte-zaubertricks",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 7,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "classFeature",
+    "origin": "Elementare Wut",
+    "name": "Verstärkte Zaubertricks",
+    "description": "**Verstärkte Zaubertricks:** Füge dem Schaden, den du mit Druidenzaubertricks bewirkst, deinen Weisheitsmodifikator hinzu."
+  },
+  {
+    "id": "2024:elementare-wut-urschlag",
+    "slug": "elementare-wut-urschlag",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 7,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "classFeature",
+    "origin": "Elementare Wut",
+    "name": "Urschlag",
+    "description": "**Urschlag:** Einmal in jedem deiner Züge kannst du, wenn du eine Kreatur mit einem Angriffswurf triffst, den du mit einer Waffe oder in Tiergestalt mit dem Angriff des Tieres ausführst, dem Ziel zusätzlich 1W8 Blitz-, Feuer-, Kälte- oder Schallschaden (nach deiner Wahl) zufügen."
+  },
+  {
+    "id": "2024:zirkelzauber-des-landes-gemaessigtes-land",
+    "slug": "zirkelzauber-des-landes-gemaessigtes-land",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Nebelschritt",
+              "Schlaf",
+              "Schockgriff"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Blitz"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Bewegungsfreiheit"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Baumwandeln"
+            ]
+          }
+        ]
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 3,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Zirkelzauber des Landes",
+    "name": "Gemäßigtes Land",
+    "description": ""
+  },
+  {
+    "id": "2024:zirkelzauber-des-landes-polares-land",
+    "slug": "zirkelzauber-des-landes-polares-land",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Kältestrahl",
+              "Nebelwolke",
+              "Person festhalten"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Schneesturm"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Eissturm"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Kältekegel"
+            ]
+          }
+        ]
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 3,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Zirkelzauber des Landes",
+    "name": "Polares Land",
+    "description": ""
+  },
+  {
+    "id": "2024:zirkelzauber-des-landes-trockenes-land",
+    "slug": "zirkelzauber-des-landes-trockenes-land",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Brennende Hände",
+              "Feuerpfeil",
+              "Verschwimmen"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Feuerball"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Dürre"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Steinwand"
+            ]
+          }
+        ]
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 3,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Zirkelzauber des Landes",
+    "name": "Trockenes Land",
+    "description": ""
+  },
+  {
+    "id": "2024:zirkelzauber-des-landes-tropisches-land",
+    "slug": "zirkelzauber-des-landes-tropisches-land",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": [],
+        "preparedSpells": [
+          {
+            "minLevel": 3,
+            "names": [
+              "Säurespritzer",
+              "Strahl der Übelkeit"
+            ]
+          },
+          {
+            "minLevel": 5,
+            "names": [
+              "Stinkende Wolke"
+            ]
+          },
+          {
+            "minLevel": 7,
+            "names": [
+              "Verwandlung"
+            ]
+          },
+          {
+            "minLevel": 9,
+            "names": [
+              "Insektenplage"
+            ]
+          }
+        ]
+      }
+    },
+    "characterClass": "druid",
+    "species": null,
+    "level": 3,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Zirkelzauber des Landes",
+    "name": "Tropisches Land",
+    "description": ""
+  },
+  {
+    "id": "2024:elementare-affinitaet-blitz",
+    "slug": "elementare-affinitaet-blitz",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "sorcerer",
+    "species": null,
+    "level": 6,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "lightning"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Elementare Affinität",
+    "name": "Blitz",
+    "description": "Resistenz gegen Blitz"
+  },
+  {
+    "id": "2024:elementare-affinitaet-feuer",
+    "slug": "elementare-affinitaet-feuer",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "sorcerer",
+    "species": null,
+    "level": 6,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "fire"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Elementare Affinität",
+    "name": "Feuer",
+    "description": "Resistenz gegen Feuer"
+  },
+  {
+    "id": "2024:elementare-affinitaet-gift",
+    "slug": "elementare-affinitaet-gift",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "sorcerer",
+    "species": null,
+    "level": 6,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "poison"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Elementare Affinität",
+    "name": "Gift",
+    "description": "Resistenz gegen Gift"
+  },
+  {
+    "id": "2024:elementare-affinitaet-kaelte",
+    "slug": "elementare-affinitaet-kaelte",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "sorcerer",
+    "species": null,
+    "level": 6,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "cold"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Elementare Affinität",
+    "name": "Kälte",
+    "description": "Resistenz gegen Kälte"
+  },
+  {
+    "id": "2024:elementare-affinitaet-saeure",
+    "slug": "elementare-affinitaet-saeure",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "sorcerer",
+    "species": null,
+    "level": 6,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "acid"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "subclassFeature",
+    "origin": "Elementare Affinität",
+    "name": "Säure",
+    "description": "Resistenz gegen Säure"
+  },
+  {
+    "id": "2024:drakonische-abstammung-blau",
+    "slug": "drakonische-abstammung-blau",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "lightning"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Blau",
+    "description": "Blau: Blitz"
+  },
+  {
+    "id": "2024:drakonische-abstammung-bronze",
+    "slug": "drakonische-abstammung-bronze",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "lightning"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Bronze",
+    "description": "Bronze: Blitz"
+  },
+  {
+    "id": "2024:drakonische-abstammung-gold",
+    "slug": "drakonische-abstammung-gold",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "fire"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Gold",
+    "description": "Gold: Feuer"
+  },
+  {
+    "id": "2024:drakonische-abstammung-gruen",
+    "slug": "drakonische-abstammung-gruen",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "poison"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Grün",
+    "description": "Grün: Gift"
+  },
+  {
+    "id": "2024:drakonische-abstammung-kupfer",
+    "slug": "drakonische-abstammung-kupfer",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "acid"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Kupfer",
+    "description": "Kupfer: Säure"
+  },
+  {
+    "id": "2024:drakonische-abstammung-messing",
+    "slug": "drakonische-abstammung-messing",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "fire"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Messing",
+    "description": "Messing: Feuer"
+  },
+  {
+    "id": "2024:drakonische-abstammung-rot",
+    "slug": "drakonische-abstammung-rot",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "fire"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Rot",
+    "description": "Rot: Feuer"
+  },
+  {
+    "id": "2024:drakonische-abstammung-schwarz",
+    "slug": "drakonische-abstammung-schwarz",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "acid"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Schwarz",
+    "description": "Schwarz: Säure"
+  },
+  {
+    "id": "2024:drakonische-abstammung-silber",
+    "slug": "drakonische-abstammung-silber",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "cold"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Silber",
+    "description": "Silber: Kälte"
+  },
+  {
+    "id": "2024:drakonische-abstammung-weiss",
+    "slug": "drakonische-abstammung-weiss",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Drachenblütiger",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "cold"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Drakonische Abstammung",
+    "name": "Weiß",
+    "description": "Weiß: Kälte"
+  },
+  {
+    "id": "2024:elfische-abstammung-drow",
+    "slug": "elfische-abstammung-drow",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [
+          {
+            "name": "Tanzende Lichter",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Feenfeuer",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 3
+          },
+          {
+            "name": "Dunkelheit",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 5
+          }
+        ],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Elf",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "sense",
+          "sense": "darkvision",
+          "value": 36
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Elfische Abstammung",
+    "name": "Drow",
+    "description": "Die Reichweite deiner Dunkelsicht ist auf 36 Meter erhöht. Außerdem kennst du den Zaubertrick Tanzende Lichter. 3. Stufe: Feenfeuer. 5. Stufe: Dunkelheit."
+  },
+  {
+    "id": "2024:elfische-abstammung-hochelf",
+    "slug": "elfische-abstammung-hochelf",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [
+          {
+            "name": "Taschenspielerei",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Magie entdecken",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 3
+          },
+          {
+            "name": "Nebelschritt",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 5
+          }
+        ],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Elf",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Elfische Abstammung",
+    "name": "Hochelf",
+    "description": "Du kennst den Zaubertrick Taschenspielerei. Wann immer du eine lange Rast beendest, kannst du diesen Zaubertrick durch einen anderen Zaubertrick von der Zauberliste des Magiers ersetzen. 3. Stufe: Magie entdecken. 5. Stufe: Nebelschritt."
+  },
+  {
+    "id": "2024:elfische-abstammung-waldelf",
+    "slug": "elfische-abstammung-waldelf",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [
+          {
+            "name": "Druidenkunst",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Lange Schritte",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 3
+          },
+          {
+            "name": "Spurloses Gehen",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 5
+          }
+        ],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Elf",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "stat",
+          "stat": "speed",
+          "operation": "atLeast",
+          "value": 10
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Elfische Abstammung",
+    "name": "Waldelf",
+    "description": "Deine Bewegungsrate ist auf zehn Meter erhöht. Außerdem kennst du den Zaubertrick Druidenkunst. 3. Stufe: Lange Schritte. 5. Stufe: Spurloses Gehen."
+  },
+  {
+    "id": "2024:unholdisches-erbe-abyssisch",
+    "slug": "unholdisches-erbe-abyssisch",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [
+          {
+            "name": "Gift versprühen",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Strahl der Übelkeit",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 3
+          },
+          {
+            "name": "Person festhalten",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 5
+          }
+        ],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Tiefling",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "poison"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Unholdisches Erbe",
+    "name": "Abyssisch",
+    "description": "Du bist gegen Giftschaden resistent. Außerdem kennst du den Zaubertrick Gift versprühen. 3. Stufe: Strahl der Übelkeit. 5. Stufe: Person festhalten."
+  },
+  {
+    "id": "2024:unholdisches-erbe-chthonisch",
+    "slug": "unholdisches-erbe-chthonisch",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [
+          {
+            "name": "Kalte Hand",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Falsches Leben",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 3
+          },
+          {
+            "name": "Schwächestrahl",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 5
+          }
+        ],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Tiefling",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "necrotic"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Unholdisches Erbe",
+    "name": "Chthonisch",
+    "description": "Du bist gegen nekrotischen Schaden resistent. Außerdem kennst du den Zaubertrick Kalte Hand. 3. Stufe: Falsches Leben. 5. Stufe: Schwächestrahl."
+  },
+  {
+    "id": "2024:unholdisches-erbe-infernalisch",
+    "slug": "unholdisches-erbe-infernalisch",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [
+          {
+            "name": "Feuerpfeil",
+            "uses": "atWill",
+            "recharge": "longRest"
+          },
+          {
+            "name": "Höllischer Tadel",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 3
+          },
+          {
+            "name": "Dunkelheit",
+            "uses": 1,
+            "recharge": "longRest",
+            "minLevel": 5
+          }
+        ],
+        "savingThrows": []
+      }
+    },
+    "characterClass": null,
+    "species": "Tiefling",
+    "level": null,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "damageDefense",
+          "defense": "resistance",
+          "damageType": "fire"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
+    "uses": null,
+    "kind": "speciesTrait",
+    "origin": "Unholdisches Erbe",
+    "name": "Infernalisch",
+    "description": "Du bist gegen Feuerschaden resistent. Außerdem kennst du den Zaubertrick Feuerpfeil. 3. Stufe: Höllischer Tadel. 5. Stufe: Dunkelheit."
+  },
+  {
+    "id": "2024:goettliche-ordnung-beschuetzer",
+    "slug": "goettliche-ordnung-beschuetzer",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "cleric",
+    "species": null,
+    "level": 1,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [],
+    "uses": null,
+    "kind": "classFeature",
+    "origin": "Göttliche Ordnung",
+    "name": "Beschützer",
+    "description": "Du wurdest für den Kampf ausgebildet, daher hast du Übung im Umgang mit Kriegswaffen und Vertrautheit mit schwerer Rüstung."
+  },
+  {
+    "id": "2024:goettliche-ordnung-thaumaturg",
+    "slug": "goettliche-ordnung-thaumaturg",
+    "source": "srd521",
+    "edition": "2024",
+    "mechanics": {
+      "actions": [],
+      "toggles": [],
+      "grants": {
+        "spells": [],
+        "savingThrows": []
+      }
+    },
+    "characterClass": "cleric",
+    "species": null,
+    "level": 1,
+    "featCategory": null,
+    "prerequisite": null,
+    "choice": null,
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "d20Bonus",
+          "scope": {
+            "test": "abilityCheck",
+            "skill": "arcana"
+          },
+          "amount": 0
+        },
+        "when": null,
+        "per": null,
+        "scale": {
+          "kind": "abilityModifier",
+          "ability": "wisdom",
+          "minimum": 1
+        }
+      },
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "d20Bonus",
+          "scope": {
+            "test": "abilityCheck",
+            "skill": "religion"
+          },
+          "amount": 0
+        },
+        "when": null,
+        "per": null,
+        "scale": {
+          "kind": "abilityModifier",
+          "ability": "wisdom",
+          "minimum": 1
+        }
+      }
+    ],
+    "uses": null,
+    "kind": "classFeature",
+    "origin": "Göttliche Ordnung",
+    "name": "Thaumaturg",
+    "description": "Du kennst einen zusätzlichen Zaubertrick aus der Zauberliste des Klerikers.\n\nAußerdem gibt dir deine mystische Verbindung mit dem Göttlichen einen Bonus auf deine Intelligenzwürfe (Arkane Kunde oder Religion). Dieser Bonus entspricht deinem Weisheitsmodifikator (mindestens +1)."
   }
 ];

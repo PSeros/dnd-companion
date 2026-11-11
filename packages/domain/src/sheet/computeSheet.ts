@@ -12,11 +12,12 @@ import { SKILL_ABILITIES, type Skill, SKILLS } from '../proficiency/skill';
 import { EXHAUSTION_DEATH_LEVEL } from '../ruleset/exhaustion';
 import type { Ruleset } from '../ruleset/ruleset';
 import { spellAttackBonus, spellSaveDc } from '../spellcasting/spellcastingProgression';
-import { d20AdjustmentFor } from './d20Adjustment';
+import { d20AdjustmentFor, halfProficiencyFor, minimumRollFor } from './d20Adjustment';
 import { affectedValues } from './affectedValues';
 import type { AbilityValue, D20Value, DerivedSheet, OtherSpeeds, SkillValue, SpellcastingValue } from './derivedSheet';
 import type { SheetInput, WeaponEffect } from './sheetInput';
 import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
+import { conditionImmunitiesOf, criticalRangeOf, extraWeaponDamageOf, sensesOf } from './sheetTraits';
 
 const MIN_ABILITY_SCORE = 1;
 const MAX_ABILITY_SCORE = 30;
@@ -52,10 +53,11 @@ function sheetValues(input: SheetInput, state: CharacterState, ruleset: Ruleset)
     ...survivalValues(context),
     ...spellcastingAndResources(context),
     weaponEffects: [...input.weaponEffects, ...state.effects.flatMap(weaponEffectsOf)],
-    extraWeaponDamage: context.changes.flatMap((change) =>
-      change.kind === 'weaponDamageDice' ? [{ dice: change.dice, type: change.damageType }] : [],
-    ),
+    extraWeaponDamage: extraWeaponDamageOf(context.changes),
+    senses: sensesOf(context.changes),
     defenses: defensesOf(context.changes),
+    conditionImmunities: conditionImmunitiesOf(context.changes),
+    criticalRange: criticalRangeOf(context.changes),
     conditions: activeConditions(state),
     exhaustion: state.exhaustion,
     dead: state.exhaustion >= EXHAUSTION_DEATH_LEVEL,
@@ -138,15 +140,20 @@ function spellcastingAndResources(context: SheetContext) {
   };
 }
 
+/** Zustände, gegen die der Charakter immun ist, bringen ihre Regeln nicht mit. */
 function collectChanges(input: SheetInput, state: CharacterState, ruleset: Ruleset): EffectChange[] {
-  return [
+  const own = [
     ...input.features
       .filter((feature) => armorConditionMet(feature.when, input.armor))
       .flatMap((feature) => feature.changes),
-    ...state.effects.flatMap((effect) => [
-      ...(effect.condition === undefined ? [] : ruleset.conditionChanges(effect.condition)),
-      ...effect.changes,
-    ]),
+    ...state.effects.flatMap((effect) => effect.changes),
+  ];
+  const immune = new Set(conditionImmunitiesOf(own));
+  return [
+    ...own,
+    ...activeConditions(state)
+      .filter((condition) => !immune.has(condition))
+      .flatMap((condition) => ruleset.conditionChanges(condition)),
     ...ruleset.exhaustionChanges(state.exhaustion),
   ];
 }
@@ -173,9 +180,28 @@ function d20Value(
   test: D20Test,
   own: { base: number; proficiency: ProficiencyLevel },
 ): D20Value {
-  const { bonus, ...adjustment } = d20AdjustmentFor(context.changes, test);
-  const modifier = own.base + proficiencyContribution(own.proficiency, context.proficiencyBonus) + bonus;
-  return { ...adjustment, modifier, proficiency: own.proficiency };
+  const { changes } = context;
+  const { bonus, ...adjustment } = d20AdjustmentFor(changes, test);
+  const trained = withHalfProficiency(own.proficiency, { context, test });
+  return {
+    ...adjustment,
+    modifier: own.base + trained.contribution + bonus,
+    proficiency: trained.proficiency,
+    minimumRoll: minimumRollFor(changes, { test, proficient: own.proficiency !== 'none' }),
+  };
+}
+
+/** Ohne eigene Übung zählt der halbe Übungsbonus, wenn ein Merkmal ihn gibt (Alleskönner). */
+function withHalfProficiency(
+  proficiency: ProficiencyLevel,
+  { context, test }: { readonly context: SheetContext; readonly test: D20Test },
+): { readonly proficiency: ProficiencyLevel; readonly contribution: number } {
+  const rounding = proficiency === 'none' ? halfProficiencyFor(context.changes, test) : null;
+  if (rounding === null) {
+    return { proficiency, contribution: proficiencyContribution(proficiency, context.proficiencyBonus) };
+  }
+  const half = context.proficiencyBonus / 2;
+  return { proficiency: 'half', contribution: rounding === 'up' ? Math.ceil(half) : Math.floor(half) };
 }
 
 function savingThrow(context: SheetContext, ability: Ability): D20Value {

@@ -246,7 +246,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "armorTraining": "Leichte Rüstung",
     "weaponProficiencies": "Einfache Waffen, Handarmbrüste, Langschwerter, Rapiere, Kurzschwerter",
     "toolProficiencies": "Drei Musikinstrumente deiner Wahl",
-    "startingEquipment": "Du beginnst mit folgender Ausrüstung, zuzüglich zur Ausrüstung, die du über deinen Hintergrund erhältst:\n\n- (a) ein Rapier, (b) ein Langschwert oder (c) eine beliebige einfache Waffe\n- (a) eine Diplomatenausrüstung oder (b) eine Unterhaltungskünstler-Ausrüstung\n- (a) eine Laute oder (b) ein beliebiges anderes Musikinstrument\n- Lederrüstung und ein Dolch",
+    "startingEquipment": "Du beginnst mit folgender Ausrüstung, zuzüglich zur Ausrüstung, die du über deinen Hintergrund erhältst:\n\n- (a) ein Rapier, (b) ein Langschwert oder (c) eine beliebige einfache Waffe\n- (a) eine Diplomatenausrüstung oder (b) eine Unterhaltungskünstler-Ausrüstung\n- (a) eine Laute oder (b) ein beliebiges anderes Musikinstrument\n- Lederrüstung und ein Dolch",
     "spellcasting": {
       "ability": "charisma",
       "progression": "full"
@@ -3159,7 +3159,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "armorTraining": "Leichte Rüstung",
     "weaponProficiencies": "Einfache Waffen",
     "toolProficiencies": null,
-    "startingEquipment": "Du beginnst mit folgender Ausrüstung, zuzüglich zur Ausrüstung, die du über deinen Hintergrund erhältst:\n\n- (a) eine leichte Armbrust und 20 Bolzen oder (b) eine beliebige einfache Waffe\n- (a) ein Materialkomponentenbeutel oder (b) ein arkaner Fokus\n- (a) eine Gelehrtenausrüstung oder (b) eine Gewölbeforscherausrüstung\n- Eine Lederrüstung, eine beliebige einfache Waffe und zwei Dolche",
+    "startingEquipment": "Du beginnst mit folgender Ausrüstung, zuzüglich zur Ausrüstung, die du über deinen Hintergrund erhältst:\n\n- (a) eine leichte Armbrust und 20 Bolzen oder (b) eine beliebige einfache Waffe\n- (a) ein Materialkomponentenbeutel oder (b) ein arkaner Fokus\n- (a) eine Gelehrtenausrüstung oder (b) eine Gewölbeforscherausrüstung\n- Eine Lederrüstung, eine beliebige einfache Waffe und zwei Dolche",
     "spellcasting": {
       "ability": "charisma",
       "progression": "pact"
@@ -3419,7 +3419,7 @@ export const SRD51_CLASSES: readonly ClassDescription[] = [
     "armorTraining": null,
     "weaponProficiencies": "Dolche, Kampfstäbe, leichte Armbrüste, Schleudern, Wurfpfeile",
     "toolProficiencies": null,
-    "startingEquipment": "Du beginnst mit folgender Ausrüstung, zuzüglich zur Ausrüstung, die du über deinen Hintergrund erhältst:\n\n- (a) ein Kampfstab oder (b) ein Dolch\n- (a) ein Materialkomponentenbeutel oder (b) ein arkaner Fokus\n- (a) eine Gelehrtenausrüstung oder (b) eine Entdeckerausrüstung\n- Ein Zauberbuch",
+    "startingEquipment": "Du beginnst mit folgender Ausrüstung, zuzüglich zur Ausrüstung, die du über deinen Hintergrund erhältst:\n\n- (a) ein Kampfstab oder (b) ein Dolch\n- (a) ein Materialkomponentenbeutel oder (b) ein arkaner Fokus\n- (a) eine Gelehrtenausrüstung oder (b) eine Entdeckerausrüstung\n- Ein Zauberbuch",
     "spellcasting": {
       "ability": "intelligence",
       "progression": "full"

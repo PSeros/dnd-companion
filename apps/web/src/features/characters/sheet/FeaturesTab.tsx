@@ -1,5 +1,12 @@
 import type { CharacterView, ComradeView } from '@dnd/application';
-import { type CharacterBuild, type CharacterFeatureGroup, type Feature, hasMechanics, picksOf } from '@dnd/domain';
+import {
+  type CharacterBuild,
+  type CharacterFeatureGroup,
+  choosesSkills,
+  type Feature,
+  hasMechanics,
+  picksOf,
+} from '@dnd/domain';
 import { Calculator } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -138,7 +145,7 @@ function ChosenLine(props: {
 }) {
   const t = useTranslations();
   const picks = picksOf(props.build, props.feature.id);
-  const expertise = props.feature.choice?.source.kind === 'expertise';
+  const skills = props.feature.choice !== null && choosesSkills(props.feature.choice.source);
   if (picks.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
@@ -154,7 +161,7 @@ function ChosenLine(props: {
       </p>
     );
   }
-  const names = picks.map((pick) => (expertise ? t(`skills.${pick.id}`) : pick.name));
+  const names = picks.map((pick) => (skills ? t(`skills.${pick.id}`) : pick.name));
   return (
     <p className="text-sm">
       <span className="text-muted-foreground">{t('characters.sheet.chosen')}: </span>

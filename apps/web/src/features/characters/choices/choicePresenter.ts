@@ -16,6 +16,20 @@ export function toggledPick(demand: ChoiceDemand, option: ChoicePick): FeatureSe
   return { featureId: demand.feature.id, picks };
 }
 
+/** Gibt es über „Auch andere“ mehr als die eingeschränkte Auswahl? */
+export function canWiden(demand: ChoiceDemand): boolean {
+  return demand.widerOptions.length > demand.options.length;
+}
+
+/** Die eingeschränkte Auswahl samt dem, was außerhalb schon gewählt ist; mit `wide` alles */
+export function shownOptions(demand: ChoiceDemand, wide: boolean): readonly ChoicePick[] {
+  if (wide) {
+    return demand.widerOptions;
+  }
+  const inList = new Set(demand.options.map(({ id }) => id));
+  return [...demand.options, ...demand.picks.filter((pick) => !inList.has(pick.id))];
+}
+
 /** Kompendium-Kennung `regelversion:slug` → Slug für Links und Tooltips */
 export function slugOfPick(pick: ChoicePick): string {
   return pick.id.slice(pick.id.lastIndexOf(':') + 1);

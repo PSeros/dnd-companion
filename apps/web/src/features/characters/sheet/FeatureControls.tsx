@@ -117,7 +117,11 @@ function GrantedSpellRow(props: FeatureControlsProps & { readonly granted: Grant
         )}
       </span>
       <span className="flex items-center gap-3">
-        <Uses characterId={characterId} name={granted.name} pool={pool} />
+        {pool === null ? (
+          <span className="text-xs text-muted-foreground">{t('atWill')}</span>
+        ) : (
+          <Uses characterId={characterId} name={granted.name} pool={pool} />
+        )}
         {!props.castingBlocked && <GrantedCast {...props} />}
       </span>
     </div>
@@ -136,7 +140,7 @@ function GrantedCast(props: FeatureControlsProps & { readonly granted: GrantedSp
           dialog={granted.dialog}
           targets={props.targets}
           concentratingOn={props.concentratingOn}
-          disabled={granted.pool.remaining === 0}
+          disabled={granted.pool?.remaining === 0}
         />
       </EditableOnly>
     );
@@ -146,9 +150,9 @@ function GrantedCast(props: FeatureControlsProps & { readonly granted: GrantedSp
       characterId={characterId}
       request={{
         kind: 'state',
-        change: { kind: 'castSpell', spellId: granted.entry.target.spellId, poolId: granted.pool.poolId },
+        change: { kind: 'castSpell', spellId: granted.entry.target.spellId, poolId: granted.pool?.poolId ?? null },
       }}
-      disabled={granted.pool.remaining === 0}
+      disabled={granted.pool?.remaining === 0}
       className="min-h-9 rounded-lg border border-primary px-3 text-sm font-medium text-buff-foreground hover:bg-secondary"
     >
       {t('cast')}

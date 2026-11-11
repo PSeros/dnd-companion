@@ -38,4 +38,12 @@ describe('effectText', () => {
 
     expect(text).toBe('itemEditor.effects.weaponBonusText(−2|+4|itemEditor.effects.weaponConditions.rangedWeapon())');
   });
+
+  it('Given nur Schaden ohne Angriffsbonus (Kampfrausch), Then nennt der Text nur den Schaden', () => {
+    const text = effectText({ kind: 'weaponBonus', attack: 0, damage: 2, when: 'strengthMeleeWeapon' }, t);
+
+    expect(text).toBe(
+      'itemEditor.effects.weaponDamageText(+2|itemEditor.effects.weaponConditions.strengthMeleeWeapon())',
+    );
+  });
 });

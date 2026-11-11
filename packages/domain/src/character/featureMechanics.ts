@@ -33,7 +33,10 @@ export function featureMechanics(owned: readonly CharacterFeature[], context: Me
           : [],
       ),
     ),
-    resources: features.flatMap((feature) => [...usesResource(feature, context), ...grantedSpellResources(feature)]),
+    resources: features.flatMap((feature) => [
+      ...usesResource(feature, context),
+      ...grantedSpellResources(feature, context),
+    ]),
     savingThrows: features.flatMap((feature) => feature.mechanics.grants.savingThrows),
   };
 }
@@ -52,13 +55,14 @@ function usesResource(feature: Feature, context: MechanicsContext): readonly Fea
       ];
 }
 
-function grantedSpellResources(feature: Feature): readonly FeatureResource[] {
-  return feature.mechanics.grants.spells.map(({ name, uses, recharge }) => ({
-    id: grantPoolId(feature.id, name),
-    name,
-    maximum: uses,
-    recharges: [{ on: recharge, amount: 'all' }],
-  }));
+/** Beliebig oft und aus einer Klassenressource gewirkt braucht es keinen eigenen Vorrat. */
+function grantedSpellResources(feature: Feature, context: MechanicsContext): readonly FeatureResource[] {
+  return feature.mechanics.grants.spells.flatMap(({ name, uses, recharge }) => {
+    const maximum = uses === 'proficiencyBonus' ? proficiencyBonus(context.characterLevel) : uses;
+    return typeof maximum === 'number'
+      ? [{ id: grantPoolId(feature.id, name), name, maximum, recharges: [{ on: recharge, amount: 'all' }] }]
+      : [];
+  });
 }
 
 /** Fest je Schalter: Liegt die Wirkung mit dieser Kennung an, ist er eingeschaltet. */

@@ -24,8 +24,9 @@ import type { Route } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { Fragment, type ReactNode } from 'react';
 import { SpecialSpeeds } from '../../compendium/components/MovementSpeeds';
+import { traitRows } from './traitsPresenter';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
 import { DeathSavesPanel } from '../hitPoints/DeathSavesPanel';
@@ -265,6 +266,12 @@ function CardValues({ view }: { readonly view: CharacterView }) {
         <dd className="text-right text-heading">
           {hitDice - spentDice} / {hitDice} {sheet.hitDice.map((pool) => `W${pool.die}`).join(' + ')}
         </dd>
+        {traitRows(sheet, t).map((row) => (
+          <Fragment key={row.key}>
+            <dt className="text-muted-foreground">{row.label}</dt>
+            <dd className="text-right text-heading">{row.value}</dd>
+          </Fragment>
+        ))}
       </dl>
       <ExhaustionAndInspiration exhaustion={sheet.exhaustion} inspiration={state.inspiration} />
       {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (

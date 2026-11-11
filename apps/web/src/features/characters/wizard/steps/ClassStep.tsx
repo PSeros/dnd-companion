@@ -1,6 +1,7 @@
 import {
   canTakeBackLevel,
   choiceDemands,
+  choosesSkills,
   type ClassDescription,
   characterLevelOf,
   choiceName,
@@ -38,7 +39,7 @@ export function ClassStep(props: StepProps) {
   );
 }
 
-/** Die Wahlen der Merkmale, entweder nur Expertise oder alles außer ihr */
+/** Die Wahlen der Merkmale, entweder nur die Fertigkeiten (Expertise, Fertigkeitswahl) oder alles außer ihnen */
 export function FeatureChoices(props: {
   readonly draft: WizardDraft;
   readonly resolved: ResolvedBuild;
@@ -46,7 +47,7 @@ export function FeatureChoices(props: {
   readonly expertise: boolean;
 }) {
   const demands = choiceDemands(props.resolved).filter(
-    (demand) => (demand.choice.source.kind === 'expertise') === props.expertise,
+    (demand) => choosesSkills(demand.choice.source) === props.expertise,
   );
   return (
     <FeatureChoiceList

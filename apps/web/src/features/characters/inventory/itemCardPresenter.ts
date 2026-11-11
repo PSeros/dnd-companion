@@ -171,6 +171,8 @@ function statsOf(item: Item, attack: WeaponAttack | null, t: Translate): CardSta
   return [...weaponStats(item, attack, t), ...armorStats(item, t), ...containerStats(item, t)];
 }
 
+const NATURAL_CRITICAL = 20;
+
 function weaponStats(item: Item, attack: WeaponAttack | null, t: Translate): CardStat[] {
   const weapon = item.weapon;
   if (weapon === null) {
@@ -194,9 +196,17 @@ function weaponStats(item: Item, attack: WeaponAttack | null, t: Translate): Car
     { label: t('items.attack'), value: signed(attack.attackBonus) },
     ...damage,
     ...versatile,
+    ...criticalStats(attack, t),
     ...range,
     ...mastery,
   ];
+}
+
+/** Nur wenn ein Merkmal den Bereich erweitert (Verbesserter kritischer Treffer) */
+function criticalStats(attack: WeaponAttack, t: Translate): CardStat[] {
+  return attack.criticalRange < NATURAL_CRITICAL
+    ? [{ label: t('items.critical'), value: t('items.criticalFrom', { value: attack.criticalRange }) }]
+    : [];
 }
 
 function armorStats(item: Item, t: Translate): CardStat[] {

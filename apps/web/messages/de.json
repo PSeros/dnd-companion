@@ -776,7 +776,9 @@
       "srd521": "SRD 5.2.1",
       "homebrew": "Homebrew",
       "pack": "Inhaltspaket"
-    }
+    },
+    "critical": "Kritisch",
+    "criticalFrom": "ab {value}"
   },
   "monsters": {
     "title": "Bestiarium",
@@ -1159,7 +1161,20 @@
       "edit": "Bearbeiten",
       "calculated": "Rechnet mit",
       "chosen": "Gewählt",
-      "notChosen": "Noch nicht gewählt."
+      "notChosen": "Noch nicht gewählt.",
+      "traits": {
+        "senses": "Sinne",
+        "resistance": "Resistent",
+        "immunity": "Immun",
+        "vulnerability": "Anfällig"
+      },
+      "conditional": {
+        "advantage": "Vorteil {against}",
+        "disadvantage": "Nachteil {against}"
+      },
+      "halfProficient": "halbe Übung",
+      "minimumRoll": "W20 mindestens {value}",
+      "savingThrows": "Rettungswürfe"
     },
     "features": {
       "trigger": "Auslösen",
@@ -1168,7 +1183,8 @@
       "toggle": "{name} schalten",
       "grants": "Gewährt",
       "grantsSave": "Gewährt Übung: Rettungswürfe ({ability})",
-      "freeCast": "Ohne Zauberplatz"
+      "freeCast": "Ohne Zauberplatz",
+      "atWill": "Beliebig oft"
     },
     "effects": {
       "open": "{name} öffnen",
@@ -1393,7 +1409,8 @@
       "optionsDone": "gewählt"
     },
     "choices": {
-      "details": "Mehr zu {name}"
+      "details": "Mehr zu {name}",
+      "widen": "Auch andere"
     },
     "adjustments": {
       "title": "Eigene Anpassungen",
@@ -1740,8 +1757,59 @@
       "weaponConditions": {
         "rangedWeapon": "Fernkampfwaffen",
         "meleeWeapon": "Nahkampfwaffen",
-        "oneHandedMeleeWeapon": "einhändigen Nahkampfwaffen"
-      }
+        "oneHandedMeleeWeapon": "einhändigen Nahkampfwaffen",
+        "heavyWeapon": "schweren Waffen",
+        "thrownWeapon": "Wurfwaffen",
+        "strengthMeleeWeapon": "Nahkampfwaffen mit Stärke"
+      },
+      "weaponDiceWhenText": "{dice} Schaden bei Treffern mit {weapons}",
+      "weaponTypedDiceWhenText": "{dice} {type} bei Treffern mit {weapons}",
+      "senseText": "{sense} {value}",
+      "senses": {
+        "darkvision": "Dunkelsicht",
+        "blindsight": "Blindsicht",
+        "tremorsense": "Erschütterungssinn",
+        "truesight": "Wahrsicht"
+      },
+      "conditionImmunityText": "Immun gegen {condition}",
+      "halfProficiencyText": {
+        "down": "Halber Übungsbonus auf ungeübte {scope}",
+        "up": "Halber Übungsbonus (aufgerundet) auf ungeübte {scope}"
+      },
+      "minimumRollText": {
+        "proficient": "W20 mindestens {value} bei geübten {scope}",
+        "any": "W20 mindestens {value} bei {scope}"
+      },
+      "criticalRangeText": "Kritisch ab {value}",
+      "againstText": "{scope} {threat}",
+      "threats": {
+        "blinded": "gegen Blindheit",
+        "charmed": "gegen Bezauberung",
+        "deafened": "gegen Taubheit",
+        "frightened": "gegen Furcht",
+        "grappled": "gegen Packen und zum Befreien",
+        "incapacitated": "gegen Kampfunfähigkeit",
+        "invisible": "gegen Unsichtbarkeit",
+        "paralyzed": "gegen Lähmung",
+        "petrified": "gegen Versteinerung",
+        "poisoned": "gegen Vergiftung",
+        "prone": "gegen Liegen",
+        "restrained": "gegen Festsetzen",
+        "stunned": "gegen Betäubung",
+        "unconscious": "gegen Bewusstlosigkeit",
+        "poison": "gegen Gift",
+        "magic": "gegen Magie",
+        "spells": "gegen Zauber",
+        "concentration": "zum Halten der Konzentration",
+        "traps": "gegen Fallen",
+        "secretDoors": "zum Entdecken geheimer Türen",
+        "disguise": "in Verkleidung als andere Person",
+        "visibleEffects": "gegen sichtbare Effekte",
+        "fiendsAndUndead": "gegen Unholde und Untote",
+        "magicalPlants": "gegen magische Pflanzen"
+      },
+      "weaponDamageText": "{damage} auf Schaden mit {weapons}",
+      "weaponAttackText": "{attack} auf Angriff mit {weapons}"
     },
     "description": "Beschreibung",
     "preview": "Vorschau",

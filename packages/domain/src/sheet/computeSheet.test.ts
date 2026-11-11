@@ -377,3 +377,111 @@ describe('computeSheet – Zauberwirken und Ressourcen', () => {
     expect(sheet.resources.at(-1)).toMatchObject({ used: 1, remaining: 0 });
   });
 });
+
+describe('computeSheet – Merkmale ohne Rechenwert im W20', () => {
+  const withFeature = (...changes: SheetInput['features'][number]['changes']) =>
+    aCleric({ features: [{ name: 'Merkmal', changes }] });
+
+  it('Given Dunkelsicht 18 m und 36 m, Then gilt die weitere', () => {
+    const input = withFeature(
+      { kind: 'sense', sense: 'darkvision', value: 18 },
+      { kind: 'sense', sense: 'darkvision', value: 36 },
+    );
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect(sheet.senses).toEqual({ darkvision: 36 });
+  });
+
+  it('Given Immunität gegen Vergiftet, When der Charakter vergiftet ist, Then hat er keinen Nachteil', () => {
+    const input = withFeature({ kind: 'conditionImmunity', condition: 'poisoned' });
+    const poisoned = withEffects(anEffect({ source: 'condition', condition: 'poisoned' }));
+
+    const sheet = computeSheet(input, poisoned, ruleset2014);
+
+    expect([sheet.conditionImmunities, sheet.attackRolls.mode]).toEqual([['poisoned'], 'normal']);
+  });
+
+  it('Given Vorteil gegen Gift, Then rechnet der Rettungswurf ihn nicht ein, sondern nennt ihn', () => {
+    const input = withFeature({
+      kind: 'rollMode',
+      scope: { test: 'savingThrow', against: 'poison' },
+      mode: 'advantage',
+    });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect([sheet.savingThrows.constitution.mode, sheet.savingThrows.constitution.conditional]).toEqual([
+      'normal',
+      [{ mode: 'advantage', against: 'poison' }],
+    ]);
+  });
+});
+
+describe('computeSheet – halbe Übung und Mindestwurf', () => {
+  const withFeature = (...changes: SheetInput['features'][number]['changes']) =>
+    aCleric({ features: [{ name: 'Merkmal', changes }] });
+
+  it('Given Alleskönner, Then bekommt eine ungeübte Fertigkeit den halben Übungsbonus abgerundet', () => {
+    const input = withFeature({ kind: 'halfProficiency', scope: { test: 'abilityCheck' }, rounding: 'down' });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect([sheet.skills.athletics.modifier, sheet.skills.athletics.proficiency]).toEqual([1, 'half']);
+  });
+
+  it('Given aufgerundete halbe Übung, Then bringt der Übungsbonus 3 zwei Punkte', () => {
+    const input = withFeature({
+      kind: 'halfProficiency',
+      scope: { test: 'abilityCheck', ability: 'strength' },
+      rounding: 'up',
+    });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect(sheet.skills.athletics.modifier).toBe(2);
+  });
+
+  it('Given Alleskönner, Then bleibt eine geübte Fertigkeit beim vollen Übungsbonus', () => {
+    const input = withFeature({ kind: 'halfProficiency', scope: { test: 'abilityCheck' }, rounding: 'down' });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect(sheet.skills.insight.modifier).toBe(6);
+  });
+
+  it('Given Alleskönner, Then zählt er auch für die Initiative', () => {
+    const input = withFeature({ kind: 'halfProficiency', scope: { test: 'abilityCheck' }, rounding: 'down' });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect(sheet.initiative.modifier).toBe(3);
+  });
+
+  it('Given Verlässliches Talent, Then nennen nur geübte Fertigkeiten den Mindestwurf', () => {
+    const input = withFeature({
+      kind: 'minimumRoll',
+      scope: { test: 'abilityCheck' },
+      value: 10,
+      proficientOnly: true,
+    });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect([sheet.skills.insight.minimumRoll, sheet.skills.athletics.minimumRoll]).toEqual([10, null]);
+  });
+
+  it('Given kein Merkmal, Then treffen Waffen ab 20 kritisch', () => {
+    const sheet = computeSheet(aCleric(), rested, ruleset2014);
+
+    expect(sheet.criticalRange).toBe(20);
+  });
+
+  it('Given Verbesserter und Überlegener kritischer Treffer, Then gilt die kleinste Zahl', () => {
+    const input = withFeature({ kind: 'criticalRange', minimum: 19 }, { kind: 'criticalRange', minimum: 18 });
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect(sheet.criticalRange).toBe(18);
+  });
+});

@@ -1,10 +1,10 @@
-import { ABILITIES, type Ability, type AbilityScores } from '../abilities/abilityScore';
+import { ABILITIES, type Ability, abilityModifier, type AbilityScores } from '../abilities/abilityScore';
 import { NO_ARMOR } from '../armor/wornArmor';
 import type { ClassDescription } from '../compendium/classDescription';
 import type { Feature } from '../compendium/feature';
 import { type Species, subspeciesOf } from '../compendium/species';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
-import type { Skill } from '../proficiency/skill';
+import { type Skill, SKILLS } from '../proficiency/skill';
 import type { SheetInput } from '../sheet/sheetInput';
 import type {
   BuildBackground,
@@ -21,6 +21,7 @@ import { characterLevelOf } from './characterLevel';
 import { classResourcesAt } from './classResources';
 import { adjustmentFeatures, expertiseSkills, featureMechanics } from './featureMechanics';
 import { fixedHitPointsPerLevel } from './hitDice';
+import { scaledFeature } from './scaledFeatures';
 
 /** Was nur Klassen aus dem Kompendium mitbringen: Tabelle, Ressourcen, Zauber und den Ablauf der Stufen */
 export type ClassDetails = Pick<
@@ -56,6 +57,26 @@ export interface ResolvedBuild {
 const DEFAULT_SPEED = 9;
 
 export function resolveBuild(build: CharacterBuild, catalog: BuildCatalog): ResolvedBuild {
+  return withScaledFeatures(unscaledBuild(build, catalog));
+}
+
+/**
+ * Stufe und Attribute stehen erst mit dem ganzen Aufbau fest. Die Modifikatoren kommen aus den Attributswerten ohne
+ * Gegenstände und Wirkungen.
+ */
+function withScaledFeatures(resolved: ResolvedBuild): ResolvedBuild {
+  const scores = finalAbilityScores(resolved);
+  const modifiers = mapScores((ability) => abilityModifier(scores[ability]));
+  return {
+    ...resolved,
+    features: resolved.features.map((owned) => ({
+      ...owned,
+      feature: scaledFeature(owned.feature, { level: featureLevel(resolved, owned.feature), modifiers }),
+    })),
+  };
+}
+
+function unscaledBuild(build: CharacterBuild, catalog: BuildCatalog): ResolvedBuild {
   const species = resolveChoice(build.species, catalog.species);
   const parent = build.species?.source === 'compendium' ? byId(catalog.species, build.species.id) : null;
   return {
@@ -160,7 +181,7 @@ export function speciesChoice(resolved: ResolvedBuild): { readonly count: number
   return resolved.subspecies?.abilityScoreIncrease?.choice ?? resolved.species?.abilityScoreIncrease?.choice ?? null;
 }
 
-/** Fertigkeiten aus Hintergrund, Klassen und weiteren Quellen, jede einmal */
+/** Fertigkeiten aus Hintergrund, Klassen, Merkmalen und weiteren Quellen, jede einmal */
 export function skillProficienciesOf(resolved: ResolvedBuild): Skill[] {
   const { build, background } = resolved;
   const fromLevelUps = build.classes.flatMap(({ levelUps }) => levelUps.flatMap(({ skills }) => skills));
@@ -170,8 +191,21 @@ export function skillProficienciesOf(resolved: ResolvedBuild): Skill[] {
       ...build.classSkills,
       ...build.extraSkills,
       ...fromLevelUps,
+      ...featureSkills(resolved),
     ]),
   ];
+}
+
+/** Fest gewährte und über eine Fertigkeitswahl gewählte Fertigkeiten */
+function featureSkills(resolved: ResolvedBuild): Skill[] {
+  return resolved.features.flatMap(({ feature }) => [
+    ...(feature.mechanics.grants.skills ?? []),
+    ...(feature.choice?.source.kind === 'skills'
+      ? resolved.build.featureChoices
+          .filter(({ featureId }) => featureId === feature.id)
+          .flatMap(({ picks }) => picks.flatMap(({ id }) => SKILLS.filter((skill) => skill === id)))
+      : []),
+  ]);
 }
 
 /**

@@ -48,6 +48,7 @@ const entry = (spell: Spell, changes: { ready?: boolean; className?: string } = 
   spell,
   ready: changes.ready ?? true,
   summons: [],
+  grantedBy: null,
 });
 
 const fireBolt = aSpell({ name: 'Feuerpfeil', level: 0 });

@@ -9,16 +9,17 @@ import {
   type EffectAction,
   type EffectChange,
   type EntryAction,
+  type EntryGrants,
   type EntryMechanics,
   type Feature,
   type FeatureEffect,
   type FeatureUsesCount,
+  type ResourceCost,
   type TemporaryHitPointsAction,
-  WEAPON_CONDITIONS,
-  type WeaponCondition,
   type WildShapeEffect,
 } from '@dnd/domain';
 import type { z } from 'zod';
+import { changesOf, sheetChangeOf, weaponConditionOf } from './packChanges';
 import type {
   actionSchema,
   choiceSchema,
@@ -33,7 +34,6 @@ type PackChoice = z.infer<typeof choiceSchema>;
 type PackUses = z.infer<typeof usesSchema>;
 type PackWildShape = z.infer<typeof wildShapeSchema>;
 type PackAction = z.infer<typeof actionSchema>;
-type PackApply = NonNullable<PackAction['apply']>;
 type PackTargets = NonNullable<PackAction['targets']>;
 type PackToggle = z.infer<typeof toggleSchema>;
 type PackGrants = z.infer<typeof grantsSchema>;
@@ -42,6 +42,7 @@ interface PackEntryMechanics {
   readonly actions?: readonly PackAction[];
   readonly toggles?: readonly PackToggle[];
   readonly grants?: PackGrants;
+  readonly cost?: ResourceCost;
 }
 
 interface PackMechanics extends PackEntryMechanics {
@@ -64,21 +65,42 @@ export function mechanicsOf(entry: PackMechanics): Pick<Feature, 'choice' | 'eff
   };
 }
 
-/** Ausgelöstes, Schalter und Gewährtes; Zauber haben nur `actions`. */
+/** Ausgelöstes, Schalter, Gewährtes und Kosten; Zauber haben nur `actions`. */
 export function entryMechanicsOf(entry: PackEntryMechanics): EntryMechanics {
   return {
     actions: (entry.actions ?? []).map(actionOf),
-    toggles: (entry.toggles ?? []).map((toggle) => ({
-      changes: [
-        {
-          kind: 'weaponBonus',
-          attack: toggle.weaponAttack ?? 0,
-          damage: toggle.weaponDamage ?? 0,
-          when: toggle.when,
-        },
-      ],
-    })),
-    grants: entry.grants ?? { spells: [], savingThrows: [] },
+    toggles: (entry.toggles ?? []).map((toggle) => ({ changes: toggleChangesOf(toggle) })),
+    grants: grantsOf(entry.grants),
+    ...(entry.cost === undefined ? {} : { cost: entry.cost }),
+  };
+}
+
+function toggleChangesOf(toggle: PackToggle): readonly EffectChange[] {
+  if ('apply' in toggle) {
+    return changesOf(toggle.apply).changes;
+  }
+  return [
+    { kind: 'weaponBonus', attack: toggle.weaponAttack ?? 0, damage: toggle.weaponDamage ?? 0, when: toggle.when },
+  ];
+}
+
+/** Immer vorbereitete Zauber stehen im Paket als `{ ab Stufe: [Namen] }`. */
+function grantsOf(grants: PackGrants | undefined): EntryGrants {
+  if (grants === undefined) {
+    return { spells: [], savingThrows: [] };
+  }
+  const { preparedSpells, skills, spells, savingThrows } = grants;
+  return {
+    spells: spells.map(({ minLevel, ...spell }) => ({ ...spell, ...(minLevel === undefined ? {} : { minLevel }) })),
+    savingThrows,
+    ...(preparedSpells === undefined
+      ? {}
+      : {
+          preparedSpells: Object.entries(preparedSpells)
+            .map(([level, names]) => ({ minLevel: Number(level), names }))
+            .sort((a, b) => a.minLevel - b.minLevel),
+        }),
+    ...(skills === undefined ? {} : { skills }),
   };
 }
 
@@ -119,12 +141,14 @@ function temporaryHitPointsOf(
 
 function effectActionOf(action: PackAction, targets: ActionTargets): EntryAction {
   const { apply = {} } = action;
+  const { changes, scaled } = changesOf(apply);
   return {
     kind: 'effect',
     targets,
     duration: durationOf(action.duration),
     ...(apply.condition === undefined ? {} : { condition: apply.condition }),
-    changes: changesOf(apply),
+    changes,
+    ...(scaled.length === 0 ? {} : { scaled }),
     ...alternativesOf(action),
   };
 }
@@ -145,48 +169,13 @@ function alternativesOf(action: PackAction): Pick<EffectAction, 'variants' | 'hi
   return {
     ...(variants === undefined
       ? {}
-      : { variants: variants.map((variant) => ({ name: variant.name, changes: changesOf(variant.apply) })) }),
+      : { variants: variants.map((variant) => ({ name: variant.name, changes: changesOf(variant.apply).changes })) }),
     ...(higherSlots === undefined
       ? {}
-      : { higherSlots: higherSlots.map((slot) => ({ minSlot: slot.minSlot, changes: changesOf(slot.apply) })) }),
+      : {
+          higherSlots: higherSlots.map((slot) => ({ minSlot: slot.minSlot, changes: changesOf(slot.apply).changes })),
+        }),
   };
-}
-
-const MOVEMENT_KEYS = ['fly', 'climb', 'swim', 'burrow'] as const;
-
-function changesOf(apply: Omit<PackApply, 'condition'>): EffectChange[] {
-  const addTo = (stat: 'armorClass' | 'speed' | 'hitPointMaximum', value: number | undefined): EffectChange[] =>
-    value === undefined ? [] : [{ kind: 'stat', stat, operation: 'add', value }];
-  return [
-    ...d20ChangesOf('attackRoll', apply.attackRolls),
-    ...d20ChangesOf('savingThrow', apply.savingThrows),
-    ...addTo('armorClass', apply.armorClass),
-    ...addTo('speed', apply.speed),
-    ...addTo('hitPointMaximum', apply.hitPointMaximum),
-    ...(apply.resistance === undefined
-      ? []
-      : [{ kind: 'damageDefense', defense: 'resistance', damageType: apply.resistance } as const]),
-    ...MOVEMENT_KEYS.flatMap((mode): EffectChange[] => {
-      const value = apply[mode];
-      return value === undefined ? [] : [{ kind: 'movement', mode, value }];
-    }),
-    ...(apply.weaponDice === undefined
-      ? []
-      : [
-          { kind: 'weaponDamageDice', dice: apply.weaponDice.dice, damageType: apply.weaponDice.type ?? null } as const,
-        ]),
-  ];
-}
-
-function d20ChangesOf(test: 'attackRoll' | 'savingThrow', value: number | string | undefined): EffectChange[] {
-  if (value === undefined) {
-    return [];
-  }
-  return [
-    typeof value === 'number'
-      ? { kind: 'd20Bonus', scope: { test }, amount: value }
-      : { kind: 'd20Dice', scope: { test }, dice: value },
-  ];
 }
 
 function sourceOf(choice: PackChoice): ChoiceSource {
@@ -195,6 +184,9 @@ function sourceOf(choice: PackChoice): ChoiceSource {
   }
   if (choice.expertise === true) {
     return { kind: 'expertise' };
+  }
+  if (choice.skills !== undefined) {
+    return { kind: 'skills', from: choice.skills === 'any' ? null : choice.skills };
   }
   return { kind: 'options', origin: choice.from ?? '', names: choice.names ?? null };
 }
@@ -220,48 +212,33 @@ function usesCountOf(count: PackUses['count']): FeatureUsesCount {
 }
 
 function effectOf(effect: PackEffect, name: string): FeatureEffect {
+  const special = specialEffectOf(effect);
+  if (special !== null) {
+    return special;
+  }
+  const armor = ARMOR_CONDITIONS.find((condition): condition is ArmorCondition => condition === effect.when);
+  const { change, value } = sheetChangeOf(effect, name);
+  return {
+    target: 'sheet',
+    change,
+    when: armor ?? null,
+    per: effect.per ?? null,
+    ...(value === null ? {} : { scale: value }),
+  };
+}
+
+/** Tiergestalt, Tiergefährte und Waffenbonus; null für alles, was am Bogen rechnet */
+function specialEffectOf(effect: PackEffect): FeatureEffect | null {
   if (effect.wildShape !== undefined) {
     return { target: 'wildShape', effect: wildShapeEffectOf(effect.wildShape) };
   }
   if (effect.companion !== undefined) {
     return { target: 'companion', effect: effect.companion };
   }
-  const weapon = WEAPON_CONDITIONS.find((condition): condition is WeaponCondition => condition === effect.when);
-  if (weapon !== undefined) {
-    return { target: 'weapon', attack: effect.weaponAttack ?? 0, damage: effect.weaponDamage ?? 0, when: weapon };
-  }
-  const armor = ARMOR_CONDITIONS.find((condition): condition is ArmorCondition => condition === effect.when);
-  return { target: 'sheet', change: changeOf(effect, name), when: armor ?? null, per: effect.per ?? null };
-}
-
-function changeOf(effect: PackEffect, name: string): EffectChange {
-  if (effect.armorClassFormula !== undefined) {
-    return { kind: 'armorClassFormula', formula: { name, ...effect.armorClassFormula } };
-  }
-  if (effect.resistance !== undefined) {
-    return { kind: 'damageDefense', defense: 'resistance', damageType: effect.resistance };
-  }
-  return d20ChangeOf(effect) ?? statChangeOf(effect);
-}
-
-function d20ChangeOf(effect: PackEffect): EffectChange | null {
-  const tests = [
-    ['initiative', effect.initiative],
-    ['savingThrow', effect.savingThrows],
-    ['attackRoll', effect.attackRolls],
-  ] as const;
-  const [test, amount] = tests.find(([, value]) => value !== undefined) ?? [];
-  return test === undefined || amount === undefined ? null : { kind: 'd20Bonus', scope: { test }, amount };
-}
-
-function statChangeOf(effect: PackEffect): EffectChange {
-  const stats = [
-    ['armorClass', effect.armorClass],
-    ['speed', effect.speed],
-    ['hitPointMaximum', effect.hitPointMaximum],
-  ] as const;
-  const [stat, value] = stats.find(([, amount]) => amount !== undefined) ?? ['armorClass', 0];
-  return { kind: 'stat', stat, operation: 'add', value: value ?? 0 };
+  const weapon = weaponConditionOf(effect.when);
+  return weapon !== undefined && (effect.weaponAttack !== undefined || effect.weaponDamage !== undefined)
+    ? { target: 'weapon', attack: effect.weaponAttack ?? 0, damage: effect.weaponDamage ?? 0, when: weapon }
+    : null;
 }
 
 /** Das Schema lässt genau einen Wert zu; die Reihenfolge hier ist darum gleichgültig. */
