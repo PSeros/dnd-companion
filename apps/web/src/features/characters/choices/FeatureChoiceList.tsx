@@ -1,13 +1,13 @@
 'use client';
 
-import { type ChoiceDemand, type ChoicePick, choosesSkills, type FeatureSelection } from '@dnd/domain';
+import { type ChoiceDemand, type ChoicePick, type FeatureSelection, picksFeatures } from '@dnd/domain';
 import { Check, Info } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { RuleTooltip } from '../../compendium/components/RuleTooltip';
-import { canWiden, requiredPicks, shownOptions, slugOfPick, toggledPick } from './choicePresenter';
+import { canWiden, pickLabel, requiredPicks, shownOptions, slugOfPick, toggledPick } from './choicePresenter';
 
 /**
  * Wahlen zu Merkmalen (Kampfstil, Anrufungen, Expertise …): je Merkmal ein Abschnitt mit Zähler und Optionen zum
@@ -39,7 +39,7 @@ function ChoiceSection(props: {
   const t = useTranslations();
   const { demand } = props;
   const [wide, setWide] = useState(false);
-  const skills = choosesSkills(demand.choice.source);
+  const entries = picksFeatures(demand.choice.source);
   const required = requiredPicks(demand);
   const full = demand.picks.length >= demand.count;
   return (
@@ -86,9 +86,9 @@ function ChoiceSection(props: {
                 )}
               >
                 {chosen && <Check aria-hidden className="size-3.5" />}
-                {skills ? t(`skills.${option.id}`) : option.name}
+                {pickLabel(demand.choice.source, option, t)}
               </button>
-              {!skills && (
+              {entries && (
                 <RuleTooltip
                   kind="feature"
                   slug={slugOfPick(option)}

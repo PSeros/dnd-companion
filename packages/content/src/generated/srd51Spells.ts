@@ -3276,6 +3276,10 @@ export const SRD51_SPELLS: readonly Spell[] = [
               "kind": "damageDefense",
               "defense": "immunity",
               "damageType": "psychic"
+            },
+            {
+              "kind": "conditionImmunity",
+              "condition": "charmed"
             }
           ]
         }
@@ -4389,6 +4393,14 @@ export const SRD51_SPELLS: readonly Spell[] = [
               "damageType": "poison"
             },
             {
+              "kind": "conditionImmunity",
+              "condition": "poisoned"
+            },
+            {
+              "kind": "conditionImmunity",
+              "condition": "frightened"
+            },
+            {
               "kind": "rollMode",
               "scope": {
                 "test": "savingThrow",
@@ -4442,7 +4454,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "concentration": true,
             "rounds": 10
           },
-          "changes": []
+          "changes": [
+            {
+              "kind": "conditionImmunity",
+              "condition": "frightened"
+            }
+          ]
         }
       ],
       "toggles": [],
@@ -6858,7 +6875,17 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "concentration": false,
             "rounds": null
           },
-          "changes": []
+          "changes": [
+            {
+              "kind": "minimumRoll",
+              "scope": {
+                "test": "abilityCheck",
+                "ability": "charisma"
+              },
+              "value": 15,
+              "proficientOnly": false
+            }
+          ]
         }
       ],
       "toggles": [],

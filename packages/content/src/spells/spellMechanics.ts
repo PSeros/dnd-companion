@@ -101,6 +101,10 @@ function immunity(damageType: DamageType): EffectChange {
   return { kind: 'damageDefense', defense: 'immunity', damageType };
 }
 
+function immuneTo(condition: EffectCondition): EffectChange {
+  return { kind: 'conditionImmunity', condition };
+}
+
 function speed(mode: SpecialMovementMode, value: number | 'walking'): EffectChange {
   return { kind: 'movement', mode, value };
 }
@@ -174,7 +178,8 @@ export const FALSE_LIFE_2024 = spell({ kind: 'temporaryHitPoints', targets: SELF
 
 export const FEATHER_FALL = spell(marker(allies(5, 0), lasting(ONE_MINUTE)));
 export const SANCTUARY = spell(marker(ONE_ALLY, lasting(ONE_MINUTE)));
-export const HEROISM = spell(marker(allies(1, 1), concentration(ONE_MINUTE)));
+/** Die temporären TP zu Beginn jedes Zuges bleiben am Tisch. */
+export const HEROISM = spell(effect(allies(1, 1), concentration(ONE_MINUTE), [immuneTo('frightened')]));
 export const LONGSTRIDER = spell(effect(allies(1, 1), lasting(null), [add('speed', 3)]));
 export const MAGE_ARMOR = spell(
   effect(ONE_ALLY, UNTIL_LONG_REST, [
@@ -294,9 +299,13 @@ export const CREATE_UNDEAD = spell({
 });
 export const TRUE_SEEING = spell(marker(ONE_ALLY, lasting(null)));
 export const ETHEREALNESS = spell(marker(allies(1, 3), UNTIL_LONG_REST));
-export const MIND_BLANK = spell(effect(ONE_ALLY, UNTIL_LONG_REST, [immunity('psychic')]));
+export const MIND_BLANK = spell(effect(ONE_ALLY, UNTIL_LONG_REST, [immunity('psychic'), immuneTo('charmed')]));
 export const HOLY_AURA = spell(effect(ANY_ALLIES, concentration(ONE_MINUTE), [advantage({ test: 'savingThrow' })]));
-export const GLIBNESS = spell(marker(SELF, lasting(null)));
+export const GLIBNESS = spell(
+  effect(SELF, lasting(null), [
+    { kind: 'minimumRoll', scope: { test: 'abilityCheck', ability: 'charisma' }, value: 15, proficientOnly: false },
+  ]),
+);
 
 // Bausteine für Zauber, die sich zwischen den Regelversionen unterscheiden
 
@@ -440,10 +449,18 @@ export function massHeal(endedConditions: readonly EffectCondition[]): EntryMech
   return spell(heal(ANY_ALLIES, 'entered'), cure(ANY_ALLIES, endedConditions, 'all'));
 }
 
+/** „Gegen Gift immun“ heißt auch: nicht vergiftet. Das TP-Maximum (+2W10) bleibt am Tisch. */
 export const HEROES_FEAST_2014 = spell(
-  effect(allies(13, 0), UNTIL_LONG_REST, [immunity('poison'), advantage({ test: 'savingThrow', ability: 'wisdom' })]),
+  effect(allies(13, 0), UNTIL_LONG_REST, [
+    immunity('poison'),
+    immuneTo('poisoned'),
+    immuneTo('frightened'),
+    advantage({ test: 'savingThrow', ability: 'wisdom' }),
+  ]),
 );
-export const HEROES_FEAST_2024 = spell(effect(allies(12, 0), UNTIL_LONG_REST, [resistance('poison')]));
+export const HEROES_FEAST_2024 = spell(
+  effect(allies(12, 0), UNTIL_LONG_REST, [resistance('poison'), immuneTo('frightened'), immuneTo('poisoned')]),
+);
 
 export function windWalk(changes: readonly EffectChange[]): EntryMechanics {
   return spell(effect(allies(11, 0), UNTIL_LONG_REST, [speed('fly', 90), ...changes]));

@@ -1,12 +1,5 @@
 import type { CharacterView, ComradeView } from '@dnd/application';
-import {
-  type CharacterBuild,
-  type CharacterFeatureGroup,
-  choosesSkills,
-  type Feature,
-  hasMechanics,
-  picksOf,
-} from '@dnd/domain';
+import { type CharacterBuild, type CharacterFeatureGroup, type Feature, hasMechanics, picksOf } from '@dnd/domain';
 import { Calculator } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -14,6 +7,7 @@ import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
+import { pickLabel } from '../choices/choicePresenter';
 import { featureSubtitle } from '../../compendium/presenters/featureLabels';
 import { AdjustmentsSection } from '../adjustments/AdjustmentsSection';
 import { comradeTargets, ownCastTargets } from '../spells/spellsPresenter';
@@ -145,7 +139,7 @@ function ChosenLine(props: {
 }) {
   const t = useTranslations();
   const picks = picksOf(props.build, props.feature.id);
-  const skills = props.feature.choice !== null && choosesSkills(props.feature.choice.source);
+  const { choice } = props.feature;
   if (picks.length === 0) {
     return (
       <p className="text-sm text-muted-foreground">
@@ -161,7 +155,7 @@ function ChosenLine(props: {
       </p>
     );
   }
-  const names = picks.map((pick) => (skills ? t(`skills.${pick.id}`) : pick.name));
+  const names = picks.map((pick) => (choice === null ? pick.name : pickLabel(choice.source, pick, t)));
   return (
     <p className="text-sm">
       <span className="text-muted-foreground">{t('characters.sheet.chosen')}: </span>

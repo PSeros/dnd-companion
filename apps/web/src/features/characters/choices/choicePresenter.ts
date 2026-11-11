@@ -1,4 +1,6 @@
-import type { ChoiceDemand, ChoicePick, FeatureSelection } from '@dnd/domain';
+import type { ChoiceDemand, ChoicePick, ChoiceSource, FeatureSelection } from '@dnd/domain';
+
+type Translate = (key: string) => string;
 
 /** Wie viele es sein müssen: so viele wie erlaubt, höchstens so viele, wie es gibt */
 export function requiredPicks(demand: ChoiceDemand): number {
@@ -33,4 +35,17 @@ export function shownOptions(demand: ChoiceDemand, wide: boolean): readonly Choi
 /** Kompendium-Kennung `regelversion:slug` → Slug für Links und Tooltips */
 export function slugOfPick(pick: ChoicePick): string {
   return pick.id.slice(pick.id.lastIndexOf(':') + 1);
+}
+
+/** Fertigkeiten und Attribute stehen als Kennung in der Wahl, Optionen und Talente mit ihrem Namen. */
+export function pickLabel(source: ChoiceSource, pick: ChoicePick, t: Translate): string {
+  switch (source.kind) {
+    case 'expertise':
+    case 'skills':
+      return t(`skills.${pick.id}`);
+    case 'savingThrows':
+      return t(`attributes.${pick.id}`);
+    default:
+      return pick.name;
+  }
 }

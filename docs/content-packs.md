@@ -96,6 +96,7 @@ Eintrag nur den Text eines SRD-Eintrags gleicher Kennung, behält er dessen Mech
 |           | `{ from: Metamagie, count: { steps: { 3: 2, 10: 3, 17: 4 } } }`                            | Anzahl nach Klassenstufe                                                                                                                   |
 |           | `{ feats: fightingStyle, count: 1 }` · `{ expertise: true, count: 2 }`                     | Talente einer Kategorie · Expertise in geübten Fertigkeiten                                                                                |
 |           | `{ skills: [nature, survival], count: 1 }` · `{ skills: any, count: 2 }`                   | Übung in Fertigkeiten aus der Liste oder in beliebigen                                                                                     |
+|           | `{ savingThrows: any, count: 1 }`                                                          | Übung im Rettungswurf des gewählten Attributs (Widerstandsfähig); auch als Liste                                                           |
 | `effects` | `[{ armorClass: 1, when: wearingArmor }]`                                                  | Liste von Wirkungen, je **ein** Wert (siehe unten)                                                                                         |
 | `uses`    | `{ count: proficiencyBonus, recharge: longRest }`                                          | Anwendungen zum Abhaken; `count` auch Zahl oder `{ ability: charisma, bonus: 1, minimum: 1 }`; `recharge`: `shortRest`, `longRest`, `dawn` |
 
@@ -167,7 +168,7 @@ dürfen stehen:
 - `higherSlots: [{ minSlot: 4, apply: { … } }]`: Ab diesem Platz-Grad gelten diese Werte statt `apply`.
 
 Eine Wirkung aus einem Konzentrationszauber endet mit der Konzentration, ebenso gerufene Wesen. Wer bei einer Fähigkeit
-eine Eigenschaft frei wählt (etwa ein Attribut), legt je Möglichkeit einen Eintrag an und nutzt `choice` wie bei
+eine andere Eigenschaft frei wählt (etwa eine Drachenart), legt je Möglichkeit einen Eintrag an und nutzt `choice` wie bei
 Kampfstilen.
 
 Für Druidenzirkel ändert `wildShape` die Tiergestalt (ohne `when` und `per`, je Wirkung genau ein Wert):

@@ -463,3 +463,39 @@ describe('Fertigkeiten aus Merkmalen und überbrückbare Wahlen', () => {
     expect(buildProblems(resolved)).not.toContain('featureChoicesOpen');
   });
 });
+
+describe('Rettungswurf nach Wahl (Widerstandsfähig)', () => {
+  const RESILIENT = aFeature({
+    name: 'Zäh',
+    choice: { source: { kind: 'savingThrows', from: null }, count: { kind: 'fixed', count: 1 }, swappable: false },
+  });
+  const catalog: BuildCatalog = { ...CATALOG, features: [...CATALOG.features, RESILIENT] };
+  const resolvedWith = (choices: CharacterBuild['featureChoices']) =>
+    resolveBuild(
+      buildOf(FIGHTER.id, {
+        featureChoices: [{ featureId: FIGHTING_STYLE.id, picks: picksOf(['Verteidigung']) }, ...choices],
+      }),
+      catalog,
+    );
+
+  it('Given Konstitution gewählt, Then ist der Konstitutionsrettungswurf geübt', () => {
+    const input = sheetInputOf(
+      resolvedWith([{ featureId: RESILIENT.id, picks: [{ id: 'constitution', name: 'constitution' }] }]),
+    );
+
+    expect(input?.savingThrowProficiencies).toContain('constitution');
+  });
+
+  it('Given noch nichts gewählt, Then stehen alle sechs Attribute zur Wahl', () => {
+    const demand = choiceDemands(resolvedWith([])).find(({ feature }) => feature.id === RESILIENT.id);
+
+    expect(demand?.options.map(({ id }) => id)).toEqual([
+      'strength',
+      'dexterity',
+      'constitution',
+      'intelligence',
+      'wisdom',
+      'charisma',
+    ]);
+  });
+});

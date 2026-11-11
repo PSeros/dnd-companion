@@ -410,6 +410,26 @@ describe('parseContentPack', () => {
     ]);
   });
 
+  it('Given eine Wahl des Rettungswurfs, When das Paket gelesen wird, Then steht sie als Wahl aus allen Attributen da', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probezäh',
+        'choice: { savingThrows: any, count: 1 }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.choice).toEqual({
+      source: { kind: 'savingThrows', from: null },
+      count: { kind: 'fixed', count: 1 },
+      swappable: false,
+    });
+  });
+
   it('Given ein Wert nach Stufe in einem Schalter, When das Paket gelesen wird, Then ist das ein Problem', () => {
     const pack = aPack([
       file(

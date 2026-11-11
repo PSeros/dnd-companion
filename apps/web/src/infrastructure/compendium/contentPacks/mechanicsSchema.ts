@@ -73,6 +73,8 @@ export const choiceSchema = z
     expertise: z.literal(true).optional(),
     /** Übung in Fertigkeiten: aus dieser Liste oder `any` */
     skills: z.union([z.array(z.enum(SKILLS)).min(1), z.literal('any')]).optional(),
+    /** Übung im Rettungswurf des gewählten Attributs (Widerstandsfähig): aus dieser Liste oder `any` */
+    savingThrows: z.union([z.array(z.enum(ABILITIES)).min(1), z.literal('any')]).optional(),
     /** Nur einige Optionen der Liste, z. B. die Kampfstile des Paladins */
     names: z.array(name).min(1).optional(),
     count: countSchema,
@@ -81,9 +83,10 @@ export const choiceSchema = z
   })
   .refine(
     (choice) =>
-      [choice.from, choice.feats, choice.expertise, choice.skills].filter((source) => source !== undefined).length ===
-      1,
-    { message: 'genau eins von from, feats, expertise oder skills angeben' },
+      [choice.from, choice.feats, choice.expertise, choice.skills, choice.savingThrows].filter(
+        (source) => source !== undefined,
+      ).length === 1,
+    { message: 'genau eins von from, feats, expertise, skills oder savingThrows angeben' },
   );
 
 const WEAPON_VALUES = ['weaponAttack', 'weaponDamage'] as const;

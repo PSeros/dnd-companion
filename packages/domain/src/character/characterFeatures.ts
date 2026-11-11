@@ -1,6 +1,6 @@
 import { backgroundFeaturesOf, originFeatOf } from '../compendium/background';
 import { classFeaturesOf } from '../compendium/classDescription';
-import { choosesSkills, type Feature } from '../compendium/feature';
+import { type Feature, picksFeatures } from '../compendium/feature';
 import { type Species, speciesTraitsOf } from '../compendium/species';
 import type { BuildCatalog, CharacterBuild, ClassLevels } from './characterBuild';
 import { characterLevelOf } from './characterLevel';
@@ -47,7 +47,7 @@ function chosenFor(
     readonly seen?: ReadonlySet<string>;
   },
 ): CharacterFeature[] {
-  if (feature.choice === null || choosesSkills(feature.choice.source)) {
+  if (feature.choice === null || !picksFeatures(feature.choice.source)) {
     return [];
   }
   const seen = new Set([...(context.seen ?? []), feature.id]);

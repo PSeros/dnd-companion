@@ -1,9 +1,10 @@
 import { type ClassTable, classTableValue } from '../compendium/classDescription';
+import { ABILITIES, type Ability } from '../abilities/abilityScore';
 import type { ChoiceCount, ChoiceSource, Feature, FeatureChoice } from '../compendium/feature';
 import { type Skill, SKILLS } from '../proficiency/skill';
 import type { CharacterBuild, ChoicePick, FeatureSelection } from './characterBuild';
 import type { CharacterFeatureGroup } from './characterFeatures';
-import { featureLevel, type ResolvedBuild, skillProficienciesOf } from './resolvedBuild';
+import { featureLevel, type ResolvedBuild, savingThrowProficienciesOf, skillProficienciesOf } from './resolvedBuild';
 
 /** Ein Merkmal mit Wahl, so wie es auf der erreichten Stufe dasteht */
 export interface ChoiceDemand {
@@ -124,6 +125,8 @@ function optionsOf(source: ChoiceSource, context: OptionsContext): ChoicePick[] 
       return skillProficienciesOf(resolved).map(skillPick);
     case 'skills':
       return untrainedSkills(source.from ?? SKILLS, context).map(skillPick);
+    case 'savingThrows':
+      return untrainedSaves(source.from ?? ABILITIES, context).map(abilityPick);
   }
 }
 
@@ -140,7 +143,20 @@ function widerOptionsOf(source: ChoiceSource, context: OptionsContext): ChoicePi
       return SKILLS.map(skillPick);
     case 'skills':
       return untrainedSkills(SKILLS, context).map(skillPick);
+    case 'savingThrows':
+      return untrainedSaves(ABILITIES, context).map(abilityPick);
   }
+}
+
+/** Was die Klasse oder ein anderes Merkmal schon an Rettungswürfen übt, steht nicht noch einmal zur Wahl. */
+function untrainedSaves(candidates: readonly Ability[], context: OptionsContext): Ability[] {
+  const own = new Set(picksOf(context.resolved.build, context.featureId).map(({ id }) => id));
+  const trained = new Set(savingThrowProficienciesOf(context.resolved).filter((ability) => !own.has(ability)));
+  return candidates.filter((ability) => !trained.has(ability));
+}
+
+function abilityPick(ability: Ability): ChoicePick {
+  return { id: ability, name: ability };
 }
 
 /** Was der Charakter schon anders geübt hat, steht nicht noch einmal zur Wahl. */

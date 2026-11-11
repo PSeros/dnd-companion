@@ -1,6 +1,6 @@
 'use client';
 
-import { characterLevelOf, choosesSkills, levelUpProblems, picksOf, resolveBuild } from '@dnd/domain';
+import { characterLevelOf, levelUpProblems, picksFeatures, picksOf, resolveBuild } from '@dnd/domain';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState, useTransition } from 'react';
@@ -185,7 +185,7 @@ function additionsOf(
   const { feat } = draft.levelUp;
   const spells = draft.learn.flatMap((id) => input.spells.filter((option) => option.id === id).map(({ name }) => name));
   const options = (comparison?.choices ?? [])
-    .filter((demand) => !choosesSkills(demand.choice.source))
+    .filter((demand) => picksFeatures(demand.choice.source))
     .flatMap((demand) => {
       const before = picksOf(input.character.build, demand.feature.id);
       return demand.picks.filter((pick) => !before.some(({ id }) => id === pick.id)).map(({ name }) => name);

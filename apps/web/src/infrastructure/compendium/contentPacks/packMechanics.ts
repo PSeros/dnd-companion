@@ -188,6 +188,9 @@ function sourceOf(choice: PackChoice): ChoiceSource {
   if (choice.skills !== undefined) {
     return { kind: 'skills', from: choice.skills === 'any' ? null : choice.skills };
   }
+  if (choice.savingThrows !== undefined) {
+    return { kind: 'savingThrows', from: choice.savingThrows === 'any' ? null : choice.savingThrows };
+  }
   return { kind: 'options', origin: choice.from ?? '', names: choice.names ?? null };
 }
 

@@ -1,6 +1,6 @@
 import type { ChoiceDemand, Feature } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { shownOptions, slugOfPick, toggledPick } from './choicePresenter';
+import { pickLabel, shownOptions, slugOfPick, toggledPick } from './choicePresenter';
 
 const demand = (picks: readonly string[]): ChoiceDemand => ({
   feature: { id: '2014:kaempfer-kampfstil' } as Feature,
@@ -51,5 +51,21 @@ describe('shownOptions', () => {
       'Bogenschießen',
       'Schutz',
     ]);
+  });
+});
+
+describe('pickLabel', () => {
+  const t = (key: string) => `${key}()`;
+
+  it('Given eine Rettungswurf-Wahl, Then heißt der Pick wie das Attribut', () => {
+    expect(pickLabel({ kind: 'savingThrows', from: null }, { id: 'constitution', name: 'constitution' }, t)).toBe(
+      'attributes.constitution()',
+    );
+  });
+
+  it('Given eine Option, Then heißt der Pick wie der Eintrag', () => {
+    const source = { kind: 'options', origin: 'Kampfstil', names: null } as const;
+
+    expect(pickLabel(source, { id: '2014:verteidigung', name: 'Verteidigung' }, t)).toBe('Verteidigung');
   });
 });

@@ -67,11 +67,18 @@ export type ChoiceSource =
   /** Geübte Fertigkeiten, die Expertise bekommen */
   | { readonly kind: 'expertise' }
   /** Übung in Fertigkeiten: aus `from`, ohne Liste in jeder (Vielseitigkeit) */
-  | { readonly kind: 'skills'; readonly from: readonly Skill[] | null };
+  | { readonly kind: 'skills'; readonly from: readonly Skill[] | null }
+  /** Übung im Rettungswurf des gewählten Attributs (Widerstandsfähig) */
+  | { readonly kind: 'savingThrows'; readonly from: readonly Ability[] | null };
 
 /** Expertise und Fertigkeitswahlen wählt man bei den Übungen; ihre Picks sind Fertigkeiten. */
 export function choosesSkills(source: ChoiceSource): boolean {
   return source.kind === 'expertise' || source.kind === 'skills';
+}
+
+/** Optionen und Talente sind eigene Einträge, die der Charakter mit der Wahl besitzt. */
+export function picksFeatures(source: ChoiceSource): boolean {
+  return source.kind === 'options' || source.kind === 'feats';
 }
 
 export interface FeatureChoice {

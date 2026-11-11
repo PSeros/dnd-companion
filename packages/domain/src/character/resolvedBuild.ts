@@ -196,16 +196,35 @@ export function skillProficienciesOf(resolved: ResolvedBuild): Skill[] {
   ];
 }
 
-/** Fest gewährte und über eine Fertigkeitswahl gewählte Fertigkeiten */
-function featureSkills(resolved: ResolvedBuild): Skill[] {
-  return resolved.features.flatMap(({ feature }) => [
-    ...(feature.mechanics.grants.skills ?? []),
-    ...(feature.choice?.source.kind === 'skills'
+/** Aus der ersten Klasse, von Merkmalen gewährt oder gewählt (Widerstandsfähig), jeder einmal */
+export function savingThrowProficienciesOf(resolved: ResolvedBuild): Ability[] {
+  const first = resolved.classes[0]?.characterClass ?? null;
+  return [
+    ...new Set([
+      ...(first?.savingThrows ?? []),
+      ...resolved.features.flatMap(({ feature }) => feature.mechanics.grants.savingThrows),
+      ...picksOfKind(resolved, 'savingThrows').flatMap((id) => ABILITIES.filter((ability) => ability === id)),
+    ]),
+  ];
+}
+
+/** Die Picks aller Wahlen dieser Art, als Kennungen */
+function picksOfKind(resolved: ResolvedBuild, kind: 'skills' | 'savingThrows'): string[] {
+  return resolved.features.flatMap(({ feature }) =>
+    feature.choice?.source.kind === kind
       ? resolved.build.featureChoices
           .filter(({ featureId }) => featureId === feature.id)
-          .flatMap(({ picks }) => picks.flatMap(({ id }) => SKILLS.filter((skill) => skill === id)))
-      : []),
-  ]);
+          .flatMap(({ picks }) => picks.map(({ id }) => id))
+      : [],
+  );
+}
+
+/** Fest gewährte und über eine Fertigkeitswahl gewählte Fertigkeiten */
+function featureSkills(resolved: ResolvedBuild): Skill[] {
+  return [
+    ...resolved.features.flatMap(({ feature }) => feature.mechanics.grants.skills ?? []),
+    ...picksOfKind(resolved, 'skills').flatMap((id) => SKILLS.filter((skill) => skill === id)),
+  ];
 }
 
 /**
@@ -229,7 +248,7 @@ export function sheetInputOf(resolved: ResolvedBuild): SheetInput | null {
       hitDie: characterClass.hitDie,
       ...(characterClass.spellcasting === null ? {} : { spellcasting: characterClass.spellcasting }),
     })),
-    savingThrowProficiencies: [...new Set([...first.characterClass.savingThrows, ...mechanics.savingThrows])],
+    savingThrowProficiencies: savingThrowProficienciesOf(resolved),
     skillProficiencies: skillLevelsOf(resolved),
     baseSpeed: resolved.subspecies?.speed ?? resolved.species?.speed ?? DEFAULT_SPEED,
     hitPointBase: hitPointBase(classes),
