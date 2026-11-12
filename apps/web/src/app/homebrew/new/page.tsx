@@ -8,6 +8,7 @@ import { editionFromParams } from '@/features/compendium/editionParam';
 import { firstParam, SCOPE_PARAM, type SearchParamValues } from '@/features/compendium/urlParams';
 import { createHomebrewItemAction } from '@/features/homebrew/actions';
 import { HomebrewForm } from '@/features/homebrew/components/HomebrewForm';
+import { loadMechanicsOptions } from '@/features/homebrew/mechanics/loadMechanicsOptions';
 import { ItemEditor } from '@/features/items/editor/ItemEditor';
 import { loadItemTemplates } from '@/features/items/loadItemTemplates';
 
@@ -57,7 +58,11 @@ export default async function NewHomebrewPage({ searchParams }: { readonly searc
         <p className="mt-2 text-muted-foreground">{t('editionHint')}</p>
       </div>
       {editionSwitch}
-      <HomebrewForm key={`${kind}-${edition}`} target={{ mode: 'create', kind, edition }} />
+      <HomebrewForm
+        key={`${kind}-${edition}`}
+        target={{ mode: 'create', kind, edition }}
+        mechanicsOptions={await loadMechanicsOptions(edition)}
+      />
     </div>
   );
 }

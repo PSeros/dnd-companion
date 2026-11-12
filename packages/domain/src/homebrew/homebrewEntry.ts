@@ -132,7 +132,8 @@ export function homebrewSpell(entry: HomebrewEntry): Spell | null {
   if (entry.content.kind !== 'spell') {
     return null;
   }
-  return { ...entry.content.spell, mechanics: NO_ENTRY_MECHANICS, ...identity(entry) };
+  const { spell } = entry.content;
+  return { ...spell, mechanics: spell.mechanics ?? NO_ENTRY_MECHANICS, ...identity(entry) };
 }
 
 export function homebrewFeature(entry: HomebrewEntry): Feature | null {
@@ -143,6 +144,9 @@ export function homebrewFeature(entry: HomebrewEntry): Feature | null {
   return {
     ...feature,
     ...NO_MECHANICS,
+    effects: feature.effects ?? [],
+    uses: feature.uses ?? null,
+    mechanics: feature.mechanics ?? NO_ENTRY_MECHANICS,
     species: feature.kind === 'speciesTrait' ? feature.origin : null,
     ...identity(entry),
   };

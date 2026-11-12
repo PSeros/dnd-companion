@@ -8,7 +8,7 @@ import {
   type CampaignId,
   type UserId,
 } from '@dnd/domain';
-import { referencedItems } from '../characters/referencedItems';
+import { referencedContent } from '../characters/homebrewFeatures';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { UserDirectory } from '../ports/userDirectory';
@@ -53,20 +53,20 @@ export class GetCampaignHeroes {
   constructor(private readonly deps: CompendiumDeps & { readonly users: UserDirectory }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignHeroes> {
-    const { campaign, heroes, own, given } = await this.deps.unitOfWork.run(async (repositories) => {
+    const { campaign, heroes, own, referenced } = await this.deps.unitOfWork.run(async (repositories) => {
       const loaded = await loadCampaignForMember(repositories.campaigns, input.campaignId, input.actorId);
       const inCampaign = await repositories.characters.findByCampaign(loaded.id);
       return {
         campaign: loaded,
         heroes: inCampaign,
         own: await repositories.characters.findByOwner(input.actorId),
-        given: await referencedItems(repositories, inCampaign),
+        referenced: await referencedContent(repositories, inCampaign),
       };
     });
     const seesSheets = hasCampaignPermission(requireRole(campaign, input.actorId), 'viewCharacterSheets');
     const [users, statsOf] = await Promise.all([
       this.deps.users.findByIds(heroes.map((hero) => hero.ownerId)),
-      heroStatsOf(this.deps, { campaign, given }),
+      heroStatsOf(this.deps, { campaign, ...referenced }),
     ]);
     const names = new Map(users.map((user) => [user.id, user.displayName]));
     const viewer: HealthViewer = { id: input.actorId, seesSheets, rule: campaign.rules.hitPointVisibility };

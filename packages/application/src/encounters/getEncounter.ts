@@ -17,14 +17,13 @@ import {
   foeName,
   type HeroCombatant,
   type HitPoints,
-  type Item,
   isDefeated,
   type Monster,
   type UserId,
 } from '@dnd/domain';
 import { type HeroStats, heroStatsOf, type StatsOf } from '../campaigns/heroStats';
 import { type CharacterSummary, summaryOf } from '../characters/listMyCharacters';
-import { referencedItems } from '../characters/referencedItems';
+import { type ReferencedContent, referencedContent } from '../characters/homebrewFeatures';
 import {
   type ConditionKeyOf,
   conditionKeysOf,
@@ -110,13 +109,16 @@ interface ViewInput {
   readonly campaign: Campaign;
   readonly encounter: Encounter;
   readonly heroes: readonly Character[];
-  readonly given: readonly Item[];
+  readonly referenced: ReferencedContent;
   readonly log: readonly EncounterLogEntry[];
 }
 
 async function encounterViewOf(deps: CompendiumDeps, input: ViewInput): Promise<EncounterView> {
-  const { campaign, encounter, heroes, given, log } = input;
-  const [statsOf, rules] = await Promise.all([heroStatsOf(deps, { campaign, given }), deps.catalog.conditions()]);
+  const { campaign, encounter, heroes, referenced, log } = input;
+  const [statsOf, rules] = await Promise.all([
+    heroStatsOf(deps, { campaign, ...referenced }),
+    deps.catalog.conditions(),
+  ]);
   const conditionName = conditionNamesOf(rules, campaign.edition);
   const present = encounter.combatants.flatMap((c) => (c.kind === 'hero' ? [c.characterId as string] : []));
   return {
@@ -151,7 +153,7 @@ export class GetEncounter {
         campaign,
         encounter,
         heroes,
-        given: await referencedItems(repositories, heroes),
+        referenced: await referencedContent(repositories, heroes),
         log: encounter === null ? [] : await repositories.events.log(campaign.id),
       };
     });
@@ -175,7 +177,7 @@ export class GetSavedEncounter {
     if (loaded.encounter.status !== 'preparing') {
       throw new EncounterNotFoundError(input.encounterId);
     }
-    return encounterViewOf(this.deps, { ...loaded, given: [], log: [] });
+    return encounterViewOf(this.deps, { ...loaded, referenced: { given: [], homebrew: [] }, log: [] });
   }
 }
 

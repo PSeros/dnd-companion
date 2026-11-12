@@ -1,0 +1,131 @@
+import type {
+  Ability,
+  D20Scope,
+  D20TestKind,
+  DamageDefense,
+  DamageType,
+  EffectChange,
+  EffectCondition,
+  NumericStat,
+  Sense,
+  SpecialMovementMode,
+  StatOperation,
+  WeaponCondition,
+} from '@dnd/domain';
+
+/** Was der Werte-Editor anbietet; Gegenstände nutzen nur einen Teil davon (die Domain prüft sie enger). */
+export const CHANGE_KINDS = [
+  'stat',
+  'd20Bonus',
+  'd20Dice',
+  'rollMode',
+  'damageDefense',
+  'movement',
+  'sense',
+  'conditionImmunity',
+  'weaponDamageDice',
+  'weaponBonus',
+] as const;
+export type ChangeKind = (typeof CHANGE_KINDS)[number];
+
+/** Die Eingaben des Editors für die nächste Änderung; Zahlen bleiben Text, bis sie hinzugefügt wird. */
+export interface ChangeInput {
+  readonly kind: ChangeKind;
+  readonly stat: NumericStat;
+  readonly operation: StatOperation;
+  readonly value: string;
+  readonly dice: string;
+  readonly test: D20TestKind | 'all';
+  readonly ability: Ability | 'any';
+  readonly mode: 'advantage' | 'disadvantage';
+  readonly defense: DamageDefense;
+  readonly damageType: DamageType | 'all';
+  readonly movement: SpecialMovementMode;
+  /** Meter oder „walking“ für „so schnell wie zu Fuß“ */
+  readonly speed: string;
+  readonly sense: Sense;
+  readonly condition: EffectCondition;
+  /** „weapon“: in der Schadensart der Waffe */
+  readonly weaponDamageType: DamageType | 'weapon';
+  readonly weapons: WeaponCondition | 'any';
+  readonly attack: string;
+  readonly damage: string;
+}
+
+export const START_INPUT: ChangeInput = {
+  kind: 'stat',
+  stat: 'armorClass',
+  operation: 'add',
+  value: '1',
+  dice: '1W4',
+  test: 'savingThrow',
+  ability: 'any',
+  mode: 'advantage',
+  defense: 'resistance',
+  damageType: 'fire',
+  movement: 'fly',
+  speed: '9',
+  sense: 'darkvision',
+  condition: 'frightened',
+  weaponDamageType: 'weapon',
+  weapons: 'any',
+  attack: '0',
+  damage: '2',
+};
+
+/** „1W4“, für Abzüge „-1W4“ (Schwächen) */
+const DICE = /^-?\d{1,2}W\d{1,3}$/;
+
+/** Die Änderung aus den Eingaben; null, solange Würfel nicht wie „1W4“ geschrieben sind */
+export function changeOf(input: ChangeInput): EffectChange | null {
+  return BUILDERS[input.kind](input);
+}
+
+const BUILDERS: Readonly<Record<ChangeKind, (input: ChangeInput) => EffectChange | null>> = {
+  stat: (input) => ({ kind: 'stat', stat: input.stat, operation: input.operation, value: whole(input.value) }),
+  d20Bonus: (input) => ({ kind: 'd20Bonus', scope: scopeOf(input), amount: whole(input.value) }),
+  d20Dice: (input) => withDice(input, (dice) => ({ kind: 'd20Dice', scope: scopeOf(input), dice })),
+  rollMode: (input) => ({ kind: 'rollMode', scope: scopeOf(input), mode: input.mode }),
+  damageDefense: (input) => ({ kind: 'damageDefense', defense: input.defense, damageType: input.damageType }),
+  movement: (input) => ({
+    kind: 'movement',
+    mode: input.movement,
+    value: input.speed === 'walking' ? 'walking' : metersOf(input.speed),
+  }),
+  sense: (input) => ({ kind: 'sense', sense: input.sense, value: metersOf(input.speed) }),
+  conditionImmunity: (input) => ({ kind: 'conditionImmunity', condition: input.condition }),
+  weaponDamageDice: (input) =>
+    withDice(input, (dice) => ({
+      kind: 'weaponDamageDice',
+      dice,
+      damageType: input.weaponDamageType === 'weapon' ? null : input.weaponDamageType,
+      ...(input.weapons === 'any' ? {} : { when: input.weapons }),
+    })),
+  weaponBonus: (input) => ({
+    kind: 'weaponBonus',
+    attack: whole(input.attack),
+    damage: whole(input.damage),
+    when: input.weapons === 'any' ? 'meleeWeapon' : input.weapons,
+  }),
+};
+
+function withDice(input: ChangeInput, build: (dice: string) => EffectChange): EffectChange | null {
+  const dice = input.dice.trim().toUpperCase().replace('−', '-');
+  return DICE.test(dice) ? build(dice) : null;
+}
+
+function scopeOf(input: ChangeInput): D20Scope {
+  return {
+    ...(input.test === 'all' ? {} : { test: input.test }),
+    ...(input.ability === 'any' ? {} : { ability: input.ability }),
+  };
+}
+
+function whole(text: string): number {
+  return Math.trunc(Number(text.replace('−', '-')) || 0);
+}
+
+/** Deutsches Komma wie im Regelwerk („4,5“) */
+function metersOf(text: string): number {
+  return Math.max(0, Number(text.replace(',', '.')) || 0);
+}

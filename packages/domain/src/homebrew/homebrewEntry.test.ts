@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { type Campaign, createCampaign } from '../campaign/campaign';
+import { type EntryAction, type EntryMechanics, NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
 import { asCampaignId, asHomebrewId, asUserId } from '../shared/ids';
 import {
   createHomebrewEntry,
@@ -40,17 +41,16 @@ const fairyDust: HomebrewContent = {
   },
 };
 
+const ENTRY_INPUT = {
+  id: asHomebrewId('1a2b3c4d-0000-4000-8000-000000000000'),
+  ownerId: owner,
+  edition: '2014',
+  content: fairyDust,
+  now,
+} as const;
+
 function anEntry(changes: Partial<HomebrewEntry> = {}): HomebrewEntry {
-  return {
-    ...createHomebrewEntry({
-      id: asHomebrewId('1a2b3c4d-0000-4000-8000-000000000000'),
-      ownerId: owner,
-      edition: '2014',
-      content: fairyDust,
-      now,
-    }),
-    ...changes,
-  };
+  return { ...createHomebrewEntry(ENTRY_INPUT), ...changes };
 }
 
 function aCampaign(edition: Campaign['edition'] = '2014'): Campaign {
@@ -121,6 +121,89 @@ describe('Homebrew als Kompendium-Eintrag', () => {
 
   it('ist kein Merkmal, wenn es ein Zauber ist', () => {
     expect(homebrewFeature(anEntry())).toBeNull();
+  });
+});
+
+describe('Homebrew mit Mechanik', () => {
+  const runes: EntryAction = {
+    kind: 'effect',
+    targets: { allies: 3, perSlotAbove: 1 },
+    duration: { concentration: true, rounds: 10 },
+    changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 2 }],
+  };
+  const ironSkin: HomebrewContent = {
+    kind: 'feature',
+    feature: {
+      name: 'Eiserne Haut',
+      kind: 'feat',
+      origin: '',
+      characterClass: null,
+      level: null,
+      featCategory: null,
+      prerequisite: null,
+      description: 'Deine Haut wird hart wie Eisen.',
+      effects: [
+        {
+          target: 'sheet',
+          change: { kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 },
+          when: null,
+          per: null,
+        },
+      ],
+      uses: { count: { kind: 'proficiencyBonus' }, recharge: 'longRest' },
+    },
+  };
+
+  function withSpellMechanics(mechanics: EntryMechanics): HomebrewContent {
+    const { spell } = fairyDust as Extract<HomebrewContent, { kind: 'spell' }>;
+    return { kind: 'spell', spell: { ...spell, mechanics } };
+  }
+
+  it('Given ein Zauber mit Wirkung beim Wirken, When er gelesen wird, Then trägt er sie', () => {
+    const entry = anEntry({ content: withSpellMechanics({ ...NO_ENTRY_MECHANICS, actions: [runes] }) });
+
+    expect(homebrewSpell(entry)?.mechanics.actions).toEqual([runes]);
+  });
+
+  it('Given eine Fähigkeit mit passiver Wirkung und Anwendungen, When sie gelesen wird, Then trägt sie beides', () => {
+    const feature = homebrewFeature(anEntry({ content: ironSkin }));
+
+    expect([feature?.effects.length, feature?.uses?.count.kind]).toEqual([1, 'proficiencyBonus']);
+  });
+
+  it('Given ein älterer Eintrag ohne Mechanik, When er gelesen wird, Then ist er reiner Text', () => {
+    const plain: HomebrewContent = {
+      kind: 'feature',
+      feature: {
+        name: 'Eiserne Haut',
+        kind: 'feat',
+        origin: '',
+        characterClass: null,
+        level: null,
+        featCategory: null,
+        prerequisite: null,
+        description: 'Deine Haut wird hart wie Eisen.',
+      },
+    };
+
+    expect(homebrewFeature(anEntry({ content: plain }))).toMatchObject({
+      effects: [],
+      uses: null,
+      mechanics: NO_ENTRY_MECHANICS,
+    });
+  });
+
+  it('Given ein Zauber mit Schalter, When er angelegt wird, Then ist das ungültig', () => {
+    const content = withSpellMechanics({ ...NO_ENTRY_MECHANICS, toggles: [{ changes: [] }] });
+
+    expect(() => createHomebrewEntry({ ...ENTRY_INPUT, content })).toThrow(InvalidHomebrewError);
+  });
+
+  it('Given ein Würfelbonus in falscher Schreibweise, When er angelegt wird, Then ist das ungültig', () => {
+    const blessing: EntryAction = { ...runes, changes: [{ kind: 'd20Dice', scope: {}, dice: '1d4' }] };
+    const content = withSpellMechanics({ ...NO_ENTRY_MECHANICS, actions: [blessing] });
+
+    expect(() => createHomebrewEntry({ ...ENTRY_INPUT, content })).toThrow(InvalidHomebrewError);
   });
 });
 

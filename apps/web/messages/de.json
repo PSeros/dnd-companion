@@ -595,7 +595,181 @@
       "featureLevel": "Ab Stufe (optional)",
       "none": "—"
     },
-    "newItem": "Neuer Gegenstand"
+    "newItem": "Neuer Gegenstand",
+    "mechanics": {
+      "title": "Mechanik",
+      "preview": "Vorschau",
+      "emptyPreview": "Noch keine Mechanik.",
+      "removeBlock": "{name} entfernen",
+      "none": "—",
+      "add": {
+        "effect": "Wirkung",
+        "heal": "Heilen",
+        "temporaryHitPoints": "Temp. TP",
+        "removeConditions": "Zustände beenden",
+        "summon": "Beschwören",
+        "passive": "Passiv",
+        "uses": "Anwendungen",
+        "cost": "Kosten",
+        "toggle": "Schalter",
+        "grants": "Gewährt"
+      },
+      "blocks": {
+        "action": "{moment}: {kind}",
+        "passive": "Passiv",
+        "uses": "Anwendungen",
+        "cost": "Kosten",
+        "toggle": "Schalter",
+        "grants": "Gewährt"
+      },
+      "targets": "Ziele",
+      "targetModes": {
+        "self": "Selbst",
+        "allies": "Verbündete",
+        "any": "Jede Kreatur"
+      },
+      "upTo": "bis zu",
+      "perSlotTargets": "+ je höherem Grad",
+      "duration": "Dauer",
+      "durationModes": {
+        "rounds": "Runden",
+        "longRest": "Bis lange Rast",
+        "untilEnded": "Bis beendet"
+      },
+      "rounds": "Runden",
+      "concentration": "Konzentration",
+      "changesOnTargets": "Werte auf den Zielen",
+      "changesInstead": "Werte statt der festen",
+      "changesOfVariant": "Werte der Variante",
+      "changes": "Werte",
+      "changesWhileOn": "Werte, solange er an ist",
+      "condition": "Zustand auf den Zielen",
+      "fromSlot": "Ab Grad",
+      "addHigherSlot": "Andere Werte ab höherem Grad",
+      "removeHigherSlot": "Werte ab Grad {slot} entfernen",
+      "variantName": "Name der Variante",
+      "variantDefault": "Variante {number}",
+      "addVariant": "Variante (beim Wirken eine wählen)",
+      "removeVariant": "Variante {name} entfernen",
+      "amount": "Betrag",
+      "amountModes": {
+        "entered": "Eingetippt",
+        "fixed": "Fest"
+      },
+      "perSlotAmount": "+ je höherem Grad",
+      "base": "Grundwert",
+      "plusAbility": "+ Attribut",
+      "perLevel": "+ Stufe ×",
+      "conditions": "Zustände",
+      "pickLabel": "Beenden",
+      "pick": {
+        "all": "Alle",
+        "one": "Einen wählen"
+      },
+      "creatures": "Kreaturen",
+      "creature": "Kreatur",
+      "creaturePlaceholder": "Name aus dem Bestiarium",
+      "addCreature": "Hinzufügen",
+      "removeCreature": "{name} entfernen",
+      "count": "Anzahl",
+      "perSlotCount": "+ je höherem Grad",
+      "exclusive": "Ersetzt eigene frühere Wesen",
+      "whenLabel": "Bedingung",
+      "always": "immer",
+      "when": {
+        "wearingArmor": "mit Rüstung",
+        "noArmor": "ohne Rüstung",
+        "noArmorNoShield": "ohne Rüstung und Schild",
+        "noHeavyArmor": "ohne schwere Rüstung"
+      },
+      "perLabel": "Wächst",
+      "perFixed": "nicht",
+      "per": {
+        "classLevel": "je Klassenstufe",
+        "characterLevel": "je Charakterstufe",
+        "proficiencyBonus": "mal Übungsbonus"
+      },
+      "countKind": "Wie oft",
+      "countKinds": {
+        "fixed": "Feste Zahl",
+        "proficiencyBonus": "Übungsbonus",
+        "abilityModifier": "Attributsmodifikator"
+      },
+      "ability": "Attribut",
+      "minimum": "Mindestens",
+      "rechargeLabel": "Aufladung",
+      "recharge": {
+        "shortRest": "Kurze Rast",
+        "longRest": "Lange Rast",
+        "dawn": "Morgengrauen"
+      },
+      "proficiencyBonus": "Übungsbonus",
+      "savingThrows": "Übung in Rettungswürfen",
+      "skills": "Übung in Fertigkeiten",
+      "spells": "Zauber",
+      "spellName": "Zauber",
+      "spellPlaceholder": "Name aus der Zauberliste",
+      "addSpell": "Zauber hinzufügen",
+      "removeSpell": "{name} entfernen",
+      "spellUses": "Wie oft",
+      "spellUsesKinds": {
+        "count": "Anzahl",
+        "proficiencyBonus": "Übungsbonus",
+        "atWill": "Beliebig oft"
+      },
+      "pool": "Ressource",
+      "costKind": "Punkte",
+      "costKinds": {
+        "fixed": "Feste Zahl",
+        "entered": "Wie eingetippt"
+      },
+      "points": "Anzahl",
+      "summary": {
+        "onCast": "Beim Wirken",
+        "onTrigger": "Beim Auslösen",
+        "always": "Immer",
+        "uses": "Anwendungen",
+        "cost": "Kosten",
+        "toggle": "Schalter",
+        "grants": "Gewährt",
+        "costText": "{amount} × {pool}",
+        "costEntered": "{pool} wie eingetippt",
+        "variant": "Variante: {name}",
+        "fromSlot": "Andere Werte ab Grad {slot}",
+        "healEntered": "Heilt eingetippte TP",
+        "healFixed": "Heilt {amount} TP",
+        "temporaryHitPointsEntered": "Temp. TP eingetippt",
+        "temporaryHitPointsFixed": "{amount} temp. TP",
+        "cure": {
+          "all": "Beendet {conditions}",
+          "one": "Beendet eines: {conditions}"
+        },
+        "summon": "Ruft {count}: {creatures}",
+        "self": "Nur selbst",
+        "anyCreature": "Jede Kreatur deiner Wahl",
+        "allies": "{count, plural, one {Ein Verbündeter} other {Bis zu # Verbündete}}",
+        "perSlot": "{text} (+{count} je höherem Grad)",
+        "rounds": "{rounds, plural, one {1 Runde} other {# Runden}}",
+        "untilEnded": "Bis sie beendet wird",
+        "untilLongRest": "Bis zur langen Rast",
+        "concentration": "{span}, Konzentration",
+        "savingThrow": "Rettungswurf {ability}",
+        "skill": "Fertigkeit {skill}",
+        "spellAtWill": "{name}, beliebig oft",
+        "spellUses": "{name}: {uses}",
+        "spellFromResource": "{name} aus einer Klassenressource",
+        "usesCount": {
+          "fixed": "{count, plural, one {Einmal} other {#-mal}} {until}",
+          "proficiencyBonus": "Übungsbonus-mal {until}",
+          "abilityModifier": "{ability}-Modifikator-mal {until}"
+        }
+      },
+      "rechargeUntil": {
+        "shortRest": "bis zur kurzen Rast",
+        "longRest": "bis zur langen Rast",
+        "dawn": "bis zum Morgengrauen"
+      }
+    }
   },
   "attributes": {
     "strength": "Stärke",
@@ -1691,7 +1865,13 @@
         "stat": "Wert",
         "d20Bonus": "W20-Bonus",
         "rollMode": "Vorteil/Nachteil",
-        "damageDefense": "Schadensabwehr"
+        "damageDefense": "Schadensabwehr",
+        "d20Dice": "W20-Würfel",
+        "movement": "Bewegungsart",
+        "sense": "Sinn",
+        "conditionImmunity": "Zustandsimmunität",
+        "weaponDamageDice": "Zusatzwürfel bei Treffern",
+        "weaponBonus": "Waffenbonus"
       },
       "stat": "Wert",
       "operation": "Änderung",
@@ -1814,7 +1994,19 @@
         "magicalPlants": "gegen magische Pflanzen"
       },
       "weaponDamageText": "{damage} auf Schaden mit {weapons}",
-      "weaponAttackText": "{attack} auf Angriff mit {weapons}"
+      "weaponAttackText": "{attack} auf Angriff mit {weapons}",
+      "dice": "Würfel",
+      "movement": "Bewegung",
+      "speed": "Rate",
+      "meters": "Meter",
+      "metersValue": "Meter",
+      "sense": "Sinn",
+      "condition": "Zustand",
+      "weaponDamageType": "wie die Waffe",
+      "weapons": "Waffen",
+      "anyWeapon": "jede Waffe",
+      "attack": "Angriff",
+      "damage": "Schaden"
     },
     "description": "Beschreibung",
     "preview": "Vorschau",

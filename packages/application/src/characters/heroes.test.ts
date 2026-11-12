@@ -1,5 +1,5 @@
-import { CampaignEditionMismatchError } from '@dnd/domain';
-import { aMonster, CHARACTER_CATALOG, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from '@dnd/testing';
+import { CampaignEditionMismatchError, homebrewFeature, type LevelUp } from '@dnd/domain';
+import { aMonster, anIronSkinFeat, CHARACTER_CATALOG, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError } from '../errors';
 
@@ -29,6 +29,33 @@ describe('GetCampaignHeroes', () => {
     expect(
       heroes.map((hero) => [hero.summary.name, hero.summary.species, hero.playerName, hero.profile, hero.stats]),
     ).toEqual([['Elaria', 'Hochelf', 'Lyra', 'Sammelt seltsame Federn.', null]]);
+  });
+
+  it('Given Elaria mit Lyras eigenem Talent RK +1, When die SL die Helden ansieht, Then zählt es mit', async () => {
+    const { bed, mira, lyra, campaignId, characterId } = await aTable();
+    const { id } = await bed.createHomebrew.execute({ actorId: lyra, edition: '2014', content: anIronSkinFeat() });
+    const featId = homebrewFeature(await bed.getHomebrew.execute({ actorId: lyra, id }))?.id ?? '';
+    const toLevel2: LevelUp = {
+      target: { kind: 'existing', index: 0 },
+      hitPointRoll: null,
+      subclass: 'Hervorrufer',
+      feat: null,
+      skills: [],
+      featureChoices: [],
+    };
+    for (const levelUp of [toLevel2, { ...toLevel2, subclass: null }]) {
+      await bed.levelUp.execute({ actorId: lyra, characterId, levelUp, spells: { learn: [], forget: [] } });
+    }
+    await bed.levelUp.execute({
+      actorId: lyra,
+      characterId,
+      levelUp: { ...toLevel2, subclass: null, feat: { kind: 'feat', id: featId, name: 'Eiserne Haut', ability: null } },
+      spells: { learn: [], forget: [] },
+    });
+
+    const { heroes } = await bed.getCampaignHeroes.execute({ actorId: mira, campaignId });
+
+    expect(heroes[0]?.stats?.armorClass).toBe(14);
   });
 
   it('Given Elaria im Abenteuer, When die SL die Helden ansieht, Then sieht sie TP und RK', async () => {

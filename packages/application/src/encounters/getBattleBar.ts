@@ -16,7 +16,7 @@ import {
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { summaryOf } from '../characters/listMyCharacters';
-import { referencedItems } from '../characters/referencedItems';
+import { type ReferencedContent, referencedContent } from '../characters/homebrewFeatures';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { EventFeed } from '../ports/eventFeed';
 
@@ -73,10 +73,10 @@ export class GetBattleBar {
         campaigns,
         encounter,
         heroes,
-        given: encounter === undefined ? [] : await referencedItems(repositories, heroes),
+        referenced: await referencedContent(repositories, heroes),
       };
     });
-    const { campaigns, encounter, heroes, given } = loaded;
+    const { campaigns, encounter, heroes, referenced } = loaded;
     const cursor = await this.deps.eventFeed.latestEventId(campaigns.map(({ id }) => id));
     const campaign = campaigns.find(({ id }) => id === encounter?.campaignId);
     if (encounter === undefined || campaign === undefined || !isVisibleToTable(encounter)) {
@@ -86,7 +86,7 @@ export class GetBattleBar {
       encounter,
       heroes.map(({ id }) => id),
     );
-    const prompts = await this.promptsFor({ ...input, encounter: current, campaign, heroes, given });
+    const prompts = await this.promptsFor({ ...input, encounter: current, campaign, heroes, referenced });
     return { bar: barOf({ ...input, encounter: current, campaign, heroes, prompts }), cursor };
   }
 
@@ -95,9 +95,9 @@ export class GetBattleBar {
     readonly encounter: Encounter;
     readonly campaign: Campaign;
     readonly heroes: readonly Character[];
-    readonly given: Parameters<typeof heroStatsOf>[1]['given'];
+    readonly referenced: ReferencedContent;
   }): Promise<readonly InitiativePrompt[]> {
-    const { actorId, encounter, campaign, heroes, given } = input;
+    const { actorId, encounter, campaign, heroes, referenced } = input;
     const open = encounter.combatants.flatMap((combatant) => {
       const asked = combatant.kind === 'hero' && combatant.initiativeRequested;
       const hero = asked ? heroes.find(({ id }) => id === combatant.characterId) : undefined;
@@ -107,7 +107,7 @@ export class GetBattleBar {
     if (open.length === 0) {
       return [];
     }
-    const statsOf = await heroStatsOf(this.deps, { campaign, given });
+    const statsOf = await heroStatsOf(this.deps, { campaign, ...referenced });
     return open.map(({ hero, initiative }) => ({
       characterId: hero.id,
       name: hero.name,

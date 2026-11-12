@@ -4,6 +4,8 @@ import {
   type ConditionRule,
   contentId,
   type Feature,
+  type FeatureData,
+  type HomebrewContent,
   type Item,
   type Monster,
   NO_ENTRY_MECHANICS,
@@ -202,4 +204,30 @@ const WOLF: Omit<Monster, 'id' | 'slug' | 'name'> = {
 export function aMonster(overrides: Partial<Monster> & Pick<Monster, 'name'>): Monster {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
   return { id: contentId(overrides.edition ?? '2014', slug), slug, ...WOLF, ...overrides };
+}
+
+/** Ein eigenes Talent „Eiserne Haut“, das die RK um 1 hebt; `changes` überschreibt Felder der Fähigkeit. */
+export function anIronSkinFeat(changes: Partial<FeatureData> = {}): HomebrewContent {
+  return {
+    kind: 'feature',
+    feature: {
+      name: 'Eiserne Haut',
+      kind: 'feat',
+      origin: '',
+      characterClass: null,
+      level: null,
+      featCategory: null,
+      prerequisite: null,
+      description: 'Hart wie Eisen.',
+      effects: [
+        {
+          target: 'sheet',
+          change: { kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 },
+          when: null,
+          per: null,
+        },
+      ],
+      ...changes,
+    },
+  };
 }

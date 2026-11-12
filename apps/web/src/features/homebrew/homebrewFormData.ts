@@ -11,6 +11,8 @@ import {
   type SpellData,
 } from '@dnd/domain';
 import { z } from 'zod';
+import { featureMechanicsOf, type MechanicsDraft, spellMechanicsOf } from './mechanics/mechanicsDraft';
+import { parseMechanicsDraft } from './mechanics/mechanicsSchema';
 
 /** Feldnamen des Homebrew-Formulars – geteilt von Formular und Auswertung */
 export const FIELD = {
@@ -36,6 +38,7 @@ export const FIELD = {
   featureLevel: 'featureLevel',
   featCategory: 'featCategory',
   prerequisite: 'prerequisite',
+  mechanics: 'mechanics',
 } as const;
 
 const checkbox = z
@@ -85,19 +88,39 @@ const featureSchema = z.object({
 
 const classesSchema = z.array(z.enum(SPELLCASTING_CLASSES));
 
-/** Formular → Homebrew-Inhalt; null bei ungültigen Eingaben (die Domain prüft danach ihre eigenen Regeln). */
+/**
+ * Formular → Homebrew-Inhalt; null bei ungültigen Eingaben (die Domain prüft danach ihre eigenen Regeln). Der Baukasten
+ * schickt seine Mechanik als JSON im Feld `mechanics`; fehlt es, bleibt der Eintrag reiner Text.
+ */
 export function homebrewContentFromForm(formData: FormData): HomebrewContent | null {
   const values = Object.fromEntries(formData);
+  const mechanics = values[FIELD.mechanics] === undefined ? null : parseMechanicsDraft(values[FIELD.mechanics]);
+  if (values[FIELD.mechanics] !== undefined && mechanics === null) {
+    return null;
+  }
   if (values[FIELD.kind] === 'spell') {
     const spell = spellSchema.safeParse(values);
     const classes = classesSchema.safeParse(formData.getAll(FIELD.classes));
-    return spell.success && classes.success ? spellContent(spell.data, classes.data) : null;
+    return spell.success && classes.success
+      ? withSpellMechanics(spellContent(spell.data, classes.data), mechanics)
+      : null;
   }
   const feature = featureSchema.safeParse(values);
-  return feature.success ? featureContent(feature.data) : null;
+  return feature.success ? withFeatureMechanics(featureContent(feature.data), mechanics) : null;
 }
 
-function spellContent(spell: z.infer<typeof spellSchema>, classes: z.infer<typeof classesSchema>): HomebrewContent {
+function withSpellMechanics(content: SpellContent, draft: MechanicsDraft | null): SpellContent {
+  return draft === null ? content : { kind: 'spell', spell: { ...content.spell, mechanics: spellMechanicsOf(draft) } };
+}
+
+function withFeatureMechanics(content: FeatureContent, draft: MechanicsDraft | null): FeatureContent {
+  return draft === null ? content : { kind: 'feature', feature: { ...content.feature, ...featureMechanicsOf(draft) } };
+}
+
+type SpellContent = Extract<HomebrewContent, { readonly kind: 'spell' }>;
+type FeatureContent = Extract<HomebrewContent, { readonly kind: 'feature' }>;
+
+function spellContent(spell: z.infer<typeof spellSchema>, classes: z.infer<typeof classesSchema>): SpellContent {
   return {
     kind: 'spell',
     spell: {
@@ -121,7 +144,7 @@ function spellContent(spell: z.infer<typeof spellSchema>, classes: z.infer<typeo
   };
 }
 
-function featureContent(feature: z.infer<typeof featureSchema>): HomebrewContent {
+function featureContent(feature: z.infer<typeof featureSchema>): FeatureContent {
   return {
     kind: 'feature',
     feature: {

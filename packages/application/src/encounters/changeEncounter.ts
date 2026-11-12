@@ -19,7 +19,7 @@ import {
   withState,
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
-import { referencedItems } from '../characters/referencedItems';
+import { referencedContent } from '../characters/homebrewFeatures';
 import { effectConditionNamed } from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
@@ -126,7 +126,7 @@ export class ChangeEncounter {
     if (character === undefined) {
       return null;
     }
-    const statsOf = await heroStatsOf(this.deps, { campaign, given: await referencedItems(repositories, heroes) });
+    const statsOf = await heroStatsOf(this.deps, { campaign, ...(await referencedContent(repositories, heroes)) });
     const stats = statsOf(character);
     return stats === null
       ? null

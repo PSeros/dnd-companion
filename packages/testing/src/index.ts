@@ -7,7 +7,17 @@ export { InMemoryUnitOfWork } from './inMemoryUnitOfWork';
 export { InMemoryUserDirectory } from './inMemoryUserDirectory';
 export { ScriptedRandomSource } from './scriptedRandomSource';
 export { SequentialIdGenerator } from './sequentialIdGenerator';
-export { aBackground, aClass, aCondition, aFeature, aMonster, anItem, aSpecies, aSpell } from './compendiumBuilders';
+export {
+  aBackground,
+  aClass,
+  aCondition,
+  aFeature,
+  aMonster,
+  anIronSkinFeat,
+  anItem,
+  aSpecies,
+  aSpell,
+} from './compendiumBuilders';
 export { InMemoryCompendiumCatalog } from './inMemoryCompendiumCatalog';
 export { WikiTestbed } from './wikiTestbed';
 export { SessionsTestbed } from './sessionsTestbed';

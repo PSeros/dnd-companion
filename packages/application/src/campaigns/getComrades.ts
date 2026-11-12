@@ -1,6 +1,6 @@
 import { type Character, type CharacterId, hasCampaignPermission, requireRole, type UserId } from '@dnd/domain';
 import { loadOwnCharacter } from '../characters/loadOwnCharacter';
-import { referencedItems } from '../characters/referencedItems';
+import { referencedContent } from '../characters/homebrewFeatures';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import { type HealthViewer, healthOf, type HeroHealth, visibilityFor } from './heroHealth';
 import { heroStatsOf, type StatsOf } from './heroStats';
@@ -35,13 +35,13 @@ export class GetComrades {
       }
       const campaign = await loadCampaignForMember(repositories.campaigns, character.campaignId, input.actorId);
       const heroes = await repositories.characters.findByCampaign(campaign.id);
-      return { character, campaign, heroes, given: await referencedItems(repositories, heroes) };
+      return { character, campaign, heroes, referenced: await referencedContent(repositories, heroes) };
     });
     if (loaded === null) {
       return [];
     }
-    const { character, campaign, heroes, given } = loaded;
-    const statsOf = await heroStatsOf(this.deps, { campaign, given });
+    const { character, campaign, heroes, referenced } = loaded;
+    const statsOf = await heroStatsOf(this.deps, { campaign, ...referenced });
     const viewer: HealthViewer = {
       id: input.actorId,
       seesSheets: hasCampaignPermission(requireRole(campaign, input.actorId), 'viewCharacterSheets'),

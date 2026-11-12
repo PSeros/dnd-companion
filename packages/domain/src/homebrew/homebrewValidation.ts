@@ -5,6 +5,7 @@ import { validCustomItem } from '../inventory/customItem';
 import type { CustomItem } from '../inventory/inventory';
 import { InvalidInventoryEntryError } from '../inventory/inventoryCommands';
 import type { FeatureData, HomebrewContent, SpellData } from './homebrewContent';
+import { InvalidMechanicsError, validFeatureMechanics, validSpellMechanics } from './homebrewMechanics';
 
 const MAX_NAME_LENGTH = 80;
 const MAX_SHORT_TEXT_LENGTH = 200;
@@ -57,6 +58,7 @@ function validateSpell(spell: SpellData): SpellData {
     components: { ...spell.components, material: optionalText(spell.components.material, MAX_SHORT_TEXT_LENGTH) },
     description: text(spell.description, 'Beschreibung', MAX_DESCRIPTION_LENGTH),
     higherLevels: optionalText(spell.higherLevels, MAX_DESCRIPTION_LENGTH),
+    ...spellMechanics(spell),
   };
 }
 
@@ -74,7 +76,24 @@ function validateFeature(feature: FeatureData): FeatureData {
     origin: feature.origin.trim().slice(0, MAX_NAME_LENGTH),
     prerequisite: optionalText(feature.prerequisite, MAX_SHORT_TEXT_LENGTH),
     description: text(feature.description, 'Beschreibung', MAX_DESCRIPTION_LENGTH),
+    ...checked(() => validFeatureMechanics(feature)),
   };
+}
+
+function spellMechanics({ mechanics }: SpellData): Pick<SpellData, 'mechanics'> {
+  return mechanics === undefined ? {} : { mechanics: checked(() => validSpellMechanics(mechanics)) };
+}
+
+/** Die Mechanik meldet ihre eigenen Fehler; hier werden sie zu Homebrew-Fehlern. */
+function checked<T>(validate: () => T): T {
+  try {
+    return validate();
+  } catch (error) {
+    if (error instanceof InvalidMechanicsError) {
+      throw new InvalidHomebrewError(error.message);
+    }
+    throw error;
+  }
 }
 
 function check(condition: boolean, reason: string): void {

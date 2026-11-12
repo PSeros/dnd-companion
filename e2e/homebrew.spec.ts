@@ -1,5 +1,6 @@
-import { expect, type Page, test } from '@playwright/test';
-import { aUser, createCampaign, register, registerViaPage } from './support';
+import { expect, type Locator, type Page, test } from '@playwright/test';
+import { addFeat, addPreparedSpell } from './database';
+import { aUser, createCampaign, createHighElfWizard, register, registerViaPage, type TestUser } from './support';
 
 async function createHomebrewSpell(page: Page, name: string): Promise<void> {
   await page.goto('/homebrew');
@@ -50,5 +51,89 @@ test.describe('Homebrew', () => {
 
     await gmPage.goto(`${campaignUrl}/spells?quelle=homebrew`);
     await expect(gmPage.getByRole('link', { name: 'Funkenregen' })).toBeVisible();
+  });
+});
+
+function armorClassOnCard(page: Page): Locator {
+  return page
+    .getByRole('complementary', { name: 'Charakterkarte' })
+    .locator('dl > div', { has: page.getByText('Rüstungsklasse', { exact: true }) })
+    .locator('dd');
+}
+
+/** Die Kennung im Kompendium: Name plus die ersten acht Zeichen der Eintrags-ID aus der Adresse */
+function homebrewIdOf(page: Page, slug: string): string {
+  const entryId = new URL(page.url()).pathname.split('/').at(-1) ?? '';
+  return `homebrew:${slug}-${entryId.slice(0, 8)}`;
+}
+
+/** Fügt im Baustein die Rüstungsklasse um diesen Betrag hinzu (die erste Art im Werte-Editor). */
+async function addArmorClass(block: Locator, amount: string): Promise<void> {
+  await block.getByLabel('Zahl').fill(amount);
+  await block.getByRole('button', { name: 'Wirkung hinzufügen' }).click();
+}
+
+test.describe('Homebrew mit Mechanik', () => {
+  let user: TestUser;
+
+  test.beforeEach(async ({ page }, testInfo) => {
+    user = aUser(testInfo, 'Tamsin');
+    await registerViaPage(page, user);
+  });
+
+  test('Given ein Homebrew-Zauber mit RK +2 beim Wirken, When Elaria ihn auf sich wirkt, Then steigt ihre RK', async ({
+    page,
+  }) => {
+    await page.goto('/homebrew/new?art=spell');
+    await page.getByRole('textbox', { name: 'Name' }).fill('Schutzrunen');
+    await page.getByRole('textbox', { name: 'Reichweite' }).fill('9 m');
+    await page.getByRole('textbox', { name: 'Beschreibung' }).fill('Runen schützen.');
+    await page.getByRole('button', { name: 'Wirkung', exact: true }).click();
+    await addArmorClass(page.getByRole('region', { name: 'Beim Wirken: Wirkung' }), '2');
+    await expect(page.getByRole('complementary', { name: 'Vorschau' })).toContainText('Rüstungsklasse +2');
+    await page.getByRole('button', { name: 'Anlegen' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Schutzrunen' })).toBeVisible();
+    const spellId = homebrewIdOf(page, 'schutzrunen');
+    await createHighElfWizard(page, 'Elaria');
+    await addPreparedSpell(user, { id: spellId, name: 'Schutzrunen', level: 1, className: 'Magier' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page
+      .getByRole('region', { name: '1. Grad' })
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('button', { name: /^Schutzrunen/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    await page.getByRole('dialog', { name: 'Schutzrunen' }).getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(armorClassOnCard(page)).toHaveText(/^15/);
+  });
+
+  test('Given ein Homebrew-Talent mit RK, Anwendung und Übung, When Elaria es hat und auslöst, Then wirkt alles', async ({
+    page,
+  }) => {
+    await page.goto('/homebrew/new?art=feature');
+    await page.getByRole('textbox', { name: 'Name' }).fill('Eiserne Haut');
+    await page.getByRole('textbox', { name: 'Beschreibung' }).fill('Hart wie Eisen.');
+    for (const name of ['Passiv', 'Anwendungen', 'Wirkung', 'Gewährt']) {
+      await page.getByRole('button', { name, exact: true }).click();
+    }
+    await addArmorClass(page.getByRole('region', { name: 'Passiv' }), '1');
+    await page.getByRole('region', { name: 'Anwendungen' }).getByLabel('Wie oft').selectOption({ label: 'Feste Zahl' });
+    await addArmorClass(page.getByRole('region', { name: 'Beim Auslösen: Wirkung' }), '2');
+    await page.getByRole('region', { name: 'Gewährt' }).getByRole('button', { name: 'Konstitution' }).click();
+    await page.getByRole('button', { name: 'Anlegen' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Eiserne Haut' })).toBeVisible();
+    const featId = homebrewIdOf(page, 'eiserne-haut');
+    await createHighElfWizard(page, 'Elaria');
+    await addFeat(user, { id: featId, name: 'Eiserne Haut' });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=merkmale`);
+    await expect(armorClassOnCard(page)).toHaveText('14');
+    await expect(page.getByText('Gewährt Übung: Rettungswürfe (Konstitution)')).toBeVisible();
+
+    await page.getByRole('button', { name: 'Auslösen' }).click();
+    await page.getByRole('dialog', { name: 'Eiserne Haut' }).getByRole('button', { name: 'Auslösen' }).click();
+
+    await expect(armorClassOnCard(page)).toHaveText(/^16/);
+    await expect(page.getByRole('button', { name: 'Auslösen' })).toBeDisabled();
   });
 });

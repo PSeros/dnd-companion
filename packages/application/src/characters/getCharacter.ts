@@ -16,7 +16,8 @@ import {
 import { type MonsterSummary, monsterSummary } from '../compendium/searchMonsters';
 import { type CompendiumDeps, visibleCompendium, visibleItems } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
-import { buildCatalogFor } from './buildOptions';
+import { characterCatalogFor } from './homebrewFeatures';
+import { referencedItems } from './referencedItems';
 import {
   type CharacterSpellsView,
   characterSpellsView,
@@ -26,7 +27,6 @@ import {
 import { equippedSheet, type InventoryView } from './equippedSheet';
 import { type CharacterSummary, summaryOf } from './listMyCharacters';
 import { loadVisibleCharacter } from './loadVisibleCharacter';
-import { referencedItems } from './referencedItems';
 import { activeFormOf, type WildShapeFormView, type WildShapeView, wildShapeView } from './wildShapeView';
 
 export interface CharacterView {
@@ -59,12 +59,11 @@ export class GetCharacter {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<CharacterView> {
-    const { character, campaign, access, given } = await this.loadVisible(input);
+    const { character, campaign, access, given, catalog } = await this.loadVisible(input);
     if (!seesFullSheet(access)) {
       throw new CharacterNotFoundError(input.characterId);
     }
-    const [catalog, { features, spells }, catalogItems, monsters] = await Promise.all([
-      buildCatalogFor(this.deps.catalog, character.edition),
+    const [{ features, spells }, catalogItems, monsters] = await Promise.all([
       visibleCompendium(this.deps, { viewerId: character.ownerId }),
       visibleItems(this.deps, { viewerId: character.ownerId }),
       this.deps.catalog.monsters(),
@@ -94,7 +93,11 @@ export class GetCharacter {
   private loadVisible(input: { readonly actorId: UserId; readonly characterId: CharacterId }) {
     return this.deps.unitOfWork.run(async (repositories) => {
       const visible = await loadVisibleCharacter(repositories, input);
-      return { ...visible, given: await referencedItems(repositories, [visible.character]) };
+      return {
+        ...visible,
+        given: await referencedItems(repositories, [visible.character]),
+        catalog: await characterCatalogFor(this.deps.catalog, repositories, visible.character),
+      };
     });
   }
 }

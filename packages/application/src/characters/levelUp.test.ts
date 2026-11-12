@@ -1,5 +1,5 @@
-import type { LevelUp } from '@dnd/domain';
-import { CharacterTestbed, HIGH_ELF_WIZARD_BUILD, ScriptedRandomSource } from '@dnd/testing';
+import { homebrewFeature, type LevelUp } from '@dnd/domain';
+import { anIronSkinFeat, CharacterTestbed, HIGH_ELF_WIZARD_BUILD, ScriptedRandomSource } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import {
   CharacterNotFoundError,
@@ -112,6 +112,29 @@ describe('LevelUpCharacter', () => {
     const { features, sheet } = await view();
 
     expect([features.at(-1)?.feature.name, sheet?.abilities.strength.score]).toEqual(['Ringer', 9]);
+  });
+});
+
+describe('Homebrew-Talent mit Mechanik', () => {
+  it('Given ein eigenes Talent mit RK +1, When es mit Stufe 4 genommen wird, Then zählt es am Bogen', async () => {
+    const { characters, lyra, levelUp, view } = await aWizard();
+    const { id } = await characters.createHomebrew.execute({
+      actorId: lyra,
+      edition: '2014',
+      content: anIronSkinFeat(),
+    });
+    const featId = homebrewFeature(await characters.getHomebrew.execute({ actorId: lyra, id }))?.id ?? '';
+    await levelUp(toLevel2);
+    await levelUp({ ...toLevel2, subclass: null });
+    await levelUp({
+      ...toLevel2,
+      subclass: null,
+      feat: { kind: 'feat', id: featId, name: 'Eiserne Haut', ability: null },
+    });
+
+    const { sheet } = await view();
+
+    expect(sheet?.armorClass).toBe(14);
   });
 });
 

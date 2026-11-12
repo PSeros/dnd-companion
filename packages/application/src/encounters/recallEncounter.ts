@@ -8,7 +8,7 @@ import {
   type UserId,
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
-import { referencedItems } from '../characters/referencedItems';
+import { referencedContent } from '../characters/homebrewFeatures';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { IdGenerator } from '../ports/idGenerator';
 import { loadCampaignForGameMaster, loadEncounterById } from './encounterAccess';
@@ -30,7 +30,7 @@ export class RecallEncounter {
         throw new EncounterError('alreadyLive');
       }
       const { encounter: saved, heroes } = await loadEncounterById(repositories, input);
-      const statsOf = await heroStatsOf(this.deps, { campaign, given: await referencedItems(repositories, heroes) });
+      const statsOf = await heroStatsOf(this.deps, { campaign, ...(await referencedContent(repositories, heroes)) });
       const combatants = heroes.flatMap((hero) => {
         const stats = statsOf(hero);
         return stats === null

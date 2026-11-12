@@ -28,7 +28,7 @@ import type { Repositories } from '../ports/unitOfWork';
 import { retryOnConflict } from '../encounters/encounterAccess';
 import { recordHeroChange } from '../encounters/recordHeroChange';
 import { heroStatsOf } from '../campaigns/heroStats';
-import { buildCatalogFor } from './buildOptions';
+import { characterCatalogFor, referencedContent } from './homebrewFeatures';
 import {
   castEntryNameOf,
   castReachesAnyone,
@@ -61,7 +61,7 @@ export class ChangeCharacterState {
     await retryOnConflict(() =>
       this.deps.unitOfWork.run(async (repositories) => {
         const character = await loadOwnCharacter(repositories.characters, input);
-        const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
+        const catalog = await characterCatalogFor(this.deps.catalog, repositories, character);
         const context = changeContextOf(character, {
           catalog,
           spellById: spells.spellOf(character.edition),
@@ -113,7 +113,7 @@ export class ChangeCharacterState {
     }
     const statsOf = await heroStatsOf(this.deps, {
       campaign: { edition, rules: DEFAULT_CAMPAIGN_RULES },
-      given: await referencedItems(repositories, party),
+      ...(await referencedContent(repositories, party)),
     });
     return (hero) => statsOf(hero)?.hitPointMaximum ?? hero.state.hitPoints;
   }
