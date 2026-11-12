@@ -90,6 +90,19 @@ test.describe('Kompendium', () => {
     await expect(page).toHaveURL(/\/compendium\/conditions\?regeln=2014#versteinert$/);
   });
 
+  test('Given die Schnellsuche, When „Bär“ gesucht und „weitere“ gewählt wird, Then zeigt sie alle Bären und keine Barbaren', async ({
+    page,
+  }) => {
+    await page.goto('/campaigns');
+
+    await page.getByRole('button', { name: 'Suchen' }).click();
+    await page.getByPlaceholder('Wiki, Notizen, Zauber, Regeln …').fill('Bär');
+    await page.getByRole('option', { name: /weitere/ }).click();
+
+    await expect(page.getByRole('option', { name: /^Werbär/ })).toHaveCount(2);
+    await expect(page.getByRole('option', { name: /Barbar/ })).toHaveCount(0);
+  });
+
   test('Given ein Abenteuer nach 2024er Regeln, When dort ein Zauber gesucht wird, Then kommt er aus dem SRD 5.2.1', async ({
     page,
   }) => {

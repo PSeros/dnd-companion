@@ -6,6 +6,7 @@ import {
   adjustmentOf,
   allHaveInitiative,
   foeGroups,
+  foesWaitForInitiative,
   hitPointBar,
   parseInitiative,
   rowConditions,
@@ -61,6 +62,16 @@ describe('allHaveInitiative', () => {
 
   it('ist ohne Teilnehmer falsch', () => {
     expect(allHaveInitiative([])).toBe(false);
+  });
+});
+
+describe('foesWaitForInitiative', () => {
+  it('ist wahr, solange einem Gegner die Initiative fehlt', () => {
+    expect(foesWaitForInitiative([aFoe('a', 'g'), aFoe('b', 'h', null)])).toBe(true);
+  });
+
+  it('ist falsch, wenn alle Gegner Initiative haben', () => {
+    expect(foesWaitForInitiative([aFoe('a', 'g'), aFoe('b', 'h')])).toBe(false);
   });
 });
 

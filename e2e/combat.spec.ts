@@ -168,6 +168,27 @@ test.describe('Kampf', () => {
     await expect(gm.getByRole('button', { name: 'Hinterhalt abrufen' })).toBeDisabled();
   });
 
+  test('Given Goblins und ein Oger ohne Initiative, When die SL „Initiative würfeln“ klickt, Then hat jede Gruppe eine', async ({
+    page,
+  }, testInfo) => {
+    await registerViaPage(page, aUser(testInfo, 'Mira'));
+    await createCampaign(page, { name: 'Grabmal der Vernichtung', edition: '2014' });
+    await newFight(page, page.url(), 'Hinterhalt');
+    const bestiary = page.getByRole('searchbox', { name: 'Bestiarium durchsuchen' });
+    await bestiary.fill('Goblin');
+    await page.getByRole('button', { name: 'Goblin hinzufügen', exact: true }).click();
+    await page.getByRole('button', { name: 'Noch einen Goblin' }).click();
+    await bestiary.fill('Oger');
+    await page.getByRole('button', { name: 'Oger hinzufügen', exact: true }).click();
+    await expect(page.getByRole('textbox', { name: 'Initiative von Oger' })).toHaveValue('');
+
+    await page.getByRole('button', { name: 'Initiative würfeln' }).click();
+
+    await expect(page.getByRole('textbox', { name: 'Initiative von Goblin' })).toHaveValue(/^\d+$/);
+    await expect(page.getByRole('textbox', { name: 'Initiative von Oger' })).toHaveValue(/^-?\d+$/);
+    await expect(page.getByRole('button', { name: 'Initiative würfeln' })).toHaveCount(0);
+  });
+
   test('Given kein Name, When die SL „Neuer Kampf“ klickt, Then öffnet sich der Kampf und lässt sich benennen', async ({
     browser,
   }, testInfo) => {

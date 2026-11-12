@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { asCampaignId } from '@dnd/domain';
-import { campaignIdFromPath, contentHitHref, hitHref } from './searchResults';
+import { campaignIdFromPath, contentHitHref, groupLimitsOf, hitHref, moreParamOf } from './searchResults';
 
 const CAMPAIGN = '0b7d8c4e-2f1a-4c3b-9d5e-6f7a8b9c0d1e';
 
@@ -62,5 +62,27 @@ describe('contentHitHref', () => {
     expect(contentHitHref({ ...hit, kind: 'note', title: '' }, 'kette')).toBe(
       `/campaigns/${CAMPAIGN}/notes?suche=kette`,
     );
+  });
+});
+
+describe('Weitere Treffer je Art', () => {
+  it('schreibt die gewünschten Mengen in einen Parameter', () => {
+    expect(moreParamOf({ monster: 25, spell: 45 })).toBe('monster:25,spell:45');
+  });
+
+  it('liest die Menge einer Art', () => {
+    expect(groupLimitsOf('monster:25,spell:45')('spell')).toBe(45);
+  });
+
+  it('zeigt ohne Wunsch die ersten sechs', () => {
+    expect(groupLimitsOf(null)('monster')).toBe(6);
+  });
+
+  it('begrenzt zu große Wünsche', () => {
+    expect(groupLimitsOf('monster:99999')('monster')).toBe(200);
+  });
+
+  it('übergeht Unlesbares', () => {
+    expect(groupLimitsOf('monster:viele')('monster')).toBe(6);
   });
 });

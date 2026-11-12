@@ -43,6 +43,7 @@ import { aBackground, aClass, aFeature, anItem, aSpecies, aSpell } from './compe
 import { CompendiumTestbed } from './compendiumTestbed';
 import type { CatalogContent } from './inMemoryCompendiumCatalog';
 import { PassThroughImageProcessor } from './passThroughImageProcessor';
+import { ScriptedRandomSource } from './scriptedRandomSource';
 import { SequentialIdGenerator } from './sequentialIdGenerator';
 
 const wizard = aClass({
@@ -222,9 +223,12 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly changeAdjustments;
   readonly getLevelUpOptions;
   readonly updateCharacter;
+  /** Würfe, die der Server würfeln würde (etwa die Initiative der Gegner); Tests legen sie mit `enqueue` fest. */
+  readonly dice = new ScriptedRandomSource([]);
   /** Erst nach `super` verfügbar, darum als Feld: Kompendium und Benutzer kommen von der Basisklasse. */
   protected readonly characterDeps = {
     ...this.compendiumDeps,
+    random: this.dice,
     ids: new SequentialIdGenerator('character'),
     images: new PassThroughImageProcessor(),
     users: this.users,

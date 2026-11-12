@@ -228,7 +228,7 @@ function BasicsSection(props: {
             className="h-9"
           />
         </label>
-        <fieldset className={FIELD}>
+        <fieldset className={`${FIELD} sm:col-span-2`}>
           <legend className="mb-1.5">{t('itemEditor.price')}</legend>
           <div className="flex gap-1.5">
             <Input
@@ -238,13 +238,13 @@ function BasicsSection(props: {
               aria-label={t('itemEditor.priceAmount')}
               value={draft.costAmount}
               onChange={(event) => set({ costAmount: event.target.value })}
-              className="h-9 min-w-0"
+              className="h-9 min-w-0 flex-1"
             />
             <select
               aria-label={t('itemEditor.priceCoin')}
               value={draft.costCoin}
               onChange={(event) => set({ costCoin: event.target.value as Coin })}
-              className={SELECT}
+              className={`${SELECT} w-20 shrink-0`}
             >
               {COINS.map((coin) => (
                 <option key={coin} value={coin}>
@@ -265,7 +265,7 @@ function BasicsSection(props: {
             className="h-9"
           />
         </label>
-        <div className="flex flex-wrap items-center gap-4 sm:col-span-2 sm:pt-5">
+        <div className="flex flex-wrap items-center gap-4 sm:col-span-4">
           <label className={CHECK}>
             <input
               type="checkbox"

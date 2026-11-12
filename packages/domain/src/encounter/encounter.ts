@@ -190,6 +190,27 @@ export function setInitiative(encounter: Encounter, ids: readonly string[], init
   return updateCombatants(encounter, ids, (combatant) => ({ ...combatant, initiative }));
 }
 
+/**
+ * Gleiche Gegner handeln zusammen: Jede Gruppe würfelt einmal einen W20 und addiert ihren Initiativebonus. Wer schon
+ * Initiative hat, behält sie, damit „Würfeln“ nichts überschreibt, was die Spielleitung eingetragen hat.
+ */
+export function rollFoeInitiative(encounter: Encounter, rollD20: () => number): Encounter {
+  const waiting = encounter.combatants.filter(
+    (combatant): combatant is FoeCombatant => combatant.kind === 'foe' && combatant.initiative === null,
+  );
+  const groups = new Map<string, readonly FoeCombatant[]>();
+  for (const foe of waiting) {
+    groups.set(foe.groupId, [...(groups.get(foe.groupId) ?? []), foe]);
+  }
+  return [...groups.values()].reduce((current, [first, ...others]) => {
+    if (first === undefined) {
+      return current;
+    }
+    const ids = [first, ...others].map((foe) => foe.id);
+    return setInitiative(current, ids, rollD20() + first.monster.initiative);
+  }, encounter);
+}
+
 export function setHidden(encounter: Encounter, ids: readonly string[], hidden: boolean): Encounter {
   return updateFoes(encounter, ids, (foe) => ({ ...foe, hidden }));
 }

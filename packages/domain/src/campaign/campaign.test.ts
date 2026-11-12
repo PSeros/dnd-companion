@@ -6,6 +6,7 @@ import {
   canRemoveMember,
   AlreadyCampaignMemberError,
   CampaignPermissionError,
+  changeCampaignDetails,
   changeCampaignRules,
   createCampaign,
   InvalidCampaignError,
@@ -187,5 +188,43 @@ describe('changeCampaignRules', () => {
       wildShapeCreatures: 'beasts',
       hitPointVisibility: 'status',
     });
+  });
+});
+
+describe('changeCampaignDetails', () => {
+  const gm = asUserId('gm');
+  const player = asUserId('player');
+  const campaign = addMember(
+    createCampaign({
+      id: asCampaignId('c'),
+      name: 'Runde',
+      description: '',
+      edition: '2014',
+      gameMasterId: gm,
+      createdAt: new Date(0),
+    }),
+    { userId: player, role: 'player', joinedAt: new Date(0) },
+  );
+
+  it('Given die SL, When sie Name und Beschreibung ändert, Then gelten beide ohne Leerraum am Rand', () => {
+    const result = changeCampaignDetails(campaign, {
+      actorId: gm,
+      name: ' Der Schwarze Turm ',
+      description: ' Ein Turm im Moor. ',
+    });
+
+    expect([result.name, result.description]).toEqual(['Der Schwarze Turm', 'Ein Turm im Moor.']);
+  });
+
+  it('Given ein Spieler, When er die Beschreibung ändern will, Then darf er das nicht', () => {
+    const change = () => changeCampaignDetails(campaign, { actorId: player, name: 'Runde', description: 'Meins' });
+
+    expect(change).toThrow(CampaignPermissionError);
+  });
+
+  it('Given einen leeren Namen, When die SL speichert, Then ist das ungültig', () => {
+    const change = () => changeCampaignDetails(campaign, { actorId: gm, name: '  ', description: '' });
+
+    expect(change).toThrow(InvalidCampaignError);
   });
 });

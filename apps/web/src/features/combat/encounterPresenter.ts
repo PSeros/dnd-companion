@@ -72,6 +72,11 @@ export function allHaveInitiative(rows: readonly EncounterRow[]): boolean {
   return rows.length > 0 && rows.every((row) => row.initiative !== null);
 }
 
+/** Für „Initiative würfeln“: Helden tragen ihre selbst ein. */
+export function foesWaitForInitiative(rows: readonly EncounterRow[]): boolean {
+  return rows.some((row) => row.kind === 'foe' && row.initiative === null);
+}
+
 /** Die Eingabefelder des Anpassen-Dialogs, gefüllt mit dem Wertekasten */
 export function adjustmentOf(monster: Monster): FoeAdjustment {
   return {

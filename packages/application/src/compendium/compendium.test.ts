@@ -198,6 +198,49 @@ describe('SearchCompendium', () => {
       await compendium.searchCompendium.execute({ scope: { viewerId: compendium.user('Lyra') }, query: '  ' }),
     ).toEqual([]);
   });
+
+  it('Given „bar“, When gesucht wird, Then kommen wörtliche Treffer vor solchen ohne Umlautpunkte', async () => {
+    const compendium = new CompendiumTestbed({
+      spells: [aSpell({ name: 'Ausdauer des Bären' }), aSpell({ name: 'Unsichtbarkeit' })],
+    });
+
+    const hits = await compendium.searchCompendium.execute({
+      scope: { viewerId: compendium.user('Lyra') },
+      query: 'bar',
+    });
+
+    expect(hits.map((hit) => hit.name)).toEqual(['Unsichtbarkeit', 'Ausdauer des Bären']);
+  });
+
+  describe('nach Art', () => {
+    const compendium = new CompendiumTestbed({
+      spells: [aSpell({ name: 'Feuerball' }), aSpell({ name: 'Feuerpfeil' }), aSpell({ name: 'Feuerwand' })],
+      features: [aFeature({ name: 'Feuerseele' })],
+    });
+
+    it('Given drei passende Zauber, When je Art zwei verlangt sind, Then kommen zwei und die Zahl aller', async () => {
+      const result = await compendium.searchCompendium.byKind({
+        scope: { viewerId: compendium.user('Lyra') },
+        query: 'feuer',
+        limitOf: () => 2,
+      });
+
+      expect(result).toMatchObject({
+        hits: [{ name: 'Feuerball' }, { name: 'Feuerpfeil' }, { name: 'Feuerseele' }],
+        totals: { spell: 3, feature: 1 },
+      });
+    });
+
+    it('Given mehr verlangte Zauber, When gesucht wird, Then kommen alle Zauber', async () => {
+      const result = await compendium.searchCompendium.byKind({
+        scope: { viewerId: compendium.user('Lyra') },
+        query: 'feuer',
+        limitOf: (kind) => (kind === 'spell' ? 10 : 0),
+      });
+
+      expect(result.hits.map((hit) => hit.name)).toEqual(['Feuerball', 'Feuerpfeil', 'Feuerwand']);
+    });
+  });
 });
 
 describe('Inhaltspakete', () => {

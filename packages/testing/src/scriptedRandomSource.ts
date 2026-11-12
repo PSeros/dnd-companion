@@ -8,6 +8,11 @@ export class ScriptedRandomSource implements RandomSource {
     this.pending = [...results];
   }
 
+  /** Weitere Ergebnisse hinten anstellen, etwa für den nächsten Schritt eines Tests */
+  enqueue(results: readonly number[]): void {
+    this.pending.push(...results);
+  }
+
   integerBetween(min: number, max: number): number {
     const next = this.pending.shift();
     if (next === undefined) {

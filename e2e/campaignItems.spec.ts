@@ -92,6 +92,19 @@ test.describe('Gegenstände anlegen', () => {
     await expect(card.getByRole('img', { name: 'Eigener Gegenstand' })).toBeVisible();
   });
 
+  test('Given ein Preis, When die SL ihn einträgt, Then sind Betrag und Münze breit genug zum Lesen', async ({
+    page,
+  }, testInfo) => {
+    await registerViaPage(page, aUser(testInfo, 'Mira'));
+    await createCampaign(page, { name: 'Der Schwarze Turm', edition: '2014' });
+    await page.goto(`${page.url()}/items/new`);
+
+    await page.getByLabel('Betrag').fill('250');
+
+    expect((await page.getByLabel('Betrag').boundingBox())?.width).toBeGreaterThan(80);
+    expect((await page.getByLabel('Münze').boundingBox())?.width).toBeGreaterThan(60);
+  });
+
   test('Given ein eigener Brief, When Elaria ihn umbenennt, Then heißt er im Inventar neu', async ({
     page,
   }, testInfo) => {
@@ -146,6 +159,22 @@ test.describe('Gegenstände des Abenteuers', () => {
     await expect(list).toContainText('40 GM');
     await expect(list).not.toContainText('Schlüssel zum Turm');
     await expect(morn.getByRole('link', { name: 'Neuer Gegenstand' })).toHaveCount(0);
+  });
+
+  test('Given Elaria hat 20 GM, When die SL ihr den Schlüssel für 250 GM geben will, Then meldet der Dialog, dass die Münzen nicht reichen', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, campaignUrl } = await aTable(browser, testInfo);
+    await createCampaignItem(gm, campaignUrl, { name: 'Schlüssel zum Turm', price: '250', visibility: 'Geheim' });
+
+    await gm.getByRole('button', { name: 'Schlüssel zum Turm geben' }).click();
+    const dialog = gm.getByRole('dialog');
+    await dialog.getByRole('radio', { name: /Elaria/ }).click();
+    await dialog.getByLabel('Preis bezahlen lassen').check();
+    await dialog.getByRole('button', { name: 'An Elaria geben' }).click();
+
+    await expect(dialog.getByRole('alert')).toHaveText('Dafür reichen die Münzen nicht.');
+    await expect(dialog.getByRole('status')).toHaveCount(0);
   });
 
   test('Given ein geheimer Schlüssel für 250 GM, When die SL ihn Elaria für 15 GM gibt, Then liegt er neu im Inventar und 5 GM bleiben', async ({

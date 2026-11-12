@@ -155,3 +155,31 @@ export async function updateCampaignRulesAction(
   revalidatePath(`/campaigns/${id.data}/rules`);
   return { status: 'success', message: (await getTranslations('campaignRules'))('saved') };
 }
+
+const campaignDetailsSchema = createCampaignSchema.pick({ name: true, description: true });
+
+/** Name und Beschreibung; ob der Akteur sie ändern darf, prüft der Use Case. */
+export async function updateCampaignDetailsAction(
+  campaignId: string,
+  _previous: FormState,
+  formData: FormData,
+): Promise<FormState> {
+  const user = await requireUser();
+  const id = z.uuid().safeParse(campaignId);
+  const parsed = campaignDetailsSchema.safeParse(Object.fromEntries(formData));
+  if (!id.success || !parsed.success) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.updateCampaignDetails.execute({
+      actorId: user.id,
+      campaignId: asCampaignId(id.data),
+      ...parsed.data,
+    }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath(`/campaigns/${id.data}`, 'layout');
+  return { status: 'success', message: (await getTranslations('campaigns.overview'))('saved') };
+}

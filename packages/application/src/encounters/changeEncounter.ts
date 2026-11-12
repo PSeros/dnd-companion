@@ -24,13 +24,27 @@ import { effectConditionNamed } from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
+import type { RandomSource } from '../ports/randomSource';
 import type { Repositories } from '../ports/unitOfWork';
 import { loadCampaignForGameMaster, loadEncounterById, retryOnConflict } from './encounterAccess';
-import { applyEncounterChange, type EncounterChange, logEntriesFor } from './encounterChange';
+import {
+  applyEncounterChange,
+  type EncounterChange,
+  type EncounterChangeContext,
+  logEntriesFor,
+} from './encounterChange';
+
+const D20 = 20;
 
 /** Kommandos der Spielleitung: Gegner, Initiative, TP der Gegner und der Zug */
 export class ChangeEncounter {
-  constructor(private readonly deps: CompendiumDeps & { readonly clock: Clock; readonly ids: IdGenerator }) {}
+  constructor(
+    private readonly deps: CompendiumDeps & {
+      readonly clock: Clock;
+      readonly ids: IdGenerator;
+      readonly random: RandomSource;
+    },
+  ) {}
 
   async execute(input: {
     readonly actorId: UserId;
@@ -45,11 +59,11 @@ export class ChangeEncounter {
           campaignId: campaign.id,
           encounterId: input.encounterId,
         });
-        const after = applyEncounterChange(encounter, input.change, {
-          ids: this.deps.ids,
-          monster: await this.monsterFor(input.change, campaign),
-          hero: await this.heroFor(input.change, { repositories, campaign, heroes }),
-        });
+        const after = applyEncounterChange(
+          encounter,
+          input.change,
+          await this.contextFor(input.change, { repositories, campaign, heroes }),
+        );
         await repositories.encounters.save(after);
         const boundaries = input.change.kind === 'next' ? turnBoundaries(encounter, after) : [];
         await tickHeroEffects(repositories, { heroes, boundaries, now: this.deps.clock.now() });
@@ -61,6 +75,15 @@ export class ChangeEncounter {
         }
       }),
     );
+  }
+
+  private async contextFor(change: EncounterChange, loaded: Loaded): Promise<EncounterChangeContext> {
+    return {
+      ids: this.deps.ids,
+      monster: await this.monsterFor(change, loaded.campaign),
+      hero: await this.heroFor(change, loaded),
+      rollD20: () => this.deps.random.integerBetween(1, D20),
+    };
   }
 
   /** Die Zustände der Helden liegen auf ihrem Bogen; das Kommando nennt sie beim Namen wie die der Gegner. */
@@ -93,14 +116,7 @@ export class ChangeEncounter {
     return monsters.find((monster) => monster.id === change.monsterId && monster.edition === campaign.edition) ?? null;
   }
 
-  private async heroFor(
-    change: EncounterChange,
-    context: {
-      readonly repositories: Repositories;
-      readonly campaign: Campaign;
-      readonly heroes: readonly Character[];
-    },
-  ): Promise<HeroCombatant | null> {
+  private async heroFor(change: EncounterChange, context: Loaded): Promise<HeroCombatant | null> {
     if (change.kind !== 'addHero') {
       return null;
     }
@@ -119,6 +135,12 @@ export class ChangeEncounter {
           initiative: change.initiative,
         };
   }
+}
+
+interface Loaded {
+  readonly repositories: Repositories;
+  readonly campaign: Campaign;
+  readonly heroes: readonly Character[];
 }
 
 interface HeroConditionInput {

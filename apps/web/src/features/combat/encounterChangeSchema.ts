@@ -47,6 +47,7 @@ const schema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('removeCondition'), ids, condition: z.string().min(1).max(80) }),
   z.strictObject({ kind: z.literal('adjust'), ids, adjustment }),
   z.strictObject({ kind: z.literal('rename'), name: z.string().trim().min(1).max(80) }),
+  z.strictObject({ kind: z.literal('rollFoeInitiative') }),
   z.strictObject({ kind: z.literal('requestInitiative') }),
   z.strictObject({ kind: z.literal('start') }),
   z.strictObject({ kind: z.literal('next') }),

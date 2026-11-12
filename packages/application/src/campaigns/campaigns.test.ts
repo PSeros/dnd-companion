@@ -148,3 +148,21 @@ describe('Optionale Regeln', () => {
     await expect(changing).rejects.toThrow(CampaignPermissionError);
   });
 });
+
+describe('Name und Beschreibung', () => {
+  it('Given die SL, When sie die Beschreibung ändert, Then zeigt die Übersicht die neue', async () => {
+    const testbed = new CampaignTestbed();
+    const gm = testbed.user('Mira');
+    const campaignId = await testbed.campaignLedBy(gm);
+    await testbed.updateCampaignDetails.execute({
+      actorId: gm,
+      campaignId,
+      name: 'Der Schwarze Turm',
+      description: 'Ein Turm im Moor.',
+    });
+
+    const overview = await testbed.getCampaignOverview.execute({ actorId: gm, campaignId });
+
+    expect([overview.name, overview.description]).toEqual(['Der Schwarze Turm', 'Ein Turm im Moor.']);
+  });
+});

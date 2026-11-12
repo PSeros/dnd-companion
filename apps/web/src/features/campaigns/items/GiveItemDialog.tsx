@@ -11,6 +11,9 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import type { BaseOption } from '../../characters/inventory/itemOptions';
 import { COIN_LABELS } from '../../compendium/presenters/itemLabels';
+import { FormError } from '../../shared/FormError';
+import { FormSuccess } from '../../shared/FormSuccess';
+import { type FormState, IDLE_FORM_STATE } from '../../shared/formState';
 import { giveItemAction } from './actions';
 import type { CampaignItemRow, HeroOption } from './campaignItemRows';
 
@@ -56,12 +59,12 @@ function GiveItemForm(props: GiveProps) {
   const [quantity, setQuantity] = useState(1);
   const [base, setBase] = useState('');
   const [price, setPrice] = useState<CoinAmount | null>(null);
-  const [status, setStatus] = useState<string | null>(null);
+  const [state, setState] = useState<FormState>(IDLE_FORM_STATE);
   const [pending, startTransition] = useTransition();
   const hero = props.heroes.find((candidate) => candidate.id === heroId);
   const give = () =>
     startTransition(async () => {
-      const state = await giveItemAction(props.campaignId, {
+      const gift = {
         characterId: heroId,
         itemId: item.id,
         itemName: item.name,
@@ -69,8 +72,8 @@ function GiveItemForm(props: GiveProps) {
         baseItemId: base === '' ? null : base,
         quantity,
         price,
-      });
-      setStatus(state.status === 'idle' ? null : state.message);
+      };
+      setState(await giveItemAction(props.campaignId, gift));
     });
   return (
     <>
@@ -94,11 +97,10 @@ function GiveItemForm(props: GiveProps) {
         )}
       </div>
       <PriceField suggested={item.cost} onChange={setPrice} />
-      <div className="flex items-center justify-between gap-3">
-        <p role="status" className="min-h-5 text-sm text-muted-foreground">
-          {status}
-        </p>
-        <Button type="button" onClick={give} disabled={pending || hero === undefined}>
+      <FormError state={state} />
+      <div className="flex flex-wrap items-center gap-3">
+        <FormSuccess state={state} />
+        <Button type="button" onClick={give} disabled={pending || hero === undefined} className="ml-auto">
           {t('giveTo', { name: hero?.name ?? '' })}
         </Button>
       </div>

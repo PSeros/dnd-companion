@@ -4,6 +4,7 @@ import type { CompendiumHit, CompendiumHitKind, ContentHit, ContentHitKind } fro
 import {
   Activity,
   BookOpen,
+  ChevronsDown,
   Compass,
   FlaskConical,
   Gem,
@@ -29,7 +30,11 @@ import {
   campaignIdFromPath,
   contentHitHref,
   EMPTY_RESULTS,
+  type GroupLimits,
   hitHref,
+  MORE_PARAM,
+  MORE_PER_CLICK,
+  moreParamOf,
   type SearchResults,
 } from '../searchResults';
 
@@ -40,15 +45,26 @@ export function CommandPalette() {
   const t = useTranslations('commandPalette');
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
+  const [limits, setLimits] = useState<GroupLimits>({});
+  const [selected, setSelected] = useState('');
   const campaignId = campaignIdFromPath(usePathname());
-  const results = useSearchResults(query, campaignId);
+  const results = useSearchResults({ query, campaignId, more: moreParamOf(limits) });
   const router = useRouter();
   useShortcut(() => setOpen((isOpen) => !isOpen));
 
+  const search = (text: string) => {
+    setQuery(text);
+    setLimits({});
+  };
   const go = (href: string) => {
     setOpen(false);
-    setQuery('');
+    search('');
     router.push(href as Route);
+  };
+  /** Die Auswahl bleibt auf dem letzten Treffer der Gruppe, statt nach oben zu springen; die neuen folgen darunter. */
+  const showMore = (more: { readonly kind: CompendiumHitKind; readonly shown: number; readonly last: string }) => {
+    setLimits({ ...limits, [more.kind]: more.shown + MORE_PER_CLICK });
+    setSelected(more.last);
   };
 
   return (
@@ -66,11 +82,16 @@ export function CommandPalette() {
         <DialogContent className="overflow-hidden p-0 sm:max-w-xl" showCloseButton={false}>
           <DialogTitle className="sr-only">{t('open')}</DialogTitle>
           <DialogDescription className="sr-only">{t('hint')}</DialogDescription>
-          <Command shouldFilter={false} className="[&_[cmdk-group-heading]]:text-muted-foreground">
-            <CommandInput value={query} onValueChange={setQuery} placeholder={t('placeholder')} />
+          <Command
+            shouldFilter={false}
+            value={selected}
+            onValueChange={setSelected}
+            className="[&_[cmdk-group-heading]]:text-muted-foreground"
+          >
+            <CommandInput value={query} onValueChange={search} placeholder={t('placeholder')} />
             <CommandList className="max-h-96">
               <CommandEmpty>{query.trim() === '' ? t('hint') : t('empty')}</CommandEmpty>
-              <ResultGroups results={results} query={query} campaignId={campaignId} onSelect={go} />
+              <ResultGroups results={results} query={query} campaignId={campaignId} onSelect={go} onMore={showMore} />
             </CommandList>
           </Command>
         </DialogContent>
@@ -101,6 +122,7 @@ function ResultGroups(props: {
   readonly query: string;
   readonly campaignId: string | undefined;
   readonly onSelect: (href: string) => void;
+  readonly onMore: (more: { readonly kind: CompendiumHitKind; readonly shown: number; readonly last: string }) => void;
 }) {
   const t = useTranslations('commandPalette');
   const { results, onSelect } = props;
@@ -141,13 +163,15 @@ function ResultGroups(props: {
       })}
       {HIT_GROUPS.map(({ kind, heading, icon: Icon }) => {
         const hits = results.hits.filter((hit) => hit.kind === kind);
+        const last = hits.at(-1);
+        const remaining = (results.totals[kind] ?? 0) - hits.length;
         return (
-          hits.length > 0 && (
+          last !== undefined && (
             <CommandGroup key={kind} heading={t(`groups.${heading}`)}>
               {hits.map((hit) => (
                 <CommandItem
                   key={`${hit.slug}-${hit.edition}`}
-                  value={`${kind}-${hit.slug}-${hit.edition}`}
+                  value={hitValue(hit)}
                   onSelect={() => onSelect(hitHref(hit, props.campaignId))}
                 >
                   <Icon aria-hidden className="text-primary" />
@@ -155,12 +179,26 @@ function ResultGroups(props: {
                   <HitDetails hit={hit} showEdition={props.campaignId === undefined} />
                 </CommandItem>
               ))}
+              {remaining > 0 && (
+                <CommandItem
+                  value={`${kind}-more`}
+                  onSelect={() => props.onMore({ kind, shown: hits.length, last: hitValue(last) })}
+                  className="text-muted-foreground"
+                >
+                  <ChevronsDown aria-hidden />
+                  {t('more', { count: remaining })}
+                </CommandItem>
+              )}
             </CommandGroup>
           )
         );
       })}
     </>
   );
+}
+
+function hitValue(hit: CompendiumHit): string {
+  return `${hit.kind}-${hit.slug}-${hit.edition}`;
 }
 
 function ContentHitText({ hit, showCampaign }: { readonly hit: ContentHit; readonly showCampaign: boolean }) {
@@ -202,7 +240,12 @@ function HitDetails({ hit, showEdition }: { readonly hit: CompendiumHit; readonl
   );
 }
 
-function useSearchResults(query: string, campaignId: string | undefined): SearchResults {
+function useSearchResults(request: {
+  readonly query: string;
+  readonly campaignId: string | undefined;
+  readonly more: string;
+}): SearchResults {
+  const { query, campaignId, more } = request;
   const [latest, setLatest] = useState<SearchResults>(EMPTY_RESULTS);
   const hasQuery = query.trim() !== '';
   useEffect(() => {
@@ -212,7 +255,8 @@ function useSearchResults(query: string, campaignId: string | undefined): Search
     const controller = new AbortController();
     const timeout = setTimeout(() => {
       const scope = campaignId === undefined ? '' : `&${CAMPAIGN_PARAM}=${campaignId}`;
-      fetch(`/api/search?q=${encodeURIComponent(query)}${scope}`, { signal: controller.signal })
+      const shown = more === '' ? '' : `&${MORE_PARAM}=${more}`;
+      fetch(`/api/search?q=${encodeURIComponent(query)}${scope}${shown}`, { signal: controller.signal })
         .then((response) => (response.ok ? (response.json() as Promise<SearchResults>) : EMPTY_RESULTS))
         .then(setLatest)
         .catch(() => undefined);
@@ -221,7 +265,7 @@ function useSearchResults(query: string, campaignId: string | undefined): Search
       clearTimeout(timeout);
       controller.abort();
     };
-  }, [query, hasQuery, campaignId]);
+  }, [query, hasQuery, campaignId, more]);
   return hasQuery ? latest : EMPTY_RESULTS;
 }
 

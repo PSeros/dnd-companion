@@ -19,6 +19,7 @@ import {
   renameEncounter,
   requestInitiative,
   revertTurn,
+  rollFoeInitiative,
   setHidden,
   setInitiative,
   startEncounter,
@@ -50,6 +51,7 @@ export type EncounterChange =
   | ConditionChange
   | { readonly kind: 'adjust'; readonly ids: readonly string[]; readonly adjustment: FoeAdjustment }
   | { readonly kind: 'rename'; readonly name: string }
+  | { readonly kind: 'rollFoeInitiative' }
   | { readonly kind: 'requestInitiative' | 'start' | 'next' | 'previous' };
 
 export interface EncounterChangeContext {
@@ -58,6 +60,8 @@ export interface EncounterChangeContext {
   readonly monster: Monster | null;
   /** Nur bei `addHero` vorhanden */
   readonly hero: HeroCombatant | null;
+  /** Der Würfel fällt auf dem Server (Port `RandomSource`). */
+  readonly rollD20: () => number;
 }
 
 export function applyEncounterChange(
@@ -65,6 +69,9 @@ export function applyEncounterChange(
   change: EncounterChange,
   context: EncounterChangeContext,
 ): Encounter {
+  if (isFlowChange(change)) {
+    return applyFlowChange(encounter, change.kind);
+  }
   switch (change.kind) {
     case 'addFoes':
       return addFoesOf(encounter, change, context);
@@ -76,17 +83,21 @@ export function applyEncounterChange(
       return removeCombatants(encounter, change.ids);
     case 'rename':
       return renameEncounter(encounter, change.name);
-    case 'requestInitiative':
-    case 'start':
-    case 'next':
-    case 'previous':
-      return applyFlowChange(encounter, change.kind);
+    case 'rollFoeInitiative':
+      return rollFoeInitiative(encounter, context.rollD20);
     default:
       return applyCombatantChange(encounter, change);
   }
 }
 
-function applyFlowChange(encounter: Encounter, kind: 'requestInitiative' | 'start' | 'next' | 'previous'): Encounter {
+const FLOW_KINDS = ['requestInitiative', 'start', 'next', 'previous'] as const;
+type FlowKind = (typeof FLOW_KINDS)[number];
+
+function isFlowChange(change: EncounterChange): change is { readonly kind: FlowKind } {
+  return (FLOW_KINDS as readonly string[]).includes(change.kind);
+}
+
+function applyFlowChange(encounter: Encounter, kind: FlowKind): Encounter {
   switch (kind) {
     case 'requestInitiative':
       return requestInitiative(encounter);

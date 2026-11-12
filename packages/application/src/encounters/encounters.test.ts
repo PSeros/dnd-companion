@@ -85,6 +85,24 @@ async function aRunningFight(table: Table): Promise<void> {
   await table.change({ kind: 'start' });
 }
 
+describe('Initiative der Gegner würfeln', () => {
+  it('Given Goblins und ein Oger ohne Initiative, When die SL würfelt, Then würfelt jede Gruppe einmal mit Bonus', async () => {
+    const table = await aTable();
+    await table.edit({ kind: 'addFoes', monsterId: goblin.id, count: 2, initiative: null });
+    await table.edit({ kind: 'addFoes', monsterId: ogre.id, count: 1, initiative: null });
+    await table.recall();
+    table.bed.dice.enqueue([14, 3]);
+
+    await table.change({ kind: 'rollFoeInitiative' });
+
+    expect((await table.foes()).map((foe) => [foe.name, foe.initiative])).toEqual([
+      ['Goblin 1', 16],
+      ['Goblin 2', 16],
+      ['Oger', 5],
+    ]);
+  });
+});
+
 describe('Kampfleiste bei der TP-Stufe „nichts“', () => {
   async function aFallenElaria() {
     const table = await aTable();

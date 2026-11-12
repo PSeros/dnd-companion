@@ -16,6 +16,7 @@ import { ConditionMenu } from '../../shared/ConditionMenu';
 import { DetailPanel } from './DetailPanel';
 import { EndEncounterButton } from './EndEncounterButton';
 import { FoeSearch } from './FoeSearch';
+import { RollFoeInitiativeButton } from './RollFoeInitiativeButton';
 import { iconButton, textButton } from '../controlStyles';
 
 const BULK_AMOUNTS = ['damage', 'heal', 'temporaryHitPoints'] as const;
@@ -63,6 +64,7 @@ export function EncounterBoard(props: { readonly campaignId: string; readonly vi
               {t('setup.requestInitiative')}
             </button>
           )}
+          <RollFoeInitiativeButton rows={view.rows} commands={commands} />
           <AddDialog campaignId={campaignId} view={view} commands={commands} />
           <EndEncounterButton campaignId={campaignId} />
           <button

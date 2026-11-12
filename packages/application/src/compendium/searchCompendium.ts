@@ -4,6 +4,7 @@ import {
   type Feature,
   matchesSearch,
   normalizeSearchText,
+  searchRank,
   type Species,
   type Spell,
 } from '@dnd/domain';
@@ -26,7 +27,13 @@ export interface CompendiumHit {
 
 const DEFAULT_LIMIT = 12;
 
-/** Schnellsuche über alle Kompendium-Einträge (Strg+K); Namensanfänge zuerst. */
+export interface CompendiumHitsByKind {
+  readonly hits: readonly CompendiumHit[];
+  /** Wie viele Treffer jede Art insgesamt hat, auch über die gelieferten hinaus */
+  readonly totals: Readonly<Partial<Record<CompendiumHitKind, number>>>;
+}
+
+/** Schnellsuche über alle Kompendium-Einträge (Strg+K); die besten Treffer zuerst (`searchRank`). */
 export class SearchCompendium {
   constructor(private readonly deps: CompendiumDeps) {}
 
@@ -35,14 +42,32 @@ export class SearchCompendium {
     readonly query: string;
     readonly limit?: number;
   }): Promise<readonly CompendiumHit[]> {
-    if (normalizeSearchText(input.query) === '') {
+    const hits = await this.ranked(input.scope, input.query);
+    return hits.slice(0, input.limit ?? DEFAULT_LIMIT);
+  }
+
+  /** Je Art nur die ersten `limitOf(kind)` Treffer, dazu die Zahl aller, damit die Suche „Weitere“ anbieten kann */
+  async byKind(input: {
+    readonly scope: CompendiumScope;
+    readonly query: string;
+    readonly limitOf: (kind: CompendiumHitKind) => number;
+  }): Promise<CompendiumHitsByKind> {
+    const hits = await this.ranked(input.scope, input.query);
+    const totals: Partial<Record<CompendiumHitKind, number>> = {};
+    const kept = hits.filter((hit) => {
+      const seen = totals[hit.kind] ?? 0;
+      totals[hit.kind] = seen + 1;
+      return seen < input.limitOf(hit.kind);
+    });
+    return { hits: kept, totals };
+  }
+
+  private async ranked(scope: CompendiumScope, query: string): Promise<CompendiumHit[]> {
+    if (normalizeSearchText(query) === '') {
       return [];
     }
-    const hits = await this.allHits(input.scope);
-    return hits
-      .filter((hit) => matchesSearch(hit.name, input.query))
-      .sort(byPrefixThenName(input.query))
-      .slice(0, input.limit ?? DEFAULT_LIMIT);
+    const hits = await this.allHits(scope);
+    return hits.filter((hit) => matchesSearch(hit.name, query)).sort(byRankThenName(query));
   }
 
   /** Alle Einträge, die der Betrachter sehen darf. */
@@ -97,8 +122,7 @@ function identity(kind: CompendiumHitKind, entry: Identified) {
   return { kind, slug: entry.slug, name: entry.name, edition: entry.edition, homebrew: entry.source === 'homebrew' };
 }
 
-function byPrefixThenName(query: string): (a: CompendiumHit, b: CompendiumHit) => number {
-  const prefix = normalizeSearchText(query);
-  const rank = (hit: CompendiumHit) => (normalizeSearchText(hit.name).startsWith(prefix) ? 0 : 1);
+function byRankThenName(query: string): (a: CompendiumHit, b: CompendiumHit) => number {
+  const rank = (hit: CompendiumHit) => searchRank(hit.name, query);
   return (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
 }

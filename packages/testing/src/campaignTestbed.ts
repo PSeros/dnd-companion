@@ -20,6 +20,7 @@ import {
   RemoveMember,
   RevokeInvite,
   RevokeRegistrationInvite,
+  UpdateCampaignDetails,
   UpdateCampaignRules,
 } from '@dnd/application';
 import { asUserId, type CampaignId, type UserId } from '@dnd/domain';
@@ -61,6 +62,7 @@ export class CampaignTestbed {
   readonly claimPasswordResetLink = new ClaimPasswordResetLink(this.deps);
   readonly releasePasswordResetLink = new ReleasePasswordResetLink(this.deps);
   readonly updateCampaignRules = new UpdateCampaignRules(this.deps);
+  readonly updateCampaignDetails = new UpdateCampaignDetails(this.deps);
 
   user(displayName: string): UserId {
     const id = asUserId(`user-${displayName.toLowerCase()}`);

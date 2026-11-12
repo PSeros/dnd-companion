@@ -124,6 +124,15 @@ export function changeCampaignRules(
   return { ...campaign, rules: change.rules };
 }
 
+/** Name und Beschreibung bleiben nach dem Anlegen Sache der Spielleitung. */
+export function changeCampaignDetails(
+  campaign: Campaign,
+  change: { readonly actorId: UserId; readonly name: string; readonly description: string },
+): Campaign {
+  assertCampaignPermission(campaign, change.actorId, 'editSettings');
+  return { ...campaign, name: validName(change.name), description: validDescription(change.description) };
+}
+
 /** Die Spielleitung verwaltet die Mitspieler – sich selbst kann sie nicht entfernen. */
 export function canManageMember(campaign: Campaign, change: MemberChange): boolean {
   const actorRole = requireRole(campaign, change.actorId);

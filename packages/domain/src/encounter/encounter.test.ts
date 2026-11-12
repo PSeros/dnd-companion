@@ -19,6 +19,7 @@ import {
   removeFoeCondition,
   renameEncounter,
   setHidden,
+  rollFoeInitiative,
   setInitiative,
 } from './encounter';
 import { adjustFoes, type FoeAdjustment } from './foeAdjustment';
@@ -167,6 +168,28 @@ describe('setInitiative', () => {
     const encounter = setInitiative(withOgres(1), ['h1', 'f1'], 14);
 
     expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([14, 14]);
+  });
+});
+
+describe('rollFoeInitiative', () => {
+  const GOBLIN = { ...OGRE, name: 'Goblin', initiative: 2 } as Monster;
+
+  function withOgresAndGoblin(): Encounter {
+    return addFoes(withOgres(2), { ids: ['f3'], groupId: 'g2', monster: GOBLIN, initiative: null, hidden: false });
+  }
+
+  it('Given zwei Gruppen ohne Initiative, When gewürfelt wird, Then würfelt jede Gruppe einmal mit ihrem Bonus', () => {
+    const rolls = [12, 5];
+
+    const encounter = rollFoeInitiative(withOgresAndGoblin(), () => rolls.shift() ?? 0);
+
+    expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([null, 11, 11, 7]);
+  });
+
+  it('Given eingetragene Initiative, When gewürfelt wird, Then bleibt sie stehen', () => {
+    const encounter = rollFoeInitiative(setInitiative(withOgresAndGoblin(), ['f1', 'f2'], 9), () => 5);
+
+    expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([null, 9, 9, 7]);
   });
 });
 

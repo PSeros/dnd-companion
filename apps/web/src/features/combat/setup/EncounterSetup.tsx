@@ -15,6 +15,7 @@ import { EndEncounterButton } from '../board/EndEncounterButton';
 import { FoeAdjustDialog } from '../board/FoeAdjustDialog';
 import { FoeSearch } from '../board/FoeSearch';
 import { InitiativeField } from '../board/InitiativeField';
+import { RollFoeInitiativeButton } from '../board/RollFoeInitiativeButton';
 import { adjustmentOf, allHaveInitiative, type FoeGroup, foeGroups, parseWholeNumber } from '../encounterPresenter';
 import { type EncounterCommands, useEncounterChange } from '../useEncounterChange';
 import { RecallButton } from './RecallButton';
@@ -77,7 +78,7 @@ export function EncounterSetup(props: { readonly campaignId: string; readonly vi
         </Panel>
         <div className="flex min-w-0 flex-col gap-4">
           {!saved && <HeroPanel view={view} commands={commands} />}
-          <Panel title={t('foes')}>
+          <Panel title={t('foes')} action={<RollFoeInitiativeButton rows={view.rows} commands={commands} />}>
             {foeGroups(view.rows).map((group) => (
               <FoeGroupRow key={group.groupId} group={group} commands={commands} />
             ))}
@@ -156,10 +157,17 @@ function HeroPanel({ view, commands }: { readonly view: EncounterView; readonly 
   );
 }
 
-function Panel(props: { readonly title: string; readonly children: React.ReactNode }) {
+function Panel(props: {
+  readonly title: string;
+  readonly action?: React.ReactNode;
+  readonly children: React.ReactNode;
+}) {
   return (
     <section className="flex min-w-0 flex-col gap-2 rounded-2xl border bg-card p-4">
-      <h2 className="font-display text-lg font-semibold text-primary">{props.title}</h2>
+      <div className="flex min-h-11 flex-wrap items-center justify-between gap-2">
+        <h2 className="font-display text-lg font-semibold text-primary">{props.title}</h2>
+        {props.action}
+      </div>
       {props.children}
     </section>
   );

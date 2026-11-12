@@ -1,7 +1,8 @@
-import { ScrollText, UserPlus, Users } from 'lucide-react';
+import { UserPlus, Users } from 'lucide-react';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
+import { CampaignAbout } from '@/features/campaigns/components/CampaignAbout';
 import { MemberAvatar } from '@/features/campaigns/components/MemberAvatar';
 import { RoleIcon } from '@/features/campaigns/components/RoleBadge';
 import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
@@ -11,15 +12,12 @@ export default async function CampaignDashboardPage({ params }: { readonly param
   const [t, campaign] = await Promise.all([getTranslations(), loadCampaignOverview(campaignId)]);
   return (
     <div className="flex flex-col gap-6 xl:flex-row">
-      <section className="min-w-0 flex-1 rounded-xl border bg-card p-5 sm:p-6">
-        <h2 className="flex items-center gap-2 text-lg font-semibold">
-          <ScrollText aria-hidden className="size-5 text-primary" />
-          {t('campaigns.overview.about')}
-        </h2>
-        <p className="mt-3 max-w-prose whitespace-pre-line text-foreground/85">
-          {campaign.description === '' ? t('campaigns.overview.noDescription') : campaign.description}
-        </p>
-      </section>
+      <CampaignAbout
+        campaignId={campaign.id}
+        name={campaign.name}
+        description={campaign.description}
+        canEdit={campaign.permissions.editSettings}
+      />
       <section className="rounded-xl border bg-card p-5 sm:p-6 xl:w-80">
         <h2 className="flex items-center gap-2 text-lg font-semibold">
           <Users aria-hidden className="size-5 text-primary" />

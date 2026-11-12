@@ -48,6 +48,7 @@ test.describe('Abenteuer und Einladungen', () => {
     await playerPage.goto(inviteUrl);
     await playerPage.getByRole('button', { name: 'Beitreten' }).click();
 
+    await expect(playerPage.getByRole('button', { name: 'Name und Beschreibung bearbeiten' })).toHaveCount(0);
     await playerPage.getByRole('link', { name: 'Mitglieder' }).click();
     await expect(playerPage.getByRole('heading', { name: 'Einladungen' })).toHaveCount(0);
     await playerPage.getByRole('button', { name: 'Abenteuer verlassen' }).click();
@@ -55,6 +56,21 @@ test.describe('Abenteuer und Einladungen', () => {
 
     await expect(playerPage).toHaveURL(/\/campaigns$/);
     await expect(playerPage.getByText('Verschollen auf Maligol')).toHaveCount(0);
+  });
+
+  test('Given eine SL, When sie die Beschreibung ihres Abenteuers ändert, Then steht die neue in der Übersicht', async ({
+    page,
+  }, testInfo) => {
+    await registerViaPage(page, aUser(testInfo, 'Sina'));
+    await createCampaign(page, { name: 'Grabmal der Vernichtung', edition: '2014' });
+
+    await page.getByRole('button', { name: 'Name und Beschreibung bearbeiten' }).click();
+    await page.getByLabel('Beschreibung').fill('Ein Fluch liegt auf Chult.');
+    await page.getByRole('button', { name: 'Speichern' }).click();
+
+    await expect(page.getByText('Ein Fluch liegt auf Chult.')).toBeVisible();
+    await page.reload();
+    await expect(page.getByText('Ein Fluch liegt auf Chult.')).toBeVisible();
   });
 
   test('Given ein fremdes Abenteuer, When ein Nicht-Mitglied die Adresse aufruft, Then existiert es für ihn nicht', async ({

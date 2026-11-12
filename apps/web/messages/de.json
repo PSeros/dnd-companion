@@ -154,6 +154,10 @@
     "overview": {
       "group": "Gruppe",
       "noDescription": "Noch keine Beschreibung.",
+      "edit": "Name und Beschreibung bearbeiten",
+      "save": "Speichern",
+      "cancel": "Abbrechen",
+      "saved": "Gespeichert.",
       "invite": "Mitspieler einladen",
       "about": "Über das Abenteuer",
       "inviteHint": "Teile einen Einladungslink, damit deine Gruppe beitreten kann."
@@ -477,6 +481,7 @@
     "open": "Suchen",
     "placeholder": "Wiki, Notizen, Zauber, Regeln …",
     "empty": "Keine Treffer.",
+    "more": "{count} weitere",
     "hint": "Tippe, um deine Abenteuer und das Kompendium zu durchsuchen.",
     "groups": {
       "campaigns": "Abenteuer",
@@ -1925,6 +1930,7 @@
       "heroLine": "Ini {modifier} · RK {armorClass}",
       "foeLine": "Ini {modifier} · RK {armorClass}",
       "rollInitiative": "Initiative für {name} würfeln",
+      "rollFoeInitiative": "Initiative würfeln",
       "hitPoints": "TP",
       "hitPointsOf": "TP von {name}",
       "fewer": "Einen {name} weniger",

@@ -1,3 +1,4 @@
+export { UpdateCampaignDetails } from './campaigns/updateCampaignDetails';
 export { UpdateCampaignRules } from './campaigns/updateCampaignRules';
 export type { CampaignItemView } from './campaignItems/campaignItemView';
 export { GiveItem, type GiveItemInput } from './campaignItems/giveItem';
@@ -59,7 +60,12 @@ export { GetSpell } from './compendium/getSpell';
 export { ListConditions } from './compendium/listConditions';
 export { ListBackgrounds, ListClasses, ListSpecies } from './compendium/listCharacterOptions';
 export { ListContentPacks } from './compendium/listContentPacks';
-export { SearchCompendium, type CompendiumHit, type CompendiumHitKind } from './compendium/searchCompendium';
+export {
+  SearchCompendium,
+  type CompendiumHit,
+  type CompendiumHitKind,
+  type CompendiumHitsByKind,
+} from './compendium/searchCompendium';
 export { type FeatureSearchResult, SearchFeatures, type FeatureSummary } from './compendium/searchFeatures';
 export { type ItemSummary, SearchItems } from './compendium/searchItems';
 export { type MonsterSummary, monsterSummary, SearchMonsters } from './compendium/searchMonsters';
