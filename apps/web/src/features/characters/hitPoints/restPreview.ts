@@ -1,9 +1,11 @@
+import type { InventoryView } from '@dnd/application';
 import {
   type CharacterState,
   type DerivedSheet,
   type Edition,
   finishLongRest,
   type HitDie,
+  type Inventory,
   rechargeResources,
   type RegainedHitDice,
   type ResourcePool,
@@ -11,6 +13,8 @@ import {
   type RestoredResource,
   rulesetFor,
 } from '@dnd/domain';
+
+import { type ItemRestRow, itemRestRows } from './itemRestPreview';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -37,14 +41,17 @@ export interface RestPreview {
   readonly shortRest: readonly RestGain[];
   /** null: Bei 0 TP gibt es keine lange Rast */
   readonly longRest: readonly RestGain[] | null;
+  /** Gegenstände, die aufladen; Morgengrauen läuft mit der langen Rast. */
+  readonly items: { readonly shortRest: readonly ItemRestRow[]; readonly longRest: readonly ItemRestRow[] };
 }
 
 export function restPreview(
-  character: { readonly edition: Edition; readonly state: CharacterState },
-  sheet: DerivedSheet,
+  character: { readonly edition: Edition; readonly state: CharacterState; readonly inventory: Inventory },
+  sheets: { readonly sheet: DerivedSheet; readonly inventory: InventoryView },
   t: Translate,
 ): RestPreview {
   const { state } = character;
+  const { sheet } = sheets;
   const context: RestContext = {
     ruleset: rulesetFor(character.edition),
     resources: sheet.resources.map(({ pool }) => pool),
@@ -58,6 +65,10 @@ export function restPreview(
     hitDice: sheet.hitDice.map(({ die, total }) => ({ die, total, remaining: total - (state.hitDiceSpent[die] ?? 0) })),
     shortRest: resourceGains(context, state, t),
     longRest: state.hitPoints === 0 ? null : longRestGains(state, context, t),
+    items: {
+      shortRest: itemRestRows(character.inventory, sheets.inventory, 'shortRest'),
+      longRest: itemRestRows(character.inventory, sheets.inventory, 'longRest'),
+    },
   };
 }
 

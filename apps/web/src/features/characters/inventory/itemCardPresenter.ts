@@ -1,7 +1,7 @@
 import type { InventoryEntryView, InventoryView } from '@dnd/application';
 import {
   campaignItemIdOf,
-  chargesLeft,
+  type DamageHint,
   isEquippable,
   isPackSource,
   type Item,
@@ -19,6 +19,15 @@ import {
 import { effectText } from '../../items/editor/effectLabels';
 import { signed } from '../wizard/wizardLabels';
 import { displayName, homebrewLabel, type InventoryModel, isStackable, placesFor } from './inventoryPresenter';
+import {
+  itemChargesOf,
+  type ItemChargesModel,
+  itemPowersOf,
+  type ItemPowerModel,
+  itemTogglesOf,
+  type ItemToggleModel,
+  type ItemUseContext,
+} from './itemPowersPresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -38,7 +47,9 @@ export interface ItemCardModel {
   readonly effects: readonly string[];
   /** Markdown */
   readonly description: string;
-  readonly charges: { readonly remaining: number; readonly maximum: number } | null;
+  readonly charges: ItemChargesModel | null;
+  readonly powers: readonly ItemPowerModel[];
+  readonly toggles: readonly ItemToggleModel[];
   /** null, wenn der Gegenstand keine Einstimmung verlangt */
   readonly attunement: { readonly attuned: boolean; readonly blocked: boolean } | null;
   /** null, wenn sich der Gegenstand nicht anlegen lässt; Anlegen holt ihn aus dem Behälter an den Körper */
@@ -68,6 +79,7 @@ export function itemCardModel(
     readonly model: InventoryModel;
     readonly inventory: InventoryView;
     readonly characterId: string;
+    readonly use: ItemUseContext;
     readonly t: Translate;
   },
 ): ItemCardModel {
@@ -77,22 +89,25 @@ export function itemCardModel(
 /** Was der Gegenstand ist – aus dem Kompendium bzw. dem eigenen Eintrag */
 function describedItem(
   view: InventoryEntryView,
-  context: { readonly inventory: InventoryView; readonly t: Translate },
+  context: { readonly inventory: InventoryView; readonly use: ItemUseContext; readonly t: Translate },
 ): Omit<ItemCardModel, keyof ReturnType<typeof entryControls>> {
   const { entry, item } = view;
   const { t } = context;
   if (item === null) {
     return missingItem(view, t);
   }
+  const name = displayName(view);
   return {
     entryId: entry.id,
-    name: displayName(view),
+    name,
     kind: kindText(item, t),
     badges: badgesOf(item, { tracksWeight: context.inventory.encumbrance !== null, t }),
     stats: statsOf(item, view.attack, t),
     effects: item.mechanics.passive.map(({ change }) => effectText(change, t)),
     description: item.description,
-    charges: item.charges === null ? null : { remaining: chargesLeft(entry, item), maximum: item.charges.maximum },
+    charges: itemChargesOf(entry, item, t),
+    powers: itemPowersOf({ entry, item, name }, context.use),
+    toggles: itemTogglesOf({ entry, item }, { effects: context.use.effects, t }),
     compendiumHref: inCompendium(view)
       ? compendiumHref({ kind: 'item', slug: item.slug, edition: item.edition })
       : null,
@@ -112,6 +127,8 @@ function missingItem(view: InventoryEntryView, t: Translate): ReturnType<typeof 
     effects: [],
     description: '',
     charges: null,
+    powers: [],
+    toggles: [],
     compendiumHref: null,
     source: '',
     homebrew: null,
@@ -197,10 +214,30 @@ function weaponStats(item: Item, attack: WeaponAttack | null, t: Translate): Car
     { label: t('items.attack'), value: signed(attack.attackBonus) },
     ...damage,
     ...versatile,
+    ...hintStats(attack.damageHints, t),
     ...criticalStats(attack, t),
     ...range,
     ...mastery,
   ];
+}
+
+/** Zusatzschaden nur unter einer Bedingung: genannt, nicht eingerechnet */
+function hintStats(hints: readonly DamageHint[], t: Translate): CardStat[] {
+  return hints.length === 0
+    ? []
+    : [{ label: t('items.damageHint'), value: hints.map((hint) => damageHintText(hint, t)).join(', ') }];
+}
+
+/** „+2W6 Gleißend gegen Untote“, „+1W6 bei natürlicher 20“, „+1W4 beim Werfen“ */
+export function damageHintText(hint: DamageHint, t: Translate): string {
+  const damage = `+${hint.dice} ${t(`items.damageTypes.${hint.type}`)}`;
+  const condition =
+    hint.against === undefined
+      ? hint.onNatural20 === true
+        ? t('items.onNatural20')
+        : t('items.whenThrown')
+      : t(`itemEditor.effects.threats.${hint.against}`);
+  return `${damage} ${condition}`;
 }
 
 /** Nur wenn ein Merkmal den Bereich erweitert (Verbesserter kritischer Treffer) */

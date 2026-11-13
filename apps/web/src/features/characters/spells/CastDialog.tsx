@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import {
+  ChargesLeft,
   ChoicePicker,
   HealingField,
   SlotButton,
@@ -11,13 +12,13 @@ import {
   TargetPicker,
   TemporaryHitPointsField,
 } from './CastDialogFields';
+import { type CastOption, isOptionAvailable, optionKey } from './castOptions';
 import { ChangeButton } from './ChangeButton';
 import {
   castBlocked,
   castChangeOf,
   type CastDialogModel,
   type CastEntryModel,
-  type CastOption,
   type CastTarget,
   endsConcentration,
   healingPrefillOf,
@@ -26,17 +27,23 @@ import {
   reachableTargets,
   summonMaximumOf,
 } from './spellsPresenter';
+import type { StateChange } from '@dnd/application';
 import type { EffectCondition } from '@dnd/domain';
 
-interface CastDialogProps {
+interface CastFormProps {
   readonly characterId: string;
   readonly entry: CastEntryModel;
   readonly dialog: CastDialogModel;
   readonly targets: readonly CastTarget[];
   readonly concentratingOn: string | null;
-  /** Standard: „Wirken“; Merkmale werden ausgelöst */
+  /** Standard: „Wirken“; Merkmale werden ausgelöst, Tränke getrunken */
   readonly triggerLabel?: string;
+}
+
+interface CastDialogProps extends CastFormProps {
   readonly disabled?: boolean;
+  /** Warum der Knopf gesperrt ist */
+  readonly title?: string;
 }
 
 /** Zauber mit Wirkung: erst Ziele, Betrag oder Wesen und den Platz wählen, dann wirken */
@@ -47,24 +54,42 @@ export function CastDialog(props: CastDialogProps) {
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger
         disabled={props.disabled}
+        title={props.title}
         className="min-h-9 rounded-lg border border-primary px-3 text-sm font-medium text-buff-foreground hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50"
       >
         {props.triggerLabel ?? t('cast')}
       </DialogTrigger>
-      <DialogContent className="flex max-h-[90vh] flex-col gap-3.5 overflow-y-auto border-buff-border sm:max-w-xl">
-        <CastForm {...props} onDone={() => setOpen(false)} />
-      </DialogContent>
+      <CastDialogContent {...props} onDone={() => setOpen(false)} />
     </Dialog>
   );
 }
 
+/** Ohne eigenen Knopf: Wer den Dialog öffnet, hält `open` selbst (das Menü in den Favoriten). */
+export function OpenedCastDialog(
+  props: CastFormProps & { readonly open: boolean; readonly onOpenChange: (open: boolean) => void },
+) {
+  return (
+    <Dialog open={props.open} onOpenChange={props.onOpenChange}>
+      <CastDialogContent {...props} onDone={() => props.onOpenChange(false)} />
+    </Dialog>
+  );
+}
+
+function CastDialogContent(props: CastFormProps & { readonly onDone: () => void }) {
+  return (
+    <DialogContent className="flex max-h-[90vh] flex-col gap-3.5 overflow-y-auto border-buff-border sm:max-w-xl">
+      <CastForm {...props} />
+    </DialogContent>
+  );
+}
+
 /** Lebt nur, solange der Dialog offen ist: Beim nächsten Öffnen beginnt die Auswahl neu. */
-function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
+function CastForm(props: CastFormProps & { readonly onDone: () => void }) {
   const t = useTranslations('characters.spells');
   const { entry, dialog, characterId } = props;
   const { options } = entry;
   const targets = reachableTargets(dialog, { targets: props.targets, characterId });
-  const [option, setOption] = useState(options.find(({ remaining }) => remaining !== 0));
+  const [option, setOption] = useState(options.find(isOptionAvailable));
   const [targetIds, setTargetIds] = useState(initialTargetIds(dialog, targets));
   const [healing, setHealing] = useState(healingPrefillOf(dialog, entry.level, option));
   const [temporaryHitPoints, setTemporaryHitPoints] = useState('');
@@ -125,20 +150,47 @@ function CastForm(props: CastDialogProps & { readonly onDone: () => void }) {
           onCount={setCount}
         />
       )}
+      <CastFooter
+        {...props}
+        option={option}
+        onChoose={chooseSlot}
+        change={castChangeOf(entry, dialog, choice)}
+        blocked={castBlocked(dialog, entry, choice)}
+      />
+    </>
+  );
+}
+
+/** Platz bzw. Grad wählen, wirken; darunter, ob das eine andere Konzentration beendet */
+function CastFooter(
+  props: CastFormProps & {
+    readonly option: CastOption | undefined;
+    readonly onChoose: (option: CastOption) => void;
+    readonly change: StateChange;
+    readonly blocked: boolean;
+    readonly onDone: () => void;
+  },
+) {
+  const t = useTranslations('characters.spells');
+  const { entry, option } = props;
+  const chosen = option === undefined ? null : optionKey(option);
+  return (
+    <>
+      {entry.chargesLeft !== undefined && entry.options.length > 0 && <ChargesLeft count={entry.chargesLeft} />}
       <div className="flex flex-wrap items-center gap-2">
-        {options.map((candidate) => (
+        {entry.options.map((candidate) => (
           <SlotButton
-            key={candidate.poolId ?? 'none'}
+            key={optionKey(candidate)}
             option={candidate}
-            pressed={candidate.poolId === option?.poolId}
-            onChoose={() => chooseSlot(candidate)}
+            pressed={optionKey(candidate) === chosen}
+            onChoose={() => props.onChoose(candidate)}
           />
         ))}
         <span className="ml-auto">
           <ChangeButton
-            characterId={characterId}
-            request={{ kind: 'state', change: castChangeOf(entry, dialog, choice) }}
-            disabled={castBlocked(dialog, entry, choice)}
+            characterId={props.characterId}
+            request={{ kind: 'state', change: props.change }}
+            disabled={props.blocked}
             onDone={props.onDone}
             className="min-h-11 rounded-xl bg-primary px-5 font-semibold text-primary-foreground hover:bg-buff-foreground"
           >

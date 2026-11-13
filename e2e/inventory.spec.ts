@@ -140,8 +140,8 @@ test.describe('Inventar', () => {
 
     await page.getByRole('link', { name: 'Übersicht' }).click();
 
-    const favorites = page.locator('section', { has: page.getByRole('heading', { name: 'Favoriten' }) });
-    await expect(favorites.getByRole('link', { name: /Dolch/ })).toContainText('+5 · 1W4+3 Stich');
+    const favorites = page.getByRole('list', { name: 'Favoriten' });
+    await expect(favorites.getByRole('listitem').filter({ hasText: 'Dolch' })).toContainText('+5 · 1W4+3 Stich');
   });
 
   test('Given ein Ring des Schutzes, When er eingestimmt wird, Then zählt die Einstimmung und die RK steigt', async ({

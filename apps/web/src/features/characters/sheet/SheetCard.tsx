@@ -30,6 +30,7 @@ import { traitRows } from './traitsPresenter';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
 import { characterLine } from '../characterLabels';
 import { DeathSavesPanel } from '../hitPoints/DeathSavesPanel';
+import type { ChargeGainer } from '../hitPoints/ChargeGainOffers';
 import { HitPointControls } from '../hitPoints/HitPointControls';
 import { RestDialog } from '../hitPoints/RestDialog';
 import { restPreview } from '../hitPoints/restPreview';
@@ -363,7 +364,9 @@ function HitPointsSection({ view, sheet }: { readonly view: CharacterView; reado
   const maximum = sheet.hitPoints.maximum;
   const shape = view.wildShape?.active?.shape ?? null;
   const dying = dyingStatusOf(state);
-  const rest = <RestDialog characterId={character.id} preview={restPreview(character, sheet, t)} />;
+  const rest = (
+    <RestDialog characterId={character.id} preview={restPreview(character, { sheet, inventory: view.inventory }, t)} />
+  );
   return (
     <section aria-label={t('characters.sheet.hitPoints')} className="space-y-2.5">
       {shape?.hitPoints != null ? (
@@ -407,9 +410,17 @@ function HitPointsSection({ view, sheet }: { readonly view: CharacterView; reado
         characterId={character.id}
         edition={character.edition}
         concentratingOn={state.concentratingOn}
+        gainers={chargeGainersOf(view.inventory)}
       />
       <WildShapeHealing view={view} sheet={sheet} />
     </section>
+  );
+}
+
+/** Nur, was Ladungen aus Schaden sammelt; ohne Beschreibung, die der Client dafür nicht braucht */
+function chargeGainersOf(inventory: CharacterView['inventory']): ChargeGainer[] {
+  return inventory.entries.flatMap(({ entry, item }) =>
+    item?.charges?.gainOnDamage === undefined ? [] : [{ entry, item: { ...item, description: '' } }],
   );
 }
 

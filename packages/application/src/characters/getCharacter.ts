@@ -11,6 +11,7 @@ import {
   type Monster,
   resolveBuild,
   seesFullSheet,
+  type Spell,
   type UserId,
 } from '@dnd/domain';
 import { type MonsterSummary, monsterSummary } from '../compendium/searchMonsters';
@@ -23,6 +24,8 @@ import {
   characterSpellsView,
   type GrantedSpellView,
   grantedSpellsView,
+  type ItemSpellView,
+  itemSpellsView,
 } from './characterSpellsView';
 import { equippedSheet, type InventoryView } from './equippedSheet';
 import { type CharacterSummary, summaryOf } from './listMyCharacters';
@@ -43,6 +46,8 @@ export interface CharacterView {
   /** Merkmale aus dem Kompendium samt Homebrew, das der Besitzer sehen darf */
   readonly features: readonly CharacterFeature[];
   readonly grantedSpells: readonly GrantedSpellView[];
+  /** Die Zauber, die Gegenstände im Inventar wirken */
+  readonly itemSpells: readonly ItemSpellView[];
   /** null für Charaktere ohne Tiergestalt */
   readonly wildShape: WildShapeView | null;
   /** Die Favoriten als Liste der Gefährten und was man dazu suchen kann */
@@ -82,9 +87,8 @@ export class GetCharacter {
       campaign: campaign === null ? null : { id: campaign.id, name: campaign.name },
       sheet,
       inventory,
-      spells: characterSpellsView(character, { catalog, sheet, spells, monsters }),
       features: owned,
-      grantedSpells: grantedSpellsView(owned, { spells, monsters, edition: character.edition }),
+      ...spellViewsOf(character, { owned, inventory, catalog, sheet, spells, monsters }),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
       companionRoster: companionRosterOf(character, { monsters, catalog }),
     };
@@ -100,6 +104,30 @@ export class GetCharacter {
       };
     });
   }
+}
+
+/** Zauber der Klassen, die Merkmale gewähren und die Gegenstände wirken */
+function spellViewsOf(
+  character: Character,
+  context: {
+    readonly owned: readonly CharacterFeature[];
+    readonly inventory: InventoryView;
+    readonly catalog: BuildCatalog;
+    readonly sheet: DerivedSheet | null;
+    readonly spells: readonly Spell[];
+    readonly monsters: readonly Monster[];
+  },
+): Pick<CharacterView, 'spells' | 'grantedSpells' | 'itemSpells'> {
+  const { catalog, sheet, spells, monsters } = context;
+  const edition = character.edition;
+  return {
+    spells: characterSpellsView(character, { catalog, sheet, spells, monsters }),
+    grantedSpells: grantedSpellsView(context.owned, { spells, monsters, edition }),
+    itemSpells: itemSpellsView(
+      context.inventory.entries.map(({ item }) => item),
+      { spells, monsters, edition },
+    ),
+  };
 }
 
 function companionRosterOf(

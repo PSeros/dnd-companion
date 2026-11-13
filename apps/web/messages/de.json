@@ -957,7 +957,10 @@
       "pack": "Inhaltspaket"
     },
     "critical": "Kritisch",
-    "criticalFrom": "ab {value}"
+    "criticalFrom": "ab {value}",
+    "damageHint": "Zusätzlich",
+    "onNatural20": "bei natürlicher 20",
+    "whenThrown": "beim Werfen"
   },
   "monsters": {
     "title": "Bestiarium",
@@ -1456,7 +1459,9 @@
         "alwaysPrepared": "{name}: immer vorbereitet",
         "empty": "Keine Zauber auf dieser Liste.",
         "done": "Fertig"
-      }
+      },
+      "chargeCost": "{count, plural, one {# Ladung} other {# Ladungen}}",
+      "chargesLeft": "<strong>{count}</strong> übrig"
     },
     "inventory": {
       "label": "Inventar",
@@ -1499,8 +1504,6 @@
       "equipped": "Angelegt",
       "equipItem": "{name} anlegen",
       "unequipItem": "{name} ablegen",
-      "useCharge": "Ladung {number} verbrauchen",
-      "regainCharge": "Ladung {number} zurückgewinnen",
       "openInCompendium": "In der Schatzkammer öffnen",
       "pending": "Speichert …",
       "dialog": {
@@ -1515,7 +1518,12 @@
         "baseNone": "ohne Werte",
         "addPack": "Inhalt hinzufügen",
         "added": "Hinzugefügt: {name}",
-        "intro": "Aus der Schatzkammer – oder lege einen neuen Gegenstand mit allen Werten an."
+        "intro": "Aus der Schatzkammer – oder lege einen neuen Gegenstand mit allen Werten an.",
+        "variant": "Sorte",
+        "rolledCharges": "Ladungen ({dice})",
+        "scrollSpell": "Zauber",
+        "scrollSpellNone": "Zauber wählen",
+        "scrollLevel": "Grad"
       },
       "removeConfirm": "Wirklich entfernen",
       "removeCancel": "Abbrechen",
@@ -1524,7 +1532,27 @@
       "editItem": "Bearbeiten",
       "received": "Neu",
       "receivedFrom": "Neu · von der SL",
-      "fromGameMaster": "Von der Spielleitung"
+      "fromGameMaster": "Von der Spielleitung",
+      "use": "Benutzen",
+      "powers": "Eigenschaften",
+      "rechargeAll": "Alle",
+      "gainOnDamage": "Reaktion bei Schaden · {share}",
+      "gainEntered": "Aufladen",
+      "gainAmount": "{name}: Ladungen aufladen",
+      "share": "{divisor, select, 2 {Hälfte} 3 {ein Drittel} 4 {ein Viertel} other {1/{divisor}}}",
+      "cost": {
+        "chosen": "{min}–{max} Ladungen",
+        "all": "alle Ladungen",
+        "perLevel": "1 Ladung je Grad, bis zum {maxLevel}. Grad",
+        "perLevelFrom": "{count, plural, one {# Ladung} other {# Ladungen}} auf dem {level}. Grad, je Grad {per} mehr, bis zum {maxLevel}. Grad"
+      },
+      "blocked": {
+        "attune": "Erst einstimmen",
+        "wildShape": "Nicht in Tiergestalt",
+        "usedUp": "Aufgebraucht",
+        "charges": "Zu wenig Ladungen",
+        "notInEffect": "Erst anlegen und einstimmen"
+      }
     },
     "levelUp": {
       "title": "{name} steigt auf",
@@ -1708,7 +1736,10 @@
       "record": "Eintragen",
       "rollInApp": "In der App würfeln",
       "stable": "Stabil",
-      "dead": "Tot"
+      "dead": "Tot",
+      "gainReaction": "Reaktion · {share} von {damage}",
+      "gather": "Sammeln",
+      "gatherSkip": "{name}: nicht sammeln"
     },
     "rest": {
       "open": "Rasten",
@@ -1726,7 +1757,9 @@
       "temporaryHitPoints": "Temporäre TP",
       "spellSlots": "Zauberplätze {grade}",
       "exhaustion": "Erschöpfung",
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "items": "Gegenstände",
+      "dawn": "Morgengrauen"
     }
   },
   "campaignRules": {

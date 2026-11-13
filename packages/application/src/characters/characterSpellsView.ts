@@ -8,6 +8,7 @@ import {
   type GrantedSpellUses,
   grantPoolId,
   isSpellReady,
+  type Item,
   type Monster,
   preparedSpellNames,
   type ResolvedBuild,
@@ -177,4 +178,29 @@ function grantedPoolId(grant: { readonly featureId: string; readonly name: strin
     return null;
   }
   return typeof uses === 'object' ? uses.resource : grantPoolId(grant.featureId, grant.name);
+}
+
+/** Ein Zauber, den ein Gegenstand wirkt; Gegenstände nennen ihre Zauber beim Namen. */
+export interface ItemSpellView {
+  readonly name: string;
+  /** null, wenn der Zauber im Kompendium fehlt: Dann zählen nur die Kosten. */
+  readonly spell: Spell | null;
+  readonly summons: readonly MonsterSummary[];
+}
+
+/** Je Name einmal, gleich wie viele Exemplare ihn wirken */
+export function itemSpellsView(
+  items: readonly (Pick<Item, 'mechanics'> | null)[],
+  context: { readonly spells: readonly Spell[]; readonly monsters: readonly Monster[]; readonly edition: Edition },
+): readonly ItemSpellView[] {
+  const { monsters, edition } = context;
+  const names = new Set(
+    items.flatMap((item) =>
+      (item?.mechanics.powers ?? []).flatMap(({ effect }) => (effect.kind === 'spell' ? [effect.spell] : [])),
+    ),
+  );
+  return [...names].map((name) => {
+    const spell = context.spells.find((candidate) => candidate.name === name && candidate.edition === edition) ?? null;
+    return { name, spell, summons: summonsOf(spell, { monsters, edition }) };
+  });
 }

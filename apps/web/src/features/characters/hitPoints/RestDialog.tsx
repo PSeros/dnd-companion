@@ -1,7 +1,7 @@
 'use client';
 
 import type { StateChange } from '@dnd/application';
-import type { HitDie } from '@dnd/domain';
+import type { HitDie, InventoryEntryId } from '@dnd/domain';
 import { ArrowRight, Dices, Flame, Moon, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
@@ -12,7 +12,8 @@ import { rollDieAction } from '../../dice/actions';
 import { signed } from '../wizard/wizardLabels';
 import { changeStateAction } from '../spells/actions';
 import { useSheetEditable } from '../sheet/SheetAccess';
-import { parseRoll } from './numberInput';
+import { itemRestAfter, type ItemRestRow } from './itemRestPreview';
+import { parseAmount, parseRoll } from './numberInput';
 import { hitPointsAfterHitDice, type RestGain, type RestPreview } from './restPreview';
 
 type RestKind = 'short' | 'long';
@@ -106,9 +107,11 @@ function ShortRest(props: {
   };
   const update = (key: number, text: string) =>
     setRolls(rolls.map((roll) => (roll.key === key ? { ...roll, text } : roll)));
+  const [itemRolls, setItemRolls] = useState<ItemRolls>({});
   const change: StateChange = {
     kind: 'shortRest',
     hitDice: rolls.map((roll, index) => ({ die: roll.die, rolled: values[index] ?? 0 })),
+    ...rechargesOf(preview.items.shortRest, itemRolls),
   };
   return (
     <>
@@ -141,6 +144,12 @@ function ShortRest(props: {
       )}
       <HitPointPreview before={preview.hitPoints} after={after} maximum={preview.hitPointMaximum} />
       <GainList gains={preview.shortRest} />
+      <ItemRecharges
+        title={t('items')}
+        rows={preview.items.shortRest}
+        rolls={itemRolls}
+        onRoll={(entryId, text) => setItemRolls({ ...itemRolls, [entryId]: text })}
+      />
       <Finish change={change} disabled={!complete} label={t('finishShort')} {...props} />
     </>
   );
@@ -233,15 +242,94 @@ function HitPointPreview(props: { readonly before: number; readonly after: numbe
 function LongRest(props: { readonly characterId: string; readonly preview: RestPreview; readonly onDone: () => void }) {
   const t = useTranslations('characters.rest');
   const gains = props.preview.longRest;
+  const rows = props.preview.items.longRest;
+  const [itemRolls, setItemRolls] = useState<ItemRolls>({});
   return (
     <>
       {gains === null ? (
         <p className="text-sm text-muted-foreground">{t('needsHitPoint')}</p>
       ) : (
-        <GainList gains={gains} />
+        <>
+          <GainList gains={gains} />
+          <ItemRecharges
+            title={t('dawn')}
+            rows={rows}
+            rolls={itemRolls}
+            onRoll={(entryId, text) => setItemRolls({ ...itemRolls, [entryId]: text })}
+          />
+        </>
       )}
-      <Finish change={{ kind: 'longRest' }} disabled={gains === null} label={t('finishLong')} {...props} />
+      <Finish
+        change={{ kind: 'longRest', ...rechargesOf(rows, itemRolls) }}
+        disabled={gains === null}
+        label={t('finishLong')}
+        {...props}
+      />
     </>
+  );
+}
+
+/** Eingetippte Würfe je Eintrag, solange es noch Text ist */
+type ItemRolls = Readonly<Record<string, string>>;
+
+/** Nur passende Würfe gehen mit; ein leeres Feld lässt den Verbrauch stehen. */
+function rechargesOf(
+  rows: readonly ItemRestRow[],
+  rolls: ItemRolls,
+): Pick<Extract<StateChange, { kind: 'longRest' }>, 'recharges'> {
+  const recharges = rows.flatMap((row) => {
+    const rolled = row.dice === null ? null : parseAmount(rolls[row.entryId] ?? '');
+    return rolled === null ? [] : [{ entryId: row.entryId as InventoryEntryId, rolled }];
+  });
+  return recharges.length === 0 ? {} : { recharges };
+}
+
+/** Morgengrauen: Gegenstände laden auf, gewürfeltes Aufladen wird eingetippt. */
+function ItemRecharges(props: {
+  readonly title: string;
+  readonly rows: readonly ItemRestRow[];
+  readonly rolls: ItemRolls;
+  readonly onRoll: (entryId: string, text: string) => void;
+}) {
+  if (props.rows.length === 0) {
+    return null;
+  }
+  return (
+    <section aria-label={props.title}>
+      <p className="text-[11px] tracking-widest text-muted-foreground uppercase">{props.title}</p>
+      <ul className="divide-y">
+        {props.rows.map((row) => {
+          const text = props.rolls[row.entryId] ?? '';
+          const after = itemRestAfter(row, row.dice === null ? null : parseAmount(text));
+          return (
+            <li key={row.id} className="flex items-center gap-2.5 py-2 text-sm">
+              <span className="flex-1 text-heading">{row.label}</span>
+              {row.dice !== null && (
+                <label className="flex items-center gap-2 text-muted-foreground">
+                  {row.dice}
+                  <input
+                    inputMode="numeric"
+                    autoComplete="off"
+                    aria-label={`${row.label}: ${row.dice}`}
+                    value={text}
+                    onChange={(event) => props.onRoll(row.entryId, event.target.value)}
+                    className="h-10 w-16 rounded-lg border border-input bg-background text-center text-base font-semibold text-heading tabular-nums focus-visible:border-primary focus-visible:outline-none"
+                  />
+                </label>
+              )}
+              <span
+                className={cn(
+                  'w-16 text-right tabular-nums',
+                  after > row.before ? 'text-hp-high' : 'text-muted-foreground',
+                )}
+              >
+                {row.before} <ArrowRight aria-hidden className="inline size-3.5" /> {after}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
 

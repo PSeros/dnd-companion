@@ -9,14 +9,12 @@ import type { FormState } from '../../shared/formState';
 import { changeInventoryAction } from '../inventory/actions';
 import { changeStateAction } from '../spells/actions';
 import { Pips } from './Pips';
+import { MAX_PIPS } from './pipLimits';
 import { useSheetEditable } from './SheetAccess';
 
 /** Ein Pool des Bogens (Zauberplätze, Kampfrausch …) oder die Ladungen eines Gegenstands */
 export type PipTarget =
   { readonly kind: 'pool'; readonly poolId: string } | { readonly kind: 'charges'; readonly entryId: InventoryEntryId };
-
-/** Mehr Punkte passen nicht in eine Zeile; größere Vorräte (Handauflegen, Ki) werden gezählt. */
-const MAX_PIPS = 12;
 
 interface UsePipsProps {
   readonly characterId: string;

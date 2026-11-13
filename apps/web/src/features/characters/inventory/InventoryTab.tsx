@@ -1,4 +1,4 @@
-import type { CharacterView } from '@dnd/application';
+import type { CharacterView, ComradeView } from '@dnd/application';
 import { PackagePlus } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -10,7 +10,8 @@ import { InventoryToolbar } from './InventoryToolbar';
 import { inventoryModel } from './inventoryPresenter';
 import { ItemCard } from './ItemCard';
 import { itemCardModel } from './itemCardPresenter';
-import type { BaseOption, ItemOption } from './itemOptions';
+import { castTargetsOf, itemUseContextOf } from './itemUseContext';
+import type { BaseOption, ItemOption, ScrollSpellOption } from './itemOptions';
 import { ItemTiles } from './ItemTiles';
 
 export interface InventoryTabInput {
@@ -18,6 +19,10 @@ export interface InventoryTabInput {
   readonly selectedId: string | null;
   readonly options: readonly ItemOption[];
   readonly bases: readonly BaseOption[];
+  /** Zauber der Regelversion für Zauberschriftrollen; nur für den Besitzer geladen */
+  readonly scrollSpells: readonly ScrollSpellOption[];
+  /** Die anderen Helden des Abenteuers als Ziele; nur für den Besitzer geladen */
+  readonly comrades: readonly ComradeView[];
 }
 
 /** Kacheln je Behälter links, die große Gegenstandskarte rechts; darüber Münzen, Traglast und Einstimmung */
@@ -26,10 +31,11 @@ export function InventoryTab(props: { readonly view: CharacterView; readonly inp
   const { view, input } = props;
   const characterId = view.character.id;
   const model = inventoryModel(view.inventory, { selectedId: input.selectedId, t });
+  const use = itemUseContextOf(view, t);
   const card =
     model.selected === null
       ? null
-      : itemCardModel(model.selected, { model, inventory: view.inventory, characterId, t });
+      : itemCardModel(model.selected, { model, inventory: view.inventory, characterId, use, t });
   return (
     <div className="space-y-4">
       <InventoryToolbar characterId={characterId} toolbar={model.toolbar} />
@@ -47,6 +53,7 @@ export function InventoryTab(props: { readonly view: CharacterView; readonly inp
                 characterId={characterId}
                 options={input.options}
                 bases={input.bases}
+                scrollSpells={input.scrollSpells}
                 places={model.places}
               />
             </div>
@@ -61,7 +68,13 @@ export function InventoryTab(props: { readonly view: CharacterView; readonly inp
         </div>
         {card !== null && (
           <div className="min-w-0 flex-[1_1_22rem]">
-            <ItemCard characterId={characterId} card={card} editable={view.access === 'owner'} />
+            <ItemCard
+              characterId={characterId}
+              card={card}
+              editable={view.access === 'owner'}
+              targets={castTargetsOf(view, input.comrades, t)}
+              concentratingOn={view.character.state.concentratingOn}
+            />
           </div>
         )}
       </div>

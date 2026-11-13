@@ -213,7 +213,8 @@ export function homebrewLabel({ entry, item }: InventoryEntryView, t: Translate)
 }
 
 export function displayName({ entry }: InventoryEntryView): string {
-  const name = entryName(entry);
+  const copy = entry.variant ?? entry.scroll?.spell.name ?? null;
+  const name = copy === null ? entryName(entry) : `${entryName(entry)} (${copy})`;
   return entry.baseItem === null ? name : `${name} (${entry.baseItem.name})`;
 }
 

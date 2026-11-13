@@ -5,9 +5,14 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { cn } from '@/lib/utils';
+import { MAX_PIPS } from '../sheet/pipLimits';
+import { EditableOnly } from '../sheet/SheetAccess';
+import { UsePips } from '../sheet/UsePips';
+import type { CastTarget } from '../spells/spellsPresenter';
 import { InventoryButton } from './InventoryButton';
 import { PILL_BUTTON, STEPPER_BUTTON } from './inventoryStyles';
 import type { ItemCardModel } from './itemCardPresenter';
+import { ChargeGainForm, ItemPowerRow, ItemToggleButton } from './ItemPowerControls';
 import { MarkSeenOnView } from './MarkSeenOnView';
 import { RemoveEntryButton } from './RemoveEntryButton';
 
@@ -16,6 +21,8 @@ export function ItemCard(props: {
   readonly characterId: string;
   readonly card: ItemCardModel;
   readonly editable: boolean;
+  readonly targets: readonly CastTarget[];
+  readonly concentratingOn: string | null;
 }) {
   const { card, characterId } = props;
   const entryId = card.entryId as InventoryEntryId;
@@ -46,49 +53,75 @@ export function ItemCard(props: {
       <CardEffects effects={card.effects} />
       {card.description !== '' && <Markdown className="text-sm">{card.description}</Markdown>}
       {props.editable && card.received && <MarkSeenOnView characterId={characterId} entryId={entryId} />}
-      {card.charges !== null && <ChargePips characterId={characterId} entryId={entryId} charges={card.charges} />}
+      {card.charges !== null && <ChargesSection characterId={characterId} card={card} charges={card.charges} />}
+      <PowersSection {...props} />
       {props.editable ? <CardControls characterId={characterId} card={card} /> : <CardState card={card} />}
     </article>
   );
 }
 
-function ChargePips(props: {
+/** Ladungen zum Abhaken samt Aufladeregel; große Vorräte werden gezählt. */
+function ChargesSection(props: {
   readonly characterId: string;
-  readonly entryId: InventoryEntryId;
+  readonly card: ItemCardModel;
   readonly charges: NonNullable<ItemCardModel['charges']>;
 }) {
   const t = useTranslations('characters.inventory');
-  const { remaining, maximum } = props.charges;
+  const { charges } = props;
   return (
-    <div className="flex flex-wrap items-center gap-1.5 border-t pt-3">
-      <span className="mr-1 text-sm text-muted-foreground">{t('chargesLabel')}</span>
-      {Array.from({ length: maximum }, (_, index) => {
-        const full = index < remaining;
-        return (
-          <InventoryButton
-            key={index}
-            characterId={props.characterId}
-            change={{ kind: 'useCharges', entryId: props.entryId, delta: chargeDelta(index, remaining) }}
-            label={t(full ? 'useCharge' : 'regainCharge', { number: index + 1 })}
-            className={cn(
-              'size-5 rounded-full border',
-              full ? 'border-primary bg-primary' : 'border-buff-border hover:border-primary',
-            )}
-          >
-            {null}
-          </InventoryButton>
-        );
-      })}
-      <span className="ml-1 text-sm text-heading tabular-nums">
-        {remaining} / {maximum}
-      </span>
-    </div>
+    <section aria-label={t('chargesLabel')} className="space-y-2 border-t pt-3">
+      <div className="flex items-center justify-between gap-2 text-sm text-muted-foreground">
+        <span>{t('chargesLabel')}</span>
+        {charges.recharge !== null && <span className="text-xs">{charges.recharge}</span>}
+      </div>
+      <div className="flex flex-wrap items-center gap-1.5">
+        <UsePips
+          characterId={props.characterId}
+          target={{ kind: 'charges', entryId: props.card.entryId as InventoryEntryId }}
+          label={props.card.name}
+          remaining={charges.remaining}
+          maximum={charges.maximum}
+        />
+        {charges.maximum <= MAX_PIPS && (
+          <span className="ml-1 text-sm text-heading tabular-nums">
+            {charges.remaining} / {charges.maximum}
+          </span>
+        )}
+      </div>
+      {charges.gainEntered && (
+        <EditableOnly>
+          <ChargeGainForm characterId={props.characterId} entryId={props.card.entryId} name={props.card.name} />
+        </EditableOnly>
+      )}
+    </section>
   );
 }
 
-/** Ein voller Punkt verbraucht ihn und alle rechts davon, ein leerer gewinnt bis zu ihm zurück. */
-function chargeDelta(index: number, remaining: number): number {
-  return index < remaining ? remaining - index : remaining - index - 1;
+/** Eigenschaften zum Benutzen und Schalter; die Spielleitung sieht nur, was sie tun. */
+function PowersSection(props: {
+  readonly characterId: string;
+  readonly card: ItemCardModel;
+  readonly targets: readonly CastTarget[];
+  readonly concentratingOn: string | null;
+}) {
+  const t = useTranslations('characters.inventory');
+  const { card } = props;
+  if (card.powers.length === 0 && card.toggles.length === 0) {
+    return null;
+  }
+  return (
+    <section aria-label={t('powers')} className="space-y-2.5 border-t pt-3 text-sm">
+      {card.powers.map((power) => (
+        <ItemPowerRow key={power.name} {...props} power={power} />
+      ))}
+      {card.toggles.map((toggle) => (
+        <div key={toggle.index} className="flex flex-wrap items-center justify-between gap-2">
+          <span className="text-muted-foreground">{toggle.text}</span>
+          <ItemToggleButton characterId={props.characterId} entryId={card.entryId} name={card.name} toggle={toggle} />
+        </div>
+      ))}
+    </section>
+  );
 }
 
 /** Für die Spielleitung: angelegt, eingestimmt und wo der Gegenstand liegt */

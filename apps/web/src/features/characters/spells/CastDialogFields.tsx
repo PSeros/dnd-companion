@@ -6,7 +6,8 @@ import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { MovementSpeeds } from '../../compendium/components/MovementSpeeds';
 import type { FormTileModel } from '../wildShape/wildShapePresenter';
-import { type CastDialogModel, type CastOption, type CastTarget, isUnlimited } from './spellsPresenter';
+import { type CastOption, isOptionAvailable } from './castOptions';
+import { type CastDialogModel, type CastTarget, isUnlimited } from './spellsPresenter';
 
 const CHOSEN = 'border-primary bg-secondary font-semibold text-buff-foreground';
 
@@ -219,7 +220,7 @@ export function SlotButton(props: {
     <button
       type="button"
       aria-pressed={pressed}
-      disabled={option.remaining === 0}
+      disabled={!isOptionAvailable(option)}
       onClick={props.onChoose}
       className={cn(
         'min-h-11 rounded-[10px] border px-3 text-sm hover:border-primary disabled:cursor-not-allowed disabled:opacity-50',
@@ -232,6 +233,27 @@ export function SlotButton(props: {
           · {t('free', { count: option.remaining })}
         </span>
       )}
+      {option.charges !== undefined && option.slotLevel !== null && (
+        <span className="ml-1.5 text-xs font-normal text-muted-foreground">
+          · {t('chargeCost', { count: option.charges.cost })}
+        </span>
+      )}
     </button>
+  );
+}
+
+/** Über den Graden eines Gegenstands: wie viele Ladungen er noch hat */
+export function ChargesLeft({ count }: { readonly count: number }) {
+  const t = useTranslations('characters.spells');
+  return (
+    <div className="flex justify-between text-xs text-muted-foreground">
+      <span>{t('charges')}</span>
+      <span>
+        {t.rich('chargesLeft', {
+          count,
+          strong: (chunks) => <strong className="text-buff-foreground">{chunks}</strong>,
+        })}
+      </span>
+    </div>
   );
 }

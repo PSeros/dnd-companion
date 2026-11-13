@@ -2,11 +2,14 @@ import type { InventoryEntryView, InventoryView } from '@dnd/application';
 import { asInventoryEntryId, type InventoryEntry, NO_COINS } from '@dnd/domain';
 import { anItem } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
-import { inventoryModel, placesFor } from './inventoryPresenter';
+import { displayName, inventoryModel, placesFor } from './inventoryPresenter';
 import { itemCardModel } from './itemCardPresenter';
+import type { ItemUseContext } from './itemPowersPresenter';
 
 const t = (key: string, values?: Record<string, string | number>) =>
   values === undefined ? key : `${key}(${Object.values(values).join(',')})`;
+
+const use: ItemUseContext = { sheet: null, itemSpells: [], effects: [], castingBlocked: false, t };
 
 function aView(id: string, item = anItem({ name: id }), changes: Partial<InventoryEntry> = {}): InventoryEntryView {
   return {
@@ -139,7 +142,7 @@ describe('itemCardModel', () => {
     const inventory = anInventory([ring], { attuned: 3 });
     const model = inventoryModel(inventory, { selectedId: 'Ring', t });
 
-    const card = itemCardModel(ring, { model, inventory, characterId: 'c1', t });
+    const card = itemCardModel(ring, { model, inventory, characterId: 'c1', use, t });
 
     expect([card.attunement, card.badges.map((badge) => badge.label)]).toEqual([
       { attuned: false, blocked: true },
@@ -154,8 +157,16 @@ describe('itemCardModel', () => {
     const inventory = anInventory([backpack, dagger]);
     const model = inventoryModel(inventory, { selectedId: 'Dolch', t });
 
-    const card = itemCardModel(dagger, { model, inventory, characterId: 'c1', t });
+    const card = itemCardModel(dagger, { model, inventory, characterId: 'c1', use, t });
 
     expect(card.equipped).toBe(false);
+  });
+});
+
+describe('displayName', () => {
+  it('Given ein Trank mit der Sorte Feuer, When sein Name gezeigt wird, Then steht die Sorte dahinter', () => {
+    const potion = aView('Trank', anItem({ name: 'Trank des Widerstands' }), { variant: 'Feuer' });
+
+    expect(displayName(potion)).toBe('Trank des Widerstands (Feuer)');
   });
 });

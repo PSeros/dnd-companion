@@ -22,6 +22,8 @@ export function ChangeButton(props: {
   readonly label?: string;
   readonly pressed?: boolean;
   readonly disabled?: boolean;
+  /** Warum der Knopf gesperrt ist */
+  readonly title?: string;
   readonly className?: string;
   readonly onDone?: () => void;
   readonly children: ReactNode;
@@ -46,6 +48,7 @@ export function ChangeButton(props: {
         type="button"
         aria-label={props.label}
         aria-pressed={props.pressed}
+        title={props.title}
         disabled={props.disabled === true || pending}
         aria-busy={pending}
         onClick={run}

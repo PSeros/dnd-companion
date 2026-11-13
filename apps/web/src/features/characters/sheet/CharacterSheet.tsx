@@ -25,7 +25,7 @@ interface CharacterSheetProps {
   readonly inventory: InventoryTabInput | null;
   /** Nur im Zauber-Reiter des Besitzers geladen: die Zauber der Regelversion für den Dialog „Zauber vorbereiten“ */
   readonly spells: SpellsTabInput | null;
-  /** Nur im Merkmale-Reiter des Besitzers geladen: mögliche Ziele für Merkmale mit Wirkung */
+  /** Nur in der Übersicht und im Merkmale-Reiter des Besitzers geladen: mögliche Ziele für Merkmale und Favoriten */
   readonly comrades: readonly ComradeView[];
   /** Nur im Profil-Reiter des Besitzers geladen: die Abenteuer, in die der Charakter kann */
   readonly profile: ProfileTabInput | null;
@@ -70,7 +70,7 @@ function TabContent(props: CharacterSheetProps) {
   const { view } = props;
   switch (props.tab) {
     case 'overview':
-      return <OverviewTab view={view} />;
+      return <OverviewTab view={view} comrades={props.comrades} />;
     case 'features':
       return <FeaturesTab view={view} group={props.group} comrades={props.comrades} />;
     case 'spells':

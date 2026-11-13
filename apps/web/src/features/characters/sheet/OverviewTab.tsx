@@ -1,4 +1,4 @@
-import type { CharacterView } from '@dnd/application';
+import type { CharacterView, ComradeView } from '@dnd/application';
 import { ABILITIES, type DerivedSheet, SKILL_ABILITIES, SKILLS } from '@dnd/domain';
 import { CircleDot, Star } from 'lucide-react';
 import type { Route } from 'next';
@@ -6,7 +6,9 @@ import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/utils';
-import { favoriteRows } from '../inventory/favorites';
+import { type FavoriteRow, favoriteRows } from '../inventory/favorites';
+import { ItemPowerButton, ItemPowerMenu, ItemToggleButton, type PowerTargets } from '../inventory/ItemPowerControls';
+import { castTargetsOf, itemUseContextOf } from '../inventory/itemUseContext';
 import { inventoryHref } from '../inventory/inventoryHref';
 import { signed } from '../wizard/wizardLabels';
 import { Pips } from './Pips';
@@ -15,7 +17,8 @@ import { type RollHint, rollHints } from './traitsPresenter';
 import { UsePips } from './UsePips';
 
 /** Bento-Grid: Attribute oben über die ganze Breite, Fertigkeiten als hohe Spalte, daneben je zwei Kacheln. */
-export function OverviewTab({ view }: { readonly view: CharacterView }) {
+export function OverviewTab(props: { readonly view: CharacterView; readonly comrades: readonly ComradeView[] }) {
+  const { view } = props;
   const { sheet } = view;
   if (sheet === null) {
     return null;
@@ -27,7 +30,7 @@ export function OverviewTab({ view }: { readonly view: CharacterView }) {
       <SpellSlots view={view} sheet={sheet} />
       <Resources view={view} sheet={sheet} />
       <Effects view={view} />
-      <Favorites view={view} />
+      <Favorites view={view} comrades={props.comrades} />
     </div>
   );
 }
@@ -231,9 +234,15 @@ function Effects({ view }: { readonly view: CharacterView }) {
   );
 }
 
-function Favorites({ view }: { readonly view: CharacterView }) {
+function Favorites(props: { readonly view: CharacterView; readonly comrades: readonly ComradeView[] }) {
   const t = useTranslations();
-  const rows = favoriteRows(view.inventory, t);
+  const { view } = props;
+  const rows = favoriteRows(view.inventory, itemUseContextOf(view, t));
+  const targets: PowerTargets = {
+    characterId: view.character.id,
+    targets: castTargetsOf(view, props.comrades, t),
+    concentratingOn: view.character.state.concentratingOn,
+  };
   return (
     <Tile
       title={
@@ -247,20 +256,58 @@ function Favorites({ view }: { readonly view: CharacterView }) {
       {rows.length === 0 ? (
         <p className="text-sm text-muted-foreground">{t('characters.sheet.noFavorites')}</p>
       ) : (
-        <ul className="space-y-2">
+        <ul aria-label={t('characters.sheet.favorites')} className="space-y-1">
           {rows.map((row) => (
-            <li key={row.entryId}>
+            <li
+              key={row.entryId}
+              className="flex min-h-12 flex-wrap items-center justify-between gap-x-3 gap-y-1 rounded-xl px-2 hover:bg-accent/40"
+            >
               <Link
                 href={inventoryHref(view.character.id, row.entryId) as Route}
-                className="block rounded-xl border bg-background px-3 py-2 hover:border-primary/50"
+                className="font-semibold text-heading hover:text-buff-foreground"
               >
-                <span className="block font-semibold text-heading">{row.name}</span>
-                <span className="block text-xs text-muted-foreground">{row.detail}</span>
+                {row.name}
               </Link>
+              <span className="flex items-center gap-2.5">
+                <span className="text-sm text-muted-foreground">{row.detail}</span>
+                <FavoriteActions {...targets} row={row} />
+              </span>
             </li>
           ))}
         </ul>
       )}
     </Tile>
+  );
+}
+
+/** Schalter, eine Eigenschaft als Knopf, mehrere als Menü */
+function FavoriteActions(props: PowerTargets & { readonly row: FavoriteRow }) {
+  const t = useTranslations();
+  const { row } = props;
+  const [single] = row.powers;
+  return (
+    <>
+      {row.toggles.map((toggle) => (
+        <ItemToggleButton
+          key={toggle.index}
+          characterId={props.characterId}
+          entryId={row.entryId}
+          name={row.name}
+          toggle={toggle}
+        />
+      ))}
+      {row.powers.length === 1 && single !== undefined && <ItemPowerButton {...props} power={single} />}
+      {row.powers.length > 1 && (
+        <ItemPowerMenu
+          {...props}
+          label={t(
+            row.powers.every((power) => power.spellHref !== null)
+              ? 'characters.spells.cast'
+              : 'characters.inventory.use',
+          )}
+          powers={row.powers}
+        />
+      )}
+    </>
   );
 }

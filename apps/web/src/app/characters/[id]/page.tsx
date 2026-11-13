@@ -7,7 +7,7 @@ import { getTranslations } from 'next-intl/server';
 import type { SearchParamValues } from '@/features/compendium/urlParams';
 import { loadCharacterView } from '@/features/characters/loadCharacterView';
 import { CharacterSheet } from '@/features/characters/sheet/CharacterSheet';
-import { itemOptionsOf } from '@/features/characters/inventory/itemOptions';
+import { itemOptionsOf, scrollSpellOptionsOf } from '@/features/characters/inventory/itemOptions';
 import {
   companionFromParams,
   featureGroupFromParams,
@@ -32,15 +32,10 @@ export default async function CharacterPage({ params, searchParams }: Props) {
   const tab = sheetTabFromParams(query);
   const owner = view.access === 'owner';
   const [inventory, profile, spells, comrades] = await Promise.all([
-    tab === 'inventory' ? inventoryInput(view.character, query) : null,
+    tab === 'inventory' ? inventoryInput(view.character, { query, owner }) : null,
     tab === 'profile' && owner ? profileInput(view.character.ownerId, view.character.edition) : null,
     tab === 'spells' && owner ? spellsInput(view.character) : null,
-    tab === 'features' && owner
-      ? serverContainer().useCases.getComrades.execute({
-          actorId: view.character.ownerId,
-          characterId: view.character.id,
-        })
-      : [],
+    (tab === 'features' || tab === 'overview') && owner ? comradesOf(view.character) : [],
   ]);
   const back = backLink(view);
   return (
@@ -105,14 +100,31 @@ async function spellsInput(character: CharacterView['character']) {
   };
 }
 
-/** Die Schatzkammer der Regelversion samt Homebrew des Besitzers für den Dialog „Gegenstand hinzufügen“ */
+/** Die anderen Helden des Abenteuers als Ziele für Zauber, Merkmale und Gegenstände */
+function comradesOf(character: CharacterView['character']) {
+  return serverContainer().useCases.getComrades.execute({ actorId: character.ownerId, characterId: character.id });
+}
+
+/**
+ * Die Schatzkammer der Regelversion samt Homebrew des Besitzers für den Dialog „Gegenstand hinzufügen“; für den
+ * Besitzer dazu die Zauber für Schriftrollen und die Ziele der Eigenschaften
+ */
 async function inventoryInput(
-  { ownerId, edition }: { readonly ownerId: UserId; readonly edition: Edition },
-  query: SearchParamValues,
+  character: CharacterView['character'],
+  input: { readonly query: SearchParamValues; readonly owner: boolean },
 ) {
-  const [items, t] = await Promise.all([
-    serverContainer().useCases.searchItems.execute({ filter: { edition }, scope: { viewerId: ownerId } }),
+  const { ownerId, edition } = character;
+  const { searchItems, searchSpells } = serverContainer().useCases;
+  const [items, spells, comrades, t] = await Promise.all([
+    searchItems.execute({ filter: { edition }, scope: { viewerId: ownerId } }),
+    input.owner ? searchSpells.execute({ scope: { viewerId: ownerId }, filter: { edition } }) : [],
+    input.owner ? comradesOf(character) : [],
     getTranslations(),
   ]);
-  return { selectedId: inventoryEntryFromParams(query), ...itemOptionsOf(items, t) };
+  return {
+    selectedId: inventoryEntryFromParams(input.query),
+    ...itemOptionsOf(items, t),
+    scrollSpells: scrollSpellOptionsOf(spells),
+    comrades,
+  };
 }

@@ -30,6 +30,7 @@ import {
   temporaryHitPointsAmount,
 } from '@dnd/domain';
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
+import { type CastOption, type ItemCastTarget, itemUseOf } from './castOptions';
 import { effectText } from '../../items/editor/effectLabels';
 import { hitPointRingOf, ringBackground } from '../companions/companionPresenter';
 import { creatureTile, type FormTileModel } from '../wildShape/wildShapePresenter';
@@ -54,15 +55,6 @@ export interface PoolModel {
   readonly poolId: string;
   readonly remaining: number;
   readonly maximum: number;
-}
-
-/** Ein Platz, mit dem sich ein Zauber wirken lässt; `poolId` null = als Ritual ohne Platz */
-export interface CastOption {
-  readonly poolId: string | null;
-  readonly label: string;
-  readonly remaining: number | null;
-  /** Bestimmt, wie viele Ziele möglich sind; null ohne Platz */
-  readonly slotLevel: number | null;
 }
 
 /** Was der Dialog über einen Zauber mit Wirkung zeigt */
@@ -91,15 +83,22 @@ export interface ConditionChoice {
   readonly name: string;
 }
 
-/** Was der Dialog wirkt: ein Zauber mit seinen Plätzen oder ein Merkmal, das seine Anwendung kostet */
+/**
+ * Was der Dialog wirkt: ein Zauber mit seinen Plätzen, ein Merkmal, das seine Anwendung kostet, oder die Eigenschaft
+ * eines Gegenstands mit ihren Ladungen
+ */
 export interface CastEntryModel {
   readonly target:
-    { readonly kind: 'spell'; readonly spellId: string } | { readonly kind: 'feature'; readonly featureId: string };
+    | { readonly kind: 'spell'; readonly spellId: string }
+    | { readonly kind: 'feature'; readonly featureId: string }
+    | ItemCastTarget;
   readonly name: string;
   readonly level: number;
   readonly concentration: boolean;
   readonly options: readonly CastOption[];
   readonly needsOption: boolean;
+  /** Gegenstände: die Ladungen, die noch übrig sind */
+  readonly chargesLeft?: number;
 }
 
 /** Was im Dialog gerade gewählt ist */
@@ -412,9 +411,15 @@ function isValidSummon(maximum: number, choice: CastChoice): boolean {
 
 export function castChangeOf(entry: CastEntryModel, dialog: CastDialogModel, choice: CastChoice): StateChange {
   const reach = { targetIds: choice.targetIds, ...amountsOf(dialog, choice), ...selectionsOf(dialog, choice) };
-  return entry.target.kind === 'spell'
-    ? { kind: 'castSpell', spellId: entry.target.spellId, poolId: choice.option?.poolId ?? null, ...reach }
-    : { kind: 'useFeature', featureId: entry.target.featureId, ...reach };
+  const { target } = entry;
+  switch (target.kind) {
+    case 'spell':
+      return { kind: 'castSpell', spellId: target.spellId, poolId: choice.option?.poolId ?? null, ...reach };
+    case 'feature':
+      return { kind: 'useFeature', featureId: target.featureId, ...reach };
+    case 'item':
+      return { ...itemUseOf(target, choice.option), ...reach };
+  }
 }
 
 /** Eingetippte Beträge: Heilung, temporäre TP, Zahl der Wesen */
