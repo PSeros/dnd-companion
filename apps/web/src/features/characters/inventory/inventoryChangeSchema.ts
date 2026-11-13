@@ -1,6 +1,7 @@
 import type { InventoryChange } from '@dnd/application';
 import { asInventoryEntryId, COINS } from '@dnd/domain';
 import { z } from 'zod';
+import { copyChoiceSchema } from '../../items/copyChoiceSchema';
 import { customItemSchema } from '../../items/customItemSchema';
 
 const MAX_ID_LENGTH = 160;
@@ -17,7 +18,14 @@ const amount = z.strictObject({ coin: z.enum(COINS), amount: z.int().min(1).max(
 
 /** Was der Client schicken darf; Länge und Inhalt eigener Gegenstände prüft die Domain. */
 const changeSchema = z.discriminatedUnion('kind', [
-  z.strictObject({ kind: z.literal('addItem'), itemId, quantity, containerId, baseItemId: itemId.nullable() }),
+  z.strictObject({
+    kind: z.literal('addItem'),
+    itemId,
+    quantity,
+    containerId,
+    baseItemId: itemId.nullable(),
+    copy: copyChoiceSchema.optional(),
+  }),
   z.strictObject({
     kind: z.literal('addCustomItem'),
     quantity,

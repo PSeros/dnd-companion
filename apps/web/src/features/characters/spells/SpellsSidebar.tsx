@@ -160,9 +160,7 @@ function ClassResources({ view, sheet }: { readonly view: CharacterView; readonl
 function Charges({ view }: { readonly view: CharacterView }) {
   const t = useTranslations('characters.spells');
   const items = view.inventory.entries.flatMap(({ entry, item }) =>
-    item?.charges === null || item?.charges === undefined || item.charges === 0
-      ? []
-      : [{ entry, name: item.name, maximum: item.charges }],
+    item?.charges == null ? [] : [{ entry, name: item.name, maximum: item.charges.maximum }],
   );
   if (items.length === 0) {
     return null;

@@ -1,4 +1,4 @@
-import type { CustomItem, HomebrewContent } from '@dnd/domain';
+import { type CustomItem, type HomebrewContent, passiveMechanics } from '@dnd/domain';
 import { CampaignItemsTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 
@@ -14,7 +14,7 @@ const amulet: CustomItem = {
   weapon: null,
   armor: null,
   bonus: null,
-  changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }],
+  mechanics: passiveMechanics([{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }]),
   description: '',
 };
 const content: HomebrewContent = { kind: 'item', item: amulet };

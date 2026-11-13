@@ -1,3 +1,4 @@
+import { MAX_SPELL_LEVEL } from '../compendium/spell';
 import type { InventoryEntryId } from '../shared/ids';
 import { equipmentSlotOf, isEquippable } from './equipment';
 import {
@@ -9,6 +10,7 @@ import {
   type Inventory,
   type InventoryEntry,
   MAX_ATTUNED_ITEMS,
+  replaceEntry,
 } from './inventory';
 
 export class InvalidContainerError extends Error {
@@ -53,6 +55,7 @@ export function addEntries(
       throw new InvalidInventoryEntryError('quantity');
     }
     assertContainer(next, entry.containerId, resolve);
+    assertCopy(entry, resolve);
   }
   return entries.reduce<Inventory>((current, { id }) => {
     const entry = findEntry(current, id);
@@ -162,7 +165,7 @@ export function reviseCustomItem(
     ...entry,
     item: { source: 'custom', custom: change.item },
     attuned: entry.attuned && change.item.attunement,
-    chargesUsed: Math.min(entry.chargesUsed, change.item.charges ?? 0),
+    chargesUsed: Math.min(entry.chargesUsed, change.item.charges?.maximum ?? 0),
   };
   const item = resolve(revised);
   return replaceEntry(inventory, { ...revised, equipped: revised.equipped && item !== null && isEquippable(item) });
@@ -175,7 +178,7 @@ export function useCharges(
   resolve: EntryResolver,
 ): Inventory {
   const entry = findEntry(inventory, change.entryId);
-  const maximum = resolve(entry)?.charges ?? 0;
+  const maximum = resolve(entry)?.charges?.maximum ?? 0;
   const chargesUsed = Math.min(maximum, Math.max(0, entry.chargesUsed + change.delta));
   return replaceEntry(inventory, { ...entry, chargesUsed });
 }
@@ -206,16 +209,24 @@ function arrivesEquipped(inventory: Inventory, entry: InventoryEntry, resolve: E
   );
 }
 
-function replaceEntry(inventory: Inventory, replacement: InventoryEntry): Inventory {
-  return {
-    ...inventory,
-    entries: inventory.entries.map((entry) => (entry.id === replacement.id ? replacement : entry)),
-  };
-}
-
 function assertContainer(inventory: Inventory, containerId: InventoryEntryId | null, resolve: EntryResolver): void {
   if (containerId !== null && (resolve(findEntry(inventory, containerId))?.container ?? null) === null) {
     throw new InvalidContainerError('notAContainer');
+  }
+}
+
+/** Eine Sorte gibt es am Gegenstand; eine Schriftrolle ist mindestens auf dem Grad ihres Zaubers geschrieben. */
+function assertCopy(entry: NewInventoryEntry, resolve: EntryResolver): void {
+  const item = resolve({ ...entry, equipped: false });
+  if (entry.variant !== null && !(item?.mechanics.variants.some(({ name }) => name === entry.variant) ?? false)) {
+    throw new InvalidInventoryEntryError('variant');
+  }
+  const { scroll } = entry;
+  if (
+    scroll !== null &&
+    (!Number.isInteger(scroll.level) || scroll.level < scroll.spell.level || scroll.level > MAX_SPELL_LEVEL)
+  ) {
+    throw new InvalidInventoryEntryError('scroll');
   }
 }
 

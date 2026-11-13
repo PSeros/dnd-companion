@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { NO_ITEM_MECHANICS } from '../compendium/itemMechanics';
 import type { CustomItem, Inventory } from '../inventory/inventory';
 import { asCampaignId, asCampaignItemId, asInventoryEntryId, asUserId } from '../shared/ids';
 import { addMember, CampaignPermissionError, createCampaign } from './campaign';
@@ -38,7 +39,7 @@ const key: CustomItem = {
   weapon: null,
   armor: null,
   bonus: null,
-  changes: [],
+  mechanics: NO_ITEM_MECHANICS,
   description: '',
 };
 
@@ -91,6 +92,9 @@ describe('referencedCampaignItemIds', () => {
       attuned: false,
       favorite: false,
       chargesUsed: 0,
+      powersUsed: {},
+      variant: null,
+      scroll: null,
       received: false,
     });
     const inventory: Inventory = {

@@ -22,8 +22,10 @@ import {
   healCharacter,
   healWildShapeWithSlot,
   type HitDie,
+  type Inventory,
   type Monster,
   type NewEffect,
+  type PowerRequest,
   preparedSpellNames,
   InvalidHitPointChangeError,
   regainResource,
@@ -41,6 +43,15 @@ import {
 } from '@dnd/domain';
 import { CompendiumEntryNotFoundError } from '../errors';
 import type { IdGenerator } from '../ports/idGenerator';
+import {
+  inventoryAfterItemUse,
+  inventoryAfterRest,
+  type ItemContext,
+  type ItemRechargeRoll,
+  type ItemToggleRequest,
+  stateAfterItemToggle,
+  stateAfterItemUse,
+} from './itemUse';
 
 /** Was am Tisch passiert – als Delta-Kommandos, damit gleichzeitige Änderungen nicht kollidieren */
 export type StateChange =
@@ -51,6 +62,9 @@ export type StateChange =
   /** Löst ein Merkmal aus: kostet seine Anwendung, wenn es welche hat */
   | ({ readonly kind: 'useFeature'; readonly featureId: string } & CastReach)
   | { readonly kind: 'toggleFeature'; readonly featureId: string; readonly toggleIndex: number }
+  /** Benutzt eine Eigenschaft eines Gegenstands: Ladungen, eigener Vorrat oder ein Stück; Zauber ohne Platz */
+  | ({ readonly kind: 'useItem' } & PowerRequest & CastReach)
+  | ({ readonly kind: 'toggleItem' } & ItemToggleRequest)
   | { readonly kind: 'endConcentration' }
   /** Setzt nur der Server aus der Mechanik eines Eintrags, der Client darf keine Wirkungen frei erfinden. */
   | { readonly kind: 'applyEffect'; readonly effect: NewEffect }
@@ -62,9 +76,14 @@ export type StateChange =
   /** Das natürliche W20-Ergebnis, am Tisch oder in der App gewürfelt */
   | { readonly kind: 'deathSave'; readonly natural: number }
   | { readonly kind: 'adjustDeathSaves'; readonly mark: DeathSaveMark; readonly delta: 1 | -1 }
-  /** Die ausgegebenen Trefferwürfel mit ihren Würfen */
-  | { readonly kind: 'shortRest'; readonly hitDice: readonly RolledHitDie[] }
-  | { readonly kind: 'longRest' }
+  /** Die ausgegebenen Trefferwürfel mit ihren Würfen; `recharges` für Gegenstände, die gewürfelt aufladen */
+  | {
+      readonly kind: 'shortRest';
+      readonly hitDice: readonly RolledHitDie[];
+      readonly recharges?: readonly ItemRechargeRoll[];
+    }
+  /** Morgengrauen läuft mit der langen Rast. */
+  | { readonly kind: 'longRest'; readonly recharges?: readonly ItemRechargeRoll[] }
   /** Kampf-Tiergestalt: die Summe der gewürfelten W8 für einen Platz */
   | { readonly kind: 'slotHealing'; readonly poolId: string; readonly rolled: number };
 
@@ -92,7 +111,7 @@ export interface RolledHitDie {
   readonly rolled: number;
 }
 
-export interface StateChangeContext {
+export interface StateChangeContext extends ItemContext {
   /** Zauberplätze, Paktplätze und Merkmal-Ressourcen des berechneten Bogens */
   readonly pools: readonly ResourcePool[];
   readonly spells: readonly CharacterSpell[];
@@ -128,6 +147,21 @@ export function applyStateChange(
       return spendFeatureUse(state, change, context);
     case 'toggleFeature':
       return applyToggle(state, change, context);
+    case 'useItem':
+      return stateAfterItemUse(state, change, context);
+    case 'toggleItem':
+      return stateAfterItemToggle(state, change, context);
+    default:
+      return applyEffectOrHitPointChange(state, change, context);
+  }
+}
+
+function applyEffectOrHitPointChange(
+  state: CharacterState,
+  change: EffectOrHitPointChange,
+  context: StateChangeContext,
+): CharacterState {
+  switch (change.kind) {
     case 'endConcentration':
       return { ...state, concentratingOn: null };
     case 'applyEffect':
@@ -138,6 +172,19 @@ export function applyStateChange(
       return addCondition(state, change.condition, context.ids.next());
     default:
       return applyHitPointChange(state, change, context);
+  }
+}
+
+/** Benutzen verbraucht, Rasten laden auf; bei allem anderen bleibt es dasselbe Inventar. */
+export function inventoryAfterChange(change: StateChange, context: StateChangeContext): Inventory {
+  switch (change.kind) {
+    case 'useItem':
+      return inventoryAfterItemUse(change, context);
+    case 'shortRest':
+    case 'longRest':
+      return inventoryAfterRest(change, context);
+    default:
+      return context.inventory;
   }
 }
 
@@ -237,20 +284,17 @@ function applyResourceChange(
   return { ...state, resourcesUsed: RESOURCE_CHANGES[change.kind](pool, state.resourcesUsed, change.amount) };
 }
 
-type HitPointChange = Exclude<
+type EffectOrHitPointChange = Exclude<
   StateChange,
   {
     readonly kind:
-      | 'spendResource'
-      | 'regainResource'
-      | 'castSpell'
-      | 'useFeature'
-      | 'toggleFeature'
-      | 'endConcentration'
-      | 'applyEffect'
-      | 'endEffect'
-      | 'addCondition';
+      'spendResource' | 'regainResource' | 'castSpell' | 'useFeature' | 'toggleFeature' | 'useItem' | 'toggleItem';
   }
+>;
+
+type HitPointChange = Exclude<
+  EffectOrHitPointChange,
+  { readonly kind: 'endConcentration' | 'applyEffect' | 'endEffect' | 'addCondition' }
 >;
 
 function applyHitPointChange(state: CharacterState, change: HitPointChange, context: StateChangeContext) {

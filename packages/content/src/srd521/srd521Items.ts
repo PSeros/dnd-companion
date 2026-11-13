@@ -5,6 +5,7 @@ import { mergeMagicIntoMundane } from '../items/itemCollections';
 import { parseMagicItems } from '../items/magicItems';
 import type { StructuredDocument } from '../structured/structuredDocument';
 import { SRD521_ARMOR, SRD521_GEAR, SRD521_PACKS, SRD521_TOOLS, SRD521_WEAPONS } from './curatedEquipment';
+import { SRD521_ITEM_MECHANICS } from './itemMechanics';
 
 const SOURCE = 'srd521';
 const EDITION = '2024';
@@ -33,6 +34,7 @@ export function parseSrd521Items(document: StructuredDocument): Item[] {
     source: SOURCE,
     edition: EDITION,
     mundane,
+    curated: SRD521_ITEM_MECHANICS,
   });
   return mergeMagicIntoMundane(mundane, magic);
 }

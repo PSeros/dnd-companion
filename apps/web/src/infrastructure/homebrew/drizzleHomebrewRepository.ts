@@ -4,12 +4,14 @@ import {
   asHomebrewId,
   asUserId,
   type CampaignId,
+  type HomebrewContent,
   type HomebrewEntry,
   type HomebrewId,
   homebrewName,
   type UserId,
 } from '@dnd/domain';
 import { and, eq, inArray, or } from 'drizzle-orm';
+import { customItemWithDefaults } from '../characters/storedInventory';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { homebrewEntries, homebrewShares } from '../db/schema';
 
@@ -120,9 +122,14 @@ function toEntry(row: EntryRow, shares: readonly ShareRow[]): HomebrewEntry {
     id: asHomebrewId(row.id),
     ownerId: asUserId(row.ownerId),
     edition: row.edition,
-    content: row.content,
+    content: contentWithDefaults(row.content),
     sharedWith: shares.filter((share) => share.entryId === row.id).map((share) => asCampaignId(share.campaignId)),
     updatedAt: row.updatedAt,
     version: row.version,
   };
+}
+
+/** Gegenstände von früher kannten nur passive `changes` und Ladungen als Höchstzahl. */
+function contentWithDefaults(content: HomebrewContent): HomebrewContent {
+  return content.kind === 'item' ? { ...content, item: customItemWithDefaults(content.item) } : content;
 }

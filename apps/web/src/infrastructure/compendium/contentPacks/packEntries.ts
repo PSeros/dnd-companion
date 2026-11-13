@@ -21,6 +21,7 @@ import type {
   SpeciesPackEntry,
   SpellPackEntry,
 } from './contentPackSchema';
+import { chargesOf, itemMechanicsOf } from './packItemMechanics';
 import { entryMechanicsOf, mechanicsOf } from './packMechanics';
 
 export function toSpell(entry: SpellPackEntry, description: string, pack: ContentPack): Spell {
@@ -159,8 +160,8 @@ export function toItem(entry: ItemPackEntry, description: string, pack: ContentP
     bundle: entry.bundle,
     ...statsOf(entry),
     contents: [],
-    charges: entry.charges ?? null,
-    changes: [],
+    charges: entry.charges === undefined ? null : chargesOf(entry.charges),
+    mechanics: itemMechanicsOf(entry),
     description,
   };
 }

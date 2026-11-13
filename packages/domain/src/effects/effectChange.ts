@@ -3,7 +3,7 @@ import type { ArmorClassFormula } from '../armor/armorClassFormula';
 import type { DamageDefense, DamageType } from '../combat/damage';
 import type { ConditionKey } from '../compendium/condition';
 import type { MovementMode } from '../compendium/monster';
-import type { D20Scope } from './d20Scope';
+import type { CreatureThreat, D20Scope } from './d20Scope';
 import type { WeaponCondition } from './weaponCondition';
 
 export const NUMERIC_STATS = [
@@ -35,11 +35,13 @@ export type EffectChange =
   | { readonly kind: 'd20Dice'; readonly scope: D20Scope; readonly dice: string }
   | { readonly kind: 'rollMode'; readonly scope: D20Scope; readonly mode: 'advantage' | 'disadvantage' }
   | { readonly kind: 'autoFail'; readonly scope: D20Scope }
+  /** `maximum` nur bei `add`: höchstens bis dahin, ein höherer Wert bleibt (Ionenstein: +2, höchstens 20). */
   | {
       readonly kind: 'stat';
       readonly stat: NumericStat;
       readonly operation: StatOperation;
       readonly value: number;
+      readonly maximum?: number;
     }
   | { readonly kind: 'armorClassFormula'; readonly formula: ArmorClassFormula }
   | { readonly kind: 'damageDefense'; readonly defense: DamageDefense; readonly damageType: DamageType | 'all' }
@@ -49,13 +51,15 @@ export type EffectChange =
   | { readonly kind: 'movement'; readonly mode: SpecialMovementMode; readonly value: number | 'walking' }
   /**
    * Zusätzliche Würfel bei jedem Waffentreffer; ohne Schadensart zählt die der Waffe (Vergrößern), ohne `when` jede
-   * Waffe.
+   * Waffe. Nur gegen eine Kreaturenart oder bei einer natürlichen 20 ist es ein Hinweis am Angriff, nicht eingerechnet.
    */
   | {
       readonly kind: 'weaponDamageDice';
       readonly dice: string;
       readonly damageType: DamageType | null;
       readonly when?: WeaponCondition;
+      readonly against?: CreatureThreat;
+      readonly onNatural20?: true;
     }
   /** Sinne in Metern; gibt es mehrere derselben Art, gilt der weiteste. */
   | { readonly kind: 'sense'; readonly sense: Sense; readonly value: number }
@@ -83,7 +87,7 @@ export function applyStatChanges(base: number, changes: readonly StatChange[]): 
 function applyOperation(current: number, change: StatChange): number {
   switch (change.operation) {
     case 'add':
-      return current + change.value;
+      return change.maximum === undefined ? current + change.value : cappedAdd(current, change.value, change.maximum);
     case 'multiply':
       return current * change.value;
     case 'atLeast':
@@ -91,6 +95,10 @@ function applyOperation(current: number, change: StatChange): number {
     case 'set':
       return change.value;
   }
+}
+
+function cappedAdd(current: number, value: number, maximum: number): number {
+  return current >= maximum ? current : Math.min(maximum, current + value);
 }
 
 export function statChangesFor(changes: readonly EffectChange[], stat: NumericStat): StatChange[] {

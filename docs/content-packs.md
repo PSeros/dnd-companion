@@ -111,18 +111,24 @@ Werte in `effects`:
   `burrow` (Meter oder `walking` für „so schnell wie zu Fuß“).
 - `advantage` und `disadvantage` mit Geltungsbereich `{ test, ability, skill, against }` (jedes Feld optional, `{}` =
   alle W20-Würfe). `against` macht daraus einen Hinweis am Bogen statt eines festen Vorteils: ein Zustand (`charmed`,
-  `frightened`, `poisoned` …) oder `poison`, `magic`, `spells`, `concentration`, `traps`, `secretDoors`, `disguise`,
-  `visibleEffects`, `fiendsAndUndead`, `magicalPlants`.
+  `frightened`, `poisoned` …), eine Kreaturenart (`fiendsAndUndead`, `undead`, `demons`, `dragons`, `giants`,
+  `constructs`, `elementals`, `dwarves`) oder `poison`, `magic`, `spells`, `concentration`, `traps`, `secretDoors`,
+  `disguise`, `visibleEffects`, `magicalPlants`, `gases`, `dragonBreath`, `extremeCold`, `sight`, `climbing`,
+  `swimming`, `jumping`, `breakingDoors`, `examining`, `silentMovement`, `sphereOfAnnihilation`.
 - `halfProficiency: { test: abilityCheck, rounding: down }` (halber Übungsbonus auf ungeübte Würfe, `rounding: up`
   rundet auf), `minimumRoll: { value: 10, test: abilityCheck, proficientOnly: true }`, `criticalRange: 19`.
 - `weaponAttack`/`weaponDamage` für Waffenangriffe, `weaponDice: { dice: 1W8, type: radiant }` für Zusatzwürfel bei
-  Treffern.
+  Treffern. Mit `against: dragons` (Kreaturenart wie oben) oder `onNatural20: true` steht der Zusatzschaden nur als
+  Hinweis am Angriff.
+- `abilityScore: { ability: constitution, value: 19, operation: atLeast }` für Attributswerte; `operation` ist `add`
+  (Standard), `atLeast` oder `set`, bei `add` begrenzt `maximum` (Ionenstein: `value: 2, maximum: 20`).
 
 Dazu optional:
 
 - `when`: Rüstung `wearingArmor`, `noArmor`, `noArmorNoShield`, `noHeavyArmor`; Waffen `rangedWeapon`, `meleeWeapon`,
-  `oneHandedMeleeWeapon`, `heavyWeapon`, `thrownWeapon`, `strengthMeleeWeapon` (Pflicht für `weaponAttack`/
-  `weaponDamage`, erlaubt bei `weaponDice`).
+  `oneHandedMeleeWeapon`, `heavyWeapon`, `thrownWeapon`, `strengthMeleeWeapon`, `bow` (Bögen, keine Armbrüste),
+  `thisWeapon` (nur Angriffe mit dem Gegenstand selbst), `thrownAttack`, `unarmed` (Pflicht für `weaponAttack`/
+  `weaponDamage`, erlaubt bei `weaponDice`; die letzten beiden stehen nur als Hinweis am Angriff).
 - `per`: wächst mit `classLevel`, `characterLevel` oder `proficiencyBonus` (Zwergische Zähigkeit: `hitPointMaximum: 1,
 per: characterLevel`). Nicht zusammen mit einem Wert nach Stufe oder Attribut.
 
@@ -313,7 +319,7 @@ Werte schreibt ihr wie in den Tabellen des Regelwerks („50 GM“, „1W8 Hieb�
 | `cost`                  | nein    | Kosten, z. B. `50 GM`                                                                                                |
 | `weight`                | nein    | Gewicht pro Stück in Kilogramm, z. B. `1.5`                                                                          |
 | `bundle`                | nein    | So viele Stück werden zusammen verkauft (20 Pfeile); Standard 1                                                      |
-| `charges`               | nein    | Höchstzahl an Ladungen                                                                                               |
+| `charges`               | nein    | Ladungen: Höchstzahl oder ausführlich (siehe „Mechanik“ unten)                                                       |
 | `bonus`                 | nein    | Magischer Bonus 1–3 auf Angriff und Schaden (Waffe) bzw. RK (Rüstung, Schild)                                        |
 | `base`                  | nein    | Name oder Kennung einer Waffe oder Rüstung derselben Regelversion; der Gegenstand übernimmt deren Werte und Gewicht  |
 | `weapon`                | nein    | Eigene Werte: `{ category: simple/martial, kind: melee/ranged, damage, ability, properties, mastery }` (siehe unten) |
@@ -360,6 +366,75 @@ Das Gift tropft von der Klinge.
 
 Magische Waffen und Rüstungen ohne `base` und ohne eigene Werte (wie „Waffe, +1“ im SRD) bekommen ihre Grundwaffe bzw.
 -rüstung erst beim Hinzufügen ins Inventar.
+
+#### Mechanik: Ladungen, Eigenschaften, Sorten
+
+Ohne diese Felder ist ein Gegenstand Text mit Werten. Ladungen und Vorräte hängen am einzelnen Exemplar im Inventar:
+Zwei gleiche Zauberstäbe haben getrennte Ladungen.
+
+| Feld              | Beispiel                                                                    | Bedeutung                                                                                              |
+| ----------------- | --------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------ |
+| `charges`         | `7`                                                                         | Sieben Ladungen, voll beim Hinzufügen, ohne Aufladen                                                   |
+|                   | `{ maximum: 7, recharge: { amount: 1W6+1 } }`                               | Lädt im Morgengrauen (mit der langen Rast) auf; den Wurf tippt man im Rast-Dialog ein                  |
+|                   | `{ maximum: 9, start: 1W8+1 }`                                              | Startbestand gewürfelt und beim Hinzufügen eingetippt; `start: empty` beginnt leer                     |
+|                   | `{ maximum: 20, start: empty, gainOnDamage: 2 }`                            | Nach erlittenem Schaden ein Angebot, die Hälfte (Teiler 2) als Ladungen zu sammeln                     |
+| `effects`         | `[{ armorClass: 2, when: noArmorNoShield }]`                                | Wirkt angelegt und, wenn verlangt, eingestimmt; Werte wie bei Fähigkeiten, ohne `per`                  |
+|                   | `[{ weaponDamage: 2, when: bow }]`                                          | Nur für Bögen; `when: thisWeapon` gilt nur für Angriffe mit dieser Waffe                               |
+| `toggles`         | `[{ apply: { weaponDice: { dice: 2W6, type: fire, when: thisWeapon } } }]`  | Schalter wie bei Fähigkeiten, je Exemplar; Ablegen schaltet ihn aus                                    |
+| `grants`          | `{ savingThrows: [dexterity], skills: [perception], weapons: [Langbogen] }` | Übung, solange der Gegenstand wirkt; `weapons` wie im Klassentext                                      |
+| `powers`          | siehe unten                                                                 | Eigenschaften zum Benutzen, jede mit eigenen Kosten und auf Wunsch eigenem Vorrat                      |
+| `variants`        | `[{ name: Feuer, effects: [{ resistance: fire }] }, { name: Kälte, … }]`    | Sorten (mindestens zwei); eine wird beim Hinzufügen gewählt, ihre Werte und `powers` kommen dazu       |
+| `spellScroll`     | `true`                                                                      | Zauber und Grad wählt man beim Hinzufügen; SG und Angriff folgen dem Grad, Wirken verbraucht die Rolle |
+| `unhinderedArmor` | `true`                                                                      | Die Grundrüstung verliert Nachteil beim Schleichen und Stärkevoraussetzung (Mithral)                   |
+
+Jede Eigenschaft in `powers` hat einen `name` (innerhalb des Gegenstands eindeutig) und höchstens eins von:
+
+- `spell: Wunden heilen` – wirkt den Zauber ohne Zauberplatz; optional `level`, `saveDc`, `attackBonus`, wenn der
+  Gegenstand feste Werte nennt.
+- `actions: […]` – Wirkungen wie bei Zaubern; dazu `heal: spentCharges` oder `temporaryHitPoints: spentCharges` für so
+  viel, wie eben an Ladungen verbraucht wurde.
+- `adjustment: { abilityScore: { ability: constitution, value: 2, maximum: 22 } }` – dauerhaft als eigene Anpassung am
+  Charakter (Handbücher).
+
+Ohne alles zählt Benutzen nur die Kosten, die Wirkung bleibt Text (etwa ein Angriff auf Gegner). Dazu:
+
+- `cost`: `free` (Standard), `consume` (verbraucht ein Stück), `all` (alle Ladungen), eine Zahl (so viele Ladungen),
+  `{ charges: 1, perLevelAbove: 1, maxLevel: 4 }` (eine Ladung mehr je Grad bis Grad 4) oder `{ min: 1, max: 3 }`
+  (Ladungszahl beim Benutzen wählen).
+- `uses: { count: 1, recharge: dawn }` – eigener Vorrat ohne Ladungen; `recharge`: `shortRest`, `longRest`, `dawn`.
+
+```markdown
+---
+type: item
+name: Seelenamulett
+category: wondrous
+rarity: rare
+charges: { maximum: 20, start: empty, gainOnDamage: 2 }
+powers:
+  - name: Freisetzen
+    cost: all
+    uses: { count: 1, recharge: longRest }
+    actions: [{ targets: { self: true }, temporaryHitPoints: spentCharges }]
+---
+
+Erleidest du Schaden, kannst du als Reaktion die Hälfte davon als Punkte sammeln …
+```
+
+```markdown
+---
+type: item
+name: Stab der Morgenröte
+category: staff
+rarity: rare
+attunement: true
+charges: { maximum: 10, recharge: { amount: 1W6+4 } }
+powers:
+  - { name: Wunden heilen, spell: Wunden heilen, cost: { charges: 1, perLevelAbove: 1, maxLevel: 4 } }
+  - { name: Sonnenstrahl, spell: Sonnenstrahl, saveDc: 15, cost: 5 }
+---
+
+…
+```
 
 ### Werte
 
@@ -430,5 +505,6 @@ Update, das ein Feld strenger prüft), überspringt sie nur die betroffenen Date
 
 Neue Klassen (z. B. Magieschmied) können Pakete noch nicht enthalten, weil die App bisher nur die zwölf Klassen des SRD
 kennt. Unterklassen, Optionen, Völker/Spezies samt Unterarten, Hintergründe, Talente und Gegenstände gehen bereits.
-Regelwirkung magischer Gegenstände (etwa +1 auf Rettungswürfe) lesen Pakete noch nicht; nur `bonus` wirkt auf den Bogen.
+Bei Gegenständen bleiben Text: Zerstörungswurf nach der letzten Ladung, Abklingzeiten in Tagen, Nachteil für Angriffe
+gegen den Träger, Schadensverringerung als Reaktion und Zauberspeicher.
 Monster (Wertekästen) kennt das Format noch nicht; das Bestiarium zeigt bisher nur die Monster und Tiere des SRD.

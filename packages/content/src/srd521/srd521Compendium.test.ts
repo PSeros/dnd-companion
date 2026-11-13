@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
+import { itemSpellNames } from '../items/itemMechanics';
 import { summonedCreatures } from '../spells/spellMechanics';
+import { SRD521_ITEM_MECHANICS } from './itemMechanics';
 import { SRD521_SPELL_MECHANICS } from './spellMechanics';
 import { buildSrd521Compendium } from './srd521Compendium';
 
@@ -188,6 +190,16 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
   describe('Gegenstände', () => {
     const item = (name: string) => compendium.items.find((candidate) => candidate.name === name);
 
+    it('kennt jeden kuratierten Gegenstand und jeden Zauber, den er wirkt', () => {
+      const slugs = new Set(compendium.items.map(({ slug }) => slug));
+      const spells = new Set(compendium.spells.map(({ name }) => name));
+
+      expect([
+        Object.keys(SRD521_ITEM_MECHANICS).filter((slug) => !slugs.has(slug)),
+        itemSpellNames(SRD521_ITEM_MECHANICS).filter((name) => !spells.has(name)),
+      ]).toEqual([[], []]);
+    });
+
     it('enthält Ausrüstung und magische Gegenstände mit eindeutigen Kennungen', () => {
       expect(compendium.items).toHaveLength(448);
       expect(new Set(compendium.items.map((candidate) => candidate.id)).size).toBe(448);
@@ -206,6 +218,20 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
 
     it('macht aus „Schild +1, +2 oder +3“ Schilde mit Bonus', () => {
       expect(item('Schild +2')).toMatchObject({ bonus: 2, armor: { type: 'shield', armorClass: 2 } });
+    });
+
+    it('liest den Bonus auf die Rüstungsklasse und nimmt die Ritterrüstung als Grundrüstung', () => {
+      expect([item('Dämonenrüstung')?.bonus, item('Zwergische Ritterrüstung')]).toMatchObject([
+        1,
+        { bonus: 2, armor: { type: 'heavy', armorClass: 18 } },
+      ]);
+    });
+
+    it('setzt zerlegte Umlaute vor der Kennung zusammen und liest Ladungen mit Aufladen', () => {
+      expect(item('Geflügelte Stiefel')).toMatchObject({
+        slug: 'gefluegelte-stiefel',
+        charges: { maximum: 4, recharge: { on: 'dawn', amount: { dice: '1W4' } }, start: 'full' },
+      });
     });
 
     it('liest Werkzeug mit Beschreibung', () => {

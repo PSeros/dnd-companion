@@ -1,6 +1,7 @@
 import type { InventoryEntryView, InventoryView } from '@dnd/application';
 import {
   campaignItemIdOf,
+  chargesLeft,
   COINS,
   entryName,
   type InventoryEntry,
@@ -224,7 +225,7 @@ function tileMeta(
   const charges =
     item?.charges == null
       ? []
-      : [t('characters.inventory.charges', { remaining: item.charges - entry.chargesUsed, maximum: item.charges })];
+      : [t('characters.inventory.charges', { remaining: chargesLeft(entry, item), maximum: item.charges.maximum })];
   const custom = entry.item.source === 'custom' ? [t('characters.inventory.custom')] : [];
   const missing = item === null ? [t('characters.inventory.missing')] : [];
   const weight =

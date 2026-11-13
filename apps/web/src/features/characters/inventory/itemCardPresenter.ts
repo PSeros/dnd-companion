@@ -1,6 +1,7 @@
 import type { InventoryEntryView, InventoryView } from '@dnd/application';
 import {
   campaignItemIdOf,
+  chargesLeft,
   isEquippable,
   isPackSource,
   type Item,
@@ -89,9 +90,9 @@ function describedItem(
     kind: kindText(item, t),
     badges: badgesOf(item, { tracksWeight: context.inventory.encumbrance !== null, t }),
     stats: statsOf(item, view.attack, t),
-    effects: item.changes.map((change) => effectText(change, t)),
+    effects: item.mechanics.passive.map(({ change }) => effectText(change, t)),
     description: item.description,
-    charges: item.charges === null ? null : { remaining: item.charges - entry.chargesUsed, maximum: item.charges },
+    charges: item.charges === null ? null : { remaining: chargesLeft(entry, item), maximum: item.charges.maximum },
     compendiumHref: inCompendium(view)
       ? compendiumHref({ kind: 'item', slug: item.slug, edition: item.edition })
       : null,

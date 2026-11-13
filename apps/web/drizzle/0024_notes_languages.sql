@@ -1,0 +1,1 @@
+ALTER TABLE "characters" ALTER COLUMN "notes" SET DEFAULT '{"personalityTraits":"","ideals":"","bonds":"","flaws":"","languages":"","notes":""}'::jsonb;

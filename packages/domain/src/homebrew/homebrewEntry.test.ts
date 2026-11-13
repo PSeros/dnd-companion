@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { type Campaign, createCampaign } from '../campaign/campaign';
 import { type EntryAction, type EntryMechanics, NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
+import { NO_ITEM_MECHANICS } from '../compendium/itemMechanics';
 import { asCampaignId, asHomebrewId, asUserId } from '../shared/ids';
 import {
   createHomebrewEntry,
@@ -287,7 +288,7 @@ const fang: HomebrewContent = {
     },
     armor: null,
     bonus: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
   },
 };

@@ -35,9 +35,9 @@ export function ItemPreview(props: { readonly item: CustomItem; readonly edition
           ))}
         </dl>
       )}
-      {item.changes.length > 0 && (
+      {item.mechanics.passive.length > 0 && (
         <ul className="space-y-1 text-sm">
-          {item.changes.map((change, index) => (
+          {item.mechanics.passive.map(({ change }, index) => (
             <li key={index} className="flex items-center gap-2">
               <Sparkles aria-hidden className="size-4 shrink-0 text-buff-foreground" />
               {effectText(change, t)}

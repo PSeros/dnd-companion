@@ -1,11 +1,11 @@
-import { contentId, type Item, slugify } from '@dnd/domain';
+import { contentId, type Item, NO_ITEM_MECHANICS, slugify } from '@dnd/domain';
 import { runInDescriptions, weaponPropertyTexts } from '../items/equipmentDescriptions';
 import { armorItem, type EquipmentContext, gearItem, packItem, weaponItem } from '../items/equipmentItems';
 import { mergeMagicIntoMundane } from '../items/itemCollections';
-import { CURATED_ITEM_CHANGES } from '../items/itemMechanics';
 import { parseMagicItems } from '../items/magicItems';
 import type { StructuredDocument } from '../structured/structuredDocument';
 import { SRD51_ARMOR, SRD51_GEAR, SRD51_PACKS, SRD51_TOOLS, SRD51_WEAPONS } from './curatedEquipment';
+import { SRD51_ITEM_MECHANICS } from './itemMechanics';
 
 const SOURCE = 'srd51';
 const EDITION = '2014';
@@ -37,6 +37,7 @@ export function parseSrd51Items(document: StructuredDocument): Item[] {
     source: SOURCE,
     edition: EDITION,
     mundane,
+    curated: SRD51_ITEM_MECHANICS,
   });
   return mergeMagicIntoMundane(mundane, magic.map(correctedName));
 }
@@ -48,5 +49,6 @@ function correctedName(item: Item): Item {
   }
   const name = 'Amulett der Gesundheit';
   const slug = slugify(name);
-  return { ...item, id: contentId('2014', slug), slug, name, changes: CURATED_ITEM_CHANGES[slug] ?? [] };
+  const mechanics = SRD51_ITEM_MECHANICS[slug]?.mechanics ?? NO_ITEM_MECHANICS;
+  return { ...item, id: contentId('2014', slug), slug, name, mechanics };
 }

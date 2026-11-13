@@ -1,9 +1,9 @@
 import type { Edition } from '../campaign/edition';
 import type { Ability } from '../abilities/abilityScore';
 import type { DamageType } from '../combat/damage';
-import type { EffectChange } from '../effects/effectChange';
 import type { Coin } from '../inventory/coins';
 import type { ContentSource } from './contentSource';
+import type { ItemCharges, ItemMechanics } from './itemMechanics';
 
 /** Wie die Schatzkammer Gegenstände gliedert; magische Waffen und Rüstungen sind `weapon` bzw. `armor`. */
 export const ITEM_CATEGORIES = [
@@ -124,10 +124,10 @@ export interface Item {
   readonly container: ContainerStats | null;
   /** Inhalt eines Ausrüstungspakets; leer bei allen anderen */
   readonly contents: readonly PackContent[];
-  /** Höchstzahl an Ladungen; null = keine */
-  readonly charges: number | null;
-  /** Was der Gegenstand am Körper – und eingestimmt, wenn er es verlangt – mechanisch ändert */
-  readonly changes: readonly EffectChange[];
+  /** null = keine Ladungen */
+  readonly charges: ItemCharges | null;
+  /** Was der Gegenstand über seinen Text hinaus tut: passiv am Körper, zum Benutzen, als Schalter, gewährt */
+  readonly mechanics: ItemMechanics;
   /** Markdown */
   readonly description: string;
 }

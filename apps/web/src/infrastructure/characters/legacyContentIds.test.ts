@@ -24,6 +24,10 @@ describe('currentContentId', () => {
   it('Given eine Kennung neuer Form, When sie gelesen wird, Then bleibt sie', () => {
     expect(currentContentId('2024:feuerball', '2024')).toBe('2024:feuerball');
   });
+
+  it('Given die Kennung mit zerlegtem Umlaut von früher, When sie gelesen wird, Then zeigt sie auf die neue', () => {
+    expect(currentContentId('2024:zauberflugel', '2024')).toBe('2024:zauberfluegel');
+  });
 });
 
 describe('buildWithCurrentIds', () => {
@@ -116,6 +120,9 @@ describe('inventoryWithCurrentIds', () => {
             attuned: false,
             favorite: false,
             chargesUsed: 0,
+            powersUsed: {},
+            variant: null,
+            scroll: null,
             received: false,
           },
         ],

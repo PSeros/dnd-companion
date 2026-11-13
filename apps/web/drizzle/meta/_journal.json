@@ -169,6 +169,13 @@
       "when": 1794146237651,
       "tag": "0023_favorite_creatures",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "7",
+      "when": 1794584855450,
+      "tag": "0024_notes_languages",
+      "breakpoints": true
     }
   ]
 }

@@ -14,16 +14,40 @@ const OTHER_THREATS = [
   'secretDoors',
   'disguise',
   'visibleEffects',
-  'fiendsAndUndead',
   'magicalPlants',
+  'gases',
+  'dragonBreath',
+  'extremeCold',
+  'sight',
+  'climbing',
+  'swimming',
+  'jumping',
+  'breakingDoors',
+  'examining',
+  'silentMovement',
+  'sphereOfAnnihilation',
 ] as const;
 
-/** Wogegen ein bedingter Wurf gilt: ein Zustand oder eine der übrigen Quellen */
-export type D20Threat = Exclude<ConditionKey, 'exhaustion'> | (typeof OTHER_THREATS)[number];
+/** Kreaturenarten, gegen die etwas gilt; auch für Zusatzschaden am Angriff (Drachentöter) */
+export const CREATURE_THREATS = [
+  'fiendsAndUndead',
+  'undead',
+  'demons',
+  'dragons',
+  'giants',
+  'constructs',
+  'elementals',
+  'dwarves',
+] as const;
+export type CreatureThreat = (typeof CREATURE_THREATS)[number];
+
+/** Wogegen oder wobei ein bedingter Wurf gilt: ein Zustand, eine Kreaturenart oder eine der übrigen Quellen */
+export type D20Threat = Exclude<ConditionKey, 'exhaustion'> | (typeof OTHER_THREATS)[number] | CreatureThreat;
 
 export const D20_THREATS: readonly D20Threat[] = [
   ...CONDITION_KEYS.filter((key): key is Exclude<ConditionKey, 'exhaustion'> => key !== 'exhaustion'),
   ...OTHER_THREATS,
+  ...CREATURE_THREATS,
 ];
 
 /** Für welche W20-Prüfungen eine Änderung gilt. Fehlende Felder schränken nicht ein: `{}` = alle. */

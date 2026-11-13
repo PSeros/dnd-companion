@@ -13,6 +13,7 @@ import {
 } from '@dnd/domain';
 import { parseDamageParts } from '@dnd/content/equipment';
 import { z } from 'zod';
+import { chargesSchema, itemMechanicsFields } from './itemPackSchema';
 import { actionsField, mechanicsFields } from './mechanicsSchema';
 
 const MAX_NAME_LENGTH = 80;
@@ -100,7 +101,6 @@ const backgroundSchema = z.strictObject({
 });
 
 const MAX_WEIGHT_KG = 1000;
-const MAX_CHARGES = 100;
 const MAX_BONUS = 3;
 const MAX_BUNDLE = 1000;
 const MAX_ARMOR_CLASS = 30;
@@ -121,7 +121,7 @@ const itemSchema = z.strictObject({
   /** Kilogramm pro Stück */
   weight: z.number().min(0).max(MAX_WEIGHT_KG).optional(),
   bundle: z.int().min(1).max(MAX_BUNDLE).default(1),
-  charges: z.int().min(1).max(MAX_CHARGES).optional(),
+  charges: chargesSchema.optional(),
   bonus: z.int().min(1).max(MAX_BONUS).optional(),
   /** Name oder Kennung einer Waffe bzw. Rüstung derselben Regelversion, z. B. „Kriegshammer“ */
   base: shortText.optional(),
@@ -153,6 +153,7 @@ const itemSchema = z.strictObject({
       weightless: z.boolean().default(false),
     })
     .optional(),
+  ...itemMechanicsFields,
   replaces,
 });
 

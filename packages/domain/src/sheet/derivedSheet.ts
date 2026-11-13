@@ -3,6 +3,7 @@ import type { HitDicePool } from '../character/hitDice';
 import type { DamageDefenses, DamageType } from '../combat/damage';
 import type { HitPoints } from '../combat/hitPoints';
 import type { EffectCondition } from '../effects/effect';
+import type { CreatureThreat } from '../effects/d20Scope';
 import type { Sense, SpecialMovementMode } from '../effects/effectChange';
 import type { WeaponCondition } from '../effects/weaponCondition';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
@@ -47,6 +48,10 @@ export interface ExtraWeaponDamage {
   readonly type: DamageType | null;
   /** Nur bei passenden Waffen (Verbessertes Göttliches Niederstrecken: Nahkampf); fehlt = jede */
   readonly when?: WeaponCondition;
+  /** Nur gegen diese Kreaturen (Drachentöter): ein Hinweis am Angriff */
+  readonly against?: CreatureThreat;
+  /** Nur bei einer natürlichen 20: ein Hinweis am Angriff */
+  readonly onNatural20?: true;
 }
 
 export interface ResourceValue {

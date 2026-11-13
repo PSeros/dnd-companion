@@ -1,5 +1,6 @@
 import {
   ABILITIES,
+  ARMOR_CONDITIONS,
   ARMOR_TYPES,
   COINS,
   D20_TESTS,
@@ -8,6 +9,7 @@ import {
   ITEM_CATEGORIES,
   ITEM_RARITIES,
   NUMERIC_STATS,
+  RECHARGE_TRIGGERS,
   type Skill,
   SKILLS,
   STAT_OPERATIONS,
@@ -60,6 +62,27 @@ const change = z.discriminatedUnion('kind', [
   }),
 ]);
 
+const rolled = z.strictObject({ dice });
+
+const charges = z.strictObject({
+  maximum: z.int(),
+  recharge: z
+    .strictObject({ on: z.enum(RECHARGE_TRIGGERS), amount: z.union([z.literal('all'), z.int(), rolled]) })
+    .nullable(),
+  start: z.union([z.literal('full'), z.literal('empty'), rolled]),
+  gainOnDamage: z.strictObject({ divisor: z.int() }).optional(),
+  gainEntered: z.literal(true).optional(),
+});
+
+/** Der Editor kennt bisher nur passive Werte; Eigenschaften, Schalter und Sorten kommen mit dem Baukasten. */
+const mechanics = z.strictObject({
+  passive: z.array(z.strictObject({ change, when: z.enum(ARMOR_CONDITIONS).optional() })).max(20),
+  powers: z.tuple([]),
+  toggles: z.tuple([]),
+  grants: z.strictObject({ savingThrows: z.tuple([]), skills: z.tuple([]), weapons: z.tuple([]) }),
+  variants: z.tuple([]),
+});
+
 /** Die Form eines selbst angelegten Gegenstands; Grenzen und Würfelschreibweise prüft die Domain. */
 export const customItemSchema = z.strictObject({
   name: shortText,
@@ -68,11 +91,11 @@ export const customItemSchema = z.strictObject({
   weight: z.number().nullable(),
   cost: z.strictObject({ amount: z.int(), coin: z.enum(COINS) }).nullable(),
   attunement: z.boolean(),
-  charges: z.int().nullable(),
+  charges: charges.nullable(),
   container: z.boolean(),
   weapon: weapon.nullable(),
   armor: armor.nullable(),
   bonus: z.int().nullable(),
-  changes: z.array(change).max(20),
+  mechanics,
   description: z.string().max(10_000),
 });

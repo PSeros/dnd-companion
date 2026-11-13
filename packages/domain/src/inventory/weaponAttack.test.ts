@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item, WeaponStats } from '../compendium/item';
+import { NO_ITEM_MECHANICS } from '../compendium/itemMechanics';
 import { isTrainedWith, weaponAttackOf } from './weaponAttack';
 
 function aWeapon(name: string, stats: Partial<WeaponStats>, changes: Partial<Item> = {}): Item {
@@ -35,7 +36,7 @@ function aWeapon(name: string, stats: Partial<WeaponStats>, changes: Partial<Ite
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
     ...changes,
   };
@@ -78,6 +79,7 @@ describe('weaponAttackOf', () => {
       damage: { dice: '1W8', modifier: 3, type: 'slashing' },
       versatileDamage: { dice: '1W10', modifier: 3, type: 'slashing' },
       extraDamage: [],
+      damageHints: [],
       criticalRange: 20,
     });
   });
@@ -253,5 +255,87 @@ describe('isTrainedWith', () => {
     );
 
     expect(extra).toEqual([[], [{ dice: '1W8', type: 'radiant' }]]);
+  });
+
+  it('Given eine Flammenzunge mit eingeschaltetem Feuer, When mit ihr angegriffen wird, Then kommen 2W6 Feuer dazu', () => {
+    const tongue = aWeapon('Flammenzunge', {});
+
+    const result = weaponAttackOf(tongue, sheet, {
+      proficient: true,
+      ownChanges: [{ kind: 'weaponDamageDice', dice: '2W6', damageType: 'fire', when: 'thisWeapon' }],
+    });
+
+    expect(result?.extraDamage).toEqual([{ dice: '2W6', type: 'fire' }]);
+  });
+
+  it('Given Feuer nur für diese Waffe auf dem Bogen, When mit einer anderen Waffe angegriffen wird, Then kommt es nicht dazu', () => {
+    const burning = {
+      ...sheet,
+      extraWeaponDamage: [{ dice: '2W6', type: 'fire' as const, when: 'thisWeapon' as const }],
+    };
+
+    expect(weaponAttackOf(longsword, burning, { proficient: true })?.extraDamage).toEqual([]);
+  });
+
+  it('Given +1 Angriff nur für eine andere Waffe auf dem Bogen, When angegriffen wird, Then zählt er nicht', () => {
+    const other = { ...sheet, weaponEffects: [{ name: 'Fremd', attack: 1, damage: 0, when: 'thisWeapon' as const }] };
+
+    expect(weaponAttackOf(longsword, other, { proficient: true })?.attackBonus).toBe(6);
+  });
+
+  it('Given +1 Angriff nur für diese Waffe, When mit ihr angegriffen wird, Then zählt er', () => {
+    const result = weaponAttackOf(longsword, sheet, {
+      proficient: true,
+      ownChanges: [{ kind: 'weaponBonus', attack: 1, damage: 0, when: 'thisWeapon' }],
+    });
+
+    expect(result?.attackBonus).toBe(7);
+  });
+
+  it('Given +2 Schaden nur mit Bögen, When mit Langbogen und leichter Armbrust angegriffen wird, Then nur beim Bogen', () => {
+    const bow = aWeapon('Langbogen', { kind: 'ranged', properties: ['ammunition', 'heavy', 'twoHanded'] });
+    const crossbow = aWeapon('Leichte Armbrust', {
+      kind: 'ranged',
+      properties: ['ammunition', 'loading', 'twoHanded'],
+    });
+    const archer = { ...sheet, weaponEffects: [{ name: 'Armschienen', attack: 0, damage: 2, when: 'bow' as const }] };
+
+    const modifiers = [bow, crossbow].map(
+      (weapon) => weaponAttackOf(weapon, archer, { proficient: true })?.damage?.modifier,
+    );
+
+    expect(modifiers).toEqual([3, 1]);
+  });
+
+  it('Given 3W6 nur gegen Drachen, When angegriffen wird, Then ist es ein Hinweis und kein Zusatzschaden', () => {
+    const result = weaponAttackOf(longsword, sheet, {
+      proficient: true,
+      ownChanges: [{ kind: 'weaponDamageDice', dice: '3W6', damageType: null, when: 'thisWeapon', against: 'dragons' }],
+    });
+
+    expect([result?.extraDamage, result?.damageHints]).toEqual([
+      [],
+      [{ dice: '3W6', type: 'slashing', against: 'dragons' }],
+    ]);
+  });
+
+  it('Given 3W6 nekrotisch bei einer natürlichen 20, When angegriffen wird, Then ist es ein Hinweis', () => {
+    const result = weaponAttackOf(longsword, sheet, {
+      proficient: true,
+      ownChanges: [
+        { kind: 'weaponDamageDice', dice: '3W6', damageType: 'necrotic', when: 'thisWeapon', onNatural20: true },
+      ],
+    });
+
+    expect(result?.damageHints).toEqual([{ dice: '3W6', type: 'necrotic', onNatural20: true }]);
+  });
+
+  it('Given 1W8 nur beim Werfen, When mit einem Wurfhammer angegriffen wird, Then ist es ein Hinweis', () => {
+    const hammer = aWeapon('Wurfhammer', { damage: { dice: '1W4', type: 'bludgeoning' }, properties: ['thrown'] });
+    const thrower = { ...sheet, extraWeaponDamage: [{ dice: '1W8', type: null, when: 'thrownAttack' as const }] };
+
+    expect(weaponAttackOf(hammer, thrower, { proficient: true })?.damageHints).toEqual([
+      { dice: '1W8', type: 'bludgeoning', thrown: true },
+    ]);
   });
 });

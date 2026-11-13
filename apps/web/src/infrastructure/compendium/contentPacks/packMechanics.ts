@@ -105,7 +105,7 @@ function grantsOf(grants: PackGrants | undefined): EntryGrants {
 }
 
 /** Das Schema lässt genau eine Wirkungsart zu und verlangt `targets` für alle außer `summon`. */
-function actionOf(action: PackAction): EntryAction {
+export function actionOf(action: PackAction): EntryAction {
   if (action.summon !== undefined) {
     return { kind: 'summon', ...action.summon };
   }

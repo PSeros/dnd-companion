@@ -6,6 +6,7 @@ import {
   type Item,
   type ItemCategory,
   type ItemRarity,
+  NO_ITEM_MECHANICS,
   normalizeSearchText,
   slugify,
   type WeaponProperty,
@@ -176,7 +177,7 @@ function mundane(name: string, context: EquipmentContext) {
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
   };
 }

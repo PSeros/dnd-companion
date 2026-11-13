@@ -24,7 +24,10 @@ import {
   reviseCustomItem,
   setAttunement,
   setEquipped,
+  type ScrollSpell,
   setFavorite,
+  type Spell,
+  startingChargesUsed,
   useCharges,
   validCustomItem,
 } from '@dnd/domain';
@@ -40,6 +43,7 @@ export type InventoryChange =
       readonly containerId: InventoryEntryId | null;
       /** Grundwaffe bzw. -rüstung eines magischen Gegenstands wie „Rüstung, +1“ */
       readonly baseItemId: string | null;
+      readonly copy?: CopyChoice;
     }
   | {
       readonly kind: 'addCustomItem';
@@ -60,11 +64,28 @@ export type InventoryChange =
   | { readonly kind: 'payCoins'; readonly amount: CoinAmount }
   | { readonly kind: 'payCoinsWithChange'; readonly amount: CoinAmount };
 
+/** Was beim Hinzufügen je Exemplar gewählt wird */
+export interface CopyChoice {
+  /** Die Sorte (Trank des Widerstands: „Feuer“) */
+  readonly variant?: string;
+  /** Zauber und Grad einer Zauberschriftrolle */
+  readonly scroll?: { readonly spellId: string; readonly level: number };
+  /** Eingetippter Startbestand, wenn die Ladungen gewürfelt beginnen */
+  readonly rolledCharges?: number;
+}
+
 export interface InventoryContext {
   readonly edition: Edition;
   readonly items: ReadonlyMap<string, Item>;
   readonly resolve: EntryResolver;
   readonly ids: IdGenerator;
+  /** Zauber der Regelversion für Schriftrollen; nur geladen, wenn eine hinzukommt */
+  readonly spellById: (id: string) => Spell | null;
+}
+
+/** Zauber lädt der Use Case nur, wenn eine Schriftrolle hinzukommt. */
+export function needsSpells(copy: CopyChoice | undefined): boolean {
+  return copy?.scroll !== undefined;
 }
 
 export function applyInventoryChange(
@@ -149,7 +170,7 @@ type AddItem = Extract<InventoryChange, { kind: 'addItem' }>;
 /** Was die Spielleitung gibt, landet am Körper und trägt die Marke „Neu“. */
 export function receiveItem(
   inventory: Inventory,
-  gift: Pick<AddItem, 'itemId' | 'quantity' | 'baseItemId'>,
+  gift: Pick<AddItem, 'itemId' | 'quantity' | 'baseItemId' | 'copy'>,
   context: InventoryContext,
 ): Inventory {
   const before = new Set(inventory.entries.map((entry) => entry.id));
@@ -167,13 +188,37 @@ function entriesForItem(change: AddItem, context: InventoryContext): NewInventor
   }
   const baseItem = baseOf(item, change, context);
   return [
-    newEntry(context, {
-      item: referenceTo(item),
-      quantity: change.quantity,
-      containerId: change.containerId,
-      baseItem,
-    }),
+    {
+      ...newEntry(context, {
+        item: referenceTo(item),
+        quantity: change.quantity,
+        containerId: change.containerId,
+        baseItem,
+      }),
+      ...copyOf(item, change.copy ?? {}, context),
+    },
   ];
+}
+
+/** Sorte und Rolle prüft das Inventar; hier wird nur der Zauber aufgelöst und der Startbestand gesetzt. */
+function copyOf(
+  item: Item,
+  copy: CopyChoice,
+  context: InventoryContext,
+): Pick<NewInventoryEntry, 'variant' | 'scroll' | 'chargesUsed'> {
+  return {
+    variant: copy.variant ?? null,
+    scroll: copy.scroll === undefined ? null : scrollOf(item, copy.scroll, context),
+    chargesUsed: startingChargesUsed(item.charges, copy.rolledCharges ?? null),
+  };
+}
+
+function scrollOf(item: Item, scroll: NonNullable<CopyChoice['scroll']>, context: InventoryContext): ScrollSpell {
+  const spell = context.spellById(scroll.spellId);
+  if (item.mechanics.spellScroll !== true || spell === null || spell.edition !== item.edition) {
+    throw new InvalidInventoryEntryError('scroll');
+  }
+  return { spell: { id: spell.id, name: spell.name, level: spell.level }, level: scroll.level };
 }
 
 /** Ein Ausrüstungspaket kommt als sein Inhalt ins Inventar; der erste Behälter darin (Rucksack) nimmt den Rest auf. */
@@ -250,6 +295,9 @@ function newEntry(
     attuned: false,
     favorite: false,
     chargesUsed: 0,
+    powersUsed: {},
+    variant: null,
+    scroll: null,
     received: false,
   };
 }

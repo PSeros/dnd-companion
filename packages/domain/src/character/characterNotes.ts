@@ -1,9 +1,16 @@
-/** Persönlichkeit nach dem Hintergrund und freie Notizen des Spielers */
-export const CHARACTER_NOTE_FIELDS = ['personalityTraits', 'ideals', 'bonds', 'flaws', 'notes'] as const;
+/** Persönlichkeit nach dem Hintergrund, Sprachen als freier Text (auch Homebrew-Sprachen) und freie Notizen */
+export const CHARACTER_NOTE_FIELDS = ['personalityTraits', 'ideals', 'bonds', 'flaws', 'languages', 'notes'] as const;
 export type CharacterNoteField = (typeof CHARACTER_NOTE_FIELDS)[number];
 export type CharacterNotes = Readonly<Record<CharacterNoteField, string>>;
 
-export const EMPTY_NOTES: CharacterNotes = { personalityTraits: '', ideals: '', bonds: '', flaws: '', notes: '' };
+export const EMPTY_NOTES: CharacterNotes = {
+  personalityTraits: '',
+  ideals: '',
+  bonds: '',
+  flaws: '',
+  languages: '',
+  notes: '',
+};
 
 export const MAX_NOTE_LENGTH = 10_000;
 

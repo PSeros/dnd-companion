@@ -33,8 +33,8 @@ const ONE_ROUND = 1;
 const ONE_MINUTE = 10;
 const TEN_MINUTES = 100;
 
-const ONE_ALLY: ActionTargets = { allies: 1, perSlotAbove: 0 };
-const SELF: ActionTargets = { allies: 1, perSlotAbove: 0, self: true };
+export const ONE_ALLY: ActionTargets = { allies: 1, perSlotAbove: 0 };
+export const SELF: ActionTargets = { allies: 1, perSlotAbove: 0, self: true };
 const ANY_ALLIES: ActionTargets = { allies: ANY_NUMBER_OF_ALLIES, perSlotAbove: 0 };
 
 function allies(count: number, perSlotAbove: number): ActionTargets {
@@ -45,7 +45,7 @@ function concentration(rounds: number | null): ActionDuration {
   return { concentration: true, rounds };
 }
 
-function lasting(rounds: number | null): ActionDuration {
+export function lasting(rounds: number | null): ActionDuration {
   return { concentration: false, rounds };
 }
 
@@ -56,7 +56,11 @@ function spell(...actions: EntryAction[]): EntryMechanics {
   return { ...NO_ENTRY_MECHANICS, actions };
 }
 
-function effect(targets: ActionTargets, duration: ActionDuration, changes: readonly EffectChange[]): EntryAction {
+export function effect(
+  targets: ActionTargets,
+  duration: ActionDuration,
+  changes: readonly EffectChange[],
+): EntryAction {
   return { kind: 'effect', targets, duration, changes };
 }
 
@@ -73,7 +77,7 @@ function withVariants(action: EntryAction, variants: readonly EffectVariant[]): 
   return action.kind === 'effect' ? { ...action, variants } : action;
 }
 
-function heal(targets: ActionTargets, amount: 'entered' | number): EntryAction {
+export function heal(targets: ActionTargets, amount: 'entered' | number): EntryAction {
   return { kind: 'heal', targets, amount };
 }
 
@@ -81,7 +85,7 @@ function cure(targets: ActionTargets, conditions: readonly EffectCondition[], pi
   return { kind: 'removeConditions', targets, conditions, pick };
 }
 
-function add(stat: NumericStat, value: number): EffectChange {
+export function add(stat: NumericStat, value: number): EffectChange {
   return { kind: 'stat', stat, operation: 'add', value };
 }
 
@@ -93,7 +97,7 @@ function disadvantage(scope: D20Scope): EffectChange {
   return { kind: 'rollMode', scope, mode: 'disadvantage' };
 }
 
-function resistance(damageType: DamageType | 'all'): EffectChange {
+export function resistance(damageType: DamageType | 'all'): EffectChange {
   return { kind: 'damageDefense', defense: 'resistance', damageType };
 }
 

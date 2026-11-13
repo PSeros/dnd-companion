@@ -10,6 +10,7 @@ import {
   druidLevelOf,
   endEffectsWithoutTemporaryHitPoints,
   type Edition,
+  entryResolver,
   type Item,
   type Monster,
   type RestContext,
@@ -17,7 +18,11 @@ import {
   rulesetFor,
   type Spell,
   type UserId,
+  withAdjustment,
+  withBuild,
   withCompanions,
+  withInventory,
+  withoutInactiveItemToggles,
   withState,
 } from '@dnd/domain';
 import { conditionNamesOf } from '../compendium/conditionNames';
@@ -31,16 +36,19 @@ import { heroStatsOf } from '../campaigns/heroStats';
 import { characterCatalogFor, referencedContent } from './homebrewFeatures';
 import {
   castEntryNameOf,
+  castHeals,
   castReachesAnyone,
   castTargetIdsOf,
+  isCast,
   partyAfterChange,
   startsConcentration,
 } from './castEffects';
 import { equippedSheet } from './equippedSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { referencedItems } from './referencedItems';
-import { spellcastingContext } from './spellcastingContext';
-import { applyStateChange, type StateChange, type StateChangeContext } from './stateChange';
+import { type SpellcastingContext, spellcastingContext } from './spellcastingContext';
+import { itemAdjustmentOf } from './itemUse';
+import { applyStateChange, inventoryAfterChange, type StateChange, type StateChangeContext } from './stateChange';
 import { wildShapeRulesOf } from './wildShapeView';
 
 /** Plätze und Ressourcen abhaken, Zauber wirken, TP ändern, Todesrettungswürfe, Rasten – nur der Besitzer */
@@ -52,30 +60,48 @@ export class ChangeCharacterState {
     readonly characterId: CharacterId;
     readonly change: StateChange;
   }): Promise<void> {
-    const spells = await spellcastingContext(this.deps, input.actorId);
-    const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
-    const [catalogItems, conditionRules] = await Promise.all([
-      this.deps.catalog.items(),
-      this.deps.catalog.conditions(),
-    ]);
+    const content = await this.contentFor(input);
     await retryOnConflict(() =>
       this.deps.unitOfWork.run(async (repositories) => {
         const character = await loadOwnCharacter(repositories.characters, input);
-        const catalog = await characterCatalogFor(this.deps.catalog, repositories, character);
-        const context = changeContextOf(character, {
-          catalog,
-          spellById: spells.spellOf(character.edition),
-          ids: this.deps.ids,
-          monsters,
-          items: [...catalogItems, ...(await referencedItems(repositories, [character]))],
-        });
-        const { change } = input;
-        const after = await this.changeParty(repositories, { character, change, context });
+        const party = await this.partyInputOf(repositories, { character, change: input.change, content });
+        const after = await this.changeParty(repositories, party);
+        const { change, context } = party;
         const spellOnTargets = castReachesAnyone(change) ? castEntryNameOf(change, context) : null;
-        const conditionName = conditionNamesOf(conditionRules, character.edition);
+        const conditionName = conditionNamesOf(content.conditionRules, character.edition);
         await recordHeroChange(repositories, { before: character, after, change, spellOnTargets, conditionName });
       }),
     );
+  }
+
+  /** Was vor der Transaktion geladen wird */
+  private async contentFor(input: { readonly actorId: UserId; readonly change: StateChange }): Promise<Content> {
+    const spells = await spellcastingContext(this.deps, input.actorId);
+    const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
+    const [items, conditionRules] = await Promise.all([this.deps.catalog.items(), this.deps.catalog.conditions()]);
+    return { spells, monsters, items, conditionRules };
+  }
+
+  private async partyInputOf(
+    repositories: Repositories,
+    input: {
+      readonly character: Character;
+      readonly change: StateChange;
+      readonly content: Content;
+    },
+  ): Promise<PartyInput> {
+    const { character, change, content } = input;
+    const catalog = await characterCatalogFor(this.deps.catalog, repositories, character);
+    const items = [...content.items, ...(await referencedItems(repositories, [character]))];
+    const context = changeContextOf(character, {
+      catalog,
+      spellById: content.spells.spellOf(character.edition),
+      spellNamed: content.spells.spellNamed(character.edition),
+      ids: this.deps.ids,
+      monsters: content.monsters,
+      items,
+    });
+    return { character, change, context, sheetInput: { catalog, items } };
   }
 
   /** Speichert den Wirkenden und nur die Helden, die sich wirklich geändert haben; deren Bögen laden per Ereignis neu. */
@@ -84,11 +110,16 @@ export class ChangeCharacterState {
     const now = this.deps.clock.now();
     const state = applyStateChange(character.state, change, context);
     const concentrationBroken = concentrationEnded(character.state, state) || startsConcentration(change, context);
-    const caster = withState(restedCompanions(character, { change, now }), state, now);
+    const caster = casterAfterChange(restedCompanions(character, { change, now }), { ...input, state, now });
     const others =
       concentrationBroken || castTargetIdsOf(change).length > 0 ? await otherHeroes(repositories, caster) : [];
     const party = [caster, ...others];
-    const hitPointMaximumOf = await this.hitPointMaximumOf(repositories, { party, change, edition: caster.edition });
+    const hitPointMaximumOf = await this.hitPointMaximumOf(repositories, {
+      party,
+      change,
+      context,
+      edition: caster.edition,
+    });
     const [changedCaster = caster, ...changedOthers] = partyAfterChange(party, {
       caster,
       concentrationBroken,
@@ -105,10 +136,15 @@ export class ChangeCharacterState {
   /** Mit Ausrüstung: Mit dem nackten Maximum könnte Heilung die TP eines Helden mit passendem Gegenstand sogar senken. */
   private async hitPointMaximumOf(
     repositories: Repositories,
-    input: { readonly party: readonly Character[]; readonly change: StateChange; readonly edition: Edition },
+    input: {
+      readonly party: readonly Character[];
+      readonly change: StateChange;
+      readonly context: StateChangeContext;
+      readonly edition: Edition;
+    },
   ): Promise<(hero: Character) => number> {
-    const { party, change, edition } = input;
-    if ((change.kind !== 'castSpell' && change.kind !== 'useFeature') || change.healing === undefined) {
+    const { party, change, context, edition } = input;
+    if (!castHeals(change, context)) {
       return (hero) => hero.state.hitPoints;
     }
     const statsOf = await heroStatsOf(this.deps, {
@@ -119,10 +155,55 @@ export class ChangeCharacterState {
   }
 }
 
+interface Content {
+  readonly spells: SpellcastingContext;
+  readonly monsters: readonly Monster[];
+  readonly items: readonly Item[];
+  readonly conditionRules: Awaited<ReturnType<CompendiumDeps['catalog']['conditions']>>;
+}
+
+/** Was der Bogen braucht, um ihn nach einer dauerhaften Änderung neu zu berechnen */
+interface SheetInput {
+  readonly catalog: BuildCatalog;
+  readonly items: readonly Item[];
+}
+
 interface PartyInput {
   readonly character: Character;
   readonly change: StateChange;
   readonly context: StateChangeContext;
+  readonly sheetInput: SheetInput;
+}
+
+/**
+ * Spielstand und Inventar in einem Speichern. Was nicht mehr wirkt, schaltet seine Schalter ab; ein Handbuch ändert
+ * dauerhaft den Aufbau, und die TP folgen dem Maximum.
+ */
+function casterAfterChange(
+  character: Character,
+  input: PartyInput & { readonly state: Character['state']; readonly now: Date },
+): Character {
+  const { change, context, now } = input;
+  const inventory = inventoryAfterChange(change, context);
+  const state = withoutInactiveItemToggles(input.state, inventory, context.resolveItem);
+  const changed = withInventory(withState(character, state, now), inventory, now);
+  const adjustment = change.kind === 'useItem' ? itemAdjustmentOf(change, context) : null;
+  if (adjustment === null) {
+    return changed;
+  }
+  const build = withAdjustment(changed.build, { id: context.ids.next(), ...adjustment });
+  const hitPointMaximum = {
+    before: context.rest?.hitPointMaximum ?? 0,
+    after: hitPointMaximumWith({ ...changed, build }, input.sheetInput) ?? context.rest?.hitPointMaximum ?? 0,
+  };
+  return withBuild(changed, { name: changed.name, build, hitPointMaximum }, now);
+}
+
+function hitPointMaximumWith(character: Character, input: SheetInput): number | null {
+  const { catalog, items } = input;
+  return (
+    equippedSheet(character, { catalog, items, encumbrance: 'standard', form: null }).sheet?.hitPoints.maximum ?? null
+  );
 }
 
 async function saveReached(
@@ -153,7 +234,7 @@ async function otherHeroes(
 }
 
 function summons(change: StateChange): boolean {
-  return (change.kind === 'castSpell' || change.kind === 'useFeature') && change.summon !== undefined;
+  return isCast(change) && change.summon !== undefined;
 }
 
 /** Nach einer langen Rast kommen auch gebundene Gefährten heil zurück. */
@@ -169,6 +250,7 @@ function restedCompanions(
 interface ChangeContextInput {
   readonly catalog: BuildCatalog;
   readonly spellById: (id: string) => Spell | null;
+  readonly spellNamed: (name: string) => Spell | null;
   readonly ids: IdGenerator;
   readonly monsters: readonly Monster[];
   readonly items: readonly Item[];
@@ -200,5 +282,13 @@ function changeContextOf(character: Character, context: ChangeContextInput): Sta
     monsters: context.monsters,
     features: resolved.features.map(({ feature }) => feature),
     casterSheet: sheet,
+    inventory: character.inventory,
+    resolveItem: entryResolver(lookupIn(context.items), character.edition),
+    spellNamed: context.spellNamed,
   };
+}
+
+function lookupIn(items: readonly Item[]): (id: string) => Item | null {
+  const byId = new Map(items.map((item) => [item.id, item]));
+  return (id) => byId.get(id) ?? null;
 }

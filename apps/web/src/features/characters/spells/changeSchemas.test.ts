@@ -102,6 +102,26 @@ describe('parseStateChange', () => {
   });
 });
 
+describe('parseStateChange für Gegenstände', () => {
+  const entryId = '0b6c1a52-8f3e-4c1d-9a7b-2e5f4d3c2b1a';
+
+  it('Given Wunden heilen aus einem Stab auf Grad 2, When geprüft wird, Then kommt es unverändert durch', () => {
+    const change = { kind: 'useItem', entryId, power: 'Wunden heilen', level: 2, targetIds: ['a'], healing: 7 };
+
+    expect(parseStateChange(change)).toEqual(change);
+  });
+
+  it('Given eine lange Rast mit eingetipptem Morgengrauen-Wurf, When geprüft wird, Then kommt sie unverändert durch', () => {
+    const change = { kind: 'longRest', recharges: [{ entryId, rolled: 5 }] };
+
+    expect(parseStateChange(change)).toEqual(change);
+  });
+
+  it('Given ein Gegenstand ohne gültige Kennung, When geprüft wird, Then wird abgelehnt', () => {
+    expect(parseStateChange({ kind: 'toggleItem', entryId: 'x', toggleIndex: 0 })).toBeNull();
+  });
+});
+
 describe('parseStateChange für TP und Rasten', () => {
   it('Given eine kurze Rast mit eingetipptem W8, When geprüft wird, Then kommt sie unverändert durch', () => {
     expect(parseStateChange({ kind: 'shortRest', hitDice: [{ die: 8, rolled: 5 }] })).toEqual({

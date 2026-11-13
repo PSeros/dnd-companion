@@ -5,7 +5,14 @@ describe('characterNotes', () => {
   it('Given nur ein Ideal mit Leerraum, When die Notizen entstehen, Then sind die übrigen Felder leer', () => {
     const notes = characterNotes({ ideals: '  Wohltätigkeit  ' });
 
-    expect(notes).toEqual({ personalityTraits: '', ideals: 'Wohltätigkeit', bonds: '', flaws: '', notes: '' });
+    expect(notes).toEqual({
+      personalityTraits: '',
+      ideals: 'Wohltätigkeit',
+      bonds: '',
+      flaws: '',
+      languages: '',
+      notes: '',
+    });
   });
 
   it('Given einen zu langen Text, When die Notizen entstehen, Then wird das abgelehnt', () => {

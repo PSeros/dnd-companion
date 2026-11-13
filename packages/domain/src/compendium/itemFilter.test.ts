@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { isBaseItemFor, type Item, needsBaseItem } from './item';
 import { filterItems } from './itemFilter';
+import { NO_ITEM_MECHANICS } from './itemMechanics';
 
 function anItem(changes: Partial<Item> & Pick<Item, 'name'>): Item {
   return {
@@ -22,7 +23,7 @@ function anItem(changes: Partial<Item> & Pick<Item, 'name'>): Item {
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
     ...changes,
   };

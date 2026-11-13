@@ -1,7 +1,9 @@
 import { readFileSync } from 'node:fs';
 import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
+import { itemSpellNames } from '../items/itemMechanics';
 import { summonedCreatures } from '../spells/spellMechanics';
+import { SRD51_ITEM_MECHANICS } from './itemMechanics';
 import { SRD51_SPELL_MECHANICS } from './spellMechanics';
 import { buildSrd51Compendium } from './srd51Compendium';
 
@@ -218,6 +220,16 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
   describe('Gegenstände', () => {
     const item = (name: string) => compendium.items.find((candidate) => candidate.name === name);
 
+    it('kennt jeden kuratierten Gegenstand und jeden Zauber, den er wirkt', () => {
+      const slugs = new Set(compendium.items.map(({ slug }) => slug));
+      const spells = new Set(compendium.spells.map(({ name }) => name));
+
+      expect([
+        Object.keys(SRD51_ITEM_MECHANICS).filter((slug) => !slugs.has(slug)),
+        itemSpellNames(SRD51_ITEM_MECHANICS).filter((name) => !spells.has(name)),
+      ]).toEqual([[], []]);
+    });
+
     it('enthält Ausrüstung und magische Gegenstände mit eindeutigen Kennungen', () => {
       expect(compendium.items).toHaveLength(438);
       expect(new Set(compendium.items.map((candidate) => candidate.id)).size).toBe(438);
@@ -255,13 +267,42 @@ describe('buildSrd51Compendium (gesamtes deutsches SRD 5.1)', () => {
     });
 
     it('kennt Einstimmung, Ladungen und Wirkung magischer Gegenstände', () => {
-      expect(item('Ring des Schutzes')).toMatchObject({ rarity: 'rare', attunement: true, changes: expect.any(Array) });
-      expect(item('Zauberstab der magischen Geschosse')?.charges).toBe(7);
+      expect(item('Ring des Schutzes')).toMatchObject({ rarity: 'rare', attunement: true });
+      expect(item('Ring des Schutzes')?.mechanics.passive).toHaveLength(2);
+      expect(item('Zauberstab der magischen Geschosse')?.charges?.maximum).toBe(7);
       expect(item('Nimmervoller Beutel')?.container).toEqual({ capacity: 250, weightless: true });
     });
 
     it('übernimmt die Werte der genannten Grundrüstung', () => {
       expect(item('Drachenschuppenpanzer')?.armor?.armorClass).toBe(14);
+      expect(item('Verzaubertes beschlagenes Leder')?.armor).toMatchObject({ type: 'light', armorClass: 12 });
+    });
+
+    it('liest Ladungen als Zahlwort, als Würfel und mit Aufladen im Morgengrauen', () => {
+      const charges = (name: string) => item(name)?.charges;
+      const named = ['Hammer des Blitzschlags', 'Stab der Bezauberung', 'Glocke des Öffnens', 'Dieb der neun Leben'];
+
+      expect(named.map(charges)).toMatchObject([
+        { maximum: 5 },
+        { maximum: 10 },
+        { maximum: 10 },
+        { maximum: 9, recharge: null, start: { dice: '1W8+1' } },
+      ]);
+      expect(['Stab der Heilung', 'Würfel der Kraft'].map((name) => charges(name)?.recharge)).toEqual([
+        { on: 'dawn', amount: { dice: '1W6+4' } },
+        { on: 'dawn', amount: { dice: '1W20' } },
+      ]);
+    });
+
+    it('nimmt die Kuration vor den Text: Die 24 Ladungen der Figur gehören nur der Ziege', () => {
+      expect([item('Figur der wundersamen Kraft')?.charges, item('Hammer des Blitzschlags')?.attunement]).toEqual([
+        null,
+        true,
+      ]);
+    });
+
+    it('führt Stäbe, die als Kampfstab taugen, mit dessen Werten und ihrem Bonus', () => {
+      expect(item('Stab der Macht')).toMatchObject({ bonus: 2, weapon: { damage: { dice: '1W6' } } });
     });
 
     it('löst jeden Paketinhalt zu einem Gegenstand auf', () => {

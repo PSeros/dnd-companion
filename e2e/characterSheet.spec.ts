@@ -124,4 +124,17 @@ test.describe('Charakterbogen', () => {
 
     await expect(page.getByLabel('Bindungen')).toHaveValue('Der Tempel meiner Kindheit');
   });
+
+  test('Given der Reiter Notizen, When Sprachen eingetragen werden, Then stehen sie nach dem Neuladen noch da', async ({
+    page,
+  }) => {
+    await page.getByRole('link', { name: 'Notizen' }).click();
+    await page.getByLabel('Sprachen').fill('Gemeinsprache, Elfisch, Sylvanisch');
+    await page.getByRole('button', { name: 'Notizen speichern' }).click();
+    await expect(page.getByText('Notizen gespeichert.')).toBeVisible();
+
+    await page.reload();
+
+    await expect(page.getByLabel('Sprachen')).toHaveValue('Gemeinsprache, Elfisch, Sylvanisch');
+  });
 });

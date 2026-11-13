@@ -9,6 +9,7 @@ import { z } from 'zod';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 import { parseCharacterId } from '../../characters/characterIdParam';
+import { copyChoiceSchema } from '../../items/copyChoiceSchema';
 import { customItemSchema } from '../../items/customItemSchema';
 import { attemptAction, invalidInputState } from '../../shared/attemptAction';
 import type { FormState } from '../../shared/formState';
@@ -66,6 +67,7 @@ const giveSchema = z.strictObject({
   itemName: z.string().max(200),
   heroName: z.string().max(200),
   baseItemId: z.string().min(1).max(160).nullable(),
+  copy: copyChoiceSchema.optional(),
   quantity: z.int().min(1).max(1000),
   price: z.strictObject({ coin: z.enum(COINS), amount: z.int().min(0).max(1_000_000) }).nullable(),
 });

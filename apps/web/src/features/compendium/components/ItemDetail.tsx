@@ -60,7 +60,7 @@ function ItemFacts({ view }: { readonly view: ItemView }) {
     ...(item.armor === null
       ? []
       : [{ icon: Shield, label: t('items.armorClass'), value: armorSummary(item.armor, item.bonus, t) }]),
-    ...(item.charges === null ? [] : [{ icon: Gem, label: t('items.charges'), value: String(item.charges) }]),
+    ...(item.charges === null ? [] : [{ icon: Gem, label: t('items.charges'), value: String(item.charges.maximum) }]),
   ];
   if (facts.length === 0) {
     return null;

@@ -1,4 +1,4 @@
-import { type CharacterBuild, freshCharacterState, WildShapeError } from '@dnd/domain';
+import { type CharacterBuild, EMPTY_INVENTORY, freshCharacterState, WildShapeError } from '@dnd/domain';
 import { aClass, aFeature, aMonster, CHARACTER_CATALOG, CharacterTestbed, HIGH_ELF_WIZARD_BUILD } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import type { WildShapeChange } from './changeWildShape';
@@ -237,6 +237,9 @@ describe('Zauber in Tiergestalt', () => {
           monsters: [],
           features: [],
           casterSheet: null,
+          inventory: EMPTY_INVENTORY,
+          resolveItem: () => null,
+          spellNamed: () => null,
         },
       );
 

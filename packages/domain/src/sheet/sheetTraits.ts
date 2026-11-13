@@ -30,7 +30,15 @@ export function criticalRangeOf(changes: readonly EffectChange[]): number {
 export function extraWeaponDamageOf(changes: readonly EffectChange[]): ExtraWeaponDamage[] {
   return changes.flatMap((change) =>
     change.kind === 'weaponDamageDice'
-      ? [{ dice: change.dice, type: change.damageType, ...(change.when === undefined ? {} : { when: change.when }) }]
+      ? [
+          {
+            dice: change.dice,
+            type: change.damageType,
+            ...(change.when === undefined ? {} : { when: change.when }),
+            ...(change.against === undefined ? {} : { against: change.against }),
+            ...(change.onNatural20 === undefined ? {} : { onNatural20: change.onNatural20 }),
+          },
+        ]
       : [],
   );
 }

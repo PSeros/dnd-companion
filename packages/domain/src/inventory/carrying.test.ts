@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../compendium/item';
+import { NO_ITEM_MECHANICS } from '../compendium/itemMechanics';
 import { asInventoryEntryId } from '../shared/ids';
 import { carriedWeight, encumbranceFeature, encumbranceOf } from './carrying';
 import { NO_COINS } from './coins';
@@ -26,7 +27,7 @@ function anItem(slug: string, changes: Partial<Item> = {}): Item {
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
     ...changes,
   };
@@ -51,6 +52,9 @@ function anEntry(id: string, slug: string, changes: Partial<InventoryEntry> = {}
     attuned: false,
     favorite: false,
     chargesUsed: 0,
+    powersUsed: {},
+    variant: null,
+    scroll: null,
     received: false,
     ...changes,
   };

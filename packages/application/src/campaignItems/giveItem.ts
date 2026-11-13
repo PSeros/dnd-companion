@@ -11,8 +11,9 @@ import {
   withInventory,
 } from '@dnd/domain';
 import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
-import { receiveItem } from '../characters/inventoryChange';
+import { type CopyChoice, needsSpells, receiveItem } from '../characters/inventoryChange';
 import { referencedItems } from '../characters/referencedItems';
+import { spellLookupFor } from '../characters/spellcastingContext';
 import { type CompendiumDeps, visibleItems } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
@@ -27,6 +28,8 @@ export interface GiveItemInput {
   /** Grundwaffe bzw. -rüstung eines magischen Gegenstands wie „Rüstung, +1“ */
   readonly baseItemId: string | null;
   readonly quantity: number;
+  /** Sorte, Zauber einer Schriftrolle und gewürfelter Startbestand */
+  readonly copy?: CopyChoice;
   /** Was der Charakter dafür bezahlt; null = geschenkt */
   readonly price: CoinAmount | null;
 }
@@ -37,7 +40,9 @@ export class GiveItem {
 
   async execute(input: GiveItemInput): Promise<void> {
     // Die SL gibt auch eigenes Homebrew, das sie (noch) nicht geteilt hat; der Charakter behält es über die Kennung.
-    const catalogItems = await visibleItems(this.deps, { viewerId: input.actorId, campaignId: input.campaignId });
+    const scope = { viewerId: input.actorId, campaignId: input.campaignId };
+    const catalogItems = await visibleItems(this.deps, scope);
+    const spellOf = await spellLookupFor(this.deps, { ...scope, needed: needsSpells(input.copy) });
     await this.deps.unitOfWork.run(async (repositories) => {
       const { campaigns, characters, campaignItems } = repositories;
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
@@ -56,6 +61,7 @@ export class GiveItem {
         items,
         resolve: entryResolver((id) => items.get(id) ?? null, character.edition),
         ids: this.deps.ids,
+        spellById: spellOf(character.edition),
       });
       await characters.save(withInventory(character, received, this.deps.clock.now()));
     });

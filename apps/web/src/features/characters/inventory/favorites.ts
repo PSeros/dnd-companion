@@ -1,4 +1,5 @@
 import type { InventoryView } from '@dnd/application';
+import { chargesLeft } from '@dnd/domain';
 import { damageWithExtrasText } from '../../compendium/presenters/itemLabels';
 import { signed } from '../wizard/wizardLabels';
 import { displayName } from './inventoryPresenter';
@@ -28,7 +29,7 @@ function detailOf({ entry, item, attack }: InventoryView['entries'][number], t: 
     return [signed(attack.attackBonus), ...damage].join(' · ');
   }
   if (item?.charges != null) {
-    return t('characters.inventory.charges', { remaining: item.charges - entry.chargesUsed, maximum: item.charges });
+    return t('characters.inventory.charges', { remaining: chargesLeft(entry, item), maximum: item.charges.maximum });
   }
   return entry.quantity === 1 ? (item === null ? '' : t(`items.categories.${item.category}`)) : `× ${entry.quantity}`;
 }

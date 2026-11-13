@@ -9,6 +9,7 @@ import {
   type Item,
   type Monster,
   NO_ENTRY_MECHANICS,
+  NO_ITEM_MECHANICS,
   type Species,
   type Spell,
 } from '@dnd/domain';
@@ -153,7 +154,7 @@ export function anItem(overrides: Partial<Item> & Pick<Item, 'name'>): Item {
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: 'Beschreibung.',
     ...overrides,
   };

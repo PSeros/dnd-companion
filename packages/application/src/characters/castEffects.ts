@@ -11,11 +11,16 @@ import {
   type EffectAction,
   type EntryAction,
   type EntryMechanics,
+  baseLevelOf,
   findPool,
+  fixedHealing,
   grantTemporaryHitPointsTo,
+  type HealAction,
   healTargets,
   InvalidCastTargetsError,
   maximumTargets,
+  NO_ENTRY_MECHANICS,
+  type PowerUsage,
   type RemoveConditionsAction,
   removeConditionsFrom,
   type SummonAction,
@@ -26,12 +31,15 @@ import {
   targetsOf,
   type TemporaryHitPointsAction,
   temporaryHitPointsAmount,
+  withSpentCharges,
 } from '@dnd/domain';
+import { type ItemContext, powerSpellOf, powerUsageOf } from './itemUse';
 import type { StateChange, StateChangeContext } from './stateChange';
 
-type CastChange = Extract<StateChange, { readonly kind: 'castSpell' | 'useFeature' }>;
+type CastChange = Extract<StateChange, { readonly kind: 'castSpell' | 'useFeature' | 'useItem' }>;
+type ItemUse = Extract<StateChange, { readonly kind: 'useItem' }>;
 
-/** Was gewirkt wird: Zauber und Merkmale tragen dieselbe Mechanik. */
+/** Was gewirkt wird: Zauber, Merkmale und Gegenstände tragen dieselbe Mechanik. */
 interface CastEntry {
   readonly id: string;
   readonly name: string;
@@ -60,11 +68,23 @@ interface CastRun {
 
 /** Auch wer denselben Zauber neu wirkt, beginnt seine Konzentration von vorn. */
 export function startsConcentration(change: StateChange, context: StateChangeContext): boolean {
+  if (change.kind === 'useItem') {
+    return castEntryOf(change, context)?.concentration === true;
+  }
   return change.kind === 'castSpell' && context.spellById(change.spellId)?.concentration === true;
 }
 
-function isCast(change: StateChange): change is CastChange {
-  return change.kind === 'castSpell' || change.kind === 'useFeature';
+export function isCast(change: StateChange): change is CastChange {
+  return change.kind === 'castSpell' || change.kind === 'useFeature' || change.kind === 'useItem';
+}
+
+/** Heilt das Wirken jemanden? Dann braucht es die Höchstwerte der Ziele samt Ausrüstung. */
+export function castHeals(change: StateChange, context: StateChangeContext): boolean {
+  return (
+    isCast(change) &&
+    castTargetIdsOf(change).length > 0 &&
+    (castEntryOf(change, context)?.mechanics.actions.some(({ kind }) => kind === 'heal') ?? false)
+  );
 }
 
 export function castTargetIdsOf(change: StateChange): readonly string[] {
@@ -76,6 +96,9 @@ export function castEntryNameOf(change: StateChange, context: StateChangeContext
 }
 
 function castEntryOf(change: CastChange, context: StateChangeContext): CastEntry | null {
+  if (change.kind === 'useItem') {
+    return itemCastEntryOf(change, context);
+  }
   if (change.kind === 'castSpell') {
     const spell = context.spellById(change.spellId);
     return spell === null ? null : { ...spell, source: 'spell' };
@@ -91,6 +114,31 @@ function castEntryOf(change: CastChange, context: StateChangeContext): CastEntry
         mechanics: feature.mechanics,
         source: 'feature',
       };
+}
+
+/**
+ * Ein Zauber aus dem Gegenstand wirkt wie gewirkt; sonst wirken die Aktionen der Eigenschaft unter dem Namen des
+ * Gegenstands, mit den eben verbrauchten Ladungen als Betrag. Fehlt der Zauber, zählen nur die Kosten.
+ */
+function itemCastEntryOf(change: ItemUse, context: ItemContext): CastEntry | null {
+  const usage = powerUsageOf(change, context);
+  const { effect } = usage.power;
+  if (effect.kind === 'spell') {
+    const spell = powerSpellOf(usage, context);
+    return spell === null ? null : { ...spell, source: 'spell' };
+  }
+  return effect.kind === 'actions' ? itemActionsEntry(usage, withSpentCharges(effect.actions, usage.charges)) : null;
+}
+
+function itemActionsEntry(usage: PowerUsage, actions: readonly EntryAction[]): CastEntry {
+  return {
+    id: `item:${usage.entry.id}`,
+    name: usage.item.name,
+    level: 0,
+    concentration: false,
+    mechanics: { ...NO_ENTRY_MECHANICS, actions },
+    source: 'item',
+  };
 }
 
 /** Hat das Wirken jemanden erreicht oder gerufen? Dann gehört es in den Verlauf. */
@@ -135,7 +183,7 @@ function applyAction(party: readonly Character[], action: EntryAction, run: Cast
     case 'effect':
       return applyEffect(party, action, run);
     case 'heal':
-      return applyHealing(party, run);
+      return applyHealing(party, action, run);
     case 'summon':
       return applySummon(party, action, run);
     case 'temporaryHitPoints':
@@ -158,15 +206,16 @@ function applyEffect(party: readonly Character[], action: EffectAction, run: Cas
   );
 }
 
-function applyHealing(party: readonly Character[], run: CastRun): readonly Character[] {
+/** Eingetippt kommt der Betrag aus dem Dialog, sonst gilt der feste Betrag des Eintrags. */
+function applyHealing(party: readonly Character[], action: HealAction, run: CastRun): readonly Character[] {
   const { targetIds, change } = run;
   if (targetIds.length === 0) {
     return party;
   }
-  if (change.healing === undefined) {
+  const amount = change.healing ?? fixedHealing(action, run.level);
+  if (amount === null) {
     throw new InvalidCastTargetsError();
   }
-  const { healing: amount } = change;
   const { hitPointMaximumOf, now } = run.party;
   return party.map((hero) => healTargets(hero, { targetIds, amount, maximum: hitPointMaximumOf(hero) }, now));
 }
@@ -232,11 +281,22 @@ function maximumOf(entry: CastEntry, level: CastLevel): number {
   return targets === null ? 0 : maximumTargets(targets, level);
 }
 
-/** Merkmale und Zauber ohne Platz bleiben auf ihrem Grad. */
+/** Merkmale und Zauber ohne Platz bleiben auf ihrem Grad; ein Gegenstand wirkt auf dem gewählten oder seinem Grad. */
 function castLevelOf(entry: CastEntry, change: CastChange, context: StateChangeContext): CastLevel {
+  if (change.kind === 'useItem') {
+    return { spellLevel: entry.level, slotLevel: itemCastLevelOf(change, context) };
+  }
   const slot = change.kind === 'castSpell' && change.poolId !== null ? findPool(context.pools, change.poolId) : null;
   return {
     spellLevel: entry.level,
     slotLevel: slot === null || slot.kind === 'feature' ? null : slot.slotLevel,
   };
+}
+
+function itemCastLevelOf(change: ItemUse, context: ItemContext): number | null {
+  const { power } = powerUsageOf(change, context);
+  if (power.effect.kind !== 'spell') {
+    return null;
+  }
+  return change.level ?? baseLevelOf(power, (name) => context.spellNamed(name)?.level ?? null);
 }

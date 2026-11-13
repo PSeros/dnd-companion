@@ -1,6 +1,6 @@
-import { asInventoryEntryId, type Inventory } from '@dnd/domain';
+import { asInventoryEntryId, type Inventory, NO_ITEM_MECHANICS } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { inventoryWithDefaults } from './storedInventory';
+import { customItemWithDefaults, inventoryWithDefaults } from './storedInventory';
 
 describe('inventoryWithDefaults', () => {
   it('Given ein alter eigener Gegenstand ohne Werte und „Neu“-Marke, When er gelesen wird, Then sind die Werte leer ergänzt', () => {
@@ -35,8 +35,17 @@ describe('inventoryWithDefaults', () => {
 
     const [entry] = inventoryWithDefaults(stored).entries;
 
-    expect([entry?.received, entry?.item.source === 'custom' && entry.item.custom]).toEqual([
+    expect([
+      entry?.received,
+      entry?.powersUsed,
+      entry?.variant,
+      entry?.scroll,
+      entry?.item.source === 'custom' && entry.item.custom,
+    ]).toEqual([
       false,
+      {},
+      null,
+      null,
       {
         name: 'Brief',
         category: 'gear',
@@ -49,9 +58,30 @@ describe('inventoryWithDefaults', () => {
         weapon: null,
         armor: null,
         bonus: null,
-        changes: [],
+        mechanics: NO_ITEM_MECHANICS,
         description: '',
       },
+    ]);
+  });
+
+  it('Given ein eigener Gegenstand mit passiven Werten und 3 Ladungen von früher, When er gelesen wird, Then sind es passive Werte und feste Ladungen', () => {
+    const custom = {
+      name: 'Ring',
+      category: 'ring',
+      rarity: 'rare',
+      weight: null,
+      attunement: true,
+      charges: 3,
+      container: false,
+      changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }],
+      description: '',
+    } as const;
+
+    const item = customItemWithDefaults(custom);
+
+    expect([item.charges, item.mechanics.passive]).toEqual([
+      { maximum: 3, recharge: null, start: 'full' },
+      [{ change: { kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 } }],
     ]);
   });
 });

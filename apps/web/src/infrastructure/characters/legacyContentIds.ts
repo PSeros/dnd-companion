@@ -12,13 +12,19 @@ import type {
 
 const LEGACY_PREFIX = /^(?:srd51|srd521|pack:[^:]+):/;
 const FEATURE_POOL_PREFIX = 'feature:';
+/** Der Extraktor lieferte die Umlaute zerlegt, die Kennung verlor sie; heute stimmt sie mit 2014 überein. */
+const RENAMED: Readonly<Record<string, string>> = {
+  '2024:zauberflugel': '2024:zauberfluegel',
+  '2024:geflugelte-stiefel': '2024:gefluegelte-stiefel',
+};
 
 /**
  * Früher hing die Kennung an der Quelle (`srd51:feuerball`, `pack:vault-2014:hexenpfeil`). Seit sie nur noch an
  * Regelversion und Kennung hängt, übersetzt der Adapter gespeicherte Verweise beim Lesen; gespeichert wird dann neu.
  */
 export function currentContentId(id: string, edition: Edition): string {
-  return id.replace(LEGACY_PREFIX, `${edition}:`);
+  const current = id.replace(LEGACY_PREFIX, `${edition}:`);
+  return RENAMED[current] ?? current;
 }
 
 export function buildWithCurrentIds(build: CharacterBuild, edition: Edition): CharacterBuild {

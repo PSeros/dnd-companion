@@ -1,6 +1,7 @@
 import {
   ABILITIES,
   ARMOR_CONDITIONS,
+  CREATURE_THREATS,
   D20_TESTS,
   D20_THREATS,
   DAMAGE_TYPES,
@@ -11,6 +12,7 @@ import {
   RECHARGE_TRIGGERS,
   REST_KINDS,
   SKILLS,
+  STAT_OPERATIONS,
   WEAPON_CONDITIONS,
 } from '@dnd/domain';
 import { z } from 'zod';
@@ -35,6 +37,30 @@ export const numberScaleSchema = z.union([
 export const diceScaleSchema = z.strictObject({ steps: z.record(level, dice) });
 
 const scalableNumber = z.union([bonus, numberScaleSchema]);
+
+const MAX_ABILITY_SCORE = 30;
+
+/** Ein Attributswert: `{ ability: constitution, value: 19, operation: atLeast }`; `maximum` nur bei `add` (Ionenstein) */
+const abilityScoreSchema = z
+  .strictObject({
+    ability: z.enum(ABILITIES),
+    value: z.int().min(-MAX_ABILITY_SCORE).max(MAX_ABILITY_SCORE),
+    operation: z.enum(STAT_OPERATIONS).default('add'),
+    maximum: z.int().min(1).max(MAX_ABILITY_SCORE).optional(),
+  })
+  .refine((score) => score.maximum === undefined || score.operation === 'add', {
+    message: 'maximum gilt nur mit operation add',
+  });
+
+/**
+ * Zusatzwürfel bei Waffentreffern; ohne `type` in der Schadensart der Waffe. Nur gegen eine Kreaturenart (`against`)
+ * oder bei einer natürlichen 20 steht er als Hinweis am Angriff.
+ */
+const weaponDiceFields = {
+  type: z.enum(DAMAGE_TYPES).optional(),
+  against: z.enum(CREATURE_THREATS).optional(),
+  onNatural20: z.literal(true).optional(),
+};
 const scalableD20 = z.union([bonus, dice, numberScaleSchema, diceScaleSchema]);
 
 /** Für welche W20-Würfe; jedes Feld schränkt ein, `{}` = alle. `against`: nur gegen das (Hinweis am Bogen). */
@@ -166,7 +192,8 @@ export const effectSchema = z
       .extend({ value: z.int().min(2).max(MAX_D20), proficientOnly: z.boolean().default(false) })
       .optional(),
     criticalRange: z.int().min(2).max(MAX_D20).optional(),
-    weaponDice: z.strictObject({ dice, type: z.enum(DAMAGE_TYPES).optional() }).optional(),
+    weaponDice: z.strictObject({ dice, ...weaponDiceFields }).optional(),
+    abilityScore: abilityScoreSchema.optional(),
     wildShape: wildShapeSchema.optional(),
     companion: z.strictObject({ hitPointsPerLevel: z.int().min(1).max(MAX_COUNT) }).optional(),
     when: z.enum([...ARMOR_CONDITIONS, ...WEAPON_CONDITIONS]).optional(),
@@ -197,12 +224,13 @@ function valueKeysOf(effect: Record<string, unknown>): string[] {
   return Object.keys(effect).filter((key) => !NOT_VALUES.has(key) && effect[key] !== undefined);
 }
 
-function hasScale(effect: Record<string, unknown>): boolean {
+export function hasScale(effect: Record<string, unknown>): boolean {
   return Object.values(effect).some((value) => typeof value === 'object' && value !== null && isScale(value));
 }
 
+/** `armorClassFormula` und `abilityScore` nennen auch ein Attribut, sind aber feste Werte. */
 function isScale(value: object): boolean {
-  return 'steps' in value || ('ability' in value && !('base' in value));
+  return 'steps' in value || ('ability' in value && !('base' in value) && !('value' in value));
 }
 
 /** Waffenwerte gelten nur mit Waffenbedingung, Zusatzwürfel mit oder ohne, alle anderen nur ohne */
@@ -258,7 +286,7 @@ export const changesSchema = z.strictObject({
   weaponDice: z
     .strictObject({
       dice: z.union([dice, diceScaleSchema]),
-      type: z.enum(DAMAGE_TYPES).optional(),
+      ...weaponDiceFields,
       when: z.enum(WEAPON_CONDITIONS).optional(),
     })
     .optional(),

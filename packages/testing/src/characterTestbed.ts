@@ -38,7 +38,15 @@ import {
   UpdateCharacterNotes,
   UpdateCharacterProfile,
 } from '@dnd/application';
-import { type CharacterBuild, type CharacterId, type Effect, EMPTY_BUILD, type UserId } from '@dnd/domain';
+import {
+  type CharacterBuild,
+  type CharacterId,
+  type Effect,
+  EMPTY_BUILD,
+  NO_ITEM_MECHANICS,
+  passiveMechanics,
+  type UserId,
+} from '@dnd/domain';
 import { aBackground, aClass, aFeature, anItem, aSpecies, aSpell } from './compendiumBuilders';
 import { CompendiumTestbed } from './compendiumTestbed';
 import type { CatalogContent } from './inMemoryCompendiumCatalog';
@@ -91,7 +99,7 @@ const armor = (type: 'light' | 'medium' | 'heavy' | 'shield', armorClass: number
   stealthDisadvantage: false,
 });
 
-/** Ausrüstung nach SRD 5.1: Rüstungen, eine Waffe, ein Rucksack samt Paket und ein magischer Ring */
+/** Ausrüstung nach SRD 5.1: Rüstungen, Waffen, ein Rucksack samt Paket, ein magischer Ring und Armschienen */
 export const CHARACTER_ITEMS = [
   anItem({ name: 'Kettenhemd', category: 'armor', weight: 10, armor: armor('medium', 13) }),
   anItem({ name: 'Schild', category: 'armor', weight: 3, armor: armor('shield', 2) }),
@@ -130,7 +138,37 @@ export const CHARACTER_ITEMS = [
     rarity: 'rare',
     attunement: true,
     weight: null,
-    changes: [{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }],
+    mechanics: passiveMechanics([{ kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }]),
+  }),
+  anItem({
+    name: 'Langbogen',
+    category: 'weapon',
+    weight: 1,
+    weapon: {
+      category: 'martial',
+      kind: 'ranged',
+      damage: { dice: '1W8', type: 'piercing' },
+      extraDamage: [],
+      ability: null,
+      versatileDice: null,
+      range: { normal: 45, long: 180 },
+      properties: ['ammunition', 'heavy', 'twoHanded'],
+      propertiesText: 'Geschosse (Reichweite 45/180), schwer, zweihändig',
+      mastery: null,
+    },
+  }),
+  anItem({
+    name: 'Armschienen des Bogenschützen',
+    slug: 'armschienen-des-bogenschuetzen',
+    category: 'wondrous',
+    rarity: 'uncommon',
+    attunement: true,
+    weight: null,
+    mechanics: {
+      ...NO_ITEM_MECHANICS,
+      passive: [{ change: { kind: 'weaponBonus', attack: 0, damage: 2, when: 'bow' } }],
+      grants: { ...NO_ITEM_MECHANICS.grants, weapons: ['Langbogen, Kurzbogen'] },
+    },
   }),
 ];
 

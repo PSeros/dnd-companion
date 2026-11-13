@@ -26,7 +26,7 @@ export { CreateCharacter, type CreateCharacterInput } from './characters/createC
 export { DeleteCharacter } from './characters/deleteCharacter';
 export type { EquippedSheet, InventoryEntryView, InventoryView } from './characters/equippedSheet';
 export { type CharacterView, GetCharacter } from './characters/getCharacter';
-export type { InventoryChange } from './characters/inventoryChange';
+export type { CopyChoice, InventoryChange } from './characters/inventoryChange';
 export { type CharacterSummary, ListMyCharacters } from './characters/listMyCharacters';
 export { LevelUpCharacter, type LevelUpCharacterInput, type LevelUpSpells } from './characters/levelUpCharacter';
 export { GetLevelUpOptions, type LevelUpOptions } from './characters/levelUpOptions';
@@ -34,6 +34,7 @@ export { RollAbilityScores } from './characters/rollAbilityScores';
 export { RollHitPoints } from './characters/rollHitPoints';
 export { DiceRoller, DIE_SIDES, type DieSides } from './dice/diceRoller';
 export type { SpellChange } from './characters/spellChange';
+export type { ItemRechargeRoll, ItemToggleRequest } from './characters/itemUse';
 export type { CastReach, RolledHitDie, StateChange } from './characters/stateChange';
 export { UpdateCharacter, type UpdateCharacterInput } from './characters/updateCharacter';
 export { UpdateCharacterNotes } from './characters/updateCharacterNotes';

@@ -1,4 +1,10 @@
-import { CampaignPermissionError, type CustomItem, type InventoryEntryId, NotEnoughCoinsError } from '@dnd/domain';
+import {
+  CampaignPermissionError,
+  type CustomItem,
+  type InventoryEntryId,
+  NO_ITEM_MECHANICS,
+  NotEnoughCoinsError,
+} from '@dnd/domain';
 import { CampaignItemsTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CampaignItemNotFoundError, CharacterNotFoundError } from '../errors';
@@ -26,7 +32,7 @@ const fang: CustomItem = {
   },
   armor: null,
   bonus: null,
-  changes: [],
+  mechanics: NO_ITEM_MECHANICS,
   description: 'Tropft.',
 };
 

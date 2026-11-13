@@ -24,4 +24,16 @@ describe('applyStatChanges', () => {
   it('setzt einen Festwert über alle anderen Änderungen hinweg', () => {
     expect(applyStatChanges(9, [speed('set', 0), speed('add', 3)])).toBe(0);
   });
+
+  it('Given +2 Stärke bis höchstens 20 auf 19, Then ist Stärke 20', () => {
+    expect(applyStatChanges(19, [{ kind: 'stat', stat: 'strength', operation: 'add', value: 2, maximum: 20 }])).toBe(
+      20,
+    );
+  });
+
+  it('Given +2 Stärke bis höchstens 20 auf 21, Then bleibt Stärke 21', () => {
+    expect(applyStatChanges(21, [{ kind: 'stat', stat: 'strength', operation: 'add', value: 2, maximum: 20 }])).toBe(
+      21,
+    );
+  });
 });

@@ -10,9 +10,12 @@ import {
   WEAPON_PROPERTIES,
   type WeaponStats,
 } from '../compendium/item';
+import { ARMOR_CONDITIONS, type ArmorCondition } from '../compendium/feature';
+import type { ItemCharges, ItemMechanics, RolledAmount } from '../compendium/itemMechanics';
 import { D20_TESTS, type D20Scope } from '../effects/d20Scope';
 import { type EffectChange, NUMERIC_STATS, STAT_OPERATIONS } from '../effects/effectChange';
 import { SKILLS } from '../proficiency/skill';
+import { RECHARGE_TRIGGERS } from '../rest/resourcePool';
 import { COINS } from './coins';
 import type { CustomItem } from './inventory';
 import { InvalidInventoryEntryError } from './inventoryCommands';
@@ -31,8 +34,11 @@ const MAX_SCORE = 30;
 const MAX_MAGIC_BONUS = 3;
 const MAX_STAT_CHANGE = 100;
 const MAX_D20_BONUS = 10;
+const MAX_DAMAGE_DIVISOR = 10;
 /** „1W8“, „2W6“, „1“ (Blasrohr) */
 const DICE = /^\d{1,2}(W\d{1,3})?$/;
+/** Gewürfelte Ladungen: „1W6+4“, „2W4“ */
+const ROLLED = /^\d{1,2}W\d{1,3}([+-]\d{1,3})?$/;
 
 /** Prüft einen selbst angelegten Gegenstand und kürzt Leerraum; wirft bei unsinnigen Werten. */
 export function validCustomItem(item: CustomItem): CustomItem {
@@ -49,7 +55,7 @@ function assertBasics(item: CustomItem): void {
   assert(ITEM_CATEGORIES.includes(item.category), 'category');
   assert(item.rarity === null || ITEM_RARITIES.includes(item.rarity), 'rarity');
   assert(item.weight === null || (item.weight >= 0 && item.weight <= MAX_WEIGHT_KG), 'weight');
-  assert(item.charges === null || isWholeNumber(item.charges, 1, MAX_CHARGES), 'charges');
+  assert(item.charges === null || isCharges(item.charges), 'charges');
   assert(item.cost === null || isCost(item.cost), 'cost');
 }
 
@@ -58,7 +64,43 @@ function assertMechanics(item: CustomItem): void {
   assert(item.bonus === null || isWholeNumber(item.bonus, 1, MAX_MAGIC_BONUS), 'bonus');
   assert(item.weapon === null || (item.category === 'weapon' && isWeapon(item.weapon)), 'weapon');
   assert(item.armor === null || (item.category === 'armor' && isArmor(item.armor)), 'armor');
-  assert(item.changes.length <= MAX_CHANGES && item.changes.every(isSupportedChange), 'changes');
+  assert(isSupportedMechanics(item.mechanics), 'mechanics');
+}
+
+function isCharges(charges: ItemCharges): boolean {
+  const { recharge, start, gainOnDamage } = charges;
+  return (
+    isWholeNumber(charges.maximum, 1, MAX_CHARGES) &&
+    (recharge === null ||
+      (RECHARGE_TRIGGERS.includes(recharge.on) && (recharge.amount === 'all' || isAmount(recharge.amount)))) &&
+    (start === 'full' || start === 'empty' || isRolled(start)) &&
+    (gainOnDamage === undefined || isWholeNumber(gainOnDamage.divisor, 1, MAX_DAMAGE_DIVISOR))
+  );
+}
+
+function isAmount(amount: number | RolledAmount): boolean {
+  return typeof amount === 'number' ? isWholeNumber(amount, 1, MAX_CHARGES) : isRolled(amount);
+}
+
+function isRolled(amount: RolledAmount): boolean {
+  return ROLLED.test(amount.dice);
+}
+
+/** Der Editor kennt bisher nur passive Werte. */
+function isSupportedMechanics(mechanics: ItemMechanics): boolean {
+  const { passive, grants } = mechanics;
+  return (
+    passive.length <= MAX_CHANGES &&
+    passive.every(({ change, when }) => isSupportedChange(change) && isArmorCondition(when)) &&
+    [mechanics.powers, mechanics.toggles, mechanics.variants].every((list) => list.length === 0) &&
+    mechanics.spellScroll === undefined &&
+    mechanics.unhinderedArmor === undefined &&
+    [grants.savingThrows, grants.skills, grants.weapons].every((list) => list.length === 0)
+  );
+}
+
+function isArmorCondition(when: ArmorCondition | undefined): boolean {
+  return when === undefined || ARMOR_CONDITIONS.includes(when);
 }
 
 function isCost(cost: ItemCost): boolean {

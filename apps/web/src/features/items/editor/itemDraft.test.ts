@@ -1,4 +1,4 @@
-import type { Item } from '@dnd/domain';
+import { type Item, NO_ITEM_MECHANICS } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
 import { customItemOf, draftFromTemplate, draftOf, EMPTY_DRAFT, type ItemDraft } from './itemDraft';
 
@@ -84,7 +84,7 @@ describe('draftFromTemplate', () => {
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
   } satisfies Item;
 

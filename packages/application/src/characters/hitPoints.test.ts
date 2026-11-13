@@ -1,4 +1,4 @@
-import { DeathSaveNotPossibleError, type InventoryEntryId, RestNotPossibleError } from '@dnd/domain';
+import { DeathSaveNotPossibleError, type InventoryEntryId, passiveMechanics, RestNotPossibleError } from '@dnd/domain';
 import { anItem, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import type { InventoryChange } from './inventoryChange';
@@ -97,7 +97,7 @@ describe('TP-Maximum mit Gegenständen', () => {
     rarity: 'rare',
     attunement: true,
     weight: null,
-    changes: [{ kind: 'stat', stat: 'hitPointMaximum', operation: 'add', value: 10 }],
+    mechanics: passiveMechanics([{ kind: 'stat', stat: 'hitPointMaximum', operation: 'add', value: 10 }]),
   });
 
   /** Ein Magier mit 7 TP, dessen eingestimmtes Amulett das Maximum auf 17 hebt */

@@ -23,9 +23,11 @@ import {
   type Item,
   type Monster,
   multiclassWeaponTraining,
+  ownChangesOf,
   type ResolvedBuild,
   resolveBuild,
   rulesetFor,
+  type SheetEquipment,
   type SheetInput,
   sheetInputOf,
   type WeaponAttack,
@@ -89,38 +91,44 @@ export function equippedSheet(character: EquippedCharacter, context: EquippedShe
   if (input === null) {
     return { sheet: null, inventory: inventoryView(character.inventory, { resolve, weight, encumbrance: null }) };
   }
+  const equipment = equipmentOf(character.inventory, resolve);
   const { sheet, encumbrance } = sheetWithEquipment(character, {
     input,
-    resolve,
+    equipment,
     resolved,
     weight,
     rule: context.encumbrance,
     form: context.form,
   });
-  const training = weaponTrainingOf(resolved, context.catalog);
-  return {
-    sheet,
-    inventory: inventoryView(character.inventory, {
-      resolve,
-      weight,
-      encumbrance,
-      attackOf: (item) => weaponAttackOf(item, sheet, { proficient: isTrainedWith(item, training) }),
-    }),
-  };
+  const training = [...weaponTrainingOf(resolved, context.catalog), ...equipment.proficiencies.weapons];
+  const attackOf = attacksWith(sheet, { training, effects: character.state.effects });
+  return { sheet, inventory: inventoryView(character.inventory, { resolve, weight, encumbrance, attackOf }) };
+}
+
+/** Übung aus Klasse und Gegenständen; was nur für eine Waffe gilt, kommt aus ihr selbst und ihren Schaltern. */
+function attacksWith(
+  sheet: DerivedSheet,
+  context: { readonly training: readonly string[]; readonly effects: CharacterState['effects'] },
+): (entry: InventoryEntry, item: Item) => WeaponAttack | null {
+  return (entry, item) =>
+    weaponAttackOf(item, sheet, {
+      proficient: isTrainedWith(item, context.training),
+      ownChanges: ownChangesOf(entry, item, context.effects),
+    });
 }
 
 function sheetWithEquipment(
   character: EquippedCharacter,
   context: {
     readonly input: SheetInput;
-    readonly resolve: EntryResolver;
+    readonly equipment: SheetEquipment;
     readonly resolved: ResolvedBuild;
     readonly weight: number;
     readonly rule: EncumbranceRule;
     readonly form: Monster | null;
   },
 ): { readonly sheet: DerivedSheet; readonly encumbrance: Encumbrance | null } {
-  const equipped = withEquipment(context.input, equipmentOf(character.inventory, context.resolve));
+  const equipped = withEquipment(context.input, context.equipment);
   // Ausrüstung verschmilzt mit der Gestalt oder fällt zu Boden; Belastung spielt dann keine Rolle.
   if (context.form !== null) {
     return {
@@ -176,13 +184,13 @@ function inventoryView(
     readonly resolve: EntryResolver;
     readonly weight: number;
     readonly encumbrance: Encumbrance | null;
-    readonly attackOf?: (item: Item) => WeaponAttack | null;
+    readonly attackOf?: (entry: InventoryEntry, item: Item) => WeaponAttack | null;
   },
 ): InventoryView {
   return {
     entries: inventory.entries.map((entry) => {
       const item = context.resolve(entry);
-      return { entry, item, attack: item === null ? null : (context.attackOf?.(item) ?? null) };
+      return { entry, item, attack: item === null ? null : (context.attackOf?.(entry, item) ?? null) };
     }),
     coins: inventory.coins,
     attuned: attunedCount(inventory),

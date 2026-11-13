@@ -11,7 +11,7 @@ export function itemPreviewFacts(item: Item, t: Translate): [string, string][] {
     ...fact('items.armorClass', item.armor === null ? null : armorSummary(item.armor, item.bonus, t)),
     ...fact('items.cost', item.cost === null ? null : costText(item.cost)),
     ...fact('items.weight', item.weight === null ? null : weightText(item.weight)),
-    ...fact('items.charges', item.charges === null ? null : String(item.charges)),
+    ...fact('items.charges', item.charges === null ? null : String(item.charges.maximum)),
   ];
 }
 

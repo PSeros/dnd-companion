@@ -1,16 +1,18 @@
-import type {
-  Ability,
-  ArmorType,
-  Coin,
-  CustomItem,
-  DamagePart,
-  DamageType,
-  EffectChange,
-  Item,
-  ItemCategory,
-  ItemRarity,
-  WeaponProperty,
-  WeaponStats,
+import {
+  type Ability,
+  type ArmorType,
+  type Coin,
+  type CustomItem,
+  type DamagePart,
+  type DamageType,
+  type EffectChange,
+  type Item,
+  type ItemCategory,
+  type ItemRarity,
+  passiveMechanics,
+  plainCharges,
+  type WeaponProperty,
+  type WeaponStats,
 } from '@dnd/domain';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -98,12 +100,12 @@ export function draftOf(item: CustomItem): ItemDraft {
     costAmount: numberText(item.cost?.amount ?? null),
     costCoin: item.cost?.coin ?? 'gp',
     attunement: item.attunement,
-    charges: numberText(item.charges),
+    charges: numberText(item.charges?.maximum ?? null),
     container: item.container,
     weapon: item.weapon === null ? EMPTY_WEAPON : weaponDraftOf(item.weapon),
     armor: item.armor === null ? EMPTY_ARMOR : armorDraftOf(item.armor),
     bonus: item.bonus,
-    changes: item.changes,
+    changes: item.mechanics.passive.map(({ change }) => change),
     description: item.description,
   };
 }
@@ -123,6 +125,7 @@ export function draftFromTemplate(current: ItemDraft, template: Item): ItemDraft
 /** Was gespeichert wird: nur die Werte, die zur Art passen. */
 export function customItemOf(draft: ItemDraft, t: Translate): CustomItem {
   const amount = optionalNumber(draft.costAmount);
+  const charges = optionalNumber(draft.charges);
   return {
     name: draft.name.trim(),
     category: draft.category,
@@ -130,12 +133,12 @@ export function customItemOf(draft: ItemDraft, t: Translate): CustomItem {
     weight: optionalNumber(draft.weight),
     cost: amount === null ? null : { amount, coin: draft.costCoin },
     attunement: draft.attunement,
-    charges: optionalNumber(draft.charges),
+    charges: charges === null ? null : plainCharges(charges),
     container: draft.container,
     weapon: draft.category === 'weapon' ? weaponOf(draft.weapon, t) : null,
     armor: draft.category === 'armor' ? armorOf(draft.armor) : null,
     bonus: draft.category === 'weapon' || draft.category === 'armor' ? draft.bonus : null,
-    changes: draft.changes,
+    mechanics: passiveMechanics(draft.changes),
     description: draft.description.trim(),
   };
 }

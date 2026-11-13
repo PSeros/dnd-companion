@@ -1,4 +1,5 @@
 import {
+  type CreatureThreat,
   type D20Scope,
   type DamageType,
   type EffectChange,
@@ -56,14 +57,24 @@ export function changesOf(apply: PackChanges): ConvertedChanges {
 
 /** Eine passive Wirkung; das Schema lässt genau einen Wert zu, die Reihenfolge hier ist darum gleichgültig. */
 export function sheetChangeOf(effect: PackEffect, name: string): Valued {
-  return (
-    formulaOrDefense(effect, name) ??
-    traitOf(effect) ??
-    d20EffectOf(effect) ??
-    (effect.armorClass === undefined ? null : statValued('armorClass', effect.armorClass)) ??
-    (effect.speed === undefined ? null : statValued('speed', effect.speed)) ??
-    statValued('hitPointMaximum', effect.hitPointMaximum ?? 0)
-  );
+  return formulaOrDefense(effect, name) ?? traitOf(effect) ?? d20EffectOf(effect) ?? statEffectOf(effect);
+}
+
+function statEffectOf(effect: PackEffect): Valued {
+  if (effect.abilityScore !== undefined) {
+    return fixed(abilityScoreOf(effect.abilityScore));
+  }
+  if (effect.armorClass !== undefined) {
+    return statValued('armorClass', effect.armorClass);
+  }
+  return effect.speed === undefined
+    ? statValued('hitPointMaximum', effect.hitPointMaximum ?? 0)
+    : statValued('speed', effect.speed);
+}
+
+function abilityScoreOf(score: NonNullable<PackEffect['abilityScore']>): EffectChange {
+  const { ability, operation, value, maximum } = score;
+  return { kind: 'stat', stat: ability, operation, value, ...(maximum === undefined ? {} : { maximum }) };
 }
 
 function formulaOrDefense(effect: PackEffect, name: string): Valued | null {
@@ -132,13 +143,17 @@ function weaponDiceValued(weaponDice: {
   readonly dice: string | DiceScale;
   readonly type?: DamageType;
   readonly when?: WeaponCondition;
+  readonly against?: CreatureThreat;
+  readonly onNatural20?: true;
 }): Valued {
-  const { dice, type, when } = weaponDice;
+  const { dice, type, when, against, onNatural20 } = weaponDice;
   const change: EffectChange = {
     kind: 'weaponDamageDice',
     dice: typeof dice === 'string' ? dice : firstStep(dice),
     damageType: type ?? null,
     ...(when === undefined ? {} : { when }),
+    ...(against === undefined ? {} : { against }),
+    ...(onNatural20 === undefined ? {} : { onNatural20 }),
   };
   return { change, value: typeof dice === 'string' ? null : scaledValueOf(dice) };
 }

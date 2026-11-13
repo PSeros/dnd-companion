@@ -92,6 +92,33 @@ describe('computeSheet – Waffenbonus aus Wirkungen', () => {
 
     expect(sheet.weaponEffects).toEqual([{ name: 'Probeschalter', attack: -2, damage: 4, when: 'rangedWeapon' }]);
   });
+
+  it('Given ein Gegenstand mit +2 Schaden für Bögen, Then zählt er zu den Waffenwirkungen', () => {
+    const bracers = {
+      name: 'Armschienen',
+      changes: [{ kind: 'weaponBonus', attack: 0, damage: 2, when: 'bow' }],
+    } as const;
+
+    const sheet = computeSheet(aCleric({ features: [bracers] }), rested, ruleset2014);
+
+    expect(sheet.weaponEffects).toEqual([{ name: 'Armschienen', attack: 0, damage: 2, when: 'bow' }]);
+  });
+
+  it('Given ein Waffenbonus nur ohne Rüstung, When eine Rüstung getragen wird, Then zählt er nicht', () => {
+    const unarmored = {
+      name: 'Probe',
+      changes: [{ kind: 'weaponBonus', attack: 1, damage: 0, when: 'meleeWeapon' }],
+      when: 'noArmor',
+    } as const;
+
+    const sheet = computeSheet(
+      aCleric({ features: [unarmored], armor: { body: 'light', shield: false } }),
+      rested,
+      ruleset2014,
+    );
+
+    expect(sheet.weaponEffects).toEqual([]);
+  });
 });
 
 describe('computeSheet – Bewegungsarten aus Wirkungen', () => {

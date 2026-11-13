@@ -1,4 +1,4 @@
-import { AttunementError, type InventoryEntryId, NotEnoughCoinsError } from '@dnd/domain';
+import { AttunementError, type InventoryEntryId, NO_ITEM_MECHANICS, NotEnoughCoinsError } from '@dnd/domain';
 import { CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError, CompendiumEntryNotFoundError } from '../errors';
@@ -79,6 +79,22 @@ describe('ChangeInventory', () => {
     });
   });
 
+  it('Given ein Langbogen ohne Übung, When eingestimmte Armschienen des Bogenschützen dazukommen, Then ist er geübt und macht 2 Schaden mehr', async () => {
+    const { view, change } = await aCharacterWith(add('2014:langbogen'), add('2014:armschienen-des-bogenschuetzen'));
+    const entries = (await view()).inventory.entries;
+    const bracers = entries.find((entry) => entry.item?.name === 'Armschienen des Bogenschützen')?.entry;
+    const bow = async () => (await view()).inventory.entries.find((entry) => entry.item?.name === 'Langbogen');
+    const before = (await bow())?.attack;
+
+    await change({ kind: 'setAttunement', entryId: bracers?.id as InventoryEntryId, attuned: true });
+
+    const after = (await bow())?.attack;
+    expect([before, after]).toMatchObject([
+      { proficient: false, damage: { modifier: 3 } },
+      { proficient: true, damage: { modifier: 5 } },
+    ]);
+  });
+
   it('Given eine Fackel, When sie eingestimmt werden soll, Then verlangt sie keine Einstimmung', async () => {
     const { view, change } = await aCharacterWith(add('2014:fackel'));
     const [torch] = (await view()).inventory.entries;
@@ -105,7 +121,7 @@ describe('ChangeInventory', () => {
         weapon: null,
         armor: null,
         bonus: null,
-        changes: [],
+        mechanics: NO_ITEM_MECHANICS,
         description: '',
       },
     });

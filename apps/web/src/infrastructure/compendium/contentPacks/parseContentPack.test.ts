@@ -788,9 +788,147 @@ describe('parseContentPack', () => {
       attunementRequirement: 'durch einen Zwerg',
       cost: { amount: 500, coin: 'gp' },
       variant: 'Kriegshammer',
-      charges: 3,
+      charges: { maximum: 3, recharge: null, start: 'full' },
       weapon: null,
     });
+  });
+
+  it('liest Ladungen mit Aufladen, Startbestand und Sammeln nach Schaden', () => {
+    const amulet = file(
+      'gegenstaende/seelenamulett.md',
+      '---',
+      'type: item',
+      'name: Seelenamulett',
+      'category: wondrous',
+      'rarity: rare',
+      'charges: { maximum: 20, recharge: { amount: 1W6+4 }, start: empty, gainOnDamage: 2 }',
+      '---',
+      'Sammelt.',
+    );
+
+    expect(aPack([amulet]).items[0]?.entry.charges).toEqual({
+      maximum: 20,
+      recharge: { on: 'dawn', amount: { dice: '1W6+4' } },
+      start: 'empty',
+      gainOnDamage: { divisor: 2 },
+    });
+  });
+
+  it('liest Eigenschaften mit Zauber, Wirkung in Höhe der Ladungen und dauerhafter Erhöhung', () => {
+    const staff = file(
+      'gegenstaende/probestab.md',
+      '---',
+      'type: item',
+      'name: Probestab',
+      'category: staff',
+      'rarity: rare',
+      'charges: 10',
+      'powers:',
+      '  - { name: Wunden heilen, spell: Wunden heilen, cost: { charges: 1, perLevelAbove: 1, maxLevel: 4 } }',
+      '  - name: Freisetzen',
+      '    cost: all',
+      '    uses: { count: 1, recharge: longRest }',
+      '    actions: [{ targets: { self: true }, temporaryHitPoints: spentCharges }]',
+      '  - { name: Studieren, cost: consume, adjustment: { abilityScore: { ability: constitution, value: 2, maximum: 22 } } }',
+      '  - { name: Rammen, cost: { min: 1, max: 3 } }',
+      '---',
+      'Ein Stab.',
+    );
+
+    expect(aPack([staff]).items[0]?.entry.mechanics.powers).toEqual([
+      {
+        name: 'Wunden heilen',
+        effect: { kind: 'spell', spell: 'Wunden heilen' },
+        cost: { kind: 'charges', amount: 1, perLevelAbove: 1, maxLevel: 4 },
+      },
+      {
+        name: 'Freisetzen',
+        effect: {
+          kind: 'actions',
+          actions: [
+            {
+              kind: 'temporaryHitPoints',
+              targets: { allies: 1, perSlotAbove: 0, self: true },
+              amount: 'spentCharges',
+            },
+          ],
+        },
+        cost: { kind: 'allCharges' },
+        uses: { count: 1, recharge: 'longRest' },
+      },
+      {
+        name: 'Studieren',
+        effect: {
+          kind: 'adjustment',
+          change: { kind: 'stat', stat: 'constitution', operation: 'add', value: 2, maximum: 22 },
+        },
+        cost: { kind: 'consume' },
+      },
+      { name: 'Rammen', effect: { kind: 'actions', actions: [] }, cost: { kind: 'chosenCharges', min: 1, max: 3 } },
+    ]);
+  });
+
+  it('liest passive Werte mit Bedingung, Schalter, Übungen und Sorten', () => {
+    const blade = file(
+      'gegenstaende/probeklinge.md',
+      '---',
+      'type: item',
+      'name: Probeklinge',
+      'category: weapon',
+      'rarity: rare',
+      'base: Langschwert',
+      'effects:',
+      '  - { armorClass: 1, when: noArmor }',
+      '  - { weaponDamage: 2, when: bow }',
+      '  - { weaponDice: { dice: 2W6, type: radiant, against: undead }, when: thisWeapon }',
+      'toggles: [{ apply: { weaponDice: { dice: 2W6, type: fire, when: thisWeapon } } }]',
+      'grants: { weapons: [Langschwert] }',
+      'variants:',
+      '  - { name: Feuer, effects: [{ resistance: fire }] }',
+      '  - { name: Kälte, effects: [{ resistance: cold }] }',
+      '---',
+      'Eine Klinge.',
+    );
+
+    const { mechanics } = aPack([blade]).items[0]?.entry ?? {};
+
+    expect([mechanics?.passive, mechanics?.toggles, mechanics?.grants, mechanics?.variants[1]]).toEqual([
+      [
+        { change: { kind: 'stat', stat: 'armorClass', operation: 'add', value: 1 }, when: 'noArmor' },
+        { change: { kind: 'weaponBonus', attack: 0, damage: 2, when: 'bow' } },
+        {
+          change: {
+            kind: 'weaponDamageDice',
+            dice: '2W6',
+            damageType: 'radiant',
+            when: 'thisWeapon',
+            against: 'undead',
+          },
+        },
+      ],
+      [{ changes: [{ kind: 'weaponDamageDice', dice: '2W6', damageType: 'fire', when: 'thisWeapon' }] }],
+      { savingThrows: [], skills: [], weapons: ['Langschwert'] },
+      {
+        name: 'Kälte',
+        passive: [{ change: { kind: 'damageDefense', defense: 'resistance', damageType: 'cold' } }],
+        powers: [],
+      },
+    ]);
+  });
+
+  it('meldet feste Werte des Zaubers an einer Eigenschaft ohne Zauber', () => {
+    const wand = file(
+      'gegenstaende/kaputt.md',
+      '---',
+      'type: item',
+      'name: Kaputt',
+      'category: wand',
+      'powers: [{ name: Blitz, saveDc: 15 }]',
+      '---',
+      'Text.',
+    );
+
+    expect(aPack([wand]).problems[0]?.message).toContain('nur zusammen mit spell');
   });
 
   it('liest eine eigene Waffe mit Werten wie in der Tabelle', () => {

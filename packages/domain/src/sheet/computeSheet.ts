@@ -15,7 +15,7 @@ import { spellAttackBonus, spellSaveDc } from '../spellcasting/spellcastingProgr
 import { d20AdjustmentFor, halfProficiencyFor, minimumRollFor } from './d20Adjustment';
 import { affectedValues } from './affectedValues';
 import type { AbilityValue, D20Value, DerivedSheet, OtherSpeeds, SkillValue, SpellcastingValue } from './derivedSheet';
-import type { SheetInput, WeaponEffect } from './sheetInput';
+import type { SheetFeature, SheetInput, WeaponEffect } from './sheetInput';
 import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
 import { conditionImmunitiesOf, criticalRangeOf, extraWeaponDamageOf, sensesOf } from './sheetTraits';
 
@@ -52,7 +52,11 @@ function sheetValues(input: SheetInput, state: CharacterState, ruleset: Ruleset)
     ...rollValues(context),
     ...survivalValues(context),
     ...spellcastingAndResources(context),
-    weaponEffects: [...input.weaponEffects, ...state.effects.flatMap(weaponEffectsOf)],
+    weaponEffects: [
+      ...input.weaponEffects,
+      ...activeFeatures(input).flatMap(weaponEffectsOf),
+      ...state.effects.flatMap(weaponEffectsOf),
+    ],
     extraWeaponDamage: extraWeaponDamageOf(context.changes),
     senses: sensesOf(context.changes),
     defenses: defensesOf(context.changes),
@@ -64,7 +68,7 @@ function sheetValues(input: SheetInput, state: CharacterState, ruleset: Ruleset)
   };
 }
 
-function weaponEffectsOf({ name, changes }: Effect): WeaponEffect[] {
+function weaponEffectsOf({ name, changes }: Pick<Effect, 'name' | 'changes'>): WeaponEffect[] {
   return changes.flatMap((change) =>
     change.kind === 'weaponBonus' ? [{ name, attack: change.attack, damage: change.damage, when: change.when }] : [],
   );
@@ -143,9 +147,7 @@ function spellcastingAndResources(context: SheetContext) {
 /** Zustände, gegen die der Charakter immun ist, bringen ihre Regeln nicht mit. */
 function collectChanges(input: SheetInput, state: CharacterState, ruleset: Ruleset): EffectChange[] {
   const own = [
-    ...input.features
-      .filter((feature) => armorConditionMet(feature.when, input.armor))
-      .flatMap((feature) => feature.changes),
+    ...activeFeatures(input).flatMap((feature) => feature.changes),
     ...state.effects.flatMap((effect) => effect.changes),
   ];
   const immune = new Set(conditionImmunitiesOf(own));
@@ -156,6 +158,11 @@ function collectChanges(input: SheetInput, state: CharacterState, ruleset: Rules
       .flatMap((condition) => ruleset.conditionChanges(condition)),
     ...ruleset.exhaustionChanges(state.exhaustion),
   ];
+}
+
+/** Merkmale, deren Rüstungsbedingung erfüllt ist */
+function activeFeatures(input: SheetInput): SheetFeature[] {
+  return input.features.filter((feature) => armorConditionMet(feature.when, input.armor));
 }
 
 function abilityValues(input: SheetInput, changes: readonly EffectChange[]): Readonly<Record<Ability, AbilityValue>> {

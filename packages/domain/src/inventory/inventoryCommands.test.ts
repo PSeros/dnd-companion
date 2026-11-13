@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Item } from '../compendium/item';
+import { NO_ITEM_MECHANICS, plainCharges } from '../compendium/itemMechanics';
 import { asInventoryEntryId, type InventoryEntryId } from '../shared/ids';
 import { EMPTY_INVENTORY, entryResolver, type Inventory, type InventoryEntry } from './inventory';
 import {
@@ -37,7 +38,7 @@ function anItem(changes: Partial<Item> & Pick<Item, 'slug'>): Item {
     container: null,
     contents: [],
     charges: null,
-    changes: [],
+    mechanics: NO_ITEM_MECHANICS,
     description: '',
     ...changes,
   };
@@ -47,7 +48,14 @@ const ITEMS = [
   anItem({ slug: 'rucksack', container: { capacity: 15, weightless: false } }),
   anItem({ slug: 'seil' }),
   anItem({ slug: 'ring-des-schutzes', category: 'ring', rarity: 'rare', attunement: true }),
-  anItem({ slug: 'zauberstab', category: 'wand', rarity: 'uncommon', charges: 7 }),
+  anItem({ slug: 'zauberstab', category: 'wand', rarity: 'uncommon', charges: plainCharges(7) }),
+  anItem({
+    slug: 'trank-des-widerstands',
+    category: 'potion',
+    rarity: 'uncommon',
+    mechanics: { ...NO_ITEM_MECHANICS, variants: [{ name: 'Feuer', passive: [], powers: [] }] },
+  }),
+  anItem({ slug: 'zauberschriftrolle', category: 'scroll', mechanics: { ...NO_ITEM_MECHANICS, spellScroll: true } }),
   anItem({ slug: 'kettenhemd', category: 'armor', armor: anArmor('medium') }),
   anItem({ slug: 'lederrustung', category: 'armor', armor: anArmor('light') }),
 ];
@@ -68,6 +76,9 @@ function anEntry(id: string, slug: string, changes: Partial<InventoryEntry> = {}
     attuned: false,
     favorite: false,
     chargesUsed: 0,
+    powersUsed: {},
+    variant: null,
+    scroll: null,
     received: false,
     ...changes,
   };
@@ -95,6 +106,27 @@ describe('addEntries', () => {
     const add = () => addEntries({ ...inventory }, [anEntry('e3', 'seil', { containerId: id('e2') })], resolve);
 
     expect(add).toThrow(InvalidContainerError);
+  });
+
+  it('Given ein Trank des Widerstands, When er mit der Sorte Feuer hinzukommt, Then trägt der Eintrag die Sorte', () => {
+    const result = addEntries(EMPTY_INVENTORY, [anEntry('t', 'trank-des-widerstands', { variant: 'Feuer' })], resolve);
+
+    expect(result.entries[0]?.variant).toBe('Feuer');
+  });
+
+  it('Given ein Trank des Widerstands, When er mit einer unbekannten Sorte hinzukommen soll, Then wird das abgelehnt', () => {
+    const add = () =>
+      addEntries(EMPTY_INVENTORY, [anEntry('t', 'trank-des-widerstands', { variant: 'Säure' })], resolve);
+
+    expect(add).toThrow(InvalidInventoryEntryError);
+  });
+
+  it('Given eine Schriftrolle mit Feuerball, When sie auf Grad 2 geschrieben sein soll, Then wird das abgelehnt', () => {
+    const scroll = { spell: { id: '2014:feuerball', name: 'Feuerball', level: 3 }, level: 2 };
+
+    const add = () => addEntries(EMPTY_INVENTORY, [anEntry('z', 'zauberschriftrolle', { scroll })], resolve);
+
+    expect(add).toThrow(InvalidInventoryEntryError);
   });
 
   it('Given ein leeres Inventar, When Ring und Seil an den Körper kommen, Then ist nur der Ring angelegt', () => {
@@ -248,12 +280,12 @@ const letterItem = {
   weight: null,
   cost: null,
   attunement: true,
-  charges: 3,
+  charges: plainCharges(3),
   container: true,
   weapon: null,
   armor: null,
   bonus: null,
-  changes: [],
+  mechanics: NO_ITEM_MECHANICS,
   description: '',
 } as const;
 
@@ -276,7 +308,7 @@ describe('reviseCustomItem', () => {
   it('Given ein eingestimmter Gegenstand mit 3 verbrauchten Ladungen, When er ohne Einstimmung und mit 1 Ladung gespeichert wird, Then passt der Zustand', () => {
     const result = reviseCustomItem(
       withLetter,
-      { entryId: id('c'), item: { ...letterItem, attunement: false, charges: 1 } },
+      { entryId: id('c'), item: { ...letterItem, attunement: false, charges: plainCharges(1) } },
       resolve,
     );
 
