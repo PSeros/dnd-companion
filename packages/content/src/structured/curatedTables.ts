@@ -64,3 +64,16 @@ export function withCuratedRanges(
     [...lines],
   );
 }
+
+/** Kuratierte Tabellen und Bereiche nach Eintrag */
+export interface CuratedText {
+  readonly tables: CuratedTables;
+  readonly ranges: Readonly<Record<string, readonly CuratedRange[]>>;
+}
+
+export const NO_CURATED_TEXT: CuratedText = { tables: {}, ranges: {} };
+
+/** Erst die erkannten Tabellen ersetzen, dann die Bereiche */
+export function withCuratedText(entry: string, lines: readonly string[], curated: CuratedText): string[] {
+  return withCuratedRanges(entry, withCuratedTables(entry, lines, curated.tables[entry]), curated.ranges[entry]);
+}

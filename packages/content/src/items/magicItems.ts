@@ -9,11 +9,12 @@ import {
   type RolledAmount,
   slugify,
 } from '@dnd/domain';
+import { type CuratedText, withCuratedText } from '../structured/curatedTables';
 import { parseHeading, type Heading, type StructuredDocument } from '../structured/structuredDocument';
 import { type TypedSection, typedSections } from '../structured/typedSections';
 import { toMarkdown } from '../text/markdown';
 import { rejoinParagraphs } from './equipmentDescriptions';
-import { CURATED_MAGIC_CONTAINERS, type CuratedItem, type CuratedItems } from './itemMechanics';
+import type { CuratedItem, CuratedItems } from './itemMechanics';
 import { type ItemTypeLine, parseItemTypeLine } from './itemTypeLine';
 
 export interface MagicItemContext {
@@ -23,6 +24,8 @@ export interface MagicItemContext {
   readonly mundane: readonly Item[];
   /** Mechanik und Korrekturen nach Kennung */
   readonly curated: CuratedItems;
+  /** Tabellen, die der Extraktor nicht sauber zerlegt, nach Kennung (siehe `withCuratedTables`) */
+  readonly text: CuratedText;
 }
 
 /** Ab einer Kapitelüberschrift (### …) gehört der Text nicht mehr zum letzten Gegenstand der Liste. */
@@ -49,15 +52,20 @@ function magicItemsOf(section: TypedSection, context: MagicItemContext): Item[] 
   const stem = section.name.replace(VARIANT_SUFFIX, '');
   const separator = section.name.includes(', +1') ? ', ' : ' ';
   return type.bonusRarities.map(({ bonus, rarity }) => {
-    const name = `${stem}${separator}+${bonus}`;
-    return { ...item, ...identity(name, context), rarity, bonus };
+    const fields = identity(`${stem}${separator}+${bonus}`, context);
+    // Wo der Bonus nicht Angriff oder RK betrifft (Zauberstab des Kriegsmagiers), kuratiert jede Stufe ihre Mechanik.
+    const mechanics = context.curated[fields.slug]?.mechanics ?? item.mechanics;
+    return { ...item, ...fields, rarity, bonus, mechanics };
   });
 }
 
 function baseMagicItem(section: TypedSection, type: ItemTypeLine, context: MagicItemContext): Item {
   const identityFields = identity(section.name, context);
   const description = toMarkdown(
-    rejoinParagraphs([...(type.rest === '' ? [] : [type.rest, '']), ...withinList(section.lines)]),
+    rejoinParagraphs([
+      ...(type.rest === '' ? [] : [type.rest, '']),
+      ...curatedLines(identityFields.slug, section, context),
+    ]),
   ).trim();
   const base = baseItemFor(type, { description, mundane: context.mundane });
   const curated: CuratedItem = context.curated[identityFields.slug] ?? {};
@@ -70,7 +78,7 @@ function baseMagicItem(section: TypedSection, type: ItemTypeLine, context: Magic
     attunementRequirement: type.attunementRequirement,
     cost: null,
     bundle: 1,
-    ...physicalFields(identityFields.slug, base),
+    ...physicalFields(base, curated),
     bonus: curated.bonus === undefined ? bonusIn(description, { category: type.category, base }) : curated.bonus,
     contents: [],
     charges: curated.charges === undefined ? chargesIn(description) : curated.charges,
@@ -79,13 +87,28 @@ function baseMagicItem(section: TypedSection, type: ItemTypeLine, context: Magic
   };
 }
 
-/** Gewicht und Werte kommen von der genannten Grundwaffe bzw. -rüstung, bei magischen Behältern aus der Kuration. */
-function physicalFields(slug: string, base: Item | null): Pick<Item, 'weight' | 'weapon' | 'armor' | 'container'> {
-  const magicContainer = CURATED_MAGIC_CONTAINERS[slug];
-  if (magicContainer !== undefined) {
-    return { weight: magicContainer.weight, weapon: null, armor: null, container: magicContainer.container };
+/**
+ * Gewicht und Werte kommen von der genannten Grundwaffe bzw. -rüstung, bei magischen Behältern aus der Kuration. Die
+ * Kuration ersetzt einzelne Waffenwerte, die der Gegenstand ändert.
+ */
+function physicalFields(
+  base: Item | null,
+  curated: CuratedItem,
+): Pick<Item, 'weight' | 'weapon' | 'armor' | 'container'> {
+  if (curated.container !== undefined) {
+    return { weight: curated.container.weight, weapon: null, armor: null, container: curated.container.container };
   }
-  return { weight: base?.weight ?? null, weapon: base?.weapon ?? null, armor: base?.armor ?? null, container: null };
+  const weapon = base?.weapon ?? null;
+  return {
+    weight: base?.weight ?? null,
+    weapon: weapon === null ? null : { ...weapon, ...curated.weapon },
+    armor: base?.armor ?? null,
+    container: null,
+  };
+}
+
+function curatedLines(slug: string, section: TypedSection, context: MagicItemContext): string[] {
+  return withCuratedText(slug, withinList(section.lines), context.text);
 }
 
 /** Zusammengesetzt, damit zerlegte Umlaute aus dem Extraktor die Kennung nicht verändern (Zauberflügel) */
@@ -107,19 +130,21 @@ const BASE_ALIASES: ReadonlyMap<string, string> = new Map([
   [normalizeSearchText('Plattenpanzer oder Ritterrüstung'), 'Ritterrüstung'],
 ]);
 
-const QUARTERSTAFF = 'Kampfstab';
-const SERVES_AS_QUARTERSTAFF = /als magischer Kampfstab (?:geführt|verwendet) werden/;
+/** Stäbe als Kampfstab, das Zepter der herrschaftlichen Macht als Streitkolben */
+const SERVES_AS_WEAPON = /als magischer (Kampfstab|Streitkolben) (?:geführt|verwendet|verwendbar)/;
+/** 2024 steht der Stab der Verkümmerung unter den Zauberstäben. */
+const WEAPON_LIKE: ReadonlySet<ItemTypeLine['category']> = new Set(['staff', 'rod', 'wand']);
 
 /**
  * Nennt die Art genau eine Waffe oder Rüstung („Schuppenpanzer“, „Schild“), übernimmt der Gegenstand ihre Werte. Ein
- * Stab, der als Kampfstab taugt, bekommt dessen Werte.
+ * Stab oder Zepter, das als Waffe taugt, bekommt deren Werte.
  */
 function baseItemFor(
   type: ItemTypeLine,
   context: { readonly description: string; readonly mundane: readonly Item[] },
 ): Item | null {
-  if (type.category === 'staff' && SERVES_AS_QUARTERSTAFF.test(context.description)) {
-    return context.mundane.find((item) => item.name === QUARTERSTAFF && item.weapon !== null) ?? null;
+  if (WEAPON_LIKE.has(type.category)) {
+    return servedWeapon(context);
   }
   if (type.variant === null || (type.category !== 'weapon' && type.category !== 'armor')) {
     return null;
@@ -132,6 +157,13 @@ function baseItemFor(
       (type.category === 'weapon' ? item.weapon !== null : item.armor !== null),
   );
   return matches.length === 1 ? (matches[0] ?? null) : null;
+}
+
+function servedWeapon(context: { readonly description: string; readonly mundane: readonly Item[] }): Item | null {
+  const servesAs = SERVES_AS_WEAPON.exec(context.description)?.[1];
+  return servesAs === undefined
+    ? null
+    : (context.mundane.find((item) => item.name === servesAs && item.weapon !== null) ?? null);
 }
 
 const BONUS = /(?:Bonus von )?\+(\d) auf (?:die|deine) (?:RK|Rüstungsklasse)|\+(\d) auf Angriffs- und Schadenswürfe/;

@@ -1,4 +1,4 @@
-import type { ItemSpellView } from '@dnd/application';
+import type { ItemSpellView, MonsterSummary } from '@dnd/application';
 import {
   baseLevelOf,
   chargesLeft,
@@ -73,6 +73,8 @@ export interface ItemUseContext {
   /** null, solange keine Klasse gewählt ist: Dann gibt es keine Dialoge mit Zielen. */
   readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'> | null;
   readonly itemSpells: readonly ItemSpellView[];
+  /** Die Wesen, die Eigenschaften der Gegenstände rufen (Horn von Walhalla) */
+  readonly itemCreatures: readonly MonsterSummary[];
   readonly effects: readonly Pick<Effect, 'id'>[];
   /** In Tiergestalt wird nicht gezaubert. */
   readonly castingBlocked: boolean;
@@ -266,7 +268,9 @@ function effectDialogOf(
     return null;
   }
   const actions = withSpentCharges(effect.actions, spentPreview(power, context.remaining));
-  return castDialogOf({ mechanics: { ...NO_ENTRY_MECHANICS, actions }, duration: '' }, { summons: [], sheet, t });
+  const creatures = actions.flatMap((action) => (action.kind === 'summon' ? action.creatures : []));
+  const summons = context.itemCreatures.filter(({ name }) => creatures.includes(name));
+  return castDialogOf({ mechanics: { ...NO_ENTRY_MECHANICS, actions }, duration: '' }, { summons, sheet, t });
 }
 
 /** Die Ladungen, die ein Benutzen verbraucht, für Beträge wie die temporären TP des Seelenamuletts */

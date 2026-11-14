@@ -29,19 +29,19 @@ export function summonedCreatures(curated: CuratedSpellMechanics): readonly stri
 
 // Bausteine. Dauern in Runden: 1 Minute = 10, 10 Minuten = 100; ab einer Stunde läuft nichts herunter.
 
-const ONE_ROUND = 1;
-const ONE_MINUTE = 10;
-const TEN_MINUTES = 100;
+export const ONE_ROUND = 1;
+export const ONE_MINUTE = 10;
+export const TEN_MINUTES = 100;
 
 export const ONE_ALLY: ActionTargets = { allies: 1, perSlotAbove: 0 };
 export const SELF: ActionTargets = { allies: 1, perSlotAbove: 0, self: true };
-const ANY_ALLIES: ActionTargets = { allies: ANY_NUMBER_OF_ALLIES, perSlotAbove: 0 };
+export const ANY_ALLIES: ActionTargets = { allies: ANY_NUMBER_OF_ALLIES, perSlotAbove: 0 };
 
-function allies(count: number, perSlotAbove: number): ActionTargets {
+export function allies(count: number, perSlotAbove: number): ActionTargets {
   return { allies: count, perSlotAbove };
 }
 
-function concentration(rounds: number | null): ActionDuration {
+export function concentration(rounds: number | null): ActionDuration {
   return { concentration: true, rounds };
 }
 
@@ -50,7 +50,7 @@ export function lasting(rounds: number | null): ActionDuration {
 }
 
 /** 8 oder 24 Stunden ohne Konzentration: endet spätestens mit der langen Rast */
-const UNTIL_LONG_REST: ActionDuration = { concentration: false, rounds: null, endsOnRest: 'longRest' };
+export const UNTIL_LONG_REST: ActionDuration = { concentration: false, rounds: null, endsOnRest: 'longRest' };
 
 function spell(...actions: EntryAction[]): EntryMechanics {
   return { ...NO_ENTRY_MECHANICS, actions };
@@ -65,15 +65,15 @@ export function effect(
 }
 
 /** Nur ein Zeichen mit Dauer und Konzentration: Die Wirkung selbst rechnet die App nicht. */
-function marker(targets: ActionTargets, duration: ActionDuration): EntryAction {
+export function marker(targets: ActionTargets, duration: ActionDuration): EntryAction {
   return effect(targets, duration, []);
 }
 
-function withCondition(action: EntryAction, condition: EffectCondition): EntryAction {
+export function withCondition(action: EntryAction, condition: EffectCondition): EntryAction {
   return action.kind === 'effect' ? { ...action, condition } : action;
 }
 
-function withVariants(action: EntryAction, variants: readonly EffectVariant[]): EntryAction {
+export function withVariants(action: EntryAction, variants: readonly EffectVariant[]): EntryAction {
   return action.kind === 'effect' ? { ...action, variants } : action;
 }
 
@@ -81,7 +81,7 @@ export function heal(targets: ActionTargets, amount: 'entered' | number): EntryA
   return { kind: 'heal', targets, amount };
 }
 
-function cure(targets: ActionTargets, conditions: readonly EffectCondition[], pick: 'one' | 'all'): EntryAction {
+export function cure(targets: ActionTargets, conditions: readonly EffectCondition[], pick: 'one' | 'all'): EntryAction {
   return { kind: 'removeConditions', targets, conditions, pick };
 }
 
@@ -89,11 +89,11 @@ export function add(stat: NumericStat, value: number): EffectChange {
   return { kind: 'stat', stat, operation: 'add', value };
 }
 
-function advantage(scope: D20Scope): EffectChange {
+export function advantage(scope: D20Scope): EffectChange {
   return { kind: 'rollMode', scope, mode: 'advantage' };
 }
 
-function disadvantage(scope: D20Scope): EffectChange {
+export function disadvantage(scope: D20Scope): EffectChange {
   return { kind: 'rollMode', scope, mode: 'disadvantage' };
 }
 
@@ -101,15 +101,15 @@ export function resistance(damageType: DamageType | 'all'): EffectChange {
   return { kind: 'damageDefense', defense: 'resistance', damageType };
 }
 
-function immunity(damageType: DamageType): EffectChange {
+export function immunity(damageType: DamageType): EffectChange {
   return { kind: 'damageDefense', defense: 'immunity', damageType };
 }
 
-function immuneTo(condition: EffectCondition): EffectChange {
+export function immuneTo(condition: EffectCondition): EffectChange {
   return { kind: 'conditionImmunity', condition };
 }
 
-function speed(mode: SpecialMovementMode, value: number | 'walking'): EffectChange {
+export function speed(mode: SpecialMovementMode, value: number | 'walking'): EffectChange {
   return { kind: 'movement', mode, value };
 }
 
@@ -120,7 +120,7 @@ function weaponBonus(value: number): readonly EffectChange[] {
   ];
 }
 
-const PHYSICAL_RESISTANCES = [resistance('bludgeoning'), resistance('piercing'), resistance('slashing')];
+export const PHYSICAL_RESISTANCES = [resistance('bludgeoning'), resistance('piercing'), resistance('slashing')];
 
 const SKILL_NAMES: Readonly<Record<Skill, string>> = {
   acrobatics: 'Akrobatik',

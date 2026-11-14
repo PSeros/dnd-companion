@@ -1353,6 +1353,7 @@
       },
       "conditional": {
         "advantage": "Vorteil {against}",
+        "bonus": "{bonus} {against}",
         "disadvantage": "Nachteil {against}"
       },
       "halfProficient": "halbe Übung",

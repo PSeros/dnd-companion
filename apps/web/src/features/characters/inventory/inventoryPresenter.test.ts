@@ -9,7 +9,7 @@ import type { ItemUseContext } from './itemPowersPresenter';
 const t = (key: string, values?: Record<string, string | number>) =>
   values === undefined ? key : `${key}(${Object.values(values).join(',')})`;
 
-const use: ItemUseContext = { sheet: null, itemSpells: [], effects: [], castingBlocked: false, t };
+const use: ItemUseContext = { sheet: null, itemSpells: [], itemCreatures: [], effects: [], castingBlocked: false, t };
 
 function aView(id: string, item = anItem({ name: id }), changes: Partial<InventoryEntry> = {}): InventoryEntryView {
   return {

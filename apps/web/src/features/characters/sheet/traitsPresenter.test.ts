@@ -49,6 +49,14 @@ describe('conditionalTexts', () => {
       'characters.sheet.conditional.advantage(itemEditor.effects.threats.poison())',
     ]);
   });
+
+  it('Given +4 nur beim Türen-Aufbrechen, Then nennt der Hinweis den Bonus', () => {
+    const value = { conditional: [{ bonus: 4, against: 'breakingDoors' }] } as unknown as D20Value;
+
+    expect(conditionalTexts(value, t)).toEqual([
+      'characters.sheet.conditional.bonus(+4|itemEditor.effects.threats.breakingDoors())',
+    ]);
+  });
 });
 
 describe('rollHints', () => {

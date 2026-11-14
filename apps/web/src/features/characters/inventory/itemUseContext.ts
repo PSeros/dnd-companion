@@ -9,6 +9,7 @@ export function itemUseContextOf(view: CharacterView, t: Translate): ItemUseCont
   return {
     sheet: view.sheet,
     itemSpells: view.itemSpells,
+    itemCreatures: view.itemCreatures,
     effects: view.character.state.effects,
     castingBlocked: view.wildShape?.castingBlocked === true,
     t,

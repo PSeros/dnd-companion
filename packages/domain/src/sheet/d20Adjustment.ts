@@ -2,11 +2,10 @@ import { combineRollModes, type RollMode } from '../dice/diceRoll';
 import { type D20Test, type D20Threat, scopeApplies, scopeAppliesAgainst } from '../effects/d20Scope';
 import type { EffectChange, HalfRounding } from '../effects/effectChange';
 
-/** Ein Vorteil oder Nachteil, der nur gegen etwas Bestimmtes gilt; der Bogen nennt ihn, rechnet ihn aber nicht ein. */
-export interface ConditionalRoll {
-  readonly mode: 'advantage' | 'disadvantage';
-  readonly against: D20Threat;
-}
+/** Vorteil, Nachteil oder Bonus, der nur gegen etwas Bestimmtes gilt; der Bogen nennt ihn, rechnet ihn aber nicht ein. */
+export type ConditionalRoll =
+  | { readonly mode: 'advantage' | 'disadvantage'; readonly against: D20Threat }
+  | { readonly bonus: number; readonly against: D20Threat };
 
 /** Alles, was Effekte an einer W20-Prüfung ändern */
 export interface D20Adjustment {
@@ -30,11 +29,18 @@ export function d20AdjustmentFor(changes: readonly EffectChange[], test: D20Test
 }
 
 function conditionalRolls(changes: readonly EffectChange[], test: D20Test): ConditionalRoll[] {
-  return changes.flatMap((change) =>
-    change.kind === 'rollMode' && change.scope.against !== undefined && scopeAppliesAgainst(change.scope, test)
-      ? [{ mode: change.mode, against: change.scope.against }]
-      : [],
-  );
+  return changes.flatMap((change) => conditionalRollOf(change, test));
+}
+
+function conditionalRollOf(change: EffectChange, test: D20Test): ConditionalRoll[] {
+  if (change.kind !== 'rollMode' && change.kind !== 'd20Bonus') {
+    return [];
+  }
+  const { against } = change.scope;
+  if (against === undefined || !scopeAppliesAgainst(change.scope, test)) {
+    return [];
+  }
+  return [change.kind === 'rollMode' ? { mode: change.mode, against } : { bonus: change.amount, against }];
 }
 
 /** Halbe Übung für die Prüfung; gelten beide Rundungen, gewinnt die aufgerundete. */

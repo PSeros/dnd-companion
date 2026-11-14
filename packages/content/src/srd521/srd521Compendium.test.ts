@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { CHARACTER_CLASSES, CONDITION_KEYS, SPELLCASTING_CLASSES } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { itemSpellNames } from '../items/itemMechanics';
+import { itemCreatureNames, itemSpellNames } from '../items/itemMechanics';
 import { summonedCreatures } from '../spells/spellMechanics';
 import { SRD521_ITEM_MECHANICS } from './itemMechanics';
 import { SRD521_SPELL_MECHANICS } from './spellMechanics';
@@ -190,14 +190,17 @@ describe('buildSrd521Compendium (gesamtes deutsches SRD 5.2.1)', () => {
   describe('Gegenstände', () => {
     const item = (name: string) => compendium.items.find((candidate) => candidate.name === name);
 
-    it('kennt jeden kuratierten Gegenstand und jeden Zauber, den er wirkt', () => {
+    it('kennt jeden kuratierten Gegenstand, jeden Zauber, den er wirkt, und jedes Wesen, das er ruft', () => {
       const slugs = new Set(compendium.items.map(({ slug }) => slug));
-      const spells = new Set(compendium.spells.map(({ name }) => name));
+      // Wie in den erzeugten Datenmodulen: Umlaute zusammengesetzt
+      const spells = new Set(compendium.spells.map(({ name }) => name.normalize('NFC')));
+      const monsters = new Set(compendium.monsters.map(({ name }) => name));
 
       expect([
         Object.keys(SRD521_ITEM_MECHANICS).filter((slug) => !slugs.has(slug)),
         itemSpellNames(SRD521_ITEM_MECHANICS).filter((name) => !spells.has(name)),
-      ]).toEqual([[], []]);
+        itemCreatureNames(SRD521_ITEM_MECHANICS).filter((name) => !monsters.has(name)),
+      ]).toEqual([[], [], []]);
     });
 
     it('enthält Ausrüstung und magische Gegenstände mit eindeutigen Kennungen', () => {

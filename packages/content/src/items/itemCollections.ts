@@ -1,4 +1,5 @@
 import type { Item } from '@dnd/domain';
+import type { CuratedItems } from './itemMechanics';
 
 /**
  * Manche Gegenstände stehen in der Ausrüstung und unter den magischen Gegenständen (Heiltrank). Dann gilt der magische
@@ -30,5 +31,20 @@ function withPackWeights(items: readonly Item[]): Item[] {
       0,
     );
     return { ...item, weight: Math.round(weight * 100) / 100 };
+  });
+}
+
+/** Nichtmagische Ausrüstung mit Wirkung (Gegengift, Heilerausrüstung): Mechanik und Ladungen aus der Kuration */
+export function withCuratedGear(mundane: readonly Item[], curated: CuratedItems): Item[] {
+  return mundane.map((item) => {
+    const entry = curated[item.slug];
+    if (entry === undefined) {
+      return item;
+    }
+    return {
+      ...item,
+      mechanics: entry.mechanics ?? item.mechanics,
+      charges: entry.charges === undefined ? item.charges : entry.charges,
+    };
   });
 }

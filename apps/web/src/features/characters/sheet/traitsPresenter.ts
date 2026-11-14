@@ -1,5 +1,6 @@
 import { type D20Value, type DamageType, type DerivedSheet, SENSES } from '@dnd/domain';
 import { speedText } from '../../compendium/presenters/characterOptionLabels';
+import { signed } from '../wizard/wizardLabels';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -35,11 +36,14 @@ export function traitRows(sheet: DerivedSheet, t: Translate): TraitRow[] {
   );
 }
 
-/** „Vorteil gegen Gift“: was nur gegen etwas Bestimmtes gilt und darum nicht in der Zahl steckt */
+/** „Vorteil gegen Gift“, „+4 zum Aufbrechen von Türen“: was nur gegen etwas gilt und darum nicht in der Zahl steckt */
 export function conditionalTexts(value: Pick<D20Value, 'conditional'>, t: Translate): string[] {
-  return value.conditional.map(({ mode, against }) =>
-    t(`characters.sheet.conditional.${mode}`, { against: t(`itemEditor.effects.threats.${against}`) }),
-  );
+  return value.conditional.map((roll) => {
+    const against = t(`itemEditor.effects.threats.${roll.against}`);
+    return 'mode' in roll
+      ? t(`characters.sheet.conditional.${roll.mode}`, { against })
+      : t('characters.sheet.conditional.bonus', { bonus: signed(roll.bonus), against });
+  });
 }
 
 export interface RollHint {

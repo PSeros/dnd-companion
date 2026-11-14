@@ -132,7 +132,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -165,7 +176,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Ebenenwechsel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Ebenenwechsel"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -374,7 +396,21 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "immunity",
+            "damageType": "poison"
+          }
+        },
+        {
+          "change": {
+            "kind": "conditionImmunity",
+            "condition": "poisoned"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -923,7 +959,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Person bezaubern",
+          "effect": {
+            "kind": "spell",
+            "spell": "Person bezaubern",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -1158,7 +1207,32 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Beleben",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 10
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -1393,10 +1467,28 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 12,
+      "recharge": null,
+      "start": {
+        "dice": "3W4"
+      }
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Bohne pflanzen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -1405,7 +1497,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "In diesem schweren Stoffbeutel befinden sich 3W4 getrocknete Bohnen. Der Beutel wiegt 250 Gramm plus 125 Gramm für jede darin enthaltene Bohne.\n\nWenn du den Inhalt des Beutels auf den Boden ausleerst, explodieren die Bohnen in einem Radius von drei Metern. Jede Kreatur im Wirkungsbereich − einschließlich dir − muss einen SG-15-Geschicklichkeitsrettungswurf ausführen. Scheitert der Wurf, erleidet sie 5W4 Feuerschaden, anderenfalls die Hälfte. Das Feuer entzündet brennbare Gegenstände in der Umgebung, die nicht getragen oder gehalten werden.\n\nWenn du eine Bohne aus dem Beutel nimmst, sie in Erde oder Sand einpflanzt und bewässerst, produziert die Bohne eine Minute nach dem Pflanzen einen Effekt an der Stelle, wo sie gepflanzt wurde. Der SL kann einen Effekt aus der folgenden Tabelle auswählen, zufällig bestimmen oder einen Effekt erschaffen.\n\n| W100 | Effekt |\n| --- | --- |\n| 1 | 5W4 Pilze sprießen. Wenn eine Kreatur einen Pilz isst, würfle mit einem beliebigen Würfel. Bei einem ungeraden Ergebnis muss die Kreatur, die den Pilz gegessen hat, einen SG-15-Konstitutionsrettungswurf bestehen, oder sie erleidet 5W6 Giftschaden und ist eine Stunde lang vergiftet. Bei einem geraden Ergebnis erhält die Kreatur, die den Pilz gegessen hat, eine Stunde lang 5W6 temporäre Trefferpunkte. |\n| 2–10 | Ein Geysir bricht aus und speit 1W12 Runden lang Wasser, Bier, Beerensaft, Tee, Essig, Wein oder Öl (der SL entscheidet) neun Meter weit in die Höhe. |\n\n11–20 Ein Baumhirte sprießt. Es besteht eine\n\n50-prozentige Wahrscheinlichkeit, dass der Baumhirte chaotisch böse ist und angreift.\n\n21–30 Eine belebte, unbewegliche Steinstatue deiner selbst wächst aus dem Boden. Sie bedroht dich verbal. Wenn du die Statue verlässt und andere sich ihr nähern, beschreibt sie dich als den schlimmsten Schurken und weist die Neuankömmlinge an, dich zu finden und anzugreifen. Wenn du dich auf derselben Existenzebene wie die Statue befindest, weiß sie, wo du bist. Die Statue wird nach 24 Stunden unbelebt.\n\n31–40 Ein Lagerfeuer mit blauen Flammen erscheint und brennt 24 Stunden lang (oder bis es gelöscht wird).\n\n41–50 1W6+6 Kreischer sprießen. 51–60 1W4+8 grellrosa Kröten kriechen hervor. Wenn eine Kröte berührt wird, verwandelt sie sich in ein großes oder kleineres Monster, das der SL bestimmt. Das Monster existiert eine Minute lang und verschwindet dann in einer hellrosa Rauchwolke.\n\n61–70 Ein hungriger Landhai gräbt sich an die Oberfläche und greift an. W100 Effekt\n\n71–80 Ein Obstbaum wächst. Er trägt 1W10+20 Früchte, wovon 1W8 Früchte wie zufällig bestimmte magische Tränke wirken. Eine Frucht wirkt wie ein trinkbares Gift, das der SL bestimmt. Der Baum verschwindet nach einer Stunde. Gepflückte Früchte bleiben zurück und behalten 30 Tage lang etwaige Magie.\n\n81–90 Ein Nest mit 1W4+3 Eiern erscheint. Jede\n\nKreatur, die ein Ei isst, muss einen SG-20-Konstitutionsrettungswurf ausführen. Bei einem erfolgreichen Rettungswurf erhöht die jeweilige Kreatur ihren niedrigsten Attributswert dauerhaft um 1, wobei sie zufällig zwischen gleich niedrigen Werten auswählt. Scheitert der Wurf, erleidet die Kreatur durch eine interne magische Explosion 10W6 Energieschaden.\n\n91–99 Eine Pyramide mit einer quadratischen Basis\n\n|  | von 18 Metern Kantenlänge bricht hervor. |\n| --- | --- |\n|  | Im Inneren befindet sich ein Sarkophag mit einem Mumienfürsten. Die Pyramide ist der Hort des Mumienfürsten und der Sarkophag enthält Schätze, die der SL bestimmt. |\n| 100 | Eine riesige Bohnenranke sprießt aus dem Boden und wächst auf eine Höhe heran, die der SL bestimmt. Das obere Ende führt an einen Ort, den der SL bestimmt. Der Ort kann beispielsweise eine herrliche Aussicht, das Schloss eines Wolkenriesen oder eine andere Existenzebene sein. |"
+    "description": "In diesem schweren Stoffbeutel befinden sich 3W4 getrocknete Bohnen. Der Beutel wiegt 250 Gramm plus 125 Gramm für jede darin enthaltene Bohne.\n\nWenn du den Inhalt des Beutels auf den Boden ausleerst, explodieren die Bohnen in einem Radius von drei Metern. Jede Kreatur im Wirkungsbereich − einschließlich dir − muss einen SG-15-Geschicklichkeitsrettungswurf ausführen. Scheitert der Wurf, erleidet sie 5W4 Feuerschaden, anderenfalls die Hälfte. Das Feuer entzündet brennbare Gegenstände in der Umgebung, die nicht getragen oder gehalten werden.\n\nWenn du eine Bohne aus dem Beutel nimmst, sie in Erde oder Sand einpflanzt und bewässerst, produziert die Bohne eine Minute nach dem Pflanzen einen Effekt an der Stelle, wo sie gepflanzt wurde. Der SL kann einen Effekt aus der folgenden Tabelle auswählen, zufällig bestimmen oder einen Effekt erschaffen.\n\n| W100 | Effekt |\n| --- | --- |\n| 1 | 5W4 Pilze sprießen. Wenn eine Kreatur einen Pilz isst, würfle mit einem beliebigen Würfel. Bei einem ungeraden Ergebnis muss die Kreatur, die den Pilz gegessen hat, einen SG-15-Konstitutionsrettungswurf bestehen, oder sie erleidet 5W6 Giftschaden und ist eine Stunde lang vergiftet. Bei einem geraden Ergebnis erhält die Kreatur, die den Pilz gegessen hat, eine Stunde lang 5W6 temporäre Trefferpunkte. |\n| 2–10 | Ein Geysir bricht aus und speit 1W12 Runden lang Wasser, Bier, Beerensaft, Tee, Essig, Wein oder Öl (der SL entscheidet) neun Meter weit in die Höhe. |\n| 11–20 | Ein Baumhirte sprießt. Es besteht eine 50-prozentige Wahrscheinlichkeit, dass der Baumhirte chaotisch böse ist und angreift. |\n| 21–30 | Eine belebte, unbewegliche Steinstatue deiner selbst wächst aus dem Boden. Sie bedroht dich verbal. Wenn du die Statue verlässt und andere sich ihr nähern, beschreibt sie dich als den schlimmsten Schurken und weist die Neuankömmlinge an, dich zu finden und anzugreifen. Wenn du dich auf derselben Existenzebene wie die Statue befindest, weiß sie, wo du bist. Die Statue wird nach 24 Stunden unbelebt. |\n| 31–40 | Ein Lagerfeuer mit blauen Flammen erscheint und brennt 24 Stunden lang (oder bis es gelöscht wird). |\n| 41–50 | 1W6+6 Kreischer sprießen. |\n| 51–60 | 1W4+8 grellrosa Kröten kriechen hervor. Wenn eine Kröte berührt wird, verwandelt sie sich in ein großes oder kleineres Monster, das der SL bestimmt. Das Monster existiert eine Minute lang und verschwindet dann in einer hellrosa Rauchwolke. |\n| 61–70 | Ein hungriger Landhai gräbt sich an die Oberfläche und greift an. |\n| 71–80 | Ein Obstbaum wächst. Er trägt 1W10+20 Früchte, wovon 1W8 Früchte wie zufällig bestimmte magische Tränke wirken. Eine Frucht wirkt wie ein trinkbares Gift, das der SL bestimmt. Der Baum verschwindet nach einer Stunde. Gepflückte Früchte bleiben zurück und behalten 30 Tage lang etwaige Magie. |\n| 81–90 | Ein Nest mit 1W4+3 Eiern erscheint. Jede Kreatur, die ein Ei isst, muss einen SG-20-Konstitutionsrettungswurf ausführen. Bei einem erfolgreichen Rettungswurf erhöht die jeweilige Kreatur ihren niedrigsten Attributswert dauerhaft um 1, wobei sie zufällig zwischen gleich niedrigen Werten auswählt. Scheitert der Wurf, erleidet die Kreatur durch eine interne magische Explosion 10W6 Energieschaden. |\n| 91–99 | Eine Pyramide mit einer quadratischen Basis von 18 Metern Kantenlänge bricht hervor. Im Inneren befindet sich ein Sarkophag mit einem Mumienfürsten. Die Pyramide ist der Hort des Mumienfürsten und der Sarkophag enthält Schätze, die der SL bestimmt. |\n| 100 | Eine riesige Bohnenranke sprießt aus dem Boden und wächst auf eine Höhe heran, die der SL bestimmt. Das obere Ende führt an einen Ort, den der SL bestimmt. Der Ort kann beispielsweise eine herrliche Aussicht, das Schloss eines Wolkenriesen oder eine andere Existenzebene sein. |"
   },
   {
     "id": "2014:boesartige-waffe",
@@ -1428,7 +1520,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "2W6",
+            "damageType": null,
+            "when": "thisWeapon",
+            "onNatural20": true
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -1533,7 +1635,15 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "force"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -1681,7 +1791,28 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "attackRoll",
+              "against": "demons"
+            },
+            "mode": "disadvantage"
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "demons"
+            },
+            "mode": "disadvantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -1751,7 +1882,23 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Sengender Strahl",
+          "effect": {
+            "kind": "spell",
+            "spell": "Sengender Strahl",
+            "attackBonus": 5
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -1790,7 +1937,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Lebensentzug",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -2047,7 +2206,36 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Vergiften",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 10
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -2084,17 +2272,174 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "dragonBreath"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Drachen erspüren",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Blau",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "lightning"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Bronze",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "lightning"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Gold",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Grün",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "poison"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Kupfer",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "acid"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Messing",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Rot",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Schwarz",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "acid"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Silber",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "cold"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Weiß",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "cold"
+              }
+            }
+          ],
+          "powers": []
+        }
+      ]
     },
-    "description": "Ein Drachenschuppenpanzer besteht aus den Schuppen einer einzelnen Drachenart. In manchen Fällen sammeln Drachen ihre abgeworfenen Schuppen und schenken sie Humanoiden. In anderen Fällen häuten Jäger einen toten Drachen und machen seine Haut vorsichtig haltbar. Unabhängig von ihrer Herkunft sind Drachenschuppenpanzer extrem wertvoll.\n\nWenn du diese Rüstung trägst, erhältst du einen Bonus von +1 auf deine RK, du bist bei Rettungswürfen gegen die Furchterregende Präsenz und die Odemwaffen von Drachen im Vorteil und bist gegen eine Schadensart resistent. Welche Schadensart das ist, hängt von der Drachenart ab, von der die Schuppen stammen (siehe Tabelle).\n\nAußerdem kannst du dich als Aktion konzentrieren und auf magische Weise die Entfernung und Richtung des nächsten Drachen im Abstand von bis zu 48 Kilometern von dir erspüren, der mit der Art deiner Rüstung übereinstimmt. Diese besondere Aktion kann erst im nächsten Morgengrauen wiederverwendet werden.\n\n| Drache | Resistenz | Drache | Resistenz |\n| --- | --- | --- | --- |\n| Blau | Blitz | Messing Feuer |  |\n| Bronze Blitz |  | Rot | Feuer |\n| Gold | Feuer | Schwarz Säure |  |\n| Grün | Gift | Silber | Kälte |\n| Kupfer Säure |  | Weiß | Kälte |"
+    "description": "Ein Drachenschuppenpanzer besteht aus den Schuppen einer einzelnen Drachenart. In manchen Fällen sammeln Drachen ihre abgeworfenen Schuppen und schenken sie Humanoiden. In anderen Fällen häuten Jäger einen toten Drachen und machen seine Haut vorsichtig haltbar. Unabhängig von ihrer Herkunft sind Drachenschuppenpanzer extrem wertvoll.\n\nWenn du diese Rüstung trägst, erhältst du einen Bonus von +1 auf deine RK, du bist bei Rettungswürfen gegen die Furchterregende Präsenz und die Odemwaffen von Drachen im Vorteil und bist gegen eine Schadensart resistent. Welche Schadensart das ist, hängt von der Drachenart ab, von der die Schuppen stammen (siehe Tabelle).\n\nAußerdem kannst du dich als Aktion konzentrieren und auf magische Weise die Entfernung und Richtung des nächsten Drachen im Abstand von bis zu 48 Kilometern von dir erspüren, der mit der Art deiner Rüstung übereinstimmt. Diese besondere Aktion kann erst im nächsten Morgengrauen wiederverwendet werden.\n\n| Drache | Resistenz | Drache | Resistenz |\n| --- | --- | --- | --- |\n| Blau | Blitz | Messing | Feuer |\n| Bronze | Blitz | Rot | Feuer |\n| Gold | Feuer | Schwarz | Säure |\n| Grün | Gift | Silber | Kälte |\n| Kupfer | Säure | Weiß | Kälte |"
   },
   {
     "id": "2014:drachentoeter",
@@ -2117,7 +2462,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "3W6",
+            "damageType": null,
+            "when": "thisWeapon",
+            "against": "dragons"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -2236,7 +2591,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Tier beherrschen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tier beherrschen",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -2453,7 +2821,30 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Strahl",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Kegel",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -2495,7 +2886,39 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Hindurchsehen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 100
+                },
+                "changes": [
+                  {
+                    "kind": "sense",
+                    "sense": "truesight",
+                    "value": 36
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -2519,10 +2942,13 @@ export const SRD51_ITEMS: readonly Item[] = [
     "attunementRequirement": null,
     "cost": null,
     "bundle": 1,
-    "weight": null,
+    "weight": 1,
     "weapon": null,
     "armor": null,
-    "container": null,
+    "container": {
+      "capacity": null,
+      "weightless": true
+    },
     "bonus": null,
     "contents": [],
     "charges": null,
@@ -2686,7 +3112,22 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -2764,7 +3205,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese Eisenflasche hat einen Messingstopfen.\n\nDu kannst als Aktion das Befehlswort der Flasche aussprechen und eine Kreatur im Abstand von bis zu 18 Metern von dir, die du sehen kannst, als Ziel bestimmen. Wenn das Ziel von einer anderen Existenzebene stammt als der, in der du dich befindest, muss es einen SG-17-Weisheitsrettungswurf bestehen, oder es wird in der Flasche gefangen. Wenn das Ziel bereits in der Flasche gefangen wurde, ist es bei dem Rettungswurf im Vorteil. Nachdem sie in der Flasche gefangen wurde, bleibt die Kreatur darin, bis sie wieder freigelassen wird. Die Flasche kann jeweils nur eine Kreatur gleichzeitig aufnehmen. Eine in der Flasche gefangene Kreatur muss nicht atmen, essen oder trinken und altert nicht.\n\nDu kannst als Aktion den Stopfen der Flasche entfernen und die Kreatur freilassen, die in der Flasche gefangen ist. Die Kreatur ist dir und deinen Verbündeten gegenüber eine Stunde lang freundlich gesinnt und gehorcht während dieser Zeit deinen Befehlen. Wenn du ihr keine Befehle gibst oder ihr einen Befehl erteilst, der sie wahrscheinlich töten würde, verteidigt sie sich, führt aber anderenfalls keine Aktionen aus. Am Ende der Wirkungsdauer verhält sich die Kreatur so, wie es ihrer normalen Veranlagung und Gesinnung entspricht.\n\nDer Zauber Identifizieren offenbart, dass eine Kreatur in der Flasche ist. Um welchen Kreaturentyp es sich handelt, ist nur durch Öffnen der Flasche zu erfahren. Eine gerade entdeckte Flasche kann bereits eine vom SL gewählte oder zufällig bestimmte Kreatur enthalten.\n\n| W100 | Inhalt |\n| --- | --- |\n| 1–50 Leer | 51–54 Dämon (Typ 1) 55–58 Dämon (Typ 2) 59–62 Dämon (Typ 3) 63–64 Dämon (Typ 4) |\n| 65 | Dämon (Typ 5) |\n| 66 | Dämon (Typ 6) |\n| 67 68–69 Dschinni 78–79 Ifriti | Deva 70–75 Elementar (beliebig) 76–77 Höherer Teufel 80–83 Nachtvettel 84–87 Niederer Teufel |\n| 88 | Planetar 89–92 Salamander |\n| 93 | Solar 94–96 Sukkubus/Inkubus 97–99 Unsichtbarer Pirscher |\n| 100 | Xorn |"
+    "description": "Diese Eisenflasche hat einen Messingstopfen.\n\nDu kannst als Aktion das Befehlswort der Flasche aussprechen und eine Kreatur im Abstand von bis zu 18 Metern von dir, die du sehen kannst, als Ziel bestimmen. Wenn das Ziel von einer anderen Existenzebene stammt als der, in der du dich befindest, muss es einen SG-17-Weisheitsrettungswurf bestehen, oder es wird in der Flasche gefangen. Wenn das Ziel bereits in der Flasche gefangen wurde, ist es bei dem Rettungswurf im Vorteil. Nachdem sie in der Flasche gefangen wurde, bleibt die Kreatur darin, bis sie wieder freigelassen wird. Die Flasche kann jeweils nur eine Kreatur gleichzeitig aufnehmen. Eine in der Flasche gefangene Kreatur muss nicht atmen, essen oder trinken und altert nicht.\n\nDu kannst als Aktion den Stopfen der Flasche entfernen und die Kreatur freilassen, die in der Flasche gefangen ist. Die Kreatur ist dir und deinen Verbündeten gegenüber eine Stunde lang freundlich gesinnt und gehorcht während dieser Zeit deinen Befehlen. Wenn du ihr keine Befehle gibst oder ihr einen Befehl erteilst, der sie wahrscheinlich töten würde, verteidigt sie sich, führt aber anderenfalls keine Aktionen aus. Am Ende der Wirkungsdauer verhält sich die Kreatur so, wie es ihrer normalen Veranlagung und Gesinnung entspricht.\n\nDer Zauber Identifizieren offenbart, dass eine Kreatur in der Flasche ist. Um welchen Kreaturentyp es sich handelt, ist nur durch Öffnen der Flasche zu erfahren. Eine gerade entdeckte Flasche kann bereits eine vom SL gewählte oder zufällig bestimmte Kreatur enthalten.\n\n| W100 | Inhalt |\n| --- | --- |\n| 1–50 | Leer |\n| 51–54 | Dämon (Typ 1) |\n| 55–58 | Dämon (Typ 2) |\n| 59–62 | Dämon (Typ 3) |\n| 63–64 | Dämon (Typ 4) |\n| 65 | Dämon (Typ 5) |\n| 66 | Dämon (Typ 6) |\n| 67 | Deva |\n| 68–69 | Dschinni |\n| 70–75 | Elementar (beliebig) |\n| 76–77 | Höherer Teufel |\n| 78–79 | Ifriti |\n| 80–83 | Nachtvettel |\n| 84–87 | Niederer Teufel |\n| 88 | Planetar |\n| 89–92 | Salamander |\n| 93 | Solar |\n| 94–96 | Sukkubus/Inkubus |\n| 97–99 | Unsichtbarer Pirscher |\n| 100 | Xorn |"
   },
   {
     "id": "2014:elementarer-edelstein",
@@ -2795,9 +3236,110 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Gelber Diamant",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Zerbrechen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Erdelementar"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Roter Korund",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Zerbrechen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Feuerelementar"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Blauer Saphir",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Zerbrechen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Luftelementar"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Smaragd",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Zerbrechen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Wasserelementar"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        }
+      ]
     },
-    "description": "Dieser Edelstein enthält ein Partikel Elementarenergie. Wenn du deine Aktion verwendest, um den Edelstein zu zerschmettern, wird ein Elementar beschworen, als hättest du den Zauber Elementar beschwören gewirkt. Die Magie des Edelsteins geht dadurch verloren. Die Art des Edelsteins bestimmt, was für ein Elementar durch den Zauber beschworen wird.\n\n| Edelstein | Beschworener Elementar |\n| --- | --- |\n\nGelber Diamant Erdelementar Roter Korund Feuerelementar Blauer Saphir Luftelementar Smaragd Wasserelementar"
+    "description": "Dieser Edelstein enthält ein Partikel Elementarenergie. Wenn du deine Aktion verwendest, um den Edelstein zu zerschmettern, wird ein Elementar beschworen, als hättest du den Zauber Elementar beschwören gewirkt. Die Magie des Edelsteins geht dadurch verloren. Die Art des Edelsteins bestimmt, was für ein Elementar durch den Zauber beschworen wird.\n\n| Edelstein | Beschworener Elementar |\n| --- | --- |\n| Gelber Diamant | Erdelementar |\n| Roter Korund | Feuerelementar |\n| Blauer Saphir | Luftelementar |\n| Smaragd | Wasserelementar |"
   },
   {
     "id": "2014:elfenruestung",
@@ -2860,7 +3402,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "rollMode",
+              "scope": {
+                "test": "abilityCheck",
+                "skill": "stealth"
+              },
+              "mode": "advantage"
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -3180,7 +3735,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Dieser winzige Gegenstand sieht aus wie eine Feder. Es gibt verschiedene Federfiguren, die jeweils einen eigenen einmaligen Effekt haben. Der SL wählt die Art der Figur aus oder bestimmt sie zufällig.\n\n| W100 Federfigur W100 Federfigur |  |\n| --- | --- |\n| 1–20 Anker | 61–70 Peitsche |\n| 21–45 Baum | 71–85 Schwanenboot |\n| 46–60 Fächer | 86–100 Vogel |\n\n**Anker:** Du kannst als Aktion mit der Figur ein Boot oder ein Schiff berühren. Die nächsten 24 Stunden lang kann das Gefährt durch nichts und niemanden bewegt werden. Berührt die Figur das Gefährt erneut, endet der Effekt. Wenn der Effekt endet, verschwindet die Figur.\n\n**Baum:** Um diese Figur zu verwenden, musst du dich im Freien befinden. Du kannst als Aktion eine freie Stelle auf dem Boden mit ihr berühren.\n\nDie Figur verschwindet und an ihrer Stelle erscheint eine nichtmagische Eiche. Der Baum ist 18 Meter hoch. Sein Stamm hat einen Durchmesser von 1,5 Metern, und die Krone erreicht einen Durchmesser von sechs Metern.\n\n**Fächer:** Wenn du in einem Boot oder auf einem Schiff bist, kannst du die Figur als Aktion bis zu drei Meter in die Luft werfen. Die Figur verschwindet und an ihrer Stelle erscheint ein riesiger, wedelnder Fächer. Der Fächer schwebt und erzeugt einen Wind, der die Bewegungsrate des Schiffs für acht Stunden um acht Kilometer pro Stunde erhöht. Du kannst den Fächer als Aktion verschwinden lassen.\n\n**Peitsche:** Du kannst die Figur als Aktion an eine Stelle im Abstand von bis zu drei Metern von dir werfen. Die Figur verschwindet und an ihrer Stelle erscheint eine schwebende Peitsche. Du kannst dann als Bonusaktion einen Nahkampf-Zauberangriff gegen eine Kreatur im Abstand von bis zu drei Metern von der Peitsche ausführen. Dein Angriffsbonus ist +9. Bei einem Treffer erleidet das Ziel 1W6+5 Energieschaden.\n\nDu kannst die Peitsche als Bonusaktion in deinem Zug bis zu sechs Meter fliegen lassen und einen weiteren Angriff gegen eine Kreatur im Abstand von bis zu drei Metern von ihr ausführen. Die Peitsche verschwindet nach einer Stunde, wenn du eine Aktion verwendest, um sie verschwinden zu lassen oder wenn du kampfunfähig bist oder stirbst.\n\n**Schwanenboot:** Du kannst als Aktion ein Gewässer von mindestens 18 Metern Durchmesser mit der Figur berühren. Die Figur verschwindet und an ihrer Stelle erscheint ein 15 Meter langes und sechs Meter breites, schwanförmiges Boot. Das Boot bewegt sich von allein und hat eine Bewegungsrate von 9,6 Kilometern pro Stunde. Während du dich im Boot befindest, kannst du es als Aktion fahren oder um bis zu 90 Grad wenden zu lassen. Das Boot kann bis zu 32 höchstens mittelgroße Kreaturen tragen. Eine große Kreatur zählt als vier mittelgroße, eine riesige Kreatur zählt als neun Kreaturen. Das Boot existiert 24 Stunden lang und verschwindet dann. Du kannst das Boot als Aktion verschwinden lassen.\n\n**Vogel:** Du kannst die Figur als Aktion 1,5 Meter in die Luft werfen. Die Figur verschwindet und an ihrer Stelle erscheint ein riesiger, bunter Vogel. Der Vogel hat die Werte eines Rochs, aber er befolgt einfache Befehle von dir und kann nicht angreifen. Er kann bis zu 250 Kilogramm tragen, ohne dass sich seine Bewegungsrate im Flug (25,6 Kilometer pro Stunde für maximal 230,4 Kilometer pro Tag, unterbrochen von einer einstündigen Rast alle drei Stunden) vermindert. Bei halbierter Bewegungsrate kann er bis zu 500 Kilogramm tragen. Der Vogel verschwindet, wenn er seine maximale Entfernung für einen Tag geflogen ist oder wenn seine Trefferpunkte auf 0 sinken. Du kannst den Vogel als Aktion verschwinden lassen."
+    "description": "Dieser winzige Gegenstand sieht aus wie eine Feder. Es gibt verschiedene Federfiguren, die jeweils einen eigenen einmaligen Effekt haben. Der SL wählt die Art der Figur aus oder bestimmt sie zufällig.\n\n| W100 | Federfigur |\n| --- | --- |\n| 1–20 | Anker |\n| 21–45 | Baum |\n| 46–60 | Fächer |\n| 61–70 | Peitsche |\n| 71–85 | Schwanenboot |\n| 86–100 | Vogel |\n\n**Anker:** Du kannst als Aktion mit der Figur ein Boot oder ein Schiff berühren. Die nächsten 24 Stunden lang kann das Gefährt durch nichts und niemanden bewegt werden. Berührt die Figur das Gefährt erneut, endet der Effekt. Wenn der Effekt endet, verschwindet die Figur.\n\n**Baum:** Um diese Figur zu verwenden, musst du dich im Freien befinden. Du kannst als Aktion eine freie Stelle auf dem Boden mit ihr berühren.\n\nDie Figur verschwindet und an ihrer Stelle erscheint eine nichtmagische Eiche. Der Baum ist 18 Meter hoch. Sein Stamm hat einen Durchmesser von 1,5 Metern, und die Krone erreicht einen Durchmesser von sechs Metern.\n\n**Fächer:** Wenn du in einem Boot oder auf einem Schiff bist, kannst du die Figur als Aktion bis zu drei Meter in die Luft werfen. Die Figur verschwindet und an ihrer Stelle erscheint ein riesiger, wedelnder Fächer. Der Fächer schwebt und erzeugt einen Wind, der die Bewegungsrate des Schiffs für acht Stunden um acht Kilometer pro Stunde erhöht. Du kannst den Fächer als Aktion verschwinden lassen.\n\n**Peitsche:** Du kannst die Figur als Aktion an eine Stelle im Abstand von bis zu drei Metern von dir werfen. Die Figur verschwindet und an ihrer Stelle erscheint eine schwebende Peitsche. Du kannst dann als Bonusaktion einen Nahkampf-Zauberangriff gegen eine Kreatur im Abstand von bis zu drei Metern von der Peitsche ausführen. Dein Angriffsbonus ist +9. Bei einem Treffer erleidet das Ziel 1W6+5 Energieschaden.\n\nDu kannst die Peitsche als Bonusaktion in deinem Zug bis zu sechs Meter fliegen lassen und einen weiteren Angriff gegen eine Kreatur im Abstand von bis zu drei Metern von ihr ausführen. Die Peitsche verschwindet nach einer Stunde, wenn du eine Aktion verwendest, um sie verschwinden zu lassen oder wenn du kampfunfähig bist oder stirbst.\n\n**Schwanenboot:** Du kannst als Aktion ein Gewässer von mindestens 18 Metern Durchmesser mit der Figur berühren. Die Figur verschwindet und an ihrer Stelle erscheint ein 15 Meter langes und sechs Meter breites, schwanförmiges Boot. Das Boot bewegt sich von allein und hat eine Bewegungsrate von 9,6 Kilometern pro Stunde. Während du dich im Boot befindest, kannst du es als Aktion fahren oder um bis zu 90 Grad wenden zu lassen. Das Boot kann bis zu 32 höchstens mittelgroße Kreaturen tragen. Eine große Kreatur zählt als vier mittelgroße, eine riesige Kreatur zählt als neun Kreaturen. Das Boot existiert 24 Stunden lang und verschwindet dann. Du kannst das Boot als Aktion verschwinden lassen.\n\n**Vogel:** Du kannst die Figur als Aktion 1,5 Meter in die Luft werfen. Die Figur verschwindet und an ihrer Stelle erscheint ein riesiger, bunter Vogel. Der Vogel hat die Werte eines Rochs, aber er befolgt einfache Befehle von dir und kann nicht angreifen. Er kann bis zu 250 Kilogramm tragen, ohne dass sich seine Bewegungsrate im Flug (25,6 Kilometer pro Stunde für maximal 230,4 Kilometer pro Tag, unterbrochen von einer einstündigen Rast alle drei Stunden) vermindert. Bei halbierter Bewegungsrate kann er bis zu 500 Kilogramm tragen. Der Vogel verschwindet, wenn er seine maximale Entfernung für einen Tag geflogen ist oder wenn seine Trefferpunkte auf 0 sinken. Du kannst den Vogel als Aktion verschwinden lassen."
   },
   {
     "id": "2014:fellruestung",
@@ -3314,7 +3869,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Herbeirufen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Feuerelementar"
+                ],
+                "count": 1,
+                "exclusive": true
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -3354,7 +3933,284 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Bronze-Greif",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Greif"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ebenholz-Fliege",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": []
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ziege des Reisens",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Reitpferd"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ziege der Mühsal",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Riesenziege"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Ziege des Schreckens",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Riesenziege"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Goldene Löwen",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Löwe"
+                    ],
+                    "count": 2,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Marmor-Elefant",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Elefant"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Obsidianpferd",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Nachtmahr"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Onyx-Hund",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Dogge"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Serpentin-Eule",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Rieseneule"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Silber-Rabe",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Beleben",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Rabe"
+                    ],
+                    "count": 1,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            },
+            {
+              "name": "Tierbote",
+              "effect": {
+                "kind": "spell",
+                "spell": "Tierbote"
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        }
+      ]
     },
     "description": "Eine Figur der wundersamen Kraft ist eine Tierstatue, die klein genug ist, um in eine Tasche zu passen. Wenn du eine Aktion verwendest, um das Befehlswort auszusprechen und die Figur an eine Stelle im Abstand von bis zu 18 Metern von dir auf den Boden zu werfen, wird die Figur zu einer lebendigen Kreatur. Wenn die Stelle, an der die Kreatur erscheinen würde, von anderen Kreaturen oder Gegenständen besetzt ist oder wenn nicht genug Platz für die Kreatur ist, wird die Figur nicht zu einer Kreatur.\n\nDie Kreatur ist dir und deinen Verbündeten gegenüber freundlich gesinnt. Sie versteht deine Sprachen und gehorcht deinen gesprochenen Befehlen. Erteilst du keine Befehle, verteidigt die Kreatur sich, führt aber keine anderen Aktionen aus.\n\nDie Kreatur existiert für eine für jede Kreatur spezifische Wirkungsdauer. Am Ende der jeweiligen Dauer wird die Kreatur wieder zur Figur. Dies geschieht sofort, wenn ihre Trefferpunkte auf 0 sinken oder du eine Aktion verwendest, um das Befehlswort erneut zu sprechen, während du sie berührst. Ist die Kreatur wieder eine Figur, kann diese Eigenschaft von ihr erst nach der Dauer, die in ihrer Beschreibung genannt ist, wiederverwendet werden.\n\n**Bronze-Greif (selten):** Dies ist die Bronzestatue eines wilden Greifs. Sie kann bis zu sechs Stunden lang zu einem Greif werden. Nachdem sie verwendet wurde, kann sie erst nach fünf Tagen wiederverwendet werden.\n\n**Ebenholz-Fliege (selten):** Diese kleine Statue aus Ebenholz hat die Form einer Pferdebremse. Sie kann bis zu zwölf Stunden lang zu einer Riesenfliege werden und als Reittier verwendet werden. Nachdem sie verwendet wurde, kann sie erst nach zwei Tagen wiederverwendet werden.\n\n**Riesenfliege**\n\nGroßes Tier, gesinnungslos\n\nRüstungsklasse 11 Trefferpunkte 19 (3W10+3) Bewegungsrate 9 m, Fliegen 18 m\n\nSTR GES KON INT WEI CHA 14 (+2) 13 (+1) 13 (+1) 2 (−4) 10 (+0) 3 (−4)\n\nSinne Dunkelsicht 18 m, Passive Wahrnehmung 10 Sprachen −\n\n---\n\n**Elfenbein-Ziegen (selten):** Diese kleinen Ziegenstatuen aus Elfenbein werden immer zu dritt erschaffen. Jede Ziege sieht einzigartig aus und hat eine spezielle Eigenschaft. Die Eigenschaften sind:\n\n- Die Ziege des Reisens kann eine große Ziege mit denselben Werten wie ein Reitpferd werden.\n\nSie hat 24 Ladungen, und jede angefangene Stunde in Tiergestalt kostet eine Ladung. Solange sie Ladungen hat, kannst du sie so oft verwenden, wie du willst. Wenn sie keine Ladungen mehr hat, verwandelt sie sich wieder in eine Figur und kann erst nach sieben Tagen wiederverwendet werden. Sie hat dann wieder alle Ladungen zurückerhalten.\n\n- Die Ziege der Mühsal wird bis zu drei Stunden lang zu einer Riesenziege. Nachdem sie verwendet wurde, kann sie erst nach 30 Tagen wiederverwendet werden.\n- Die Ziege des Schreckens wird bis zu drei Stunden lang zu einer Riesenziege. Die Ziege kann nicht angreifen, aber du kannst ihre Hörner abnehmen und als Waffen verwenden. Ein Horn wird zu einer Lanze +1 und das andere zu einem Langschwert +2. Du musst eine Aktion verwenden, um ein Horn abzunehmen, und die Waffen verschwinden und werden wieder zu Hörnern, wenn die Ziege wieder zu einer Figur wird. Außerdem verströmt die Ziege im Radius von neun Metern eine Aura des Schreckens, wenn du sie reitest. Eine feindlich gesinnte Kreatur, die ihren Zug innerhalb der Aura beginnt, muss einen SG-15-Weisheitsrettungswurf bestehen, oder sie ist eine Minute lang − oder bis die Ziege wieder zu einer Figur wird − durch die Ziege verängstigt. Eine verängstigte Kreatur kann den Rettungswurf am Ende jedes ihrer Züge wiederholen und den Effekt bei einem Erfolg beenden. Nachdem der Rettungswurf gegen den Effekt bestanden wurde, ist eine Kreatur die nächsten 24 Stunden gegen die Aura der Ziege immun. Nachdem die Figur verwendet wurde, kann sie erst nach 15 Tagen wiederverwendet werden.\n\n**Goldene Löwen (selten):** Diese kleinen Goldstatuen zweier Löwen werden immer als Paar erschaffen. Du kannst die Figuren einzeln oder beide gleichzeitig verwenden. Jede kann bis zu einer Stunde lang zu einem Löwen werden. Nachdem ein Löwe verwendet wurde, kann er erst nach sieben Tagen wiederverwendet werden.\n\n**Marmor-Elefant (selten):** Diese Marmorstatuette ist etwa zehn Zentimeter hoch und lang. Sie kann bis zu 24 Stunden lang zu einem Elefanten werden. Nachdem sie verwendet wurde, kann sie erst nach sieben Tagen wiederverwendet werden.\n\n**Obsidianpferd (sehr selten):** Dieses polierte Obsidianpferd kann bis zu 24 Stunden lang zu einem Nachtmahr werden. Der Nachtmahr kämpft nur, um sich selbst zu verteidigen. Nachdem sie verwendet wurde, kann sie erst nach fünf Tagen wiederverwendet werden.\n\nWenn deine Gesinnung gut ist, besteht bei jeder Verwendung der Figur eine zehnprozentige Wahrscheinlichkeit, dass sie deine Befehle ignoriert − einschließlich des Befehls, sich wieder in eine Figur zu verwandeln. Wenn du auf den Nachtmahr aufsitzt, während er deine Befehle ignoriert, werdet du und der Nachtmahr sofort an einen zufälligen Ort auf der Ebene Hades transportiert, wo der Nachtmahr sich wieder in eine Figur verwandelt.\n\n**Onyx-Hund (selten):** Diese Onyxstatue eines Hundes kann bis zu sechs Stunden lang zu einer Dogge werden. Die Dogge hat einen Intelligenzwert von 8 und kann die Gemeinsprache sprechen. Sie hat außerdem Dunkelsicht mit einer Reichweite von bis zu 18 Metern und kann unsichtbare Kreaturen und Objekte innerhalb dieser Reichweite sehen.\n\nNachdem sie verwendet wurde, kann sie erst nach sieben Tagen wiederverwendet werden.\n\n**Serpentin-Eule (selten):** Diese Serpentinstatue einer Eule kann bis zu acht Stunden lang zu einer Rieseneule werden. Nachdem sie verwendet wurde, kann sie erst nach zwei Tagen wiederverwendet werden. Solange du dich auf derselben Existenzebene wie sie befindest, kann die Eule auf unbegrenzte Reichweite telepathisch mit dir kommunizieren.\n\n**Silber-Rabe (ungewöhnlich):** Diese Silberstatue eines Raben kann bis zu zwölf Stunden lang zu einem Raben werden. Nachdem sie verwendet wurde, kann sie erst nach zwei Tagen wiederverwendet werden. Während sie in Rabengestalt ist, erlaubt dir die Figur, den Zauber Tierbote beliebig oft auf sie zu wirken."
   },
@@ -3591,7 +4447,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Du kannst als Aktion das Befehlswort des Teppichs aussprechen, um den Teppich zum Schweben und Fliegen zu bringen. Er folgt deinen gesprochenen Anweisungen, solange du dich im Abstand von bis zu neun Metern befindest.\n\nEs gibt vier verschiedene Größen des Fliegenden Teppichs. Der SL wählt die Größe des jeweiligen Teppichs aus oder bestimmt sie zufällig.\n\n| W100 | Größe Traglast Flugbewegungsrate |  |\n| --- | --- | --- |\n| 1–20 | 0,9 m × 1,5 m 100 kg | 24 m |\n| 21–55 1,2 m × 1,8 m 200 kg |  | 18 m |\n| 56–80 1,5 m × 2,1 m 300 kg |  | 12 m |\n| 81–100 1,8 m × 2,7 m 400 kg |  | 9 m |\n\nEin Teppich kann das Doppelte der in der Tabelle angegebenen Traglast tragen, fliegt jedoch bei mehr als der angegebenen Traglast mit der halben Bewegungsrate."
+    "description": "Du kannst als Aktion das Befehlswort des Teppichs aussprechen, um den Teppich zum Schweben und Fliegen zu bringen. Er folgt deinen gesprochenen Anweisungen, solange du dich im Abstand von bis zu neun Metern befindest.\n\nEs gibt vier verschiedene Größen des Fliegenden Teppichs. Der SL wählt die Größe des jeweiligen Teppichs aus oder bestimmt sie zufällig.\n\n| W100 | Größe | Traglast | Flugbewegungsrate |\n| --- | --- | --- | --- |\n| 1–20 | 0,9 m × 1,5 m | 100 kg | 24 m |\n| 21–55 | 1,2 m × 1,8 m | 200 kg | 18 m |\n| 56–80 | 1,5 m × 2,1 m | 300 kg | 12 m |\n| 81–100 | 1,8 m × 2,7 m | 400 kg | 9 m |\n\nEin Teppich kann das Doppelte der in der Tabelle angegebenen Traglast tragen, fliegt jedoch bei mehr als der angegebenen Traglast mit der halben Bewegungsrate."
   },
   {
     "id": "2014:floete",
@@ -3660,7 +4516,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Rattenschwarm rufen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "chosenCharges",
+            "min": 1,
+            "max": 3
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -3702,7 +4571,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Unheimliche Melodie",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -3769,7 +4650,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 15
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -3833,7 +4724,23 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "1W6",
+            "damageType": "cold",
+            "when": "thisWeapon"
+          }
+        },
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "fire"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -3904,7 +4811,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": "walking"
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -3939,7 +4856,40 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "against": "poison"
+                    },
+                    "mode": "advantage"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4241,7 +5191,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Auftragen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4440,7 +5401,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Öffnen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4478,8 +5451,48 @@ export const SRD51_ITEMS: readonly Item[] = [
       }
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "savingThrow"
+            },
+            "amount": 1
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Glück",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Wunsch",
+          "effect": {
+            "kind": "spell",
+            "spell": "Wunsch"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4519,7 +5532,78 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Hügel",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "strength",
+                "operation": "atLeast",
+                "value": 21
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Frost oder Stein",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "strength",
+                "operation": "atLeast",
+                "value": 23
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Feuer",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "strength",
+                "operation": "atLeast",
+                "value": 25
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Wolken",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "strength",
+                "operation": "atLeast",
+                "value": 27
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Sturm",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "strength",
+                "operation": "atLeast",
+                "value": 29
+              }
+            }
+          ],
+          "powers": []
+        }
+      ]
     },
     "description": "Wenn du diesen Gürtel trägst, ändert sich dein Stärkewert auf einen vom Gürtel bestimmten Wert. Falls deine Stärke bereits dem Wert des Gürtels entspricht oder höher ist, hat der Gegenstand keine Wirkung auf dich.\n\nDieser Gürtel existiert in sechs Varianten, die den sechs Arten wahrer Riesen entsprechen.\n\nDie Seltenheit richtet sich nach der Seltenheit der jeweiligen Riesen. Der Gürtel der Steinriesenstärke und der Gürtel der Frostriesenstärke sehen unterschiedlich aus, haben aber dieselbe Wirkung.\n\n| Typ | Stärke | Seltenheit |\n| --- | --- | --- |\n| Hügelriese | 21 | Selten |\n| Stein-/Frostriese | 23 | Sehr selten |\n| Feuerriese | 25 | Sehr selten |\n| Wolkenriese | 27 | Legendär |\n| Sturmriese | 29 | Legendär |"
   },
@@ -4580,7 +5664,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "gases"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -4611,10 +5706,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 9,
+      "recharge": null,
+      "start": {
+        "dice": "1W6+3"
+      }
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Feuerball",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerball",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1,
+            "perLevelAbove": 1,
+            "maxLevel": 9
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4647,7 +5763,107 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Verbündeter aus den Ebenen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Verbündeter aus den Ebenen"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Vollständige Genesung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Vollständige Genesung"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Schwache Genesung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Schwache Genesung"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Wunden heilen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Wunden heilen",
+            "level": 2
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Brandmarkendes Niederstrecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Brandmarkendes Niederstrecken"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Segnen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Segnen"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Windwandeln",
+          "effect": {
+            "kind": "spell",
+            "spell": "Windwandeln"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4656,7 +5872,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese Halskette hat 1W4+2 magische Perlen aus Aquamarin, schwarzen Perlen oder Topas. Außerdem befinden sich auch nichtmagische Perlen aus Bernstein, Blutstein, Citrin, Jade, Koralle, Perle oder Quarz an der Kette. Wenn eine magische Perle von der Halskette entfernt wird, verliert die Perle ihre Magie.\n\nEs gibt sechs verschiedene magische Perlentypen. Der SL wählt die Perlentypen an der Halskette aus oder bestimmt sie zufällig. Eine Halskette kann mehr als eine Perle desselben Typs haben. Um eine der Perlen zu verwenden, musst du die Halskette tragen. Jede Perle enthält einen Zauber, den du als Bonusaktion mit ihr wirken kannst (etwa mit deinem Zauberrettungswurf-SG, wenn ein Rettungswurf nötig ist).\n\nNachdem der Zauber einer magischen Perle gewirkt wurde, kann diese Perle erst im nächsten Morgengrauen wiederverwendet werden.\n\n| W20 | Perlenart | Zauber |\n| --- | --- | --- |\n| 1 | Anrufung | Verbündeter aus den Ebenen |\n| 2–5 | Gefallen | Vollständige Genesung |\n| 6–11 | Heilung 12–13 Niederstrecken | Schwache Genesung oder Wunden heilen (2. Grad) Brandmarkendes Niederstrecken |\n| 14–19 Segen |  | Segnen |\n| 20 | Windwandeln | Windwandeln |"
+    "description": "Diese Halskette hat 1W4+2 magische Perlen aus Aquamarin, schwarzen Perlen oder Topas. Außerdem befinden sich auch nichtmagische Perlen aus Bernstein, Blutstein, Citrin, Jade, Koralle, Perle oder Quarz an der Kette. Wenn eine magische Perle von der Halskette entfernt wird, verliert die Perle ihre Magie.\n\nEs gibt sechs verschiedene magische Perlentypen. Der SL wählt die Perlentypen an der Halskette aus oder bestimmt sie zufällig. Eine Halskette kann mehr als eine Perle desselben Typs haben. Um eine der Perlen zu verwenden, musst du die Halskette tragen. Jede Perle enthält einen Zauber, den du als Bonusaktion mit ihr wirken kannst (etwa mit deinem Zauberrettungswurf-SG, wenn ein Rettungswurf nötig ist).\n\nNachdem der Zauber einer magischen Perle gewirkt wurde, kann diese Perle erst im nächsten Morgengrauen wiederverwendet werden.\n\n| W20 | Perlenart | Zauber |\n| --- | --- | --- |\n| 1 | Anrufung | Verbündeter aus den Ebenen |\n| 2–5 | Gefallen | Vollständige Genesung |\n| 6–11 | Heilung | Schwache Genesung oder Wunden heilen (2. Grad) |\n| 12–13 | Niederstrecken | Brandmarkendes Niederstrecken |\n| 14–19 | Segen | Segnen |\n| 20 | Windwandeln | Windwandeln |"
   },
   {
     "id": "2014:hammer",
@@ -4778,7 +5994,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Donnerschlag",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4811,7 +6039,30 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Erwecken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Eisengolem",
+                  "Fleischgolem",
+                  "Lehmgolem",
+                  "Steingolem"
+                ],
+                "count": 1,
+                "exclusive": false
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4820,7 +6071,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Dieser Foliant enthält die notwendigen Informationen und Beschwörungsformeln, um einen Golem eines bestimmten Typs zu erschaffen. Der SL wählt die Schadensart aus oder bestimmt sie zufällig. Um das Handbuch entziffern und verwenden zu könnten, musst du ein Zauberwirker mit mindestens zwei Zauberplätzen des 5. Grades sein. Eine Kreatur, die das Handbuch der Golems nicht verwenden kann und es versucht, erleidet 6W6 psychischen Schaden.\n\n| W20 | Golem | Zeit Kosten |\n| --- | --- | --- |\n| 1 | Eisen 2–13 Fleischgolem 60 Tage | 120 Tage 100.000 GM 50.000 GM |\n| 14–18 Lehm |  | 30 Tage 65.000 GM |\n| 19–20 Stein |  | 90 Tage 80.000 GM |\n\nUm einen Golem zu erschaffen, musst du die in der Tabelle angegebene Zeit verbrauchen. Dabei arbeitest du ohne Unterbrechung genau nach der Anleitung im Handbuch und ruhst dich maximal acht Stunden pro Tag aus. Du musst außerdem die angegebenen Kosten für die Materialien ausgeben.\n\nSobald der Golem fertiggestellt ist, wird das Buch von mystischen Flammen verschlungen. Der Golem erwacht zum Leben, wenn die Asche des Handbuchs auf ihn gestreut wird. Er steht unter deiner Kontrolle, versteht deine gesprochenen Befehle und gehorcht diesen."
+    "description": "Dieser Foliant enthält die notwendigen Informationen und Beschwörungsformeln, um einen Golem eines bestimmten Typs zu erschaffen. Der SL wählt die Schadensart aus oder bestimmt sie zufällig. Um das Handbuch entziffern und verwenden zu könnten, musst du ein Zauberwirker mit mindestens zwei Zauberplätzen des 5. Grades sein. Eine Kreatur, die das Handbuch der Golems nicht verwenden kann und es versucht, erleidet 6W6 psychischen Schaden.\n\n| W20 | Golem | Zeit | Kosten |\n| --- | --- | --- | --- |\n| 1 | Eisen | 120 Tage | 100.000 GM |\n| 2–13 | Fleisch | 60 Tage | 50.000 GM |\n| 14–18 | Lehm | 30 Tage | 65.000 GM |\n| 19–20 | Stein | 90 Tage | 80.000 GM |\n\nUm einen Golem zu erschaffen, musst du die in der Tabelle angegebene Zeit verbrauchen. Dabei arbeitest du ohne Unterbrechung genau nach der Anleitung im Handbuch und ruhst dich maximal acht Stunden pro Tag aus. Du musst außerdem die angegebenen Kosten für die Materialien ausgeben.\n\nSobald der Golem fertiggestellt ist, wird das Buch von mystischen Flammen verschlungen. Der Golem erwacht zum Leben, wenn die Asche des Handbuchs auf ihn gestreut wird. Er steht unter deiner Kontrolle, versteht deine gesprochenen Befehle und gehorcht diesen."
   },
   {
     "id": "2014:handbuch-der-koerperlichen-ertuechtigung",
@@ -4844,7 +6095,24 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Studieren",
+          "effect": {
+            "kind": "adjustment",
+            "change": {
+              "kind": "stat",
+              "stat": "strength",
+              "operation": "add",
+              "value": 2,
+              "maximum": 22
+            }
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -4927,7 +6195,24 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Studieren",
+          "effect": {
+            "kind": "adjustment",
+            "change": {
+              "kind": "stat",
+              "stat": "dexterity",
+              "operation": "add",
+              "value": 2,
+              "maximum": 22
+            }
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5028,7 +6313,46 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "movement",
+            "mode": "climb",
+            "value": "walking"
+          }
+        },
+        {
+          "change": {
+            "kind": "movement",
+            "mode": "swim",
+            "value": "walking"
+          }
+        },
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "abilityCheck",
+              "ability": "strength",
+              "skill": "athletics",
+              "against": "climbing"
+            },
+            "amount": 5
+          }
+        },
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "abilityCheck",
+              "ability": "strength",
+              "skill": "athletics",
+              "against": "swimming"
+            },
+            "amount": 5
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -5062,10 +6386,26 @@ export const SRD51_ITEMS: readonly Item[] = [
     "bonus": null,
     "container": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 10,
+      "recharge": null,
+      "start": "full"
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Stabilisieren",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5097,7 +6437,27 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "2W10",
+            "damageType": "radiant",
+            "when": "thisWeapon",
+            "against": "fiendsAndUndead"
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "magic"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -5271,7 +6631,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Wenn du diesen Trank trinkst, erhältst du Trefferpunkte zurück. Die Anzahl der wiederhergestellten Trefferpunkte hängt von der Seltenheit des Tranks entsprechend der Tabelle „Heiltränke“ ab. Unabhängig von ihrer Stärke bestehen Heiltränke aus roter Flüssigkeit, die schimmert, wenn sie bewegt wird.\n\n**Heiltränke**\n\n| Trank der ... | Seltenheit | Wiederhergestellte TP |\n| --- | --- | --- |\n| Heilung | Gewöhnlich | 2W4+2 |\n\nMächtigen Heilung Ungewöhnlich 4W4+4\n\n| Überlegenen | Selten | 8W4+8 |\n| --- | --- | --- |\n| Heilung |  |  |\n| Höchsten Heilung | Sehr selten | 10W4+20 |"
+    "description": "Wenn du diesen Trank trinkst, erhältst du Trefferpunkte zurück. Die Anzahl der wiederhergestellten Trefferpunkte hängt von der Seltenheit des Tranks entsprechend der Tabelle „Heiltränke“ ab. Unabhängig von ihrer Stärke bestehen Heiltränke aus roter Flüssigkeit, die schimmert, wenn sie bewegt wird.\n\n**Heiltränke**\n\n| Trank der ... | Seltenheit | Wiederhergestellte TP |\n| --- | --- | --- |\n| Heilung | Gewöhnlich | 2W4+2 |\n| Mächtigen Heilung | Ungewöhnlich | 4W4+4 |\n| Überlegenen Heilung | Selten | 8W4+8 |\n| Höchsten Heilung | Sehr selten | 10W4+20 |"
   },
   {
     "id": "2014:hellebarde",
@@ -5348,9 +6708,72 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
-      "toggles": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "fire"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Feuerball",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerball",
+            "saveDc": 18
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Feuerwand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerwand",
+            "saveDc": 18
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Regenbogenspiel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Regenbogenspiel",
+            "saveDc": 18
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Tageslicht",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tageslicht",
+            "saveDc": 18
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "weaponDamageDice",
+              "dice": "1W6",
+              "damageType": "fire"
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -5382,7 +6805,34 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Gedanken wahrnehmen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Gedanken wahrnehmen",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Einflüsterung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Einflüsterung",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5424,7 +6874,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Teleportieren",
+          "effect": {
+            "kind": "spell",
+            "spell": "Teleportieren"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5457,7 +6919,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Sprachen verstehen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Sprachen verstehen"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5625,7 +7098,11 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 1,
+      "recharge": null,
+      "start": "full"
+    },
     "mechanics": {
       "passive": [],
       "powers": [],
@@ -5635,9 +7112,114 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Silber",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Blasen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Berserker"
+                    ],
+                    "count": 10,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "Messing",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Blasen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Berserker"
+                    ],
+                    "count": 15,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "Bronze",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Blasen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Berserker"
+                    ],
+                    "count": 20,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "Eisen",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Blasen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Berserker"
+                    ],
+                    "count": 25,
+                    "exclusive": true
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            }
+          ]
+        }
+      ]
     },
-    "description": "Du kannst als Aktion in das Horn blasen. Daraufhin erscheinen Kriegergeister aus Walhalla im Abstand von bis zu 18 Metern von dir. Sie haben die Werte eines Berserkers. Nach einer Stunde oder wenn sie auf 0 Trefferpunkte sinken, kehren sie nach Walhalla zurück. Nachdem es verwendet wurde, kann das Horn erst nach sieben Tagen wiederverwendet werden.\n\nEs sind vier Arten des Horns von Walhalla bekannt, die jeweils aus einem anderen Metall gefertigt sind. Die Hornart bestimmt, wie viele Berserker seinen Ruf beantworten und welche Voraussetzung zu seiner Verwendung erfüllt sein muss. Der SL wählt die Hornart aus oder bestimmt sie zufällig.\n\n| W100 | Hornart | Beschworene Berserker | Voraussetzung |\n| --- | --- | --- | --- |\n| 1–40 | Silber | 2W4+2 | Keine |\n| 41–75 Messing |  | 3W4+3 | Übung mit allen einfachen Waffen |\n| 76–90 | Bronze | 4W4+4 | Übung mit allen mittelschweren Rüstungen |\n| 91–100 | Eisen | 5W4+5 | Übung mit allen Kriegswaffen |\n\nWenn du in das Horn bläst ohne die Voraussetzung zu erfüllen, greifen die beschworenen Berserker dich an. Wenn du die Voraussetzung erfüllst, sind sie dir und deinen Verbündeten gegenüber freundlich und folgen deinen Befehlen."
+    "description": "Du kannst als Aktion in das Horn blasen. Daraufhin erscheinen Kriegergeister aus Walhalla im Abstand von bis zu 18 Metern von dir. Sie haben die Werte eines Berserkers. Nach einer Stunde oder wenn sie auf 0 Trefferpunkte sinken, kehren sie nach Walhalla zurück. Nachdem es verwendet wurde, kann das Horn erst nach sieben Tagen wiederverwendet werden.\n\nEs sind vier Arten des Horns von Walhalla bekannt, die jeweils aus einem anderen Metall gefertigt sind. Die Hornart bestimmt, wie viele Berserker seinen Ruf beantworten und welche Voraussetzung zu seiner Verwendung erfüllt sein muss. Der SL wählt die Hornart aus oder bestimmt sie zufällig.\n\n| W100 | Hornart | Beschworene Berserker | Voraussetzung |\n| --- | --- | --- | --- |\n| 1–40 | Silber | 2W4+2 | Keine |\n| 41–75 | Messing | 3W4+3 | Übung mit allen einfachen Waffen |\n| 76–90 | Bronze | 4W4+4 | Übung mit allen mittelschweren Rüstungen |\n| 91–100 | Eisen | 5W4+5 | Übung mit allen Kriegswaffen |\n\nWenn du in das Horn bläst ohne die Voraussetzung zu erfüllen, greifen die beschworenen Berserker dich an. Wenn du die Voraussetzung erfüllst, sind sie dir und deinen Verbündeten gegenüber freundlich und folgen deinen Befehlen."
   },
   {
     "id": "2014:hufeisen-der-geschwindigkeit",
@@ -5661,7 +7243,38 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Beschlagen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "stat",
+                    "stat": "speed",
+                    "operation": "add",
+                    "value": 9
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5694,7 +7307,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Beschlagen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5727,7 +7364,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Selbstverkleidung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Selbstverkleidung"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5757,10 +7405,35 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 3,
+      "recharge": null,
+      "start": "full"
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Öffnen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Ifriti"
+                ],
+                "count": 1,
+                "exclusive": true
+              }
+            ]
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -5769,7 +7442,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese bemalte Glasflasche wiegt 0,5 Kilogramm.\n\nDu kannst als Aktion den Stopfen ziehen. Daraufhin wabert ein dicker Rauch aus der Flasche. Am Ende deines Zugs verschwindet der Rauch mit einer harmlosen Stichflamme und ein Ifriti erscheint an einer freien Stelle im Abstand von bis zu neun Metern von dir.\n\nWenn die Flasche zum ersten Mal geöffnet wird, würfelt der SL, um zu bestimmen, was passiert.\n\n| W100 | Effekt |\n| --- | --- |\n| 1–10 | Der Ifriti greift dich an. Nachdem er fünf Runden gekämpft hat, verschwindet der Ifriti und die Flasche verliert ihre Magie. |\n\n11–90 Der Ifriti dient dir eine Stunde lang. In dieser Zeit gehorcht er deinen Befehlen. Dann kehrt der Ifriti in die Flasche zurück und ein neuer Stopfen verschließt diese. Der Stopfen kann 24 Stunden lang nicht entfernt werden. Wenn die Flasche die nächsten zwei Male geöffnet wird, tritt derselbe Effekt ein. Wenn die Flasche ein viertes Mal geöffnet wird, entflieht der Ifriti und die Flasche verliert ihre Magie.\n\n91–100 Der Ifriti kann dreimal den Zauber Wunsch für dich wirken. Er verschwindet, nachdem er den letzten Wunsch gewährt hat oder nach einer Stunde. Die Flasche verliert ihre Magie."
+    "description": "Diese bemalte Glasflasche wiegt 0,5 Kilogramm.\n\nDu kannst als Aktion den Stopfen ziehen. Daraufhin wabert ein dicker Rauch aus der Flasche. Am Ende deines Zugs verschwindet der Rauch mit einer harmlosen Stichflamme und ein Ifriti erscheint an einer freien Stelle im Abstand von bis zu neun Metern von dir.\n\nWenn die Flasche zum ersten Mal geöffnet wird, würfelt der SL, um zu bestimmen, was passiert.\n\n| W100 | Effekt |\n| --- | --- |\n| 1–10 | Der Ifriti greift dich an. Nachdem er fünf Runden gekämpft hat, verschwindet der Ifriti und die Flasche verliert ihre Magie. |\n| 11–90 | Der Ifriti dient dir eine Stunde lang. In dieser Zeit gehorcht er deinen Befehlen. Dann kehrt der Ifriti in die Flasche zurück und ein neuer Stopfen verschließt diese. Der Stopfen kann 24 Stunden lang nicht entfernt werden. Wenn die Flasche die nächsten zwei Male geöffnet wird, tritt derselbe Effekt ein. Wenn die Flasche ein viertes Mal geöffnet wird, entflieht der Ifriti und die Flasche verliert ihre Magie. |\n| 91–100 | Der Ifriti kann dreimal den Zauber Wunsch für dich wirken. Er verschwindet, nachdem er den letzten Wunsch gewährt hat oder nach einer Stunde. Die Flasche verliert ihre Magie. |"
   },
   {
     "id": "2014:ionenstein",
@@ -5800,7 +7473,168 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Absorption",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Agilität",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "dexterity",
+                "operation": "add",
+                "value": 2,
+                "maximum": 20
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Erkenntnis",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "wisdom",
+                "operation": "add",
+                "value": 2,
+                "maximum": 20
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Ernährung",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Führungskraft",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "charisma",
+                "operation": "add",
+                "value": 2,
+                "maximum": 20
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Höhere Absorption",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Meisterschaft",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Regeneration",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Regenerieren",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "heal",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0,
+                      "self": true
+                    },
+                    "amount": 15
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Reserve",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Schutz",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "armorClass",
+                "operation": "add",
+                "value": 1
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Standhaftigkeit",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "constitution",
+                "operation": "add",
+                "value": 2,
+                "maximum": 20
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Stärke",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "strength",
+                "operation": "add",
+                "value": 2,
+                "maximum": 20
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Verstand",
+          "passive": [
+            {
+              "change": {
+                "kind": "stat",
+                "stat": "intelligence",
+                "operation": "add",
+                "value": 2,
+                "maximum": 20
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Wahrnehmung",
+          "passive": [],
+          "powers": []
+        }
+      ]
     },
     "description": "Ionensteine tragen ihren Namen in Anlehnung an die Göttin Ioun, die für Wissen und Prophezeiungen steht und auf manchen Welten verehrt wird. Es gibt viele Arten von Ionensteinen mit einer jeweils eigenen Kombination aus Form und Farbe.\n\nWenn du eine Aktion verwendest, um einen dieser Steine in die Luft zu werfen, umkreist der Stein deinen Kopf im Abstand von 1W3 mal 30 Zentimetern und hat einen positiven Effekt auf dich. Danach muss eine andere Kreatur eine Aktion verwenden, um den Stein zu ergreifen oder abzufangen und so von dir zu trennen. Dafür muss die Kreatur entweder einen Angriffswurf gegen eine RK von 24 oder einen SG-24-Geschicklichkeitswurf (Akrobatik) bestehen. Du kannst den Stein als Aktion ergreifen und wegstecken, wodurch sein Effekt endet.\n\nEin Stein besitzt eine RK von 24, 10 Trefferpunkte und ist gegen alle Schadensarten resistent. Wenn er deinen Kopf umkreist, gilt er als Gegenstand, der getragen wird.\n\n**Absorption (sehr selten):** Wenn dieser blasslilafarbene elliptische Stein deinen Kopf umkreist, kannst du als Reaktion einen Zauber des maximal 4. Grades aufheben, der nur auf dich und von einer Kreatur gewirkt wurde, die du sehen kannst.\n\nWenn der Stein insgesamt 20 Zaubergrade aufgehoben hat, brennt er aus, wird mattgrau und verliert seine Magie. Wenn du das Ziel eines Zaubers bist, dessen Grad höher als die Anzahl der Zaubergrade ist, über die der Stein verfügt, kann der Stein ihn nicht aufheben.\n\n**Agilität (sehr selten):** Wenn dieser tiefrote, kugelrunde Stein deinen Kopf umkreist, steigt dein Geschicklichkeitswert um 2 (auf maximal 20).\n\n**Erkenntnis (sehr selten):** Wenn dieser leuchtend blaue, kugelrunde Stein deinen Kopf umkreist, steigt dein Weisheitswert um 2 (auf maximal 20).\n\n**Ernährung (selten):** Wenn dieser farblose, spindelförmige Stein deinen Kopf umkreist, musst du weder essen noch trinken.\n\n**Führungskraft (sehr selten):** Wenn dieser kugelrunde, rosa und grün marmorierte Stein deinen Kopf umkreist, steigt dein Charismawert um 2 (auf maximal 20).\n\n**Höhere Absorption (legendär):** Wenn dieser elliptische, lilafarben und grün marmorierte Stein deinen Kopf umkreist, kannst du als Reaktion einen Zauber des maximal 8. Grades aufheben, der nur auf dich und von einer Kreatur gewirkt wurde, die du sehen kannst.\n\n**Meisterschaft (legendär):** Wenn dieses hellgrüne Prisma deinen Kopf umkreist, steigt dein Übungsbonus um 1.\n\n**Regeneration (legendär):** Am Ende jeder Stunde, in der dieser perlweiße, spindelförmige Stein deinen Kopf umkreist, erhältst du 15 Trefferpunkte zurück, sofern du mindestens 1 Trefferpunkt hast.\n\n**Reserve (selten):** Dieses leuchtend violette Prisma speichert Zauber, die in es gewirkt werden, sodass du sie später verwenden kannst. Der Stein kann Zauber im Gesamtwert von bis zu drei Zaubergraden aufnehmen. Wenn er gefunden wird, enthält er 1W4-1 Zaubergrade in Form von Zaubern, die der SL bestimmt.\n\nJede Kreatur kann einen Zauber des 1. bis 3. Grades in den Stein wirken, indem sie den Stein berührt, während sie den Zauber wirkt. Der Zauber hat keinen Effekt und wird nur in dem Stein gespeichert. Wenn der Stein den Zauber nicht aufnehmen kann, wird der Zauber wirkungslos verbraucht. Der beim Wirken verwendete Zaubergrad bestimmt, wie viel Platz der Zauber im Stein verbraucht.\n\nWenn dieser Stein deinen Kopf umkreist, kannst du die im Stein gespeicherten Zauber wirken. Der Zauber verwendet den Zaubergrad, den Zauberrettungswurf-SG, den Bonus für Zauberangriffe und das Attribut zum Zauberwirken des ursprünglichen Zauberwirkers, wird aber in jeder anderen Form behandelt, als hättest du den Zauber gewirkt. Der aus dem Stein gewirkte Zauber ist dann nicht mehr im Stein gespeichert und gibt seinen Platz frei.\n\n**Schutz (selten):** Wenn dieses mattrosafarbene Prisma deinen Kopf umkreist, erhältst du einen Bonus von +1 auf deine RK.\n\n**Standhaftigkeit (sehr selten):** Wenn dieser rosa, rautenförmige Stein deinen Kopf umkreist, steigt dein Konstitutionswert um 2 (auf maximal 20).\n\nWenn der Stein insgesamt 50 Zaubergrade aufgehoben hat, brennt er aus, wird mattgrau und verliert seine Magie. Wenn du das Ziel eines Zaubers bist, dessen Grad höher als die Anzahl der Zaubergrade ist, über die der Stein verfügt, kann der Stein ihn nicht aufheben.\n\n**Stärke (sehr selten):** Wenn dieser hellblaue, rautenförmige Stein deinen Kopf umkreist, steigt dein Stärkewert um 2 (auf maximal 20).\n\n**Verstand (sehr selten):** Wenn dieser kugelrunde, scharlachrot und blau marmorierte Stein deinen Kopf umkreist, steigt dein Intelligenzwert um 2 (auf maximal 20).\n\n**Wahrnehmung (selten):** Wenn dieser dunkelblaue, rautenförmige Stein deinen Kopf umkreist, kannst du nicht überrascht werden."
   },
@@ -6028,7 +7862,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese Schatulle enthält einen Satz Pergamentkarten. Ein vollständiger Satz besteht aus 34 Karten. Wenn die Karten als Teil eines Schatzes gefunden werden, fehlen in der Regel 1W20-1 Karten.\n\nDie Magie der Karten funktioniert nur, wenn die Karten zufällig gezogen werden (du kannst angepasste Spielkarten verwenden). Du kannst als Aktion eine zufällige Karte aus dem Stapel ziehen und sie an einem Punkt im Abstand von bis zu neun Metern von dir auf den Boden werfen.\n\nDie Illusion mindestens einer Kreatur entsteht über der geworfenen Karte und bleibt bestehen, bis sie gebannt wird. Eine illusionäre Kreatur erscheint real, hat die passende Größe und verhält sich, als wäre sie eine reale Kreatur. Sie kann allerdings keinen Schaden zufügen. Wenn du dich im Abstand von bis zu 36 Metern von der Kreatur befindest und sie sehen kannst, kannst du sie als Aktion auf magische Weise an einen anderen Ort im Abstand von bis zu neun Metern von ihrer Karte bewegen. Physische Interaktionen mit der illusionären Kreatur enttarnen sie als Illusion, da Gegenstände sie einfach durchdringen können. Wenn jemand eine Aktion verwendet, um die Kreatur genauer anzuschauen, erkennt er die Illusion mit einem erfolgreichen SG-15-Intelligenzwurf (Nachforschungen). Die Kreatur erscheint dann durchscheinend.\n\nDie Illusion hält an, bis ihre Karte bewegt oder die Illusion gebannt wird. Wenn die Illusion endet, verschwindet das Bild auf der entsprechenden Karte und diese Karte kann nicht mehr verwendet werden.\n\n| Spielkarte | Illusion |\n| --- | --- |\n| Herz-Ass | Roter Drache |\n| Herz-König | Ritter und vier Wachen |\n| Herz-Königin | Sukkubus oder Inkubus |\n| Herz-Bube | Druide |\n| Herz-Zehn | Wolkenriese |\n| Herz-Neun | Ettin |\n| Herz-Acht | Grottenschrat |\n| Herz-Zwei | Goblin |\n| Karo-Ass | Betrachter |\n| Karo-König | Erzmagier und Magierlehrling |\n| Karo-Königin | Nachtvettel |\n| Karo-Bube | Assassine |\n| Karo-Zehn | Feuerriese |\n| Karo-Neun | Ogermagier |\n| Karo-Acht | Gnoll |\n| Karo-Zwei | Kobold |\n| Pik-Ass | Lich |\n| Pik-König | Priester und zwei Akolythen |\n| Pik-Königin | Medusa |\n| Pik-Bube | Veteran |\n| Pik-Zehn | Frostriese |\n| Pik-Neun | Troll |\n| Pik-Acht | Hobgoblin |\n| Pik-Zwei | Goblin |\n| Kreuz-Ass | Eisengolem |\n| Kreuz-König Kreuz-Königin Erinnye | Banditenhauptmann und drei Banditen |\n| Kreuz-Bube | Berserker |\n| Kreuz-Zehn | Hügelriese |\n| Kreuz-Neun | Oger |\n| Kreuz-Acht | Ork |\n| Kreuz-Zwei | Kobold |\n| Joker (2) | Du (der Besitzer des Kartenspiels) |"
+    "description": "Diese Schatulle enthält einen Satz Pergamentkarten. Ein vollständiger Satz besteht aus 34 Karten. Wenn die Karten als Teil eines Schatzes gefunden werden, fehlen in der Regel 1W20-1 Karten.\n\nDie Magie der Karten funktioniert nur, wenn die Karten zufällig gezogen werden (du kannst angepasste Spielkarten verwenden). Du kannst als Aktion eine zufällige Karte aus dem Stapel ziehen und sie an einem Punkt im Abstand von bis zu neun Metern von dir auf den Boden werfen.\n\nDie Illusion mindestens einer Kreatur entsteht über der geworfenen Karte und bleibt bestehen, bis sie gebannt wird. Eine illusionäre Kreatur erscheint real, hat die passende Größe und verhält sich, als wäre sie eine reale Kreatur. Sie kann allerdings keinen Schaden zufügen. Wenn du dich im Abstand von bis zu 36 Metern von der Kreatur befindest und sie sehen kannst, kannst du sie als Aktion auf magische Weise an einen anderen Ort im Abstand von bis zu neun Metern von ihrer Karte bewegen. Physische Interaktionen mit der illusionären Kreatur enttarnen sie als Illusion, da Gegenstände sie einfach durchdringen können. Wenn jemand eine Aktion verwendet, um die Kreatur genauer anzuschauen, erkennt er die Illusion mit einem erfolgreichen SG-15-Intelligenzwurf (Nachforschungen). Die Kreatur erscheint dann durchscheinend.\n\nDie Illusion hält an, bis ihre Karte bewegt oder die Illusion gebannt wird. Wenn die Illusion endet, verschwindet das Bild auf der entsprechenden Karte und diese Karte kann nicht mehr verwendet werden.\n\n| Spielkarte | Illusion |\n| --- | --- |\n| Herz-Ass | Roter Drache |\n| Herz-König | Ritter und vier Wachen |\n| Herz-Königin | Sukkubus oder Inkubus |\n| Herz-Bube | Druide |\n| Herz-Zehn | Wolkenriese |\n| Herz-Neun | Ettin |\n| Herz-Acht | Grottenschrat |\n| Herz-Zwei | Goblin |\n| Karo-Ass | Betrachter |\n| Karo-König | Erzmagier und Magierlehrling |\n| Karo-Königin | Nachtvettel |\n| Karo-Bube | Assassine |\n| Karo-Zehn | Feuerriese |\n| Karo-Neun | Ogermagier |\n| Karo-Acht | Gnoll |\n| Karo-Zwei | Kobold |\n| Pik-Ass | Lich |\n| Pik-König | Priester und zwei Akolythen |\n| Pik-Königin | Medusa |\n| Pik-Bube | Veteran |\n| Pik-Zehn | Frostriese |\n| Pik-Neun | Troll |\n| Pik-Acht | Hobgoblin |\n| Pik-Zwei | Goblin |\n| Kreuz-Ass | Eisengolem |\n| Kreuz-König | Banditenhauptmann und drei Banditen |\n| Kreuz-Königin | Erinnye |\n| Kreuz-Bube | Berserker |\n| Kreuz-Zehn | Hügelriese |\n| Kreuz-Neun | Oger |\n| Kreuz-Acht | Ork |\n| Kreuz-Zwei | Kobold |\n| Joker (2) | Du (der Besitzer des Kartenspiels) |"
   },
   {
     "id": "2014:kartografenwerkzeuge",
@@ -6124,7 +7958,63 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Anzünden",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 99,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "attackRoll"
+                    },
+                    "mode": "advantage"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "abilityCheck"
+                    },
+                    "mode": "advantage"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow"
+                    },
+                    "mode": "advantage"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Tor",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tor"
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -6133,7 +8023,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese schlanke Wachskerze ist einer Gottheit geweiht und hat dieselbe Gesinnung. Die Gesinnung der Kerze kann durch den Zauber Gutes und Böses entdecken aufgedeckt werden. Der SL wählt die Gottheit und die entsprechende Gesinnung aus oder bestimmt die Gesinnung zufällig.\n\n| W20 | Gesinnung |\n| --- | --- |\n| 1–2 | Chaotisch böse |\n| 3–4 | Chaotisch neutral |\n| 5–7 | Chaotisch gut |\n| 8–9 10–11 Neutral 12–13 Neutral gut 14–15 Rechtschaffen böse 16–17 Rechtschaffen neutral 18–20 Rechtschaffen gut | Neutral böse |\n\nDie Magie der Kerze wird aktiv, wenn die Kerze angezündet wird. Dies erfordert eine Aktion.\n\nNachdem sie vier Stunden gebrannt hat, ist die Kerze zerstört. Du kannst sie vorher ausblasen, um sie später wieder zu verwenden. Ziehe die Brenndauer in Minutenschritten von der Gesamt-Brenndauer der Kerze ab.\n\nWenn sie brennt, spendet die Kerze in einem Radius von neun Metern dämmriges Licht. Kreaturen innerhalb des Lichtradius, deren Gesinnung mit der Gesinnung der Kerze übereinstimmt, sind bei Angriffs-, Rettungs- und Attributswürfen im Vorteil. Außerdem kann ein Kleriker oder Druide, der sich im Lichtradius befindet und dessen Gesinnung mit der Kerze übereinstimmt, vorbereitete Zauber des 1. Grades wirken, ohne dafür Zauberplätze zu verbrauchen. Die Zauber haben dieselbe Wirkung, als wären sie mit einem Zauberplatz des 1. Grades gewirkt worden.\n\nAlternativ kannst du, wenn du die Kerze zum ersten Mal anzündest, den Zauber Tor wirken.\n\nDies zerstört die Kerze."
+    "description": "Diese schlanke Wachskerze ist einer Gottheit geweiht und hat dieselbe Gesinnung. Die Gesinnung der Kerze kann durch den Zauber Gutes und Böses entdecken aufgedeckt werden. Der SL wählt die Gottheit und die entsprechende Gesinnung aus oder bestimmt die Gesinnung zufällig.\n\n| W20 | Gesinnung |\n| --- | --- |\n| 1–2 | Chaotisch böse |\n| 3–4 | Chaotisch neutral |\n| 5–7 | Chaotisch gut |\n| 8–9 | Neutral böse |\n| 10–11 | Neutral |\n| 12–13 | Neutral gut |\n| 14–15 | Rechtschaffen böse |\n| 16–17 | Rechtschaffen neutral |\n| 18–20 | Rechtschaffen gut |\n\nDie Magie der Kerze wird aktiv, wenn die Kerze angezündet wird. Dies erfordert eine Aktion.\n\nNachdem sie vier Stunden gebrannt hat, ist die Kerze zerstört. Du kannst sie vorher ausblasen, um sie später wieder zu verwenden. Ziehe die Brenndauer in Minutenschritten von der Gesamt-Brenndauer der Kerze ab.\n\nWenn sie brennt, spendet die Kerze in einem Radius von neun Metern dämmriges Licht. Kreaturen innerhalb des Lichtradius, deren Gesinnung mit der Gesinnung der Kerze übereinstimmt, sind bei Angriffs-, Rettungs- und Attributswürfen im Vorteil. Außerdem kann ein Kleriker oder Druide, der sich im Lichtradius befindet und dessen Gesinnung mit der Kerze übereinstimmt, vorbereitete Zauber des 1. Grades wirken, ohne dafür Zauberplätze zu verbrauchen. Die Zauber haben dieselbe Wirkung, als wären sie mit einem Zauberplatz des 1. Grades gewirkt worden.\n\nAlternativ kannst du, wenn du die Kerze zum ersten Mal anzündest, den Zauber Tor wirken.\n\nDies zerstört die Kerze."
   },
   {
     "id": "2014:kette-3-meter",
@@ -6792,14 +8682,70 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Ausspähung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Ausspähung",
+            "saveDc": 17
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Gedankenlesen",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Gedanken wahrnehmen",
+              "effect": {
+                "kind": "spell",
+                "spell": "Gedanken wahrnehmen",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Telepathie",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Einflüsterung",
+              "effect": {
+                "kind": "spell",
+                "spell": "Einflüsterung",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "free"
+              },
+              "uses": {
+                "count": 1,
+                "recharge": "dawn"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wahrer Blick",
+          "passive": [],
+          "powers": []
+        }
+      ]
     },
     "description": "Eine typische Kristallkugel ist ein sehr seltener Gegenstand und hat einen Durchmesser von etwa 15 Zentimetern. Wenn du sie berührst, kannst du den Zauber Ausspähung (Rettungswurf-SG 17) mit ihr wirken.\n\nDie folgenden Kristallkugel-Varianten sind legendäre Gegenstände und haben zusätzliche Eigenschaften.\n\n**Kristallkugel des Gedankenlesens:** Während du mit der Kristallkugel ausspähst, kannst du als Aktion den Zauber Gedanken wahrnehmen (Rettungswurf-SG 17) wirken. Du kannst dabei Kreaturen als Ziel auswählen, die du im Abstand von bis zu neun Metern vom Sensor des Zaubers sehen kannst. Du musst dich nicht auf Gedanken wahrnehmen konzentrieren, um den Zauber während seiner Wirkungsdauer aufrechtzuerhalten. Er endet jedoch, wenn die Ausspähung endet.\n\n**Kristallkugel der Telepathie:** Während du mit der Kristallkugel ausspähst, kannst du telepathisch mit Kreaturen kommunizieren, die du im Abstand von bis zu neun Metern vom Sensor des Zaubers sehen kannst. Du kannst als Aktion auch den Zauber Einflüsterung (Rettungswurf-SG 17) durch den Sensor auf eine dieser Kreaturen wirken. Du musst dich nicht auf Einflüsterung konzentrieren, um den Zauber während seiner Wirkungsdauer aufrechtzuerhalten. Er endet jedoch, wenn die Ausspähung endet. Nachdem sie verwendet wurde, kann die Kristallkugel erst im nächsten Morgengrauen wieder für Einflüsterung verwendet werden.\n\n**Kristallkugel des Wahren Blicks:** Wenn du durch die Kristallkugel ausspähst, hast du in einem Radius von 36 Metern um den Sensor des Zaubers herum Wahrer Blick."
   },
@@ -6973,7 +8919,64 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Ausspähung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Ausspähung",
+            "saveDc": 18
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 3
+          }
+        },
+        {
+          "name": "Magie entdecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magie entdecken"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Tageslicht",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tageslicht"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Todesschutz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Todesschutz"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Wunden heilen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Wunden heilen",
+            "level": 5
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 3
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -7659,7 +9662,24 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Studieren",
+          "effect": {
+            "kind": "adjustment",
+            "change": {
+              "kind": "stat",
+              "stat": "charisma",
+              "operation": "add",
+              "value": 2,
+              "maximum": 22
+            }
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -7692,7 +9712,24 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Studieren",
+          "effect": {
+            "kind": "adjustment",
+            "change": {
+              "kind": "stat",
+              "stat": "intelligence",
+              "operation": "add",
+              "value": 2,
+              "maximum": 22
+            }
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -7725,7 +9762,24 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Studieren",
+          "effect": {
+            "kind": "adjustment",
+            "change": {
+              "kind": "stat",
+              "stat": "wisdom",
+              "operation": "add",
+              "value": 2,
+              "maximum": 22
+            }
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -7758,7 +9812,32 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [],
+                "condition": "charmed"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -7793,7 +9872,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "abilityCheck",
+              "against": "examining"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -7862,7 +9952,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "spells"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -7977,7 +10078,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Gedanken wahrnehmen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Gedanken wahrnehmen",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -8129,7 +10243,15 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "sense",
+            "sense": "darkvision",
+            "value": 18
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -8291,7 +10413,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -8324,7 +10457,42 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Auftragen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null,
+                  "endsOnRest": "longRest"
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        },
+        {
+          "name": "Ausgießen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -8357,7 +10525,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Auftragen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -8390,7 +10582,44 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Auftragen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "weaponBonus",
+                    "attack": 3,
+                    "damage": 3,
+                    "when": "meleeWeapon"
+                  },
+                  {
+                    "kind": "weaponBonus",
+                    "attack": 3,
+                    "damage": 3,
+                    "when": "rangedWeapon"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -8659,10 +10888,28 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 8,
+      "recharge": null,
+      "start": {
+        "dice": "1W4+4"
+      }
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -8695,7 +10942,22 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Zauberplatz zurückerhalten",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9065,7 +11327,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "abilityCheck",
+              "ability": "strength",
+              "against": "breakingDoors"
+            },
+            "amount": 4
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -9187,7 +11461,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Beschwören",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Luftelementar"
+                ],
+                "count": 1,
+                "exclusive": true
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9286,10 +11584,48 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 5,
+      "recharge": null,
+      "start": {
+        "dice": "1W4+1"
+      }
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Einnehmen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "heal",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "amount": "entered"
+              },
+              {
+                "kind": "removeConditions",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "conditions": [
+                  "poisoned"
+                ],
+                "pick": "all"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9321,7 +11657,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "2W6",
+            "damageType": null,
+            "when": "thisWeapon",
+            "against": "giants"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -9392,7 +11738,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Wunsch",
+          "effect": {
+            "kind": "spell",
+            "spell": "Wunsch"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9425,7 +11783,44 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Beschwören",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Dschinni"
+                ],
+                "count": 1,
+                "exclusive": true
+              },
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": true,
+                  "rounds": null
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9467,14 +11862,275 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Monster beherrschen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Monster beherrschen",
+            "saveDc": 17
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Erde",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Feuer",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Luft",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Wasser",
+          "passive": [],
+          "powers": []
+        },
+        {
+          "name": "Erde, freigeschaltet",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "acid"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Stein formen",
+              "effect": {
+                "kind": "spell",
+                "spell": "Stein formen",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 2
+              }
+            },
+            {
+              "name": "Steinhaut",
+              "effect": {
+                "kind": "spell",
+                "spell": "Steinhaut",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 3
+              }
+            },
+            {
+              "name": "Steinwand",
+              "effect": {
+                "kind": "spell",
+                "spell": "Steinwand",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "Feuer, freigeschaltet",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "immunity",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Brennende Hände",
+              "effect": {
+                "kind": "spell",
+                "spell": "Brennende Hände",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            },
+            {
+              "name": "Feuerball",
+              "effect": {
+                "kind": "spell",
+                "spell": "Feuerball",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 2
+              }
+            },
+            {
+              "name": "Feuerwand",
+              "effect": {
+                "kind": "spell",
+                "spell": "Feuerwand",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 3
+              }
+            }
+          ]
+        },
+        {
+          "name": "Luft, freigeschaltet",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "lightning"
+              }
+            },
+            {
+              "change": {
+                "kind": "movement",
+                "mode": "fly",
+                "value": "walking"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Kettenblitz",
+              "effect": {
+                "kind": "spell",
+                "spell": "Kettenblitz",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 3
+              }
+            },
+            {
+              "name": "Windstoß",
+              "effect": {
+                "kind": "spell",
+                "spell": "Windstoß",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 2
+              }
+            },
+            {
+              "name": "Windwall",
+              "effect": {
+                "kind": "spell",
+                "spell": "Windwall",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wasser, freigeschaltet",
+          "passive": [
+            {
+              "change": {
+                "kind": "movement",
+                "mode": "swim",
+                "value": "walking"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Eissturm",
+              "effect": {
+                "kind": "spell",
+                "spell": "Eissturm",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 2
+              }
+            },
+            {
+              "name": "Eiswand",
+              "effect": {
+                "kind": "spell",
+                "spell": "Eiswand",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 3
+              }
+            },
+            {
+              "name": "Wasser erschaffen oder zerstören",
+              "effect": {
+                "kind": "spell",
+                "spell": "Wasser erschaffen oder zerstören",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 1
+              }
+            },
+            {
+              "name": "Wasser kontrollieren",
+              "effect": {
+                "kind": "spell",
+                "spell": "Wasser kontrollieren",
+                "saveDc": 17
+              },
+              "cost": {
+                "kind": "charges",
+                "amount": 3
+              }
+            }
+          ]
+        }
+      ]
     },
     "description": "Dieser Ring ist mit einer der vier Elementarebenen verbunden. Der SL wählt die verbundene Ebene aus oder bestimmt sie zufällig.\n\nWährend du diesen Ring trägst, bist du bei Angriffswürfen gegen Elementare von der verbundenen Ebene im Vorteil, und die Elementare sind bei Angriffswürfen gegen dich im Nachteil. Außerdem kannst du je nach verbundener Ebene bestimmte Eigenschaften nutzen.\n\nDer Ring hat fünf Ladungen. Er erhält täglich im Morgengrauen 1W4+1 verbrauchte Ladungen zurück. Mit dem Ring gewirkte Zauber haben einen Rettungswurf-SG von 17.\n\n**Ring der Erdelementar-Herrschaft:** Du kannst zwei Ladungen des Rings verbrauchen, um Monster beherrschen auf einen Erdelementar zu wirken.\n\nAußerdem kannst du dich über schwieriges Gelände aus Geröll, Steinen oder Erde bewegen, als wäre es normales Gelände. Weiterhin sprichst und verstehst du Terral.\n\nWenn du hilfst, einen Erdelementar zu töten, während du auf den Ring eingestimmt bist, erhältst du außerdem die folgenden zusätzlichen Eigenschaften:\n\n- Du bist gegen Säureschaden resistent.\n- Du kannst dich durch feste Erde oder Stein bewegen, als wären diese Umgebungen schwieriges Gelände. Wenn du deinen Zug darin beendest, wirst du an die nächste freie Stelle verschoben, die du zuletzt besetzt hattest.\n- Du kannst die folgenden Zauber mit dem Ring wirken, wobei du jeweils die entsprechende Anzahl an Ladungen verbrauchst: Stein formen (zwei Ladungen), Steinhaut (drei Ladungen) oder Steinwand (drei Ladungen).\n\n**Ring der Feuerelementar-Herrschaft:** Du kannst zwei Ladungen des Rings verbrauchen, um Monster beherrschen auf einen Feuerelementar zu wirken. Außerdem bist du gegen Feuerschaden resistent. Weiterhin sprichst und verstehst du Ignal.\n\nWenn du hilfst, einen Feuerelementar zu töten, während du auf den Ring eingestimmt bist, erhältst du außerdem die folgenden zusätzlichen Eigenschaften:\n\n- Du bist gegen Feuerschaden immun.\n- Du kannst die folgenden Zauber mit dem Ring wirken, wobei du jeweils die entsprechende Anzahl an Ladungen verbrauchst: Brennende Hände (eine Ladung), Feuerball (zwei Ladungen) und Feuerwand (drei Ladungen).\n\n**Ring der Luftelementar-Herrschaft:** Du kannst zwei Ladungen des Rings verbrauchen, um Monster beherrschen auf einen Luftelementar zu wirken.\n\nWenn du fällst, sinkst du außerdem mit einer Geschwindigkeit von 18 Metern pro Runde und erleidest keinen Fallschaden. Weiterhin sprichst und verstehst du Aural.\n\nWenn du hilfst, einen Luftelementar zu töten, während du auf den Ring eingestimmt bist, erhältst du außerdem die folgenden zusätzlichen Eigenschaften:\n\n- Du bist gegen Blitzschaden resistent.\n- Du hast eine Flugbewegungsrate entsprechend deiner Schrittbewegungsrate und kannst schweben.\n- Du kannst die folgenden Zauber mit dem Ring wirken, wobei du jeweils die entsprechende Anzahl an Ladungen verbrauchst: Kettenblitz (drei Ladungen), Windstoß (zwei Ladungen) oder Windwall (eine Ladung).\n\n**Ring der Wasserelementar-Herrschaft:**\n\nDu kannst zwei Ladungen des Rings verbrauchen, um Monster beherrschen auf einen Wasserelementar zu wirken. Außerdem kannst du auf flüssigen Oberflächen stehen und gehen, als wären sie fester Boden. Weiterhin sprichst und verstehst du Aqual.\n\nWenn du hilfst, einen Wasserelementar zu töten, während du auf den Ring eingestimmt bist, erhältst du außerdem die folgenden zusätzlichen Eigenschaften:\n\n- Du kannst unter Wasser atmen und hast eine Schwimmbewegungsrate, die deiner Schrittbewegungsrate entspricht.\n- Du kannst die folgenden Zauber mit dem Ring wirken, wobei du jeweils die entsprechende Anzahl an Ladungen verbrauchst: Eissturm (zwei Ladungen), Eiswand (drei Ladungen), Wasser erschaffen oder zerstören (eine Ladung) oder Wasser kontrollieren (drei Ladungen)."
   },
@@ -9533,7 +12189,28 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Heilung",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "heal",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "amount": "entered"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9575,7 +12252,62 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Tanzende Lichter",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tanzende Lichter"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Licht",
+          "effect": {
+            "kind": "spell",
+            "spell": "Licht"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Feenfeuer",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feenfeuer"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Kugelblitz",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Sternschnuppen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "chosenCharges",
+            "min": 1,
+            "max": 3
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9608,7 +12340,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Telekinese",
+          "effect": {
+            "kind": "spell",
+            "spell": "Telekinese"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9641,7 +12384,33 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Unsichtbar werden",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [],
+                "condition": "invisible"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9673,7 +12442,15 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "cold"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -9716,7 +12493,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Rettungswurf bestehen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9782,7 +12571,32 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Röntgenblick",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 10
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9865,7 +12679,15 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "movement",
+            "mode": "swim",
+            "value": 12
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -9899,7 +12721,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Springen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Springen"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -9941,7 +12774,43 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Furcht",
+          "effect": {
+            "kind": "spell",
+            "spell": "Furcht",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Mit Tieren sprechen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Mit Tieren sprechen"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Tierfreundschaft",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tierfreundschaft",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -10081,9 +12950,140 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Blitz",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "lightning"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Energie",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "force"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Feuer",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Gift",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "poison"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Gleißend",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "radiant"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Kälte",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "cold"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Nekrotisch",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "necrotic"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Psychisch",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "psychic"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Säure",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "acid"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Schall",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "thunder"
+              }
+            }
+          ],
+          "powers": []
+        }
+      ]
     },
-    "description": "Wenn du diesen Ring trägst, bist du gegen eine Schadensart resistent. Die Schadensart wird vom SL ausgewählt oder zufällig bestimmt und ist durch den Edelstein erkennbar, der den Ring ziert.\n\n| W10 | Schadensart | Edelstein |\n| --- | --- | --- |\n| 1 | Blitz | Citrin |\n| 2 | Energie | Saphir |\n| 3 | Feuer | Granat |\n| 4 | Gift | Amethyst |\n| 5 | Gleißend | Topas |\n| 6 | Kälte | Turmalin |\n| 7 | Nekrotisch Gagat |  |\n| 8 | Psychisch | Jade |\n| 9 | Säure | Perle |\n| 10 | Schall | Spinell |"
+    "description": "Wenn du diesen Ring trägst, bist du gegen eine Schadensart resistent. Die Schadensart wird vom SL ausgewählt oder zufällig bestimmt und ist durch den Edelstein erkennbar, der den Ring ziert.\n\n| W10 | Schadensart | Edelstein |\n| --- | --- | --- |\n| 1 | Blitz | Citrin |\n| 2 | Energie | Saphir |\n| 3 | Feuer | Granat |\n| 4 | Gift | Amethyst |\n| 5 | Gleißend | Topas |\n| 6 | Kälte | Turmalin |\n| 7 | Nekrotisch | Gagat |\n| 8 | Psychisch | Jade |\n| 9 | Säure | Perle |\n| 10 | Schall | Spinell |"
   },
   {
     "id": "2014:ring-des-zauberspeichers",
@@ -10139,7 +13139,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "spells"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -10260,7 +13271,36 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Ätherisch werden",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 100
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -10328,7 +13368,26 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "abilityCheck",
+              "skill": "perception",
+              "against": "sight"
+            },
+            "mode": "advantage"
+          }
+        },
+        {
+          "change": {
+            "kind": "sense",
+            "sense": "darkvision",
+            "value": 36
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -10371,7 +13430,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese Robe ist mit Flicken verschiedener Farben und Formen bedeckt. Wenn du die Robe trägst, kannst du als Aktion einen der Flicken abreißen. Der Flicken wird dann zu dem Gegenstand oder der Kreatur, den oder die er darstellt. Nachdem der letzte Flicken entfernt wurde, ist die Robe ein gewöhnliches Kleidungsstück.\n\nDie Robe hat jeweils zwei der folgenden Flicken:\n\n- Dolch\n- Blendlaterne (gefüllt und angezündet)\n- Stahlspiegel\n- Drei Meter lange Stange\n- Hanfseil (15 Meter, aufgerollt)\n- Sack Außerdem hat die Robe 4W4 andere Flicken.\n\nDer SL wählt die Flicken aus oder bestimmt sie zufällig.\n\n| W100 | Flicken |\n| --- | --- |\n| 1–8 | Beutel mit 100 GM |\n| 9–15 | Silberne Truhe (30 Zentimeter lang, 15 Zentimeter breit und hoch) im Wert von 500 GM |\n\n16–22 Eisentür (bis zu drei Meter hoch und breit, auf einer Seite deiner Wahl verriegelt), die du in eine Öffnung in Reichweite stellen kannst − sie passt sich von selbst an die Öffnung an und befestigt sich dort\n\n23–30 10 Edelsteine im Wert von jeweils 100 GM 31–44 Holzleiter (sieben Meter lang) 45–51 Reitpferd mit Satteltaschen 52–59 Grube (Würfel mit einer Kantenlänge von drei Metern), die du im Abstand von bis zu drei Metern von dir auf dem Boden platzieren kannst 60–68 Vier Heiltränke\n\n69–75 Ruderboot (3,6 Meter lang) 76–83 Zauberschriftrolle mit einem Zauber des 1. bis 3. Grades 84–90 Zwei Doggen\n\n91–96 Fenster (0,6 Meter mal 1,2 Meter, bis zu\n\n0,6 Meter dick), das du an einer senkrechen Oberfläche in Reichweite platzieren kannst 97–100 Tragbarer Rammbock"
+    "description": "Diese Robe ist mit Flicken verschiedener Farben und Formen bedeckt. Wenn du die Robe trägst, kannst du als Aktion einen der Flicken abreißen. Der Flicken wird dann zu dem Gegenstand oder der Kreatur, den oder die er darstellt. Nachdem der letzte Flicken entfernt wurde, ist die Robe ein gewöhnliches Kleidungsstück.\n\nDie Robe hat jeweils zwei der folgenden Flicken:\n\n- Dolch\n- Blendlaterne (gefüllt und angezündet)\n- Stahlspiegel\n- Drei Meter lange Stange\n- Hanfseil (15 Meter, aufgerollt)\n- Sack Außerdem hat die Robe 4W4 andere Flicken.\n\nDer SL wählt die Flicken aus oder bestimmt sie zufällig.\n\n| W100 | Flicken |\n| --- | --- |\n| 1–8 | Beutel mit 100 GM |\n| 9–15 | Silberne Truhe (30 Zentimeter lang, 15 Zentimeter breit und hoch) im Wert von 500 GM |\n| 16–22 | Eisentür (bis zu drei Meter hoch und breit, auf einer Seite deiner Wahl verriegelt), die du in eine Öffnung in Reichweite stellen kannst − sie passt sich von selbst an die Öffnung an und befestigt sich dort |\n| 23–30 | 10 Edelsteine im Wert von jeweils 100 GM |\n| 31–44 | Holzleiter (sieben Meter lang) |\n| 45–51 | Reitpferd mit Satteltaschen |\n| 52–59 | Grube (Würfel mit einer Kantenlänge von drei Metern), die du im Abstand von bis zu drei Metern von dir auf dem Boden platzieren kannst |\n| 60–68 | Vier Heiltränke |\n| 69–75 | Ruderboot (3,6 Meter lang) |\n| 76–83 | Zauberschriftrolle mit einem Zauber des 1. bis 3. Grades |\n| 84–90 | Zwei Doggen |\n| 91–96 | Fenster (0,6 Meter mal 1,2 Meter, bis zu 0,6 Meter dick), das du an einer senkrechen Oberfläche in Reichweite platzieren kannst |\n| 97–100 | Tragbarer Rammbock |"
   },
   {
     "id": "2014:robe-der-schillernden-farben",
@@ -10404,7 +13463,33 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Schillern",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 1
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -10434,10 +13519,42 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 6,
+      "recharge": {
+        "on": "dawn",
+        "amount": {
+          "dice": "1W6"
+        }
+      },
+      "start": "full"
+    },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "savingThrow"
+            },
+            "amount": 1
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Magisches Geschoss",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magisches Geschoss",
+            "level": 5
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -10469,7 +13586,47 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellSaveDc",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "magic"
+            },
+            "mode": "advantage"
+          }
+        },
+        {
+          "change": {
+            "kind": "armorClassFormula",
+            "formula": {
+              "name": "Robe des Erzmagiers",
+              "base": 15,
+              "abilities": [
+                "dexterity"
+              ]
+            }
+          },
+          "when": "noArmor"
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -10546,8 +13703,75 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "bludgeoning"
+          }
+        },
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "piercing"
+          }
+        },
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "slashing"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Unverwundbar werden",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 100
+                },
+                "changes": [
+                  {
+                    "kind": "damageDefense",
+                    "defense": "immunity",
+                    "damageType": "bludgeoning"
+                  },
+                  {
+                    "kind": "damageDefense",
+                    "defense": "immunity",
+                    "damageType": "piercing"
+                  },
+                  {
+                    "kind": "damageDefense",
+                    "defense": "immunity",
+                    "damageType": "slashing"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -10592,7 +13816,155 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Hieb",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "slashing"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Fluch",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0,
+                      "self": true
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "damageDefense",
+                        "defense": "vulnerability",
+                        "damageType": "piercing"
+                      },
+                      {
+                        "kind": "damageDefense",
+                        "defense": "vulnerability",
+                        "damageType": "bludgeoning"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Stich",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "piercing"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Fluch",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0,
+                      "self": true
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "damageDefense",
+                        "defense": "vulnerability",
+                        "damageType": "slashing"
+                      },
+                      {
+                        "kind": "damageDefense",
+                        "defense": "vulnerability",
+                        "damageType": "bludgeoning"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wucht",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "bludgeoning"
+              }
+            }
+          ],
+          "powers": [
+            {
+              "name": "Fluch",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0,
+                      "self": true
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "damageDefense",
+                        "defense": "vulnerability",
+                        "damageType": "slashing"
+                      },
+                      {
+                        "kind": "damageDefense",
+                        "defense": "vulnerability",
+                        "damageType": "piercing"
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              }
+            }
+          ]
+        }
+      ]
     },
     "description": "Wenn du diese Rüstung trägst, bist du gegen eine der folgenden Schadensarten resistent: Hieb, Stich oder Wucht. Der SL wählt die Schadensart aus oder bestimmt sie zufällig.\n\n**Fluch:** Diese Rüstung ist verflucht. Dies wird erst offenbar, wenn der Zauber Identifizieren auf sie gewirkt wird oder du dich auf sie einstimmst.\n\nDurch Einstimmen auf die Rüstung wirkt der Fluch, bis der Zauber Fluch brechen oder ähnliche Magie auf dich gewirkt wird. Das Ablegen der Rüstung beendet den Fluch nicht. Wenn du verflucht bist, bist du anfällig für zwei der drei Schadensarten, die mit dieser Rüstung verknüpft sind (nicht für diejenige, gegen die sie resistent macht)."
   },
@@ -10625,7 +13997,138 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Blitz",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "lightning"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Energie",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "force"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Feuer",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "fire"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Gift",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "poison"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Gleißend",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "radiant"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Kälte",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "cold"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Nekrotisch",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "necrotic"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Psychisch",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "psychic"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Säure",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "acid"
+              }
+            }
+          ],
+          "powers": []
+        },
+        {
+          "name": "Schall",
+          "passive": [
+            {
+              "change": {
+                "kind": "damageDefense",
+                "defense": "resistance",
+                "damageType": "thunder"
+              }
+            }
+          ],
+          "powers": []
+        }
+      ]
     },
     "description": "Wenn du diese Rüstung trägst, bist du gegen eine Schadensart resistent. Der SL wählt anhand der Optionen unten die Schadensart aus oder bestimmt sie zufällig.\n\n| W10 | Schadensart | W10 | Schadensart |\n| --- | --- | --- | --- |\n| 1 | Blitz | 6 | Kälte |\n| 2 | Energie | 7 | Nekrotisch |\n| 3 | Feuer | 8 | Psychisch |\n| 4 | Gift | 9 | Säure |\n| 5 | Gleißend | 10 | Schall |"
   },
@@ -10900,7 +14403,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -10933,7 +14447,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Beschwören",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Wasserelementar"
+                ],
+                "count": 1,
+                "exclusive": true
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -11047,7 +14585,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Dieser Satz Karten ist meist in einer Schatulle oder einem Beutel zu finden. Die Karten sind aus Elfenbein oder Pergament gefertigt. Meistens − in 75 Prozent der Fälle − enthalten diese Sätze nur 13 Karten. In allen anderen Fällen sind es 22 Karten.\n\nBevor du eine Karte ziehst, musst du ansagen, wie viele Karten du ziehen möchtest und sie dann zufällig ziehen (du kannst angepasste Spielkarten verwenden). Karten, die über die angesagte Anzahl hinaus gezogen werden, haben keinen Effekt.\n\nAnderenfalls wirkt ihre Magie, sobald eine Karte gezogen wurde. Zwischen dem Ziehen jeder Karte darf nicht mehr als eine Stunde Zeit vergehen.\n\nWenn du nicht die angesagte Anzahl an Karten ziehst, fliegen die übrigen Karten von selbst aus dem Stapel und entfalten ihre Effekte auf einmal.\n\nSobald eine Karte gezogen wurde, hört sie auf zu existieren. Sofern es sich nicht um den Narren oder den Hofnarren handelt, erscheint die Karte wieder im Ziehstapel, sodass dieselbe Karte zweimal gezogen werden kann.\n\n| Spielkarte | Karte |\n| --- | --- |\n| Karo-Ass | Wesir* |\n| Karo-König | Sonne |\n| Karo-Königin | Mond |\n| Karo-Bube | Stern |\n| Karo-Zwei | Komet* |\n| Herz-Ass | Die Schicksale* |\n| Herz-König | Thron |\n| Herz-Königin | Schlüssel |\n| Herz-Bube | Ritter |\n| Herz-Zwei | Edelstein* |\n| Kreuz-Ass | Klauen* |\n| Kreuz-König | Die Leere |\n| Kreuz-Königin | Flammen |\n| Kreuz-Bube | Totenschädel |\n| Kreuz-Zwei | Idiot* |\n| Pik-Ass | Turm* |\n| Pik-König | Ruin |\n| Pik-Königin | Euryale |\n| Pik-Bube | Schurke |\n| Pik-Zwei | Balance* |\n| Joker (mit TM) Joker (ohne TM) Hofnarr | Narr* |\n\n*Nur in Versionen mit 22 Karten\n\n**Balance:** Dein Geist erfährt einen qualvollen Wandel, der deine Gesinnung ändert. Rechtschaffen wird chaotisch, gut wird böse und umgekehrt. Wenn du vollständig neutral oder gesinnungslos bist, hat diese Karte keinen Effekt.\n\n**Die Leere:** Diese schwarze Karte bedeutet ein furchtbares Unheil. Deine Seele wird deinem Körper entrissen, in einen Gegenstand gesperrt und an einem Ort verborgen, den der SL bestimmt. Mindestens ein mächtiges Wesen bewacht den Ort. Während deine Seele auf diese Weise gefangen ist, ist dein Körper kampfunfähig. Der Zauber Wunsch kann deine Seele zwar nicht zurückholen, enthüllt aber den Ort, an dem der Gegenstand mit deiner Seele sich befindet.\n\nDu ziehst keine Karten mehr.\n\n**Die Schicksale:** Die Realität gerät aus den Fugen und wird neu zusammengesetzt. Du kannst ein Ereignis vermeiden oder löschen, als wäre es niemals passiert. Du kannst die Magie der Karte sofort nach dem Ziehen nutzen oder zu jedem anderen Zeitpunkt, bevor du stirbst.\n\n**Edelstein:** 25 Schmuckstücke im Wert von jeweils 2.000 GM oder 50 Edelsteine im Wert von jeweils 1.000 GM erscheinen zu deinen Füßen.\n\n**Euryale:** Das medusenähnliche Antlitz auf dieser Karte verflucht dich. Du erhältst einen Malus von -2 auf Rettungswürfe, während du auf diese Weise verflucht bist. Nur ein Gott oder die Magie der Karte „Die Schicksale“ kann diesen Fluch aufheben.\n\n**Flammen:** Ein mächtiger Teufel wird dein Feind. Der Teufel trachtet nach deinem Untergang und sucht dich heim. Er genießt dein Leiden, bevor er schließlich versucht, dich zu töten. Diese Feindschaft dauert an, bis du stirbst oder der Teufel tot ist.\n\n**Hofnarr:** Du erhältst 10.000 EP dazu, oder du kannst über deine angesagten Züge hinaus zwei weitere Karte ziehen.\n\n**Idiot:** Dein Intelligenzwert wird permanent um 1W4+1 (auf einen Mindestwert von 1) reduziert.\n\nDu kannst über deine angesagten Züge hinaus eine weitere Karte ziehen.\n\n**Komet:** Wenn du das nächste feindlich gesinnte Monster oder die nächste feindlich gesinnte Monstergruppe allein besiegst, erhältst du genug Erfahrungspunkte, um eine Stufe aufzusteigen.\n\nAnderenfalls hat diese Karte keinen Effekt.\n\n**Krallen:** Jeder magische Gegenstand, den du trägst oder mitführst, zerfällt. Artefakte in deinem Besitz werden nicht zerstört, aber verschwinden.\n\n**Mond:** Du kannst 1W3-mal den Zauber Wunsch wirken.\n\n**Narr:** Du verlierst 10.000 EP, wirfst diese Karte ab und ziehst erneut vom Stapel. Beide Ziehereignisse zählen zusammen als einer deiner angesagten Züge. Wenn der Verlust von so vielen EP dazu führen würde, dass du eine Stufe absteigst, verlierst du stattdessen so viele EP, dass du gerade so deine Stufe behältst.\n\n**Ritter:** Ein Kämpfer der 4. Stufe erscheint in einem von dir bestimmten Bereich im Abstand von bis zu neun Metern von dir und steht dir zu Diensten.\n\nDer Kämpfer gehört demselben Volk an wie du und dient dir treu bis zu seinem Tod, da er oder sie glaubt, dass das Schicksal euch zusammengeführt hat. Du kontrollierst diesen Charakter.\n\n**Ruin:** Mit Ausnahme von magischen Gegenständen verlierst du alle Reichtümer, die du bei dir trägst oder besitzt. Bewegliches Eigentum verschwindet. Geschäfte, Gebäude und Grundstücke, die du besitzt, gehen auf eine Weise verloren, die die Realität am wenigsten verändert. Dokumente, die beweisen, dass du etwas besitzen solltest, das du durch diese Karte verloren hast, verschwinden ebenfalls.\n\n**Schlüssel:** Eine seltene oder seltenere magische Waffe, im Umgang mit welcher du geübt bist, erscheint in deinen Händen. Der SL wählt die Waffe aus.\n\n**Schurke:** Ein Nichtspielercharakter, den der SL bestimmt, ist dir gegenüber ab sofort feindlich gesinnt. Du weißt nicht, wer dein neuer Gegner ist, bis der NSC oder jemand anderes es enthüllt. Abgesehen vom Zauber Wunsch oder einer Göttlichen Intervention kann nichts die Feindseligkeit des NSCs gegen dich aufheben.\n\n**Sonne:** Du erhältst 50.000 EP und ein wundersamer Gegenstand, den der SL zufällig bestimmt, erscheint in deinen Händen.\n\n**Stern:** Erhöhe einen deiner Attributswerte um 2. Der Wert kann größer als 20, aber nicht größer als 24 sein.\n\n**Thron:** Du bist in der Fertigkeit Überzeugen geübt und verdoppelst deinen Übungsbonus bei Würfen, die diese Fertigkeit verwenden. Außerdem erhältst du die Besitzrechte an einem kleinen Bergfried irgendwo auf der Welt. Allerdings ist der Bergfried momentan in Monsterhand. Du musst ihn von den Monstern befreien, bevor du deinen Anspruch geltend machen kannst.\n\n**Totenschädel:** Du beschwörst einen Avatar des Todes − ein gespenstisches humanoides Skelett in einem zerfetzten schwarzen Gewand, das eine geisterhafte Sense schwingt. Er erscheint im Abstand von bis zu drei Metern von dir an einer Stelle, die der SL bestimmt und greift dich an. Dabei warnt er dich und alle anderen, dass du diesen Kampf allein gewinnen musst. Der Avatar kämpft, bis du stirbst oder seine Trefferpunkte auf 0 sinken, woraufhin er verschwindet. Wenn jemand versucht, dir zu helfen, beschwört der Helfer seinen eigenen Avatar des Todes. Eine Kreatur, die von einem Avatar des Todes getötet wurde, kann nicht wiederbelebt werden.\n\n**Avatar des Todes**\n\nMittelgroßer Untoter, neutral böse\n\nRüstungsklasse 20 Trefferpunkte Halbes Trefferpunktemaximum seines Beschwörers Bewegungsrate 18 m, Fliegen 18 m (Schweben)\n\nSTR GES KON INT WEI CHA 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3)\n\nSchadensimmunitäten Gift, Nekrotisch Zustandsimmunitäten Bewusstlos, Bezaubert, Gelähmt, Verängstigt, Vergiftet, Versteinert Sinne Dunkelsicht 18 m, Wahrer Blick 18 m, Passive Wahrnehmung 13 Sprachen Alle Sprachen seines Beschwörers Herausforderungsgrad − (0 EP)\n\n**Immun gegen Vertreiben:** Der Avatar ist gegen Merkmale immun, die Untote vertreiben.\n\n**Körperlose Bewegung:** Der Avatar kann sich durch andere Kreaturen und Gegenstände bewegen, als wären sie schwieriges Gelände. Er erleidet 5 (1W10) Energieschaden, wenn er seinen Zug in einem Gegenstand beendet.\n\n**Aktionen**\n\n**Sense schwingen:** Der Avatar schwingt seine geisterhafte Sense durch eine Kreatur im Abstand von bis zu 1,5 Metern von ihm und verursacht dabei 7 (1W8+3) Hiebschaden und 4 (1W8) nekrotischen Schaden.\n\n---\n\n**Turm:** Du verschwindest und wirst in einem scheintoten Zustand in einer extradimensionalen Sphäre eingekerkert. Alles, was du getragen oder mitgeführt hast, bleibt dort zurück, wo du verschwunden bist. Du bleibst gefangen, bis du gefunden und aus der Sphäre befreit wirst.\n\nErkenntnismagie kann dich nicht aufspüren.\n\nNur der Zauber Wunsch kann den Ort deines Gefängnisses offenbaren. Du ziehst keine Karten mehr.\n\n**Wesir:** Du kannst zu einem beliebigen Zeitpunkt innerhalb eines Jahres nach dem Ziehen dieser Karte meditieren und dabei eine Frage stellen. Eine innere Stimme gibt dir eine wahrheitsgemäße Antwort auf diese Frage. Zusätzlich zum Informationsgehalt der Antwort hilft sie dir auch, ein kompliziertes Problem oder eine schwierige Situation zu lösen. Anders gesagt wird dir nicht nur reines Wissen vermittelt, sondern auch die Weisheit, dieses Wissen richtig anzuwenden."
+    "description": "Dieser Satz Karten ist meist in einer Schatulle oder einem Beutel zu finden. Die Karten sind aus Elfenbein oder Pergament gefertigt. Meistens − in 75 Prozent der Fälle − enthalten diese Sätze nur 13 Karten. In allen anderen Fällen sind es 22 Karten.\n\nBevor du eine Karte ziehst, musst du ansagen, wie viele Karten du ziehen möchtest und sie dann zufällig ziehen (du kannst angepasste Spielkarten verwenden). Karten, die über die angesagte Anzahl hinaus gezogen werden, haben keinen Effekt.\n\nAnderenfalls wirkt ihre Magie, sobald eine Karte gezogen wurde. Zwischen dem Ziehen jeder Karte darf nicht mehr als eine Stunde Zeit vergehen.\n\nWenn du nicht die angesagte Anzahl an Karten ziehst, fliegen die übrigen Karten von selbst aus dem Stapel und entfalten ihre Effekte auf einmal.\n\nSobald eine Karte gezogen wurde, hört sie auf zu existieren. Sofern es sich nicht um den Narren oder den Hofnarren handelt, erscheint die Karte wieder im Ziehstapel, sodass dieselbe Karte zweimal gezogen werden kann.\n\n| Spielkarte | Karte |\n| --- | --- |\n| Karo-Ass | Wesir* |\n| Karo-König | Sonne |\n| Karo-Königin | Mond |\n| Karo-Bube | Stern |\n| Karo-Zwei | Komet* |\n| Herz-Ass | Die Schicksale* |\n| Herz-König | Thron |\n| Herz-Königin | Schlüssel |\n| Herz-Bube | Ritter |\n| Herz-Zwei | Edelstein* |\n| Kreuz-Ass | Klauen* |\n| Kreuz-König | Die Leere |\n| Kreuz-Königin | Flammen |\n| Kreuz-Bube | Totenschädel |\n| Kreuz-Zwei | Idiot* |\n| Pik-Ass | Turm* |\n| Pik-König | Ruin |\n| Pik-Königin | Euryale |\n| Pik-Bube | Schurke |\n| Pik-Zwei | Balance* |\n| Joker (mit TM) | Narr* |\n| Joker (ohne TM) | Hofnarr |\n\n*Nur in Versionen mit 22 Karten\n\n**Balance:** Dein Geist erfährt einen qualvollen Wandel, der deine Gesinnung ändert. Rechtschaffen wird chaotisch, gut wird böse und umgekehrt. Wenn du vollständig neutral oder gesinnungslos bist, hat diese Karte keinen Effekt.\n\n**Die Leere:** Diese schwarze Karte bedeutet ein furchtbares Unheil. Deine Seele wird deinem Körper entrissen, in einen Gegenstand gesperrt und an einem Ort verborgen, den der SL bestimmt. Mindestens ein mächtiges Wesen bewacht den Ort. Während deine Seele auf diese Weise gefangen ist, ist dein Körper kampfunfähig. Der Zauber Wunsch kann deine Seele zwar nicht zurückholen, enthüllt aber den Ort, an dem der Gegenstand mit deiner Seele sich befindet.\n\nDu ziehst keine Karten mehr.\n\n**Die Schicksale:** Die Realität gerät aus den Fugen und wird neu zusammengesetzt. Du kannst ein Ereignis vermeiden oder löschen, als wäre es niemals passiert. Du kannst die Magie der Karte sofort nach dem Ziehen nutzen oder zu jedem anderen Zeitpunkt, bevor du stirbst.\n\n**Edelstein:** 25 Schmuckstücke im Wert von jeweils 2.000 GM oder 50 Edelsteine im Wert von jeweils 1.000 GM erscheinen zu deinen Füßen.\n\n**Euryale:** Das medusenähnliche Antlitz auf dieser Karte verflucht dich. Du erhältst einen Malus von -2 auf Rettungswürfe, während du auf diese Weise verflucht bist. Nur ein Gott oder die Magie der Karte „Die Schicksale“ kann diesen Fluch aufheben.\n\n**Flammen:** Ein mächtiger Teufel wird dein Feind. Der Teufel trachtet nach deinem Untergang und sucht dich heim. Er genießt dein Leiden, bevor er schließlich versucht, dich zu töten. Diese Feindschaft dauert an, bis du stirbst oder der Teufel tot ist.\n\n**Hofnarr:** Du erhältst 10.000 EP dazu, oder du kannst über deine angesagten Züge hinaus zwei weitere Karte ziehen.\n\n**Idiot:** Dein Intelligenzwert wird permanent um 1W4+1 (auf einen Mindestwert von 1) reduziert.\n\nDu kannst über deine angesagten Züge hinaus eine weitere Karte ziehen.\n\n**Komet:** Wenn du das nächste feindlich gesinnte Monster oder die nächste feindlich gesinnte Monstergruppe allein besiegst, erhältst du genug Erfahrungspunkte, um eine Stufe aufzusteigen.\n\nAnderenfalls hat diese Karte keinen Effekt.\n\n**Krallen:** Jeder magische Gegenstand, den du trägst oder mitführst, zerfällt. Artefakte in deinem Besitz werden nicht zerstört, aber verschwinden.\n\n**Mond:** Du kannst 1W3-mal den Zauber Wunsch wirken.\n\n**Narr:** Du verlierst 10.000 EP, wirfst diese Karte ab und ziehst erneut vom Stapel. Beide Ziehereignisse zählen zusammen als einer deiner angesagten Züge. Wenn der Verlust von so vielen EP dazu führen würde, dass du eine Stufe absteigst, verlierst du stattdessen so viele EP, dass du gerade so deine Stufe behältst.\n\n**Ritter:** Ein Kämpfer der 4. Stufe erscheint in einem von dir bestimmten Bereich im Abstand von bis zu neun Metern von dir und steht dir zu Diensten.\n\nDer Kämpfer gehört demselben Volk an wie du und dient dir treu bis zu seinem Tod, da er oder sie glaubt, dass das Schicksal euch zusammengeführt hat. Du kontrollierst diesen Charakter.\n\n**Ruin:** Mit Ausnahme von magischen Gegenständen verlierst du alle Reichtümer, die du bei dir trägst oder besitzt. Bewegliches Eigentum verschwindet. Geschäfte, Gebäude und Grundstücke, die du besitzt, gehen auf eine Weise verloren, die die Realität am wenigsten verändert. Dokumente, die beweisen, dass du etwas besitzen solltest, das du durch diese Karte verloren hast, verschwinden ebenfalls.\n\n**Schlüssel:** Eine seltene oder seltenere magische Waffe, im Umgang mit welcher du geübt bist, erscheint in deinen Händen. Der SL wählt die Waffe aus.\n\n**Schurke:** Ein Nichtspielercharakter, den der SL bestimmt, ist dir gegenüber ab sofort feindlich gesinnt. Du weißt nicht, wer dein neuer Gegner ist, bis der NSC oder jemand anderes es enthüllt. Abgesehen vom Zauber Wunsch oder einer Göttlichen Intervention kann nichts die Feindseligkeit des NSCs gegen dich aufheben.\n\n**Sonne:** Du erhältst 50.000 EP und ein wundersamer Gegenstand, den der SL zufällig bestimmt, erscheint in deinen Händen.\n\n**Stern:** Erhöhe einen deiner Attributswerte um 2. Der Wert kann größer als 20, aber nicht größer als 24 sein.\n\n**Thron:** Du bist in der Fertigkeit Überzeugen geübt und verdoppelst deinen Übungsbonus bei Würfen, die diese Fertigkeit verwenden. Außerdem erhältst du die Besitzrechte an einem kleinen Bergfried irgendwo auf der Welt. Allerdings ist der Bergfried momentan in Monsterhand. Du musst ihn von den Monstern befreien, bevor du deinen Anspruch geltend machen kannst.\n\n**Totenschädel:** Du beschwörst einen Avatar des Todes − ein gespenstisches humanoides Skelett in einem zerfetzten schwarzen Gewand, das eine geisterhafte Sense schwingt. Er erscheint im Abstand von bis zu drei Metern von dir an einer Stelle, die der SL bestimmt und greift dich an. Dabei warnt er dich und alle anderen, dass du diesen Kampf allein gewinnen musst. Der Avatar kämpft, bis du stirbst oder seine Trefferpunkte auf 0 sinken, woraufhin er verschwindet. Wenn jemand versucht, dir zu helfen, beschwört der Helfer seinen eigenen Avatar des Todes. Eine Kreatur, die von einem Avatar des Todes getötet wurde, kann nicht wiederbelebt werden.\n\n**Avatar des Todes**\n\nMittelgroßer Untoter, neutral böse\n\nRüstungsklasse 20 Trefferpunkte Halbes Trefferpunktemaximum seines Beschwörers Bewegungsrate 18 m, Fliegen 18 m (Schweben)\n\nSTR GES KON INT WEI CHA 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3) 16 (+3)\n\nSchadensimmunitäten Gift, Nekrotisch Zustandsimmunitäten Bewusstlos, Bezaubert, Gelähmt, Verängstigt, Vergiftet, Versteinert Sinne Dunkelsicht 18 m, Wahrer Blick 18 m, Passive Wahrnehmung 13 Sprachen Alle Sprachen seines Beschwörers Herausforderungsgrad − (0 EP)\n\n**Immun gegen Vertreiben:** Der Avatar ist gegen Merkmale immun, die Untote vertreiben.\n\n**Körperlose Bewegung:** Der Avatar kann sich durch andere Kreaturen und Gegenstände bewegen, als wären sie schwieriges Gelände. Er erleidet 5 (1W10) Energieschaden, wenn er seinen Zug in einem Gegenstand beendet.\n\n**Aktionen**\n\n**Sense schwingen:** Der Avatar schwingt seine geisterhafte Sense durch eine Kreatur im Abstand von bis zu 1,5 Metern von ihm und verursacht dabei 7 (1W8+3) Hiebschaden und 4 (1W8) nekrotischen Schaden.\n\n---\n\n**Turm:** Du verschwindest und wirst in einem scheintoten Zustand in einer extradimensionalen Sphäre eingekerkert. Alles, was du getragen oder mitgeführt hast, bleibt dort zurück, wo du verschwunden bist. Du bleibst gefangen, bis du gefunden und aus der Sphäre befreit wirst.\n\nErkenntnismagie kann dich nicht aufspüren.\n\nNur der Zauber Wunsch kann den Ort deines Gefängnisses offenbaren. Du ziehst keine Karten mehr.\n\n**Wesir:** Du kannst zu einem beliebigen Zeitpunkt innerhalb eines Jahres nach dem Ziehen dieser Karte meditieren und dabei eine Frage stellen. Eine innere Stimme gibt dir eine wahrheitsgemäße Antwort auf diese Frage. Zusätzlich zum Informationsgehalt der Antwort hilft sie dir auch, ein kompliziertes Problem oder eine schwierige Situation zu lösen. Anders gesagt wird dir nicht nur reines Wissen vermittelt, sondern auch die Weisheit, dieses Wissen richtig anzuwenden."
   },
   {
     "id": "2014:schienenpanzer",
@@ -11575,7 +15113,15 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "movement",
+            "mode": "climb",
+            "value": "walking"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -11685,7 +15231,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "4W6",
+            "damageType": "slashing",
+            "when": "thisWeapon",
+            "onNatural20": true
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -11751,8 +15307,39 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "3W6",
+            "damageType": "necrotic",
+            "when": "thisWeapon",
+            "onNatural20": true
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Entziehen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "temporaryHitPoints",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "amount": "entered"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12176,8 +15763,31 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "spells"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Erhaltung",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12207,16 +15817,17 @@ export const SRD51_ITEMS: readonly Item[] = [
       "kind": "melee",
       "damage": {
         "dice": "1W8",
-        "type": "slashing"
+        "type": "radiant"
       },
       "extraDamage": [],
       "ability": null,
       "properties": [
+        "finesse",
         "versatile"
       ],
       "versatileDice": "1W10",
       "range": null,
-      "propertiesText": "Vielseitig (1W10)",
+      "propertiesText": "Finesse, Vielseitig (1W10)",
       "mastery": null
     },
     "armor": null,
@@ -12225,7 +15836,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "1W8",
+            "damageType": "radiant",
+            "when": "thisWeapon",
+            "against": "undead"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -12324,7 +15945,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Diese schwarze Kugel hat einen Durchmesser von 0,6 Metern. Sie ist ein Loch im Multiversum, das im Raum schwebt und durch ein umgebendes magisches Feld stabilisiert wird.\n\nDie Kugel löscht alle Materie aus, die sie durchdringt oder die von ihr durchdrungen wird. Die einzige Ausnahme sind Artefakte. Sofern sie nicht anfällig für Schaden durch eine Sphäre des Nichts sind, durchdringen sie die Sphäre unbeschädigt. Alles andere, was die Kugel berührt, aber nicht vollständig von ihr umhüllt und ausgelöscht wird, erleidet 4W10 Energieschaden.\n\nDie Sphäre bewegt sich nicht, bis sie jemand kontrolliert. Wenn sich eine von niemandem kontrollierte Sphäre im Abstand von bis zu 18 Metern von dir befindet, kannst du als Aktion einen SG-25-Intelligenzwurf (Arkane Kunde) ausführen. Bei einem Erfolg schwebt die Kugel in eine Richtung deiner Wahl. Die maximale Distanz in Metern entspricht dabei dem 1,5-fachen deines Intelligenzmodifikators (mindestens 1,5 Meter).\n\nAnderenfalls bewegt sich die Kugel drei Meter auf dich zu. Wenn die Sphäre in den Bereich einer Kreatur gelangt, muss die Kreatur einen SG-13-Geschicklichkeitsrettungswurf bestehen, oder sie wird von der Sphäre berührt und erleidet 4W10 Energieschaden.\n\nWenn du versuchst, eine Sphäre zu kontrollieren, die bereits von einer anderen Kreatur kontrolliert wird, führst du einen vergleichenden Intelligenzwurf (Arkane Kunde) gegen den Intelligenzwurf (Arkane Kunde) der anderen Kreatur aus. Der Gewinner des Vergleichs kontrolliert die Sphäre und kann sie normal schweben lassen.\n\nWenn die Sphäre ein Ebenenportal (wie das durch den Zauber Tor erschaffene) oder einen extradimensionalen Raum (wie den in einem Tragbaren Loch) berührt, entscheidet der SL mithilfe der folgenden Tabelle, was passiert.\n\n| W100 | Ergebnis |\n| --- | --- |\n| 1–50 | Die Sphäre wird zerstört. |\n\n51–85 Die Sphäre bewegt sich durch das Portal oder in den extradimensionalen Raum.\n\n86–100 Ein Riss im Raum transportiert jede Kreatur und jeden Gegenstand im Abstand von bis zu 54 Metern von der Sphäre auf eine zufällige Existenzebene."
+    "description": "Diese schwarze Kugel hat einen Durchmesser von 0,6 Metern. Sie ist ein Loch im Multiversum, das im Raum schwebt und durch ein umgebendes magisches Feld stabilisiert wird.\n\nDie Kugel löscht alle Materie aus, die sie durchdringt oder die von ihr durchdrungen wird. Die einzige Ausnahme sind Artefakte. Sofern sie nicht anfällig für Schaden durch eine Sphäre des Nichts sind, durchdringen sie die Sphäre unbeschädigt. Alles andere, was die Kugel berührt, aber nicht vollständig von ihr umhüllt und ausgelöscht wird, erleidet 4W10 Energieschaden.\n\nDie Sphäre bewegt sich nicht, bis sie jemand kontrolliert. Wenn sich eine von niemandem kontrollierte Sphäre im Abstand von bis zu 18 Metern von dir befindet, kannst du als Aktion einen SG-25-Intelligenzwurf (Arkane Kunde) ausführen. Bei einem Erfolg schwebt die Kugel in eine Richtung deiner Wahl. Die maximale Distanz in Metern entspricht dabei dem 1,5-fachen deines Intelligenzmodifikators (mindestens 1,5 Meter).\n\nAnderenfalls bewegt sich die Kugel drei Meter auf dich zu. Wenn die Sphäre in den Bereich einer Kreatur gelangt, muss die Kreatur einen SG-13-Geschicklichkeitsrettungswurf bestehen, oder sie wird von der Sphäre berührt und erleidet 4W10 Energieschaden.\n\nWenn du versuchst, eine Sphäre zu kontrollieren, die bereits von einer anderen Kreatur kontrolliert wird, führst du einen vergleichenden Intelligenzwurf (Arkane Kunde) gegen den Intelligenzwurf (Arkane Kunde) der anderen Kreatur aus. Der Gewinner des Vergleichs kontrolliert die Sphäre und kann sie normal schweben lassen.\n\nWenn die Sphäre ein Ebenenportal (wie das durch den Zauber Tor erschaffene) oder einen extradimensionalen Raum (wie den in einem Tragbaren Loch) berührt, entscheidet der SL mithilfe der folgenden Tabelle, was passiert.\n\n| W100 | Ergebnis |\n| --- | --- |\n| 1–50 | Die Sphäre wird zerstört. |\n| 51–85 | Die Sphäre bewegt sich durch das Portal oder in den extradimensionalen Raum. |\n| 86–100 | Ein Riss im Raum transportiert jede Kreatur und jeden Gegenstand im Abstand von bis zu 54 Metern von der Sphäre auf eine zufällige Existenzebene. |"
   },
   {
     "id": "2014:spiegel-stahl",
@@ -12445,7 +16066,66 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Befehl",
+          "effect": {
+            "kind": "spell",
+            "spell": "Befehl"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Person bezaubern",
+          "effect": {
+            "kind": "spell",
+            "spell": "Person bezaubern"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Sprachen verstehen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Sprachen verstehen"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Verzauberung widerstehen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Verzauberung reflektieren",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12565,7 +16245,55 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Insektenplage",
+          "effect": {
+            "kind": "spell",
+            "spell": "Insektenplage"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Rieseninsekt",
+          "effect": {
+            "kind": "spell",
+            "spell": "Rieseninsekt"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 4
+          }
+        },
+        {
+          "name": "Freisetzen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 100
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12622,8 +16350,157 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "armorClass",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "savingThrow"
+            },
+            "amount": 2
+          }
+        },
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Kraftschlag",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Blitz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Blitz",
+            "level": 5
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Energiewand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Energiewand"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Feuerball",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerball",
+            "level": 5
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Kältekegel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Kältekegel"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Kugel der Unverwundbarkeit",
+          "effect": {
+            "kind": "spell",
+            "spell": "Kugel der Unverwundbarkeit"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 6
+          }
+        },
+        {
+          "name": "Magisches Geschoss",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magisches Geschoss"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Monster festhalten",
+          "effect": {
+            "kind": "spell",
+            "spell": "Monster festhalten"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Schwächestrahl",
+          "effect": {
+            "kind": "spell",
+            "spell": "Schwächestrahl"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Schweben",
+          "effect": {
+            "kind": "spell",
+            "spell": "Schweben"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Vergeltungsschlag",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "allCharges"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12632,7 +16509,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Dieser Stab kann als magischer Kampfstab geführt werden, der einen Bonus von +2 auf Angriffs- und Schadenswürfe verleiht, die du mit ihm ausführst. Wenn du ihn hältst, erhältst du einen Bonus von +2 auf deine Rüstungsklasse, Rettungswürfe und Zauberangriffswürfe.\n\nDer Stab hat 20 Ladungen und die folgenden Eigenschaften. Der Stab erhält täglich im Morgengrauen 2W8+4 verbrauchte Ladungen zurück. Wenn du die letzte Ladung verbraucht hast, würfle mit einem W20. Bei einer 1 behält der Stab seinen Bonus von +2 auf Angriffs- und Schadenswürfe, verliert jedoch all seine anderen Eigenschaften. Bei einer 20 erhält er 1W8+2 Ladungen zurück.\n\n**Kraftschlag:** Wenn du mit dem Stab einen erfolgreichen Nahkampfangriff ausführst, kannst du eine Ladung verbrauchen, um dem Ziel zusätzlich 1W6 Energieschaden zuzufügen.\n\n**Zauber:** Wenn du diesen Stab hältst, kannst du als Aktion eine oder mehrere Ladungen verbrauchen, um einen der folgenden Zauber zu wirken, wobei du deinen Zauberrettungswurf-SG und Zauberangriffsbonus verwendest: Blitz (5. Grad, fünf Ladungen), Energiewand (fünf Ladungen), Feuerball (5. Grad, fünf Ladungen), Kältekegel (fünf Ladungen), Kugel der Unverwundbarkeit (sechs Ladungen), Magisches Geschoss (eine Ladung), Monster festhalten (fünf Ladungen), Schwächestrahl (eine Ladung) oder Schweben (zwei Ladungen).\n\n**Vergeltungsschlag:** Du kannst den Stab als Aktion über deinem Knie oder an einer harten Oberfläche zerbrechen und einen Vergeltungsschlag ausführen. Der Stab wird zerstört und entlädt seine übrige Magie als Explosion, die sich als Kugel mit einem Radius von neun Metern um den Stab herum ausbreitet.\n\nDu hast eine Chance von 50 Prozent, sofort auf eine zufällige Existenzebene transportiert zu werden und der Explosion zu entkommen. Bei einem Fehlschlag entkommst du dem Effekt nicht und erleidest Energieschaden in Höhe des 16-fachen der Ladungen im Stab. Jede andere Kreatur im Bereich muss einen SG-17-Geschicklichkeitsrettungswurf bestehen.\n\nScheitert der Wurf, erleidet eine Kreatur Schaden abhängig von ihrer Entfernung vom Ursprung, wie die folgende Tabelle zeigt. Anderenfalls erleidet eine Kreatur halb so viel Schaden.\n\nEntfernung vom Ursprung Schaden\n\n3 m entfernt oder näher 8-fache der Ladungen im Stab\n\n| 3,3 m bis 6 m entfernt | 6-fache der Ladungen im Stab |\n| --- | --- |\n| 6,3 m bis 9 m entfernt | 4-fache der Ladungen im Stab |"
+    "description": "Dieser Stab kann als magischer Kampfstab geführt werden, der einen Bonus von +2 auf Angriffs- und Schadenswürfe verleiht, die du mit ihm ausführst. Wenn du ihn hältst, erhältst du einen Bonus von +2 auf deine Rüstungsklasse, Rettungswürfe und Zauberangriffswürfe.\n\nDer Stab hat 20 Ladungen und die folgenden Eigenschaften. Der Stab erhält täglich im Morgengrauen 2W8+4 verbrauchte Ladungen zurück. Wenn du die letzte Ladung verbraucht hast, würfle mit einem W20. Bei einer 1 behält der Stab seinen Bonus von +2 auf Angriffs- und Schadenswürfe, verliert jedoch all seine anderen Eigenschaften. Bei einer 20 erhält er 1W8+2 Ladungen zurück.\n\n**Kraftschlag:** Wenn du mit dem Stab einen erfolgreichen Nahkampfangriff ausführst, kannst du eine Ladung verbrauchen, um dem Ziel zusätzlich 1W6 Energieschaden zuzufügen.\n\n**Zauber:** Wenn du diesen Stab hältst, kannst du als Aktion eine oder mehrere Ladungen verbrauchen, um einen der folgenden Zauber zu wirken, wobei du deinen Zauberrettungswurf-SG und Zauberangriffsbonus verwendest: Blitz (5. Grad, fünf Ladungen), Energiewand (fünf Ladungen), Feuerball (5. Grad, fünf Ladungen), Kältekegel (fünf Ladungen), Kugel der Unverwundbarkeit (sechs Ladungen), Magisches Geschoss (eine Ladung), Monster festhalten (fünf Ladungen), Schwächestrahl (eine Ladung) oder Schweben (zwei Ladungen).\n\n**Vergeltungsschlag:** Du kannst den Stab als Aktion über deinem Knie oder an einer harten Oberfläche zerbrechen und einen Vergeltungsschlag ausführen. Der Stab wird zerstört und entlädt seine übrige Magie als Explosion, die sich als Kugel mit einem Radius von neun Metern um den Stab herum ausbreitet.\n\nDu hast eine Chance von 50 Prozent, sofort auf eine zufällige Existenzebene transportiert zu werden und der Explosion zu entkommen. Bei einem Fehlschlag entkommst du dem Effekt nicht und erleidest Energieschaden in Höhe des 16-fachen der Ladungen im Stab. Jede andere Kreatur im Bereich muss einen SG-17-Geschicklichkeitsrettungswurf bestehen.\n\nScheitert der Wurf, erleidet eine Kreatur Schaden abhängig von ihrer Entfernung vom Ursprung, wie die folgende Tabelle zeigt. Anderenfalls erleidet eine Kreatur halb so viel Schaden.\n\n| Entfernung vom Ursprung | Schaden |\n| --- | --- |\n| 3 m entfernt oder näher | 8-fache der Ladungen im Stab |\n| 3,3 m bis 6 m entfernt | 6-fache der Ladungen im Stab |\n| 6,3 m bis 9 m entfernt | 4-fache der Ladungen im Stab |"
   },
   {
     "id": "2014:stab-der-python",
@@ -12656,7 +16533,27 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Riesenwürgeschlange"
+                ],
+                "count": 1,
+                "exclusive": true
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12714,7 +16611,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Verkümmerung",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12771,8 +16680,116 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Dornenwand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Dornenwand"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 6
+          }
+        },
+        {
+          "name": "Erwecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Erwecken"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Mit Pflanzen sprechen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Mit Pflanzen sprechen"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 3
+          }
+        },
+        {
+          "name": "Mit Tieren sprechen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Mit Tieren sprechen"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Rindenhaut",
+          "effect": {
+            "kind": "spell",
+            "spell": "Rindenhaut"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Tiere oder Pflanzen aufspüren",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tiere oder Pflanzen aufspüren"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Tierfreundschaft",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tierfreundschaft"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Spurloses Gehen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Spurloses Gehen"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Baumgestalt",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12933,8 +16950,50 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "fire"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Brennende Hände",
+          "effect": {
+            "kind": "spell",
+            "spell": "Brennende Hände"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Feuerball",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerball"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 3
+          }
+        },
+        {
+          "name": "Feuerwand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerwand"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 4
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -12975,8 +17034,61 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "cold"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Eissturm",
+          "effect": {
+            "kind": "spell",
+            "spell": "Eissturm"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 4
+          }
+        },
+        {
+          "name": "Eiswand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Eiswand"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 4
+          }
+        },
+        {
+          "name": "Kältekegel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Kältekegel"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Nebelwolke",
+          "effect": {
+            "kind": "spell",
+            "spell": "Nebelwolke"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13030,11 +17142,247 @@ export const SRD51_ITEMS: readonly Item[] = [
           "dice": "4W6+2"
         }
       },
-      "start": "full"
+      "start": "full",
+      "gainEntered": true
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "spells"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Blitz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Blitz",
+            "level": 7
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 7
+          }
+        },
+        {
+          "name": "Ebenenwechsel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Ebenenwechsel"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 7
+          }
+        },
+        {
+          "name": "Eissturm",
+          "effect": {
+            "kind": "spell",
+            "spell": "Eissturm"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 4
+          }
+        },
+        {
+          "name": "Elementar beschwören",
+          "effect": {
+            "kind": "spell",
+            "spell": "Elementar beschwören"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 7
+          }
+        },
+        {
+          "name": "Feuerball",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerball",
+            "level": 7
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 7
+          }
+        },
+        {
+          "name": "Feuerwand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerwand"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 4
+          }
+        },
+        {
+          "name": "Flammenkugel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Flammenkugel"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Klopfen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Klopfen"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Magie bannen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magie bannen"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 3
+          }
+        },
+        {
+          "name": "Netz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Netz"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Telekinese",
+          "effect": {
+            "kind": "spell",
+            "spell": "Telekinese"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Unsichtbarkeit",
+          "effect": {
+            "kind": "spell",
+            "spell": "Unsichtbarkeit"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        },
+        {
+          "name": "Wände passieren",
+          "effect": {
+            "kind": "spell",
+            "spell": "Wände passieren"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Arkanes Schloss",
+          "effect": {
+            "kind": "spell",
+            "spell": "Arkanes Schloss"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Licht",
+          "effect": {
+            "kind": "spell",
+            "spell": "Licht"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Magie entdecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magie entdecken"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Magierhand",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magierhand"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Schutz vor Gut und Böse",
+          "effect": {
+            "kind": "spell",
+            "spell": "Schutz vor Gut und Böse"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Vergrößern/Verkleinern",
+          "effect": {
+            "kind": "spell",
+            "spell": "Vergrößern/Verkleinern"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Vergeltungsschlag",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "allCharges"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13043,7 +17391,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Dieser Stab kann als magischer Kampfstab geführt werden, der einen Bonus von +2 auf Angriffs- und Schadenswürfe verleiht, die du mit ihm ausführst. Wenn du ihn hältst, erhältst du einen Bonus von +2 auf Zauberangriffswürfe.\n\nDer Stab hat 50 Ladungen und die folgenden Eigenschaften. Er erhält täglich im Morgengrauen 4W6+2 verbrauchte Ladungen zurück. Wenn du die letzte Ladung verbraucht hast, würfle mit einem W20. Bei einer 20 erhält er 1W12+1 Ladungen zurück.\n\n**Zauberabsorption:** Wenn du den Stab hältst, bist du bei Rettungswürfen gegen Zauber im Vorteil. Außerdem kannst du deine Reaktion verwenden, wenn eine andere Kreatur einen Zauber wirkt, der nur dich als Ziel hat. Wenn du dies tust, absorbiert der Stab die Magie des Zaubers. Der Zauber hat keinen Effekt und der Stab erhält Ladungen in Höhe des Zaubergrades hinzu. Wenn jedoch die Gesamtanzahl der Ladungen des Stabs dadurch auf mehr als 50 steigt, explodiert der Stab, als hättest du seinen Vergeltungsschlag (siehe unten) aktiviert.\n\n**Zauber:** Wenn du den Stab hältst, kannst du als Aktion einige Ladungen verbrauchen, um einen der folgenden Zauber zu wirken, wobei du deinen Zauberrettungswurf-SG und dein Attribut zum Zauberwirken verwendest: Blitz (7. Grad, sieben Ladungen), Ebenenwechsel (sieben Ladungen), Eissturm (vier Ladungen), Elementar beschwören (sieben Ladungen), Feuerball (7. Grad, sieben Ladungen), Feuerwand (vier Ladungen), Flammenkugel (zwei Ladungen), Klopfen (zwei Ladungen), Magie bannen (drei Ladungen), Netz (zwei Ladungen), Telekinese (fünf Ladungen), Unsichtbarkeit (zwei Ladungen) oder Wände passieren (fünf Ladungen).\n\nDu kannst außerdem eine Aktion verwenden, um einen der folgenden Zauber mit dem Stab zu wirken, ohne Ladungen zu verbrauchen: Arkanes Schloss, Licht, Magie entdecken, Magierhand, Schutz vor Gut und Böse oder Vergrößern/Verkleinern.\n\n**Vergeltungsschlag:** Du kannst den Stab als Aktion über deinem Knie oder an einer harten Oberfläche zerbrechen und einen Vergeltungsschlag ausführen. Der Stab wird zerstört und entlädt seine übrige Magie als Explosion, die sich als Kugel mit einem Radius von neun Metern um den Stab herum ausbreitet.\n\nDu hast eine Chance von 50 Prozent, sofort auf eine zufällige Existenzebene transportiert zu werden und der Explosion zu entkommen. Bei einem Fehlschlag entkommst du dem Effekt nicht und erleidest Energieschaden in Höhe des 16-fachen der Ladungen im Stab. Jede andere Kreatur im Bereich muss einen SG-17-Geschicklichkeitsrettungswurf bestehen.\n\nScheitert der Wurf, erleidet eine Kreatur Schaden abhängig von ihrer Entfernung vom Ursprung, wie die folgende Tabelle zeigt. Anderenfalls erleidet eine Kreatur halb so viel Schaden.\n\nEntfernung vom Ursprung Schaden\n\n3 m entfernt oder näher 8-fache der Ladungen im Stab\n\n| 3,3 m bis 6 m entfernt | 6-fache der Ladungen im Stab |\n| --- | --- |\n| 6,3 m bis 9 m entfernt | 4-fache der Ladungen im Stab |"
+    "description": "Dieser Stab kann als magischer Kampfstab geführt werden, der einen Bonus von +2 auf Angriffs- und Schadenswürfe verleiht, die du mit ihm ausführst. Wenn du ihn hältst, erhältst du einen Bonus von +2 auf Zauberangriffswürfe.\n\nDer Stab hat 50 Ladungen und die folgenden Eigenschaften. Er erhält täglich im Morgengrauen 4W6+2 verbrauchte Ladungen zurück. Wenn du die letzte Ladung verbraucht hast, würfle mit einem W20. Bei einer 20 erhält er 1W12+1 Ladungen zurück.\n\n**Zauberabsorption:** Wenn du den Stab hältst, bist du bei Rettungswürfen gegen Zauber im Vorteil. Außerdem kannst du deine Reaktion verwenden, wenn eine andere Kreatur einen Zauber wirkt, der nur dich als Ziel hat. Wenn du dies tust, absorbiert der Stab die Magie des Zaubers. Der Zauber hat keinen Effekt und der Stab erhält Ladungen in Höhe des Zaubergrades hinzu. Wenn jedoch die Gesamtanzahl der Ladungen des Stabs dadurch auf mehr als 50 steigt, explodiert der Stab, als hättest du seinen Vergeltungsschlag (siehe unten) aktiviert.\n\n**Zauber:** Wenn du den Stab hältst, kannst du als Aktion einige Ladungen verbrauchen, um einen der folgenden Zauber zu wirken, wobei du deinen Zauberrettungswurf-SG und dein Attribut zum Zauberwirken verwendest: Blitz (7. Grad, sieben Ladungen), Ebenenwechsel (sieben Ladungen), Eissturm (vier Ladungen), Elementar beschwören (sieben Ladungen), Feuerball (7. Grad, sieben Ladungen), Feuerwand (vier Ladungen), Flammenkugel (zwei Ladungen), Klopfen (zwei Ladungen), Magie bannen (drei Ladungen), Netz (zwei Ladungen), Telekinese (fünf Ladungen), Unsichtbarkeit (zwei Ladungen) oder Wände passieren (fünf Ladungen).\n\nDu kannst außerdem eine Aktion verwenden, um einen der folgenden Zauber mit dem Stab zu wirken, ohne Ladungen zu verbrauchen: Arkanes Schloss, Licht, Magie entdecken, Magierhand, Schutz vor Gut und Böse oder Vergrößern/Verkleinern.\n\n**Vergeltungsschlag:** Du kannst den Stab als Aktion über deinem Knie oder an einer harten Oberfläche zerbrechen und einen Vergeltungsschlag ausführen. Der Stab wird zerstört und entlädt seine übrige Magie als Explosion, die sich als Kugel mit einem Radius von neun Metern um den Stab herum ausbreitet.\n\nDu hast eine Chance von 50 Prozent, sofort auf eine zufällige Existenzebene transportiert zu werden und der Explosion zu entkommen. Bei einem Fehlschlag entkommst du dem Effekt nicht und erleidest Energieschaden in Höhe des 16-fachen der Ladungen im Stab. Jede andere Kreatur im Bereich muss einen SG-17-Geschicklichkeitsrettungswurf bestehen.\n\nScheitert der Wurf, erleidet eine Kreatur Schaden abhängig von ihrer Entfernung vom Ursprung, wie die folgende Tabelle zeigt. Anderenfalls erleidet eine Kreatur halb so viel Schaden.\n\n| Entfernung vom Ursprung | Schaden |\n| --- | --- |\n| 3 m entfernt oder näher | 8-fache der Ladungen im Stab |\n| 3,3 m bis 6 m entfernt | 6-fache der Ladungen im Stab |\n| 6,3 m bis 9 m entfernt | 4-fache der Ladungen im Stab |"
   },
   {
     "id": "2014:stab-des-schlagens",
@@ -13092,7 +17440,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Kraftschlag",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "chosenCharges",
+            "min": 1,
+            "max": 3
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13158,10 +17519,28 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 10,
+      "recharge": null,
+      "start": {
+        "dice": "1W6+4"
+      }
+    },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Streuen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13194,7 +17573,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13227,7 +17617,32 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 99,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [],
+                "condition": "invisible"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13260,7 +17675,44 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Herbeirufen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "summon",
+                "creatures": [
+                  "Erdelementar"
+                ],
+                "count": 1,
+                "exclusive": false
+              },
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "duration": {
+                  "concentration": true,
+                  "rounds": null
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13292,7 +17744,26 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "abilityCheck"
+            },
+            "amount": 1
+          }
+        },
+        {
+          "change": {
+            "kind": "d20Bonus",
+            "scope": {
+              "test": "savingThrow"
+            },
+            "amount": 1
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -13325,7 +17796,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "abilityCheck",
+              "skill": "stealth",
+              "against": "silentMovement"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -13360,7 +17843,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "speed",
+              "operation": "multiply",
+              "value": 2
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -13391,7 +17885,15 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "cold"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -13424,7 +17926,16 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "speed",
+            "operation": "atLeast",
+            "value": 9
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -13458,7 +17969,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Schweben",
+          "effect": {
+            "kind": "spell",
+            "spell": "Schweben"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13648,7 +18170,27 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "2W6",
+            "damageType": "bludgeoning",
+            "when": "thisWeapon",
+            "onNatural20": true
+          }
+        },
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "2W6",
+            "damageType": "bludgeoning",
+            "when": "thisWeapon",
+            "onNatural20": true,
+            "against": "constructs"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -13705,7 +18247,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Woge des Terrors",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13751,7 +18305,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "2W6",
+            "damageType": "radiant",
+            "when": "thisWeapon",
+            "against": "fiendsAndUndead"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -13788,8 +18352,29 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Spalt öffnen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -13858,8 +18443,29 @@ export const SRD51_ITEMS: readonly Item[] = [
       "start": "full"
     },
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Spalt öffnen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14069,7 +18675,61 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "movement",
+                    "mode": "fly",
+                    "value": 3
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "ability": "strength"
+                    },
+                    "mode": "advantage"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "ability": "dexterity"
+                    },
+                    "mode": "advantage"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "ability": "constitution"
+                    },
+                    "mode": "advantage"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14102,7 +18762,52 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 10
+                },
+                "changes": [
+                  {
+                    "kind": "stat",
+                    "stat": "speed",
+                    "operation": "multiply",
+                    "value": 2
+                  },
+                  {
+                    "kind": "stat",
+                    "stat": "armorClass",
+                    "operation": "add",
+                    "value": 2
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "ability": "dexterity"
+                    },
+                    "mode": "advantage"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14142,7 +18847,188 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Hügelriese",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Trinken",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "stat",
+                        "stat": "strength",
+                        "operation": "atLeast",
+                        "value": 21
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Frost-/Steinriese",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Trinken",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "stat",
+                        "stat": "strength",
+                        "operation": "atLeast",
+                        "value": 23
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Feuerriese",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Trinken",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "stat",
+                        "stat": "strength",
+                        "operation": "atLeast",
+                        "value": 25
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Wolkenriese",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Trinken",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "stat",
+                        "stat": "strength",
+                        "operation": "atLeast",
+                        "value": 27
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Sturmriese",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Trinken",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "effect",
+                    "targets": {
+                      "allies": 1,
+                      "perSlotAbove": 0
+                    },
+                    "duration": {
+                      "concentration": false,
+                      "rounds": null
+                    },
+                    "changes": [
+                      {
+                        "kind": "stat",
+                        "stat": "strength",
+                        "operation": "atLeast",
+                        "value": 29
+                      }
+                    ]
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "consume"
+              }
+            }
+          ]
+        }
+      ]
     },
     "description": "Wenn du diesen Trank trinkst, verändert sich eine Stunde lang dein Stärkewert. Der Wert hängt von der Riesenart ab (siehe Tabelle unten). Der Trank hat keinen Effekt, wenn deine Stärke bereits gleich oder größer als dieser Wert ist.\n\nIn der klaren Flüssigkeit dieses Tranks schwimmt ein kleines Stück eines Fingernagels der jeweiligen Riesenart. Der Trank der Frostriesenstärke und der Trank der Steinriesenstärke haben dieselbe Wirkung.\n\n| Riesenart | Stärke | Seltenheit |\n| --- | --- | --- |\n| Hügelriese | 21 | Ungewöhnlich |\n| Frost-/Steinriese | 23 | Selten |\n| Feuerriese | 25 | Selten |\n| Wolkenriese | 27 | Sehr selten |\n| Sturmriese | 29 | Legendär |"
   },
@@ -14168,7 +19054,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14201,7 +19111,32 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [],
+                "condition": "invisible"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14234,7 +19169,48 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "abilityCheck",
+                      "ability": "strength"
+                    },
+                    "mode": "disadvantage"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "ability": "strength"
+                    },
+                    "mode": "disadvantage"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14267,7 +19243,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14300,7 +19300,37 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "movement",
+                    "mode": "fly",
+                    "value": "walking"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14333,7 +19363,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": true,
+                  "rounds": 10
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14366,7 +19420,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14399,7 +19464,58 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "temporaryHitPoints",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "amount": {
+                  "perLevel": 0,
+                  "ability": null,
+                  "base": 10
+                }
+              },
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "d20Dice",
+                    "scope": {
+                      "test": "attackRoll"
+                    },
+                    "dice": "1W4"
+                  },
+                  {
+                    "kind": "d20Dice",
+                    "scope": {
+                      "test": "savingThrow"
+                    },
+                    "dice": "1W4"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14432,7 +19548,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": true,
+                  "rounds": 100
+                },
+                "changes": []
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14465,7 +19605,46 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "movement",
+                    "mode": "climb",
+                    "value": "walking"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "abilityCheck",
+                      "skill": "athletics",
+                      "against": "climbing"
+                    },
+                    "mode": "advantage"
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14498,7 +19677,53 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Trinken",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": null
+                },
+                "changes": [
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "abilityCheck",
+                      "ability": "strength"
+                    },
+                    "mode": "advantage"
+                  },
+                  {
+                    "kind": "rollMode",
+                    "scope": {
+                      "test": "savingThrow",
+                      "ability": "strength"
+                    },
+                    "mode": "advantage"
+                  },
+                  {
+                    "kind": "weaponDamageDice",
+                    "dice": "1W4",
+                    "damageType": null
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -14922,9 +20147,118 @@ export const SRD51_ITEMS: readonly Item[] = [
         "skills": [],
         "weapons": []
       },
-      "variants": []
+      "variants": [
+        {
+          "name": "Grau",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Herausziehen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Wiesel",
+                      "Riesenratte",
+                      "Dachs",
+                      "Eber",
+                      "Panther",
+                      "Riesendachs",
+                      "Schreckenswolf",
+                      "Riesenelch"
+                    ],
+                    "count": 1,
+                    "exclusive": false
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              },
+              "uses": {
+                "count": 3,
+                "recharge": "dawn"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Rostfarben",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Herausziehen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Ratte",
+                      "Eule",
+                      "Dogge",
+                      "Ziege",
+                      "Riesenziege",
+                      "Rieseneber",
+                      "Löwe",
+                      "Braunbär"
+                    ],
+                    "count": 1,
+                    "exclusive": false
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              },
+              "uses": {
+                "count": 3,
+                "recharge": "dawn"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Beige",
+          "passive": [],
+          "powers": [
+            {
+              "name": "Herausziehen",
+              "effect": {
+                "kind": "actions",
+                "actions": [
+                  {
+                    "kind": "summon",
+                    "creatures": [
+                      "Schakal",
+                      "Menschenaffe",
+                      "Pavian",
+                      "Axtschnabel",
+                      "Schwarzbär",
+                      "Riesenwiesel",
+                      "Riesenhyäne",
+                      "Tiger"
+                    ],
+                    "count": 1,
+                    "exclusive": false
+                  }
+                ]
+              },
+              "cost": {
+                "kind": "free"
+              },
+              "uses": {
+                "count": 3,
+                "recharge": "dawn"
+              }
+            }
+          ]
+        }
+      ]
     },
-    "description": "Dieser gewöhnliche Beutel aus beigefarbenem, grauem oder rostfarbenem Stoff scheint leer zu sein. Ein Griff in den Beutel offenbart jedoch einen kleinen, flauschigen Gegenstand. Der Beutel wiegt 0,25 Kilogramm.\n\nDu kannst den flauschigen Gegenstand als Aktion aus dem Beutel ziehen und sechs Meter in die Luft werfen. Wenn der Gegenstand landet, verwandelt er sich in eine Kreatur, die du bestimmst, indem du mit einem W8 würfelst und in der Tabelle nachschaust, die der Farbe des Beutels entspricht. Die Kreatur verschwindet im nächsten Morgengrauen oder wenn ihre Trefferpunkte auf 0 sinken.\n\nDie Kreatur ist dir und deinen Verbündeten gegenüber freundlich und handelt in deinem Zug. Du kannst eine Bonusaktion verwenden, um der Kreatur Anweisungen zu geben, wohin sie sich bewegen und welche Aktion sie in ihrem nächsten Zug ausführen soll. Du kannst ihr auch allgemeinere Befehle wie „greife deine Gegner an“ geben. Wenn sie keine Befehle erhält, handelt die Kreatur, wie es ihrer Natur entspricht.\n\nNachdem drei flauschige Gegenstände aus dem Beutel gezogen wurden, kann der Beutel bis zum nächsten Morgengrauen nicht mehr verwendet werden.\n\n**Grauer Trickbeutel**\n\n| W8 | Kreatur |\n| --- | --- |\n| 1 | Wiesel |\n| 2 | Riesenratte |\n| 3 | Dachs |\n| 4 | Eber |\n| 5 | Panther |\n| 6 | Riesendachs |\n| 7 | Schreckenswolf |\n| 8 | Riesenelch |\n\n**Rostfarbener Trickbeutel**\n\n| W8 | Kreatur |\n| --- | --- |\n| 1 | Ratte |\n| 2 | Eule |\n| 3 | Dogge |\n| 4 | Ziege |\n| 5 | Riesenziege |\n| 6 | Rieseneber |\n| 7 | Löwe |\n| 8 | Braunbär |\n\n**Beigefarbener Trickbeutel**\n\n| W8 | Kreatur |\n| --- | --- |\n| 1 | Schakal |\n| 2 | Menschenaffe |\n| 3 | Pavian |\n| 4 | Axtschnabel |\n| 5 | Schwarzbär |\n| 6 | Riesenwiesel |\n| 8 | Tiger |"
+    "description": "Dieser gewöhnliche Beutel aus beigefarbenem, grauem oder rostfarbenem Stoff scheint leer zu sein. Ein Griff in den Beutel offenbart jedoch einen kleinen, flauschigen Gegenstand. Der Beutel wiegt 0,25 Kilogramm.\n\nDu kannst den flauschigen Gegenstand als Aktion aus dem Beutel ziehen und sechs Meter in die Luft werfen. Wenn der Gegenstand landet, verwandelt er sich in eine Kreatur, die du bestimmst, indem du mit einem W8 würfelst und in der Tabelle nachschaust, die der Farbe des Beutels entspricht. Die Kreatur verschwindet im nächsten Morgengrauen oder wenn ihre Trefferpunkte auf 0 sinken.\n\nDie Kreatur ist dir und deinen Verbündeten gegenüber freundlich und handelt in deinem Zug. Du kannst eine Bonusaktion verwenden, um der Kreatur Anweisungen zu geben, wohin sie sich bewegen und welche Aktion sie in ihrem nächsten Zug ausführen soll. Du kannst ihr auch allgemeinere Befehle wie „greife deine Gegner an“ geben. Wenn sie keine Befehle erhält, handelt die Kreatur, wie es ihrer Natur entspricht.\n\nNachdem drei flauschige Gegenstände aus dem Beutel gezogen wurden, kann der Beutel bis zum nächsten Morgengrauen nicht mehr verwendet werden.\n\n**Grauer Trickbeutel**\n\n| W8 | Kreatur |\n| --- | --- |\n| 1 | Wiesel |\n| 2 | Riesenratte |\n| 3 | Dachs |\n| 4 | Eber |\n| 5 | Panther |\n| 6 | Riesendachs |\n| 7 | Schreckenswolf |\n| 8 | Riesenelch |\n\n**Rostfarbener Trickbeutel**\n\n| W8 | Kreatur |\n| --- | --- |\n| 1 | Ratte |\n| 2 | Eule |\n| 3 | Dogge |\n| 4 | Ziege |\n| 5 | Riesenziege |\n| 6 | Rieseneber |\n| 7 | Löwe |\n| 8 | Braunbär |\n\n**Beigefarbener Trickbeutel**\n\n| W8 | Kreatur |\n| --- | --- |\n| 1 | Schakal |\n| 2 | Menschenaffe |\n| 3 | Pavian |\n| 4 | Axtschnabel |\n| 5 | Schwarzbär |\n| 6 | Riesenwiesel |\n| 7 | Riesenhyäne |\n| 8 | Tiger |"
   },
   {
     "id": "2014:trommel",
@@ -15058,9 +20392,45 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
-      "toggles": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "abilityCheck",
+              "skill": "stealth"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Verwandlung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Verwandlung"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 12
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -15091,8 +20461,39 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "poison"
+          }
+        },
+        {
+          "change": {
+            "kind": "movement",
+            "mode": "climb",
+            "value": "walking"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Netz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Netz",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -15159,7 +20560,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "swim",
+              "value": 18
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -15191,7 +20602,22 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Dimensionstür",
+          "effect": {
+            "kind": "spell",
+            "spell": "Dimensionstür"
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -15308,7 +20734,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Ausgießen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -15443,7 +20880,56 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 1
+            },
+            {
+              "kind": "weaponBonus",
+              "attack": -1,
+              "damage": -1,
+              "when": "thisWeapon"
+            }
+          ]
+        },
+        {
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 2
+            },
+            {
+              "kind": "weaponBonus",
+              "attack": -2,
+              "damage": -2,
+              "when": "thisWeapon"
+            }
+          ]
+        },
+        {
+          "changes": [
+            {
+              "kind": "stat",
+              "stat": "armorClass",
+              "operation": "add",
+              "value": 3
+            },
+            {
+              "kind": "weaponBonus",
+              "attack": -3,
+              "damage": -3,
+              "when": "thisWeapon"
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -15723,7 +21209,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Werfen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "consume"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -15792,7 +21289,23 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Windstoß",
+          "effect": {
+            "kind": "spell",
+            "spell": "Windstoß",
+            "saveDc": 13
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -15867,7 +21380,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Tor",
+          "effect": {
+            "kind": "spell",
+            "spell": "Tor"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Ebenenwechsel",
+          "effect": {
+            "kind": "spell",
+            "spell": "Ebenenwechsel",
+            "saveDc": 17
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -15909,7 +21446,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Seite drücken",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "chosenCharges",
+            "min": 1,
+            "max": 5
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16072,7 +21622,22 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Blitz",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16109,7 +21674,18 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "magic"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -16180,7 +21756,17 @@ export const SRD51_ITEMS: readonly Item[] = [
     "mechanics": {
       "passive": [],
       "powers": [],
-      "toggles": [],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "movement",
+              "mode": "fly",
+              "value": 18
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -16222,7 +21808,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       "variants": [],
       "spellScroll": true
     },
-    "description": "Eine Zauberschriftrolle trägt die Worte eines einzigen Zaubers in mystischen Zeichen. Wenn sich der Zauber in der Liste deiner Klasse befindet, kannst du die Schriftrolle lesen und den Zauber wirken, ohne Materialkomponenten zu benötigen. Anderenfalls ist die Schriftrolle für dich unleserlich. Wird der Zauber gewirkt, indem die Schriftrolle verlesen wird, so ist der normale Zeitaufwand zum Wirken erforderlich. Ist der Zauber gewirkt, verblassen die Zeichen auf der Schriftrolle, und diese zerfällt zu Staub. Wird das Wirken des Zaubers unterbrochen, bleibt die Schriftrolle erhalten.\n\nWenn sich der Zauber in der Zauberliste deiner Klasse befindet, jedoch einen höheren Grad aufweist, als du normalerweise wirken kannst, musst du einen Attributswurf mit deinem Attribut zum Zauberwirken bestehen, um den Zauber erfolgreich zu wirken. Der SG ist gleich 10 + der Grad des Zaubers. Anderenfalls verschwindet er ohne weiteren Effekt von der Schriftrolle.\n\nDer Grad des Zaubers in der Schriftrolle bestimmt den Rettungswurf-SG und Angriffsbonus des Zaubers sowie die Seltenheit der Schriftrolle entsprechend der Tabelle „Zauberschriftrolle“.\n\n**Zauberschriftrolle**\n\n| Zauber | Seltenheit | Rettungswurf-SG | Angriffsbonus |\n| --- | --- | --- | --- |\n| Zaubertrick Gewöhnlich |  | 13 | +5 |\n| 1. Grades | Gewöhnlich | 13 | +5 |\n| 2. Grades | Ungewöhnlich | 13 | +5 |\n| 3. Grades | Ungewöhnlich | 15 | +7 |\n| 4. Grades | Selten | 15 | +7 |\n| 5. Grades | Selten | 17 | +9 |\n| 6. Grades | Sehr selten | 17 | +9 |\n| 7. Grades | Sehr selten | 18 | +10 |\n| 8. Grades | Sehr selten | 18 | +10 |\n| 9. Grades | Legendär | 19 | +11 |\n\nEin Magierzauber in einer Zauberschriftrolle kann wie Zauber aus Zauberbüchern kopiert werden. Wenn ein Zauber aus einer Zauberschriftrolle kopiert wird, muss der kopierende Charakter einen Intelligenzwurf (Arkane Kunde) bestehen, wobei der SG gleich 10 + der Zaubergrad ist. Bei einem Erfolg wird der Zauber erfolgreich kopiert. Unabhängig davon, ob der Wurf erfolgreich ist oder scheitert, wird die Zauberschriftrolle zerstört."
+    "description": "Eine Zauberschriftrolle trägt die Worte eines einzigen Zaubers in mystischen Zeichen. Wenn sich der Zauber in der Liste deiner Klasse befindet, kannst du die Schriftrolle lesen und den Zauber wirken, ohne Materialkomponenten zu benötigen. Anderenfalls ist die Schriftrolle für dich unleserlich. Wird der Zauber gewirkt, indem die Schriftrolle verlesen wird, so ist der normale Zeitaufwand zum Wirken erforderlich. Ist der Zauber gewirkt, verblassen die Zeichen auf der Schriftrolle, und diese zerfällt zu Staub. Wird das Wirken des Zaubers unterbrochen, bleibt die Schriftrolle erhalten.\n\nWenn sich der Zauber in der Zauberliste deiner Klasse befindet, jedoch einen höheren Grad aufweist, als du normalerweise wirken kannst, musst du einen Attributswurf mit deinem Attribut zum Zauberwirken bestehen, um den Zauber erfolgreich zu wirken. Der SG ist gleich 10 + der Grad des Zaubers. Anderenfalls verschwindet er ohne weiteren Effekt von der Schriftrolle.\n\nDer Grad des Zaubers in der Schriftrolle bestimmt den Rettungswurf-SG und Angriffsbonus des Zaubers sowie die Seltenheit der Schriftrolle entsprechend der Tabelle „Zauberschriftrolle“.\n\n**Zauberschriftrolle**\n\n| Zauber | Seltenheit | Rettungswurf-SG | Angriffsbonus |\n| --- | --- | --- | --- |\n| Zaubertrick | Gewöhnlich | 13 | +5 |\n| 1. Grades | Gewöhnlich | 13 | +5 |\n| 2. Grades | Ungewöhnlich | 13 | +5 |\n| 3. Grades | Ungewöhnlich | 15 | +7 |\n| 4. Grades | Selten | 15 | +7 |\n| 5. Grades | Selten | 17 | +9 |\n| 6. Grades | Sehr selten | 17 | +9 |\n| 7. Grades | Sehr selten | 18 | +10 |\n| 8. Grades | Sehr selten | 18 | +10 |\n| 9. Grades | Legendär | 19 | +11 |\n\nEin Magierzauber in einer Zauberschriftrolle kann wie Zauber aus Zauberbüchern kopiert werden. Wenn ein Zauber aus einer Zauberschriftrolle kopiert wird, muss der kopierende Charakter einen Intelligenzwurf (Arkane Kunde) bestehen, wobei der SG gleich 10 + der Zaubergrad ist. Bei einem Erfolg wird der Zauber erfolgreich kopiert. Unabhängig davon, ob der Wurf erfolgreich ist oder scheitert, wird die Zauberschriftrolle zerstört."
   },
   {
     "id": "2014:zauberstab-der-angst",
@@ -16255,7 +21841,31 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Befehl",
+          "effect": {
+            "kind": "spell",
+            "spell": "Befehl",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Angstkegel",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16297,7 +21907,43 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Fluchthilfe",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        },
+        {
+          "name": "Monster festhalten",
+          "effect": {
+            "kind": "spell",
+            "spell": "Monster festhalten",
+            "saveDc": 17
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 5
+          }
+        },
+        {
+          "name": "Person festhalten",
+          "effect": {
+            "kind": "spell",
+            "spell": "Person festhalten",
+            "saveDc": 17
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 2
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16339,7 +21985,21 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Blitz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Blitz",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1,
+            "perLevelAbove": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16381,7 +22041,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Feinde aufspüren",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16423,7 +22095,21 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Feuerball",
+          "effect": {
+            "kind": "spell",
+            "spell": "Feuerball",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1,
+            "perLevelAbove": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16465,7 +22151,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Geheimnisse aufspüren",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16507,7 +22205,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Magie entdecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magie entdecken"
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16605,7 +22315,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Paralysestrahl",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16647,7 +22369,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Verwandlung",
+          "effect": {
+            "kind": "spell",
+            "spell": "Verwandlung",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16679,7 +22414,16 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 1
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -16712,7 +22456,16 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 2
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -16745,7 +22498,16 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "spellAttackBonus",
+            "operation": "add",
+            "value": 3
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -16788,7 +22550,20 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Netz",
+          "effect": {
+            "kind": "spell",
+            "spell": "Netz",
+            "saveDc": 15
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16830,7 +22605,19 @@ export const SRD51_ITEMS: readonly Item[] = [
     },
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Wunder",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "charges",
+            "amount": 1
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16839,7 +22626,7 @@ export const SRD51_ITEMS: readonly Item[] = [
       },
       "variants": []
     },
-    "description": "Dieser Zauberstab hat sieben Ladungen. Wenn du ihn hältst, kannst du als Aktion eine Ladung verbrauchen und ein Ziel im Abstand von bis zu 36 Metern von dir bestimmen. Das Ziel kann eine Kreatur, ein Gegenstand oder ein Punkt im Raum sein. Würfle mit einem W100 und ziehe die folgende Tabelle zurate, um herauszufinden, was passiert.\n\nWenn der Effekt dir erlaubt, einen Zauber mit dem Zauberstab zu wirken, ist der Rettungswurf-SG des Zaubers 15. Wenn der Zauber normalerweise eine in Metern ausgedrückte Reichweite hat, die nicht 36 Meter beträgt, wird seine Reichweite zu 36 Metern.\n\nWenn ein Effekt einen Bereich betrifft, muss das Ziel sich im Mittelpunkt des Zaubers befinden und vom Zauber betroffen sein. Wenn ein Effekt mehrere mögliche Ziele hat, bestimmt der SL zufällig, welche betroffen sind.\n\nDer Zauberstab erhält täglich im Morgengrauen 1W6+1 verbrauchte Ladungen zurück. Wenn du die letzte Ladung des Zauberstabs verbrauchst, würfle mit einem W20. Bei einer 1 zerfällt der Zauberstab zu Staub und ist damit zerstört.\n\n| W100 | Effekt |\n| --- | --- |\n| 1–5 | Du wirkst Verlangsamen. |\n| 6–10 | Du wirkst Feenfeuer. |\n\n11–15 Du bist bis zum Beginn deines nächsten Zugs betäubt, weil du glaubst, dass gerade etwas Fantastisches passiert ist. 16–20 Du wirkst Windstoß.\n\n21–25 Du wirkst Gedanken wahrnehmen auf das gewählte Ziel. Wenn du keine Kreatur als Ziel gewählt hast, erleidest du stattdessen 1W6 psychischen Schaden.\n\n26–30 Du wirkst Stinkende Wolke.\n\nW100 Effekt\n\n31–33 Starker Regen fällt im Radius von 18 Metern um das Ziel. Der Bereich wird dadurch leicht verschleiert. Der Regen fällt bis zum Beginn deines nächsten Zugs.\n\n34–36 Ein Tier erscheint an einer freien Stelle, die dem\n\nZiel am nächsten ist. Das Tier wird nicht von dir kontrolliert und verhält sich so, wie es seiner Natur entspricht. Würfle mit einem W100, um zu bestimmen, welches Tier erscheint. Bei einer 1 bis 25 erscheint ein Nashorn, bei einer 26 bis 50 erscheint ein Elefant und bei einer 51 bis 100 erscheint eine Ratte. 37–46 Du wirkst Blitz.\n\n47–49 Eine Wolke aus 600 übergroßen Schmetterlingen füllt einen Radius von neun Metern um das Ziel. Der Bereich wird dadurch komplett verschleiert. Die Schmetterlinge verweilen zehn Minuten lang.\n\n50–53 Du vergrößerst das Ziel, als hättest du Vergrößern/\n\nVerkleinern gewirkt. Wenn das Ziel nicht von diesem Zauber beeinflusst werden kann oder du keine Kreatur als Ziel gewählt hast, wirst du das Ziel. 54–58 Du wirkst Dunkelheit.\n\n59–62 Gras wächst auf dem Boden im Radius von\n\n18 Metern um das Ziel. Wenn dort bereits Gras wächst, wächst es zur zehnfachen Größe heran und bleibt eine Minute lang so groß.\n\n63–65 Ein Gegenstand, den der SL auswählt, verschwindet in die Ätherebene. Der Gegenstand darf weder getragen noch gehalten werden, muss sich im Abstand von bis zu 36 Metern vom Ziel befinden und darf in keiner Dimension größer als drei Meter sein.\n\n66–69 Du verkleinerst dich selbst, als hättest du\n\nVergrößern/Verkleinern auf dich gewirkt. 70–79 Du wirkst Feuerball.\n\n80–84 Du wirkst Unsichtbarkeit auf dich selbst. 85–87 Aus dem Ziel sprießen Blätter. Wenn du einen\n\nPunkt im Raum als Ziel gewählt hattest, sprießen Blätter aus der Kreatur, die dem Punkt am nächsten ist. Wenn sie nicht abgepflückt werden, werden die Blätter nach 24 Stunden braun und fallen ab.\n\n88–90 Ein Strom aus 1W4×10 Edelsteinen im Wert von jeweils 1 GM schießt in einer 1,5 Meter breiten und neun Meter langen Linie aus der Spitze des Zauberstabs hervor. Jeder Edelstein verursacht 1 Wuchtschaden, und der Gesamtschaden der Edelsteine wird gleichmäßig auf alle Kreaturen in der Linie verteilt.\n\n91–95 Ein Puls aus bunt schimmerndem Licht breitet sich in einem Radius von neun Metern um dich herum aus. Jede Kreatur in dem Bereich (dich eingeschlossen) muss einen SG-15-Konstitutionsrettungswurf bestehen, oder sie ist eine Minute lang blind. Eine Kreatur kann den Rettungswurf am Ende jedes ihrer Züge wiederholen und den Effekt bei einem Erfolg beenden. W100 Effekt\n\n96–97 Die Haut des Ziels wird für 1W10 Tage hellblau.\n\nWenn du einen Punkt im Raum als Ziel gewählt hattest, wird die Haut der Kreatur blau, die dem Punkt am nächsten ist.\n\n98–100 Wenn du eine Kreatur als Ziel gewählt hattest, muss sie einen SG-15-Konstitutionsrettungswurf bestehen. Wenn du keine Kreatur als Ziel gewählt hattest, wirst du das Ziel und musst den Rettungswurf bestehen. Wenn der Rettungswurf um mindestens 5 Punkte scheitert, wird das Ziel sofort versteinert. Scheitert der Rettungswurf anderweitig, beginnt die Kreatur zu versteinern und ist festgesetzt. Währen es auf diese Weise festgesetzt ist, muss das Ziel den Rettungswurf am Ende seines nächsten Zugs wiederholen. Anderenfalls wird sie versteinert. Bei einem Erfolg endet der Effekt. Die Versteinerung bleibt bestehen, bis das Ziel durch den Zauber Vollständige Genesung oder ähnliche Magie befreit wird."
+    "description": "Dieser Zauberstab hat sieben Ladungen. Wenn du ihn hältst, kannst du als Aktion eine Ladung verbrauchen und ein Ziel im Abstand von bis zu 36 Metern von dir bestimmen. Das Ziel kann eine Kreatur, ein Gegenstand oder ein Punkt im Raum sein. Würfle mit einem W100 und ziehe die folgende Tabelle zurate, um herauszufinden, was passiert.\n\nWenn der Effekt dir erlaubt, einen Zauber mit dem Zauberstab zu wirken, ist der Rettungswurf-SG des Zaubers 15. Wenn der Zauber normalerweise eine in Metern ausgedrückte Reichweite hat, die nicht 36 Meter beträgt, wird seine Reichweite zu 36 Metern.\n\nWenn ein Effekt einen Bereich betrifft, muss das Ziel sich im Mittelpunkt des Zaubers befinden und vom Zauber betroffen sein. Wenn ein Effekt mehrere mögliche Ziele hat, bestimmt der SL zufällig, welche betroffen sind.\n\nDer Zauberstab erhält täglich im Morgengrauen 1W6+1 verbrauchte Ladungen zurück. Wenn du die letzte Ladung des Zauberstabs verbrauchst, würfle mit einem W20. Bei einer 1 zerfällt der Zauberstab zu Staub und ist damit zerstört.\n\n| W100 | Effekt |\n| --- | --- |\n| 1–5 | Du wirkst Verlangsamen. |\n| 6–10 | Du wirkst Feenfeuer. |\n| 11–15 | Du bist bis zum Beginn deines nächsten Zugs betäubt, weil du glaubst, dass gerade etwas Fantastisches passiert ist. |\n| 16–20 | Du wirkst Windstoß. |\n| 21–25 | Du wirkst Gedanken wahrnehmen auf das gewählte Ziel. Wenn du keine Kreatur als Ziel gewählt hast, erleidest du stattdessen 1W6 psychischen Schaden. |\n| 26–30 | Du wirkst Stinkende Wolke. |\n| 31–33 | Starker Regen fällt im Radius von 18 Metern um das Ziel. Der Bereich wird dadurch leicht verschleiert. Der Regen fällt bis zum Beginn deines nächsten Zugs. |\n| 34–36 | Ein Tier erscheint an einer freien Stelle, die dem Ziel am nächsten ist. Das Tier wird nicht von dir kontrolliert und verhält sich so, wie es seiner Natur entspricht. Würfle mit einem W100, um zu bestimmen, welches Tier erscheint. Bei einer 1 bis 25 erscheint ein Nashorn, bei einer 26 bis 50 erscheint ein Elefant und bei einer 51 bis 100 erscheint eine Ratte. |\n| 37–46 | Du wirkst Blitz. |\n| 47–49 | Eine Wolke aus 600 übergroßen Schmetterlingen füllt einen Radius von neun Metern um das Ziel. Der Bereich wird dadurch komplett verschleiert. Die Schmetterlinge verweilen zehn Minuten lang. |\n| 50–53 | Du vergrößerst das Ziel, als hättest du Vergrößern/Verkleinern gewirkt. Wenn das Ziel nicht von diesem Zauber beeinflusst werden kann oder du keine Kreatur als Ziel gewählt hast, wirst du das Ziel. |\n| 54–58 | Du wirkst Dunkelheit. |\n| 59–62 | Gras wächst auf dem Boden im Radius von 18 Metern um das Ziel. Wenn dort bereits Gras wächst, wächst es zur zehnfachen Größe heran und bleibt eine Minute lang so groß. |\n| 63–65 | Ein Gegenstand, den der SL auswählt, verschwindet in die Ätherebene. Der Gegenstand darf weder getragen noch gehalten werden, muss sich im Abstand von bis zu 36 Metern vom Ziel befinden und darf in keiner Dimension größer als drei Meter sein. |\n| 66–69 | Du verkleinerst dich selbst, als hättest du Vergrößern/Verkleinern auf dich gewirkt. |\n| 70–79 | Du wirkst Feuerball. |\n| 80–84 | Du wirkst Unsichtbarkeit auf dich selbst. |\n| 85–87 | Aus dem Ziel sprießen Blätter. Wenn du einen Punkt im Raum als Ziel gewählt hattest, sprießen Blätter aus der Kreatur, die dem Punkt am nächsten ist. Wenn sie nicht abgepflückt werden, werden die Blätter nach 24 Stunden braun und fallen ab. |\n| 88–90 | Ein Strom aus 1W4×10 Edelsteinen im Wert von jeweils 1 GM schießt in einer 1,5 Meter breiten und neun Meter langen Linie aus der Spitze des Zauberstabs hervor. Jeder Edelstein verursacht 1 Wuchtschaden, und der Gesamtschaden der Edelsteine wird gleichmäßig auf alle Kreaturen in der Linie verteilt. |\n| 91–95 | Ein Puls aus bunt schimmerndem Licht breitet sich in einem Radius von neun Metern um dich herum aus. Jede Kreatur in dem Bereich (dich eingeschlossen) muss einen SG-15-Konstitutionsrettungswurf bestehen, oder sie ist eine Minute lang blind. Eine Kreatur kann den Rettungswurf am Ende jedes ihrer Züge wiederholen und den Effekt bei einem Erfolg beenden. |\n| 96–97 | Die Haut des Ziels wird für 1W10 Tage hellblau. Wenn du einen Punkt im Raum als Ziel gewählt hattest, wird die Haut der Kreatur blau, die dem Punkt am nächsten ist. |\n| 98–100 | Wenn du eine Kreatur als Ziel gewählt hattest, muss sie einen SG-15-Konstitutionsrettungswurf bestehen. Wenn du keine Kreatur als Ziel gewählt hattest, wirst du das Ziel und musst den Rettungswurf bestehen. Wenn der Rettungswurf um mindestens 5 Punkte scheitert, wird das Ziel sofort versteinert. Scheitert der Rettungswurf anderweitig, beginnt die Kreatur zu versteinern und ist festgesetzt. Währen es auf diese Weise festgesetzt ist, muss das Ziel den Rettungswurf am Ende seines nächsten Zugs wiederholen. Anderenfalls wird sie versteinert. Bei einem Erfolg endet der Effekt. Die Versteinerung bleibt bestehen, bis das Ziel durch den Zauber Vollständige Genesung oder ähnliche Magie befreit wird. |"
   },
   {
     "id": "2014:zelt-2-personen",
@@ -16896,7 +22683,14 @@ export const SRD51_ITEMS: readonly Item[] = [
     "container": null,
     "bonus": null,
     "contents": [],
-    "charges": null,
+    "charges": {
+      "maximum": 50,
+      "recharge": null,
+      "start": {
+        "dice": "1W10"
+      },
+      "gainEntered": true
+    },
     "mechanics": {
       "passive": [],
       "powers": [],
@@ -16932,7 +22726,22 @@ export const SRD51_ITEMS: readonly Item[] = [
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
+      "powers": [
+        {
+          "name": "Gehorsam verlangen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -16956,17 +22765,108 @@ export const SRD51_ITEMS: readonly Item[] = [
     "attunementRequirement": null,
     "cost": null,
     "bundle": 1,
-    "weight": null,
-    "weapon": null,
+    "weight": 2,
+    "weapon": {
+      "category": "simple",
+      "kind": "melee",
+      "damage": {
+        "dice": "1W6",
+        "type": "bludgeoning"
+      },
+      "extraDamage": [],
+      "ability": null,
+      "properties": [],
+      "versatileDice": null,
+      "range": null,
+      "propertiesText": "−",
+      "mastery": null
+    },
     "armor": null,
     "container": null,
-    "bonus": null,
+    "bonus": 3,
     "contents": [],
     "charges": null,
     "mechanics": {
       "passive": [],
-      "powers": [],
-      "toggles": [],
+      "powers": [
+        {
+          "name": "Lähmen",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Leben entziehen",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "heal",
+                "targets": {
+                  "allies": 1,
+                  "perSlotAbove": 0,
+                  "self": true
+                },
+                "amount": "entered"
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        },
+        {
+          "name": "Terrorisieren",
+          "effect": {
+            "kind": "actions",
+            "actions": []
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
+      "toggles": [
+        {
+          "changes": [
+            {
+              "kind": "weaponDamageDice",
+              "dice": "2W6",
+              "damageType": "fire",
+              "when": "thisWeapon"
+            }
+          ]
+        },
+        {
+          "changes": [
+            {
+              "kind": "d20Bonus",
+              "scope": {
+                "test": "abilityCheck",
+                "ability": "strength",
+                "against": "breakingDoors"
+              },
+              "amount": 10
+            }
+          ]
+        }
+      ],
       "grants": {
         "savingThrows": [],
         "skills": [],
@@ -17030,8 +22930,110 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
-      "powers": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "abilityCheck",
+              "skill": "perception"
+            },
+            "mode": "advantage"
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "initiative"
+            },
+            "mode": "advantage"
+          }
+        }
+      ],
+      "powers": [
+        {
+          "name": "Gift und Krankheit entdecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Gift und Krankheit entdecken"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Gutes und Böses entdecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Gutes und Böses entdecken"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Magie entdecken",
+          "effect": {
+            "kind": "spell",
+            "spell": "Magie entdecken"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Unsichtbares sehen",
+          "effect": {
+            "kind": "spell",
+            "spell": "Unsichtbares sehen"
+          },
+          "cost": {
+            "kind": "free"
+          }
+        },
+        {
+          "name": "Schützende Aura",
+          "effect": {
+            "kind": "actions",
+            "actions": [
+              {
+                "kind": "effect",
+                "targets": {
+                  "allies": 99,
+                  "perSlotAbove": 0
+                },
+                "duration": {
+                  "concentration": false,
+                  "rounds": 100
+                },
+                "changes": [
+                  {
+                    "kind": "stat",
+                    "stat": "armorClass",
+                    "operation": "add",
+                    "value": 1
+                  },
+                  {
+                    "kind": "d20Bonus",
+                    "scope": {
+                      "test": "savingThrow"
+                    },
+                    "amount": 1
+                  }
+                ]
+              }
+            ]
+          },
+          "cost": {
+            "kind": "free"
+          },
+          "uses": {
+            "count": 1,
+            "recharge": "dawn"
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "savingThrows": [],
@@ -17310,7 +23312,53 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "stat",
+            "stat": "constitution",
+            "operation": "add",
+            "value": 2,
+            "maximum": 20
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "abilityCheck",
+              "ability": "charisma",
+              "skill": "persuasion",
+              "against": "dwarves"
+            },
+            "mode": "advantage"
+          }
+        },
+        {
+          "change": {
+            "kind": "damageDefense",
+            "defense": "resistance",
+            "damageType": "poison"
+          }
+        },
+        {
+          "change": {
+            "kind": "rollMode",
+            "scope": {
+              "test": "savingThrow",
+              "against": "poison"
+            },
+            "mode": "advantage"
+          }
+        },
+        {
+          "change": {
+            "kind": "sense",
+            "sense": "darkvision",
+            "value": 18
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {
@@ -17384,11 +23432,15 @@ export const SRD51_ITEMS: readonly Item[] = [
       "extraDamage": [],
       "ability": null,
       "properties": [
-        "versatile"
+        "versatile",
+        "thrown"
       ],
       "versatileDice": "1W10",
-      "range": null,
-      "propertiesText": "Vielseitig (1W10)",
+      "range": {
+        "normal": 6,
+        "long": 18
+      },
+      "propertiesText": "Vielseitig (1W10), Wurfwaffe (Reichweite 6/18)",
       "mastery": null
     },
     "armor": null,
@@ -17397,7 +23449,25 @@ export const SRD51_ITEMS: readonly Item[] = [
     "contents": [],
     "charges": null,
     "mechanics": {
-      "passive": [],
+      "passive": [
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "1W8",
+            "damageType": null,
+            "when": "thrownAttack"
+          }
+        },
+        {
+          "change": {
+            "kind": "weaponDamageDice",
+            "dice": "1W8",
+            "damageType": null,
+            "when": "thrownAttack",
+            "against": "giants"
+          }
+        }
+      ],
       "powers": [],
       "toggles": [],
       "grants": {

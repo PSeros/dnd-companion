@@ -1,5 +1,6 @@
 import { normalizeSearchText, type WeaponProperty } from '@dnd/domain';
 import { paragraphsOf, runInOf } from '../structured/paragraphs';
+import { type CuratedText, NO_CURATED_TEXT, withCuratedText } from '../structured/curatedTables';
 import type { Heading, StructuredDocument } from '../structured/structuredDocument';
 import { joinWrappedLines, toMarkdown } from '../text/markdown';
 
@@ -58,16 +59,19 @@ export function runInDescriptions(lines: readonly string[]): Map<string, string>
   return new Map([...descriptions].map(([key, paragraphs]) => [key, paragraphs.join('\n\n')]));
 }
 
-/** 2024: jeder Gegenstand unter einer eigenen Überschrift „Name (Kosten)“ */
-export function headingDescriptions(document: StructuredDocument, sections: readonly Heading[]): Map<string, string> {
+/** 2024: jeder Gegenstand unter einer eigenen Überschrift „Name (Kosten)“; kuratierter Text nach `descriptionKey` */
+export function headingDescriptions(
+  document: StructuredDocument,
+  sections: readonly Heading[],
+  curated: CuratedText = NO_CURATED_TEXT,
+): Map<string, string> {
   return new Map(
     sections.flatMap((section) =>
-      document
-        .headingsWithin(section, 6)
-        .map((heading) => [
-          descriptionKey(heading.title),
-          toMarkdown(rejoinParagraphs(document.body(heading, nextHeadingLine(document, heading)))),
-        ]),
+      document.headingsWithin(section, 6).map((heading) => {
+        const key = descriptionKey(heading.title);
+        const lines = withCuratedText(key, document.body(heading, nextHeadingLine(document, heading)), curated);
+        return [key, toMarkdown(rejoinParagraphs(lines))];
+      }),
     ),
   );
 }

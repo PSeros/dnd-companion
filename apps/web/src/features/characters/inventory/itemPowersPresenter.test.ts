@@ -1,4 +1,4 @@
-import type { ItemSpellView } from '@dnd/application';
+import { type ItemSpellView, monsterSummary } from '@dnd/application';
 import {
   ABILITIES,
   type Ability,
@@ -10,7 +10,7 @@ import {
   NO_ITEM_MECHANICS,
   plainCharges,
 } from '@dnd/domain';
-import { anItem, aSpell } from '@dnd/testing';
+import { anItem, aMonster, aSpell } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { itemUseOf } from '../spells/castOptions';
 import { itemChargesOf, itemPowersOf, itemTogglesOf, type ItemUseContext } from './itemPowersPresenter';
@@ -37,7 +37,15 @@ const CURE_WOUNDS: ItemSpellView = {
 };
 
 function context(changes: Partial<ItemUseContext> = {}): ItemUseContext {
-  return { sheet: SHEET, itemSpells: [CURE_WOUNDS], effects: [], castingBlocked: false, t, ...changes };
+  return {
+    sheet: SHEET,
+    itemSpells: [CURE_WOUNDS],
+    itemCreatures: [],
+    effects: [],
+    castingBlocked: false,
+    t,
+    ...changes,
+  };
 }
 
 function anEntry(changes: Partial<InventoryEntry> = {}): InventoryEntry {
@@ -177,6 +185,29 @@ describe('itemPowersOf', () => {
       { remaining: 0, maximum: 1, recharge: 'homebrew.mechanics.recharge.longRest' },
       'characters.inventory.blocked.usedUp',
     ]);
+  });
+});
+
+describe('itemPowersOf mit Beschwörung', () => {
+  const horn = itemWith(
+    [
+      {
+        name: 'Blasen',
+        effect: {
+          kind: 'actions',
+          actions: [{ kind: 'summon', creatures: ['Berserker'], count: 2, exclusive: true }],
+        },
+        cost: { kind: 'free' },
+      },
+    ],
+    { charges: null },
+  );
+  const creatures = [aMonster({ name: 'Berserker' }), aMonster({ name: 'Ritter' })].map(monsterSummary);
+
+  it('Given ein Horn, das Berserker ruft, When es benutzt wird, Then bietet der Dialog nur den Berserker an', () => {
+    const power = powerOf(horn, anEntry(), { itemCreatures: creatures });
+
+    expect(power.dialog?.summon?.creatures.map(({ name }) => name)).toEqual(['Berserker']);
   });
 });
 

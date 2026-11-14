@@ -9,6 +9,7 @@ import {
   grantPoolId,
   isSpellReady,
   type Item,
+  type ItemPower,
   type Monster,
   preparedSpellNames,
   type ResolvedBuild,
@@ -203,4 +204,19 @@ export function itemSpellsView(
     const spell = context.spells.find((candidate) => candidate.name === name && candidate.edition === edition) ?? null;
     return { name, spell, summons: summonsOf(spell, { monsters, edition }) };
   });
+}
+
+/** Wesen, die Eigenschaften der Gegenstände im Inventar rufen (Horn von Walhalla), je Name einmal */
+export function itemCreaturesView(
+  items: readonly (Pick<Item, 'mechanics'> | null)[],
+  context: { readonly monsters: readonly Monster[]; readonly edition: Edition },
+): readonly MonsterSummary[] {
+  const names = new Set(items.flatMap((item) => (item?.mechanics.powers ?? []).flatMap(summonedBy)));
+  return summonCandidates(context.monsters, { names: [...names], edition: context.edition }).map(monsterSummary);
+}
+
+function summonedBy({ effect }: ItemPower): readonly string[] {
+  return effect.kind === 'actions'
+    ? effect.actions.flatMap((action) => (action.kind === 'summon' ? action.creatures : []))
+    : [];
 }
