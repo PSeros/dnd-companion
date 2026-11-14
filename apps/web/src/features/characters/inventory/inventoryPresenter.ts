@@ -227,11 +227,10 @@ function tileMeta(
     item?.charges == null
       ? []
       : [t('characters.inventory.charges', { remaining: chargesLeft(entry, item), maximum: item.charges.maximum })];
-  const custom = entry.item.source === 'custom' ? [t('characters.inventory.custom')] : [];
   const missing = item === null ? [t('characters.inventory.missing')] : [];
   const weight =
     context.tracksWeight && item?.weight != null && item.weight > 0 ? [weightText(item.weight * entry.quantity)] : [];
-  return [...missing, ...charges, ...custom, ...weight];
+  return [...missing, ...charges, ...weight];
 }
 
 const CATEGORY_ICONS: Readonly<Record<ItemCategory, ItemIcon>> = {
