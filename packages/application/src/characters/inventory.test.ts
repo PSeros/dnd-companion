@@ -131,6 +131,33 @@ describe('ChangeInventory', () => {
     expect([inventory.entries[0]?.item?.name, inventory.weight]).toEqual(['Versiegelter Brief', 0.5]);
   });
 
+  it('Given ein eigenes Amulett mit 20 Ladungen, das leer beginnt, When es hinzukommt, Then sind alle 20 verbraucht', async () => {
+    const { view } = await aCharacterWith({
+      kind: 'addCustomItem',
+      quantity: 1,
+      containerId: null,
+      item: {
+        name: 'Seelenamulett',
+        category: 'wondrous',
+        rarity: 'rare',
+        weight: null,
+        cost: null,
+        attunement: false,
+        charges: { maximum: 20, recharge: null, start: 'empty', gainOnDamage: { divisor: 2 } },
+        container: false,
+        weapon: null,
+        armor: null,
+        bonus: null,
+        mechanics: NO_ITEM_MECHANICS,
+        description: '',
+      },
+    });
+
+    const { inventory } = await view();
+
+    expect(inventory.entries[0]?.entry.chargesUsed).toBe(20);
+  });
+
   it('Given ein unbekannter Gegenstand, When er hinzugefügt werden soll, Then gibt es ihn nicht', async () => {
     const { change } = await aCharacterWith();
 

@@ -1,5 +1,5 @@
 import { type Browser, expect, type Page, test, type TestInfo } from '@playwright/test';
-import { aUser, createCampaign, createHighElfWizard, registerViaPage } from './support';
+import { aUser, buildSoulAmulet, createCampaign, createHighElfWizard, registerViaPage } from './support';
 
 async function newPage(browser: Browser): Promise<Page> {
   return (await browser.newContext()).newPage();
@@ -203,5 +203,47 @@ test.describe('Gegenstände des Abenteuers', () => {
     await expect(tile).not.toContainText('Neu');
     await lyra.reload();
     await expect(tile).not.toContainText('Neu');
+  });
+
+  test('Given die SL baut ein Seelenamulett im Editor, When sie es Elaria gibt, Then trägt Elaria es leer mit Freisetzen', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await gm.goto(`${campaignUrl}/items/new`);
+    await buildSoulAmulet(gm);
+    await gm.getByRole('button', { name: 'Anlegen' }).click();
+    await expect(gm.getByRole('heading', { level: 2, name: 'Seelenamulett' })).toBeVisible();
+
+    await gm.getByRole('button', { name: 'Seelenamulett geben' }).click();
+    const dialog = gm.getByRole('dialog');
+    await dialog.getByRole('radio', { name: /Elaria/ }).click();
+    await dialog.getByRole('button', { name: 'An Elaria geben' }).click();
+    await expect(dialog.getByRole('status')).toHaveText('Seelenamulett an Elaria gegeben');
+
+    await lyra.goto(`${sheetUrl}?reiter=inventar`);
+    await tileLink(lyra, 'Seelenamulett').click();
+    const amulet = lyra.getByRole('article', { name: 'Seelenamulett' });
+    await expect(amulet.getByText('0 / 20', { exact: true })).toBeVisible();
+    await expect(amulet.getByText('Reaktion bei Schaden · Hälfte')).toBeVisible();
+    await expect(amulet.getByRole('button', { name: 'Freisetzen' })).toBeVisible();
+  });
+
+  test('Given ein Trank des Widerstands aus der Schatzkammer, When die SL ihn Elaria als Sorte Kälte gibt, Then liegt der Kälte-Trank im Inventar', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await gm.goto(`${campaignUrl}/items`);
+    await gm.getByRole('button', { name: 'Ganze Schatzkammer' }).click();
+    await gm.getByLabel('Gegenstände durchsuchen').fill('Trank des Widerstands');
+
+    await gm.getByRole('button', { name: 'Trank des Widerstands geben' }).click();
+    const dialog = gm.getByRole('dialog');
+    await dialog.getByRole('radio', { name: /Elaria/ }).click();
+    await dialog.getByLabel('Sorte').selectOption({ label: 'Kälte' });
+    await dialog.getByRole('button', { name: 'An Elaria geben' }).click();
+    await expect(dialog.getByRole('status')).toHaveText('Trank des Widerstands an Elaria gegeben');
+
+    await lyra.goto(`${sheetUrl}?reiter=inventar`);
+    await expect(tileLink(lyra, 'Trank des Widerstands (Kälte)')).toBeVisible();
   });
 });

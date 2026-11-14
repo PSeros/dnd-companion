@@ -1,7 +1,9 @@
 import type {
   Ability,
+  CreatureThreat,
   D20Scope,
   D20TestKind,
+  D20Threat,
   DamageDefense,
   DamageType,
   EffectChange,
@@ -34,9 +36,13 @@ export interface ChangeInput {
   readonly stat: NumericStat;
   readonly operation: StatOperation;
   readonly value: string;
+  /** Höchstens bis dahin, nur beim Addieren; leer = ohne */
+  readonly maximum: string;
   readonly dice: string;
   readonly test: D20TestKind | 'all';
   readonly ability: Ability | 'any';
+  /** Gilt nur gegen das hier und ist dann ein Hinweis am Wurf */
+  readonly against: D20Threat | 'none';
   readonly mode: 'advantage' | 'disadvantage';
   readonly defense: DamageDefense;
   readonly damageType: DamageType | 'all';
@@ -48,6 +54,9 @@ export interface ChangeInput {
   /** „weapon“: in der Schadensart der Waffe */
   readonly weaponDamageType: DamageType | 'weapon';
   readonly weapons: WeaponCondition | 'any';
+  /** Zusatzschaden nur gegen diese Kreaturen */
+  readonly creature: CreatureThreat | 'any';
+  readonly onNatural20: boolean;
   readonly attack: string;
   readonly damage: string;
 }
@@ -57,9 +66,11 @@ export const START_INPUT: ChangeInput = {
   stat: 'armorClass',
   operation: 'add',
   value: '1',
+  maximum: '',
   dice: '1W4',
   test: 'savingThrow',
   ability: 'any',
+  against: 'none',
   mode: 'advantage',
   defense: 'resistance',
   damageType: 'fire',
@@ -69,12 +80,16 @@ export const START_INPUT: ChangeInput = {
   condition: 'frightened',
   weaponDamageType: 'weapon',
   weapons: 'any',
+  creature: 'any',
+  onNatural20: false,
   attack: '0',
   damage: '2',
 };
 
 /** „1W4“, für Abzüge „-1W4“ (Schwächen) */
 const DICE = /^-?\d{1,2}W\d{1,3}$/;
+/** Zusatzschaden auch als feste Zahl: „14“ bei einer natürlichen 20 */
+const DAMAGE_DICE = /^-?\d{1,2}(W\d{1,3})?$/;
 
 /** Die Änderung aus den Eingaben; null, solange Würfel nicht wie „1W4“ geschrieben sind */
 export function changeOf(input: ChangeInput): EffectChange | null {
@@ -82,9 +97,15 @@ export function changeOf(input: ChangeInput): EffectChange | null {
 }
 
 const BUILDERS: Readonly<Record<ChangeKind, (input: ChangeInput) => EffectChange | null>> = {
-  stat: (input) => ({ kind: 'stat', stat: input.stat, operation: input.operation, value: whole(input.value) }),
+  stat: (input) => ({
+    kind: 'stat',
+    stat: input.stat,
+    operation: input.operation,
+    value: whole(input.value),
+    ...maximumOf(input),
+  }),
   d20Bonus: (input) => ({ kind: 'd20Bonus', scope: scopeOf(input), amount: whole(input.value) }),
-  d20Dice: (input) => withDice(input, (dice) => ({ kind: 'd20Dice', scope: scopeOf(input), dice })),
+  d20Dice: (input) => withDice(input, DICE, (dice) => ({ kind: 'd20Dice', scope: scopeOf(input), dice })),
   rollMode: (input) => ({ kind: 'rollMode', scope: scopeOf(input), mode: input.mode }),
   damageDefense: (input) => ({ kind: 'damageDefense', defense: input.defense, damageType: input.damageType }),
   movement: (input) => ({
@@ -95,11 +116,13 @@ const BUILDERS: Readonly<Record<ChangeKind, (input: ChangeInput) => EffectChange
   sense: (input) => ({ kind: 'sense', sense: input.sense, value: metersOf(input.speed) }),
   conditionImmunity: (input) => ({ kind: 'conditionImmunity', condition: input.condition }),
   weaponDamageDice: (input) =>
-    withDice(input, (dice) => ({
+    withDice(input, DAMAGE_DICE, (dice) => ({
       kind: 'weaponDamageDice',
       dice,
       damageType: input.weaponDamageType === 'weapon' ? null : input.weaponDamageType,
       ...(input.weapons === 'any' ? {} : { when: input.weapons }),
+      ...(input.creature === 'any' ? {} : { against: input.creature }),
+      ...(input.onNatural20 ? { onNatural20: true } : {}),
     })),
   weaponBonus: (input) => ({
     kind: 'weaponBonus',
@@ -109,15 +132,22 @@ const BUILDERS: Readonly<Record<ChangeKind, (input: ChangeInput) => EffectChange
   }),
 };
 
-function withDice(input: ChangeInput, build: (dice: string) => EffectChange): EffectChange | null {
+function withDice(input: ChangeInput, pattern: RegExp, build: (dice: string) => EffectChange): EffectChange | null {
   const dice = input.dice.trim().toUpperCase().replace('−', '-');
-  return DICE.test(dice) ? build(dice) : null;
+  return pattern.test(dice) ? build(dice) : null;
+}
+
+/** Ionenstein: +2, höchstens 20; eine Obergrenze gibt es nur beim Addieren. */
+function maximumOf(input: ChangeInput): { readonly maximum?: number } {
+  const maximum = whole(input.maximum);
+  return input.operation === 'add' && input.maximum.trim() !== '' && maximum > 0 ? { maximum } : {};
 }
 
 function scopeOf(input: ChangeInput): D20Scope {
   return {
     ...(input.test === 'all' ? {} : { test: input.test }),
     ...(input.ability === 'any' ? {} : { ability: input.ability }),
+    ...(input.against === 'none' ? {} : { against: input.against }),
   };
 }
 

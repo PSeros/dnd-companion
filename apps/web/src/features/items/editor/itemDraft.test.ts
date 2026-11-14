@@ -105,6 +105,28 @@ describe('draftFromTemplate', () => {
 
     expect([draft.name, draft.weapon]).toEqual(['Flammenzunge', fang.weapon]);
   });
+
+  it('Given Mithral als Vorlage auf einem Plattenpanzer, When sie übernommen wird, Then fallen Stärke und Nachteil weg', () => {
+    const plate: ItemDraft = {
+      ...EMPTY_DRAFT,
+      category: 'armor',
+      armor: { type: 'heavy', armorClass: '18', strength: '15', stealthDisadvantage: true },
+    };
+    const mithral = {
+      ...longsword,
+      name: 'Mithralrüstung',
+      category: 'armor',
+      weapon: null,
+      mechanics: { ...NO_ITEM_MECHANICS, unhinderedArmor: true },
+    } satisfies Item;
+
+    const draft = draftFromTemplate(plate, mithral);
+
+    expect([draft.armor, customItemOf(draft, t).mechanics.unhinderedArmor]).toEqual([
+      { type: 'heavy', armorClass: '18', strength: '', stealthDisadvantage: false },
+      undefined,
+    ]);
+  });
 });
 
 describe('draftOf', () => {

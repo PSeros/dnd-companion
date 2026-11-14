@@ -69,7 +69,7 @@ function costText(cost: ResourceCost, poolName: (id: string) => string, t: Trans
     : t('homebrew.mechanics.summary.costText', { amount: cost.amount, pool: poolName(cost.pool) });
 }
 
-function actionLines(action: EntryAction, t: Translate): string[] {
+export function actionLines(action: EntryAction, t: Translate): string[] {
   switch (action.kind) {
     case 'effect':
       return effectLines(action, t);

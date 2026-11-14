@@ -89,13 +89,19 @@ function weaponDiceText(change: Extract<EffectChange, { readonly kind: 'weaponDa
   const dice = signedDice(change.dice);
   const when = change.when === undefined ? '' : 'When';
   const weapons = change.when === undefined ? '' : t(`itemEditor.effects.weaponConditions.${change.when}`);
-  return change.damageType === null
-    ? t(`itemEditor.effects.weaponDice${when}Text`, { dice, weapons })
-    : t(`itemEditor.effects.weaponTypedDice${when}Text`, {
-        dice,
-        weapons,
-        type: t(`items.damageTypes.${change.damageType}`),
-      });
+  const text =
+    change.damageType === null
+      ? t(`itemEditor.effects.weaponDice${when}Text`, { dice, weapons })
+      : t(`itemEditor.effects.weaponTypedDice${when}Text`, {
+          dice,
+          weapons,
+          type: t(`items.damageTypes.${change.damageType}`),
+        });
+  return [
+    text,
+    ...(change.against === undefined ? [] : [t(`itemEditor.effects.threats.${change.against}`)]),
+    ...(change.onNatural20 === true ? [t('items.onNatural20')] : []),
+  ].join(' ');
 }
 
 function valueText(change: ValueChange, t: Translate): string {
@@ -127,10 +133,11 @@ function valueText(change: ValueChange, t: Translate): string {
 }
 
 function statText(change: StatChange, t: Translate): string {
-  return t(`itemEditor.effects.statOperations.${change.operation}`, {
+  const text = t(`itemEditor.effects.statOperations.${change.operation}`, {
     stat: t(`itemEditor.effects.stats.${change.stat}`),
     value: change.operation === 'add' ? signed(change.value) : change.value,
   });
+  return change.maximum === undefined ? text : t('itemEditor.effects.maximumText', { text, maximum: change.maximum });
 }
 
 function armorFormulaText(formula: ArmorClassFormula, t: Translate): string {

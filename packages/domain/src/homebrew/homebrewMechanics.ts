@@ -10,6 +10,8 @@ const MAX_TARGETS = 99;
 const MAX_NAME_LENGTH = 80;
 /** „1W4“ oder „-1W4“ (Schwächen) */
 const DICE = /^-?\d{1,2}W\d{1,3}$/;
+/** Zusatzschaden auch als feste Zahl: „14“ bei einer natürlichen 20 */
+const DAMAGE_DICE = /^-?\d{1,2}(W\d{1,3})?$/;
 
 export class InvalidMechanicsError extends Error {
   constructor(reason: string) {
@@ -81,8 +83,11 @@ function checkCreatures(creatures: readonly string[]): void {
 function checkChanges(changes: readonly EffectChange[]): void {
   check(changes.length <= MAX_ENTRIES * MAX_ENTRIES, 'zu viele Werte');
   changes.forEach((change) => {
-    if (change.kind === 'd20Dice' || change.kind === 'weaponDamageDice') {
+    if (change.kind === 'd20Dice') {
       check(DICE.test(change.dice), `„${change.dice}“ ist kein Würfel wie 1W4`);
+    }
+    if (change.kind === 'weaponDamageDice') {
+      check(DAMAGE_DICE.test(change.dice), `„${change.dice}“ ist kein Würfel wie 1W4`);
     }
   });
 }

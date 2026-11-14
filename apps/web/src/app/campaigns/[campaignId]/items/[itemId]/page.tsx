@@ -47,7 +47,13 @@ export default async function CampaignItemPage({ params }: Props) {
             <VisibilityIcon aria-hidden className="size-4" />
             {t(view.visibility)}
           </span>
-          <GiveItemDialog campaignId={campaign.id} item={row} heroes={give.heroes} bases={give.bases} />
+          <GiveItemDialog
+            campaignId={campaign.id}
+            item={row}
+            heroes={give.heroes}
+            bases={give.bases}
+            scrollSpells={give.scrollSpells}
+          />
           <Button asChild variant="outline" size="sm">
             <Link href={`/campaigns/${campaign.id}/items/${view.id}/edit` as Route}>
               <Pencil aria-hidden />

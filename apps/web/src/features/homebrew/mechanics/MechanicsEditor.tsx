@@ -13,6 +13,7 @@ import {
   type ActionKind,
   EMPTY_GRANTS,
   hasGrants,
+  isEntryAction,
   type MechanicsDraft,
   type MechanicsOwner,
   newAction,
@@ -223,7 +224,7 @@ function ActionBlocks(props: {
         owner={props.owner}
         action={action}
         creatures={props.creatures}
-        onChange={(next) => set({ actions: replacedAt(draft.actions, index, next) })}
+        onChange={(next) => isEntryAction(next) && set({ actions: replacedAt(draft.actions, index, next) })}
       />
     </Block>
   ));

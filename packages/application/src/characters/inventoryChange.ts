@@ -265,12 +265,16 @@ function customEntry(
   change: Extract<InventoryChange, { kind: 'addCustomItem' }>,
   context: InventoryContext,
 ): NewInventoryEntry {
-  return newEntry(context, {
-    item: { source: 'custom', custom: validCustomItem(change.item) },
-    quantity: change.quantity,
-    containerId: change.containerId,
-    baseItem: null,
-  });
+  const custom = validCustomItem(change.item);
+  return {
+    ...newEntry(context, {
+      item: { source: 'custom', custom },
+      quantity: change.quantity,
+      containerId: change.containerId,
+      baseItem: null,
+    }),
+    chargesUsed: startingChargesUsed(custom.charges, null),
+  };
 }
 
 function itemOfEdition(id: string, context: InventoryContext): Item {

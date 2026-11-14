@@ -37,4 +37,41 @@ describe('changeOf', () => {
       damageType: null,
     });
   });
+
+  it('Given Stärke +2 mit Höchstwert 20, When hinzugefügt wird, Then gilt die Obergrenze', () => {
+    const change = changeOf({ ...START_INPUT, stat: 'strength', value: '2', maximum: '20' });
+
+    expect(change).toEqual({ kind: 'stat', stat: 'strength', operation: 'add', value: 2, maximum: 20 });
+  });
+
+  it('Given ein Höchstwert bei „wird“, When hinzugefügt wird, Then fällt er weg', () => {
+    const change = changeOf({ ...START_INPUT, stat: 'strength', operation: 'set', value: '19', maximum: '20' });
+
+    expect(change).toEqual({ kind: 'stat', stat: 'strength', operation: 'set', value: 19 });
+  });
+
+  it('Given Vorteil nur gegen Gift, When hinzugefügt wird, Then steht Gift im Geltungsbereich', () => {
+    const change = changeOf({ ...START_INPUT, kind: 'rollMode', against: 'poison' });
+
+    expect(change).toEqual({ kind: 'rollMode', scope: { test: 'savingThrow', against: 'poison' }, mode: 'advantage' });
+  });
+
+  it('Given +14 Hieb gegen Konstrukte bei natürlicher 20, When hinzugefügt wird, Then ist es ein Hinweis am Angriff', () => {
+    const change = changeOf({
+      ...START_INPUT,
+      kind: 'weaponDamageDice',
+      dice: '14',
+      weaponDamageType: 'slashing',
+      creature: 'constructs',
+      onNatural20: true,
+    });
+
+    expect(change).toEqual({
+      kind: 'weaponDamageDice',
+      dice: '14',
+      damageType: 'slashing',
+      against: 'constructs',
+      onNatural20: true,
+    });
+  });
 });

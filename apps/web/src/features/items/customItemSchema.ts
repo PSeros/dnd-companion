@@ -3,28 +3,21 @@ import {
   ARMOR_CONDITIONS,
   ARMOR_TYPES,
   COINS,
-  D20_TESTS,
-  DAMAGE_DEFENSES,
   DAMAGE_TYPES,
   ITEM_CATEGORIES,
   ITEM_RARITIES,
-  NUMERIC_STATS,
   RECHARGE_TRIGGERS,
   type Skill,
   SKILLS,
-  STAT_OPERATIONS,
   WEAPON_PROPERTIES,
 } from '@dnd/domain';
 import { z } from 'zod';
+import { actionSchema, targetsSchema } from '../homebrew/mechanics/mechanicsSchema';
+import { d20ScopeSchema, effectChangeSchema } from '../shared/effectChangeSchema';
 
 const shortText = z.string().max(200);
 const dice = z.string().max(20);
 const damagePart = z.strictObject({ dice, type: z.enum(DAMAGE_TYPES) });
-const scope = z.strictObject({
-  test: z.enum(D20_TESTS).optional(),
-  ability: z.enum(ABILITIES).optional(),
-  skill: z.enum(SKILLS as readonly [Skill, ...Skill[]]).optional(),
-});
 
 const weapon = z.strictObject({
   category: z.enum(['simple', 'martial']),
@@ -46,20 +39,19 @@ const armor = z.strictObject({
   stealthDisadvantage: z.boolean(),
 });
 
-const change = z.discriminatedUnion('kind', [
+/** Was der Editor anbietet, dazu, was Vorlagen aus der Schatzkammer mitbringen (Robe des Erzmagiers: RK 15 + GES) */
+const change = z.union([
+  effectChangeSchema,
   z.strictObject({
-    kind: z.literal('stat'),
-    stat: z.enum(NUMERIC_STATS),
-    operation: z.enum(STAT_OPERATIONS),
-    value: z.int(),
+    kind: z.literal('armorClassFormula'),
+    formula: z.strictObject({
+      name: shortText,
+      base: z.int(),
+      abilities: z.array(z.enum(ABILITIES)).max(ABILITIES.length),
+      abilityBonusCap: z.int().optional(),
+    }),
   }),
-  z.strictObject({ kind: z.literal('d20Bonus'), scope, amount: z.int() }),
-  z.strictObject({ kind: z.literal('rollMode'), scope, mode: z.enum(['advantage', 'disadvantage']) }),
-  z.strictObject({
-    kind: z.literal('damageDefense'),
-    defense: z.enum(DAMAGE_DEFENSES),
-    damageType: z.enum([...DAMAGE_TYPES, 'all']),
-  }),
+  z.strictObject({ kind: z.literal('autoFail'), scope: d20ScopeSchema }),
 ]);
 
 const rolled = z.strictObject({ dice });
@@ -74,16 +66,64 @@ const charges = z.strictObject({
   gainEntered: z.literal(true).optional(),
 });
 
-/** Der Editor kennt bisher nur passive Werte; Eigenschaften, Schalter und Sorten kommen mit dem Baukasten. */
-const mechanics = z.strictObject({
-  passive: z.array(z.strictObject({ change, when: z.enum(ARMOR_CONDITIONS).optional() })).max(20),
-  powers: z.tuple([]),
-  toggles: z.tuple([]),
-  grants: z.strictObject({ savingThrows: z.tuple([]), skills: z.tuple([]), weapons: z.tuple([]) }),
-  variants: z.tuple([]),
+const passive = z.strictObject({ change, when: z.enum(ARMOR_CONDITIONS).optional() });
+
+/** Wie bei Zaubern und Merkmalen, dazu Heilung und temporäre TP in Höhe der verbrauchten Ladungen */
+const itemAction = z.union([
+  actionSchema,
+  z.strictObject({ kind: z.literal('heal'), targets: targetsSchema, amount: z.literal('spentCharges') }),
+  z.strictObject({ kind: z.literal('temporaryHitPoints'), targets: targetsSchema, amount: z.literal('spentCharges') }),
+]);
+
+const powerEffect = z.discriminatedUnion('kind', [
+  z.strictObject({
+    kind: z.literal('spell'),
+    spell: shortText,
+    level: z.int().optional(),
+    saveDc: z.int().optional(),
+    attackBonus: z.int().optional(),
+  }),
+  z.strictObject({ kind: z.literal('actions'), actions: z.array(itemAction).max(20) }),
+  z.strictObject({ kind: z.literal('adjustment'), change }),
+]);
+
+const powerCost = z.discriminatedUnion('kind', [
+  z.strictObject({ kind: z.literal('free') }),
+  z.strictObject({
+    kind: z.literal('charges'),
+    amount: z.int(),
+    perLevelAbove: z.int().optional(),
+    maxLevel: z.int().optional(),
+  }),
+  z.strictObject({ kind: z.literal('chosenCharges'), min: z.int(), max: z.int() }),
+  z.strictObject({ kind: z.literal('allCharges') }),
+  z.strictObject({ kind: z.literal('consume') }),
+]);
+
+const power = z.strictObject({
+  name: shortText,
+  effect: powerEffect,
+  cost: powerCost,
+  uses: z.strictObject({ count: z.int(), recharge: z.enum(RECHARGE_TRIGGERS) }).optional(),
 });
 
-/** Die Form eines selbst angelegten Gegenstands; Grenzen und Würfelschreibweise prüft die Domain. */
+const mechanics = z.strictObject({
+  passive: z.array(passive).max(20),
+  powers: z.array(power).max(20),
+  toggles: z.array(z.strictObject({ changes: z.array(change).max(20) })).max(20),
+  grants: z.strictObject({
+    savingThrows: z.array(z.enum(ABILITIES)).max(ABILITIES.length),
+    skills: z.array(z.enum(SKILLS as readonly [Skill, ...Skill[]])).max(SKILLS.length),
+    weapons: z.array(shortText).max(20),
+  }),
+  variants: z
+    .array(z.strictObject({ name: shortText, passive: z.array(passive).max(20), powers: z.array(power).max(20) }))
+    .max(20),
+  spellScroll: z.literal(true).optional(),
+  unhinderedArmor: z.literal(true).optional(),
+});
+
+/** Die Form eines selbst angelegten Gegenstands; Grenzen, Würfelschreibweise und Zusammenhänge prüft die Domain. */
 export const customItemSchema = z.strictObject({
   name: shortText,
   category: z.enum(ITEM_CATEGORIES),
@@ -97,5 +137,5 @@ export const customItemSchema = z.strictObject({
   armor: armor.nullable(),
   bonus: z.int().nullable(),
   mechanics,
-  description: z.string().max(10_000),
+  description: z.string().max(20_000),
 });

@@ -5,6 +5,7 @@ import { saveCampaignItemAction } from '@/features/campaigns/items/actions';
 import { campaignItemsHref } from '@/features/campaigns/items/campaignItemParams';
 import { loadCampaignItems } from '@/features/campaigns/items/loadCampaignItems';
 import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
+import { loadNameOptions } from '@/features/homebrew/mechanics/loadMechanicsOptions';
 import { ItemEditor } from '@/features/items/editor/ItemEditor';
 import { loadItemTemplates } from '@/features/items/loadItemTemplates';
 
@@ -30,6 +31,8 @@ export default async function NewCampaignItemPage({ params }: Props) {
       initial={null}
       edition={campaign.edition}
       templates={await loadItemTemplates(campaign.edition)}
+      options={await loadNameOptions(campaign.edition)}
+      copies
       cancelHref={campaignItemsHref(campaign.id)}
       visibility="secret"
       save={saveCampaignItemAction.bind(null, campaign.id, null)}

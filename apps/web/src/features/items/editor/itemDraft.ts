@@ -5,15 +5,19 @@ import {
   type CustomItem,
   type DamagePart,
   type DamageType,
-  type EffectChange,
   type Item,
   type ItemCategory,
+  type ItemMechanics,
   type ItemRarity,
-  passiveMechanics,
-  plainCharges,
   type WeaponProperty,
   type WeaponStats,
 } from '@dnd/domain';
+import {
+  EMPTY_ITEM_MECHANICS_DRAFT,
+  itemMechanicsDraftOf,
+  itemMechanicsOf,
+  type ItemMechanicsDraft,
+} from './itemMechanicsDraft';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -26,12 +30,11 @@ export interface ItemDraft {
   readonly costAmount: string;
   readonly costCoin: Coin;
   readonly attunement: boolean;
-  readonly charges: string;
   readonly container: boolean;
   readonly weapon: WeaponDraft;
   readonly armor: ArmorDraft;
   readonly bonus: number | null;
-  readonly changes: readonly EffectChange[];
+  readonly mechanics: ItemMechanicsDraft;
   readonly description: string;
 }
 
@@ -81,12 +84,11 @@ export const EMPTY_DRAFT: ItemDraft = {
   costAmount: '',
   costCoin: 'gp',
   attunement: false,
-  charges: '',
   container: false,
   weapon: EMPTY_WEAPON,
   armor: EMPTY_ARMOR,
   bonus: null,
-  changes: [],
+  mechanics: EMPTY_ITEM_MECHANICS_DRAFT,
   description: '',
 };
 
@@ -100,32 +102,40 @@ export function draftOf(item: CustomItem): ItemDraft {
     costAmount: numberText(item.cost?.amount ?? null),
     costCoin: item.cost?.coin ?? 'gp',
     attunement: item.attunement,
-    charges: numberText(item.charges?.maximum ?? null),
     container: item.container,
     weapon: item.weapon === null ? EMPTY_WEAPON : weaponDraftOf(item.weapon),
     armor: item.armor === null ? EMPTY_ARMOR : armorDraftOf(item.armor),
     bonus: item.bonus,
-    changes: item.mechanics.passive.map(({ change }) => change),
+    mechanics: itemMechanicsDraftOf(item),
     description: item.description,
   };
 }
 
 /**
  * Eine Vorlage aus der Schatzkammer übernimmt alle Werte. Magische Waffen ohne eigene Werte („Flammenzunge“) lassen
- * die bisherigen Waffen- bzw. Rüstungswerte stehen.
+ * die bisherigen Waffen- bzw. Rüstungswerte stehen; Mithral nimmt ihnen Stärkevoraussetzung und Nachteil beim
+ * Schleichen.
  */
 export function draftFromTemplate(current: ItemDraft, template: Item): ItemDraft {
+  const armor = template.armor === null ? current.armor : armorDraftOf(template.armor);
   return {
-    ...draftOf({ ...template, container: template.container !== null }),
+    ...draftOf({
+      ...template,
+      mechanics: withoutUnhinderedArmor(template.mechanics),
+      container: template.container !== null,
+    }),
     weapon: template.weapon === null ? current.weapon : weaponDraftOf(template.weapon),
-    armor: template.armor === null ? current.armor : armorDraftOf(template.armor),
+    armor: template.mechanics.unhinderedArmor === true ? { ...armor, strength: '', stealthDisadvantage: false } : armor,
   };
+}
+
+function withoutUnhinderedArmor({ unhinderedArmor: _unhindered, ...mechanics }: ItemMechanics): ItemMechanics {
+  return mechanics;
 }
 
 /** Was gespeichert wird: nur die Werte, die zur Art passen. */
 export function customItemOf(draft: ItemDraft, t: Translate): CustomItem {
   const amount = optionalNumber(draft.costAmount);
-  const charges = optionalNumber(draft.charges);
   return {
     name: draft.name.trim(),
     category: draft.category,
@@ -133,12 +143,11 @@ export function customItemOf(draft: ItemDraft, t: Translate): CustomItem {
     weight: optionalNumber(draft.weight),
     cost: amount === null ? null : { amount, coin: draft.costCoin },
     attunement: draft.attunement,
-    charges: charges === null ? null : plainCharges(charges),
     container: draft.container,
     weapon: draft.category === 'weapon' ? weaponOf(draft.weapon, t) : null,
     armor: draft.category === 'armor' ? armorOf(draft.armor) : null,
     bonus: draft.category === 'weapon' || draft.category === 'armor' ? draft.bonus : null,
-    mechanics: passiveMechanics(draft.changes),
+    ...itemMechanicsOf(draft.mechanics),
     description: draft.description.trim(),
   };
 }

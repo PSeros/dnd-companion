@@ -104,3 +104,29 @@ export async function editCharacter(page: Page): Promise<void> {
   await openCharacterSettings(page);
   await page.getByRole('link', { name: 'Bearbeiten' }).click();
 }
+
+/**
+ * Baut im offenen Gegenstands-Editor das Seelenamulett: 20 Ladungen, leer zu Beginn, sammelt bei Schaden die Hälfte;
+ * „Freisetzen“ gibt einmal je langer Rast alle Ladungen als temporäre TP.
+ */
+export async function buildSoulAmulet(page: Page): Promise<void> {
+  await page.getByRole('button', { name: 'Wundersamer Gegenstand' }).click();
+  await page.getByLabel('Name', { exact: true }).fill('Seelenamulett');
+  const add = page.getByRole('group', { name: 'Baustein hinzufügen' });
+  await add.getByRole('button', { name: 'Ladungen' }).click();
+  const charges = page.getByRole('region', { name: 'Ladungen', exact: true });
+  await charges.getByLabel('Höchstzahl').fill('20');
+  await charges.getByLabel('Beginnt').selectOption({ label: 'Leer' });
+  await charges.getByLabel('Bei Schaden').selectOption({ label: 'Hälfte' });
+  await add.getByRole('button', { name: 'Eigenschaft' }).click();
+  await page
+    .getByRole('region', { name: 'Eigenschaft: Eigenschaft 1' })
+    .getByLabel('Name der Eigenschaft')
+    .fill('Freisetzen');
+  const power = page.getByRole('region', { name: 'Eigenschaft: Freisetzen' });
+  await power.getByRole('button', { name: 'Temp. TP' }).click();
+  await power.getByRole('group', { name: 'Betrag' }).getByRole('button', { name: '= verbrauchte Ladungen' }).click();
+  await power.getByLabel('Kostet').selectOption({ label: 'Alle Ladungen' });
+  await power.getByLabel('Vorrat').selectOption({ label: 'Eigener' });
+  await power.getByRole('combobox', { name: 'Je', exact: true }).selectOption({ label: 'Lange Rast' });
+}

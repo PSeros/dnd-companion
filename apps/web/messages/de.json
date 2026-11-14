@@ -654,7 +654,8 @@
       "amount": "Betrag",
       "amountModes": {
         "entered": "Eingetippt",
-        "fixed": "Fest"
+        "fixed": "Fest",
+        "spentCharges": "= verbrauchte Ladungen"
       },
       "perSlotAmount": "+ je höherem Grad",
       "base": "Grundwert",
@@ -762,7 +763,10 @@
           "fixed": "{count, plural, one {Einmal} other {#-mal}} {until}",
           "proficiencyBonus": "Übungsbonus-mal {until}",
           "abilityModifier": "{ability}-Modifikator-mal {until}"
-        }
+        },
+        "onUse": "Beim Benutzen",
+        "healSpent": "Heilt TP in Höhe der Ladungen",
+        "temporaryHitPointsSpent": "Temp. TP in Höhe der Ladungen"
       },
       "rechargeUntil": {
         "shortRest": "bis zur kurzen Rast",
@@ -1836,7 +1840,6 @@
     "price": "Preis",
     "priceAmount": "Betrag",
     "priceCoin": "Münze",
-    "charges": "Ladungen",
     "attunement": "Einstimmung",
     "container": "Behälter",
     "weapon": "Waffe",
@@ -2063,7 +2066,11 @@
       "weapons": "Waffen",
       "anyWeapon": "jede Waffe",
       "attack": "Angriff",
-      "damage": "Schaden"
+      "damage": "Schaden",
+      "maximum": "Höchstens",
+      "maximumText": "{text}, höchstens {maximum}",
+      "against": "Nur",
+      "againstAlways": "immer"
     },
     "description": "Beschreibung",
     "preview": "Vorschau",
@@ -2072,6 +2079,95 @@
     "visibility": {
       "public": "Öffentlich",
       "secret": "Geheim"
+    },
+    "mechanics": {
+      "addLabel": "Baustein hinzufügen",
+      "add": {
+        "passive": "Passiv",
+        "charges": "Ladungen",
+        "power": "Eigenschaft",
+        "toggle": "Schalter",
+        "grants": "Gewährt",
+        "variants": "Sorten",
+        "spellScroll": "Zauberschriftrolle"
+      },
+      "blocks": {
+        "passive": "Passiv",
+        "charges": "Ladungen",
+        "power": "Eigenschaft: {name}",
+        "toggle": "Schalter",
+        "grants": "Gewährt",
+        "variants": "Sorten",
+        "spellScroll": "Zauberschriftrolle"
+      },
+      "maximum": "Höchstzahl",
+      "start": "Beginnt",
+      "starts": {
+        "full": "Voll",
+        "empty": "Leer",
+        "rolled": "Gewürfelt"
+      },
+      "dice": "Würfel",
+      "recharge": "Lädt auf",
+      "rechargeNever": "Nie von selbst",
+      "rechargeAmount": "Um",
+      "amounts": {
+        "all": "Alle",
+        "number": "Anzahl",
+        "rolled": "Gewürfelt"
+      },
+      "count": "Anzahl",
+      "gainOnDamage": "Bei Schaden",
+      "gain": {
+        "none": "Nichts",
+        "full": "Alles"
+      },
+      "gainEntered": "Aufladen per Eingabe",
+      "powerName": "Name der Eigenschaft",
+      "powerDefault": "Eigenschaft {number}",
+      "effect": "Wirkung",
+      "effects": {
+        "actions": "Wirkungen",
+        "spell": "Zauber",
+        "adjustment": "Dauerhaft"
+      },
+      "level": "Grad",
+      "saveDc": "SG",
+      "attackBonus": "Angriff",
+      "cost": "Kostet",
+      "costs": {
+        "free": "Nichts",
+        "consume": "Ein Stück",
+        "charges": "Ladungen",
+        "chosenCharges": "Wählbare Ladungen",
+        "allCharges": "Alle Ladungen"
+      },
+      "from": "Von",
+      "to": "Bis",
+      "perLevelAbove": "+ je höherem Grad",
+      "maxLevel": "Bis Grad",
+      "uses": "Vorrat",
+      "usesKinds": {
+        "none": "Kein eigener",
+        "own": "Eigener"
+      },
+      "usesRecharge": "Je",
+      "weapons": "Waffenübung",
+      "variantName": "Name der Sorte",
+      "variantDefault": "Sorte {number}",
+      "addVariant": "Sorte",
+      "removeVariant": "Sorte {name} entfernen",
+      "variantChanges": "Werte der Sorte",
+      "startText": {
+        "empty": "Beginnt leer",
+        "rolled": "Beginnt mit {dice}"
+      },
+      "usesText": "{count}× {until}",
+      "costText": {
+        "consume": "Verbraucht ein Stück",
+        "perLevel": "+{per} je höherem Grad, bis zum {maxLevel}. Grad"
+      },
+      "adjustmentText": "Dauerhaft: {change}"
     }
   },
   "combat": {

@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { aUser, createHighElfWizard, registerViaPage } from './support';
+import { aUser, buildSoulAmulet, createHighElfWizard, registerViaPage } from './support';
 
 function card(page: Page): Locator {
   return page.getByRole('complementary', { name: 'Charakterkarte' });
@@ -123,6 +123,26 @@ test.describe('Gegenstände benutzen', () => {
 
     await expect(offer).toBeHidden();
     await expect(amulet.getByText('3 / 20')).toBeVisible();
+  });
+
+  test('Given ein selbst gebautes Seelenamulett mit 3 gesammelten Punkten, When es freigesetzt wird, Then gibt es 3 temporäre TP und ist leer', async ({
+    page,
+  }) => {
+    await page.getByRole('link', { name: 'Neuer Gegenstand' }).click();
+    await buildSoulAmulet(page);
+    await page.getByRole('button', { name: 'Anlegen' }).click();
+    const amulet = itemCard(page, 'Seelenamulett');
+    await expect(amulet.getByText('0 / 20', { exact: true })).toBeVisible();
+    await damage(page, 6);
+    const offer = card(page).getByRole('region', { name: 'Seelenamulett' });
+    await offer.getByRole('button', { name: 'Sammeln', exact: true }).click();
+    await expect(amulet.getByText('3 / 20', { exact: true })).toBeVisible();
+
+    await amulet.getByRole('button', { name: 'Freisetzen' }).click();
+    await page.getByRole('dialog', { name: 'Seelenamulett' }).getByRole('button', { name: 'Freisetzen' }).click();
+
+    await expect(card(page).getByRole('region', { name: 'Trefferpunkte' }).getByText('+3')).toBeVisible();
+    await expect(amulet.getByText('0 / 20', { exact: true })).toBeVisible();
   });
 
   test('Given eine eingestimmte Flammenzunge, When sie entzündet wird, Then trägt das Bild ihr Zeichen und der Schaden 2W6 Feuer', async ({

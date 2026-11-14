@@ -1,6 +1,9 @@
 import {
   ABILITIES,
+  CREATURE_THREATS,
   D20_TESTS,
+  D20_THREATS,
+  type D20Threat,
   DAMAGE_DEFENSES,
   DAMAGE_TYPES,
   EFFECT_CONDITIONS,
@@ -22,6 +25,7 @@ export const d20ScopeSchema = z.strictObject({
   test: z.enum(D20_TESTS).optional(),
   ability: z.enum(ABILITIES).optional(),
   skill: z.enum(SKILLS as readonly [Skill, ...Skill[]]).optional(),
+  against: z.enum(D20_THREATS as readonly [D20Threat, ...D20Threat[]]).optional(),
 });
 
 export const effectConditionSchema = z.enum(EFFECT_CONDITIONS as readonly [EffectCondition, ...EffectCondition[]]);
@@ -33,6 +37,7 @@ export const effectChangeSchema = z.discriminatedUnion('kind', [
     stat: z.enum(NUMERIC_STATS),
     operation: z.enum(STAT_OPERATIONS),
     value: z.int().min(-100).max(1000),
+    maximum: z.int().min(1).max(30).optional(),
   }),
   z.strictObject({ kind: z.literal('d20Bonus'), scope: d20ScopeSchema, amount: z.int().min(-30).max(30) }),
   z.strictObject({ kind: z.literal('d20Dice'), scope: d20ScopeSchema, dice }),
@@ -54,6 +59,8 @@ export const effectChangeSchema = z.discriminatedUnion('kind', [
     dice,
     damageType: z.enum(DAMAGE_TYPES).nullable(),
     when: z.enum(WEAPON_CONDITIONS).optional(),
+    against: z.enum(CREATURE_THREATS).optional(),
+    onNatural20: z.literal(true).optional(),
   }),
   z.strictObject({
     kind: z.literal('weaponBonus'),

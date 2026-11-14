@@ -9,7 +9,7 @@ import { z } from 'zod';
 import { EditionBadge } from '@/features/campaigns/components/EditionBadge';
 import { DeleteHomebrewButton } from '@/features/homebrew/components/DeleteHomebrewButton';
 import { HomebrewForm } from '@/features/homebrew/components/HomebrewForm';
-import { loadMechanicsOptions } from '@/features/homebrew/mechanics/loadMechanicsOptions';
+import { loadMechanicsOptions, loadNameOptions } from '@/features/homebrew/mechanics/loadMechanicsOptions';
 import { ShareList } from '@/features/homebrew/components/ShareList';
 import { updateHomebrewItemAction } from '@/features/homebrew/actions';
 import { type HomebrewListItem, homebrewListItem, shareOptions } from '@/features/homebrew/presenters';
@@ -58,6 +58,8 @@ export default async function EditHomebrewPage({ params }: { readonly params: Pr
             initial={entry.content.item}
             edition={entry.edition}
             templates={await loadItemTemplates(entry.edition)}
+            options={await loadNameOptions(entry.edition)}
+            copies
             cancelHref="/homebrew"
             save={updateHomebrewItemAction.bind(null, entry.id)}
           />

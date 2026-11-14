@@ -8,7 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import type { BaseOption } from '../../characters/inventory/itemOptions';
+import type { BaseOption, ScrollSpellOption } from '../../characters/inventory/itemOptions';
 import type { CampaignItemRow, HeroOption } from './campaignItemRows';
 import { GiveItemDialog } from './GiveItemDialog';
 
@@ -26,6 +26,7 @@ export function CampaignItemsView(props: {
   readonly treasury: readonly CampaignItemRow[];
   readonly heroes: readonly HeroOption[];
   readonly bases: readonly BaseOption[];
+  readonly scrollSpells: readonly ScrollSpellOption[];
   readonly managesItems: boolean;
 }) {
   const t = useTranslations('campaigns.items');
@@ -84,7 +85,13 @@ export function CampaignItemsView(props: {
               </span>
               <span className="w-20 shrink-0 text-right text-sm tabular-nums">{row.price ?? '—'}</span>
               {props.managesItems && (
-                <GiveItemDialog campaignId={props.campaignId} item={row} heroes={props.heroes} bases={props.bases} />
+                <GiveItemDialog
+                  campaignId={props.campaignId}
+                  item={row}
+                  heroes={props.heroes}
+                  bases={props.bases}
+                  scrollSpells={props.scrollSpells}
+                />
               )}
             </li>
           ))}

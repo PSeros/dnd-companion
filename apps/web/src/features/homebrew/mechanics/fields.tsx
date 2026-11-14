@@ -50,7 +50,7 @@ export function Choice<T extends string>(props: {
   );
 }
 
-/** Ganze Zahl in Grenzen; leere oder unsinnige Eingaben werden zum Mindestwert. */
+/** Ganze Zahl in Grenzen; unsinnige Eingaben werden zum Mindestwert, eine leere zu 0 (bzw. dem Mindestwert). */
 export function NumberField(props: {
   readonly label: string;
   readonly value: number;
@@ -66,13 +66,16 @@ export function NumberField(props: {
         min={min}
         max={max}
         value={props.value}
-        onChange={(event) =>
-          props.onChange(Math.min(max, Math.max(min, Math.trunc(Number(event.target.value)) || min)))
-        }
+        onChange={(event) => props.onChange(clamped(event.target.value, props.range))}
         className="h-9 w-20"
       />
     </label>
   );
+}
+
+export function clamped(text: string, [min, max]: readonly [number, number]): number {
+  const value = Math.trunc(Number(text.replace('−', '-')));
+  return Number.isFinite(value) ? Math.min(max, Math.max(min, value)) : min;
 }
 
 /** Mehrfachwahl als Chips: Attribute, Fertigkeiten, Zustände */

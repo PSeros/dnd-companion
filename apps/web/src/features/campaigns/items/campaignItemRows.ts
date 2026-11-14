@@ -1,5 +1,6 @@
 import type { CampaignItemView, HeroView, ItemSummary } from '@dnd/application';
 import { type ItemCost, type ItemVisibility, needsBaseItem } from '@dnd/domain';
+import { type CopyOptions, copyOptionsOf } from '../../characters/inventory/itemOptions';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { armorSummary, costText, weaponSummary } from '../../compendium/presenters/itemLabels';
 import { portraitUrl } from '../../characters/sheet/portraitUrl';
@@ -23,6 +24,8 @@ export interface CampaignItemRow {
   readonly href: string;
   /** Magische Waffe oder Rüstung ohne eigene Werte braucht eine Grundlage. */
   readonly baseKind: 'weapon' | 'armor' | null;
+  /** Sorte, Zauber der Schriftrolle und Startbestand wählt die SL beim Geben. */
+  readonly copy: CopyOptions;
 }
 
 export interface HeroOption {
@@ -46,6 +49,7 @@ export function campaignItemRows(
     visibility: view.visibility,
     href: campaignItemHref(campaignId, view.id),
     baseKind: null,
+    copy: copyOptionsOf(view.item),
   }));
 }
 
@@ -59,6 +63,7 @@ export function treasuryRows(items: readonly ItemSummary[], t: Translate): Campa
       visibility: null,
       href: compendiumHref({ kind: 'item', slug: item.slug, edition: item.edition }),
       baseKind: needsBaseItem(item) ? (item.category === 'weapon' ? 'weapon' : 'armor') : null,
+      copy: copyOptionsOf(item),
     }));
 }
 

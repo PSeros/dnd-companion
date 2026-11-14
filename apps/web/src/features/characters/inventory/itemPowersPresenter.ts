@@ -117,13 +117,18 @@ export function itemChargesOf(entry: InventoryEntry, item: Item, t: Translate): 
   if (charges === null) {
     return null;
   }
-  const recharge = [...rechargeTexts(charges, t), ...gainTexts(charges, t)];
+  const recharge = chargeRuleTexts(charges, t);
   return {
     remaining: chargesLeft(entry, item),
     maximum: charges.maximum,
     recharge: recharge.length === 0 ? null : recharge.join(' · '),
     gainEntered: charges.gainEntered === true,
   };
+}
+
+/** „1W6+4 · Morgengrauen“, „Reaktion bei Schaden · Hälfte“ */
+export function chargeRuleTexts(charges: ItemCharges, t: Translate): string[] {
+  return [...rechargeTexts(charges, t), ...gainTexts(charges, t)];
 }
 
 function rechargeTexts({ recharge }: ItemCharges, t: Translate): string[] {

@@ -6,17 +6,21 @@ import type { MechanicsOptions } from './MechanicsEditor';
 
 /** Vorschläge für den Baukasten: Zauber und Kreaturen der Regelversion, dazu die Klassenressourcen für „Kosten“ */
 export async function loadMechanicsOptions(edition: Edition): Promise<MechanicsOptions> {
+  const [names, classes] = await Promise.all([
+    loadNameOptions(edition),
+    serverContainer().useCases.listClasses.execute({ edition }),
+  ]);
+  return { ...names, pools: poolsOf(classes) };
+}
+
+/** Namen für Zauber und Beschwörungen, auch für die Eigenschaften von Gegenständen */
+export async function loadNameOptions(edition: Edition): Promise<Omit<MechanicsOptions, 'pools'>> {
   const { useCases } = serverContainer();
-  const [spells, monsters, classes] = await Promise.all([
+  const [spells, monsters] = await Promise.all([
     useCases.searchSpells.execute({ scope: await globalScope(), filter: { edition } }),
     useCases.searchMonsters.execute({ filter: { edition } }),
-    useCases.listClasses.execute({ edition }),
   ]);
-  return {
-    spells: uniqueNames(spells),
-    creatures: uniqueNames(monsters),
-    pools: poolsOf(classes),
-  };
+  return { spells: uniqueNames(spells), creatures: uniqueNames(monsters) };
 }
 
 function uniqueNames(entries: readonly { readonly name: string }[]): string[] {

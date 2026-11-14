@@ -206,6 +206,18 @@ describe('Homebrew mit Mechanik', () => {
 
     expect(() => createHomebrewEntry({ ...ENTRY_INPUT, content })).toThrow(InvalidHomebrewError);
   });
+
+  it('Given +14 Schaden bei natürlicher 20 als feste Zahl, When er angelegt wird, Then ist er gültig', () => {
+    const keen: EntryAction = {
+      ...runes,
+      changes: [{ kind: 'weaponDamageDice', dice: '14', damageType: 'slashing', onNatural20: true }],
+    };
+    const content = withSpellMechanics({ ...NO_ENTRY_MECHANICS, actions: [keen] });
+
+    expect(createHomebrewEntry({ ...ENTRY_INPUT, content }).content).toMatchObject({
+      spell: { mechanics: { actions: [keen] } },
+    });
+  });
 });
 
 describe('reviseHomebrewEntry', () => {

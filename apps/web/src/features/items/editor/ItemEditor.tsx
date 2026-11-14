@@ -23,10 +23,12 @@ import { COIN_LABELS } from '../../compendium/presenters/itemLabels';
 import type { FormState } from '../../shared/formState';
 import type { ItemTemplate } from '../itemTemplates';
 import { ArmorFields } from './ArmorFields';
-import { EffectsField } from './EffectsField';
 import { CHECK, FIELD, SECTION, SECTION_TITLE, SELECT } from './editorStyles';
 import { customItemOf, draftFromTemplate, draftOf, EMPTY_DRAFT, type ItemDraft } from './itemDraft';
+import { ItemMechanicsEditor } from './ItemMechanicsEditor';
+import { withoutCopyChoices } from './itemMechanicsDraft';
 import { ItemPreview } from './ItemPreview';
+import type { ItemMechanicsOptions } from './PowerFields';
 import { TemplatePicker } from './TemplatePicker';
 import { ChipGroup, WeaponFields } from './WeaponFields';
 
@@ -36,6 +38,13 @@ export interface ItemEditorProps {
   readonly edition: Edition;
   readonly templates: readonly ItemTemplate[];
   readonly cancelHref: string;
+  /** Vorschläge für Zauber und Kreaturen der Eigenschaften */
+  readonly options: ItemMechanicsOptions;
+  /**
+   * Sorte und Zauber der Schriftrolle werden je Exemplar beim Hinzufügen bzw. Geben gewählt; eigene Gegenstände der
+   * Spieler sind nur ein Exemplar und haben darum keine.
+   */
+  readonly copies: boolean;
   /** Nur im Abenteuer: öffentlich oder geheim */
   readonly visibility?: ItemVisibility;
   readonly save: (input: { readonly item: CustomItem; readonly visibility: ItemVisibility }) => Promise<FormState>;
@@ -48,7 +57,13 @@ export function ItemEditor(props: ItemEditorProps) {
   const [visibility, setVisibility] = useState<ItemVisibility>(props.visibility ?? 'secret');
   const [status, setStatus] = useState<FormState>({ status: 'idle' });
   const [pending, startTransition] = useTransition();
+  /** Eine Vorlage ersetzt alle Bausteine; die Felder beginnen dann neu. */
+  const [templates, setTemplates] = useState(0);
   const set = (changes: Partial<ItemDraft>) => setDraft({ ...draft, ...changes });
+  const pickTemplate = (picked: ItemDraft) => {
+    setDraft(props.copies ? picked : { ...picked, mechanics: withoutCopyChoices(picked.mechanics) });
+    setTemplates(templates + 1);
+  };
   const item = customItemOf(draft, t);
   const submit = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
@@ -92,7 +107,7 @@ export function ItemEditor(props: ItemEditorProps) {
       />
       <div className="flex flex-wrap items-start gap-5">
         <div className="min-w-0 flex-[999_1_36rem] space-y-4">
-          <BasicsSection draft={draft} templates={props.templates} onChange={setDraft} />
+          <BasicsSection draft={draft} templates={props.templates} onChange={setDraft} onTemplate={pickTemplate} />
           {draft.category === 'weapon' && (
             <WeaponFields
               weapon={draft.weapon}
@@ -101,7 +116,13 @@ export function ItemEditor(props: ItemEditorProps) {
             />
           )}
           {draft.category === 'armor' && <ArmorFields armor={draft.armor} onChange={(armor) => set({ armor })} />}
-          <MagicSection draft={draft} onChange={setDraft} />
+          <MagicSection
+            key={templates}
+            draft={draft}
+            copies={props.copies}
+            options={props.options}
+            onChange={setDraft}
+          />
           <section aria-labelledby="description-title" className={SECTION}>
             <h2 id="description-title" className={SECTION_TITLE}>
               {t('itemEditor.description')}
@@ -111,7 +132,7 @@ export function ItemEditor(props: ItemEditorProps) {
               value={draft.description}
               onChange={(event) => set({ description: event.target.value })}
               rows={6}
-              maxLength={4000}
+              maxLength={20_000}
             />
           </section>
         </div>
@@ -125,7 +146,12 @@ export function ItemEditor(props: ItemEditorProps) {
   );
 }
 
-function MagicSection(props: { readonly draft: ItemDraft; readonly onChange: (draft: ItemDraft) => void }) {
+function MagicSection(props: {
+  readonly draft: ItemDraft;
+  readonly copies: boolean;
+  readonly options: ItemMechanicsOptions;
+  readonly onChange: (draft: ItemDraft) => void;
+}) {
   const t = useTranslations('itemEditor');
   const { draft } = props;
   const set = (changes: Partial<ItemDraft>) => props.onChange({ ...draft, ...changes });
@@ -145,7 +171,14 @@ function MagicSection(props: { readonly draft: ItemDraft; readonly onChange: (dr
           onChange={(value) => set({ bonus: value === '0' ? null : Number(value) })}
         />
       )}
-      <EffectsField changes={draft.changes} attunement={draft.attunement} onChange={(changes) => set({ changes })} />
+      <ItemMechanicsEditor
+        draft={draft.mechanics}
+        category={draft.category}
+        attunement={draft.attunement}
+        copies={props.copies}
+        options={props.options}
+        onChange={(mechanics) => set({ mechanics })}
+      />
     </section>
   );
 }
@@ -177,6 +210,7 @@ function BasicsSection(props: {
   readonly draft: ItemDraft;
   readonly templates: readonly ItemTemplate[];
   readonly onChange: (draft: ItemDraft) => void;
+  readonly onTemplate: (draft: ItemDraft) => void;
 }) {
   const t = useTranslations();
   const { draft } = props;
@@ -189,7 +223,7 @@ function BasicsSection(props: {
       <TemplatePicker
         templates={props.templates}
         category={draft.category}
-        onPick={(template) => props.onChange(draftFromTemplate(draft, template))}
+        onPick={(template) => props.onTemplate(draftFromTemplate(draft, template))}
       />
       <div className="grid gap-3 sm:grid-cols-4">
         <label className={`${FIELD} sm:col-span-2`}>
@@ -254,17 +288,6 @@ function BasicsSection(props: {
             </select>
           </div>
         </fieldset>
-        <label className={FIELD}>
-          {t('itemEditor.charges')}
-          <Input
-            type="number"
-            min={1}
-            max={100}
-            value={draft.charges}
-            onChange={(event) => set({ charges: event.target.value })}
-            className="h-9"
-          />
-        </label>
         <div className="flex flex-wrap items-center gap-4 sm:col-span-4">
           <label className={CHECK}>
             <input

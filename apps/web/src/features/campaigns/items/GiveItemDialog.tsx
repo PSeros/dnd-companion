@@ -9,7 +9,9 @@ import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
-import type { BaseOption } from '../../characters/inventory/itemOptions';
+import { copyChoiceOf, type CopyFields, initialCopy } from '../../characters/inventory/copyFields';
+import { CopyFieldsView } from '../../characters/inventory/CopyFieldsView';
+import type { BaseOption, ScrollSpellOption } from '../../characters/inventory/itemOptions';
 import { COIN_LABELS } from '../../compendium/presenters/itemLabels';
 import { FormError } from '../../shared/FormError';
 import { FormSuccess } from '../../shared/FormSuccess';
@@ -24,9 +26,13 @@ interface GiveProps {
   readonly item: CampaignItemRow;
   readonly heroes: readonly HeroOption[];
   readonly bases: readonly BaseOption[];
+  readonly scrollSpells: readonly ScrollSpellOption[];
 }
 
-/** Held wählen, Anzahl, auf Wunsch einen Preis, den die SL jetzt festlegt – dann direkt ins Inventar. */
+/**
+ * Held wählen, Anzahl, Sorte, Zauber der Schriftrolle und Startbestand, auf Wunsch einen Preis, den die SL jetzt
+ * festlegt – dann direkt ins Inventar.
+ */
 export function GiveItemDialog(props: GiveProps) {
   const t = useTranslations('campaigns.items');
   return (
@@ -59,9 +65,11 @@ function GiveItemForm(props: GiveProps) {
   const [quantity, setQuantity] = useState(1);
   const [base, setBase] = useState('');
   const [price, setPrice] = useState<CoinAmount | null>(null);
+  const [copy, setCopy] = useState<CopyFields>(initialCopy(item.copy));
   const [state, setState] = useState<FormState>(IDLE_FORM_STATE);
   const [pending, startTransition] = useTransition();
   const hero = props.heroes.find((candidate) => candidate.id === heroId);
+  const choice = copyChoiceOf(copy, { option: item.copy, spells: props.scrollSpells });
   const give = () =>
     startTransition(async () => {
       const gift = {
@@ -70,6 +78,7 @@ function GiveItemForm(props: GiveProps) {
         itemName: item.name,
         heroName: hero?.name ?? '',
         baseItemId: base === '' ? null : base,
+        ...(choice === null ? {} : { copy: choice }),
         quantity,
         price,
       };
@@ -96,11 +105,19 @@ function GiveItemForm(props: GiveProps) {
           </label>
         )}
       </div>
+      <div className="flex flex-wrap items-end gap-3 empty:hidden">
+        <CopyFieldsView option={item.copy} spells={props.scrollSpells} fields={copy} onChange={setCopy} />
+      </div>
       <PriceField suggested={item.cost} onChange={setPrice} />
       <FormError state={state} />
       <div className="flex flex-wrap items-center gap-3">
         <FormSuccess state={state} />
-        <Button type="button" onClick={give} disabled={pending || hero === undefined} className="ml-auto">
+        <Button
+          type="button"
+          onClick={give}
+          disabled={pending || hero === undefined || (item.copy.spellScroll && choice?.scroll === undefined)}
+          className="ml-auto"
+        >
           {t('giveTo', { name: hero?.name ?? '' })}
         </Button>
       </div>

@@ -26,7 +26,7 @@ export default async function CampaignItemsPage({ params }: Props) {
   ]);
   const give = list.managesItems
     ? await loadGiveContext(campaign.id, campaign.edition)
-    : { treasury: [], heroes: [], bases: [] };
+    : { treasury: [], heroes: [], bases: [], scrollSpells: [] };
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-3">
@@ -46,6 +46,7 @@ export default async function CampaignItemsPage({ params }: Props) {
         treasury={give.treasury}
         heroes={give.heroes}
         bases={give.bases}
+        scrollSpells={give.scrollSpells}
         managesItems={list.managesItems}
       />
     </div>

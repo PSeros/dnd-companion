@@ -8,7 +8,7 @@ const name = z.string().trim().min(1).max(80);
 const changes = z.array(effectChangeSchema).max(20);
 const perSlotAbove = z.int().min(0).max(100).optional();
 
-const targets = z.strictObject({
+export const targetsSchema = z.strictObject({
   allies: z.int().min(1).max(99),
   perSlotAbove: z.int().min(0).max(10),
   self: z.literal(true).optional(),
@@ -22,7 +22,7 @@ const duration = z.strictObject({
 
 const effectAction = z.strictObject({
   kind: z.literal('effect'),
-  targets,
+  targets: targetsSchema,
   duration,
   changes,
   condition: effectConditionSchema.optional(),
@@ -40,29 +40,30 @@ const temporaryHitPoints = z.strictObject({
   perSlotAbove,
 });
 
-const action = z.discriminatedUnion('kind', [
+/** Was beim Wirken, Auslösen oder Benutzen passiert; Gegenstände nutzen es auch. */
+export const actionSchema = z.discriminatedUnion('kind', [
   effectAction,
   z.strictObject({
     kind: z.literal('heal'),
-    targets,
+    targets: targetsSchema,
     amount: z.union([z.literal('entered'), z.int().min(1).max(1000)]),
     perSlotAbove,
   }),
   z.strictObject({
     kind: z.literal('temporaryHitPoints'),
-    targets,
+    targets: targetsSchema,
     amount: z.union([z.literal('entered'), temporaryHitPoints]),
   }),
   z.strictObject({
     kind: z.literal('removeConditions'),
-    targets,
+    targets: targetsSchema,
     conditions: z.array(effectConditionSchema).min(1).max(15),
     pick: z.enum(['one', 'all']),
   }),
   z.strictObject({
     kind: z.literal('summon'),
     creatures: z.array(name).min(1).max(20),
-    count: z.int().min(1).max(20),
+    count: z.int().min(1).max(50),
     exclusive: z.boolean(),
     perSlotAbove,
   }),
@@ -96,7 +97,7 @@ const grants = z.strictObject({
 });
 
 export const mechanicsDraftSchema = z.strictObject({
-  actions: z.array(action).max(8),
+  actions: z.array(actionSchema).max(8),
   passives: z
     .array(
       z.strictObject({

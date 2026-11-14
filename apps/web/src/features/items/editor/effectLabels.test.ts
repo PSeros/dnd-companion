@@ -46,4 +46,28 @@ describe('effectText', () => {
       'itemEditor.effects.weaponDamageText(+2|itemEditor.effects.weaponConditions.strengthMeleeWeapon())',
     );
   });
+
+  it('Given Stärke +2 bis höchstens 20, Then steht die Obergrenze dabei', () => {
+    const text = effectText({ kind: 'stat', stat: 'strength', operation: 'add', value: 2, maximum: 20 }, t);
+
+    expect(text).toBe(
+      'itemEditor.effects.maximumText(itemEditor.effects.statOperations.add(itemEditor.effects.stats.strength()|+2)|20)',
+    );
+  });
+
+  it('Given Zusatzschaden gegen Konstrukte bei natürlicher 20, Then stehen beide Bedingungen dabei', () => {
+    const change = {
+      kind: 'weaponDamageDice',
+      dice: '7',
+      damageType: null,
+      against: 'constructs',
+      onNatural20: true,
+    } as const;
+
+    const text = effectText(change, t);
+
+    expect(text).toBe(
+      'itemEditor.effects.weaponDiceText(+7|) itemEditor.effects.threats.constructs() items.onNatural20()',
+    );
+  });
 });

@@ -11,6 +11,7 @@ import {
   type FeatureEffect,
   type FeatureUses,
   type HomebrewContent,
+  type ItemAction,
   NO_ENTRY_MECHANICS,
   type ResourceCost,
 } from '@dnd/domain';
@@ -59,15 +60,23 @@ export const NEW_ACTIONS: Readonly<Record<ActionKind, EntryAction>> = {
 
 export const ANY_CREATURE = ANY_NUMBER_OF_ALLIES;
 
-/** Zauber wirken, Fähigkeiten werden ausgelöst */
-export type MechanicsOwner = 'spell' | 'feature';
+/** Zauber wirken, Fähigkeiten werden ausgelöst, Gegenstände benutzt */
+export type MechanicsOwner = 'spell' | 'feature' | 'item';
 
-/** Fähigkeiten wirken meist auf einen selbst und ohne Konzentration (Kampfrausch), Zauber eher auf andere. */
+/**
+ * Fähigkeiten und Gegenstände wirken meist auf einen selbst und ohne Konzentration (Kampfrausch, Trank), Zauber eher
+ * auf andere.
+ */
 export function newAction(kind: ActionKind, owner: MechanicsOwner): EntryAction {
   const action = NEW_ACTIONS[kind];
-  return owner === 'feature' && action.kind === 'effect'
+  return owner !== 'spell' && action.kind === 'effect'
     ? { ...action, targets: { ...ONE_ALLY, self: true }, duration: { concentration: false, rounds: 10 } }
     : action;
+}
+
+/** Beträge in Höhe der verbrauchten Ladungen gibt es nur an Gegenständen. */
+export function isEntryAction(action: ItemAction): action is EntryAction {
+  return !('amount' in action) || action.amount !== 'spentCharges';
 }
 
 export function mechanicsDraftOf(content: Exclude<HomebrewContent, { readonly kind: 'item' }>): MechanicsDraft {

@@ -5,8 +5,18 @@ import { itemTypeText } from '../../compendium/components/itemTypeText';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
+/** Was je Exemplar beim Hinzufügen oder Geben gewählt wird */
+export interface CopyOptions {
+  /** Sorten, aus denen beim Hinzufügen eine gewählt wird (Trank des Widerstands); leer ohne Wahl */
+  readonly variants: readonly string[];
+  /** Zauberschriftrolle: Zauber und Grad werden beim Hinzufügen gewählt. */
+  readonly spellScroll: boolean;
+  /** Gewürfelter Startbestand wie „1W6+4“: Der Wurf wird eingetippt; null ohne Wurf */
+  readonly rolledCharges: string | null;
+}
+
 /** Ein Gegenstand der Schatzkammer, wie ihn der Dialog „Gegenstand hinzufügen“ braucht */
-export interface ItemOption {
+export interface ItemOption extends CopyOptions {
   readonly id: string;
   readonly name: string;
   /** „Waffe (beliebiges Schwert) · selten · erfordert Einstimmung“ */
@@ -20,12 +30,6 @@ export interface ItemOption {
   readonly baseKind: 'weapon' | 'armor' | null;
   /** Vorgeschlagene Anzahl, etwa 20 bei Bolzen */
   readonly bundle: number;
-  /** Sorten, aus denen beim Hinzufügen eine gewählt wird (Trank des Widerstands); leer ohne Wahl */
-  readonly variants: readonly string[];
-  /** Zauberschriftrolle: Zauber und Grad werden beim Hinzufügen gewählt. */
-  readonly spellScroll: boolean;
-  /** Gewürfelter Startbestand wie „1W6+4“: Der Wurf wird eingetippt; null ohne Wurf */
-  readonly rolledCharges: string | null;
 }
 
 /** Ein Zauber für eine Zauberschriftrolle */
@@ -55,9 +59,7 @@ export function itemOptionsOf(
       pack: item.contents.length > 0,
       baseKind: needsBaseItem(item) ? (item.category === 'weapon' ? 'weapon' : 'armor') : null,
       bundle: item.bundle,
-      variants: item.mechanics.variants.map(({ name }) => name),
-      spellScroll: item.mechanics.spellScroll === true,
-      rolledCharges: rolledStartOf(item),
+      ...copyOptionsOf(item),
     })),
     bases: items.flatMap((item): BaseOption[] => {
       if (item.rarity !== null) {
@@ -71,7 +73,15 @@ export function itemOptionsOf(
   };
 }
 
-function rolledStartOf(item: ItemSummary): string | null {
+export function copyOptionsOf(item: Pick<ItemSummary, 'mechanics' | 'charges'>): CopyOptions {
+  return {
+    variants: item.mechanics.variants.map(({ name }) => name),
+    spellScroll: item.mechanics.spellScroll === true,
+    rolledCharges: rolledStartOf(item),
+  };
+}
+
+function rolledStartOf(item: Pick<ItemSummary, 'charges'>): string | null {
   const start = item.charges?.start ?? 'full';
   return typeof start === 'object' ? start.dice : null;
 }

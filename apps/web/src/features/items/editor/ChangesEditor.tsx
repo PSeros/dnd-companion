@@ -3,7 +3,11 @@
 import {
   ABILITIES,
   type Ability,
+  CREATURE_THREATS,
+  type CreatureThreat,
   D20_TESTS,
+  D20_THREATS,
+  type D20Threat,
   DAMAGE_DEFENSES,
   DAMAGE_TYPES,
   type DamageType,
@@ -20,10 +24,10 @@ import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { type ChangeInput, type ChangeKind, changeOf, START_INPUT } from './changeInput';
-import { FIELD, SELECT } from './editorStyles';
+import { CHECK, FIELD, SELECT } from './editorStyles';
 import { effectText } from './effectLabels';
 
-const OPERATIONS = ['add', 'set', 'atLeast'] as const;
+const OPERATIONS = ['add', 'set', 'atLeast', 'multiply'] as const;
 const MOVEMENTS = ['fly', 'climb', 'swim', 'burrow'] as const;
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -132,6 +136,7 @@ function StatInputs({ input, onChange }: InputsProps) {
         onChange={(operation) => onChange({ operation })}
       />
       <TextField field="value" label="value" input={input} onChange={onChange} />
+      {input.operation === 'add' && <TextField field="maximum" label="maximum" input={input} onChange={onChange} />}
     </>
   );
 }
@@ -239,6 +244,24 @@ function WeaponDiceInputs(props: InputsProps) {
         options={[['any', t('itemEditor.effects.anyWeapon')], ...weaponOptions(t)]}
         onChange={(weapons) => props.onChange({ weapons })}
       />
+      <Choice
+        label={t('itemEditor.effects.against')}
+        value={props.input.creature}
+        options={[
+          ['any', t('itemEditor.effects.againstAlways')],
+          ...CREATURE_THREATS.map((threat): [CreatureThreat, string] => [threat, threatLabel(threat, t)]),
+        ]}
+        onChange={(creature) => props.onChange({ creature })}
+      />
+      <label className={`${CHECK} pb-2`}>
+        <input
+          type="checkbox"
+          checked={props.input.onNatural20}
+          onChange={(event) => props.onChange({ onNatural20: event.target.checked })}
+          className="size-4 accent-primary"
+        />
+        {t('items.onNatural20')}
+      </label>
     </>
   );
 }
@@ -279,11 +302,20 @@ function ScopeInputs({ input, onChange }: InputsProps) {
         ]}
         onChange={(ability) => onChange({ ability })}
       />
+      <Choice
+        label={t('itemEditor.effects.against')}
+        value={input.against}
+        options={[
+          ['none', t('itemEditor.effects.againstAlways')],
+          ...D20_THREATS.map((threat): [D20Threat, string] => [threat, threatLabel(threat, t)]),
+        ]}
+        onChange={(against) => onChange({ against })}
+      />
     </>
   );
 }
 
-type TextFieldName = 'value' | 'dice' | 'speed' | 'attack' | 'damage';
+type TextFieldName = 'value' | 'maximum' | 'dice' | 'speed' | 'attack' | 'damage';
 
 function TextField(props: InputsProps & { readonly field: TextFieldName; readonly label: string }) {
   const t = useTranslations('itemEditor.effects');
@@ -322,6 +354,11 @@ function Choice<T extends string>(props: {
 
 function weaponOptions(t: Translate): [WeaponCondition, string][] {
   return WEAPON_CONDITIONS.map((when) => [when, t(`itemEditor.effects.weaponConditions.${when}`)]);
+}
+
+/** „gegen Gift“, „zum Halten der Konzentration“ */
+function threatLabel(threat: D20Threat, t: Translate): string {
+  return t(`itemEditor.effects.threats.${threat}`);
 }
 
 function damageTypeOptions(t: Translate): [DamageType, string][] {

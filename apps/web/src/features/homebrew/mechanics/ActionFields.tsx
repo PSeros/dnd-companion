@@ -7,7 +7,7 @@ import {
   type ActionTargets,
   EFFECT_CONDITIONS,
   type EffectCondition,
-  type EntryAction,
+  type ItemAction,
 } from '@dnd/domain';
 import { Plus, X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
@@ -21,20 +21,20 @@ import { ChipGroup } from '../../items/editor/WeaponFields';
 import { Choice, ChipToggles, NumberField } from './fields';
 import { ANY_CREATURE, type MechanicsOwner, removedAt, replacedAt } from './mechanicsDraft';
 
-type Action<K extends EntryAction['kind']> = Extract<EntryAction, { readonly kind: K }>;
+type Action<K extends ItemAction['kind']> = Extract<ItemAction, { readonly kind: K }>;
 
-interface FieldsProps<K extends EntryAction['kind']> {
+interface FieldsProps<K extends ItemAction['kind']> {
   readonly owner: MechanicsOwner;
   readonly action: Action<K>;
   readonly onChange: (action: Action<K>) => void;
 }
 
-/** Die Felder eines Bausteins, der beim Wirken oder Auslösen etwas tut */
+/** Die Felder eines Bausteins, der beim Wirken, Auslösen oder Benutzen etwas tut */
 export function ActionFields(props: {
   readonly owner: MechanicsOwner;
-  readonly action: EntryAction;
+  readonly action: ItemAction;
   readonly creatures: readonly string[];
-  readonly onChange: (action: EntryAction) => void;
+  readonly onChange: (action: ItemAction) => void;
 }) {
   const { owner, action, onChange } = props;
   switch (action.kind) {
@@ -171,28 +171,37 @@ function VariantsField({ action, onChange }: Omit<FieldsProps<'effect'>, 'owner'
 
 function HealFields({ owner, action, onChange }: FieldsProps<'heal'>) {
   const t = useTranslations('homebrew.mechanics');
+  const { targets, amount } = action;
+  const fixed = typeof amount === 'number' ? amount : null;
   return (
     <>
-      <TargetsField owner={owner} targets={action.targets} onChange={(targets) => onChange({ ...action, targets })} />
+      <TargetsField owner={owner} targets={targets} onChange={(next) => onChange({ ...action, targets: next })} />
       <div className="flex flex-wrap items-end gap-3">
         <AmountModes
-          entered={action.amount === 'entered'}
-          onChange={(entered) => onChange({ ...action, amount: entered ? 'entered' : 10 })}
+          owner={owner}
+          mode={amountModeOf(amount)}
+          onChange={(mode) =>
+            onChange(
+              mode === 'spentCharges'
+                ? { kind: 'heal', targets, amount: 'spentCharges' }
+                : { kind: 'heal', targets, amount: mode === 'entered' ? 'entered' : 10 },
+            )
+          }
         />
-        {action.amount !== 'entered' && (
+        {fixed !== null && (
           <NumberField
             label={t('amount')}
-            value={action.amount}
+            value={fixed}
             range={[1, 1000]}
-            onChange={(amount) => onChange({ ...action, amount })}
+            onChange={(next) => onChange({ ...action, amount: next })}
           />
         )}
-        {owner === 'spell' && action.amount !== 'entered' && (
+        {owner === 'spell' && fixed !== null && 'perSlotAbove' in action && (
           <NumberField
             label={t('perSlotAmount')}
             value={action.perSlotAbove ?? 0}
             range={[0, 100]}
-            onChange={(perSlotAbove) => onChange({ ...action, perSlotAbove })}
+            onChange={(perSlotAbove) => onChange({ kind: 'heal', targets, amount: fixed, perSlotAbove })}
           />
         )}
       </div>
@@ -205,28 +214,36 @@ const FORMULA = { perLevel: 0, ability: null, base: 5 } as const;
 function TemporaryHitPointsFields({ owner, action, onChange }: FieldsProps<'temporaryHitPoints'>) {
   const t = useTranslations('homebrew.mechanics');
   const tAbilities = useTranslations('attributes');
-  const { amount } = action;
-  const setFormula = (changes: Partial<Exclude<typeof amount, 'entered'>>) =>
-    amount !== 'entered' && onChange({ ...action, amount: { ...amount, ...changes } });
+  const { targets, amount } = action;
+  const formula = typeof amount === 'object' ? amount : null;
+  const setFormula = (changes: Partial<NonNullable<typeof formula>>) =>
+    formula !== null && onChange({ kind: 'temporaryHitPoints', targets, amount: { ...formula, ...changes } });
   return (
     <>
-      <TargetsField owner={owner} targets={action.targets} onChange={(targets) => onChange({ ...action, targets })} />
+      <TargetsField owner={owner} targets={targets} onChange={(next) => onChange({ ...action, targets: next })} />
       <div className="flex flex-wrap items-end gap-3">
         <AmountModes
-          entered={amount === 'entered'}
-          onChange={(entered) => onChange({ ...action, amount: entered ? 'entered' : FORMULA })}
+          owner={owner}
+          mode={amountModeOf(amount)}
+          onChange={(mode) =>
+            onChange(
+              mode === 'spentCharges'
+                ? { kind: 'temporaryHitPoints', targets, amount: 'spentCharges' }
+                : { kind: 'temporaryHitPoints', targets, amount: mode === 'entered' ? 'entered' : FORMULA },
+            )
+          }
         />
-        {amount !== 'entered' && (
+        {formula !== null && (
           <>
             <NumberField
               label={t('base')}
-              value={amount.base ?? 0}
+              value={formula.base ?? 0}
               range={[0, 500]}
               onChange={(base) => setFormula({ base })}
             />
             <Choice
               label={t('plusAbility')}
-              value={amount.ability ?? 'none'}
+              value={formula.ability ?? 'none'}
               options={[
                 ['none', t('none')],
                 ...ABILITIES.map((ability): [Ability, string] => [ability, tAbilities(ability)]),
@@ -235,14 +252,14 @@ function TemporaryHitPointsFields({ owner, action, onChange }: FieldsProps<'temp
             />
             <NumberField
               label={t('perLevel')}
-              value={amount.perLevel}
+              value={formula.perLevel}
               range={[0, 10]}
               onChange={(perLevel) => setFormula({ perLevel })}
             />
             {owner === 'spell' && (
               <NumberField
                 label={t('perSlotAmount')}
-                value={amount.perSlotAbove ?? 0}
+                value={formula.perSlotAbove ?? 0}
                 range={[0, 100]}
                 onChange={(perSlotAbove) => setFormula({ perSlotAbove })}
               />
@@ -333,7 +350,7 @@ function SummonFields(props: FieldsProps<'summon'> & { readonly creatures: reado
         <NumberField
           label={t('count')}
           value={action.count}
-          range={[1, 20]}
+          range={[1, 50]}
           onChange={(count) => onChange({ ...action, count })}
         />
         {owner === 'spell' && (
@@ -458,14 +475,27 @@ function DurationField(props: {
   );
 }
 
-function AmountModes(props: { readonly entered: boolean; readonly onChange: (entered: boolean) => void }) {
+type AmountMode = 'entered' | 'fixed' | 'spentCharges';
+
+function amountModeOf(amount: string | number | object): AmountMode {
+  return amount === 'entered' || amount === 'spentCharges' ? amount : 'fixed';
+}
+
+/** Eingetippt oder fest; an Gegenständen auch so viel, wie Ladungen verbraucht wurden (Seelenamulett) */
+function AmountModes(props: {
+  readonly owner: MechanicsOwner;
+  readonly mode: AmountMode;
+  readonly onChange: (mode: AmountMode) => void;
+}) {
   const t = useTranslations('homebrew.mechanics');
+  const modes: readonly AmountMode[] =
+    props.owner === 'item' ? ['entered', 'fixed', 'spentCharges'] : ['entered', 'fixed'];
   return (
     <ChipGroup
       label={t('amount')}
-      options={(['entered', 'fixed'] as const).map((value) => ({ value, label: t(`amountModes.${value}`) }))}
-      value={props.entered ? 'entered' : 'fixed'}
-      onChange={(value) => props.onChange(value === 'entered')}
+      options={modes.map((value) => ({ value, label: t(`amountModes.${value}`) }))}
+      value={props.mode}
+      onChange={props.onChange}
     />
   );
 }
