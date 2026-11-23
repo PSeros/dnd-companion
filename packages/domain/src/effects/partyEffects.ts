@@ -8,8 +8,14 @@ import {
   withAddedCompanions,
   withFavoriteCreature,
 } from '../companion/companion';
-import { type EffectCondition, effectsAfterTemporaryHitPoints, type NewEffect } from './effect';
-import { addEffect, type EffectHolder, removeCondition, withoutConcentrationEffects } from './effectHolder';
+import { type EffectCondition, effectsAfterTemporaryHitPoints, effectsAfterTime, type NewEffect } from './effect';
+import {
+  addEffect,
+  afterElapsedTime,
+  type EffectHolder,
+  removeCondition,
+  withoutConcentrationEffects,
+} from './effectHolder';
 
 type HolderUpdate = <T extends EffectHolder>(holder: T) => T;
 
@@ -65,6 +71,52 @@ export function endConcentrationOn(character: Character, concentratorId: string,
   const cleared = updateEffectHolders(character, (holder) => withoutConcentrationEffects(holder, concentratorId), now);
   const companions = cleared.companions.filter(({ concentrationOf }) => concentrationOf !== concentratorId);
   return companions.length === cleared.companions.length ? cleared : { ...cleared, companions, updatedAt: now };
+}
+
+export class InvalidTimePassageError extends Error {
+  constructor(rounds: number) {
+    super(`Ungültige verstrichene Zeit: ${rounds} Runden`);
+    this.name = 'InvalidTimePassageError';
+  }
+}
+
+export interface TimePassage {
+  readonly rounds: number;
+  readonly now: Date;
+}
+
+/**
+ * Die SL trägt verstrichene Zeit ein. Läuft dabei eine Wirkung ab, die an Konzentration hängt, ist der Zauber vorbei:
+ * Die Konzentration des Wirkenden endet mit allem, was daran hängt, auch bei den anderen Helden.
+ */
+export function partyAfterTime(heroes: readonly Character[], passage: TimePassage): Character[] {
+  if (!Number.isInteger(passage.rounds) || passage.rounds < 1) {
+    throw new InvalidTimePassageError(passage.rounds);
+  }
+  const ended = new Set(heroes.flatMap((hero) => expiredConcentrations(hero, passage.rounds)));
+  return heroes.map((hero) =>
+    [...ended].reduce(
+      (current, casterId) => endConcentrationOn(current, casterId, passage.now),
+      heroAfterTime(hero, { passage, ended }),
+    ),
+  );
+}
+
+function expiredConcentrations(hero: Character, rounds: number): string[] {
+  return [hero.state, ...hero.companions].flatMap((holder) =>
+    effectsAfterTime(holder.effects, rounds).expired.flatMap(({ concentrationOf }) => concentrationOf ?? []),
+  );
+}
+
+function heroAfterTime(
+  hero: Character,
+  input: { readonly passage: TimePassage; readonly ended: ReadonlySet<string> },
+): Character {
+  const { rounds, now } = input.passage;
+  const passed = updateEffectHolders(hero, (holder) => afterElapsedTime(holder, rounds), now);
+  return input.ended.has(hero.id) && passed.state.concentratingOn !== null
+    ? { ...passed, state: { ...passed.state, concentratingOn: null }, updatedAt: now }
+    : passed;
 }
 
 export function healTargets(

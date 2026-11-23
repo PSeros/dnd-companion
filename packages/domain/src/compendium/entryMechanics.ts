@@ -1,8 +1,9 @@
 import type { Ability } from '../abilities/abilityScore';
-import type { EffectCondition } from '../effects/effect';
+import type { EffectCondition, EffectDuration } from '../effects/effect';
 import type { EffectChange } from '../effects/effectChange';
 import type { ScaledChange } from '../effects/scaledChange';
 import type { Skill } from '../proficiency/skill';
+import type { CreatureType } from './monster';
 import type { RechargeTrigger } from '../rest/resourcePool';
 import type { RestKind } from '../rest/restKind';
 
@@ -37,6 +38,29 @@ export interface EffectVariant {
 export interface SlotChanges {
   readonly minSlot: number;
   readonly changes: readonly EffectChange[];
+}
+
+/** Eine Möglichkeit beim Beschwören nach Herausforderungsgrad: so viele Kreaturen, jede höchstens mit diesem HG */
+export interface ChallengeOption {
+  readonly count: number;
+  readonly maxChallenge: number;
+}
+
+/** Ab diesem Platz-Grad kommen `factor`-mal so viele, und der HG darf um `challengeBonus` höher sein. */
+export interface ChallengeStep {
+  readonly minSlot: number;
+  readonly factor: number;
+  readonly challengeBonus: number;
+}
+
+/**
+ * Statt fester Namen: Kreaturen dieser Arten aus dem Bestiarium, gewählt nach Herausforderungsgrad (Tiere beschwören:
+ * 1 × HG 2, 2 × HG 1, 4 × HG ½ oder 8 × HG ¼). Von den Stufen über dem Zaubergrad gilt die höchste erreichte.
+ */
+export interface SummonByChallenge {
+  readonly types: readonly CreatureType[];
+  readonly options: readonly ChallengeOption[];
+  readonly higherSlots: readonly ChallengeStep[];
 }
 
 /** Temporäre TP: Stufe × `perLevel` plus Attributsmodifikator plus `base`, dazu `perSlotAbove` je Grad darüber */
@@ -83,6 +107,7 @@ export type EntryAction =
   /**
    * Namen je Regelversion, aufgelöst gegen das Bestiarium. `exclusive`: Neu gewirkt ersetzt der Eintrag, was er selbst
    * gerufen hat (es gibt nur einen Vertrauten); andere Quellen bleiben unberührt. `perSlotAbove` erhöht die Höchstzahl.
+   * Mit `byChallenge` bleiben die Namen leer, und Anzahl und Kreaturen folgen dem Herausforderungsgrad.
    */
   | {
       readonly kind: 'summon';
@@ -90,6 +115,7 @@ export type EntryAction =
       readonly count: number;
       readonly exclusive: boolean;
       readonly perSlotAbove?: number;
+      readonly byChallenge?: SummonByChallenge;
     }
   /** Beendet Zustände bei den Zielen: alle genannten oder, bei `pick: 'one'`, den beim Wirken gewählten */
   | {
@@ -102,6 +128,15 @@ export type EntryAction =
 /** Ein Schalter im Reiter Merkmale; solange er an ist, gelten die Änderungen. */
 export interface EntryToggle {
   readonly changes: readonly EffectChange[];
+  /** Geht nach so vielen Runden von selbst aus; ohne bleibt er an, bis man ihn ausschaltet. */
+  readonly rounds?: number;
+}
+
+/** Ein Schalter mit Dauer läuft am Zug seines Trägers herunter wie ein Zauber, den er selbst gewirkt hat. */
+export function toggleDuration(toggle: EntryToggle, anchorId: string): EffectDuration {
+  return toggle.rounds === undefined
+    ? { kind: 'untilRemoved' }
+    : { kind: 'rounds', remaining: toggle.rounds, total: toggle.rounds, tickOn: 'startOfTurn', anchorId };
 }
 
 /**

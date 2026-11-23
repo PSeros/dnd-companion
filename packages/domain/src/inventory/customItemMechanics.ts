@@ -108,8 +108,20 @@ function isD20Value(change: D20Change): boolean {
   }
 }
 
-/** Halber Übungsbonus, Mindestwurf und kritischer Bereich sind Klassenmerkmale, keine Gegenstände. */
 function isOtherChange(change: EffectChange): boolean {
+  switch (change.kind) {
+    case 'halfProficiency':
+      return isScope(change.scope) && ['down', 'up'].includes(change.rounding);
+    case 'minimumRoll':
+      return isScope(change.scope) && isD20Face(change.value) && typeof change.proficientOnly === 'boolean';
+    case 'criticalRange':
+      return isD20Face(change.minimum);
+    default:
+      return isTraitChange(change);
+  }
+}
+
+function isTraitChange(change: EffectChange): boolean {
   switch (change.kind) {
     case 'damageDefense':
       return isOneOf(change.defense, DAMAGE_DEFENSES) && isDamageTypeOrAll(change.damageType);
@@ -122,6 +134,10 @@ function isOtherChange(change: EffectChange): boolean {
     default:
       return false;
   }
+}
+
+function isD20Face(value: number): boolean {
+  return isWholeNumber(value, 2, 20);
 }
 
 function isPassiveList(passive: readonly ItemPassive[]): boolean {
@@ -274,7 +290,7 @@ function isTemporaryHitPoints(amount: Extract<ItemAction, { readonly kind: 'temp
 }
 
 function isToggle(toggle: EntryToggle): boolean {
-  return areChanges(toggle.changes);
+  return areChanges(toggle.changes) && (toggle.rounds === undefined || isWholeNumber(toggle.rounds, 1, MAX_ROUNDS));
 }
 
 function areChanges(changes: readonly EffectChange[]): boolean {

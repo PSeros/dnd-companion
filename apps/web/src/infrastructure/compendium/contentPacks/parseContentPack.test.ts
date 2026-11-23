@@ -430,6 +430,37 @@ describe('parseContentPack', () => {
     });
   });
 
+  it('Given eine Zauberwahl ohne Attribut, When das Paket gelesen wird, Then gilt das Attribut der Liste', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probezauberer',
+        'choice: { spells: { lists: [bard, wizard], cantrips: 2, spells: 1 } }',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.choice?.source).toEqual({
+      kind: 'spells',
+      lists: ['bard', 'wizard'],
+      abilities: null,
+      cantrips: 2,
+      spells: 1,
+      spellLevel: 1,
+    });
+  });
+
+  it('Given eine Optionswahl ohne Anzahl, When das Paket gelesen wird, Then meldet es das', () => {
+    const pack = aPack([
+      file('talente/x.md', '---', 'type: feat', 'name: Probestil', 'choice: { from: Kampfstil }', '---', 'Text.'),
+    ]);
+
+    expect(pack.problems[0]?.message).toContain('count fehlt');
+  });
+
   it('Given ein Halbtalent mit zwei Attributen, When das Paket gelesen wird, Then darf es eins davon erhöhen', () => {
     const pack = aPack([
       file(

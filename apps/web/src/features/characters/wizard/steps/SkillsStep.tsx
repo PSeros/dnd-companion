@@ -22,7 +22,7 @@ function classChoice(resolved: ResolvedBuild) {
   };
 }
 
-export function SkillsStep({ draft, resolved, onChange }: StepProps) {
+export function SkillsStep({ draft, resolved, spellOptions, onChange }: StepProps) {
   const t = useTranslations();
   const { characterClass, fromBackground, options, count } = classChoice(resolved);
   const { classSkills, extraSkills } = draft.build;
@@ -55,7 +55,7 @@ export function SkillsStep({ draft, resolved, onChange }: StepProps) {
           ))}
         </SkillGroup>
       )}
-      <FeatureChoices draft={draft} resolved={resolved} onChange={onChange} expertise />
+      <FeatureChoices draft={draft} resolved={resolved} spellOptions={spellOptions} onChange={onChange} expertise />
       <details className="rounded-xl border bg-card p-4" open={extraSkills.length > 0}>
         <summary className="cursor-pointer font-medium">{t('characters.wizard.extraSkills')}</summary>
         <p className="mt-2 text-sm text-muted-foreground">{t('characters.wizard.extraSkillsHint')}</p>

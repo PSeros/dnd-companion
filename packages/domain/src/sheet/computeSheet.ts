@@ -15,7 +15,7 @@ import { spellAttackBonus, spellSaveDc } from '../spellcasting/spellcastingProgr
 import { d20AdjustmentFor, halfProficiencyFor, minimumRollFor } from './d20Adjustment';
 import { affectedValues } from './affectedValues';
 import type { AbilityValue, D20Value, DerivedSheet, OtherSpeeds, SkillValue, SpellcastingValue } from './derivedSheet';
-import type { SheetFeature, SheetInput, WeaponEffect } from './sheetInput';
+import type { SheetFeature, SheetInput, SpellSource, WeaponEffect } from './sheetInput';
 import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
 import { conditionImmunitiesOf, criticalRangeOf, extraWeaponDamageOf, sensesOf } from './sheetTraits';
 
@@ -139,7 +139,12 @@ function spellcastingAndResources(context: SheetContext) {
   ];
   return {
     casterLevel,
-    spellcasting: input.classes.flatMap((characterClass) => spellcastingValue(context, characterClass)),
+    spellcasting: [
+      ...input.classes.flatMap(({ name, spellcasting }) =>
+        spellcasting === undefined ? [] : [castingValue(context, { name, ability: spellcasting.ability })],
+      ),
+      ...(input.spellSources ?? []).map((source) => castingValue(context, source)),
+    ],
     resources: resourceValues(pools, state.resourcesUsed),
   };
 }
@@ -259,20 +264,16 @@ function spellcastingClassLevel(characterClass: SheetInput['classes'][number]) {
     : [{ progression: characterClass.spellcasting.progression, level: characterClass.level }];
 }
 
-function spellcastingValue(context: SheetContext, characterClass: SheetInput['classes'][number]): SpellcastingValue[] {
-  if (characterClass.spellcasting === undefined) {
-    return [];
-  }
-  const { ability } = characterClass.spellcasting;
+/** SG und Angriff einer Klasse oder eines Talents mit eigenem Attribut */
+function castingValue(context: SheetContext, source: SpellSource): SpellcastingValue {
+  const { ability } = source;
   const stats = { proficiencyBonus: context.proficiencyBonus, abilityModifier: modifierOf(context, ability) };
-  return [
-    {
-      className: characterClass.name,
-      ability,
-      saveDc: finalStat(context, 'spellSaveDc', spellSaveDc(stats)),
-      attackBonus: finalStat(context, 'spellAttackBonus', spellAttackBonus(stats)),
-    },
-  ];
+  return {
+    className: source.name,
+    ability,
+    saveDc: finalStat(context, 'spellSaveDc', spellSaveDc(stats)),
+    attackBonus: finalStat(context, 'spellAttackBonus', spellAttackBonus(stats)),
+  };
 }
 
 function defensesOf(changes: readonly EffectChange[]): DamageDefenses {

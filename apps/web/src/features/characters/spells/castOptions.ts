@@ -1,5 +1,5 @@
 import type { StateChange } from '@dnd/application';
-import type { InventoryEntryId } from '@dnd/domain';
+import type { CastLevel, InventoryEntryId } from '@dnd/domain';
 
 /** Ein Platz, mit dem sich ein Zauber wirken lässt; `poolId` null = als Ritual ohne Platz */
 export interface CastOption {
@@ -39,4 +39,9 @@ export function optionKey(option: CastOption): string {
 /** Ohne freien Platz bzw. ohne genug Ladungen lässt sich eine Option nicht wählen. */
 export function isOptionAvailable(option: CastOption): boolean {
   return option.remaining !== 0 && option.charges?.enough !== false;
+}
+
+/** Zaubergrad und gewählter Platz; ohne Platz bleibt es beim eigenen Grad. */
+export function castLevelOf(level: number, option: CastOption | undefined): CastLevel {
+  return { spellLevel: level, slotLevel: option?.slotLevel ?? null };
 }

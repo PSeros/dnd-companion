@@ -230,6 +230,7 @@ describe('Zauber in Tiergestalt', () => {
           spells: [],
           spellById: () => null,
           castingBlocked: true,
+          characterId: 'elaria',
           rest: null,
           constitutionModifier: 0,
           slotHealing: null,

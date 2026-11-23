@@ -14,7 +14,9 @@ export type CampaignPermission =
   /** Rückblick schreiben und Sessions löschen */
   | 'manageSessions'
   /** `> [!sl]`-Blöcke lesen und schreiben */
-  | 'viewSecretBlocks';
+  | 'viewSecretBlocks'
+  /** Verstrichene Zeit eintragen: Wirkungen der Helden laufen herunter. */
+  | 'trackTime';
 
 const ROLES_WITH_PERMISSION: Readonly<Record<CampaignPermission, readonly CampaignRole[]>> = {
   manageInvites: ['gm'],
@@ -25,6 +27,7 @@ const ROLES_WITH_PERMISSION: Readonly<Record<CampaignPermission, readonly Campai
   manageEncounters: ['gm'],
   manageSessions: ['gm'],
   viewSecretBlocks: ['gm'],
+  trackTime: ['gm'],
 };
 
 export function hasCampaignPermission(role: CampaignRole, permission: CampaignPermission): boolean {

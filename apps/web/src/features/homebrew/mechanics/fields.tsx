@@ -2,11 +2,12 @@
 
 import { X } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { CHIP, FIELD, SELECT } from '../../items/editor/editorStyles';
+import { DURATION_UNITS, durationAmountOf, type DurationUnit, maximumAmount, roundsOf } from '../../shared/durations';
 
 /** Ein Baustein des Baukastens: Titel, Entfernen und seine Felder */
 export function Block(props: { readonly title: string; readonly onRemove: () => void; readonly children: ReactNode }) {
@@ -70,6 +71,37 @@ export function NumberField(props: {
         className="h-9 w-20"
       />
     </label>
+  );
+}
+
+/**
+ * Eine Dauer, gespeichert in Runden: Zahl und Einheit. Wer die Einheit wechselt, meint dieselbe Zahl in der neuen
+ * Einheit („10“ Runden → 10 Minuten).
+ */
+export function RoundsField(props: { readonly rounds: number; readonly onChange: (rounds: number) => void }) {
+  const t = useTranslations('homebrew.mechanics');
+  const [unit, setUnit] = useState<DurationUnit>(() => durationAmountOf(props.rounds).unit);
+  const amount = Math.max(1, Math.round(props.rounds / roundsOf({ amount: 1, unit })));
+  const change = (next: { readonly amount: number; readonly unit: DurationUnit }) =>
+    props.onChange(roundsOf({ amount: Math.min(next.amount, maximumAmount(next.unit)), unit: next.unit }));
+  return (
+    <>
+      <NumberField
+        label={t('durationAmount')}
+        value={amount}
+        range={[1, maximumAmount(unit)]}
+        onChange={(value) => change({ amount: value, unit })}
+      />
+      <Choice
+        label={t('durationUnit')}
+        value={unit}
+        options={DURATION_UNITS.map((value) => [value, t(`durationUnits.${value}`)])}
+        onChange={(value) => {
+          setUnit(value);
+          change({ amount, unit: value });
+        }}
+      />
+    </>
   );
 }
 

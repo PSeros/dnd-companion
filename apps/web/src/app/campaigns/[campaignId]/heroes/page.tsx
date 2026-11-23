@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server';
 import { HeroGallery } from '@/features/campaigns/heroes/HeroGallery';
+import { PassTimeDialog } from '@/features/campaigns/heroes/PassTimeDialog';
 import { loadCampaignHeroes } from '@/features/campaigns/loadCampaignHeroes';
 import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
 
@@ -17,6 +18,7 @@ export default async function CampaignHeroesPage({ params }: { readonly params: 
           {t('title')}
         </h2>
         {heroes.seesSheets && <p className="text-sm text-muted-foreground">{t('introGm')}</p>}
+        {heroes.tracksTime && <PassTimeDialog campaignId={campaign.id} />}
       </div>
       <HeroGallery campaignId={campaign.id} edition={campaign.edition} heroes={heroes} />
     </section>

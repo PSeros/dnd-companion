@@ -8,6 +8,7 @@ import type {
   ResourceCost,
 } from '@dnd/domain';
 import { effectText } from '../../items/editor/effectLabels';
+import { durationAmountOf } from '../../shared/durations';
 import { ANY_CREATURE, type MechanicsDraft, type MechanicsOwner, type PassiveDraft } from './mechanicsDraft';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -36,7 +37,12 @@ export function mechanicsSummary(
     ...draft.actions.map((action) => ({ title: actionTitle, lines: actionLines(action, t) })),
     ...draft.toggles.map((toggle) => ({
       title: t('homebrew.mechanics.summary.toggle'),
-      lines: toggle.changes.map((change) => effectText(change, t)),
+      lines: [
+        ...toggle.changes.map((change) => effectText(change, t)),
+        ...(toggle.rounds === undefined
+          ? []
+          : [t('homebrew.mechanics.summary.toggleFor', { span: spanText(toggle.rounds, t) })]),
+      ],
     })),
     ...grantSections(draft.grants, t),
   ].filter((section) => section.lines.length > 0);
@@ -125,9 +131,15 @@ export function targetsText(targets: ActionTargets, t: Translate): string {
 export function durationText(duration: ActionDuration, t: Translate): string {
   const span =
     duration.rounds !== null
-      ? t('homebrew.mechanics.summary.rounds', { rounds: duration.rounds })
+      ? spanText(duration.rounds, t)
       : t(`homebrew.mechanics.summary.${duration.endsOnRest === undefined ? 'untilEnded' : 'untilLongRest'}`);
   return duration.concentration ? t('homebrew.mechanics.summary.concentration', { span }) : span;
+}
+
+/** „1 Stunde“, „10 Minuten“, „15 Runden“ */
+export function spanText(rounds: number, t: Translate): string {
+  const { amount, unit } = durationAmountOf(rounds);
+  return t(`homebrew.mechanics.summary.${unit}`, { [unit]: amount });
 }
 
 function grantSections(grants: EntryGrants, t: Translate): SummarySection[] {

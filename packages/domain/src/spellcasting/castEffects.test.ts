@@ -10,6 +10,7 @@ import {
   maximumTargets,
   summonActionOf,
   summonCandidates,
+  summonCandidatesFor,
   summonMaximum,
   targetsOf,
   temporaryHitPointsAmount,
@@ -285,7 +286,82 @@ describe('summonMaximum', () => {
   it('Given zwei Wesen mehr je Grad und ein Platz einen Grad höher, Then kommen zwei dazu', () => {
     const summon = { kind: 'summon', creatures: ['Skelett'], count: 1, exclusive: false, perSlotAbove: 2 } as const;
 
-    expect(summonMaximum(summon, { spellLevel: 3, slotLevel: 4 })).toBe(3);
+    expect(summonMaximum(summon, { cast: { spellLevel: 3, slotLevel: 4 }, challengeRating: null })).toBe(3);
+  });
+
+  const conjureAnimals = {
+    kind: 'summon',
+    creatures: [],
+    count: 1,
+    exclusive: false,
+    byChallenge: {
+      types: ['beast'],
+      options: [
+        { count: 1, maxChallenge: 2 },
+        { count: 2, maxChallenge: 1 },
+        { count: 4, maxChallenge: 0.5 },
+        { count: 8, maxChallenge: 0.25 },
+      ],
+      higherSlots: [
+        { minSlot: 5, factor: 2, challengeBonus: 0 },
+        { minSlot: 7, factor: 3, challengeBonus: 0 },
+      ],
+    },
+  } as const;
+
+  it('Given Tiere beschwören und ein Wolf mit HG ¼, Then kommen acht', () => {
+    expect(summonMaximum(conjureAnimals, { cast: { spellLevel: 3, slotLevel: 3 }, challengeRating: 0.25 })).toBe(8);
+  });
+
+  it('Given Tiere beschwören mit einem Platz des 6. Grades und ein Braunbär mit HG 1, Then kommen vier', () => {
+    expect(summonMaximum(conjureAnimals, { cast: { spellLevel: 3, slotLevel: 6 }, challengeRating: 1 })).toBe(4);
+  });
+
+  it('Given Tiere beschwören und ein Tier mit HG 3, Then kommt keins', () => {
+    expect(summonMaximum(conjureAnimals, { cast: { spellLevel: 3, slotLevel: 3 }, challengeRating: 3 })).toBe(0);
+  });
+
+  it('Given Elementar beschwören mit einem Platz des 7. Grades, Then darf der HG 7 sein', () => {
+    const conjureElemental = {
+      ...conjureAnimals,
+      byChallenge: {
+        types: ['elemental'],
+        options: [{ count: 1, maxChallenge: 5 }],
+        higherSlots: [
+          { minSlot: 6, factor: 1, challengeBonus: 1 },
+          { minSlot: 7, factor: 1, challengeBonus: 2 },
+        ],
+      },
+    } as const;
+
+    expect(summonMaximum(conjureElemental, { cast: { spellLevel: 5, slotLevel: 7 }, challengeRating: 7 })).toBe(1);
+  });
+});
+
+describe('summonCandidatesFor', () => {
+  const aMonsterOf = (fields: Pick<Monster, 'id' | 'type' | 'challengeRating' | 'edition'>) =>
+    ({ name: fields.id, ...fields }) as Monster;
+
+  it('Given Tiere beschwören, Then stehen nur Tiere bis HG 2 der eigenen Regelversion zur Wahl', () => {
+    const monsters = [
+      aMonsterOf({ id: '2014:wolf', type: 'beast', challengeRating: 0.25, edition: '2014' }),
+      aMonsterOf({ id: '2014:tiger', type: 'beast', challengeRating: 1, edition: '2014' }),
+      aMonsterOf({ id: '2014:mammut', type: 'beast', challengeRating: 6, edition: '2014' }),
+      aMonsterOf({ id: '2014:dryade', type: 'fey', challengeRating: 1, edition: '2014' }),
+      aMonsterOf({ id: '2024:wolf', type: 'beast', challengeRating: 0.25, edition: '2024' }),
+    ];
+    const action = {
+      kind: 'summon',
+      creatures: [],
+      count: 1,
+      exclusive: false,
+      byChallenge: { types: ['beast'], options: [{ count: 1, maxChallenge: 2 }], higherSlots: [] },
+    } as const;
+
+    expect(summonCandidatesFor(monsters, { action, edition: '2014' }).map(({ id }) => id)).toEqual([
+      '2014:wolf',
+      '2014:tiger',
+    ]);
   });
 });
 

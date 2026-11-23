@@ -10,7 +10,6 @@ import type {
 import {
   type ActionTargets,
   ANY_NUMBER_OF_ALLIES,
-  type CastLevel,
   type Companion,
   type DerivedSheet,
   type EffectCondition,
@@ -23,17 +22,16 @@ import {
   slotsAbove,
   type Spell,
   type SpellPreparationMode,
-  type SummonAction,
   summonActionOf,
   targetsOf,
   type TemporaryHitPointsAction,
   temporaryHitPointsAmount,
 } from '@dnd/domain';
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
-import { type CastOption, type ItemCastTarget, itemUseOf } from './castOptions';
+import { castLevelOf, type CastOption, type ItemCastTarget, itemUseOf } from './castOptions';
+import { type SummonModel, summonMaximumOf, summonModelOf } from './summonPresenter';
 import { effectText } from '../../items/editor/effectLabels';
 import { hitPointRingOf, ringBackground } from '../companions/companionPresenter';
-import { creatureTile, type FormTileModel } from '../wildShape/wildShapePresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -67,11 +65,7 @@ export interface CastDialogModel {
   readonly healing: { readonly prefill: number | null; readonly perSlotAbove: number } | null;
   /** Temporäre TP, die am Tisch gewürfelt und eingetippt werden (Falsches Leben) */
   readonly enteredTemporaryHitPoints: boolean;
-  readonly summon: {
-    readonly creatures: readonly FormTileModel[];
-    readonly count: number;
-    readonly perSlotAbove: number;
-  } | null;
+  readonly summon: SummonModel | null;
   /** Die Namen, aus denen beim Wirken genau einer gewählt wird; leer ohne Wahl */
   readonly variants: readonly string[];
   /** Zustände, von denen beim Wirken einer endet; leer, wenn nichts oder alles endet */
@@ -229,7 +223,7 @@ function spellRow(
     ready,
     alwaysPrepared: entry.alwaysPrepared,
     preparable: context.mode === 'spellbook' && level > 0 && !entry.alwaysPrepared,
-    castOptions: ready && level > 0 ? castOptionsFor(level, context) : [],
+    castOptions: [...freeOptionOf(view, context), ...(ready && level > 0 ? castOptionsFor(level, context) : [])],
     castsWithoutSlot: (level === 0 && (facts.concentration || dialog !== null)) || facts.ritual,
     dialog,
   };
@@ -247,6 +241,24 @@ function factsOf(spell: Spell | null): Pick<SpellRowModel, 'meta' | 'timing' | '
     ritual: spell.ritual,
     missing: false,
   };
+}
+
+/** Ein Talent wirkt seinen Zauber auch ohne Platz aus dem eigenen Vorrat (Eingeweihter der Magie). */
+function freeOptionOf(
+  view: CharacterSpellView,
+  context: { readonly sheet: DerivedSheet; readonly t: Translate },
+): CastOption[] {
+  const value = context.sheet.resources.find(({ pool }) => pool.id === view.freePoolId);
+  return value === undefined
+    ? []
+    : [
+        {
+          poolId: value.pool.id,
+          label: context.t('characters.features.freeCast'),
+          remaining: value.remaining,
+          slotLevel: null,
+        },
+      ];
 }
 
 function castOptionsFor(level: number, context: { readonly sheet: DerivedSheet; readonly t: Translate }): CastOption[] {
@@ -290,17 +302,6 @@ export function castDialogOf(
   };
 }
 
-function summonModelOf(
-  summon: SummonAction,
-  context: { readonly summons: readonly MonsterSummary[]; readonly t: Translate },
-): CastDialogModel['summon'] {
-  return {
-    creatures: context.summons.map((creature) => creatureTile(creature, context.t)),
-    count: summon.count,
-    perSlotAbove: summon.perSlotAbove ?? 0,
-  };
-}
-
 function conditionChoicesOf(mechanics: EntryMechanics, t: Translate): readonly ConditionChoice[] {
   return mechanics.actions.flatMap((action) =>
     action.kind === 'removeConditions' && action.pick === 'one'
@@ -338,10 +339,6 @@ function healingOf(mechanics: Spell['mechanics']): CastDialogModel['healing'] {
     : { prefill: heal.amount === 'entered' ? null : heal.amount, perSlotAbove: heal.perSlotAbove ?? 0 };
 }
 
-function castLevelOf(level: number, option: CastOption | undefined): CastLevel {
-  return { spellLevel: level, slotLevel: option?.slotLevel ?? null };
-}
-
 /** Wie viele Ziele der gewählte Platz erlaubt */
 export function maximumTargetsOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): number {
   return dialog.targets === null ? 0 : maximumTargets(dialog.targets, castLevelOf(level, option));
@@ -350,13 +347,6 @@ export function maximumTargetsOf(dialog: CastDialogModel, level: number, option:
 /** „Jede Kreatur deiner Wahl“ nennt keine Höchstzahl. */
 export function isUnlimited(maximum: number): boolean {
   return maximum >= ANY_NUMBER_OF_ALLIES;
-}
-
-/** Wie viele Wesen der gewählte Platz erlaubt */
-export function summonMaximumOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): number {
-  return dialog.summon === null
-    ? 0
-    : dialog.summon.count + dialog.summon.perSlotAbove * slotsAbove(castLevelOf(level, option));
 }
 
 /** Eine feste Heilung wächst mit dem Platz; gewürfelte bleibt leer. */
@@ -390,7 +380,11 @@ export function castBlocked(
     (entry.needsOption && choice.option === undefined) ||
     choice.targetIds.length > maximumTargetsOf(dialog, entry.level, choice.option) ||
     (choice.targetIds.length > 0 && missesTargetChoice(dialog, choice)) ||
-    (dialog.summon !== null && !isValidSummon(summonMaximumOf(dialog, entry.level, choice.option), choice))
+    (dialog.summon !== null &&
+      !isValidSummon(
+        summonMaximumOf(dialog.summon, { level: entry.level, option: choice.option, creatureId: choice.creatureId }),
+        choice,
+      ))
   );
 }
 

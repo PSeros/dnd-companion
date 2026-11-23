@@ -77,11 +77,13 @@ export function SpeciesStep({ draft, options, resolved, onChange }: StepProps) {
   );
 }
 
+type IncreaseProps = Pick<StepProps, 'draft' | 'resolved' | 'onChange'>;
+
 /**
  * Optionale Regel „Herkunft anpassen“: dieselben Beträge auf selbst gewählten Attributen. Bei eigenen Völkern legt
  * man die Erhöhungen ohnehin selbst fest, und wo jedes Attribut schon eine hat (Mensch), gibt es nichts zu verschieben.
  */
-function IncreaseReassignment({ draft, resolved, onChange }: StepProps) {
+function IncreaseReassignment({ draft, resolved, onChange }: IncreaseProps) {
   const t = useTranslations();
   const given = speciesIncreasesAsGiven(resolved);
   const givenCount = ABILITIES.filter((ability) => (given[ability] ?? 0) > 0).length;
@@ -134,7 +136,7 @@ function IncreaseReassignment({ draft, resolved, onChange }: StepProps) {
 }
 
 /** Halbelf & Co.: so viele weitere Attribute wie erlaubt, keines mit fester Erhöhung */
-function SpeciesIncreaseChoice({ draft, resolved, onChange }: StepProps) {
+function SpeciesIncreaseChoice({ draft, resolved, onChange }: IncreaseProps) {
   const t = useTranslations();
   const choice = speciesChoice(resolved);
   if (choice === null) {

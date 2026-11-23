@@ -15,6 +15,8 @@ import {
   type EffectChange,
   NUMERIC_STATS,
   SENSES,
+  type Skill,
+  SKILLS,
   WEAPON_CONDITIONS,
   type WeaponCondition,
 } from '@dnd/domain';
@@ -23,7 +25,7 @@ import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { type ChangeInput, type ChangeKind, changeOf, START_INPUT } from './changeInput';
+import { type ChangeInput, type ChangeKind, changeOf, START_INPUT, withKind } from './changeInput';
 import { CHECK, FIELD, SELECT } from './editorStyles';
 import { effectText } from './effectLabels';
 
@@ -46,7 +48,7 @@ export function ChangesEditor(props: {
   readonly note?: string;
 }) {
   const t = useTranslations();
-  const [input, setInput] = useState<ChangeInput>({ ...START_INPUT, kind: props.kinds[0] ?? 'stat' });
+  const [input, setInput] = useState<ChangeInput>(withKind(START_INPUT, props.kinds[0] ?? 'stat'));
   const set = (changes: Partial<ChangeInput>) => setInput({ ...input, ...changes });
   const next = changeOf(input);
   const Inputs = INPUTS[input.kind];
@@ -79,7 +81,7 @@ export function ChangesEditor(props: {
           label={t('itemEditor.effects.kind')}
           value={input.kind}
           options={props.kinds.map((kind) => [kind, t(`itemEditor.effects.kinds.${kind}`)])}
-          onChange={(kind) => set({ kind })}
+          onChange={(kind) => setInput(withKind(input, kind))}
         />
         <Inputs input={input} onChange={set} />
         <Button
@@ -117,6 +119,10 @@ const INPUTS: Readonly<Record<ChangeKind, (props: InputsProps) => ReactNode>> = 
   conditionImmunity: ConditionInputs,
   weaponDamageDice: WeaponDiceInputs,
   weaponBonus: WeaponBonusInputs,
+  minimumRoll: MinimumRollInputs,
+  halfProficiency: HalfProficiencyInputs,
+  criticalRange: (props) => <TextField field="value" label="criticalFace" {...props} />,
+  autoFail: ScopeInputs,
 };
 
 function StatInputs({ input, onChange }: InputsProps) {
@@ -150,6 +156,40 @@ function RollModeInputs(props: InputsProps) {
         value={props.input.mode}
         options={(['advantage', 'disadvantage'] as const).map((mode) => [mode, t(`modes.${mode}`)])}
         onChange={(mode) => props.onChange({ mode })}
+      />
+      <ScopeInputs {...props} />
+    </>
+  );
+}
+
+function MinimumRollInputs(props: InputsProps) {
+  const t = useTranslations('itemEditor.effects');
+  return (
+    <>
+      <TextField field="value" label="minimumFace" {...props} />
+      <ScopeInputs {...props} />
+      <label className={`${CHECK} pb-2`}>
+        <input
+          type="checkbox"
+          checked={props.input.proficientOnly}
+          onChange={(event) => props.onChange({ proficientOnly: event.target.checked })}
+          className="size-4 accent-primary"
+        />
+        {t('proficientOnly')}
+      </label>
+    </>
+  );
+}
+
+function HalfProficiencyInputs(props: InputsProps) {
+  const t = useTranslations('itemEditor.effects');
+  return (
+    <>
+      <Choice
+        label={t('rounding')}
+        value={props.input.rounding}
+        options={(['down', 'up'] as const).map((rounding) => [rounding, t(`roundings.${rounding}`)])}
+        onChange={(rounding) => props.onChange({ rounding })}
       />
       <ScopeInputs {...props} />
     </>
@@ -283,8 +323,10 @@ function WeaponBonusInputs(props: InputsProps) {
   );
 }
 
+/** Bei Attributswürfen auch eine Fertigkeit; sie legt das Attribut fest, darum fällt das Attributfeld dann weg. */
 function ScopeInputs({ input, onChange }: InputsProps) {
   const t = useTranslations();
+  const skillChosen = input.test === 'abilityCheck' && input.skill !== 'any';
   return (
     <>
       <Choice
@@ -293,15 +335,30 @@ function ScopeInputs({ input, onChange }: InputsProps) {
         options={(['all', ...D20_TESTS] as const).map((test) => [test, t(`itemEditor.effects.tests.${test}`)])}
         onChange={(test) => onChange({ test })}
       />
-      <Choice
-        label={t('itemEditor.effects.ability')}
-        value={input.ability}
-        options={[
-          ['any', t('itemEditor.effects.anyAbility')],
-          ...ABILITIES.map((ability): [Ability, string] => [ability, t(`attributes.${ability}`)]),
-        ]}
-        onChange={(ability) => onChange({ ability })}
-      />
+      {input.test === 'abilityCheck' && (
+        <Choice
+          label={t('itemEditor.effects.skill')}
+          value={input.skill}
+          options={[
+            ['any', t('itemEditor.effects.anySkill')],
+            ...SKILLS.map((skill): [Skill, string] => [skill, t(`skills.${skill}`)]).toSorted((first, second) =>
+              first[1].localeCompare(second[1], 'de'),
+            ),
+          ]}
+          onChange={(skill) => onChange({ skill })}
+        />
+      )}
+      {!skillChosen && (
+        <Choice
+          label={t('itemEditor.effects.ability')}
+          value={input.ability}
+          options={[
+            ['any', t('itemEditor.effects.anyAbility')],
+            ...ABILITIES.map((ability): [Ability, string] => [ability, t(`attributes.${ability}`)]),
+          ]}
+          onChange={(ability) => onChange({ ability })}
+        />
+      )}
       <Choice
         label={t('itemEditor.effects.against')}
         value={input.against}

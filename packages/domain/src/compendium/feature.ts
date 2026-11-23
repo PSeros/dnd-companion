@@ -9,6 +9,7 @@ import type { CharacterClass } from './characterClass';
 import type { ContentSource } from './contentSource';
 import { type EntryMechanics, hasEntryMechanics, NO_ENTRY_MECHANICS } from './entryMechanics';
 import { slugify } from './slug';
+import type { SpellcastingClass } from './spell';
 
 /**
  * Klassen- und Unterklassenmerkmale, Volks-/Speziesmerkmale, Talente und Hintergrundmerkmale – im Katalog
@@ -71,7 +72,22 @@ export type ChoiceSource =
   /** Übung in Fertigkeiten: aus `from`, ohne Liste in jeder (Vielseitigkeit) */
   | { readonly kind: 'skills'; readonly from: readonly Skill[] | null }
   /** Übung im Rettungswurf des gewählten Attributs (Widerstandsfähig) */
-  | { readonly kind: 'savingThrows'; readonly from: readonly Ability[] | null };
+  | { readonly kind: 'savingThrows'; readonly from: readonly Ability[] | null }
+  | SpellsChoiceSource;
+
+/**
+ * Zauber aus einer Klassenliste (Eingeweihter der Magie): eine Liste aus `lists`, das Attribut aus `abilities` (null:
+ * das der Liste), dann `cantrips` Zaubertricks und `spells` Zauber des Grades `spellLevel`. Das Merkmal gewährt die
+ * gewählten: Zaubertricks beliebig oft, Zauber einmal je lange Rast ohne Platz.
+ */
+export interface SpellsChoiceSource {
+  readonly kind: 'spells';
+  readonly lists: readonly SpellcastingClass[];
+  readonly abilities: readonly Ability[] | null;
+  readonly cantrips: number;
+  readonly spells: number;
+  readonly spellLevel: number;
+}
 
 /** Expertise und Fertigkeitswahlen wählt man bei den Übungen; ihre Picks sind Fertigkeiten. */
 export function choosesSkills(source: ChoiceSource): boolean {

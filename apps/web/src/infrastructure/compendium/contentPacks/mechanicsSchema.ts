@@ -10,6 +10,7 @@ import {
   FEAT_CATEGORIES,
   MAX_SPELL_LEVEL,
   RECHARGE_TRIGGERS,
+  SPELLCASTING_CLASSES,
   REST_KINDS,
   SKILLS,
   STAT_OPERATIONS,
@@ -101,19 +102,34 @@ export const choiceSchema = z
     skills: z.union([z.array(z.enum(SKILLS)).min(1), z.literal('any')]).optional(),
     /** Übung im Rettungswurf des gewählten Attributs (Widerstandsfähig): aus dieser Liste oder `any` */
     savingThrows: z.union([z.array(z.enum(ABILITIES)).min(1), z.literal('any')]).optional(),
+    /**
+     * Zauber aus einer Klassenliste (Eingeweihter der Magie): `lists`, Zaubertricks, Zauber des Grades `level`
+     * (Standard 1); `abilities` zur Wahl, sonst das Attribut der Liste
+     */
+    spells: z
+      .strictObject({
+        lists: z.array(z.enum(SPELLCASTING_CLASSES)).min(1).max(SPELLCASTING_CLASSES.length),
+        abilities: z.array(z.enum(ABILITIES)).min(1).optional(),
+        cantrips: z.int().min(0).max(MAX_COUNT),
+        spells: z.int().min(0).max(MAX_COUNT),
+        level: z.int().min(1).max(9).default(1),
+      })
+      .optional(),
     /** Nur einige Optionen der Liste, z. B. die Kampfstile des Paladins */
     names: z.array(name).min(1).optional(),
-    count: countSchema,
+    /** Bei `spells` ergibt sich die Anzahl aus der Wahl selbst. */
+    count: countSchema.optional(),
     /** Mit jedem Stufenaufstieg darf eine Wahl getauscht werden. */
     swappable: z.boolean().default(false),
   })
   .refine(
     (choice) =>
-      [choice.from, choice.feats, choice.expertise, choice.skills, choice.savingThrows].filter(
+      [choice.from, choice.feats, choice.expertise, choice.skills, choice.savingThrows, choice.spells].filter(
         (source) => source !== undefined,
       ).length === 1,
-    { message: 'genau eins von from, feats, expertise, skills oder savingThrows angeben' },
-  );
+    { message: 'genau eins von from, feats, expertise, skills, savingThrows oder spells angeben' },
+  )
+  .refine((choice) => choice.spells !== undefined || choice.count !== undefined, { message: 'count fehlt' });
 
 const WEAPON_VALUES = ['weaponAttack', 'weaponDamage'] as const;
 

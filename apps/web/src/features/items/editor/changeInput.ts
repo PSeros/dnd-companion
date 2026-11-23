@@ -8,8 +8,10 @@ import type {
   DamageType,
   EffectChange,
   EffectCondition,
+  HalfRounding,
   NumericStat,
   Sense,
+  Skill,
   SpecialMovementMode,
   StatOperation,
   WeaponCondition,
@@ -27,6 +29,10 @@ export const CHANGE_KINDS = [
   'conditionImmunity',
   'weaponDamageDice',
   'weaponBonus',
+  'minimumRoll',
+  'halfProficiency',
+  'criticalRange',
+  'autoFail',
 ] as const;
 export type ChangeKind = (typeof CHANGE_KINDS)[number];
 
@@ -41,6 +47,8 @@ export interface ChangeInput {
   readonly dice: string;
   readonly test: D20TestKind | 'all';
   readonly ability: Ability | 'any';
+  /** Nur bei Attributswürfen: eine Fertigkeit statt des ganzen Attributs (+1 auf Wahrnehmung) */
+  readonly skill: Skill | 'any';
   /** Gilt nur gegen das hier und ist dann ein Hinweis am Wurf */
   readonly against: D20Threat | 'none';
   readonly mode: 'advantage' | 'disadvantage';
@@ -59,6 +67,9 @@ export interface ChangeInput {
   readonly onNatural20: boolean;
   readonly attack: string;
   readonly damage: string;
+  readonly rounding: HalfRounding;
+  /** Mindestwurf nur bei Würfen, in denen der Charakter geübt ist (Verlässliches Talent) */
+  readonly proficientOnly: boolean;
 }
 
 export const START_INPUT: ChangeInput = {
@@ -70,6 +81,7 @@ export const START_INPUT: ChangeInput = {
   dice: '1W4',
   test: 'savingThrow',
   ability: 'any',
+  skill: 'any',
   against: 'none',
   mode: 'advantage',
   defense: 'resistance',
@@ -84,6 +96,8 @@ export const START_INPUT: ChangeInput = {
   onNatural20: false,
   attack: '0',
   damage: '2',
+  rounding: 'down',
+  proficientOnly: false,
 };
 
 /** „1W4“, für Abzüge „-1W4“ (Schwächen) */
@@ -130,7 +144,33 @@ const BUILDERS: Readonly<Record<ChangeKind, (input: ChangeInput) => EffectChange
     damage: whole(input.damage),
     when: input.weapons === 'any' ? 'meleeWeapon' : input.weapons,
   }),
+  minimumRoll: (input) =>
+    withD20Face(input, (value) => ({
+      kind: 'minimumRoll',
+      scope: scopeOf(input),
+      value,
+      proficientOnly: input.proficientOnly,
+    })),
+  halfProficiency: (input) => ({ kind: 'halfProficiency', scope: scopeOf(input), rounding: input.rounding }),
+  criticalRange: (input) => withD20Face(input, (minimum) => ({ kind: 'criticalRange', minimum })),
+  autoFail: (input) => ({ kind: 'autoFail', scope: scopeOf(input) }),
 };
+
+/** Was eine Art beim Wechsel vorschlägt: Mindestwurf 10, kritisch ab 19 */
+const KIND_DEFAULTS: Readonly<Partial<Record<ChangeKind, Partial<ChangeInput>>>> = {
+  minimumRoll: { value: '10' },
+  criticalRange: { value: '19' },
+};
+
+export function withKind(input: ChangeInput, kind: ChangeKind): ChangeInput {
+  return { ...input, kind, ...KIND_DEFAULTS[kind] };
+}
+
+/** Eine Augenzahl des W20 von 2 bis 20; sonst null */
+function withD20Face(input: ChangeInput, build: (face: number) => EffectChange): EffectChange | null {
+  const face = whole(input.value);
+  return face >= 2 && face <= 20 ? build(face) : null;
+}
 
 function withDice(input: ChangeInput, pattern: RegExp, build: (dice: string) => EffectChange): EffectChange | null {
   const dice = input.dice.trim().toUpperCase().replace('−', '-');
@@ -143,12 +183,20 @@ function maximumOf(input: ChangeInput): { readonly maximum?: number } {
   return input.operation === 'add' && input.maximum.trim() !== '' && maximum > 0 ? { maximum } : {};
 }
 
+/** Eine Fertigkeit gibt es nur bei Attributswürfen; sie legt das Attribut schon fest. */
 function scopeOf(input: ChangeInput): D20Scope {
+  if (input.test === 'abilityCheck' && input.skill !== 'any') {
+    return { test: 'abilityCheck', skill: input.skill, ...againstOf(input) };
+  }
   return {
     ...(input.test === 'all' ? {} : { test: input.test }),
     ...(input.ability === 'any' ? {} : { ability: input.ability }),
-    ...(input.against === 'none' ? {} : { against: input.against }),
+    ...againstOf(input),
   };
+}
+
+function againstOf(input: ChangeInput): Pick<D20Scope, 'against'> {
+  return input.against === 'none' ? {} : { against: input.against };
 }
 
 function whole(text: string): number {

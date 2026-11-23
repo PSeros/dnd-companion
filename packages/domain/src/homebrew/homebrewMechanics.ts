@@ -7,6 +7,8 @@ const MAX_ACTIONS = 8;
 const MAX_TOGGLES = 6;
 const MAX_ENTRIES = 20;
 const MAX_TARGETS = 99;
+/** 24 Stunden */
+const MAX_ROUNDS = 14_400;
 const MAX_NAME_LENGTH = 80;
 /** „1W4“ oder „-1W4“ (Schwächen) */
 const DICE = /^-?\d{1,2}W\d{1,3}$/;
@@ -48,7 +50,14 @@ function validEntryMechanics(mechanics: EntryMechanics): EntryMechanics {
   check(mechanics.toggles.length <= MAX_TOGGLES, `höchstens ${MAX_TOGGLES} Schalter`);
   check(mechanics.grants.spells.length <= MAX_ENTRIES, `höchstens ${MAX_ENTRIES} gewährte Zauber`);
   mechanics.actions.forEach(checkAction);
-  mechanics.toggles.forEach((toggle) => checkChanges(toggle.changes));
+  mechanics.toggles.forEach((toggle) => {
+    checkChanges(toggle.changes);
+    check(
+      toggle.rounds === undefined ||
+        (Number.isInteger(toggle.rounds) && toggle.rounds >= 1 && toggle.rounds <= MAX_ROUNDS),
+      'Schalter laufen 1 Runde bis 24 Stunden',
+    );
+  });
   mechanics.grants.spells.forEach((spell) => checkName(spell.name));
   return mechanics;
 }

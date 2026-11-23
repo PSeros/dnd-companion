@@ -8,6 +8,7 @@ import {
   type RechargeTrigger,
 } from '@dnd/domain';
 import { firstParam, type SearchParamValues } from '../../compendium/urlParams';
+import { remainingDurationOf } from '../../shared/durations';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
 
@@ -147,12 +148,19 @@ export function durationText(effect: Effect, t: Translate): string {
   }
   switch (duration.kind) {
     case 'rounds':
-      return t('characters.sheet.duration.rounds', { count: duration.remaining });
+      return remainingText(duration.remaining, t);
     case 'untilRest':
       return t(`characters.sheet.duration.${duration.rest}`);
     case 'untilRemoved':
       return t('characters.sheet.duration.untilRemoved');
   }
+}
+
+function remainingText(rounds: number, t: Translate): string {
+  const remaining = remainingDurationOf(rounds);
+  return remaining.unit === 'hours' && remaining.minutes > 0
+    ? t('characters.sheet.duration.hoursMinutes', { count: remaining.count, minutes: remaining.minutes })
+    : t(`characters.sheet.duration.${remaining.unit}`, { count: remaining.count });
 }
 
 /** Merkmale einer Gruppe; ohne Wahl alle, in der Reihenfolge Klasse → Unterklasse → Volk → Hintergrund → Talent */

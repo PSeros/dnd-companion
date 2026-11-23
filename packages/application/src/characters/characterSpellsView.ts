@@ -8,10 +8,12 @@ import {
   type Feature,
   type GrantedSpellUses,
   grantPoolId,
+  isSpellPick,
   isSpellReady,
   type Item,
   type ItemPower,
   type Monster,
+  picksOf,
   preparedSpellNames,
   type ResolvedBuild,
   resolveBuild,
@@ -19,8 +21,10 @@ import {
   type Spell,
   type SpellcastingClassSummary,
   spellcastingSummaries,
+  spellSourceOf,
   summonActionOf,
   summonCandidates,
+  summonCandidatesFor,
 } from '@dnd/domain';
 import { type MonsterSummary, monsterSummary } from '../compendium/searchMonsters';
 
@@ -34,6 +38,8 @@ export interface CharacterSpellView {
   readonly summons: readonly MonsterSummary[];
   /** Das Merkmal, das den Zauber immer vorbereitet hält (Domänenzauber); null bei selbst gewählten */
   readonly grantedBy: string | null;
+  /** Der eigene Vorrat, aus dem ein Talent den Zauber ohne Platz wirkt (Eingeweihter der Magie: 1× je lange Rast) */
+  readonly freePoolId?: string;
 }
 
 export interface CharacterSpellsView {
@@ -68,6 +74,10 @@ export function characterSpellsView(
       spells: context.spells,
       edition: character.edition,
     }).map(({ entry, featureName }) => viewOf(entry, featureName)),
+    ...chosenByFeatures(resolved).map(({ entry, featureName, freePoolId }) => ({
+      ...viewOf(entry, featureName),
+      ...(freePoolId === null ? {} : { freePoolId }),
+    })),
   ];
   return {
     classes,
@@ -111,6 +121,37 @@ function preparedByFeatures(
   });
 }
 
+/**
+ * Zauber aus einer Zauberwahl (Eingeweihter der Magie) stehen unter dem Namen der Wahl, mit dem SG und Angriff ihres
+ * Attributs; Zauber ab dem 1. Grad gehen auch aus dem eigenen Vorrat.
+ */
+function chosenByFeatures(resolved: ResolvedBuild): {
+  readonly entry: CharacterSpell;
+  readonly featureName: string;
+  readonly freePoolId: string | null;
+}[] {
+  return resolved.features.flatMap(({ feature }) => {
+    if (feature.choice?.source.kind !== 'spells') {
+      return [];
+    }
+    const picks = picksOf(resolved.build, feature.id);
+    const className = spellSourceOf(feature, { picks, classes: resolved.catalog.classes })?.name ?? feature.name;
+    return picks.filter(isSpellPick).map((pick) => {
+      const level = pick.level ?? 0;
+      return {
+        entry: {
+          spell: { id: pick.id, name: pick.name, level },
+          className,
+          prepared: true,
+          alwaysPrepared: true,
+        },
+        featureName: feature.name,
+        freePoolId: level > 0 ? grantPoolId(feature.id, pick.name) : null,
+      };
+    });
+  });
+}
+
 interface PreparedContext {
   readonly known: readonly CharacterSpell[];
   readonly spells: readonly Spell[];
@@ -140,7 +181,7 @@ function summonsOf(
   const action = spell === null ? null : summonActionOf(spell.mechanics);
   return action === null
     ? []
-    : summonCandidates(context.monsters, { names: action.creatures, edition: context.edition }).map(monsterSummary);
+    : summonCandidatesFor(context.monsters, { action, edition: context.edition }).map(monsterSummary);
 }
 
 /** Ein Zauber, den ein Merkmal gewährt, samt dem Vorrat, aus dem er kommt */

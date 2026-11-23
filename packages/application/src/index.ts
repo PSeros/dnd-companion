@@ -55,6 +55,7 @@ export {
 export { type ComradeCompanionView, type ComradeView, GetComrades } from './campaigns/getComrades';
 export type { HeroHealth } from './campaigns/heroHealth';
 export type { HeroStats } from './campaigns/heroStats';
+export { PassTime, type PassTimeInput } from './campaigns/passTime';
 export { RemoveMember, type RemoveMemberInput } from './campaigns/removeMember';
 export { type BackgroundView, GetBackground } from './compendium/getBackground';
 export { type ClassView, GetClass } from './compendium/getClass';

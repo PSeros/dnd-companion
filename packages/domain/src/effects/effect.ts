@@ -60,8 +60,23 @@ export interface TurnBoundaryEvent {
 }
 
 export function effectsAfterTurnBoundary(effects: readonly Effect[], event: TurnBoundaryEvent): EffectExpiry {
-  const ticked = effects.map((effect) => (ticksOn(effect, event) ? countDown(effect) : effect));
-  return partition(ticked, (effect) => effect.duration.kind === 'rounds' && effect.duration.remaining <= 0);
+  const ticked = effects.map((effect) => (ticksOn(effect, event) ? countDown(effect, 1) : effect));
+  return partition(ticked, runOut);
+}
+
+/** 1 Runde = 6 Sekunden */
+export const ROUNDS_PER_MINUTE = 10;
+export const ROUNDS_PER_HOUR = 600;
+
+/**
+ * Verstrichene Zeit, die die SL einträgt: Jede Dauer in Runden läuft um so viele Runden herunter, gleich an wessen Zug
+ * sie hängt.
+ */
+export function effectsAfterTime(effects: readonly Effect[], rounds: number): EffectExpiry {
+  return partition(
+    effects.map((effect) => countDown(effect, rounds)),
+    runOut,
+  );
 }
 
 export function ticksOn(effect: Effect, event: TurnBoundaryEvent): boolean {
@@ -69,10 +84,14 @@ export function ticksOn(effect: Effect, event: TurnBoundaryEvent): boolean {
   return duration.kind === 'rounds' && duration.anchorId === event.anchorId && duration.tickOn === event.boundary;
 }
 
-function countDown(effect: Effect): Effect {
+function countDown(effect: Effect, rounds: number): Effect {
   return effect.duration.kind === 'rounds'
-    ? { ...effect, duration: { ...effect.duration, remaining: effect.duration.remaining - 1 } }
+    ? { ...effect, duration: { ...effect.duration, remaining: effect.duration.remaining - rounds } }
     : effect;
+}
+
+function runOut({ duration }: Effect): boolean {
+  return duration.kind === 'rounds' && duration.remaining <= 0;
 }
 
 export function effectsAfterRest(effects: readonly Effect[], rest: RestKind): EffectExpiry {

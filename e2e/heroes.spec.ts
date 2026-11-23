@@ -1,5 +1,5 @@
 import { type Browser, expect, type Page, test, type TestInfo } from '@playwright/test';
-import { addPreparedSpell } from './database';
+import { addPreparedSpell, setEffects } from './database';
 import { aUser, createCampaign, createHighElfWizard, registerViaPage } from './support';
 
 async function newPage(browser: Browser): Promise<Page> {
@@ -235,6 +235,36 @@ test.describe('Helden im Abenteuer', () => {
       .getByRole('complementary', { name: 'Charakterkarte' })
       .getByRole('button', { name: 'Konzentration beenden' })
       .click();
+    await expect(badge).toBeHidden({ timeout: LIVE_TIMEOUT_MS });
+  });
+
+  test('Given Segnen mit noch 8 Runden auf Elaria, When die SL 1 Minute einträgt, Then ist es von ihrem Bogen verschwunden', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, lyraUser, campaignUrl, sheetUrl } = await aTableWithElaria(browser, testInfo);
+    await setEffects(lyraUser, [
+      {
+        id: 'segnen',
+        name: 'Segnen',
+        source: 'spell',
+        changes: [],
+        duration: { kind: 'rounds', remaining: 8, total: 10, tickOn: 'startOfTurn', anchorId: 'elaria' },
+      },
+    ]);
+    await lyra.goto(sheetUrl);
+    const badge = lyra
+      .getByRole('complementary', { name: 'Charakterkarte' })
+      .getByRole('button', { name: 'Segnen öffnen' });
+    await expect(badge).toBeVisible();
+
+    await gm.goto(`${campaignUrl}/heroes`);
+    await gm.getByRole('button', { name: 'Zeit vergeht' }).click();
+    const dialog = gm.getByRole('dialog', { name: 'Zeit vergeht' });
+    await dialog.getByLabel('Wie lange').fill('1');
+    await dialog.getByLabel('Einheit').selectOption({ label: 'Minuten' });
+    await dialog.getByRole('button', { name: 'Eintragen' }).click();
+    await expect(dialog.getByText('Eingetragen')).toBeVisible();
+
     await expect(badge).toBeHidden({ timeout: LIVE_TIMEOUT_MS });
   });
 });

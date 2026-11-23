@@ -1,10 +1,12 @@
 import { type ClassTable, classTableValue } from '../compendium/classDescription';
 import { ABILITIES, type Ability } from '../abilities/abilityScore';
-import type { ChoiceCount, ChoiceSource, Feature, FeatureChoice } from '../compendium/feature';
+import type { ChoiceCount, ChoiceSource, Feature, FeatureChoice, SpellsChoiceSource } from '../compendium/feature';
 import { type Skill, SKILLS } from '../proficiency/skill';
+import { SPELLCASTING_CLASSES as SPELL_LIST_KEYS, type SpellcastingClass } from '../compendium/spell';
 import type { CharacterBuild, ChoicePick, FeatureSelection } from './characterBuild';
 import type { CharacterFeatureGroup } from './characterFeatures';
 import { featureLevel, type ResolvedBuild, savingThrowProficienciesOf, skillProficienciesOf } from './resolvedBuild';
+import { abilityPick, listPick, spellChoiceComplete, spellChoiceSize } from './spellChoice';
 
 /** Ein Merkmal mit Wahl, so wie es auf der erreichten Stufe dasteht */
 export interface ChoiceDemand {
@@ -42,7 +44,10 @@ export function choiceDemands(resolved: ResolvedBuild): ChoiceDemand[] {
         feature,
         group,
         choice,
-        count: countAt(choice.count, { level, table: tableOf(resolved, feature) }),
+        count:
+          choice.source.kind === 'spells'
+            ? spellChoiceSize(choice.source)
+            : countAt(choice.count, { level, table: tableOf(resolved, feature) }),
         picks: picksOf(resolved.build, feature.id),
         options: optionsOf(choice.source, context).filter(open),
         widerOptions: widerOptionsOf(choice.source, context).filter(open),
@@ -51,8 +56,14 @@ export function choiceDemands(resolved: ResolvedBuild): ChoiceDemand[] {
   });
 }
 
-/** So viele wie erlaubt (oder alle, die es gibt), jede aus der Auswahl; auch über „Auch andere“ gewählt */
+/**
+ * So viele wie erlaubt (oder alle, die es gibt), jede aus der Auswahl; auch über „Auch andere“ gewählt. Eine Zauberwahl
+ * zählt ihre Zauber nach Grad, die Liste der Zauber prüft sie nicht (wie „Auch Zauber anderer Klassen“).
+ */
 export function choiceComplete(demand: ChoiceDemand): boolean {
+  if (demand.choice.source.kind === 'spells') {
+    return demand.picks.length <= demand.count && spellChoiceComplete(demand.choice.source, demand.picks);
+  }
   const allowed = new Set(demand.widerOptions.map(({ id }) => id));
   const { length } = demand.picks;
   return (
@@ -126,7 +137,9 @@ function optionsOf(source: ChoiceSource, context: OptionsContext): ChoicePick[] 
     case 'skills':
       return untrainedSkills(source.from ?? SKILLS, context).map(skillPick);
     case 'savingThrows':
-      return untrainedSaves(source.from ?? ABILITIES, context).map(abilityPick);
+      return untrainedSaves(source.from ?? ABILITIES, context).map(savePick);
+    case 'spells':
+      return spellListOptions(source, context);
   }
 }
 
@@ -144,8 +157,29 @@ function widerOptionsOf(source: ChoiceSource, context: OptionsContext): ChoicePi
     case 'skills':
       return untrainedSkills(SKILLS, context).map(skillPick);
     case 'savingThrows':
-      return untrainedSaves(ABILITIES, context).map(abilityPick);
+      return untrainedSaves(ABILITIES, context).map(savePick);
+    case 'spells':
+      return spellListOptions(source, context);
   }
+}
+
+/** Die Listen (beim Herkunftstalent nur die des Hintergrunds) und, wo verlangt, die Attribute */
+function spellListOptions(source: SpellsChoiceSource, context: OptionsContext): ChoicePick[] {
+  const preset = presetListOf(context);
+  const lists = preset === null ? source.lists : source.lists.filter((list) => list === preset);
+  return [...lists.map(listPick), ...(source.abilities ?? []).map(abilityPick)];
+}
+
+/** Ein Hintergrund nennt das Herkunftstalent mit seiner Liste: „Eingeweihter der Magie (Kleriker)“ */
+function presetListOf(context: OptionsContext): SpellcastingClass | null {
+  const { resolved, featureId } = context;
+  const feature = resolved.features.find((owned) => owned.feature.id === featureId)?.feature;
+  const label = resolved.background?.feat?.match(/^(.+?)\s*\((.+)\)$/);
+  if (feature === undefined || label?.[1] !== feature.name) {
+    return null;
+  }
+  const key = resolved.catalog.classes.find(({ name }) => name === label[2])?.key;
+  return SPELL_LIST_KEYS.find((list) => list === key) ?? null;
 }
 
 /** Was die Klasse oder ein anderes Merkmal schon an Rettungswürfen übt, steht nicht noch einmal zur Wahl. */
@@ -155,7 +189,7 @@ function untrainedSaves(candidates: readonly Ability[], context: OptionsContext)
   return candidates.filter((ability) => !trained.has(ability));
 }
 
-function abilityPick(ability: Ability): ChoicePick {
+function savePick(ability: Ability): ChoicePick {
   return { id: ability, name: ability };
 }
 

@@ -18,7 +18,7 @@ import { CHANGE_KINDS } from '../../items/editor/changeInput';
 import { ChangesEditor } from '../../items/editor/ChangesEditor';
 import { CHECK, FIELD } from '../../items/editor/editorStyles';
 import { ChipGroup } from '../../items/editor/WeaponFields';
-import { Choice, ChipToggles, NumberField } from './fields';
+import { Choice, ChipToggles, NumberField, RoundsField } from './fields';
 import { ANY_CREATURE, type MechanicsOwner, removedAt, replacedAt } from './mechanicsDraft';
 
 type Action<K extends ItemAction['kind']> = Extract<ItemAction, { readonly kind: K }>;
@@ -422,7 +422,7 @@ function TargetsField(props: {
   );
 }
 
-type DurationMode = 'rounds' | 'longRest' | 'untilEnded';
+type DurationMode = 'limited' | 'longRest' | 'untilEnded';
 
 function DurationField(props: {
   readonly duration: ActionDuration;
@@ -431,11 +431,11 @@ function DurationField(props: {
   const t = useTranslations('homebrew.mechanics');
   const { duration } = props;
   const mode: DurationMode =
-    duration.rounds !== null ? 'rounds' : duration.endsOnRest === undefined ? 'untilEnded' : 'longRest';
+    duration.rounds !== null ? 'limited' : duration.endsOnRest === undefined ? 'untilEnded' : 'longRest';
   const switchTo = (next: DurationMode) => {
     const base = { concentration: duration.concentration };
     props.onChange(
-      next === 'rounds'
+      next === 'limited'
         ? { ...base, rounds: 10 }
         : { ...base, rounds: null, ...(next === 'longRest' ? { endsOnRest: 'longRest' } : {}) },
     );
@@ -445,7 +445,7 @@ function DurationField(props: {
       <span className="text-xs text-muted-foreground">{t('duration')}</span>
       <ChipGroup
         label={t('duration')}
-        options={(['rounds', 'longRest', 'untilEnded'] as const).map((value) => ({
+        options={(['limited', 'longRest', 'untilEnded'] as const).map((value) => ({
           value,
           label: t(`durationModes.${value}`),
         }))}
@@ -454,12 +454,7 @@ function DurationField(props: {
       />
       <div className="flex flex-wrap items-end gap-3">
         {duration.rounds !== null && (
-          <NumberField
-            label={t('rounds')}
-            value={duration.rounds}
-            range={[1, 14_400]}
-            onChange={(rounds) => props.onChange({ ...duration, rounds })}
-          />
+          <RoundsField rounds={duration.rounds} onChange={(rounds) => props.onChange({ ...duration, rounds })} />
         )}
         <label className={`${CHECK} pb-2`}>
           <input

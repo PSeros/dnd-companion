@@ -23,6 +23,7 @@ export function OptionsStep({ input, draft, comparison, onChange }: LevelUpStepP
     <FeatureChoiceList
       demands={comparison.choices}
       locked={locked}
+      spells={input.spells}
       onChange={(selection) => onChange(withFeatureChoice(draft, selection))}
     />
   );

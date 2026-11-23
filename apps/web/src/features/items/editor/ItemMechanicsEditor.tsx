@@ -112,8 +112,8 @@ export function ItemMechanicsEditor(props: {
             onRemove={() => set({ toggles: removedAt(draft.toggles, index) })}
           >
             <ToggleFields
-              changes={toggle.changes}
-              onChange={(changes) => set({ toggles: replacedAt(draft.toggles, index, { changes }) })}
+              toggle={toggle}
+              onChange={(next) => set({ toggles: replacedAt(draft.toggles, index, next) })}
             />
           </Block>
         ))}

@@ -59,7 +59,11 @@ export function mechanicsOf(entry: PackMechanics): Pick<Feature, 'choice' | 'eff
     choice:
       entry.choice === undefined
         ? null
-        : { source: sourceOf(entry.choice), count: countOf(entry.choice.count), swappable: entry.choice.swappable },
+        : {
+            source: sourceOf(entry.choice),
+            count: countOf(entry.choice.count ?? 1),
+            swappable: entry.choice.swappable,
+          },
     effects: (entry.effects ?? []).map((effect) => effectOf(effect, entry.name)),
     uses: entry.uses === undefined ? null : { count: usesCountOf(entry.uses.count), recharge: entry.uses.recharge },
   };
@@ -185,16 +189,25 @@ function sourceOf(choice: PackChoice): ChoiceSource {
   if (choice.expertise === true) {
     return { kind: 'expertise' };
   }
+  return trainingSourceOf(choice) ?? { kind: 'options', origin: choice.from ?? '', names: choice.names ?? null };
+}
+
+/** Übung in Fertigkeiten oder Rettungswürfen, oder Zauber aus einer Liste; null bei anderen Wahlen */
+function trainingSourceOf(choice: PackChoice): ChoiceSource | null {
   if (choice.skills !== undefined) {
     return { kind: 'skills', from: choice.skills === 'any' ? null : choice.skills };
   }
   if (choice.savingThrows !== undefined) {
     return { kind: 'savingThrows', from: choice.savingThrows === 'any' ? null : choice.savingThrows };
   }
-  return { kind: 'options', origin: choice.from ?? '', names: choice.names ?? null };
+  if (choice.spells !== undefined) {
+    const { lists, abilities, cantrips, spells, level } = choice.spells;
+    return { kind: 'spells', lists, abilities: abilities ?? null, cantrips, spells, spellLevel: level };
+  }
+  return null;
 }
 
-function countOf(count: PackChoice['count']): ChoiceCount {
+function countOf(count: NonNullable<PackChoice['count']>): ChoiceCount {
   if (typeof count === 'number') {
     return { kind: 'fixed', count };
   }

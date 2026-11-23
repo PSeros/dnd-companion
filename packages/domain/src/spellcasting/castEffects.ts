@@ -2,12 +2,14 @@ import type { Edition } from '../campaign/edition';
 import type {
   ActionDuration,
   ActionTargets,
+  ChallengeStep,
   EffectAction,
   EffectVariant,
   EntryMechanics,
   HealAction,
   RemoveConditionsAction,
   SummonAction,
+  SummonByChallenge,
   TemporaryHitPointsAmount,
 } from '../compendium/entryMechanics';
 import type { Monster } from '../compendium/monster';
@@ -61,6 +63,29 @@ export function summonCandidates(
   return input.names.flatMap(
     (name) => monsters.find((monster) => monster.name === name && monster.edition === input.edition) ?? [],
   );
+}
+
+/** Wer gerufen werden kann: die genannten Kreaturen oder, nach Herausforderungsgrad, jede passende bis zum höchsten Grad */
+export function summonCandidatesFor(
+  monsters: readonly Monster[],
+  input: { readonly action: SummonAction; readonly edition: Edition },
+): readonly Monster[] {
+  const { byChallenge } = input.action;
+  if (byChallenge === undefined) {
+    return summonCandidates(monsters, { names: input.action.creatures, edition: input.edition });
+  }
+  const ceiling = highestChallenge(byChallenge);
+  return monsters.filter(
+    (monster) =>
+      monster.edition === input.edition &&
+      byChallenge.types.includes(monster.type) &&
+      monster.challengeRating <= ceiling,
+  );
+}
+
+function highestChallenge({ options, higherSlots }: SummonByChallenge): number {
+  const bonus = Math.max(0, ...higherSlots.map(({ challengeBonus }) => challengeBonus));
+  return Math.max(...options.map(({ maxChallenge }) => maxChallenge)) + bonus;
 }
 
 /** Ohne Platz (Ritual, Zaubertrick) bleibt es bei der Grundzahl; „Selbst“ erreicht immer nur einen. */
@@ -150,8 +175,33 @@ export function fixedHealing(heal: HealAction, cast: CastLevel): number | null {
 }
 
 /** Wie viele Wesen der Platz erlaubt */
-export function summonMaximum(summon: SummonAction, cast: CastLevel): number {
-  return summon.count + (summon.perSlotAbove ?? 0) * slotsAbove(cast);
+/**
+ * Wie viele Wesen der Platz erlaubt. Nach Herausforderungsgrad hängt das an der Kreatur: die beste Möglichkeit, deren
+ * HG sie erreicht (ein Wolf mit HG ¼ kommt zu acht); ohne gewählte Kreatur die größte Zahl überhaupt, ohne passende 0.
+ */
+export function summonMaximum(
+  summon: SummonAction,
+  input: { readonly cast: CastLevel; readonly challengeRating: number | null },
+): number {
+  const { byChallenge } = summon;
+  if (byChallenge === undefined) {
+    return summon.count + (summon.perSlotAbove ?? 0) * slotsAbove(input.cast);
+  }
+  const step = stepAt(byChallenge, input.cast);
+  const counts = byChallenge.options
+    .filter(
+      ({ maxChallenge }) =>
+        input.challengeRating === null || input.challengeRating <= maxChallenge + step.challengeBonus,
+    )
+    .map(({ count }) => count * step.factor);
+  return Math.max(0, ...counts);
+}
+
+const NO_STEP = { factor: 1, challengeBonus: 0 } as const;
+
+function stepAt({ higherSlots }: SummonByChallenge, cast: CastLevel): Omit<ChallengeStep, 'minSlot'> {
+  const slot = cast.slotLevel ?? cast.spellLevel;
+  return higherSlots.filter(({ minSlot }) => minSlot <= slot).toSorted((a, b) => b.minSlot - a.minSlot)[0] ?? NO_STEP;
 }
 
 /** Was endet: alle genannten Zustände oder nur der gewählte, der dann zur Liste gehören muss */

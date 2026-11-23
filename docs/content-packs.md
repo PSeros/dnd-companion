@@ -100,8 +100,17 @@ Eintrag nur den Text eines SRD-Eintrags gleicher Kennung, behält er dessen Mech
 |           | `{ feats: fightingStyle, count: 1 }` · `{ expertise: true, count: 2 }`                     | Talente einer Kategorie · Expertise in geübten Fertigkeiten                                                                                |
 |           | `{ skills: [nature, survival], count: 1 }` · `{ skills: any, count: 2 }`                   | Übung in Fertigkeiten aus der Liste oder in beliebigen                                                                                     |
 |           | `{ savingThrows: any, count: 1 }`                                                          | Übung im Rettungswurf des gewählten Attributs (Widerstandsfähig); auch als Liste                                                           |
+|           | `{ spells: { lists: [bard, wizard], cantrips: 2, spells: 1 } }`                            | Zauber aus einer gewählten Klassenliste (Eingeweihter der Magie), Attribut der Liste; ohne `count`. Siehe unten                            |
 | `effects` | `[{ armorClass: 1, when: wearingArmor }]`                                                  | Liste von Wirkungen, je **ein** Wert (siehe unten)                                                                                         |
 | `uses`    | `{ count: proficiencyBonus, recharge: longRest }`                                          | Anwendungen zum Abhaken; `count` auch Zahl oder `{ ability: charisma, bonus: 1, minimum: 1 }`; `recharge`: `shortRest`, `longRest`, `dawn` |
+
+Zauberwahl (`spells`): Man wählt eine der `lists` (`bard`, `cleric`, `druid`, `paladin`, `ranger`, `sorcerer`,
+`warlock`, `wizard`), dann `cantrips` Zaubertricks und `spells` Zauber des Grades `level` (Standard 1) aus dieser
+Liste; über „Auch andere“ geht jeder Zauber. Das Attribut ist das der Liste (Barde, Hexenmeister, Paladin, Zauberer:
+Charisma; Druide, Kleriker, Waldläufer: Weisheit; Magier: Intelligenz) oder, mit `abilities: [intelligence, wisdom,
+charisma]`, eins davon zur Wahl. Die Fähigkeit gewährt die gewählten Zauber: Zaubertricks beliebig oft, die übrigen
+einmal je lange Rast ohne Zauberplatz (mit Plätzen auch sonst). Nennt ein Hintergrund das Talent mit Klasse in
+Klammern („Eingeweihter der Magie (Kleriker)“), steht nur diese Liste zur Wahl.
 
 Werte in `effects`:
 

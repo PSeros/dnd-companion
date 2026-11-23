@@ -3,6 +3,7 @@ import {
   type CampaignId,
   type Character,
   type CharacterId,
+  type DerivedSheet,
   castingBlockedByWildShape,
   companionsAfterLongRest,
   concentrationEnded,
@@ -261,15 +262,7 @@ function changeContextOf(character: Character, context: ChangeContextInput): Sta
   const { catalog } = context;
   const resolved = resolveBuild(character.build, catalog);
   const sheet = equippedSheet(character, { catalog, items: context.items, encumbrance: 'standard', form: null }).sheet;
-  const rest: RestContext | null =
-    sheet === null
-      ? null
-      : {
-          ruleset: rulesetFor(character.edition),
-          resources: sheet.resources.map(({ pool }) => pool),
-          hitDice: sheet.hitDice,
-          hitPointMaximum: sheet.hitPoints.maximum,
-        };
+  const rest = restContextOf(character, sheet);
   return {
     pools: rest?.resources ?? [],
     spells: character.spells,
@@ -282,10 +275,22 @@ function changeContextOf(character: Character, context: ChangeContextInput): Sta
     monsters: context.monsters,
     features: resolved.features.map(({ feature }) => feature),
     casterSheet: sheet,
+    characterId: character.id,
     inventory: character.inventory,
     resolveItem: entryResolver(lookupIn(context.items), character.edition),
     spellNamed: context.spellNamed,
   };
+}
+
+function restContextOf(character: Character, sheet: DerivedSheet | null): RestContext | null {
+  return sheet === null
+    ? null
+    : {
+        ruleset: rulesetFor(character.edition),
+        resources: sheet.resources.map(({ pool }) => pool),
+        hitDice: sheet.hitDice,
+        hitPointMaximum: sheet.hitPoints.maximum,
+      };
 }
 
 function lookupIn(items: readonly Item[]): (id: string) => Item | null {

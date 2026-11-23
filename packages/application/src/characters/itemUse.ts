@@ -67,14 +67,14 @@ export function stateAfterItemUse(
 export function stateAfterItemToggle(
   state: CharacterState,
   request: ItemToggleRequest,
-  context: ItemContext,
+  context: ItemContext & { readonly characterId: string },
 ): CharacterState {
   const entry = findEntry(context.inventory, request.entryId);
   const item = context.resolveItem(entry);
   if (item === null) {
     throw new InvalidItemToggleError(request.toggleIndex);
   }
-  return switchItemToggle(state, { entry, item, toggleIndex: request.toggleIndex });
+  return switchItemToggle(state, { entry, item, toggleIndex: request.toggleIndex, anchorId: context.characterId });
 }
 
 export function inventoryAfterItemUse(request: PowerRequest, context: ItemContext): Inventory {

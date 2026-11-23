@@ -47,6 +47,12 @@ export interface FeatureResource {
   readonly recharges: readonly Recharge[];
 }
 
+/** Zaubern ohne Klasse: ein Talent wie Eingeweihter der Magie mit eigenem Attribut */
+export interface SpellSource {
+  readonly name: string;
+  readonly ability: Ability;
+}
+
 /**
  * Der aufgelöste Aufbau eines Charakters: Alle Verweise auf Kompendium-Inhalte (Volk, Klasse, Rüstung …)
  * sind bereits in Zahlen und Änderungen übersetzt. So bleibt die Berechnung rein und unabhängig vom Kompendium.
@@ -68,6 +74,8 @@ export interface SheetInput {
   readonly features: readonly SheetFeature[];
   readonly weaponEffects: readonly WeaponEffect[];
   readonly resources: readonly FeatureResource[];
+  /** SG und Angriff für Zauber aus Talenten; fehlt = keine */
+  readonly spellSources?: readonly SpellSource[];
   /** Manuell gesetzte Werte haben das letzte Wort (z. B. für Homebrew). */
   readonly overrides: Readonly<Partial<Record<NumericStat, number>>>;
 }

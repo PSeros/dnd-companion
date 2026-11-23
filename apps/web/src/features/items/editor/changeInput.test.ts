@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { changeOf, START_INPUT } from './changeInput';
+import { changeOf, START_INPUT, withKind } from './changeInput';
 
 describe('changeOf', () => {
   it('macht aus „1w4“ auf Rettungswürfe einen Würfelbonus wie Segnen', () => {
@@ -73,5 +73,35 @@ describe('changeOf', () => {
       against: 'constructs',
       onNatural20: true,
     });
+  });
+
+  it('Given +1 auf Wahrnehmung, When hinzugefügt wird, Then gilt der Bonus nur für die Fertigkeit', () => {
+    const change = changeOf({
+      ...START_INPUT,
+      kind: 'd20Bonus',
+      test: 'abilityCheck',
+      ability: 'wisdom',
+      skill: 'perception',
+    });
+
+    expect(change).toEqual({ kind: 'd20Bonus', scope: { test: 'abilityCheck', skill: 'perception' }, amount: 1 });
+  });
+
+  it('Given eine Fertigkeit bei Rettungswürfen, When hinzugefügt wird, Then fällt sie weg', () => {
+    const change = changeOf({ ...START_INPUT, kind: 'd20Bonus', test: 'savingThrow', skill: 'perception' });
+
+    expect(change).toEqual({ kind: 'd20Bonus', scope: { test: 'savingThrow' }, amount: 1 });
+  });
+
+  it('Given der Wechsel zu „Kritischer Bereich“, When hinzugefügt wird, Then ist es kritisch ab 19', () => {
+    const change = changeOf(withKind(START_INPUT, 'criticalRange'));
+
+    expect(change).toEqual({ kind: 'criticalRange', minimum: 19 });
+  });
+
+  it('Given W20 mindestens 21, When hinzugefügt werden soll, Then geht es nicht', () => {
+    const change = changeOf({ ...START_INPUT, kind: 'minimumRoll', value: '21' });
+
+    expect(change).toBeNull();
   });
 });

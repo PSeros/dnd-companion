@@ -25,7 +25,7 @@ import {
   removeConditionsFrom,
   type SummonAction,
   summonActionOf,
-  summonCandidates,
+  summonCandidatesFor,
   summonCreature,
   summonMaximum,
   targetsOf,
@@ -265,9 +265,10 @@ function applySummon(party: readonly Character[], action: SummonAction, run: Cas
     return party;
   }
   const { caster, context, now } = run.party;
-  const candidates = summonCandidates(context.monsters, { names: action.creatures, edition: caster.edition });
+  const candidates = summonCandidatesFor(context.monsters, { action, edition: caster.edition });
   const creature = candidates.find(({ id }) => id === summon.creatureId);
-  if (creature === undefined || summon.count < 1 || summon.count > summonMaximum(action, run.level)) {
+  const maximum = summonMaximum(action, { cast: run.level, challengeRating: creature?.challengeRating ?? null });
+  if (creature === undefined || summon.count < 1 || summon.count > maximum) {
     throw new InvalidCastTargetsError();
   }
   const ids = Array.from({ length: summon.count }, () => context.ids.next());

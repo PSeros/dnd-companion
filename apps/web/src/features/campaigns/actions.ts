@@ -18,6 +18,7 @@ import { requireUser } from '@/server/session';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/attemptAction';
 import { type FormState, IDLE_FORM_STATE } from '../shared/formState';
 import { parseInviteLimits } from '../shared/invites/inviteLimits';
+import { parseCampaignId } from './items/campaignItemParams';
 
 const createCampaignSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -182,4 +183,25 @@ export async function updateCampaignDetailsAction(
   }
   revalidatePath(`/campaigns/${id.data}`, 'layout');
   return { status: 'success', message: (await getTranslations('campaigns.overview'))('saved') };
+}
+
+/** Höchstens 24 Stunden in Runden: Länger hält keine Wirkung mit Runden. */
+const passTimeSchema = z.strictObject({ rounds: z.int().min(1).max(14_400) });
+
+export async function passTimeAction(rawCampaignId: string, input: unknown): Promise<FormState> {
+  const user = await requireUser();
+  const campaignId = parseCampaignId(rawCampaignId);
+  const parsed = passTimeSchema.safeParse(input);
+  if (campaignId === null || !parsed.success) {
+    return invalidInputState();
+  }
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.passTime.execute({ actorId: user.id, campaignId, rounds: parsed.data.rounds }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  revalidatePath(`/campaigns/${campaignId}/heroes`);
+  const t = await getTranslations('campaigns.heroes');
+  return { status: 'success', message: t('timePassed') };
 }

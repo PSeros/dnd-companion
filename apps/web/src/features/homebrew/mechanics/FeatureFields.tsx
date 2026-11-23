@@ -8,6 +8,7 @@ import {
   EFFECT_SCALINGS,
   type EffectScaling,
   type EntryGrants,
+  type EntryToggle,
   type FeatureUses,
   type FeatureUsesCount,
   type GrantedSpell,
@@ -23,7 +24,8 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { CHANGE_KINDS } from '../../items/editor/changeInput';
 import { ChangesEditor } from '../../items/editor/ChangesEditor';
-import { ChipToggles, Choice, NumberField } from './fields';
+import { ChipGroup } from '../../items/editor/WeaponFields';
+import { ChipToggles, Choice, NumberField, RoundsField } from './fields';
 import { removedAt, replacedAt, type PassiveDraft } from './mechanicsDraft';
 
 /** Werte, die immer am Bogen gelten, auf Wunsch nur mit passender Rüstung oder mit der Stufe wachsend */
@@ -124,18 +126,36 @@ export function UsesFields(props: { readonly uses: FeatureUses; readonly onChang
 }
 
 /** Ein Schalter im Reiter Merkmale: Solange er an ist, gelten die Werte. */
+/** Ein Schalter: Werte, solange er an ist, und ob er nach einer Dauer von selbst ausgeht */
 export function ToggleFields(props: {
-  readonly changes: Parameters<typeof ChangesEditor>[0]['changes'];
-  readonly onChange: Parameters<typeof ChangesEditor>[0]['onChange'];
+  readonly toggle: EntryToggle;
+  readonly onChange: (toggle: EntryToggle) => void;
 }) {
   const t = useTranslations('homebrew.mechanics');
+  const { toggle, onChange } = props;
   return (
-    <ChangesEditor
-      legend={t('changesWhileOn')}
-      kinds={CHANGE_KINDS}
-      changes={props.changes}
-      onChange={props.onChange}
-    />
+    <>
+      <div className="flex flex-wrap items-end gap-3">
+        <div className="space-y-2">
+          <span className="text-xs text-muted-foreground">{t('toggleDuration')}</span>
+          <ChipGroup
+            label={t('toggleDuration')}
+            options={(['manual', 'limited'] as const).map((value) => ({ value, label: t(`toggleDurations.${value}`) }))}
+            value={toggle.rounds === undefined ? 'manual' : 'limited'}
+            onChange={(mode) => onChange(mode === 'manual' ? { changes: toggle.changes } : { ...toggle, rounds: 10 })}
+          />
+        </div>
+        {toggle.rounds !== undefined && (
+          <RoundsField rounds={toggle.rounds} onChange={(rounds) => onChange({ ...toggle, rounds })} />
+        )}
+      </div>
+      <ChangesEditor
+        legend={t('changesWhileOn')}
+        kinds={CHANGE_KINDS}
+        changes={toggle.changes}
+        onChange={(changes) => onChange({ ...toggle, changes })}
+      />
+    </>
   );
 }
 

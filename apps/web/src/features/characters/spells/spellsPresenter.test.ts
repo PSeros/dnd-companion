@@ -19,8 +19,8 @@ import {
   reachableTargets,
   spellCastEntry,
   spellGroups,
-  summonMaximumOf,
 } from './spellsPresenter';
+import { summonableCreatures, summonMaximumOf } from './summonPresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
 
@@ -92,6 +92,19 @@ describe('spellGroups', () => {
         remaining: 1,
         slotLevel: 2,
       },
+    ]);
+  });
+
+  it('Given ein Zauber aus Eingeweihter der Magie mit vollem Vorrat, Then geht er zuerst ohne Platz, dann mit Plätzen', () => {
+    const pool = { kind: 'feature', id: 'grant:magie:segnen', name: 'Segnen', maximum: 1, recharges: [] };
+    const withPool = { resources: [{ pool, used: 0, remaining: 1 }, slot(1, 2)] } as unknown as DerivedSheet;
+    const chosen = { ...entry(magicMissile, { className: 'Eingeweihter der Magie (Magier)' }), freePoolId: pool.id };
+
+    const [first] = spellGroups(spells([chosen]), withPool, t);
+
+    expect(first?.rows[0]?.castOptions.map(({ poolId, label }) => [poolId, label])).toEqual([
+      ['grant:magie:segnen', 'characters.features.freeCast()'],
+      ['spellSlot:1', 'characters.spells.grade(1)'],
     ]);
   });
 
@@ -252,7 +265,7 @@ describe('Heilen und Beschwören im Dialog', () => {
   it('Given Vertrauten finden, Then zeigt der Dialog Kreaturen statt Ziele', () => {
     const dialog = dialogOf(familiar, [owl]);
 
-    expect([dialog.targets, dialog.summon?.count, dialog.summon?.creatures.map(({ name }) => name)]).toEqual([
+    expect([dialog.targets, dialog.summon?.action.count, dialog.summon?.creatures.map(({ name }) => name)]).toEqual([
       null,
       2,
       ['Eule'],
@@ -478,7 +491,46 @@ describe('Wahl, Zustände, Selbst und höhere Grade im Dialog', () => {
   });
 
   it('Given Tote beleben auf einem Platz einen Grad höher, Then sind drei Wesen erlaubt', () => {
-    expect(summonMaximumOf(dialogOf(animateDead), 1, option(2))).toBe(3);
+    expect(summonMaximumOf(dialogOf(animateDead).summon, { level: 1, option: option(2), creatureId: null })).toBe(3);
+  });
+
+  it('Given Tiere beschwören auf seinem Grad, Then stehen nur Tiere bis HG 2 zur Wahl, und Wölfe kommen zu acht', () => {
+    const conjureAnimals = aSpell({
+      name: 'Tiere beschwören',
+      level: 1,
+      mechanics: {
+        ...NO_ENTRY_MECHANICS,
+        actions: [
+          {
+            kind: 'summon',
+            creatures: [],
+            count: 1,
+            exclusive: false,
+            byChallenge: {
+              types: ['beast'],
+              options: [
+                { count: 1, maxChallenge: 2 },
+                { count: 8, maxChallenge: 0.25 },
+              ],
+              higherSlots: [],
+            },
+          },
+        ],
+      },
+    });
+    const wolf = aMonster({ name: 'Wolf', challengeRating: 0.25 });
+    const mammoth = aMonster({ name: 'Mammut', challengeRating: 6 });
+    const view = { ...entry(conjureAnimals), summons: [wolf, mammoth] };
+    const dialog = spellGroups(spells([view]), sheet, t)[0]?.rows[0]?.dialog ?? null;
+    if (dialog === null) {
+      throw new Error('Kein Dialog');
+    }
+    const level = { level: 1, option: option(1) };
+
+    expect([
+      summonableCreatures(dialog.summon, level).map(({ name }) => name),
+      summonMaximumOf(dialog.summon, { ...level, creatureId: wolf.id }),
+    ]).toEqual([['Wolf'], 8]);
   });
 
   it('Given beliebig viele Ziele, Then gilt die Höchstzahl als unbegrenzt', () => {

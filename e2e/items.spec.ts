@@ -125,6 +125,29 @@ test.describe('Gegenstände benutzen', () => {
     await expect(amulet.getByText('3 / 20')).toBeVisible();
   });
 
+  test('Given ein eigener Gegenstand mit +1 auf Wahrnehmung, When er angelegt ist, Then steigt die passive Wahrnehmung um 1', async ({
+    page,
+  }) => {
+    const passive = card(page)
+      .getByText('Passive Wahrnehmung', { exact: true })
+      .locator('xpath=following-sibling::*[1]');
+    const before = Number(await passive.textContent());
+    await page.getByRole('link', { name: 'Neuer Gegenstand' }).click();
+    await page.getByRole('button', { name: 'Wundersamer Gegenstand' }).click();
+    await page.getByLabel('Name', { exact: true }).fill('Auge des Wächters');
+    await page.getByRole('group', { name: 'Baustein hinzufügen' }).getByRole('button', { name: 'Passiv' }).click();
+    const block = page.getByRole('region', { name: 'Passiv' });
+    await block.getByRole('combobox', { name: /^Art der Wirkung/ }).selectOption({ label: 'W20-Bonus' });
+    await block.getByRole('combobox', { name: /^Würfe/ }).selectOption({ label: 'Attributswürfe' });
+    await block.getByRole('combobox', { name: /^Fertigkeit/ }).selectOption({ label: 'Wahrnehmung' });
+    await block.getByLabel('Zahl').fill('1');
+    await block.getByRole('button', { name: 'Wirkung hinzufügen' }).click();
+    await page.getByRole('button', { name: 'Anlegen' }).click();
+    await expect(itemCard(page, 'Auge des Wächters')).toBeVisible();
+
+    await expect(passive).toHaveText(String(before + 1));
+  });
+
   test('Given ein selbst gebautes Seelenamulett mit 3 gesammelten Punkten, When es freigesetzt wird, Then gibt es 3 temporäre TP und ist leer', async ({
     page,
   }) => {

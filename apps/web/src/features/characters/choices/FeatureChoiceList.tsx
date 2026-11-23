@@ -7,10 +7,12 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { RuleTooltip } from '../../compendium/components/RuleTooltip';
+import type { SpellOption } from '../spells/PrepareSpellsDialog';
 import { canWiden, pickLabel, requiredPicks, shownOptions, slugOfPick, toggledPick } from './choicePresenter';
+import { SpellChoiceSection } from './SpellChoiceSection';
 
 /**
- * Wahlen zu Merkmalen (Kampfstil, Anrufungen, Expertise …): je Merkmal ein Abschnitt mit Zähler und Optionen zum
+ * Wahlen zu Merkmalen (Kampfstil, Anrufungen, Expertise, Zauber …): je Merkmal ein Abschnitt mit Zähler und Optionen zum
  * Anklicken. „Auch andere“ hebt Namensliste und Stufengrenze auf, wie bei den Zaubern anderer Klassen. `locked`
  * sperrt eine bereits gewählte Option gegen Abwählen (Tauschregel beim Aufstieg).
  */
@@ -18,15 +20,26 @@ export function FeatureChoiceList(props: {
   readonly demands: readonly ChoiceDemand[];
   readonly onChange: (selection: FeatureSelection) => void;
   readonly locked?: (demand: ChoiceDemand, pick: ChoicePick) => boolean;
+  /** Die Zauber der Regelversion für Zauberwahlen (Eingeweihter der Magie) */
+  readonly spells?: readonly SpellOption[];
 }) {
   if (props.demands.length === 0) {
     return null;
   }
   return (
     <div className="space-y-6">
-      {props.demands.map((demand) => (
-        <ChoiceSection key={demand.feature.id} {...props} demand={demand} />
-      ))}
+      {props.demands.map((demand) =>
+        demand.choice.source.kind === 'spells' ? (
+          <SpellChoiceSection
+            key={demand.feature.id}
+            demand={demand}
+            spells={props.spells ?? []}
+            onChange={props.onChange}
+          />
+        ) : (
+          <ChoiceSection key={demand.feature.id} {...props} demand={demand} />
+        ),
+      )}
     </div>
   );
 }

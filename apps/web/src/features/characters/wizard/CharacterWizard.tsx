@@ -17,6 +17,7 @@ import { useTranslations } from 'next-intl';
 import { useMemo, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { createCharacterAction, rollAbilityScoresAction, updateCharacterAction } from '../actions';
+import type { SpellOption } from '../spells/PrepareSpellsDialog';
 import { SheetPreview } from './SheetPreview';
 import { AbilitiesStep } from './steps/AbilitiesStep';
 import { BackgroundStep } from './steps/BackgroundStep';
@@ -52,6 +53,18 @@ export interface WizardEditing {
  * Charakterbau in Schritten: links die Schritte, in der Mitte der aktuelle, rechts der mitrechnende Bogen. Beim
  * Bearbeiten fehlt die Regelversion, und jeder Schritt gilt schon als gesehen.
  */
+const NO_STARTING_SPELLS: WizardSpells = {};
+const NO_SPELL_OPTIONS: readonly SpellOption[] = [];
+
+/** Beim Bearbeiten gibt es keinen Schritt „Zauber“; die Zauber dienen dort nur den Wahlen der Merkmale. */
+function startingSpellsOf(props: { readonly spells: WizardSpells; readonly editing: WizardEditing | null }) {
+  return props.editing === null ? props.spells : NO_STARTING_SPELLS;
+}
+
+function spellOptionsFor(spells: WizardSpells, edition: Edition): readonly SpellOption[] {
+  return spells[edition] ?? NO_SPELL_OPTIONS;
+}
+
 export function CharacterWizard(props: {
   readonly options: WizardOptions;
   readonly spells: WizardSpells;
@@ -73,7 +86,7 @@ export function CharacterWizard(props: {
     const input = sheetInputOf(resolved);
     return input === null ? null : computeSheet(input, freshCharacterState(0), rulesetFor(draft.edition));
   }, [resolved, draft.edition]);
-  const spells = useStartingSpells({ resolved, sheet, edition: draft.edition, spells: props.spells });
+  const spells = useStartingSpells({ resolved, sheet, edition: draft.edition, spells: startingSpellsOf(props) });
   const steps = editing === null ? creationSteps(spells.offered) : EDIT_STEPS;
 
   const go = (next: WizardStep) => {
@@ -103,7 +116,13 @@ export function CharacterWizard(props: {
       setError(state.status === 'error' ? state.message : null);
     });
 
-  const stepProps: StepProps = { draft, options: editionOptions, resolved, onChange: setDraft };
+  const stepProps: StepProps = {
+    draft,
+    options: editionOptions,
+    resolved,
+    spellOptions: spellOptionsFor(props.spells, draft.edition),
+    onChange: setDraft,
+  };
   const index = steps.indexOf(step);
   return (
     <div className="flex flex-wrap items-start gap-6 lg:gap-8">

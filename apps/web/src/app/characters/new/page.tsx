@@ -1,7 +1,5 @@
-import type { SpellSummary } from '@dnd/application';
-import type { Edition } from '@dnd/domain';
 import type { Metadata } from 'next';
-import type { SpellOption } from '@/features/characters/spells/PrepareSpellsDialog';
+import { spellOptionsOf } from '@/features/characters/spells/spellOptions';
 import { forWizard } from '@/features/characters/wizardOptions';
 import { CharacterWizard } from '@/features/characters/wizard/CharacterWizard';
 import { serverContainer } from '@/server/compositionRoot';
@@ -24,18 +22,4 @@ export default async function NewCharacterPage() {
       editing={null}
     />
   );
-}
-
-/** Nur was die Zauberwahl anzeigt */
-function spellOptionsOf(spells: readonly SpellSummary[], edition: Edition): SpellOption[] {
-  return spells
-    .filter((spell) => spell.edition === edition)
-    .map(({ id, name, level, classes, ritual, concentration }) => ({
-      id,
-      name,
-      level,
-      classes,
-      ritual,
-      concentration,
-    }));
 }

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 import { loadLevelUpOptions } from '@/features/characters/loadLevelUpOptions';
 import { SHEET_PARAM, SHEET_TABS } from '@/features/characters/sheet/sheetPresenter';
+import { spellOptionsOf } from '@/features/characters/spells/spellOptions';
 import { CharacterWizard } from '@/features/characters/wizard/CharacterWizard';
 import { forWizard } from '@/features/characters/wizardOptions';
 
@@ -18,7 +19,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function EditCharacterPage({ params }: Props) {
-  const { character, build } = await loadLevelUpOptions((await params).id);
+  const { character, build, spells } = await loadLevelUpOptions((await params).id);
   const draft = { edition: character.edition, name: character.name, build: character.build };
   return (
     <div className="space-y-5">
@@ -31,7 +32,7 @@ export default async function EditCharacterPage({ params }: Props) {
       </Link>
       <CharacterWizard
         options={{ [character.edition]: forWizard(build) }}
-        spells={{}}
+        spells={{ [character.edition]: spellOptionsOf(spells, character.edition) }}
         editing={{ characterId: character.id, draft }}
       />
     </div>

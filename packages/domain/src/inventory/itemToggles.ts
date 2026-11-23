@@ -1,4 +1,5 @@
 import { toggleEffectId } from '../character/featureMechanics';
+import { toggleDuration } from '../compendium/entryMechanics';
 import type { Item } from '../compendium/item';
 import type { Effect } from '../effects/effect';
 import type { EffectChange } from '../effects/effectChange';
@@ -19,15 +20,24 @@ export interface ItemToggle {
   readonly entry: InventoryEntry;
   readonly item: Item;
   readonly toggleIndex: number;
+  /** Der Träger: An seinem Zug läuft ein Schalter mit Dauer herunter. */
+  readonly anchorId: string;
 }
 
 /** Einschalten geht nur, solange der Gegenstand wirkt (angelegt und eingestimmt); ausschalten immer. */
-export function switchItemToggle<T extends EffectHolder>(holder: T, { entry, item, toggleIndex }: ItemToggle): T {
+export function switchItemToggle<T extends EffectHolder>(
+  holder: T,
+  { entry, item, toggleIndex, anchorId }: ItemToggle,
+): T {
   const effect = itemToggleEffect(entry, item, toggleIndex);
+  const toggle = item.mechanics.toggles[toggleIndex];
   if (!holder.effects.some(({ id }) => id === effect.id) && !isInEffect(entry, item)) {
     throw new ItemPowerError('notInEffect');
   }
-  return toggleEffect(holder, effect);
+  return toggleEffect(
+    holder,
+    toggle === undefined ? effect : { ...effect, duration: toggleDuration(toggle, anchorId) },
+  );
 }
 
 /** Abgelegt, eingepackt oder entfernt: Die Schalter des Gegenstands gehen aus. Sonst bleibt es dasselbe Objekt. */

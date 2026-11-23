@@ -12,8 +12,8 @@ import {
   WEAPON_PROPERTIES,
 } from '@dnd/domain';
 import { z } from 'zod';
-import { actionSchema, targetsSchema } from '../homebrew/mechanics/mechanicsSchema';
-import { d20ScopeSchema, effectChangeSchema } from '../shared/effectChangeSchema';
+import { actionSchema, durationRounds, targetsSchema } from '../homebrew/mechanics/mechanicsSchema';
+import { effectChangeSchema } from '../shared/effectChangeSchema';
 
 const shortText = z.string().max(200);
 const dice = z.string().max(20);
@@ -51,7 +51,6 @@ const change = z.union([
       abilityBonusCap: z.int().optional(),
     }),
   }),
-  z.strictObject({ kind: z.literal('autoFail'), scope: d20ScopeSchema }),
 ]);
 
 const rolled = z.strictObject({ dice });
@@ -110,7 +109,7 @@ const power = z.strictObject({
 const mechanics = z.strictObject({
   passive: z.array(passive).max(20),
   powers: z.array(power).max(20),
-  toggles: z.array(z.strictObject({ changes: z.array(change).max(20) })).max(20),
+  toggles: z.array(z.strictObject({ changes: z.array(change).max(20), rounds: durationRounds.optional() })).max(20),
   grants: z.strictObject({
     savingThrows: z.array(z.enum(ABILITIES)).max(ABILITIES.length),
     skills: z.array(z.enum(SKILLS as readonly [Skill, ...Skill[]])).max(SKILLS.length),

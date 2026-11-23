@@ -1,6 +1,8 @@
 import {
   type Ability,
   type ActionDuration,
+  type ChallengeOption,
+  type ChallengeStep,
   type ActionTargets,
   ANY_NUMBER_OF_ALLIES,
   type D20Scope,
@@ -15,6 +17,7 @@ import {
   type Skill,
   SKILLS,
   type SpecialMovementMode,
+  type SummonByChallenge,
 } from '@dnd/domain';
 
 /** Was die App an einem Zauber rechnet, nach Zaubername; alles andere bleibt Text. */
@@ -486,6 +489,64 @@ export const POWER_WORD_HEAL = spell(
   heal(ONE_ALLY, 'entered'),
   cure(ONE_ALLY, ['charmed', 'frightened', 'paralyzed', 'poisoned', 'stunned'], 'all'),
 );
+
+/** Tiere beschwören und Verwandte (2014): ein Wesen bis HG 2, zwei bis HG 1, vier bis HG ½ oder acht bis HG ¼ */
+const FOUR_CHALLENGE_OPTIONS: readonly ChallengeOption[] = [
+  { count: 1, maxChallenge: 2 },
+  { count: 2, maxChallenge: 1 },
+  { count: 4, maxChallenge: 0.5 },
+  { count: 8, maxChallenge: 0.25 },
+];
+
+/** Auf höheren Graden mehr Wesen: `[Grad, Faktor]` */
+function moreAt(...steps: readonly (readonly [number, number])[]): ChallengeStep[] {
+  return steps.map(([minSlot, factor]) => ({ minSlot, factor, challengeBonus: 0 }));
+}
+
+/** Auf höheren Graden ein höherer HG: ab `fromSlot` je Grad um `perSlot` mehr */
+function strongerFrom(fromSlot: number, perSlot: number): ChallengeStep[] {
+  return Array.from({ length: 10 - fromSlot }, (_, index) => ({
+    minSlot: fromSlot + index,
+    factor: 1,
+    challengeBonus: (index + 1) * perSlot,
+  }));
+}
+
+function conjure(byChallenge: SummonByChallenge): EntryMechanics {
+  return spell({ kind: 'summon', creatures: [], count: 1, exclusive: false, byChallenge });
+}
+
+export const CONJURE_ANIMALS_2014 = conjure({
+  types: ['beast'],
+  options: FOUR_CHALLENGE_OPTIONS,
+  higherSlots: moreAt([5, 2], [7, 3], [9, 4]),
+});
+export const CONJURE_WOODLAND_BEINGS_2014 = conjure({
+  types: ['fey'],
+  options: FOUR_CHALLENGE_OPTIONS,
+  higherSlots: moreAt([6, 2], [8, 3]),
+});
+export const CONJURE_MINOR_ELEMENTALS_2014 = conjure({
+  types: ['elemental'],
+  options: FOUR_CHALLENGE_OPTIONS,
+  higherSlots: moreAt([6, 2], [8, 3]),
+});
+export const CONJURE_ELEMENTAL_2014 = conjure({
+  types: ['elemental'],
+  options: [{ count: 1, maxChallenge: 5 }],
+  higherSlots: strongerFrom(6, 1),
+});
+/** Ein Feenwesen oder ein Feengeist in Gestalt eines Tiers */
+export const CONJURE_FEY_2014 = conjure({
+  types: ['fey', 'beast'],
+  options: [{ count: 1, maxChallenge: 6 }],
+  higherSlots: strongerFrom(7, 1),
+});
+export const CONJURE_CELESTIAL_2014 = conjure({
+  types: ['celestial'],
+  options: [{ count: 1, maxChallenge: 4 }],
+  higherSlots: [{ minSlot: 9, factor: 1, challengeBonus: 1 }],
+});
 
 export function findFamiliar(creatures: readonly string[]): EntryMechanics {
   return spell({ kind: 'summon', creatures, count: 1, exclusive: true });

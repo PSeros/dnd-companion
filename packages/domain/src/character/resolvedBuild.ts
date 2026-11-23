@@ -5,7 +5,7 @@ import type { Feature } from '../compendium/feature';
 import { type Species, subspeciesOf } from '../compendium/species';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import { type Skill, SKILLS } from '../proficiency/skill';
-import type { SheetInput } from '../sheet/sheetInput';
+import type { SheetInput, SpellSource } from '../sheet/sheetInput';
 import type {
   BuildBackground,
   BuildCatalog,
@@ -13,6 +13,7 @@ import type {
   BuildClass,
   BuildSpecies,
   CharacterBuild,
+  ChoicePick,
   ClassLevelUp,
   LevelFeat,
 } from './characterBuild';
@@ -22,6 +23,7 @@ import { classResourcesAt } from './classResources';
 import { adjustmentFeatures, expertiseSkills, featureMechanics } from './featureMechanics';
 import { fixedHitPointsPerLevel } from './hitDice';
 import { scaledFeature } from './scaledFeatures';
+import { spellSourceOf, withChosenSpells } from './spellChoice';
 
 /** Was nur Klassen aus dem Kompendium mitbringen: Tabelle, Ressourcen, Zauber und den Ablauf der Stufen */
 export type ClassDetails = Pick<
@@ -71,7 +73,10 @@ function withScaledFeatures(resolved: ResolvedBuild): ResolvedBuild {
     ...resolved,
     features: resolved.features.map((owned) => ({
       ...owned,
-      feature: scaledFeature(owned.feature, { level: featureLevel(resolved, owned.feature), modifiers }),
+      feature: withChosenSpells(
+        scaledFeature(owned.feature, { level: featureLevel(resolved, owned.feature), modifiers }),
+        picksOfFeature(resolved.build, owned.feature.id),
+      ),
     })),
   };
 }
@@ -257,8 +262,24 @@ export function sheetInputOf(resolved: ResolvedBuild): SheetInput | null {
     features: [...mechanics.features, ...adjustmentFeatures(resolved.build.adjustments)],
     weaponEffects: mechanics.weaponEffects,
     resources: [...classResourcesOf(resolved), ...mechanics.resources],
+    spellSources: spellSourcesOf(resolved),
     overrides: {},
   };
+}
+
+/** Talente mit Zauberwahl zaubern mit eigenem Attribut: „Eingeweihter der Magie (Kleriker)“ mit Weisheit */
+function spellSourcesOf(resolved: ResolvedBuild): SpellSource[] {
+  return resolved.features.flatMap(
+    ({ feature }) =>
+      spellSourceOf(feature, {
+        picks: picksOfFeature(resolved.build, feature.id),
+        classes: resolved.catalog.classes,
+      }) ?? [],
+  );
+}
+
+function picksOfFeature(build: CharacterBuild, featureId: string): readonly ChoicePick[] {
+  return build.featureChoices.find((selection) => selection.featureId === featureId)?.picks ?? [];
 }
 
 function mechanicsOf(resolved: ResolvedBuild) {

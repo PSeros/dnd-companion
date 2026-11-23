@@ -20,6 +20,7 @@ import {
   type ScaledValue,
   type Sense,
   type Skill,
+  type SpellsChoiceSource,
   type WeaponCondition,
 } from '@dnd/domain';
 import type { ParsedFeature } from './parsedFeature';
@@ -133,6 +134,16 @@ function usesCount(count: number | 'proficiencyBonus' | Ability): FeatureUsesCou
 /** Übung in Fertigkeiten: aus der Liste oder, mit `null`, in jeder */
 export function skillChoice(from: readonly Skill[] | null, count: number): { readonly choice: FeatureChoice } {
   return { choice: { source: { kind: 'skills', from }, count: fixed(count), swappable: false } };
+}
+
+/**
+ * Zauber aus einer Klassenliste (Eingeweihter der Magie): Liste, Attribut (`null`: das der Liste), Zaubertricks und
+ * Zauber des 1. Grades. Die Anzahl ergibt sich aus der Wahl selbst.
+ */
+export function spellsChoice(source: Omit<SpellsChoiceSource, 'kind' | 'spellLevel'>): {
+  readonly choice: FeatureChoice;
+} {
+  return { choice: { source: { kind: 'spells', spellLevel: 1, ...source }, count: fixed(1), swappable: false } };
 }
 
 export function featChoice(category: FeatCategory): { readonly choice: FeatureChoice } {

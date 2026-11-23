@@ -204,6 +204,9 @@
     "heroes": {
       "title": "Helden",
       "introGm": "Als Spielleitung siehst du jeden Bogen vollständig.",
+      "passTime": "Zeit vergeht",
+      "passTimeSubmit": "Eintragen",
+      "timePassed": "Eingetragen",
       "playedBy": "gespielt von {name}",
       "unknownPlayer": "einem gelöschten Konto",
       "yours": "Dein Charakter",
@@ -633,11 +636,22 @@
       "perSlotTargets": "+ je höherem Grad",
       "duration": "Dauer",
       "durationModes": {
-        "rounds": "Runden",
+        "limited": "Begrenzt",
         "longRest": "Bis lange Rast",
         "untilEnded": "Bis beendet"
       },
-      "rounds": "Runden",
+      "durationAmount": "Wie lange",
+      "durationUnit": "Einheit",
+      "durationUnits": {
+        "rounds": "Runden",
+        "minutes": "Minuten",
+        "hours": "Stunden"
+      },
+      "toggleDuration": "Geht aus",
+      "toggleDurations": {
+        "manual": "Von Hand",
+        "limited": "Nach einer Dauer"
+      },
       "concentration": "Konzentration",
       "changesOnTargets": "Werte auf den Zielen",
       "changesInstead": "Werte statt der festen",
@@ -767,7 +781,10 @@
         },
         "onUse": "Beim Benutzen",
         "healSpent": "Heilt TP in Höhe der Ladungen",
-        "temporaryHitPointsSpent": "Temp. TP in Höhe der Ladungen"
+        "temporaryHitPointsSpent": "Temp. TP in Höhe der Ladungen",
+        "minutes": "{minutes, plural, one {1 Minute} other {# Minuten}}",
+        "hours": "{hours, plural, one {1 Stunde} other {# Stunden}}",
+        "toggleFor": "Geht nach {span} aus"
       },
       "rechargeUntil": {
         "shortRest": "bis zur kurzen Rast",
@@ -1299,6 +1316,9 @@
       "heldByConcentration": "hält jemand per Konzentration aufrecht",
       "duration": {
         "rounds": "{count, plural, one {noch # Runde} other {noch # Runden}}",
+        "minutes": "{count, plural, one {noch # Minute} other {noch # Minuten}}",
+        "hours": "{count, plural, one {noch # Stunde} other {noch # Stunden}}",
+        "hoursMinutes": "noch {count} Std. {minutes} Min.",
         "shortRest": "bis zur kurzen Rast",
         "longRest": "bis zur langen Rast",
         "untilRemoved": "bis entfernt",
@@ -1439,7 +1459,8 @@
       "variant": "Wahl",
       "conditionToEnd": "Endet",
       "creatures": "Wesen",
-      "creatureCount": "Anzahl",
+      "creatureCountMax": "Anzahl (höchstens {maximum})",
+      "creatureSearch": "Kreatur suchen",
       "pactOption": "Paktplatz {grade}",
       "free": "{count} frei",
       "withoutSlot": "Ohne Platz",
@@ -1624,7 +1645,11 @@
     },
     "choices": {
       "details": "Mehr zu {name}",
-      "widen": "Auch andere"
+      "widen": "Auch andere",
+      "spellList": "Zauberliste",
+      "spellAbility": "Attribut zum Zaubern",
+      "cantrips": "Zaubertricks ({count}/{total})",
+      "spellsOfLevel": "Zauber des {level}. Grades ({count}/{total})"
     },
     "adjustments": {
       "title": "Eigene Anpassungen",
@@ -1910,7 +1935,11 @@
         "sense": "Sinn",
         "conditionImmunity": "Zustandsimmunität",
         "weaponDamageDice": "Zusatzwürfel bei Treffern",
-        "weaponBonus": "Waffenbonus"
+        "weaponBonus": "Waffenbonus",
+        "minimumRoll": "Mindestwurf",
+        "halfProficiency": "Halbe Übung",
+        "criticalRange": "Kritischer Bereich",
+        "autoFail": "Scheitert automatisch"
       },
       "stat": "Wert",
       "operation": "Änderung",
@@ -1924,6 +1953,8 @@
       "test": "Würfe",
       "ability": "Attribut",
       "anyAbility": "jedes",
+      "skill": "Fertigkeit",
+      "anySkill": "alle",
       "mode": "Modus",
       "modes": {
         "advantage": "Vorteil",
@@ -2069,6 +2100,14 @@
       "attack": "Angriff",
       "damage": "Schaden",
       "maximum": "Höchstens",
+      "minimumFace": "W20 mindestens",
+      "criticalFace": "Kritisch ab",
+      "proficientOnly": "Nur wenn geübt",
+      "rounding": "Rundung",
+      "roundings": {
+        "down": "abrunden",
+        "up": "aufrunden"
+      },
       "maximumText": "{text}, höchstens {maximum}",
       "against": "Nur",
       "againstAlways": "immer"

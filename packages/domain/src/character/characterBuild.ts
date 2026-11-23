@@ -50,6 +50,8 @@ export interface ClassLevelUp {
 export interface ChoicePick {
   readonly id: string;
   readonly name: string;
+  /** Bei gewählten Zaubern der Grad: So zählt die Wahl Zaubertricks und Zauber ohne Kompendium. */
+  readonly level?: number;
 }
 
 /** Was zu einem Merkmal mit Wahl gewählt ist (Kampfstil: Verteidigung) */

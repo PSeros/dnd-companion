@@ -117,6 +117,22 @@ describe('validCustomItem', () => {
     expect(() => validCustomItem({ ...letter, ...changes })).toThrow(InvalidInventoryEntryError);
   });
 
+  it('Given ein Homebrew-Ring mit W20 mindestens 10 auf Wahrnehmung, When geprüft wird, Then ist er gültig', () => {
+    const ring = {
+      ...letter,
+      mechanics: passiveMechanics([
+        {
+          kind: 'minimumRoll',
+          scope: { test: 'abilityCheck', skill: 'perception' },
+          value: 10,
+          proficientOnly: false,
+        },
+      ]),
+    };
+
+    expect(validCustomItem(ring).mechanics.passive).toHaveLength(1);
+  });
+
   it('Given eine Waffe mit Leerraum in Eigenschaften und Meisterschaft, When geprüft wird, Then ist beides bereinigt', () => {
     const weapon = validCustomItem(fang).weapon;
 
@@ -128,7 +144,7 @@ describe('validCustomItem', () => {
     ['Bonus +4', { bonus: 4 }],
     ['negativer Preis', { cost: { amount: -5, coin: 'gp' } }],
     ['eine Obergrenze ohne Addieren', { mechanics: passiveMechanics([{ ...STRENGTH_19, maximum: 20 }]) }],
-    ['halber Übungsbonus', { mechanics: passiveMechanics([{ kind: 'halfProficiency', scope: {}, rounding: 'down' }]) }],
+    ['kritisch ab 21', { mechanics: passiveMechanics([{ kind: 'criticalRange', minimum: 21 }]) }],
     ['Mithral an einer Waffe', { mechanics: { ...NO_ITEM_MECHANICS, unhinderedArmor: true } }],
     ['eine Eigenschaft, die Ladungen kostet, ohne Ladungen', { mechanics: withPowers({ ...drink, cost: CHARGE }) }],
     ['zwei Eigenschaften mit gleichem Namen', { mechanics: withPowers(drink, drink) }],

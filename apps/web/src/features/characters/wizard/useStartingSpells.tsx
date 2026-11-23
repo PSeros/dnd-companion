@@ -5,7 +5,7 @@ import { spellsComplete } from '../levelUp/levelUpDraft';
 import { SpellChoices } from '../levelUp/SpellsStep';
 import type { SpellOption } from '../spells/PrepareSpellsDialog';
 
-/** Zauber je Regelversion für den Schritt „Zauber“; beim Bearbeiten leer */
+/** Zauber je Regelversion für den Schritt „Zauber“ und für Zauberwahlen der Merkmale */
 export type WizardSpells = Readonly<Partial<Record<Edition, readonly SpellOption[]>>>;
 
 export interface StartingSpells {

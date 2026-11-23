@@ -12,6 +12,7 @@ import {
   endEffectsWithoutTemporaryHitPoints,
   grantTemporaryHitPointsTo,
   healTargets,
+  partyAfterTime,
   removeConditionsFrom,
   summonCreature,
   updateEffectHolders,
@@ -314,5 +315,69 @@ describe('endEffectsWithoutTemporaryHitPoints', () => {
     const result = endEffectsWithoutTemporaryHitPoints(aCharacter({ companions: [wolf] }), NOW);
 
     expect(result.companions[0]?.effects).toEqual([]);
+  });
+});
+
+describe('partyAfterTime', () => {
+  const lasting = (id: string, rounds: number): Effect => ({
+    ...anEffect(id),
+    duration: { kind: 'rounds', remaining: rounds, total: rounds, tickOn: 'startOfTurn', anchorId: 'elaria' },
+  });
+  const concentrating = (character: Character, spell: string): Character => ({
+    ...character,
+    state: { ...character.state, concentratingOn: spell },
+  });
+
+  it('Given Segnen mit noch 10 Runden, When 1 Minute vergeht, Then ist es vorbei', () => {
+    const character = aCharacter();
+    const blessed = { ...character, state: addEffect(character.state, lasting('segnen', 10)) };
+
+    const [result] = partyAfterTime([blessed], { rounds: 10, now: NOW });
+
+    expect(result?.state.effects).toEqual([]);
+  });
+
+  it('Given eine Wirkung mit noch 1 Stunde, When 10 Minuten vergehen, Then bleiben 500 Runden', () => {
+    const character = aCharacter();
+    const shielded = { ...character, state: addEffect(character.state, lasting('schild', 600)) };
+
+    const [result] = partyAfterTime([shielded], { rounds: 100, now: NOW });
+
+    expect(result?.state.effects[0]?.duration).toEqual({
+      kind: 'rounds',
+      remaining: 500,
+      total: 600,
+      tickOn: 'startOfTurn',
+      anchorId: 'elaria',
+    });
+  });
+
+  it('Given ein Wolf hängt an Elarias Konzentration auf Segnen, When Segnen bei Borin abläuft, Then endet beides', () => {
+    const elaria = concentrating(
+      aCharacter({ companions: [{ ...aWolf('wolf'), concentrationOf: 'elaria' }] }),
+      'Segnen',
+    );
+    const borin = aCharacter({ id: 'borin' });
+    const blessedBorin = {
+      ...borin,
+      state: addEffect(borin.state, { ...lasting('segnen', 10), concentrationOf: 'elaria' }),
+    };
+
+    const result = partyAfterTime([elaria, blessedBorin], { rounds: 10, now: NOW });
+
+    expect(
+      result.map((hero) => [hero.state.concentratingOn, hero.companions.length, hero.state.effects.length]),
+    ).toEqual([
+      [null, 0, 0],
+      [null, 0, 0],
+    ]);
+  });
+
+  it('Given niemand trägt eine Wirkung mit Runden, When Zeit vergeht, Then bleibt jeder Held dasselbe Objekt', () => {
+    const character = concentrating(aCharacter(), 'Tiere beschwören');
+
+    const [result] = partyAfterTime([character], { rounds: 600, now: NOW });
+
+    expect(result).toBe(character);
   });
 });

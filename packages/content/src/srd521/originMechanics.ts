@@ -12,6 +12,7 @@ import {
   resistance,
   sense,
   skillChoice,
+  spellsChoice,
   uses,
 } from '../features/featureMechanics';
 
@@ -135,6 +136,14 @@ export const SRD521_ORIGIN_MECHANICS: CuratedMechanics = {
     effects: [onSheet(resistance('poison')), onSheet(advantage({ test: 'savingThrow', against: 'poisoned' }))],
   },
   '|Begabt': { ...skillChoice(null, 3) },
+  '|Eingeweihter der Magie': {
+    ...spellsChoice({
+      lists: ['cleric', 'druid', 'wizard'],
+      abilities: ['intelligence', 'wisdom', 'charisma'],
+      cantrips: 2,
+      spells: 1,
+    }),
+  },
   '|Ringer': { abilityIncrease: ['strength', 'dexterity'] },
   '|Gabe des Dimensionsreisens': ANY_ABILITY,
   '|Gabe der Kampffertigkeit': ANY_ABILITY,

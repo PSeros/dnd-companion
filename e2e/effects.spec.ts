@@ -146,6 +146,30 @@ test.describe('Wirkungen auf der Karte', () => {
     await expect(card(page).getByRole('button', { name: 'Eule öffnen' })).toBeVisible();
   });
 
+  test('Given Tiere beschwören auf Stufe 5, When Wölfe gewählt werden, Then kommen bis zu acht und stehen als Medaillons am Bild', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 5);
+    await addPreparedSpell(user, {
+      id: '2014:tiere-beschwoeren',
+      name: 'Tiere beschwören',
+      level: 3,
+      className: 'Magier',
+    });
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Tiere beschwören/ }) });
+
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Tiere beschwören' });
+    await dialog.getByRole('searchbox', { name: 'Kreatur suchen' }).fill('Wolf');
+    await dialog.getByRole('button', { name: /^Wolf/ }).click();
+    await dialog.getByLabel('Anzahl (höchstens 8)').fill('8');
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(card(page).getByRole('button', { name: '8 × Wolf öffnen' })).toBeVisible();
+  });
+
   test('Given Schutz vor Energie auf Stufe 5, When Kälte gewählt und gewirkt wird, Then trägt die Karte die Resistenz gegen Kälte', async ({
     page,
   }) => {

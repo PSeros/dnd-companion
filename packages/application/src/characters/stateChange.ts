@@ -37,6 +37,7 @@ import {
   type Spell,
   spendResource,
   spendRolledHitDie,
+  toggleDuration,
   toggleEffect,
   toggleEffectId,
   WildShapeError,
@@ -130,6 +131,8 @@ export interface StateChangeContext extends ItemContext {
   readonly features: readonly Feature[];
   /** Für Wirkungen, die mit Stufe oder Attribut wachsen; null, solange der Bogen nicht berechnet werden kann */
   readonly casterSheet: Pick<DerivedSheet, 'level' | 'abilities'> | null;
+  /** An seinem Zug laufen Schalter mit Dauer herunter. */
+  readonly characterId: string;
 }
 
 export function applyStateChange(
@@ -269,7 +272,7 @@ function applyToggle(
     name: feature.name,
     source: 'feature',
     changes: toggle.changes,
-    duration: { kind: 'untilRemoved' },
+    duration: toggleDuration(toggle, context.characterId),
   });
 }
 

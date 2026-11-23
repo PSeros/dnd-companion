@@ -18,10 +18,14 @@ describe('targetsText', () => {
 });
 
 describe('durationText', () => {
-  it('hängt die Konzentration an die Runden', () => {
+  it('hängt die Konzentration an die Dauer und nennt 10 Runden 1 Minute', () => {
     expect(durationText({ concentration: true, rounds: 10 }, t)).toBe(
-      'homebrew.mechanics.summary.concentration(homebrew.mechanics.summary.rounds(10))',
+      'homebrew.mechanics.summary.concentration(homebrew.mechanics.summary.minutes(1))',
     );
+  });
+
+  it('bleibt bei Runden, wenn sie nicht in Minuten aufgehen', () => {
+    expect(durationText({ concentration: false, rounds: 15 }, t)).toBe('homebrew.mechanics.summary.rounds(15)');
   });
 
   it('endet ohne Runden mit der langen Rast', () => {

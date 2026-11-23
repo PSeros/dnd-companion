@@ -44,6 +44,8 @@ export interface CampaignHeroes {
   readonly heroes: readonly HeroView[];
   /** Die Spielleitung öffnet jeden Bogen, alle anderen nur ihren eigenen. */
   readonly seesSheets: boolean;
+  /** Die Spielleitung trägt verstrichene Zeit ein. */
+  readonly tracksTime: boolean;
   /** Eigene Charaktere mit passender Regelversion, die noch nicht hier spielen */
   readonly bringable: readonly CharacterSummary[];
 }
@@ -63,7 +65,8 @@ export class GetCampaignHeroes {
         referenced: await referencedContent(repositories, inCampaign),
       };
     });
-    const seesSheets = hasCampaignPermission(requireRole(campaign, input.actorId), 'viewCharacterSheets');
+    const role = requireRole(campaign, input.actorId);
+    const seesSheets = hasCampaignPermission(role, 'viewCharacterSheets');
     const [users, statsOf] = await Promise.all([
       this.deps.users.findByIds(heroes.map((hero) => hero.ownerId)),
       heroStatsOf(this.deps, { campaign, ...referenced }),
@@ -75,6 +78,7 @@ export class GetCampaignHeroes {
         .map((hero) => heroView(hero, { viewer, playerName: names.get(hero.ownerId), statsOf }))
         .sort((a, b) => a.summary.name.localeCompare(b.summary.name, 'de')),
       seesSheets,
+      tracksTime: hasCampaignPermission(role, 'trackTime'),
       bringable: own
         .filter((character) => character.campaignId !== campaign.id && character.edition === campaign.edition)
         .map(summaryOf),

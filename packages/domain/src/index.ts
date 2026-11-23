@@ -26,6 +26,7 @@ export * from './character/characterProfile';
 export * from './character/characterState';
 export * from './character/customAdjustments';
 export * from './character/featureChoices';
+export * from './character/spellChoice';
 export * from './character/featureMechanics';
 export * from './character/hitDice';
 export * from './character/levelUp';

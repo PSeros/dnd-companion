@@ -14,9 +14,12 @@ export const targetsSchema = z.strictObject({
   self: z.literal(true).optional(),
 });
 
+/** Höchstens 24 Stunden in Runden */
+export const durationRounds = z.int().min(1).max(14_400);
+
 const duration = z.strictObject({
   concentration: z.boolean(),
-  rounds: z.int().min(1).max(14_400).nullable(),
+  rounds: durationRounds.nullable(),
   endsOnRest: z.literal('longRest').optional(),
 });
 
@@ -108,7 +111,7 @@ export const mechanicsDraftSchema = z.strictObject({
     )
     .max(10),
   uses: uses.nullable(),
-  toggles: z.array(z.strictObject({ changes })).max(6),
+  toggles: z.array(z.strictObject({ changes, rounds: durationRounds.optional() })).max(6),
   grants,
   cost: z
     .strictObject({ pool: z.string().min(1).max(80), amount: z.union([z.int().min(1).max(20), z.literal('entered')]) })

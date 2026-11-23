@@ -21,6 +21,8 @@ import { z } from 'zod';
 const dice = z.string().max(20);
 const meters = z.number().min(0).max(1000);
 
+const d20Face = z.int().min(2).max(20);
+
 export const d20ScopeSchema = z.strictObject({
   test: z.enum(D20_TESTS).optional(),
   ability: z.enum(ABILITIES).optional(),
@@ -68,4 +70,13 @@ export const effectChangeSchema = z.discriminatedUnion('kind', [
     damage: z.int().min(-10).max(20),
     when: z.enum(WEAPON_CONDITIONS),
   }),
+  z.strictObject({ kind: z.literal('autoFail'), scope: d20ScopeSchema }),
+  z.strictObject({ kind: z.literal('halfProficiency'), scope: d20ScopeSchema, rounding: z.enum(['down', 'up']) }),
+  z.strictObject({
+    kind: z.literal('minimumRoll'),
+    scope: d20ScopeSchema,
+    value: d20Face,
+    proficientOnly: z.boolean(),
+  }),
+  z.strictObject({ kind: z.literal('criticalRange'), minimum: d20Face }),
 ]);

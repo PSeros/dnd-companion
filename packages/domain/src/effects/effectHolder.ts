@@ -3,6 +3,7 @@ import {
   type Effect,
   type EffectCondition,
   effectsAfterConcentrationEnds,
+  effectsAfterTime,
   effectsAfterTurnBoundary,
   ticksOn,
   type TurnBoundaryEvent,
@@ -66,4 +67,11 @@ export function afterTurnBoundaries<T extends EffectHolder>(holder: T, events: r
 
 function effectsPast(effects: readonly Effect[], event: TurnBoundaryEvent): readonly Effect[] {
   return effectsAfterTurnBoundary(effects, event).active;
+}
+
+/** Verstrichene Zeit; hat der Träger nichts mit Dauer in Runden, bleibt es dasselbe Objekt. */
+export function afterElapsedTime<T extends EffectHolder>(holder: T, rounds: number): T {
+  return holder.effects.some(({ duration }) => duration.kind === 'rounds')
+    ? { ...holder, effects: effectsAfterTime(holder.effects, rounds).active }
+    : holder;
 }

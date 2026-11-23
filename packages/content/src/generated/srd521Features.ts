@@ -10585,7 +10585,29 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "level": null,
     "featCategory": "origin",
     "prerequisite": null,
-    "choice": null,
+    "choice": {
+      "source": {
+        "kind": "spells",
+        "spellLevel": 1,
+        "lists": [
+          "cleric",
+          "druid",
+          "wizard"
+        ],
+        "abilities": [
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ],
+        "cantrips": 2,
+        "spells": 1
+      },
+      "count": {
+        "kind": "fixed",
+        "count": 1
+      },
+      "swappable": false
+    },
     "effects": [],
     "uses": null,
     "description": "Du erhältst folgende Vorzüge:\n\n**Zwei Zaubertricks:** Du beherrschst zwei Zaubertricks deiner Wahl aus der Zauberliste des Druiden, des Klerikers oder des Magiers. Dein Attribut zum Wirken der Zauber dieses Talents ist Intelligenz, Weisheit oder Charisma (wähle aus, wenn du dieses Talent auswählst).\n\n**Zauber des 1. Grades:** Wähle einen Zauber des 1. Grades von der Liste aus, die du für die Zaubertricks dieses Talents ausgewählt hast. Du hast diesen Zauber stets vorbereitet. Du kannst ihn einmal wirken, ohne einen Zauberplatz zu verbrauchen. Diese Fähigkeit erhältst du nach einer langen Rast zurück. Du kannst den Zauber auch mit einem beliebigen verfügbaren Zauberplatz wirken.\n\n**Zauberwechsel:** Wann immer du eine neue Stufe erhältst, kannst du einen der Zauber, die du für dieses Talent ausgewählt hast, durch einen anderen Zauber des gleichen Grades von der ausgewählten Zauberliste ersetzen.\n\n**Kann wiederholt werden:** Du kannst dieses Talent mehr als einmal verwenden, aber du musst jedes Mal eine andere Zauberliste auswählen.",

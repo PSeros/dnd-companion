@@ -1,5 +1,5 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { setFirstClassLevel } from './database';
+import { addFeat, setFirstClassLevel, setFirstClassSubclass } from './database';
 import { aUser, createHighElfWizard, editCharacter, registerViaPage, type TestUser } from './support';
 
 function card(page: Page): Locator {
@@ -57,6 +57,33 @@ test.describe('Stufenaufstieg', () => {
     await feats.getByRole('button', { name: /^Ringer/ }).click();
 
     await expect(abilities).toBeHidden();
+  });
+
+  test('Given ein Magier mit einem Talent mit Zauberwahl, When beim Bearbeiten Klerikerliste und Zauber gewählt werden, Then stehen sie mit eigenem SG im Reiter Zauber', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 2);
+    await setFirstClassSubclass(user, 'Schule der Hervorrufungsmagie');
+    await addFeat(user, { id: '2014:probezauberer', name: 'Probezauberer' });
+    await page.reload();
+
+    await editCharacter(page);
+    const steps = page.getByRole('navigation', { name: 'Schritte' });
+    await steps.getByRole('button', { name: /Klasse/ }).click();
+    const choice = page.getByRole('region', { name: 'Probezauberer' });
+    await choice.getByRole('radio', { name: 'Kleriker' }).click();
+    for (const name of ['Heilige Flamme', 'Thaumaturgie', 'Segnen']) {
+      await choice.getByRole('checkbox', { name, exact: true }).click();
+    }
+    await expect(choice).toContainText('4 / 4');
+    await steps.getByRole('button', { name: /Abschluss/ }).click();
+    await page.getByRole('button', { name: 'Änderungen speichern' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Elaria' })).toBeVisible();
+    await page.getByRole('link', { name: 'Zauber', exact: true }).click();
+
+    await expect(page.getByRole('heading', { name: /^Probezauberer \(Kleriker\)/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Segnen Konzentration/ })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Segnen: 1 abhaken' })).toBeVisible();
   });
 
   test('Given einen Magier der Stufe 1, When er mit Unterklasse und Zaubern aufsteigt, Then hat er 12 TP und beides im Bogen', async ({

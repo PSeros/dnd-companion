@@ -16,6 +16,7 @@ import { abilitiesText, skillChoiceText } from '../../../compendium/presenters/c
 import { ChoiceCard, ChoiceGrid } from '../ChoiceCard';
 import { CustomClassForm, NEW_CUSTOM_CLASS } from '../custom/CustomClassForm';
 import { FeatureChoiceList } from '../../choices/FeatureChoiceList';
+import type { SpellOption } from '../../spells/PrepareSpellsDialog';
 import {
   withClass,
   withCustomClass,
@@ -43,6 +44,7 @@ export function ClassStep(props: StepProps) {
 export function FeatureChoices(props: {
   readonly draft: WizardDraft;
   readonly resolved: ResolvedBuild;
+  readonly spellOptions: readonly SpellOption[];
   readonly onChange: (draft: WizardDraft) => void;
   readonly expertise: boolean;
 }) {
@@ -52,6 +54,7 @@ export function FeatureChoices(props: {
   return (
     <FeatureChoiceList
       demands={demands}
+      spells={props.spellOptions}
       onChange={(selection) => props.onChange(withFeatureSelection(props.draft, selection))}
     />
   );

@@ -25,8 +25,8 @@ import {
   initialTargetIds,
   maximumTargetsOf,
   reachableTargets,
-  summonMaximumOf,
 } from './spellsPresenter';
+import { summonableCreatures, summonMaximumOf } from './summonPresenter';
 import type { StateChange } from '@dnd/application';
 import type { EffectCondition } from '@dnd/domain';
 
@@ -142,8 +142,8 @@ function CastForm(props: CastFormProps & { readonly onDone: () => void }) {
       )}
       {dialog.summon !== null && (
         <SummonFields
-          summon={dialog.summon}
-          maximum={summonMaximumOf(dialog, entry.level, option)}
+          creatures={summonableCreatures(dialog.summon, { level: entry.level, option })}
+          maximum={summonMaximumOf(dialog.summon, { level: entry.level, option, creatureId })}
           creatureId={creatureId}
           onSelect={setCreatureId}
           count={count}

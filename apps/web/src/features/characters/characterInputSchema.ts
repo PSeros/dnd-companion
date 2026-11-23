@@ -99,7 +99,9 @@ export const featureSelectionsSchema = z
   .array(
     z.strictObject({
       featureId: compendiumIdSchema,
-      picks: z.array(z.strictObject({ id: compendiumIdSchema, name })).max(MAX_PICKS),
+      picks: z
+        .array(z.strictObject({ id: compendiumIdSchema, name, level: z.int().min(0).max(9).optional() }))
+        .max(MAX_PICKS),
     }),
   )
   .max(MAX_FEATURE_CHOICES);

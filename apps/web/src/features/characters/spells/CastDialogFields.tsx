@@ -1,13 +1,16 @@
 'use client';
 
+import { matchesSearch } from '@dnd/domain';
 import { Heart, Shield, ShieldPlus } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { MovementSpeeds } from '../../compendium/components/MovementSpeeds';
 import type { FormTileModel } from '../wildShape/wildShapePresenter';
 import { type CastOption, isOptionAvailable } from './castOptions';
-import { type CastDialogModel, type CastTarget, isUnlimited } from './spellsPresenter';
+import { type CastTarget, isUnlimited } from './spellsPresenter';
+import type { SummonTileModel } from './summonPresenter';
 
 const CHOSEN = 'border-primary bg-secondary font-semibold text-buff-foreground';
 
@@ -133,9 +136,15 @@ export function ChoicePicker<Key extends string>(props: {
   );
 }
 
-/** Kreatur wählen; ein Anzahlfeld gibt es nur, wenn der Zauber mehr als ein Wesen erlaubt. */
+/** Ab so vielen Kreaturen hilft ein Suchfeld (Tiere beschwören bietet Dutzende). */
+const SEARCH_FROM = 9;
+
+/**
+ * Kreatur wählen; ein Anzahlfeld gibt es nur, wenn mehr als ein Wesen kommen darf. `creatures` sind schon die, die der
+ * gewählte Platz rufen kann.
+ */
 export function SummonFields(props: {
-  readonly summon: NonNullable<CastDialogModel['summon']>;
+  readonly creatures: readonly SummonTileModel[];
   readonly maximum: number;
   readonly creatureId: string | null;
   readonly onSelect: (id: string) => void;
@@ -143,12 +152,24 @@ export function SummonFields(props: {
   readonly onCount: (value: string) => void;
 }) {
   const t = useTranslations('characters.spells');
-  const { summon } = props;
+  const [query, setQuery] = useState('');
+  const shown = props.creatures.filter(
+    (creature) => creature.id === props.creatureId || matchesSearch(creature.name, query),
+  );
   return (
     <>
       <p className="text-xs text-muted-foreground">{t('creatures')}</p>
-      <div role="group" aria-label={t('creatures')} className="grid gap-1.5 sm:grid-cols-2">
-        {summon.creatures.map((creature) => (
+      {props.creatures.length >= SEARCH_FROM && (
+        <Input
+          type="search"
+          value={query}
+          aria-label={t('creatureSearch')}
+          placeholder={t('creatureSearch')}
+          onChange={(event) => setQuery(event.target.value)}
+        />
+      )}
+      <div role="group" aria-label={t('creatures')} className="grid max-h-72 gap-1.5 overflow-y-auto sm:grid-cols-2">
+        {shown.map((creature) => (
           <CreatureTile
             key={creature.id}
             creature={creature}
@@ -157,7 +178,7 @@ export function SummonFields(props: {
           />
         ))}
       </div>
-      {props.maximum > 1 && <CountField value={props.count} onChange={props.onCount} />}
+      {props.maximum > 1 && <CountField value={props.count} maximum={props.maximum} onChange={props.onCount} />}
     </>
   );
 }
@@ -194,11 +215,15 @@ function CreatureTile(props: {
   );
 }
 
-function CountField(props: { readonly value: string; readonly onChange: (value: string) => void }) {
+function CountField(props: {
+  readonly value: string;
+  readonly maximum: number;
+  readonly onChange: (value: string) => void;
+}) {
   const t = useTranslations('characters.spells');
   return (
     <label className="flex items-center gap-2 text-sm text-muted-foreground">
-      {t('creatureCount')}
+      {t('creatureCountMax', { maximum: props.maximum })}
       <Input
         inputMode="numeric"
         value={props.value}

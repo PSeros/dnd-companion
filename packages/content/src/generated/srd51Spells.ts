@@ -1328,7 +1328,32 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "cleric"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [],
+          "count": 1,
+          "exclusive": false,
+          "byChallenge": {
+            "types": [
+              "celestial"
+            ],
+            "options": [
+              {
+                "count": 1,
+                "maxChallenge": 4
+              }
+            ],
+            "higherSlots": [
+              {
+                "minSlot": 9,
+                "factor": 1,
+                "challengeBonus": 1
+              }
+            ]
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -1882,7 +1907,47 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [],
+          "count": 1,
+          "exclusive": false,
+          "byChallenge": {
+            "types": [
+              "elemental"
+            ],
+            "options": [
+              {
+                "count": 1,
+                "maxChallenge": 5
+              }
+            ],
+            "higherSlots": [
+              {
+                "minSlot": 6,
+                "factor": 1,
+                "challengeBonus": 1
+              },
+              {
+                "minSlot": 7,
+                "factor": 1,
+                "challengeBonus": 2
+              },
+              {
+                "minSlot": 8,
+                "factor": 1,
+                "challengeBonus": 3
+              },
+              {
+                "minSlot": 9,
+                "factor": 1,
+                "challengeBonus": 4
+              }
+            ]
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -2319,7 +2384,43 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "warlock"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [],
+          "count": 1,
+          "exclusive": false,
+          "byChallenge": {
+            "types": [
+              "fey",
+              "beast"
+            ],
+            "options": [
+              {
+                "count": 1,
+                "maxChallenge": 6
+              }
+            ],
+            "higherSlots": [
+              {
+                "minSlot": 7,
+                "factor": 1,
+                "challengeBonus": 1
+              },
+              {
+                "minSlot": 8,
+                "factor": 1,
+                "challengeBonus": 2
+              },
+              {
+                "minSlot": 9,
+                "factor": 1,
+                "challengeBonus": 3
+              }
+            ]
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -7954,7 +8055,49 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "wizard"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [],
+          "count": 1,
+          "exclusive": false,
+          "byChallenge": {
+            "types": [
+              "elemental"
+            ],
+            "options": [
+              {
+                "count": 1,
+                "maxChallenge": 2
+              },
+              {
+                "count": 2,
+                "maxChallenge": 1
+              },
+              {
+                "count": 4,
+                "maxChallenge": 0.5
+              },
+              {
+                "count": 8,
+                "maxChallenge": 0.25
+              }
+            ],
+            "higherSlots": [
+              {
+                "minSlot": 6,
+                "factor": 2,
+                "challengeBonus": 0
+              },
+              {
+                "minSlot": 8,
+                "factor": 3,
+                "challengeBonus": 0
+              }
+            ]
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -9434,7 +9577,54 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [],
+          "count": 1,
+          "exclusive": false,
+          "byChallenge": {
+            "types": [
+              "beast"
+            ],
+            "options": [
+              {
+                "count": 1,
+                "maxChallenge": 2
+              },
+              {
+                "count": 2,
+                "maxChallenge": 1
+              },
+              {
+                "count": 4,
+                "maxChallenge": 0.5
+              },
+              {
+                "count": 8,
+                "maxChallenge": 0.25
+              }
+            ],
+            "higherSlots": [
+              {
+                "minSlot": 5,
+                "factor": 2,
+                "challengeBonus": 0
+              },
+              {
+                "minSlot": 7,
+                "factor": 3,
+                "challengeBonus": 0
+              },
+              {
+                "minSlot": 9,
+                "factor": 4,
+                "challengeBonus": 0
+              }
+            ]
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
@@ -11583,7 +11773,49 @@ export const SRD51_SPELLS: readonly Spell[] = [
       "ranger"
     ],
     "mechanics": {
-      "actions": [],
+      "actions": [
+        {
+          "kind": "summon",
+          "creatures": [],
+          "count": 1,
+          "exclusive": false,
+          "byChallenge": {
+            "types": [
+              "fey"
+            ],
+            "options": [
+              {
+                "count": 1,
+                "maxChallenge": 2
+              },
+              {
+                "count": 2,
+                "maxChallenge": 1
+              },
+              {
+                "count": 4,
+                "maxChallenge": 0.5
+              },
+              {
+                "count": 8,
+                "maxChallenge": 0.25
+              }
+            ],
+            "higherSlots": [
+              {
+                "minSlot": 6,
+                "factor": 2,
+                "challengeBonus": 0
+              },
+              {
+                "minSlot": 8,
+                "factor": 3,
+                "challengeBonus": 0
+              }
+            ]
+          }
+        }
+      ],
       "toggles": [],
       "grants": {
         "spells": [],
