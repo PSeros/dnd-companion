@@ -106,12 +106,26 @@ describe('LevelUpCharacter', () => {
     await levelUp({
       ...toLevel2,
       subclass: null,
+      feat: { kind: 'feat', id: '2014:ringer', name: 'Ringer', ability: null },
+    });
+
+    const { features } = await view();
+
+    expect(features.at(-1)?.feature.name).toBe('Ringer');
+  });
+
+  it('Given das Talent Ringer der Regeln 2014, When es Stärke heben soll, Then wird das abgelehnt', async () => {
+    const { levelUp } = await aWizard();
+    await levelUp(toLevel2);
+    await levelUp({ ...toLevel2, subclass: null });
+
+    const leveling = levelUp({
+      ...toLevel2,
+      subclass: null,
       feat: { kind: 'feat', id: '2014:ringer', name: 'Ringer', ability: 'strength' },
     });
 
-    const { features, sheet } = await view();
-
-    expect([features.at(-1)?.feature.name, sheet?.abilities.strength.score]).toEqual(['Ringer', 9]);
+    await expect(leveling).rejects.toMatchObject(new InvalidLevelUpError(['featInvalid']));
   });
 });
 
@@ -135,6 +149,27 @@ describe('Homebrew-Talent mit Mechanik', () => {
     const { sheet } = await view();
 
     expect(sheet?.armorClass).toBe(14);
+  });
+
+  it('Given ein eigenes Talent, das Konstitution hebt, When es mit Stufe 4 genommen wird, Then steigt sie um 1', async () => {
+    const { characters, lyra, levelUp, view } = await aWizard();
+    const { id } = await characters.createHomebrew.execute({
+      actorId: lyra,
+      edition: '2014',
+      content: anIronSkinFeat({ abilityIncrease: ['constitution'] }),
+    });
+    const featId = homebrewFeature(await characters.getHomebrew.execute({ actorId: lyra, id }))?.id ?? '';
+    await levelUp(toLevel2);
+    await levelUp({ ...toLevel2, subclass: null });
+    await levelUp({
+      ...toLevel2,
+      subclass: null,
+      feat: { kind: 'feat', id: featId, name: 'Eiserne Haut', ability: 'constitution' },
+    });
+
+    const { sheet } = await view();
+
+    expect(sheet?.abilities.constitution.score).toBe(14);
   });
 });
 

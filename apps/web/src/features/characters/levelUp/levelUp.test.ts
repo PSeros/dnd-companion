@@ -158,6 +158,7 @@ describe('newFeaturesAt', () => {
         level,
         featCategory: null,
         prerequisite: null,
+        abilityIncrease: [],
         choice: null,
         effects: [],
         uses: null,

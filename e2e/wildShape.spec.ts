@@ -169,6 +169,23 @@ test.describe('Tiergestalt', () => {
     await expect(page.getByRole('list', { name: 'Gefährten' }).getByTitle('RK')).toHaveText('15');
   });
 
+  test('Given ein Merkmal, das einen Wolf ruft, When es ausgelöst und der Wolf gewählt wird, Then steht er als Medaillon am Bild', async ({
+    page,
+  }, testInfo) => {
+    const user = aUser(testInfo, 'Liora');
+    await registerViaPage(page, user);
+    await aDruidOfLevel2(page, user, 'Zirkel der Probe');
+    await tabs(page).getByRole('link', { name: 'Merkmale' }).click();
+    await page.getByRole('button', { name: 'Auslösen' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Tierbund' });
+
+    await dialog.getByRole('button', { name: /^Wolf/ }).click();
+    await dialog.getByRole('button', { name: 'Auslösen' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(card(page).getByRole('button', { name: 'Wolf öffnen' })).toBeVisible();
+  });
+
   test('Given ein verwundeter Wolf mit Kampfprobe, When ein Platz des 1. Grades mit einer eingetippten 6 eingesetzt wird, Then heilt der Wolf', async ({
     page,
   }, testInfo) => {

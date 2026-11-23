@@ -1,5 +1,6 @@
 import { expect, type Locator, type Page, test } from '@playwright/test';
-import { aUser, createHighElfWizard, editCharacter, registerViaPage } from './support';
+import { setFirstClassLevel } from './database';
+import { aUser, createHighElfWizard, editCharacter, registerViaPage, type TestUser } from './support';
 
 function card(page: Page): Locator {
   return page.getByRole('complementary', { name: 'Charakterkarte' });
@@ -33,9 +34,29 @@ async function chooseWizard2(page: Page): Promise<void> {
 }
 
 test.describe('Stufenaufstieg', () => {
+  let user: TestUser;
+
   test.beforeEach(async ({ page }, testInfo) => {
-    await registerViaPage(page, aUser(testInfo, 'Lio'));
+    user = aUser(testInfo, 'Lio');
+    await registerViaPage(page, user);
     await createHighElfWizard(page, 'Elaria');
+  });
+
+  test('Given einen Magier der Stufe 3, When er Talente wählt, Then bietet nur ein Halbtalent seine Attribute an', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 3);
+    await page.reload();
+    await startLevelUp(page);
+    await page.getByRole('button', { name: /^3 Talent/ }).click();
+    const feats = page.getByRole('list', { name: 'Talent' });
+    const abilities = page.getByRole('region', { name: 'Attribute' });
+
+    await feats.getByRole('button', { name: /^Probetalent/ }).click();
+    await expect(abilities.getByRole('button')).toHaveText([/^Stärke/, /^Geschicklichkeit/]);
+    await feats.getByRole('button', { name: /^Ringer/ }).click();
+
+    await expect(abilities).toBeHidden();
   });
 
   test('Given einen Magier der Stufe 1, When er mit Unterklasse und Zaubern aufsteigt, Then hat er 12 TP und beides im Bogen', async ({

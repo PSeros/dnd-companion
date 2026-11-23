@@ -63,6 +63,7 @@ export function aFeature(overrides: Partial<Feature> & Pick<Feature, 'name'>): F
     level: 1,
     featCategory: null,
     prerequisite: null,
+    abilityIncrease: [],
     choice: null,
     effects: [],
     uses: null,

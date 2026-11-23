@@ -1,7 +1,7 @@
-import { NO_ITEM_MECHANICS } from '@dnd/domain';
-import { anItem, aMonster } from '@dnd/testing';
+import { NO_ENTRY_MECHANICS, NO_ITEM_MECHANICS } from '@dnd/domain';
+import { aFeature, anItem, aMonster } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
-import { itemCreaturesView } from './characterSpellsView';
+import { featureCreaturesView, itemCreaturesView } from './characterSpellsView';
 
 describe('itemCreaturesView', () => {
   const horn = anItem({
@@ -30,5 +30,26 @@ describe('itemCreaturesView', () => {
     const creatures = itemCreaturesView([horn, horn, null], { monsters, edition: '2014' });
 
     expect(creatures.map(({ name, edition }) => `${name} ${edition}`)).toEqual(['Berserker 2014']);
+  });
+});
+
+describe('featureCreaturesView', () => {
+  const companion = aFeature({
+    name: 'Der Begleiter des Waldläufers',
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'summon', creatures: ['Wolf', 'Panther'], count: 1, exclusive: true }],
+    },
+  });
+  const monsters = [
+    aMonster({ name: 'Wolf', edition: '2014' }),
+    aMonster({ name: 'Panther', edition: '2014' }),
+    aMonster({ name: 'Ritter', edition: '2014' }),
+  ];
+
+  it('Given den Begleiter des Waldläufers, When die Wesen gesammelt werden, Then stehen Wolf und Panther da', () => {
+    const creatures = featureCreaturesView([companion], { monsters, edition: '2014' });
+
+    expect(creatures.map(({ name }) => name).sort()).toEqual(['Panther', 'Wolf']);
   });
 });

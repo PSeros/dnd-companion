@@ -24,6 +24,7 @@ function aMoonFeature(name: string, ...effects: WildShapeEffect[]): Feature {
     level: 2,
     featCategory: null,
     prerequisite: null,
+    abilityIncrease: [],
     description: '',
     ...NO_MECHANICS,
     effects: effects.map((effect) => ({ target: 'wildShape', effect })),

@@ -1,3 +1,4 @@
+import { ABILITIES } from '@dnd/domain';
 import {
   add,
   advantage,
@@ -13,6 +14,9 @@ import {
   skillChoice,
   uses,
 } from '../features/featureMechanics';
+
+/** Epische Gaben heben ein Attribut nach Wahl um 1 (bis 30) */
+const ANY_ABILITY = { abilityIncrease: ABILITIES };
 
 /** Mechanik der Volksmerkmale, Talente und Hintergrundmerkmale (SRD 5.2.1) */
 export const SRD521_ORIGIN_MECHANICS: CuratedMechanics = {
@@ -131,7 +135,14 @@ export const SRD521_ORIGIN_MECHANICS: CuratedMechanics = {
     effects: [onSheet(resistance('poison')), onSheet(advantage({ test: 'savingThrow', against: 'poisoned' }))],
   },
   '|Begabt': { ...skillChoice(null, 3) },
+  '|Ringer': { abilityIncrease: ['strength', 'dexterity'] },
+  '|Gabe des Dimensionsreisens': ANY_ABILITY,
+  '|Gabe der Kampffertigkeit': ANY_ABILITY,
+  '|Gabe des Schicksals': ANY_ABILITY,
+  '|Gabe des Unwiderstehlichen Angriffs': { abilityIncrease: ['strength', 'dexterity'] },
+  '|Gabe der Zaubererinnerung': { abilityIncrease: ['intelligence', 'wisdom', 'charisma'] },
   '|Gabe des Nachtgeists': {
+    ...ANY_ABILITY,
     ...entry({
       actions: [
         {
@@ -144,5 +155,5 @@ export const SRD521_ORIGIN_MECHANICS: CuratedMechanics = {
       ],
     }),
   },
-  '|Gabe des Wahren Blicks': { effects: [onSheet(sense('truesight', 18))] },
+  '|Gabe des Wahren Blicks': { ...ANY_ABILITY, effects: [onSheet(sense('truesight', 18))] },
 };

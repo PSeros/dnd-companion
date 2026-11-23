@@ -92,6 +92,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 1,
@@ -118,6 +119,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 1,
@@ -161,6 +163,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 1,
@@ -187,6 +190,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 2,
@@ -250,6 +254,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 2,
@@ -276,6 +281,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 3,
@@ -302,6 +308,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 3,
@@ -345,6 +352,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 4,
@@ -371,6 +379,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 5,
@@ -409,6 +418,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 5,
@@ -435,6 +445,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 7,
@@ -461,6 +472,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 7,
@@ -500,6 +512,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 9,
@@ -526,6 +539,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 11,
@@ -552,6 +566,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 13,
@@ -578,6 +593,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 15,
@@ -604,6 +620,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 17,
@@ -630,6 +647,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 18,
@@ -656,6 +674,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 19,
@@ -682,6 +701,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 20,
@@ -731,6 +751,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 3,
@@ -770,6 +791,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 6,
@@ -796,6 +818,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 10,
@@ -822,6 +845,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "barbarian",
     "species": null,
     "level": 14,
@@ -901,6 +925,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 1,
@@ -927,6 +952,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 1,
@@ -953,6 +979,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 2,
@@ -992,6 +1019,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 2,
@@ -1036,6 +1064,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -1062,6 +1091,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 4,
@@ -1088,6 +1118,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 5,
@@ -1114,6 +1145,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 7,
@@ -1140,6 +1172,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 10,
@@ -1166,6 +1199,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 18,
@@ -1192,6 +1226,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 19,
@@ -1227,6 +1262,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 20,
@@ -1253,6 +1289,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -1279,6 +1316,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 3,
@@ -1315,6 +1353,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 6,
@@ -1341,6 +1380,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "bard",
     "species": null,
     "level": 14,
@@ -1367,6 +1407,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -1393,6 +1434,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -1443,6 +1485,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 2,
@@ -1469,6 +1512,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 3,
@@ -1495,6 +1539,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 4,
@@ -1521,6 +1566,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 5,
@@ -1547,6 +1593,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 7,
@@ -1573,6 +1620,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 10,
@@ -1599,6 +1647,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 14,
@@ -1625,6 +1674,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 19,
@@ -1651,6 +1701,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 20,
@@ -1709,6 +1760,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 3,
@@ -1735,6 +1787,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 3,
@@ -1774,6 +1827,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 3,
@@ -1800,6 +1854,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 6,
@@ -1826,6 +1881,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 17,
@@ -1852,6 +1908,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -1886,6 +1943,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -1912,6 +1970,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -1949,6 +2008,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 2,
@@ -1983,6 +2043,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 2,
@@ -2009,6 +2070,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -2035,6 +2097,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 4,
@@ -2061,6 +2124,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 5,
@@ -2093,6 +2157,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 7,
@@ -2130,6 +2195,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 15,
@@ -2156,6 +2222,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 18,
@@ -2182,6 +2249,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 19,
@@ -2208,6 +2276,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 20,
@@ -2234,6 +2303,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -2284,6 +2354,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -2310,6 +2381,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 6,
@@ -2342,6 +2414,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 10,
@@ -2395,6 +2468,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 14,
@@ -2435,6 +2509,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -2461,6 +2536,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -2497,6 +2573,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 1,
@@ -2523,6 +2600,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 2,
@@ -2549,6 +2627,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 2,
@@ -2575,6 +2654,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 3,
@@ -2601,6 +2681,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 4,
@@ -2627,6 +2708,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 5,
@@ -2653,6 +2735,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 5,
@@ -2679,6 +2762,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 9,
@@ -2705,6 +2789,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 9,
@@ -2731,6 +2816,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 11,
@@ -2757,6 +2843,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 13,
@@ -2783,6 +2870,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 19,
@@ -2809,6 +2897,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 20,
@@ -2835,6 +2924,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 3,
@@ -2888,6 +2978,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 3,
@@ -2924,6 +3015,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 7,
@@ -2960,6 +3052,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 10,
@@ -2986,6 +3079,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 15,
@@ -3022,6 +3116,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "fighter",
     "species": null,
     "level": 18,
@@ -3048,6 +3143,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 1,
@@ -3074,6 +3170,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 1,
@@ -3117,6 +3214,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 2,
@@ -3143,6 +3241,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 2,
@@ -3206,6 +3305,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 2,
@@ -3238,6 +3338,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 3,
@@ -3264,6 +3365,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 3,
@@ -3290,6 +3392,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 4,
@@ -3316,6 +3419,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 4,
@@ -3342,6 +3446,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 5,
@@ -3368,6 +3473,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 5,
@@ -3394,6 +3500,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 6,
@@ -3420,6 +3527,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 7,
@@ -3446,6 +3554,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 9,
@@ -3472,6 +3581,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 10,
@@ -3513,6 +3623,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 10,
@@ -3539,6 +3650,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 13,
@@ -3572,6 +3684,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 14,
@@ -3598,6 +3711,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 15,
@@ -3703,6 +3817,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 3
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 18,
@@ -3729,6 +3844,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 19,
@@ -3755,6 +3871,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 20,
@@ -3804,6 +3921,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 3,
@@ -3840,6 +3958,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 6,
@@ -3874,6 +3993,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 11,
@@ -3900,6 +4020,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "monk",
     "species": null,
     "level": 17,
@@ -3939,6 +4060,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": "entered"
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 1,
@@ -3965,6 +4087,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 1,
@@ -3991,6 +4114,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 1,
@@ -4017,6 +4141,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 2,
@@ -4067,6 +4192,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 2,
@@ -4093,6 +4219,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -4119,6 +4246,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -4145,6 +4273,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 4,
@@ -4171,6 +4300,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 5,
@@ -4211,6 +4341,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 5,
@@ -4237,6 +4368,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 6,
@@ -4281,6 +4413,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 9,
@@ -4307,6 +4440,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 10,
@@ -4343,6 +4477,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 11,
@@ -4402,6 +4537,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 5
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 14,
@@ -4428,6 +4564,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 18,
@@ -4454,6 +4591,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 19,
@@ -4514,6 +4652,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -4577,6 +4716,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 3,
@@ -4603,6 +4743,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 7,
@@ -4639,6 +4780,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 15,
@@ -4688,6 +4830,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "paladin",
     "species": null,
     "level": 20,
@@ -4736,6 +4879,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 1,
@@ -4762,6 +4906,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 1,
@@ -4788,6 +4933,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 1,
@@ -4814,6 +4960,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 2,
@@ -4849,6 +4996,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 2,
@@ -4885,6 +5033,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 3,
@@ -4911,6 +5060,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 4,
@@ -4937,6 +5087,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 5,
@@ -4963,6 +5114,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 6,
@@ -5021,6 +5173,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 9,
@@ -5066,6 +5219,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 10,
@@ -5100,6 +5254,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 13,
@@ -5141,6 +5296,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 14,
@@ -5175,6 +5331,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 17,
@@ -5201,6 +5358,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 18,
@@ -5238,6 +5396,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 19,
@@ -5264,6 +5423,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 20,
@@ -5290,6 +5450,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 3,
@@ -5316,6 +5477,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 3,
@@ -5342,6 +5504,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 7,
@@ -5368,6 +5531,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 11,
@@ -5394,6 +5558,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "ranger",
     "species": null,
     "level": 15,
@@ -5420,6 +5585,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -5446,6 +5612,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -5490,6 +5657,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -5516,6 +5684,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 1,
@@ -5542,6 +5711,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 2,
@@ -5568,6 +5738,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -5622,6 +5793,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -5648,6 +5820,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 4,
@@ -5674,6 +5847,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 5,
@@ -5700,6 +5874,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 5,
@@ -5726,6 +5901,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 7,
@@ -5752,6 +5928,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 7,
@@ -5792,6 +5969,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 11,
@@ -5818,6 +5996,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 14,
@@ -5847,6 +6026,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 15,
@@ -5873,6 +6053,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 18,
@@ -5899,6 +6080,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 19,
@@ -5925,6 +6107,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 20,
@@ -5951,6 +6134,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -5977,6 +6161,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 3,
@@ -6014,6 +6199,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 9,
@@ -6040,6 +6226,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 13,
@@ -6066,6 +6253,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "rogue",
     "species": null,
     "level": 17,
@@ -6092,6 +6280,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 1,
@@ -6143,6 +6332,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "amount": 1
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 1,
@@ -6169,6 +6359,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 2,
@@ -6219,6 +6410,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 2,
@@ -6245,6 +6437,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -6271,6 +6464,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 4,
@@ -6297,6 +6491,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 5,
@@ -6329,6 +6524,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 7,
@@ -6355,6 +6551,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 19,
@@ -6381,6 +6578,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 20,
@@ -6407,6 +6605,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -6493,6 +6692,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 3,
@@ -6519,6 +6719,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -6576,6 +6777,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 14,
@@ -6614,6 +6816,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 18,
@@ -6640,6 +6843,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 1,
@@ -6666,6 +6870,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 1,
@@ -6703,6 +6908,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -6729,6 +6935,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -6755,6 +6962,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 4,
@@ -6795,6 +7003,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -6821,6 +7030,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 11,
@@ -6847,6 +7057,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 19,
@@ -6873,6 +7084,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 20,
@@ -6912,6 +7124,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -6970,6 +7183,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 3,
@@ -6996,6 +7210,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 6,
@@ -7166,6 +7381,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 10,
@@ -7192,6 +7408,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 14,
@@ -7224,6 +7441,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 1,
@@ -7250,6 +7468,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 1,
@@ -7276,6 +7495,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 1,
@@ -7302,6 +7522,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 2,
@@ -7337,6 +7558,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 3,
@@ -7363,6 +7585,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 4,
@@ -7389,6 +7612,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 5,
@@ -7415,6 +7639,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 18,
@@ -7441,6 +7666,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 19,
@@ -7467,6 +7693,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 20,
@@ -7493,6 +7720,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 3,
@@ -7519,6 +7747,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 3,
@@ -7545,6 +7774,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 6,
@@ -7571,6 +7801,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 10,
@@ -7597,6 +7828,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "wizard",
     "species": null,
     "level": 14,
@@ -7629,6 +7861,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -7661,6 +7894,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -7687,6 +7921,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -7713,6 +7948,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -7745,6 +7981,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -7777,6 +8014,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -7814,6 +8052,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -7846,6 +8085,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 7,
@@ -7872,6 +8112,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 15,
@@ -7909,6 +8150,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -7935,6 +8177,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -7977,6 +8220,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8009,6 +8253,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -8041,6 +8286,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -8073,6 +8319,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8099,6 +8346,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -8131,6 +8379,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -8157,6 +8406,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -8183,6 +8433,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8215,6 +8466,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -8241,6 +8493,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 5,
@@ -8267,6 +8520,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": null,
@@ -8308,6 +8562,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8345,6 +8600,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8377,6 +8633,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8403,6 +8660,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 12,
@@ -8435,6 +8693,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 9,
@@ -8461,6 +8720,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "warlock",
     "species": null,
     "level": 2,
@@ -8487,6 +8747,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8513,6 +8774,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8539,6 +8801,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8565,6 +8828,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8591,6 +8855,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8617,6 +8882,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8643,6 +8909,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8669,6 +8936,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8695,6 +8963,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8721,6 +8990,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": null,
@@ -8747,6 +9017,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -8804,6 +9075,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -8836,6 +9108,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -8873,6 +9146,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -8899,6 +9173,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -8930,6 +9205,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -8967,6 +9243,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -9004,6 +9281,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -9044,6 +9322,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -9084,6 +9363,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -9110,6 +9390,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -9147,6 +9428,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -9195,6 +9477,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -9232,6 +9515,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -9258,6 +9542,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Gnom",
     "level": null,
@@ -9353,6 +9638,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9385,6 +9671,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9425,6 +9712,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9467,6 +9755,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9493,6 +9782,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9519,6 +9809,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9545,6 +9836,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9571,6 +9863,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9597,6 +9890,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Goliath",
     "level": null,
@@ -9623,6 +9917,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -9649,6 +9944,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -9675,6 +9971,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -9701,6 +9998,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Halbling",
     "level": null,
@@ -9741,6 +10039,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Mensch",
     "level": null,
@@ -9767,6 +10066,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Mensch",
     "level": null,
@@ -9803,6 +10103,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Mensch",
     "level": null,
@@ -9849,6 +10150,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Ork",
     "level": null,
@@ -9880,6 +10182,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Ork",
     "level": null,
@@ -9917,6 +10220,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Ork",
     "level": null,
@@ -9955,6 +10259,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -9981,6 +10286,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -10018,6 +10324,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -10055,6 +10362,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -10112,6 +10420,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -10143,6 +10452,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -10193,6 +10503,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Zwerg",
     "level": null,
@@ -10231,6 +10542,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10267,6 +10579,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10293,6 +10606,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10332,6 +10646,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10358,6 +10673,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10384,6 +10700,10 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10410,6 +10730,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10443,6 +10764,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10469,6 +10791,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10507,6 +10830,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10533,6 +10857,14 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10559,6 +10891,14 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10600,6 +10940,14 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10626,6 +10974,14 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10652,6 +11008,10 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10678,6 +11038,14 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "strength",
+      "dexterity",
+      "constitution",
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10715,6 +11083,11 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [
+      "intelligence",
+      "wisdom",
+      "charisma"
+    ],
     "characterClass": null,
     "species": null,
     "level": null,
@@ -10741,6 +11114,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -10804,6 +11178,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 1,
@@ -10830,6 +11205,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 7,
@@ -10856,6 +11232,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 7,
@@ -10910,6 +11287,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -10964,6 +11342,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -11018,6 +11397,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -11071,6 +11451,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         ]
       }
     },
+    "abilityIncrease": [],
     "characterClass": "druid",
     "species": null,
     "level": 3,
@@ -11097,6 +11478,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -11134,6 +11516,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -11171,6 +11554,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -11208,6 +11592,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -11245,6 +11630,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "sorcerer",
     "species": null,
     "level": 6,
@@ -11282,6 +11668,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11319,6 +11706,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11356,6 +11744,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11393,6 +11782,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11430,6 +11820,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11467,6 +11858,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11504,6 +11896,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11541,6 +11934,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11578,6 +11972,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11615,6 +12010,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Drachenblütiger",
     "level": null,
@@ -11670,6 +12066,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -11725,6 +12122,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -11769,6 +12167,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Elf",
     "level": null,
@@ -11825,6 +12224,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -11880,6 +12280,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -11935,6 +12336,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": null,
     "species": "Tiefling",
     "level": null,
@@ -11972,6 +12374,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 1,
@@ -11998,6 +12401,7 @@ export const SRD521_FEATURES: readonly Feature[] = [
         "savingThrows": []
       }
     },
+    "abilityIncrease": [],
     "characterClass": "cleric",
     "species": null,
     "level": 1,

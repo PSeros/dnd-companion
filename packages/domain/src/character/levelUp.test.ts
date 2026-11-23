@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import type { Ability } from '../abilities/abilityScore';
 import type { ClassDescription } from '../compendium/classDescription';
+import { type Feature, NO_MECHANICS } from '../compendium/feature';
 import { rulesetFor } from '../ruleset/rulesetFor';
 import { computeSheet } from '../sheet/computeSheet';
 import { type CharacterBuild, EMPTY_BUILD } from './characterBuild';
@@ -59,6 +61,27 @@ const ROGUE = aClass({
 });
 
 const CATALOG: BuildCatalog = { classes: [DRUID, FIGHTER, MONK, ROGUE], species: [], backgrounds: [], features: [] };
+
+const aFeat = (name: string, abilityIncrease: readonly Ability[]): Feature => ({
+  id: `2014:${name.toLowerCase()}`,
+  slug: name.toLowerCase(),
+  source: 'srd51',
+  edition: '2014',
+  name,
+  kind: 'feat',
+  origin: '',
+  characterClass: null,
+  species: null,
+  level: null,
+  featCategory: 'general',
+  prerequisite: null,
+  abilityIncrease,
+  description: '',
+  ...NO_MECHANICS,
+});
+const ALERT = aFeat('Aufmerksam', []);
+const GRAPPLER = aFeat('Ringer', ['strength', 'dexterity']);
+const CATALOG_WITH_FEATS: BuildCatalog = { ...CATALOG, features: [ALERT, GRAPPLER] };
 
 const druidAt = (level: number, changes: Partial<CharacterBuild['classes'][number]> = {}): CharacterBuild => ({
   ...EMPTY_BUILD,
@@ -157,6 +180,59 @@ describe('levelUpProblems', () => {
     const problems = levelUpProblems(resolve(build), levelUp({ feat }), CATALOG);
 
     expect(problems).toEqual(['featInvalid']);
+  });
+
+  it('Given ein Talent ohne Erhöhung, When damit ein Attribut steigen soll, Then ist es ungültig', () => {
+    const feat = { kind: 'feat', id: ALERT.id, name: ALERT.name, ability: 'wisdom' } as const;
+
+    const problems = levelUpProblems(resolve(druidAt(3)), levelUp({ feat }), CATALOG_WITH_FEATS);
+
+    expect(problems).toEqual(['featInvalid']);
+  });
+
+  it('Given ein Talent für Stärke oder Geschicklichkeit, When Weisheit steigen soll, Then ist es ungültig', () => {
+    const feat = { kind: 'feat', id: GRAPPLER.id, name: GRAPPLER.name, ability: 'wisdom' } as const;
+
+    const problems = levelUpProblems(resolve(druidAt(3)), levelUp({ feat }), CATALOG_WITH_FEATS);
+
+    expect(problems).toEqual(['featInvalid']);
+  });
+
+  it('Given ein Talent für Stärke oder Geschicklichkeit, When Geschicklichkeit steigt, Then passt es', () => {
+    const feat = { kind: 'feat', id: GRAPPLER.id, name: GRAPPLER.name, ability: 'dexterity' } as const;
+
+    const problems = levelUpProblems(resolve(druidAt(3)), levelUp({ feat }), CATALOG_WITH_FEATS);
+
+    expect(problems).toEqual([]);
+  });
+
+  it('Given ein Talent mit Erhöhung, When kein Attribut gewählt ist, Then ist es ungültig', () => {
+    const feat = { kind: 'feat', id: GRAPPLER.id, name: GRAPPLER.name, ability: null } as const;
+
+    const problems = levelUpProblems(resolve(druidAt(3)), levelUp({ feat }), CATALOG_WITH_FEATS);
+
+    expect(problems).toEqual(['featInvalid']);
+  });
+
+  it('Given Stärke und Geschicklichkeit auf 20, When das Talent ohne Attribut kommt, Then passt es', () => {
+    const scores = { ...druidAt(3).baseAbilityScores, strength: 20, dexterity: 20 };
+    const feat = { kind: 'feat', id: GRAPPLER.id, name: GRAPPLER.name, ability: null } as const;
+
+    const problems = levelUpProblems(
+      resolve({ ...druidAt(3), baseAbilityScores: scores }),
+      levelUp({ feat }),
+      CATALOG_WITH_FEATS,
+    );
+
+    expect(problems).toEqual([]);
+  });
+
+  it('Given ein Talent ohne Erhöhung, When kein Attribut gewählt ist, Then passt es', () => {
+    const feat = { kind: 'feat', id: ALERT.id, name: ALERT.name, ability: null } as const;
+
+    const problems = levelUpProblems(resolve(druidAt(3)), levelUp({ feat }), CATALOG_WITH_FEATS);
+
+    expect(problems).toEqual([]);
   });
 
   it('Given Stufe 2 ohne Unterklasse, When geprüft wird, Then fehlt sie', () => {

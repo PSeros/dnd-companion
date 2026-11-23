@@ -25,6 +25,7 @@ import {
   type GrantedSpellView,
   grantedSpellsView,
   type ItemSpellView,
+  featureCreaturesView,
   itemCreaturesView,
   itemSpellsView,
 } from './characterSpellsView';
@@ -51,6 +52,8 @@ export interface CharacterView {
   readonly itemSpells: readonly ItemSpellView[];
   /** Die Wesen, die Eigenschaften der Gegenstände im Inventar rufen */
   readonly itemCreatures: readonly MonsterSummary[];
+  /** Die Wesen, die Merkmale beim Auslösen rufen */
+  readonly featureCreatures: readonly MonsterSummary[];
   /** null für Charaktere ohne Tiergestalt */
   readonly wildShape: WildShapeView | null;
   /** Die Favoriten als Liste der Gefährten und was man dazu suchen kann */
@@ -120,7 +123,7 @@ function spellViewsOf(
     readonly spells: readonly Spell[];
     readonly monsters: readonly Monster[];
   },
-): Pick<CharacterView, 'spells' | 'grantedSpells' | 'itemSpells' | 'itemCreatures'> {
+): Pick<CharacterView, 'spells' | 'grantedSpells' | 'itemSpells' | 'itemCreatures' | 'featureCreatures'> {
   const { catalog, sheet, spells, monsters } = context;
   const edition = character.edition;
   const items = context.inventory.entries.map(({ item }) => item);
@@ -129,6 +132,10 @@ function spellViewsOf(
     grantedSpells: grantedSpellsView(context.owned, { spells, monsters, edition }),
     itemSpells: itemSpellsView(items, { spells, monsters, edition }),
     itemCreatures: itemCreaturesView(items, { monsters, edition }),
+    featureCreatures: featureCreaturesView(
+      context.owned.map(({ feature }) => feature),
+      { monsters, edition },
+    ),
   };
 }
 

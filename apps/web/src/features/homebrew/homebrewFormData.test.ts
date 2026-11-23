@@ -100,7 +100,52 @@ describe('homebrewContentFromForm', () => {
         level: null,
         featCategory: 'origin',
         prerequisite: 'Fairy',
+        abilityIncrease: [],
         description: 'Du fliegst.',
+      },
+    });
+  });
+
+  it('liest die Attribute, die ein Talent um 1 erhöhen darf', () => {
+    const content = homebrewContentFromForm(form({ ...FEATURE_FIELDS, abilityIncrease: ['strength', 'dexterity'] }));
+
+    expect(content?.kind === 'feature' && content.feature.abilityIncrease).toEqual(['strength', 'dexterity']);
+  });
+
+  it('übergeht Attribute bei allem außer Talenten', () => {
+    const content = homebrewContentFromForm(
+      form({ ...FEATURE_FIELDS, featureKind: 'speciesTrait', abilityIncrease: ['strength'] }),
+    );
+
+    expect(content?.kind === 'feature' && content.feature.abilityIncrease).toEqual([]);
+  });
+
+  it('liest ein Klassenmerkmal, dessen Formular keine Talentkategorie hat', () => {
+    const content = homebrewContentFromForm(
+      form({
+        kind: 'feature',
+        name: 'Runenblick',
+        description: 'Du siehst Runen.',
+        featureKind: 'classFeature',
+        origin: 'Runenritter',
+        characterClass: 'fighter',
+        featureLevel: '3',
+        prerequisite: '',
+      }),
+    );
+
+    expect(content).toEqual({
+      kind: 'feature',
+      feature: {
+        name: 'Runenblick',
+        kind: 'classFeature',
+        origin: 'Runenritter',
+        characterClass: 'fighter',
+        level: 3,
+        featCategory: null,
+        prerequisite: null,
+        abilityIncrease: [],
+        description: 'Du siehst Runen.',
       },
     });
   });

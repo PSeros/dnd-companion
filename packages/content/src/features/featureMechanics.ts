@@ -25,7 +25,7 @@ import {
 import type { ParsedFeature } from './parsedFeature';
 
 /** `origin` nur, wenn ein Merkmal in Wahrheit eine Option ist (Felsengnom → Gnomische Abstammung) */
-type Mechanics = Partial<Pick<Feature, 'choice' | 'effects' | 'uses' | 'mechanics' | 'origin'>>;
+type Mechanics = Partial<Pick<Feature, 'choice' | 'effects' | 'uses' | 'mechanics' | 'origin' | 'abilityIncrease'>>;
 
 /** Was die App an einem Merkmal rechnet oder abfragt – nach `Herkunft|Name`, Talente mit leerer Herkunft */
 export type CuratedMechanics = Readonly<Record<string, Mechanics>>;

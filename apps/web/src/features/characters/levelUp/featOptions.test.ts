@@ -8,6 +8,7 @@ const feat = (name: string, changes: Partial<FeatOption> = {}): FeatOption => ({
   edition: '2024',
   featCategory: 'general',
   prerequisite: null,
+  abilityIncrease: [],
   description: '',
   ...changes,
 });

@@ -1,12 +1,20 @@
 'use client';
 
-import { CHARACTER_CLASSES, FEAT_CATEGORIES, FEATURE_KINDS, type FeatureData, type FeatureKind } from '@dnd/domain';
+import {
+  ABILITIES,
+  CHARACTER_CLASSES,
+  FEAT_CATEGORIES,
+  FEATURE_KINDS,
+  type FeatureData,
+  type FeatureKind,
+} from '@dnd/domain';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { OptionSelect } from '@/components/ui/option-select';
 import { FIELD, NO_SELECTION } from '../homebrewFormData';
+import { CheckboxField } from './CheckboxField';
 
 export function FeatureFields({ initial }: { readonly initial: FeatureData }) {
   const t = useTranslations();
@@ -80,6 +88,22 @@ export function FeatureFields({ initial }: { readonly initial: FeatureData }) {
           defaultValue={initial.prerequisite ?? ''}
         />
       </div>
+      {kind === 'feat' && (
+        <fieldset className="space-y-3 sm:col-span-2">
+          <legend className="text-sm font-medium">{t('homebrew.form.abilityIncrease')}</legend>
+          <div className="flex flex-wrap gap-4">
+            {ABILITIES.map((ability) => (
+              <CheckboxField
+                key={ability}
+                name={FIELD.abilityIncrease}
+                value={ability}
+                label={t(`attributes.${ability}`)}
+                checked={initial.abilityIncrease?.includes(ability) ?? false}
+              />
+            ))}
+          </div>
+        </fieldset>
+      )}
     </div>
   );
 }

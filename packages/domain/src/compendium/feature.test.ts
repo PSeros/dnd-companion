@@ -14,6 +14,7 @@ const aFeature = (changes: Pick<Feature, 'name'>): Feature => ({
   level: 2,
   featCategory: null,
   prerequisite: null,
+  abilityIncrease: [],
   description: 'SRD-Text',
   ...NO_MECHANICS,
   ...changes,

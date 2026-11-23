@@ -1,5 +1,12 @@
 import type { CharacterView, GrantedSpellView } from '@dnd/application';
-import { type DerivedSheet, type Feature, featurePoolId, type Spell, toggleEffectId } from '@dnd/domain';
+import {
+  type DerivedSheet,
+  type Feature,
+  featurePoolId,
+  type Spell,
+  summonActionOf,
+  toggleEffectId,
+} from '@dnd/domain';
 import { effectText } from '../../items/editor/effectLabels';
 import { type CastDialogModel, castDialogOf, type CastEntryModel, type PoolModel } from '../spells/spellsPresenter';
 
@@ -64,10 +71,12 @@ export function featureControlsOf(
 
 function actionOf(
   feature: Feature,
-  context: { readonly sheet: DerivedSheet; readonly t: Translate },
+  context: { readonly view: CharacterView; readonly sheet: DerivedSheet; readonly t: Translate },
 ): FeatureActionModel | null {
-  const { sheet, t } = context;
-  const dialog = castDialogOf({ mechanics: feature.mechanics, duration: '' }, { summons: [], sheet, t });
+  const { view, sheet, t } = context;
+  const creatures = summonActionOf(feature.mechanics)?.creatures ?? [];
+  const summons = view.featureCreatures.filter(({ name }) => creatures.includes(name));
+  const dialog = castDialogOf({ mechanics: feature.mechanics, duration: '' }, { summons, sheet, t });
   return dialog === null
     ? null
     : {

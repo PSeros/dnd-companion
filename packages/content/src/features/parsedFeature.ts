@@ -9,9 +9,9 @@ import {
 import { paragraphsOf, runInOf } from '../structured/paragraphs';
 import { joinWrappedLines, toMarkdown } from '../text/markdown';
 
-/** Ein Merkmal, wie es ein Parser liest – ohne Quelle, Regelversion und Kennung */
-export type ParsedFeature = Omit<Feature, 'id' | 'slug' | 'source' | 'edition' | 'mechanics'> &
-  Partial<Pick<Feature, 'mechanics'>>;
+/** Ein Merkmal, wie es ein Parser liest – ohne Quelle, Regelversion und Kennung; Mechanik und Erhöhung kuratiert */
+export type ParsedFeature = Omit<Feature, 'id' | 'slug' | 'source' | 'edition' | 'mechanics' | 'abilityIncrease'> &
+  Partial<Pick<Feature, 'mechanics' | 'abilityIncrease'>>;
 
 /**
  * Kennungen nach `featureSlug`. Kommt ein Merkmal auf mehreren Stufen vor (2024: „Verbesserter Brutaler Hieb“),
@@ -23,7 +23,15 @@ export function toFeatures(parsed: readonly ParsedFeature[], source: ContentSour
     const base = featureSlug(feature);
     const slug = seen.has(base) ? `${base}-stufe-${feature.level ?? 0}` : base;
     seen.add(base);
-    return { id: contentId(edition, slug), slug, source, edition, mechanics: NO_ENTRY_MECHANICS, ...feature };
+    return {
+      id: contentId(edition, slug),
+      slug,
+      source,
+      edition,
+      mechanics: NO_ENTRY_MECHANICS,
+      abilityIncrease: [],
+      ...feature,
+    };
   });
 }
 

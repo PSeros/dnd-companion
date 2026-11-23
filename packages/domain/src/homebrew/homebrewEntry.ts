@@ -147,6 +147,7 @@ export function homebrewFeature(entry: HomebrewEntry): Feature | null {
     effects: feature.effects ?? [],
     uses: feature.uses ?? null,
     mechanics: feature.mechanics ?? NO_ENTRY_MECHANICS,
+    abilityIncrease: feature.kind === 'feat' ? (feature.abilityIncrease ?? []) : [],
     species: feature.kind === 'speciesTrait' ? feature.origin : null,
     ...identity(entry),
   };

@@ -1,6 +1,7 @@
 ---
 type: feat
 name: Probetalent
+abilityIncrease: [strength, dexterity]
 uses: { count: 1, recharge: shortRest }
 actions:
   - targets: { allies: 6 }

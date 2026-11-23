@@ -4,6 +4,7 @@ import {
   ABILITIES,
   type Ability,
   characterLevelOf,
+  featAbilityOptions,
   featIncreases,
   featScoreCap,
   finalAbilityScores,
@@ -52,9 +53,7 @@ export function FeatStep(props: LevelUpStepProps) {
               note={unmet === null ? option.prerequisite : requirementText(unmet, t)}
               selected={feat?.kind === 'feat' && feat.id === option.id}
               disabled={unmet !== null}
-              onSelect={() =>
-                onChange(withFeat(draft, { kind: 'feat', id: option.id, name: option.name, ability: null }))
-              }
+              onSelect={() => onChange(withFeat(draft, featOf(option)))}
             />
           );
         })}
@@ -65,12 +64,24 @@ export function FeatStep(props: LevelUpStepProps) {
         ) : (
           <>
             <FeatDescription feat={feat} selected={selected} feats={input.feats} />
-            <AbilityTiles {...props} feat={feat} cap={featScoreCap(feat, grant)} />
+            <AbilityTiles
+              {...props}
+              feat={feat}
+              cap={featScoreCap(feat, grant)}
+              options={featAbilityOptions(feat, input.feats)}
+            />
           </>
         )}
       </div>
     </div>
   );
+}
+
+/** Ein Talent mit nur einem Attribut (Schwer gerüstet: Stärke) hebt es gleich mit. */
+function featOf(option: FeatOption): LevelFeat {
+  const [only] = option.abilityIncrease;
+  const ability = option.abilityIncrease.length === 1 && only !== undefined ? only : null;
+  return { kind: 'feat', id: option.id, name: option.name, ability };
 }
 
 function FeatButton(props: {
@@ -119,8 +130,17 @@ function FeatDescription(props: {
   );
 }
 
-/** Attribute anklicken: bei der Attributswerterhöhung eins (+2) oder zwei (je +1), bei Talenten höchstens eins (+1) */
-function AbilityTiles(props: LevelUpStepProps & { readonly feat: LevelFeat; readonly cap: number }) {
+/**
+ * Attribute anklicken: bei der Attributswerterhöhung eins (+2) oder zwei (je +1), bei Talenten eins (+1) von denen, die
+ * das Talent nennt; Talente ohne Erhöhung zeigen keine.
+ */
+function AbilityTiles(
+  props: LevelUpStepProps & {
+    readonly feat: LevelFeat;
+    readonly cap: number;
+    readonly options: readonly Ability[];
+  },
+) {
   const t = useTranslations();
   const { feat, draft, resolved, onChange } = props;
   const scores = finalAbilityScores(resolved);
@@ -128,13 +148,16 @@ function AbilityTiles(props: LevelUpStepProps & { readonly feat: LevelFeat; read
   const limit = feat.kind === 'feat' ? 1 : 2;
   const increases = new Map(featIncreases(feat));
   const over = chosen.some((ability) => scores[ability] + (increases.get(ability) ?? 0) > props.cap);
+  if (props.options.length === 0) {
+    return null;
+  }
   return (
     <section aria-label={t('characters.levelUp.abilities')} className="space-y-3">
       {feat.kind === 'feat' && (
         <h3 className="font-sans text-sm text-muted-foreground">{t('characters.levelUp.featAbility')}</h3>
       )}
       <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-        {ABILITIES.map((ability) => {
+        {props.options.map((ability) => {
           const selected = chosen.includes(ability);
           const increase = increases.get(ability) ?? 0;
           const blocked = !selected && (chosen.length >= limit || scores[ability] >= props.cap);

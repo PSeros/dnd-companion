@@ -1,4 +1,5 @@
 import {
+  ABILITIES,
   CHARACTER_CLASSES,
   FEAT_CATEGORIES,
   FEATURE_KINDS,
@@ -38,6 +39,7 @@ export const FIELD = {
   featureLevel: 'featureLevel',
   featCategory: 'featCategory',
   prerequisite: 'prerequisite',
+  abilityIncrease: 'abilityIncrease',
   mechanics: 'mechanics',
 } as const;
 
@@ -51,12 +53,18 @@ const optionalText = z
   .max(20_000)
   .optional()
   .transform((value) => value ?? '');
-/** Auswahlfelder ohne Wert senden „none“ (Radix-Select erlaubt keinen leeren Wert), Zahlenfelder senden „“. */
+/**
+ * Auswahlfelder ohne Wert senden „none“ (Radix-Select erlaubt keinen leeren Wert), Zahlenfelder senden „“, und Felder,
+ * die das Formular für die gewählte Art ausblendet, fehlen ganz.
+ */
 export const NO_SELECTION = 'none';
 const emptyAsNull = <T extends z.ZodType>(schema: T) =>
   z
     .union([z.literal(''), z.literal(NO_SELECTION), schema])
-    .transform((value) => (value === '' || value === NO_SELECTION ? null : (value as z.infer<T>)));
+    .optional()
+    .transform((value) =>
+      value === undefined || value === '' || value === NO_SELECTION ? null : (value as z.infer<T>),
+    );
 
 const spellSchema = z.object({
   name: z.string().trim().min(1).max(80),
@@ -87,6 +95,7 @@ const featureSchema = z.object({
 });
 
 const classesSchema = z.array(z.enum(SPELLCASTING_CLASSES));
+const abilitiesSchema = z.array(z.enum(ABILITIES));
 
 /**
  * Formular → Homebrew-Inhalt; null bei ungültigen Eingaben (die Domain prüft danach ihre eigenen Regeln). Der Baukasten
@@ -106,7 +115,10 @@ export function homebrewContentFromForm(formData: FormData): HomebrewContent | n
       : null;
   }
   const feature = featureSchema.safeParse(values);
-  return feature.success ? withFeatureMechanics(featureContent(feature.data), mechanics) : null;
+  const abilities = abilitiesSchema.safeParse(formData.getAll(FIELD.abilityIncrease));
+  return feature.success && abilities.success
+    ? withFeatureMechanics(featureContent(feature.data, abilities.data), mechanics)
+    : null;
 }
 
 function withSpellMechanics(content: SpellContent, draft: MechanicsDraft | null): SpellContent {
@@ -144,7 +156,11 @@ function spellContent(spell: z.infer<typeof spellSchema>, classes: z.infer<typeo
   };
 }
 
-function featureContent(feature: z.infer<typeof featureSchema>): FeatureContent {
+function featureContent(
+  feature: z.infer<typeof featureSchema>,
+  abilityIncrease: z.infer<typeof abilitiesSchema>,
+): FeatureContent {
+  const feat = feature.featureKind === 'feat';
   return {
     kind: 'feature',
     feature: {
@@ -153,8 +169,9 @@ function featureContent(feature: z.infer<typeof featureSchema>): FeatureContent 
       origin: feature.origin,
       characterClass: feature.characterClass,
       level: feature.featureLevel,
-      featCategory: feature.featureKind === 'feat' ? feature.featCategory : null,
+      featCategory: feat ? feature.featCategory : null,
       prerequisite: feature.prerequisite === '' ? null : feature.prerequisite,
+      abilityIncrease: feat ? abilityIncrease : [],
       description: feature.description,
     },
   };

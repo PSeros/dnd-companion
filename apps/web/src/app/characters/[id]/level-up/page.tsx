@@ -60,15 +60,18 @@ function levelUpInput(options: LevelUpOptions): LevelUpInput {
         features: build.catalog.features.map((feature) => ({ ...feature, description: '' })),
       },
     },
-    feats: options.feats.map(({ id, slug, name, edition, featCategory, prerequisite, description }) => ({
-      id,
-      slug,
-      name,
-      edition,
-      featCategory,
-      prerequisite,
-      description,
-    })),
+    feats: options.feats.map(
+      ({ id, slug, name, edition, featCategory, prerequisite, abilityIncrease, description }) => ({
+        id,
+        slug,
+        name,
+        edition,
+        featCategory,
+        prerequisite,
+        abilityIncrease,
+        description,
+      }),
+    ),
     classFeatures: options.classFeatures,
     spells: options.spells.map(({ id, name, level, classes, ritual, concentration }) => ({
       id,

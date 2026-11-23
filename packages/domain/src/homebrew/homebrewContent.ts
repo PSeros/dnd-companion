@@ -12,13 +12,13 @@ export type SpellData = Omit<Spell, 'id' | 'slug' | 'source' | 'edition' | 'mech
 };
 /**
  * Das Volk ergibt sich bei Homebrew aus der Herkunft – Unterarten gibt es dort nicht. Eine Wahl kennt Homebrew nicht;
- * Wirkung, Anwendungen und Mechanik fehlen bei Einträgen von vor dem Baukasten.
+ * Wirkung, Anwendungen, Mechanik und Attributswerterhöhung fehlen bei Einträgen von vor dem Baukasten.
  */
 export type FeatureData = Omit<
   Feature,
-  'id' | 'slug' | 'source' | 'edition' | 'species' | 'choice' | 'effects' | 'uses' | 'mechanics'
+  'id' | 'slug' | 'source' | 'edition' | 'species' | 'choice' | 'effects' | 'uses' | 'mechanics' | 'abilityIncrease'
 > &
-  Partial<Pick<Feature, 'effects' | 'uses' | 'mechanics'>>;
+  Partial<Pick<Feature, 'effects' | 'uses' | 'mechanics' | 'abilityIncrease'>>;
 
 export const HOMEBREW_KINDS = ['spell', 'feature', 'item'] as const;
 export type HomebrewKind = (typeof HOMEBREW_KINDS)[number];

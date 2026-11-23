@@ -28,6 +28,22 @@ test.describe('Homebrew', () => {
     await expect(page.getByText('Staub', { exact: true })).toBeVisible();
   });
 
+  test('Given eine eigene Volksfähigkeit, When sie angelegt wird, Then steht sie als Homebrew im Kompendium', async ({
+    page,
+  }, testInfo) => {
+    await registerViaPage(page, aUser(testInfo, 'Fee'));
+    await page.goto('/homebrew/new?art=feature');
+    await page.getByRole('textbox', { name: 'Name' }).fill('Sternenblick');
+    await page.getByRole('combobox', { name: 'Art' }).click();
+    await page.getByRole('option', { name: 'Volks-/Speziesmerkmal' }).click();
+    await page.getByRole('textbox', { name: 'Herkunft' }).fill('Sternenkind');
+    await page.getByRole('textbox', { name: 'Beschreibung' }).fill('Du siehst im Sternenlicht.');
+
+    await page.getByRole('button', { name: 'Anlegen' }).click();
+
+    await expect(page.getByRole('heading', { level: 1, name: 'Sternenblick' })).toBeVisible();
+  });
+
   test('Given ein Spieler teilt seinen Zauber mit dem Abenteuer, When die SL dort sucht, Then findet sie ihn', async ({
     browser,
   }, testInfo) => {

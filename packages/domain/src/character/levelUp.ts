@@ -1,5 +1,6 @@
 import { ABILITIES, type Ability, type AbilityScores } from '../abilities/abilityScore';
 import type { ClassDescription, FeatGrant, SkillChoice } from '../compendium/classDescription';
+import type { Feature } from '../compendium/feature';
 import type { Skill } from '../proficiency/skill';
 import type {
   BuildCatalog,
@@ -193,7 +194,7 @@ function hitPointRollValid(roll: number | null, demands: LevelUpDemands): boolea
   return roll === null || (Number.isInteger(roll) && roll >= 1 && roll <= demands.characterClass.hitDie);
 }
 
-function featProblems({ resolved, levelUp, demands }: CheckContext): LevelUpProblem[] {
+function featProblems({ resolved, levelUp, demands, catalog }: CheckContext): LevelUpProblem[] {
   const { feat } = levelUp;
   if (demands.feat === null) {
     return feat === null ? [] : ['featInvalid'];
@@ -201,18 +202,40 @@ function featProblems({ resolved, levelUp, demands }: CheckContext): LevelUpProb
   if (feat === null) {
     return ['featMissing'];
   }
-  return featValid(feat, { scores: finalAbilityScores(resolved), grant: demands.feat }) ? [] : ['featInvalid'];
+  const context = {
+    scores: finalAbilityScores(resolved),
+    cap: featScoreCap(feat, demands.feat),
+    options: featAbilityOptions(feat, catalog.features),
+  };
+  return featValid(feat, context) ? [] : ['featInvalid'];
 }
 
-/** Ein oder zwei verschiedene Attribute bzw. höchstens eins; kein Wert steigt über die Grenze. */
-function featValid(feat: LevelFeat, context: { readonly scores: AbilityScores; readonly grant: FeatGrant }): boolean {
-  const abilities =
-    feat.kind === 'abilityScoreImprovement' ? feat.abilities : feat.ability === null ? [] : [feat.ability];
-  const cap = featScoreCap(feat, context.grant);
+interface FeatContext {
+  readonly scores: AbilityScores;
+  readonly cap: number;
+  /** Was das Talent heben darf */
+  readonly options: readonly Ability[];
+}
+
+/**
+ * Ein oder zwei verschiedene Attribute bzw. eins, das das Talent erlaubt – Pflicht, solange eins davon unter der Grenze
+ * liegt; kein Wert steigt über die Grenze.
+ */
+function featValid(feat: LevelFeat, context: FeatContext): boolean {
+  const abilities = chosenAbilities(feat);
   return (
     featShapeValid(feat, abilities) &&
-    featIncreases(feat).every(([ability, amount]) => context.scores[ability] + amount <= cap)
+    abilities.every((ability) => context.options.includes(ability)) &&
+    (abilities.length > 0 || context.options.every((ability) => context.scores[ability] >= context.cap)) &&
+    featIncreases(feat).every(([ability, amount]) => context.scores[ability] + amount <= context.cap)
   );
+}
+
+function chosenAbilities(feat: LevelFeat): readonly Ability[] {
+  if (feat.kind === 'abilityScoreImprovement') {
+    return feat.abilities;
+  }
+  return feat.ability === null ? [] : [feat.ability];
 }
 
 function featShapeValid(feat: LevelFeat, abilities: readonly Ability[]): boolean {
@@ -220,9 +243,19 @@ function featShapeValid(feat: LevelFeat, abilities: readonly Ability[]): boolean
   return (
     (feat.kind === 'abilityScoreImprovement' || feat.id.trim() !== '') &&
     allowed.includes(abilities.length) &&
-    new Set(abilities).size === abilities.length &&
-    abilities.every((ability) => ABILITIES.includes(ability))
+    new Set(abilities).size === abilities.length
   );
+}
+
+/** Welche Attribute das Talent heben darf: die Attributswerterhöhung jedes, ein Talent nur seine (Halbtalente) */
+export function featAbilityOptions(
+  feat: LevelFeat,
+  feats: readonly Pick<Feature, 'id' | 'abilityIncrease'>[],
+): readonly Ability[] {
+  if (feat.kind === 'abilityScoreImprovement') {
+    return ABILITIES;
+  }
+  return feats.find((entry) => entry.id === feat.id)?.abilityIncrease ?? [];
 }
 
 /** Höchstwert, bis zu dem ein Talent Attribute hebt: 20, ein Talent auf der Stufe der epischen Gabe bis 30 */

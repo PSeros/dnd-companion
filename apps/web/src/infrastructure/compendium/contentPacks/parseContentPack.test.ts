@@ -430,6 +430,43 @@ describe('parseContentPack', () => {
     });
   });
 
+  it('Given ein Halbtalent mit zwei Attributen, When das Paket gelesen wird, Then darf es eins davon erhöhen', () => {
+    const pack = aPack([
+      file(
+        'talente/x.md',
+        '---',
+        'type: feat',
+        'name: Probeathlet',
+        'abilityIncrease: [strength, dexterity]',
+        '---',
+        'Text.',
+      ),
+    ]);
+
+    expect(pack.features[0]?.entry.abilityIncrease).toEqual(['strength', 'dexterity']);
+  });
+
+  it('Given ein Halbtalent mit beliebigem Attribut, When das Paket gelesen wird, Then darf es jedes erhöhen', () => {
+    const pack = aPack([
+      file('talente/x.md', '---', 'type: feat', 'name: Probe', 'abilityIncrease: any', '---', 'Text.'),
+    ]);
+
+    expect(pack.features[0]?.entry.abilityIncrease).toEqual([
+      'strength',
+      'dexterity',
+      'constitution',
+      'intelligence',
+      'wisdom',
+      'charisma',
+    ]);
+  });
+
+  it('Given ein Talent ohne Erhöhung, When das Paket gelesen wird, Then erhöht es kein Attribut', () => {
+    const pack = aPack([file('talente/x.md', '---', 'type: feat', 'name: Probe', '---', 'Text.')]);
+
+    expect(pack.features[0]?.entry.abilityIncrease).toEqual([]);
+  });
+
   it('Given ein Wert nach Stufe in einem Schalter, When das Paket gelesen wird, Then ist das ein Problem', () => {
     const pack = aPack([
       file(

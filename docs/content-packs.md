@@ -68,13 +68,13 @@ Ein Schauer glühender Funken …
 
 ### Fähigkeiten
 
-| `type`              | Pflichtfelder             | Optional                                     | Bedeutung                                            |
-| ------------------- | ------------------------- | -------------------------------------------- | ---------------------------------------------------- |
-| `classFeature`      | `name`, `origin`, `class` | `level`, `prerequisite`, Mechanik            | Klassenmerkmal oder Option (`origin`: Optionsliste)  |
-| `subclassFeature`   | `name`, `origin`, `class` | `level`, `prerequisite`, Mechanik            | Merkmal einer Unterklasse (`origin`: Unterklasse)    |
-| `speciesTrait`      | `name`, `origin`          | `species`, `level`, `prerequisite`, Mechanik | Volks-/Speziesmerkmal (`origin`: Volk oder Unterart) |
-| `feat`              | `name`                    | `category`, `prerequisite`, Mechanik         | Talent                                               |
-| `backgroundFeature` | `name`, `origin`          |                                              | Hintergrundmerkmal (`origin`: Hintergrund)           |
+| `type`              | Pflichtfelder             | Optional                                                | Bedeutung                                            |
+| ------------------- | ------------------------- | ------------------------------------------------------- | ---------------------------------------------------- |
+| `classFeature`      | `name`, `origin`, `class` | `level`, `prerequisite`, Mechanik                       | Klassenmerkmal oder Option (`origin`: Optionsliste)  |
+| `subclassFeature`   | `name`, `origin`, `class` | `level`, `prerequisite`, Mechanik                       | Merkmal einer Unterklasse (`origin`: Unterklasse)    |
+| `speciesTrait`      | `name`, `origin`          | `species`, `level`, `prerequisite`, Mechanik            | Volks-/Speziesmerkmal (`origin`: Volk oder Unterart) |
+| `feat`              | `name`                    | `category`, `prerequisite`, `abilityIncrease`, Mechanik | Talent                                               |
+| `backgroundFeature` | `name`, `origin`          |                                                         | Hintergrundmerkmal (`origin`: Hintergrund)           |
 
 - `origin` ist die **Gruppe** im Filter: Unterklasse („Erzfeen-Schutzherr“), Optionsliste („Schauerliche Anrufung“),
   Volk bzw. Unterart („Hochelf“) oder Hintergrund.
@@ -82,6 +82,9 @@ Ein Schauer glühender Funken …
 - `level`: Klassenstufe 1–20, ab der das Merkmal gilt; bei Volksmerkmalen die Charakterstufe (ein Teil, der erst
   „ab Stufe 3“ gilt, wird ein eigener Eintrag mit `level: 3`). Bei Optionen ist es die Stufe der Voraussetzung.
 - `category` bei Talenten; nach den Regeln von 2014 ist `general` der Standard.
+- `abilityIncrease` bei Halbtalenten: die Attribute, von denen beim Stufenaufstieg eins um 1 steigt, z. B.
+  `abilityIncrease: [strength, dexterity]`, oder `abilityIncrease: any` für jedes. Fehlt es, hebt das Talent kein
+  Attribut.
 
 #### Mechanik: Wahl, Wirkung, Anwendungen
 

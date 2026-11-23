@@ -38,6 +38,8 @@ export interface Feature {
   readonly level: number | null;
   readonly featCategory: FeatCategory | null;
   readonly prerequisite: string | null;
+  /** Talente: Attribute, von denen beim Aufstieg eins um 1 steigt („Halbtalente“); leer = keins */
+  readonly abilityIncrease: readonly Ability[];
   /** Markdown */
   readonly description: string;
   /** Was das Merkmal zur Wahl stellt („Wähle einen Kampfstil“); null = nichts */

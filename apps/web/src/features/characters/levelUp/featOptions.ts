@@ -3,7 +3,7 @@ import { ABILITIES, type Ability, type AbilityScores, type Edition, type FeatGra
 /** Ein Talent, wie es die Seite zur Wahl stellt */
 export type FeatOption = Pick<
   Feature,
-  'id' | 'slug' | 'name' | 'edition' | 'featCategory' | 'prerequisite' | 'description'
+  'id' | 'slug' | 'name' | 'edition' | 'featCategory' | 'prerequisite' | 'abilityIncrease' | 'description'
 >;
 
 /** SRD 5.2.1 führt die Attributswerterhöhung als Talent; die Seite bietet sie ohnehin immer zuerst an. */

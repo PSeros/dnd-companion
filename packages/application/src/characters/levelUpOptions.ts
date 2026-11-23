@@ -3,9 +3,10 @@ import { type FeatureSummary, featureSummary } from '../compendium/searchFeature
 import type { SpellSummary } from '../compendium/searchSpells';
 import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
 import { type BuildOptions, ListBuildOptions } from './buildOptions';
+import { characterCatalogFor } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
 
-/** Alles, woraus die Seite „Stufenaufstieg“ wählt – in der Regelversion des Charakters */
+/** Alles, woraus die Seite „Stufenaufstieg“ wählt – in der Regelversion des Charakters, im Katalog samt Homebrew */
 export interface LevelUpOptions {
   readonly character: Character;
   readonly build: BuildOptions;
@@ -21,7 +22,10 @@ export class GetLevelUpOptions {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<LevelUpOptions> {
-    const character = await this.deps.unitOfWork.run(({ characters }) => loadOwnCharacter(characters, input));
+    const { character, catalog } = await this.deps.unitOfWork.run(async (repositories) => {
+      const own = await loadOwnCharacter(repositories.characters, input);
+      return { character: own, catalog: await characterCatalogFor(this.deps.catalog, repositories, own) };
+    });
     const { edition } = character;
     const [build, { features, spells }] = await Promise.all([
       new ListBuildOptions(this.deps).execute({ viewerId: input.actorId, edition }),
@@ -30,7 +34,7 @@ export class GetLevelUpOptions {
     const inEdition = <T extends { readonly edition: string }>(entry: T) => entry.edition === edition;
     return {
       character,
-      build,
+      build: { ...build, catalog },
       feats: features.filter((feature) => inEdition(feature) && feature.kind === 'feat'),
       classFeatures: features
         .filter(

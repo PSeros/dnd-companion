@@ -26,6 +26,7 @@ const aFeature = (changes: Partial<Feature> & Pick<Feature, 'name'>): Feature =>
   level: 1,
   featCategory: null,
   prerequisite: null,
+  abilityIncrease: [],
   description: '',
   choice: null,
   effects: [],

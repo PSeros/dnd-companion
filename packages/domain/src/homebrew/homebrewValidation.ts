@@ -1,3 +1,4 @@
+import { ABILITIES } from '../abilities/abilityScore';
 import { CHARACTER_CLASSES } from '../compendium/characterClass';
 import { FEAT_CATEGORIES, FEATURE_KINDS } from '../compendium/feature';
 import { MAX_SPELL_LEVEL, SPELL_SCHOOLS, SPELLCASTING_CLASSES } from '../compendium/spell';
@@ -70,6 +71,12 @@ function validateFeature(feature: FeatureData): FeatureData {
     feature.level === null || (Number.isInteger(feature.level) && feature.level >= 1 && feature.level <= 20),
     'Stufe muss 1–20 sein',
   );
+  const increase = feature.abilityIncrease ?? [];
+  check(
+    increase.every((ability) => ABILITIES.includes(ability)) && new Set(increase).size === increase.length,
+    'unbekanntes Attribut',
+  );
+  check(feature.kind === 'feat' || increase.length === 0, 'nur Talente erhöhen Attribute');
   return {
     ...feature,
     name: text(feature.name, 'Name', MAX_NAME_LENGTH),

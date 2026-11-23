@@ -180,6 +180,11 @@ export const entrySchema = z.discriminatedUnion('type', [
     name,
     category: z.enum(FEAT_CATEGORIES).optional(),
     prerequisite: shortText.optional(),
+    /** Halbtalente: eins dieser Attribute steigt um 1, `any` = jedes */
+    abilityIncrease: z
+      .union([z.array(z.enum(ABILITIES)).min(1), z.literal('any')])
+      .transform((value) => (value === 'any' ? ABILITIES : value))
+      .optional(),
     ...mechanicsFields,
     replaces,
   }),

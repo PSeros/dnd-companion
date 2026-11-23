@@ -20,8 +20,8 @@ import {
 import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
 import { CompendiumEntryNotFoundError, InvalidLevelUpError } from '../errors';
 import type { Clock } from '../ports/clock';
-import { buildCatalogFor } from './buildOptions';
 import { characterSheet } from './characterSheet';
+import { characterCatalogFor } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { applySpellChange } from './spellChange';
 import { type SpellcastingContext, spellcastingContext } from './spellcastingContext';
@@ -48,9 +48,10 @@ export class LevelUpCharacter {
       spellcastingContext(this.deps, input.actorId),
       visibleCompendium(this.deps, { viewerId: input.actorId }),
     ]);
-    await this.deps.unitOfWork.run(async ({ characters }) => {
+    await this.deps.unitOfWork.run(async (repositories) => {
+      const { characters } = repositories;
       const character = await loadOwnCharacter(characters, input);
-      const catalog = await buildCatalogFor(this.deps.catalog, character.edition);
+      const catalog = await characterCatalogFor(this.deps.catalog, repositories, character);
       const demands = checkedDemands(character, { levelUp: input.levelUp, catalog, features });
       const leveled = leveledCharacter(character, {
         build: withLevelUp(character.build, input.levelUp),

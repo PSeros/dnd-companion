@@ -5,6 +5,7 @@ import {
   type CharacterSpell,
   type DerivedSheet,
   type Edition,
+  type Feature,
   type GrantedSpellUses,
   grantPoolId,
   isSpellReady,
@@ -212,6 +213,15 @@ export function itemCreaturesView(
   context: { readonly monsters: readonly Monster[]; readonly edition: Edition },
 ): readonly MonsterSummary[] {
   const names = new Set(items.flatMap((item) => (item?.mechanics.powers ?? []).flatMap(summonedBy)));
+  return summonCandidates(context.monsters, { names: [...names], edition: context.edition }).map(monsterSummary);
+}
+
+/** Wesen, die Merkmale beim Auslösen rufen (Der Begleiter des Waldläufers), je Name einmal */
+export function featureCreaturesView(
+  features: readonly Pick<Feature, 'mechanics'>[],
+  context: { readonly monsters: readonly Monster[]; readonly edition: Edition },
+): readonly MonsterSummary[] {
+  const names = new Set(features.flatMap((feature) => summonActionOf(feature.mechanics)?.creatures ?? []));
   return summonCandidates(context.monsters, { names: [...names], edition: context.edition }).map(monsterSummary);
 }
 

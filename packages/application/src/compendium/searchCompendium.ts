@@ -8,7 +8,13 @@ import {
   type Species,
   type Spell,
 } from '@dnd/domain';
-import { type CompendiumDeps, type CompendiumScope, inEdition, visibleCompendium } from './visibleCompendium';
+import {
+  type CompendiumDeps,
+  type CompendiumScope,
+  inEdition,
+  visibleCompendium,
+  visibleItems,
+} from './visibleCompendium';
 
 export type CompendiumHitKind =
   'spell' | 'feature' | 'condition' | 'class' | 'species' | 'background' | 'item' | 'monster';
@@ -70,7 +76,7 @@ export class SearchCompendium {
     return hits.filter((hit) => matchesSearch(hit.name, query)).sort(byRankThenName(query));
   }
 
-  /** Alle Einträge, die der Betrachter sehen darf. */
+  /** Alle Einträge, die der Betrachter sehen darf, samt seinem eigenen und geteiltem Homebrew. */
   async allHits(scope: CompendiumScope): Promise<CompendiumHit[]> {
     const { catalog } = this.deps;
     const [visible, conditions, classes, species, backgrounds, items, monsters] = await Promise.all([
@@ -79,7 +85,7 @@ export class SearchCompendium {
       catalog.classes(),
       catalog.species(),
       catalog.backgrounds(),
-      catalog.items(),
+      visibleItems(this.deps, scope),
       catalog.monsters(),
     ]);
     const { edition } = visible;
@@ -90,7 +96,7 @@ export class SearchCompendium {
       ...inEdition(classes, edition).map((entry) => plainHit('class', entry)),
       ...inEdition(species, edition).map(speciesHit),
       ...inEdition(backgrounds, edition).map((entry) => plainHit('background', entry)),
-      ...inEdition(items, edition).map((entry) => plainHit('item', entry)),
+      ...items.map((entry) => plainHit('item', entry)),
       ...inEdition(monsters, edition).map((entry) => plainHit('monster', entry)),
     ];
   }

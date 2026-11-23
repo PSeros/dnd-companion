@@ -65,6 +65,7 @@ const NO_OWNER = {
   level: null,
   featCategory: null,
   prerequisite: null,
+  abilityIncrease: [],
   choice: null,
   effects: [],
   uses: null,
@@ -116,6 +117,7 @@ function featFields(entry: EntryOf<'feat'>, edition: Edition): OwnerFields {
     origin: '',
     featCategory: entry.category ?? (edition === '2014' ? 'general' : null),
     prerequisite: entry.prerequisite ?? null,
+    abilityIncrease: entry.abilityIncrease ?? [],
   };
 }
 

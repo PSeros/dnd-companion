@@ -1,3 +1,4 @@
+import { type CustomItem, NO_ITEM_MECHANICS } from '@dnd/domain';
 import { anItem, CompendiumTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CompendiumEntryNotFoundError } from '../errors';
@@ -13,6 +14,21 @@ const pack = anItem({
   ],
 });
 const ring = anItem({ name: 'Ring des Schutzes', slug: 'ring-des-schutzes', category: 'ring', rarity: 'rare' });
+const amulet: CustomItem = {
+  name: 'Amulett der Gezeiten',
+  category: 'wondrous',
+  rarity: 'uncommon',
+  weight: null,
+  cost: null,
+  attunement: false,
+  charges: null,
+  container: false,
+  weapon: null,
+  armor: null,
+  bonus: null,
+  mechanics: NO_ITEM_MECHANICS,
+  description: '',
+};
 
 describe('SearchItems', () => {
   it('Given Ausrüstung und Magie, When nur magische Gegenstände gesucht werden, Then kommt der Ring ohne Langtext', async () => {
@@ -53,5 +69,19 @@ describe('SearchCompendium', () => {
     });
 
     expect(hits.map((hit) => [hit.kind, hit.slug])).toEqual([['item', 'ring-des-schutzes']]);
+  });
+
+  it('Given ein eigener Gegenstand, When nach ihm gesucht wird, Then findet die Schnellsuche ihn als Homebrew', async () => {
+    const compendium = new CompendiumTestbed({ items: [ring] });
+    const lyra = compendium.user('Lyra');
+    await compendium.createHomebrew.execute({
+      actorId: lyra,
+      edition: '2014',
+      content: { kind: 'item', item: amulet },
+    });
+
+    const hits = await compendium.searchCompendium.execute({ scope: { viewerId: lyra }, query: 'gezeiten' });
+
+    expect(hits.map((hit) => [hit.kind, hit.name, hit.homebrew])).toEqual([['item', 'Amulett der Gezeiten', true]]);
   });
 });

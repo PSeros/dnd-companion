@@ -593,6 +593,7 @@
       "origin": "Herkunft",
       "originPlaceholder": "z. B. Fairy, Summoner, Pfad des Sturms",
       "featureLevel": "Ab Stufe (optional)",
+      "abilityIncrease": "Attributswert +1 (eins davon)",
       "none": "—"
     },
     "newItem": "Neuer Gegenstand",
