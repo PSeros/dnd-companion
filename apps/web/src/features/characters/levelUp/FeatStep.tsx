@@ -44,19 +44,15 @@ export function FeatStep(props: LevelUpStepProps) {
           selected={feat?.kind === 'abilityScoreImprovement'}
           onSelect={() => onChange(withFeat(draft, { kind: 'abilityScoreImprovement', abilities: [] }))}
         />
-        {featChoices(input.feats, { edition: input.character.edition, grant }).map((option) => {
-          const unmet = unmetPrerequisite(option.prerequisite, context);
-          return (
-            <FeatButton
-              key={option.id}
-              name={option.name}
-              note={unmet === null ? option.prerequisite : requirementText(unmet, t)}
-              selected={feat?.kind === 'feat' && feat.id === option.id}
-              disabled={unmet !== null}
-              onSelect={() => onChange(withFeat(draft, featOf(option)))}
-            />
-          );
-        })}
+        {featChoices(input.feats, { edition: input.character.edition, grant }).map((option) => (
+          <FeatButton
+            key={option.id}
+            name={option.name}
+            note={featNote(option.prerequisite, unmetPrerequisite(option.prerequisite, context), t)}
+            selected={feat?.kind === 'feat' && feat.id === option.id}
+            onSelect={() => onChange(withFeat(draft, featOf(option)))}
+          />
+        ))}
       </ul>
       <div className="min-w-0 flex-[1_1_20rem] space-y-5 rounded-2xl border bg-card p-5 lg:sticky lg:top-24 lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
         {feat === null ? (
@@ -84,11 +80,16 @@ function featOf(option: FeatOption): LevelFeat {
   return { kind: 'feat', id: option.id, name: option.name, ability };
 }
 
+/** Unerfüllte Voraussetzungen sperren nicht: Die Spielleitung darf Ausnahmen erlauben. */
+interface FeatNote {
+  readonly text: string;
+  readonly unmet: boolean;
+}
+
 function FeatButton(props: {
   readonly name: string;
-  readonly note: string | null;
+  readonly note: FeatNote | null;
   readonly selected: boolean;
-  readonly disabled?: boolean;
   readonly onSelect: () => void;
 }) {
   return (
@@ -96,15 +97,18 @@ function FeatButton(props: {
       <button
         type="button"
         aria-pressed={props.selected}
-        disabled={props.disabled}
         onClick={props.onSelect}
         className={cn(
-          'flex w-full flex-col items-start gap-0.5 rounded-xl border border-transparent px-3.5 py-2.5 text-left transition-colors disabled:opacity-45',
-          props.selected ? 'border-primary bg-secondary' : 'enabled:hover:bg-accent',
+          'flex w-full flex-col items-start gap-0.5 rounded-xl border border-transparent px-3.5 py-2.5 text-left transition-colors',
+          props.selected ? 'border-primary bg-secondary' : 'hover:bg-accent',
         )}
       >
         <span className="font-semibold text-heading">{props.name}</span>
-        {props.note !== null && <span className="text-xs text-muted-foreground">{props.note}</span>}
+        {props.note !== null && (
+          <span className={cn('text-xs', props.note.unmet ? 'text-condition-foreground' : 'text-muted-foreground')}>
+            {props.note.text}
+          </span>
+        )}
       </button>
     </li>
   );
@@ -194,6 +198,17 @@ function AbilityTiles(
 }
 
 type Translate = ReturnType<typeof useTranslations>;
+
+function featNote(
+  prerequisite: string | null,
+  unmet: ReturnType<typeof unmetPrerequisite>,
+  t: Translate,
+): FeatNote | null {
+  if (unmet !== null) {
+    return { text: t('characters.levelUp.unmetFeat', { requirement: requirementText(unmet, t) }), unmet: true };
+  }
+  return prerequisite === null ? null : { text: prerequisite, unmet: false };
+}
 
 function requirementText(unmet: NonNullable<ReturnType<typeof unmetPrerequisite>>, t: Translate): string {
   if (unmet.kind === 'level') {

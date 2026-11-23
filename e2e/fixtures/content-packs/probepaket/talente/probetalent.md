@@ -1,6 +1,7 @@
 ---
 type: feat
 name: Probetalent
+prerequisite: Mindestens Charisma 13
 abilityIncrease: [strength, dexterity]
 uses: { count: 1, recharge: shortRest }
 actions:

@@ -59,6 +59,21 @@ test.describe('Stufenaufstieg', () => {
     await expect(abilities).toBeHidden();
   });
 
+  test('Given ein Magier mit Charisma 8, When er ein Talent wählt, das Charisma 13 verlangt, Then ist es gewählt und verweist auf die SL', async ({
+    page,
+  }) => {
+    await setFirstClassLevel(user, 3);
+    await page.reload();
+    await startLevelUp(page);
+    await page.getByRole('button', { name: /^3 Talent/ }).click();
+    const feat = page.getByRole('list', { name: 'Talent' }).getByRole('button', { name: /^Probetalent/ });
+
+    await feat.click();
+
+    await expect(feat).toHaveAttribute('aria-pressed', 'true');
+    await expect(feat).toContainText('braucht CHA 13 · mit SL absprechen');
+  });
+
   test('Given ein Magier mit einem Talent mit Zauberwahl, When beim Bearbeiten Klerikerliste und Zauber gewählt werden, Then stehen sie mit eigenem SG im Reiter Zauber', async ({
     page,
   }) => {

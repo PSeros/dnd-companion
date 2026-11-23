@@ -1600,6 +1600,7 @@
       "newClass": "{name} 1",
       "requires": "braucht {requirement}",
       "requiresLevel": "braucht Stufe {level}",
+      "unmetFeat": "{requirement} · mit SL absprechen",
       "hitDie": "W{die}",
       "skill": "{count, plural, one {Fertigkeit} other {# Fertigkeiten}}",
       "hitPoints": {
