@@ -19,6 +19,7 @@ export type CheckedEntry =
       readonly name: string;
       readonly count: number;
       readonly hidden: boolean;
+      readonly individualInitiative: boolean;
       readonly custom: boolean;
       readonly armorClass: number;
       readonly hitPoints: number;
@@ -63,6 +64,7 @@ export function checkedEntries(
           name: monster.name,
           count: entry.foe.count,
           hidden: entry.foe.hidden,
+          individualInitiative: entry.foe.individualInitiative,
           custom: entry.foe.source.kind === 'custom',
           armorClass: monster.armorClass,
           hitPoints: monster.hitPoints,
@@ -78,14 +80,15 @@ export function encounterFileOf(exported: EncounterExport): object {
 }
 
 function fileEntry(foe: FileFoe): FileEntry {
+  const { count, hidden, individualInitiative } = foe;
   if (foe.source.kind === 'bestiary') {
-    return { kind: 'foe', foe: { source: foe.source, count: foe.count, hidden: foe.hidden } };
+    return { kind: 'foe', foe: { source: foe.source, count, hidden, individualInitiative } };
   }
   const conversion = monsterFromClash(foe.source.entity);
   return conversion.ok
     ? {
         kind: 'foe',
-        foe: { source: { kind: 'custom', monster: conversion.monster }, count: foe.count, hidden: foe.hidden },
+        foe: { source: { kind: 'custom', monster: conversion.monster }, count, hidden, individualInitiative },
       }
     : { kind: 'problem', name: foe.source.entity.unitName, problem: conversion.problem };
 }
@@ -96,13 +99,23 @@ function attacksOf(
   return actions.flatMap(({ name, attack }) => (attack === null ? [] : [{ name, attack }]));
 }
 
-type ExportedFileFoe =
-  | { readonly monster: string; readonly count: number; readonly hidden?: true }
-  | { readonly custom: ClashEntity; readonly count: number; readonly hidden?: true };
+interface FileFoeOptions {
+  readonly count: number;
+  readonly hidden?: true;
+  readonly initiative?: 'individual';
+}
 
+type ExportedFileFoe =
+  ({ readonly monster: string } & FileFoeOptions) | ({ readonly custom: ClashEntity } & FileFoeOptions);
+
+/** Was dem Standard entspricht (sichtbar, gemeinsame Initiative), bleibt weg. */
 function fileFoeOf(group: ExportedFoeGroup): ExportedFileFoe {
-  const hidden = group.hidden ? { hidden: true as const } : {};
+  const options: FileFoeOptions = {
+    count: group.count,
+    ...(group.hidden ? { hidden: true } : {}),
+    ...(group.individualInitiative ? { initiative: 'individual' } : {}),
+  };
   return group.foe.kind === 'bestiary'
-    ? { monster: group.foe.name, count: group.count, ...hidden }
-    : { custom: clashFromMonster(group.foe.monster), count: group.count, ...hidden };
+    ? { monster: group.foe.name, ...options }
+    : { custom: clashFromMonster(group.foe.monster), ...options };
 }

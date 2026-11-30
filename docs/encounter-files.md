@@ -12,7 +12,7 @@ Anleitung samt Beispiel in die Zwischenablage, die man direkt einem Chatbot gebe
 {
   "name": "Überfall am Hohlweg",
   "foes": [
-    { "monster": "Wolf", "count": 3 },
+    { "monster": "Wolf", "count": 3, "initiative": "individual" },
     { "monster": "Oger", "hidden": true },
     { "count": 2, "custom": { "unitName": "Kultpriester", "maxHP": 27, "armorClass": 13 } }
   ]
@@ -20,7 +20,8 @@ Anleitung samt Beispiel in die Zwischenablage, die man direkt einem Chatbot gebe
 ```
 
 - Jeder Eintrag in `foes` wird eine eigene Gruppe. `count` ist die Anzahl (Standard 1, höchstens 20, zusammen
-  höchstens 60), `hidden: true` verbirgt die Gruppe vor den Mitspielern.
+  höchstens 60), `hidden: true` verbirgt die Gruppe vor den Mitspielern. Gleiche Gegner teilen sich eine Initiative;
+  mit `"initiative": "individual"` würfelt jeder für sich (in der Vorbereitung: Kettensymbol neben dem Würfel).
 - `monster` sucht im Bestiarium der Regelversion des Abenteuers, per Name („Eulenbär“) oder Kennung (`eulenbaer`),
   ohne auf Groß- und Kleinschreibung zu achten. Unbekannte Namen meldet die Vorschau.
 - `custom` ist ein Wertekasten im Format `CustomEntity` des Kampf-Trackers CLASH!. Er lebt nur in diesem Kampf und

@@ -1,5 +1,13 @@
 import { ConcurrentModificationError, type EncounterRepository } from '@dnd/application';
-import { asCampaignId, asEncounterId, type CampaignId, type Encounter, type EncounterId } from '@dnd/domain';
+import {
+  asCampaignId,
+  asEncounterId,
+  type CampaignId,
+  type Combatant,
+  type Encounter,
+  type EncounterId,
+  type FoeCombatant,
+} from '@dnd/domain';
 import { and, asc, eq, inArray, ne } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { encounters } from '../db/schema';
@@ -90,7 +98,14 @@ function toEncounter(row: Row): Encounter {
     status: row.status,
     round: row.round,
     turnId: row.turnId,
-    combatants: row.combatants,
+    combatants: row.combatants.map(withCurrentShape),
     version: row.version,
   };
+}
+
+/** Gegner aus Kämpfen von vor der Einzel-Initiative kennen das Feld nicht; sie würfelten gemeinsam. */
+function withCurrentShape(combatant: Combatant): Combatant {
+  return combatant.kind === 'foe' && !('individualInitiative' in combatant)
+    ? { ...(combatant as Omit<FoeCombatant, 'individualInitiative'>), individualInitiative: false }
+    : combatant;
 }

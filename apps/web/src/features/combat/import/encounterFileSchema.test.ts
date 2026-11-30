@@ -4,12 +4,12 @@ import { parseEncounterFile } from './encounterFileSchema';
 const CLERIC = { unitName: 'Evil Cleric', maxHP: 18, armorClass: 15 };
 
 describe('parseEncounterFile', () => {
-  it('Given das eigene Format, When gelesen, Then Bestiarium und eigene Wesen mit Anzahl', () => {
+  it('Given das eigene Format, When gelesen, Then Bestiarium und eigene Wesen mit Anzahl und Initiative-Art', () => {
     const parsed = parseEncounterFile(
       JSON.stringify({
         name: 'Überfall',
         foes: [
-          { monster: 'Wolf', count: 3 },
+          { monster: 'Wolf', count: 3, initiative: 'individual' },
           { custom: CLERIC, hidden: true },
         ],
       }),
@@ -20,8 +20,8 @@ describe('parseEncounterFile', () => {
       file: {
         name: 'Überfall',
         foes: [
-          { source: { kind: 'bestiary', name: 'Wolf' }, count: 3, hidden: false },
-          { source: { kind: 'custom', entity: CLERIC }, count: 1, hidden: true },
+          { source: { kind: 'bestiary', name: 'Wolf' }, count: 3, hidden: false, individualInitiative: true },
+          { source: { kind: 'custom', entity: CLERIC }, count: 1, hidden: true, individualInitiative: false },
         ],
       },
     });
@@ -30,7 +30,10 @@ describe('parseEncounterFile', () => {
   it('Given einen einzelnen CLASH!-Wertekasten, When gelesen, Then ein Gegner ohne Kampfnamen', () => {
     expect(parseEncounterFile(JSON.stringify(CLERIC))).toEqual({
       ok: true,
-      file: { name: null, foes: [{ source: { kind: 'custom', entity: CLERIC }, count: 1, hidden: false }] },
+      file: {
+        name: null,
+        foes: [{ source: { kind: 'custom', entity: CLERIC }, count: 1, hidden: false, individualInitiative: false }],
+      },
     });
   });
 

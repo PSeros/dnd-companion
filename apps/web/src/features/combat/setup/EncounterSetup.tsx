@@ -2,15 +2,13 @@
 
 import type { EncounterFoeRow, EncounterHeroRow, EncounterView } from '@dnd/application';
 import { adjustmentOf } from '@dnd/domain';
-import { ArrowLeft, Check, Dices, Eye, EyeOff, Minus, Plus, Send, Swords, X } from 'lucide-react';
+import { ArrowLeft, Check, Dices, Eye, EyeOff, Link2, Link2Off, Minus, Plus, Send, Swords, X } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
-import { useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { PortraitImage } from '../../characters/components/PortraitImage';
 import { signed } from '../../characters/wizard/wizardLabels';
-import { rollDieAction } from '../../dice/actions';
 import { cn } from '@/lib/utils';
 import { EndEncounterButton } from '../board/EndEncounterButton';
 import { FoeAdjustDialog } from '../board/FoeAdjustDialog';
@@ -22,7 +20,6 @@ import { type EncounterCommands, useEncounterChange } from '../useEncounterChang
 import { RecallButton } from './RecallButton';
 import { iconButton, INPUT_FEEDBACK } from '../controlStyles';
 
-const D20 = 20;
 const MAX_GROUP = 20;
 
 /** Gespeichert: Name und Gegner. Abgerufen: dazu die Helden und ihre Initiative, selbst eingetragen oder abgefragt. */
@@ -201,8 +198,6 @@ function HeroRow({ hero, commands }: { readonly hero: EncounterHeroRow; readonly
 
 function FoeGroupRow({ group, commands }: { readonly group: FoeGroup; readonly commands: EncounterCommands }) {
   const t = useTranslations('combat.setup');
-  const tCombat = useTranslations('combat');
-  const [rolling, startRolling] = useTransition();
   const [first] = group.foes;
   if (first === undefined) {
     return null;
@@ -210,31 +205,9 @@ function FoeGroupRow({ group, commands }: { readonly group: FoeGroup; readonly c
   const { monster } = first;
   const ids = group.foes.map((foe) => foe.id);
   const name = monster.name;
-  const roll = () =>
-    startRolling(async () => {
-      const rolled = await rollDieAction(D20);
-      if (rolled !== null) {
-        commands.run({ kind: 'initiative', ids, value: rolled + monster.initiative });
-      }
-    });
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg bg-muted px-2.5 py-1.5">
-      <span className="flex gap-1">
-        <InitiativeField
-          value={first.initiative}
-          label={tCombat('initiativeOf', { name })}
-          onCommit={(value) => commands.run({ kind: 'initiative', ids, value })}
-        />
-        <button
-          type="button"
-          aria-label={t('rollInitiative', { name })}
-          disabled={rolling || commands.pending}
-          onClick={roll}
-          className={cn(iconButton('buff'), 'size-10')}
-        >
-          <Dices aria-hidden className="size-4.5" />
-        </button>
-      </span>
+      <GroupInitiative group={group} name={name} commands={commands} />
       <span className="min-w-28 flex-1">
         <span className="block truncate font-semibold text-heading">{name}</span>
         <span className="block text-xs text-muted-foreground">
@@ -246,7 +219,119 @@ function FoeGroupRow({ group, commands }: { readonly group: FoeGroup; readonly c
       <FoeAdjustDialog ids={ids} monster={monster} name={name} commands={commands} />
       <HideToggle foe={first} ids={ids} name={name} commands={commands} />
       <RemoveButton ids={ids} name={name} commands={commands} />
+      {first.individualInitiative && <IndividualInitiatives group={group} name={name} commands={commands} />}
     </div>
+  );
+}
+
+/** Gemeinsam: ein Feld für alle. Einzeln: Der Würfel würfelt für jeden, die Felder stehen darunter. */
+function GroupInitiative(props: {
+  readonly group: FoeGroup;
+  readonly name: string;
+  readonly commands: EncounterCommands;
+}) {
+  const t = useTranslations('combat.setup');
+  const tCombat = useTranslations('combat');
+  const { group, name, commands } = props;
+  const [first] = group.foes;
+  const ids = group.foes.map((foe) => foe.id);
+  const individual = first?.individualInitiative === true;
+  return (
+    <span className="flex gap-1">
+      {individual ? (
+        <span className="inline-flex h-10 w-12 items-center justify-center text-center text-xs leading-tight text-muted-foreground">
+          {t('eachFoe', { name })}
+        </span>
+      ) : (
+        <InitiativeField
+          value={first?.initiative ?? null}
+          label={tCombat('initiativeOf', { name })}
+          onCommit={(value) => commands.run({ kind: 'initiative', ids, value })}
+        />
+      )}
+      <RollInitiativeButton
+        label={individual ? t('rollEach', { name }) : t('rollInitiative', { name })}
+        ids={ids}
+        commands={commands}
+      />
+      {group.foes.length > 1 || individual ? (
+        <InitiativeModeToggle group={group} name={name} commands={commands} />
+      ) : (
+        <span aria-hidden className="size-10" />
+      )}
+    </span>
+  );
+}
+
+function RollInitiativeButton(props: {
+  readonly label: string;
+  readonly ids: readonly string[];
+  readonly commands: EncounterCommands;
+}) {
+  const { label, ids, commands } = props;
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      disabled={commands.pending}
+      onClick={() => commands.run({ kind: 'rollInitiative', ids })}
+      className={cn(iconButton('buff'), 'size-10')}
+    >
+      <Dices aria-hidden className="size-4.5" />
+    </button>
+  );
+}
+
+/** Die Spielleitung entscheidet je Gruppe, ob gleiche Gegner gemeinsam oder jeder für sich würfeln. */
+function InitiativeModeToggle(props: {
+  readonly group: FoeGroup;
+  readonly name: string;
+  readonly commands: EncounterCommands;
+}) {
+  const t = useTranslations('combat.setup');
+  const { group, name, commands } = props;
+  const individual = group.foes[0]?.individualInitiative === true;
+  return (
+    <button
+      type="button"
+      aria-pressed={individual}
+      aria-label={t('individualOf', { name })}
+      title={individual ? t('individualInitiative') : t('sharedInitiative')}
+      disabled={commands.pending}
+      onClick={() => commands.run({ kind: individual ? 'joinInitiative' : 'splitInitiative', groupId: group.groupId })}
+      className={cn(iconButton(individual ? 'buff' : 'neutral'), 'size-10', individual && 'border-primary')}
+    >
+      {individual ? <Link2Off aria-hidden className="size-4.5" /> : <Link2 aria-hidden className="size-4.5" />}
+    </button>
+  );
+}
+
+function IndividualInitiatives(props: {
+  readonly group: FoeGroup;
+  readonly name: string;
+  readonly commands: EncounterCommands;
+}) {
+  const t = useTranslations('combat.setup');
+  const tCombat = useTranslations('combat');
+  const { group, name, commands } = props;
+  const foes = group.foes.toSorted((a, b) => a.number - b.number);
+  return (
+    <ul
+      aria-label={t('eachInitiative', { name })}
+      className="flex basis-full flex-wrap gap-2 border-t border-dashed border-input pt-2 pb-1"
+    >
+      {foes.map((foe) => (
+        <li key={foe.id} className="inline-flex items-center gap-1.5 rounded-lg border bg-card py-1 pr-1 pl-2.5">
+          <span className="text-sm font-semibold text-heading">{foe.name}</span>
+          <InitiativeField
+            value={foe.initiative}
+            label={tCombat('initiativeOf', { name: foe.name })}
+            onCommit={(value) => commands.run({ kind: 'initiative', ids: [foe.id], value })}
+          />
+          <RollInitiativeButton label={t('rollInitiative', { name: foe.name })} ids={[foe.id]} commands={commands} />
+        </li>
+      ))}
+    </ul>
   );
 }
 

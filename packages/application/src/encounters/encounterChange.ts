@@ -19,7 +19,10 @@ import {
   renameEncounter,
   requestInitiative,
   revertTurn,
+  joinGroupInitiative,
+  rerollInitiative,
   rollFoeInitiative,
+  splitGroupInitiative,
   setHidden,
   setInitiative,
   startEncounter,
@@ -51,8 +54,14 @@ export type EncounterChange =
   | ConditionChange
   | { readonly kind: 'adjust'; readonly ids: readonly string[]; readonly adjustment: FoeAdjustment }
   | { readonly kind: 'rename'; readonly name: string }
-  | { readonly kind: 'rollFoeInitiative' }
+  | InitiativeChange
   | { readonly kind: 'requestInitiative' | 'start' | 'next' | 'previous' };
+
+/** Würfeln und die Wahl, ob eine Gruppe gemeinsam oder jeder Gegner für sich würfelt */
+type InitiativeChange =
+  | { readonly kind: 'rollFoeInitiative' }
+  | { readonly kind: 'rollInitiative'; readonly ids: readonly string[] }
+  | { readonly kind: 'splitInitiative' | 'joinInitiative'; readonly groupId: string };
 
 export interface EncounterChangeContext {
   readonly ids: IdGenerator;
@@ -72,6 +81,9 @@ export function applyEncounterChange(
   if (isFlowChange(change)) {
     return applyFlowChange(encounter, change.kind);
   }
+  if (isInitiativeChange(change)) {
+    return applyInitiativeChange(encounter, change, context.rollD20);
+  }
   switch (change.kind) {
     case 'addFoes':
       return addFoesOf(encounter, change, context);
@@ -83,10 +95,32 @@ export function applyEncounterChange(
       return removeCombatants(encounter, change.ids);
     case 'rename':
       return renameEncounter(encounter, change.name);
-    case 'rollFoeInitiative':
-      return rollFoeInitiative(encounter, context.rollD20);
     default:
       return applyCombatantChange(encounter, change);
+  }
+}
+
+const INITIATIVE_KINDS: readonly string[] = [
+  'rollFoeInitiative',
+  'rollInitiative',
+  'splitInitiative',
+  'joinInitiative',
+];
+
+function isInitiativeChange(change: EncounterChange): change is InitiativeChange {
+  return INITIATIVE_KINDS.includes(change.kind);
+}
+
+function applyInitiativeChange(encounter: Encounter, change: InitiativeChange, rollD20: () => number): Encounter {
+  switch (change.kind) {
+    case 'rollFoeInitiative':
+      return rollFoeInitiative(encounter, rollD20);
+    case 'rollInitiative':
+      return rerollInitiative(encounter, change.ids, rollD20);
+    case 'splitInitiative':
+      return splitGroupInitiative(encounter, change.groupId);
+    case 'joinInitiative':
+      return joinGroupInitiative(encounter, change.groupId);
   }
 }
 

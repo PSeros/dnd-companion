@@ -18,6 +18,7 @@ export interface ExportedFoeGroup {
   readonly foe: ExportedFoe;
   readonly count: number;
   readonly hidden: boolean;
+  readonly individualInitiative: boolean;
 }
 
 export interface EncounterExport {
@@ -68,12 +69,13 @@ function belongsTo(foe: FoeCombatant, bucket: Bucket): boolean {
   return (
     foe.groupId === bucket.groupId &&
     foe.hidden === bucket.first.hidden &&
+    foe.individualInitiative === bucket.first.individualInitiative &&
     isUnadjusted(foe.monster, bucket.first.monster)
   );
 }
 
 function groupOf(bucket: Bucket, catalog: readonly Monster[]): ExportedFoeGroup {
-  const { monster, hidden } = bucket.first;
+  const { monster, hidden, individualInitiative } = bucket.first;
   const original = catalog.find((entry) => entry.id === monster.id);
   return {
     foe:
@@ -82,5 +84,6 @@ function groupOf(bucket: Bucket, catalog: readonly Monster[]): ExportedFoeGroup 
         : { kind: 'custom', monster },
     count: bucket.count,
     hidden,
+    individualInitiative,
   };
 }

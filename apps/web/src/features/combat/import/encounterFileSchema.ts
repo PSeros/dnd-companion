@@ -13,6 +13,7 @@ export interface FileFoe {
     { readonly kind: 'bestiary'; readonly name: string } | { readonly kind: 'custom'; readonly entity: ClashEntity };
   readonly count: number;
   readonly hidden: boolean;
+  readonly individualInitiative: boolean;
 }
 
 export interface EncounterFile {
@@ -98,6 +99,7 @@ const foeSchema = z
     custom: clashSchema.optional(),
     count: z.int().min(1).max(MAX_GROUP).default(1),
     hidden: z.boolean().default(false),
+    initiative: z.enum(['group', 'individual']).default('group'),
   })
   .refine((foe) => (foe.monster === undefined) !== (foe.custom === undefined), { message: 'monsterOrCustom' });
 
@@ -156,7 +158,7 @@ function fileError(error: z.ZodError): FileError {
 }
 
 function singleCustom(entity: ClashEntity): FileFoe {
-  return { source: { kind: 'custom', entity }, count: 1, hidden: false };
+  return { source: { kind: 'custom', entity }, count: 1, hidden: false, individualInitiative: false };
 }
 
 function fileFoe(foe: z.infer<typeof foeSchema>): FileFoe {
@@ -165,5 +167,6 @@ function fileFoe(foe: z.infer<typeof foeSchema>): FileFoe {
       foe.custom === undefined ? { kind: 'bestiary', name: foe.monster ?? '' } : { kind: 'custom', entity: foe.custom },
     count: foe.count,
     hidden: foe.hidden,
+    individualInitiative: foe.initiative === 'individual',
   };
 }

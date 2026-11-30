@@ -101,6 +101,34 @@ describe('Initiative der Gegner würfeln', () => {
       ['Oger', 5],
     ]);
   });
+
+  it('Given Goblins, die einzeln würfeln, When die SL würfelt, Then hat jeder Goblin seinen eigenen Wurf', async () => {
+    const table = await aTable();
+    await table.edit({ kind: 'addFoes', monsterId: goblin.id, count: 2, initiative: null });
+    const [groupId = ''] = (await table.saved()).rows.flatMap((row) => (row.kind === 'foe' ? [row.groupId] : []));
+    await table.edit({ kind: 'splitInitiative', groupId });
+    await table.recall();
+    table.bed.dice.enqueue([14, 3]);
+
+    await table.change({ kind: 'rollFoeInitiative' });
+
+    expect((await table.foes()).map((foe) => [foe.name, foe.initiative, foe.individualInitiative])).toEqual([
+      ['Goblin 1', 16, true],
+      ['Goblin 2', 5, true],
+    ]);
+  });
+
+  it('Given eine Gruppe mit Initiative, When die SL einen einzeln würfelnden Goblin neu würfelt, Then nur ihn', async () => {
+    const table = await aTable();
+    await table.edit({ kind: 'addFoes', monsterId: goblin.id, count: 2, initiative: 10 });
+    const ids = (await table.saved()).rows.flatMap((row) => (row.kind === 'foe' ? [row] : []));
+    await table.edit({ kind: 'splitInitiative', groupId: ids[0]?.groupId ?? '' });
+    table.bed.dice.enqueue([19]);
+
+    await table.edit({ kind: 'rollInitiative', ids: [ids[1]?.id ?? ''] });
+
+    expect((await table.saved()).rows.map((row) => row.initiative)).toEqual([21, 10]);
+  });
 });
 
 describe('Kampfleiste bei der TP-Stufe „nichts“', () => {

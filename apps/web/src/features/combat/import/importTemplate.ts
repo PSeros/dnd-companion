@@ -7,7 +7,7 @@ export const IMPORT_TEMPLATE = `Erstelle einen Kampf für meine D&D-App als JSON
 {
   "name": "Überfall am Hohlweg",
   "foes": [
-    { "monster": "Wolf", "count": 3 },
+    { "monster": "Wolf", "count": 3, "initiative": "individual" },
     { "monster": "Oger", "hidden": true },
     {
       "count": 2,
@@ -51,6 +51,7 @@ export const IMPORT_TEMPLATE = `Erstelle einen Kampf für meine D&D-App als JSON
 
 Regeln:
 - Jeder Eintrag in "foes" ist eine Gruppe gleicher Gegner. "count" ist die Anzahl (Standard 1, höchstens 20), "hidden": true heißt, die Spieler sehen ihn zuerst nicht.
+- "initiative": "individual" lässt jeden Gegner der Gruppe seine eigene Initiative würfeln; ohne das Feld würfelt die Gruppe gemeinsam.
 - "monster" nimmt einen Gegner aus dem SRD-Bestiarium, mit seinem deutschen Namen (z. B. "Wolf", "Oger", "Eulenbär", "Skelett").
 - "custom" ist ein eigener Wertekasten im Format von CLASH!, wenn es den Gegner im SRD nicht gibt. Bewegung in Fuß, Herausforderungsgrad als "0.25" oder "1/4", Rettungswürfe als Gesamtbonus.
 - Angriffe immer so beschreiben: "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6 + 1) bludgeoning damage." (oder "Ranged Weapon Attack: … range 80/320 ft. …").

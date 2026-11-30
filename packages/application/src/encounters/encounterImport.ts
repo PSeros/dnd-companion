@@ -10,6 +10,7 @@ import {
   type MonsterData,
   newEncounter,
   slugify,
+  splitGroupInitiative,
   type UserId,
 } from '@dnd/domain';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
@@ -26,6 +27,8 @@ export interface ImportedFoe {
   readonly source: ImportedFoeSource;
   readonly count: number;
   readonly hidden: boolean;
+  /** Würfelt jeder Gegner der Gruppe für sich? */
+  readonly individualInitiative: boolean;
 }
 
 /** null, wenn das Bestiarium der Regelversion den Namen nicht kennt */
@@ -105,11 +108,13 @@ function withFoes(encounter: Encounter, entry: ResolvedFoe, ids: IdGenerator): E
   if (monster === null) {
     throw new EncounterImportError(foe.source.kind === 'bestiary' ? foe.source.name : '');
   }
-  return addFoes(encounter, {
+  const groupId = ids.next();
+  const added = addFoes(encounter, {
     ids: Array.from({ length: foe.count }, () => ids.next()),
-    groupId: ids.next(),
+    groupId,
     monster,
     initiative: null,
     hidden: foe.hidden,
   });
+  return foe.individualInitiative ? splitGroupInitiative(added, groupId) : added;
 }

@@ -19,10 +19,10 @@ import {
   removeFoeCondition,
   renameEncounter,
   setHidden,
-  rollFoeInitiative,
   setInitiative,
 } from './encounter';
 import { adjustFoes, adjustmentOf, type FoeAdjustment, isUnadjusted } from './foeAdjustment';
+import { joinGroupInitiative, rerollInitiative, rollFoeInitiative, splitGroupInitiative } from './groupInitiative';
 
 const OGRE = {
   name: 'Oger',
@@ -190,6 +190,61 @@ describe('rollFoeInitiative', () => {
     const encounter = rollFoeInitiative(setInitiative(withOgresAndGoblin(), ['f1', 'f2'], 9), () => 5);
 
     expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([null, 9, 9, 7]);
+  });
+
+  it('Given Oger, die einzeln würfeln, When gewürfelt wird, Then hat jeder seinen eigenen Wurf', () => {
+    const rolls = [12, 5, 3];
+
+    const encounter = rollFoeInitiative(splitGroupInitiative(withOgresAndGoblin(), 'g1'), () => rolls.shift() ?? 0);
+
+    expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([null, 11, 4, 5]);
+  });
+});
+
+describe('rerollInitiative', () => {
+  it('Given eine gemeinsame Gruppe mit Initiative, When neu gewürfelt wird, Then einmal für alle', () => {
+    const rolls = [15, 2];
+
+    const encounter = rerollInitiative(
+      setInitiative(withOgres(2), ['f1', 'f2'], 9),
+      ['f1', 'f2'],
+      () => rolls.shift() ?? 0,
+    );
+
+    expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([null, 14, 14]);
+  });
+
+  it('Given einzeln würfelnde Oger, When einer neu würfelt, Then ändert sich nur seiner', () => {
+    const encounter = rerollInitiative(
+      splitGroupInitiative(setInitiative(withOgres(2), ['f1', 'f2'], 9), 'g1'),
+      ['f2'],
+      () => 18,
+    );
+
+    expect(encounter.combatants.map((combatant) => combatant.initiative)).toEqual([null, 9, 17]);
+  });
+});
+
+describe('Gruppen-Initiative', () => {
+  it('Given eine einzeln würfelnde Gruppe, When ein Gegner dazukommt, Then würfelt er auch einzeln und beginnt ohne Wert', () => {
+    const split = splitGroupInitiative(setInitiative(withOgres(2), ['f1', 'f2'], 9), 'g1');
+
+    const encounter = addFoes(split, { ids: ['f3'], groupId: 'g1', monster: OGRE, initiative: 9, hidden: false });
+
+    expect([foe(encounter, 'f3').individualInitiative, foe(encounter, 'f3').initiative]).toEqual([true, null]);
+  });
+
+  it('Given verschiedene Werte, When die Gruppe wieder gemeinsam würfelt, Then gilt der Wert des ersten Gegners', () => {
+    const split = setInitiative(splitGroupInitiative(setInitiative(withOgres(2), ['f1'], 15), 'g1'), ['f2'], 4);
+
+    const encounter = joinGroupInitiative(split, 'g1');
+
+    expect(
+      [foe(encounter, 'f1'), foe(encounter, 'f2')].map((ogre) => [ogre.initiative, ogre.individualInitiative]),
+    ).toEqual([
+      [15, false],
+      [15, false],
+    ]);
   });
 });
 

@@ -88,19 +88,24 @@ describe('checkedEntries', () => {
 });
 
 describe('encounterFileOf', () => {
-  it('Given Bestiarium und eigene Wesen, When exportiert, Then Name, Wertekasten und nur gesetzte Verbergung', () => {
+  it('Given Bestiarium und eigene Wesen, When exportiert, Then Name, Wertekasten und nur gesetzte Verbergung und Einzel-Initiative', () => {
     const file = encounterFileOf({
       name: 'Rudel',
       groups: [
-        { foe: { kind: 'bestiary', name: 'Wolf' }, count: 3, hidden: false },
-        { foe: { kind: 'custom', monster: { ...wolf, name: 'Alpha' } }, count: 1, hidden: true },
+        { foe: { kind: 'bestiary', name: 'Wolf' }, count: 3, hidden: false, individualInitiative: true },
+        {
+          foe: { kind: 'custom', monster: { ...wolf, name: 'Alpha' } },
+          count: 1,
+          hidden: true,
+          individualInitiative: false,
+        },
       ],
     });
 
     expect(JSON.parse(JSON.stringify(file))).toMatchObject({
       name: 'Rudel',
       foes: [
-        { monster: 'Wolf', count: 3 },
+        { monster: 'Wolf', count: 3, initiative: 'individual' },
         { custom: { unitName: 'Alpha', maxHP: 11, armorClass: 13 }, count: 1, hidden: true },
       ],
     });
@@ -111,8 +116,13 @@ describe('encounterFileOf', () => {
       encounterFileOf({
         name: 'Rudel',
         groups: [
-          { foe: { kind: 'bestiary', name: 'Wolf' }, count: 3, hidden: false },
-          { foe: { kind: 'custom', monster: { ...wolf, name: 'Alpha' } }, count: 1, hidden: true },
+          { foe: { kind: 'bestiary', name: 'Wolf' }, count: 3, hidden: false, individualInitiative: true },
+          {
+            foe: { kind: 'custom', monster: { ...wolf, name: 'Alpha' } },
+            count: 1,
+            hidden: true,
+            individualInitiative: false,
+          },
         ],
       }),
     );

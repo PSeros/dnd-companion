@@ -11,8 +11,18 @@ const modernGoblin = aMonster({ name: 'Goblin-Krieger', hitPoints: 10, edition: 
 /** Ein Wertekasten taugt auch als MonsterData; Kennung, Quelle und Regelversion vergibt der Import neu. */
 const EVIL_CLERIC: MonsterData = aMonster({ name: 'Evil Cleric', hitPoints: 18, edition: '2024', source: 'srd521' });
 
-const GOBLINS: ImportedFoe = { source: { kind: 'bestiary', name: 'goblin' }, count: 4, hidden: false };
-const CLERICS: ImportedFoe = { source: { kind: 'custom', monster: EVIL_CLERIC }, count: 2, hidden: true };
+const GOBLINS: ImportedFoe = {
+  source: { kind: 'bestiary', name: 'goblin' },
+  count: 4,
+  hidden: false,
+  individualInitiative: false,
+};
+const CLERICS: ImportedFoe = {
+  source: { kind: 'custom', monster: EVIL_CLERIC },
+  count: 2,
+  hidden: true,
+  individualInitiative: true,
+};
 
 /** Mira leitet ein Abenteuer nach den Regeln von 2014, Lyra spielt mit. */
 async function aTable() {
@@ -111,6 +121,26 @@ describe('ImportEncounter', () => {
     expect(view.rows.map((row) => (row.kind === 'foe' ? row.hidden : null))).toEqual([true, true]);
   });
 
+  it('Given eigene Wesen, die einzeln würfeln, When importiert, Then würfelt jedes für sich', async () => {
+    const table = await aTable();
+    const encounterId = await table.importFoes([GOBLINS, CLERICS]);
+
+    const view = await table.bed.getSavedEncounter.execute({
+      actorId: table.mira,
+      campaignId: table.campaignId,
+      encounterId,
+    });
+
+    expect(view.rows.map((row) => (row.kind === 'foe' ? [row.monster.name, row.individualInitiative] : null))).toEqual([
+      ['Goblin', false],
+      ['Goblin', false],
+      ['Goblin', false],
+      ['Goblin', false],
+      ['Evil Cleric', true],
+      ['Evil Cleric', true],
+    ]);
+  });
+
   it('Given einen unbekannten Namen, When importiert, Then entsteht kein Kampf', async () => {
     const table = await aTable();
 
@@ -128,15 +158,16 @@ describe('ExportEncounter', () => {
     const exported = await table.exported(encounterId);
 
     expect(
-      exported.groups.map(({ foe, count, hidden }) => ({
+      exported.groups.map(({ foe, count, hidden, individualInitiative }) => ({
         foe: foe.kind === 'bestiary' ? foe.name : foe.monster.name,
         kind: foe.kind,
         count,
         hidden,
+        individualInitiative,
       })),
     ).toEqual([
-      { foe: 'Goblin', kind: 'bestiary', count: 4, hidden: false },
-      { foe: 'Evil Cleric', kind: 'custom', count: 2, hidden: true },
+      { foe: 'Goblin', kind: 'bestiary', count: 4, hidden: false, individualInitiative: false },
+      { foe: 'Evil Cleric', kind: 'custom', count: 2, hidden: true, individualInitiative: true },
     ]);
   });
 

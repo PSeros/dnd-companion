@@ -1,6 +1,6 @@
 'use client';
 
-import { Check, CircleAlert, Copy, EyeOff, FileUp, Heart, Plus, Shield } from 'lucide-react';
+import { Check, CircleAlert, Copy, EyeOff, FileUp, Heart, Link2Off, Plus, Shield } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useEffect, useRef, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
@@ -238,6 +238,13 @@ function FoeRow({ row }: { readonly row: Extract<PreviewRow, { kind: 'foe' }> })
         <span className="flex min-w-0 flex-1 basis-28 items-center gap-1.5 font-semibold text-heading">
           {row.name}
           {row.hidden && <EyeOff role="img" aria-label={t('hidden')} className="size-4 text-muted-foreground" />}
+          {row.individualInitiative && (
+            <Link2Off
+              role="img"
+              aria-label={t('setup.individualInitiative')}
+              className="size-4 text-muted-foreground"
+            />
+          )}
         </span>
         <span
           className={cn(

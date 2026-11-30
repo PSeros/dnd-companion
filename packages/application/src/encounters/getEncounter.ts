@@ -79,6 +79,10 @@ export interface EncounterFoeRow {
   readonly conditions: readonly EncounterCondition[];
   readonly hidden: boolean;
   readonly defeated: boolean;
+  /** Laufende Nummer in der Gruppe */
+  readonly number: number;
+  /** Würfelt jeder Gegner der Gruppe für sich? */
+  readonly individualInitiative: boolean;
 }
 
 export type EncounterRow = EncounterHeroRow | EncounterFoeRow;
@@ -193,6 +197,8 @@ function foeRow(encounter: Encounter, foe: FoeCombatant, conditionKey: Condition
     conditions: foe.conditions.map((name) => ({ name, key: conditionKey(name) })),
     hidden: foe.hidden,
     defeated: isDefeated(foe),
+    number: foe.number,
+    individualInitiative: foe.individualInitiative,
   };
 }
 

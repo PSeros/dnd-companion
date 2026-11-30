@@ -189,6 +189,30 @@ test.describe('Kampf', () => {
     await expect(page.getByRole('button', { name: 'Initiative würfeln' })).toHaveCount(0);
   });
 
+  test('Given drei Wölfe, die einzeln würfeln, When die SL für Wolf 1 würfelt, Then ändert sich nur sein Wert', async ({
+    page,
+  }, testInfo) => {
+    await registerViaPage(page, aUser(testInfo, 'Mira'));
+    await createCampaign(page, { name: 'Grabmal der Vernichtung', edition: '2014' });
+    await newFight(page, page.url(), 'Rudel');
+    await page.getByRole('searchbox', { name: 'Bestiarium durchsuchen' }).fill('Wolf');
+    await page.getByRole('button', { name: 'Wolf hinzufügen', exact: true }).click();
+    await page.getByRole('button', { name: 'Noch einen Wolf' }).click();
+    await page.getByRole('button', { name: 'Noch einen Wolf' }).click();
+    await expect(page.getByLabel('Anzahl Wolf')).toHaveText('3');
+    await page.getByRole('button', { name: 'Wolf einzeln würfeln' }).click();
+    await expect(page.getByRole('button', { name: 'Wolf einzeln würfeln' })).toHaveAttribute('aria-pressed', 'true');
+    await page.getByRole('textbox', { name: 'Initiative von Wolf 2' }).fill('9');
+    await page.getByRole('textbox', { name: 'Initiative von Wolf 2' }).press('Enter');
+    await expect(page.getByRole('textbox', { name: 'Initiative von Wolf 2' })).toHaveValue('9');
+
+    await page.getByRole('button', { name: 'Initiative für Wolf 1 würfeln' }).click();
+
+    await expect(page.getByRole('textbox', { name: 'Initiative von Wolf 1' })).toHaveValue(/^\d+$/);
+    await expect(page.getByRole('textbox', { name: 'Initiative von Wolf 2' })).toHaveValue('9');
+    await expect(page.getByRole('textbox', { name: 'Initiative von Wolf 3' })).toHaveValue('');
+  });
+
   test('Given kein Name, When die SL „Neuer Kampf“ klickt, Then öffnet sich der Kampf und lässt sich benennen', async ({
     browser,
   }, testInfo) => {

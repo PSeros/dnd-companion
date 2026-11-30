@@ -22,6 +22,7 @@ export type PreviewRow =
       readonly custom: boolean;
       readonly source: string;
       readonly hidden: boolean;
+      readonly individualInitiative: boolean;
       readonly armorClass: number;
       readonly hitPoints: number;
       readonly challenge: string;
@@ -80,6 +81,7 @@ function foeRow(
     custom: entry.custom,
     source: t(entry.custom ? 'combat.import.custom' : 'combat.import.bestiary'),
     hidden: entry.hidden,
+    individualInitiative: entry.individualInitiative,
     armorClass: entry.armorClass,
     hitPoints: entry.hitPoints,
     challenge: t('monsters.challenge', { value: challengeRatingText(entry.challengeRating) }),

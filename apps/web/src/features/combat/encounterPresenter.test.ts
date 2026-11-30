@@ -26,6 +26,8 @@ function aFoe(id: string, groupId: string, initiative: number | null = 3): Encou
     conditions: [],
     hidden: false,
     defeated: false,
+    number: 1,
+    individualInitiative: false,
   };
 }
 

@@ -37,6 +37,8 @@ export interface FoeCombatant extends CombatantBase {
   readonly conditions: readonly string[];
   /** Für Mitspieler unsichtbar, bis die Spielleitung ihn aufdeckt */
   readonly hidden: boolean;
+  /** Würfelt jeder Gegner der Gruppe für sich? Sonst teilt die Gruppe eine Initiative. Gilt für die ganze Gruppe. */
+  readonly individualInitiative: boolean;
 }
 
 export type Combatant = HeroCombatant | FoeCombatant;
@@ -152,7 +154,10 @@ export function foeName(encounter: Encounter, foe: FoeCombatant): string {
   return size > 1 ? `${foe.monster.name} ${foe.number}` : foe.monster.name;
 }
 
-/** Fügt weitere Gegner hinzu; ihre Nummern schließen an die der Gruppe an. */
+/**
+ * Fügt weitere Gegner hinzu; ihre Nummern schließen an die der Gruppe an. Sie würfeln wie die Gruppe: Würfelt dort
+ * jeder für sich, beginnen die neuen ohne Initiative.
+ */
 export function addFoes(
   encounter: Encounter,
   input: {
@@ -163,10 +168,11 @@ export function addFoes(
     readonly hidden: boolean;
   },
 ): Encounter {
-  const numbers = encounter.combatants.flatMap((other) =>
-    other.kind === 'foe' && other.groupId === input.groupId ? [other.number] : [],
+  const group = encounter.combatants.filter(
+    (other): other is FoeCombatant => other.kind === 'foe' && other.groupId === input.groupId,
   );
-  const first = Math.max(0, ...numbers) + 1;
+  const first = Math.max(0, ...group.map((other) => other.number)) + 1;
+  const individualInitiative = group[0]?.individualInitiative ?? false;
   const foes = input.ids.map((id, index): FoeCombatant => ({
     id,
     kind: 'foe',
@@ -176,7 +182,8 @@ export function addFoes(
     hitPoints: { current: input.monster.hitPoints, maximum: input.monster.hitPoints, temporary: 0 },
     conditions: [],
     hidden: input.hidden,
-    initiative: input.initiative,
+    individualInitiative,
+    initiative: individualInitiative ? null : input.initiative,
     dexterity: input.monster.abilities.dexterity,
   }));
   return { ...encounter, combatants: [...encounter.combatants, ...foes] };
@@ -188,27 +195,6 @@ export function addHero(encounter: Encounter, hero: HeroCombatant): Encounter {
 
 export function setInitiative(encounter: Encounter, ids: readonly string[], initiative: number): Encounter {
   return updateCombatants(encounter, ids, (combatant) => ({ ...combatant, initiative }));
-}
-
-/**
- * Gleiche Gegner handeln zusammen: Jede Gruppe würfelt einmal einen W20 und addiert ihren Initiativebonus. Wer schon
- * Initiative hat, behält sie, damit „Würfeln“ nichts überschreibt, was die Spielleitung eingetragen hat.
- */
-export function rollFoeInitiative(encounter: Encounter, rollD20: () => number): Encounter {
-  const waiting = encounter.combatants.filter(
-    (combatant): combatant is FoeCombatant => combatant.kind === 'foe' && combatant.initiative === null,
-  );
-  const groups = new Map<string, readonly FoeCombatant[]>();
-  for (const foe of waiting) {
-    groups.set(foe.groupId, [...(groups.get(foe.groupId) ?? []), foe]);
-  }
-  return [...groups.values()].reduce((current, [first, ...others]) => {
-    if (first === undefined) {
-      return current;
-    }
-    const ids = [first, ...others].map((foe) => foe.id);
-    return setInitiative(current, ids, rollD20() + first.monster.initiative);
-  }, encounter);
 }
 
 export function setHidden(encounter: Encounter, ids: readonly string[], hidden: boolean): Encounter {
