@@ -12,6 +12,8 @@ import { parseCharacterId } from '../characters/characterIdParam';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/attemptAction';
 import { type FormState, IDLE_FORM_STATE } from '../shared/formState';
 import { parseEncounterChange, parseInitiativeValue } from './encounterChangeSchema';
+import { checkedEntries, type ImportCheck, importedFoesOf, readEncounterFile } from './import/encounterFile';
+import { MAX_FILE_LENGTH } from './import/fileLimits';
 
 function parseCampaignId(id: string): CampaignId | null {
   const parsed = z.uuid().safeParse(id);
@@ -135,4 +137,46 @@ export async function searchFoesAction(campaignId: string, query: string): Promi
     return [];
   }
   return serverContainer().useCases.searchFoes.execute({ actorId: user.id, campaignId: id, query: query.slice(0, 80) });
+}
+
+/** Die Vorschau im Import-Dialog: was die Datei beschreibt und was davon im Bestiarium steht */
+export async function checkEncounterImportAction(campaignId: string, text: string): Promise<ImportCheck> {
+  const user = await requireUser();
+  const id = parseCampaignId(campaignId);
+  const read = readEncounterFile(text.slice(0, MAX_FILE_LENGTH));
+  if (!read.ok) {
+    return read;
+  }
+  if (id === null) {
+    return { ok: true, name: read.name, entries: [] };
+  }
+  const resolved = await serverContainer().useCases.previewEncounterImport.execute({
+    actorId: user.id,
+    campaignId: id,
+    foes: importedFoesOf(read.entries),
+  });
+  return { ok: true, name: read.name, entries: checkedEntries(read.entries, resolved) };
+}
+
+/** Legt den Kampf aus der Datei an und öffnet ihn zum Bearbeiten, wie „Neuer Kampf“. */
+export async function importEncounterAction(campaignId: string, text: string, name: string): Promise<FormState> {
+  const user = await requireUser();
+  const id = parseCampaignId(campaignId);
+  const read = readEncounterFile(text.slice(0, MAX_FILE_LENGTH));
+  if (id === null || !read.ok || read.entries.some((entry) => entry.kind === 'problem')) {
+    return invalidInputState();
+  }
+  const t = await getTranslations('combat.saved');
+  const outcome = await attemptAction(() =>
+    serverContainer().useCases.importEncounter.execute({
+      actorId: user.id,
+      campaignId: id,
+      name: name.trim() || read.name || t('defaultName'),
+      foes: importedFoesOf(read.entries),
+    }),
+  );
+  if (!outcome.ok) {
+    return outcome.state;
+  }
+  redirect(`/campaigns/${id}/combat/${outcome.value}`);
 }

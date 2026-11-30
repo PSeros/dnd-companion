@@ -24,6 +24,14 @@ export class EncounterNotFoundError extends Error {
   }
 }
 
+/** Ein Gegner der Kampf-Datei steht nicht im Bestiarium der Regelversion. */
+export class EncounterImportError extends Error {
+  constructor(name: string) {
+    super(`Nicht im Bestiarium: ${name}`);
+    this.name = 'EncounterImportError';
+  }
+}
+
 export class NotInstanceAdminError extends Error {
   constructor() {
     super('Nur der Admin der Instanz darf das');

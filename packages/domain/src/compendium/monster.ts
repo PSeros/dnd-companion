@@ -121,7 +121,48 @@ export interface Monster {
   readonly description: string;
 }
 
+/** Ein Wertekasten ohne Kennung, Quelle und Regelversion – die vergibt, wer ihn einsetzt (z. B. ein Kampf). */
+export type MonsterData = Omit<Monster, 'id' | 'slug' | 'source' | 'edition'>;
+
 const FRACTIONS: Readonly<Record<number, string>> = { 0.125: '1/8', 0.25: '1/4', 0.5: '1/2' };
+
+/** Erfahrungspunkte je Herausforderungsgrad, in beiden Regelversionen gleich */
+const EXPERIENCE: Readonly<Record<number, number>> = {
+  0: 10,
+  0.125: 25,
+  0.25: 50,
+  0.5: 100,
+  1: 200,
+  2: 450,
+  3: 700,
+  4: 1100,
+  5: 1800,
+  6: 2300,
+  7: 2900,
+  8: 3900,
+  9: 5000,
+  10: 5900,
+  11: 7200,
+  12: 8400,
+  13: 10000,
+  14: 11500,
+  15: 13000,
+  16: 15000,
+  17: 18000,
+  18: 20000,
+  19: 22000,
+  20: 25000,
+  21: 33000,
+  22: 41000,
+  23: 50000,
+  24: 62000,
+  25: 75000,
+  26: 90000,
+  27: 105000,
+  28: 120000,
+  29: 135000,
+  30: 155000,
+};
 
 /** Alle Herausforderungsgrade von 0 bis 30 */
 export const CHALLENGE_RATINGS: readonly number[] = [
@@ -149,4 +190,9 @@ export function parseChallengeRating(text: string): number | null {
     return Number(fraction[0]);
   }
   return /^\d+$/.test(text.trim()) ? Number(text) : null;
+}
+
+/** Erfahrungspunkte nach Herausforderungsgrad; 0 bei allem, was kein Herausforderungsgrad ist */
+export function experienceForChallenge(challengeRating: number): number {
+  return EXPERIENCE[challengeRating] ?? 0;
 }

@@ -3,7 +3,6 @@ import type { Effect } from '@dnd/domain';
 import { aMonster } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import {
-  adjustmentOf,
   allHaveInitiative,
   foeGroups,
   foesWaitForInitiative,
@@ -72,14 +71,6 @@ describe('foesWaitForInitiative', () => {
 
   it('ist falsch, wenn alle Gegner Initiative haben', () => {
     expect(foesWaitForInitiative([aFoe('a', 'g'), aFoe('b', 'h')])).toBe(false);
-  });
-});
-
-describe('adjustmentOf', () => {
-  it('übernimmt die Werte des Wertekastens', () => {
-    const adjustment = adjustmentOf(aMonster({ name: 'Goblin', armorClass: 15, hitPoints: 7 }));
-
-    expect([adjustment.name, adjustment.armorClass, adjustment.hitPoints]).toEqual(['Goblin', 15, 7]);
   });
 });
 

@@ -131,6 +131,9 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Kampfteilnehmer                      | `Combatant`                                 |
 | Gegner (Kopie des Wertekastens)      | `FoeCombatant`                              |
 | Gespeicherter Kampf (`preparing`)    | `Encounter`, Abrufen: `recallEncounter`     |
+| Kampf-Datei (Import/Export als JSON) | `EncounterFile`, `ImportEncounter`          |
+| Eigener Wertekasten (nur im Kampf)   | `custom`-Eintrag, `MonsterData`             |
+| CLASH!-Wertekasten                   | `ClashEntity` (`@dnd/content/clash`)        |
 | Leiste am unteren Rand               | `BattleBar`                                 |
 | Verlauf (nur Spielleitung)           | `EncounterLogEntry`                         |
 | Runde / Zug                          | `round` / `turn`                            |

@@ -97,6 +97,7 @@ export {
   NotInstanceAdminError,
   PasswordResetLinkUnusableError,
   UnreadableImageError,
+  EncounterImportError,
   EncounterNotFoundError,
 } from './errors';
 export { CreateHomebrewEntry } from './homebrew/createHomebrewEntry';
@@ -186,6 +187,19 @@ export {
   type SavedEncounterSummary,
 } from './encounters/listSavedEncounters';
 export { RecallEncounter } from './encounters/recallEncounter';
+export {
+  type ImportedFoe,
+  type ImportedFoeSource,
+  ImportEncounter,
+  PreviewEncounterImport,
+  type ResolvedFoe,
+} from './encounters/encounterImport';
+export {
+  type EncounterExport,
+  ExportEncounter,
+  type ExportedFoe,
+  type ExportedFoeGroup,
+} from './encounters/exportEncounter';
 export { type FoeOption, SearchFoes } from './encounters/searchFoes';
 export type { CampaignEventRepository } from './ports/campaignEventRepository';
 export type { EncounterRepository } from './ports/encounterRepository';

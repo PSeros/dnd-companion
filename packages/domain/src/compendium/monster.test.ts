@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { challengeRatingText, parseChallengeRating, proficiencyBonusForChallenge } from './monster';
+import {
+  challengeRatingText,
+  experienceForChallenge,
+  parseChallengeRating,
+  proficiencyBonusForChallenge,
+} from './monster';
 
 describe('challengeRatingText', () => {
   it('Given einen Bruchteil, When er geschrieben wird, Then wie im Regelwerk', () => {
@@ -40,5 +45,19 @@ describe('proficiencyBonusForChallenge', () => {
 
   it('Given HG 30, When der Übungsbonus bestimmt wird, Then +9', () => {
     expect(proficiencyBonusForChallenge(30)).toBe(9);
+  });
+});
+
+describe('experienceForChallenge', () => {
+  it('Given HG 1/4, When die Erfahrungspunkte bestimmt werden, Then 50', () => {
+    expect(experienceForChallenge(0.25)).toBe(50);
+  });
+
+  it('Given HG 30, When die Erfahrungspunkte bestimmt werden, Then 155000', () => {
+    expect(experienceForChallenge(30)).toBe(155000);
+  });
+
+  it('Given keinen Herausforderungsgrad, When die Erfahrungspunkte bestimmt werden, Then 0', () => {
+    expect(experienceForChallenge(0.3)).toBe(0);
   });
 });

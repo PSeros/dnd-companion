@@ -1,7 +1,7 @@
 'use client';
 
 import type { SavedEncounters, SavedEncounterSummary } from '@dnd/application';
-import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { FileDown, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -9,6 +9,7 @@ import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { createEncounterAction, deleteEncounterAction } from '../actions';
+import { EncounterImportDialog } from '../import/EncounterImportDialog';
 import { RecallButton } from './RecallButton';
 import { iconButton } from '../controlStyles';
 
@@ -19,7 +20,10 @@ export function SavedEncounterList(props: { readonly campaignId: string; readonl
   return (
     <div className="flex flex-col gap-4">
       <h1 className="font-display text-2xl font-semibold sm:text-3xl">{t('title')}</h1>
-      <CreateForm campaignId={campaignId} />
+      <div className="flex flex-wrap items-start gap-2">
+        <CreateForm campaignId={campaignId} />
+        <EncounterImportDialog campaignId={campaignId} />
+      </div>
       <ul aria-label={t('title')} className="flex flex-col gap-2.5">
         {saved.encounters.map((encounter) => (
           <SavedRow key={encounter.id} campaignId={campaignId} encounter={encounter} liveExists={saved.liveExists} />
@@ -36,7 +40,7 @@ function CreateForm({ campaignId }: { readonly campaignId: string }) {
   const [pending, startTransition] = useTransition();
   return (
     <form
-      className="flex flex-wrap items-center gap-2"
+      className="flex min-w-0 flex-1 basis-80 flex-wrap items-center gap-2"
       onSubmit={(event) => {
         event.preventDefault();
         startTransition(async () => {
@@ -85,6 +89,15 @@ function SavedRow(props: {
       </span>
       <span className="flex flex-wrap items-center gap-2">
         <DeleteButton campaignId={campaignId} encounter={encounter} />
+        <a
+          href={`/api/campaigns/${campaignId}/encounters/${encounter.id}/export`}
+          download
+          aria-label={t('export', { name: encounter.name })}
+          title={t('export', { name: encounter.name })}
+          className={iconButton('neutral')}
+        >
+          <FileDown aria-hidden className="size-4.5" />
+        </a>
         <Link
           href={`/campaigns/${campaignId}/combat/${encounter.id}` as Route}
           aria-label={t('edit', { name: encounter.name })}

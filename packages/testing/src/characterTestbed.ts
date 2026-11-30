@@ -33,6 +33,9 @@ import {
   RecallEncounter,
   RemoveCharacterPortrait,
   SearchFoes,
+  PreviewEncounterImport,
+  ImportEncounter,
+  ExportEncounter,
   SetCharacterPortrait,
   UnassignCharacter,
   UpdateCharacter,
@@ -285,6 +288,9 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly getBattleBar = new GetBattleBar(this.characterDeps);
   readonly getCampaignNavigation = new GetCampaignNavigation(this.characterDeps);
   readonly searchFoes = new SearchFoes(this.characterDeps);
+  readonly previewEncounterImport = new PreviewEncounterImport(this.characterDeps);
+  readonly importEncounter = new ImportEncounter(this.characterDeps);
+  readonly exportEncounter = new ExportEncounter(this.characterDeps);
   readonly listLiveCampaigns = new ListLiveCampaigns(this.characterDeps);
   readonly latestCampaignEvent = new LatestCampaignEvent(this.characterDeps);
   readonly passTime = new PassTime(this.characterDeps);

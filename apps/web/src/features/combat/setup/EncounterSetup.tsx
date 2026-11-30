@@ -1,6 +1,7 @@
 'use client';
 
 import type { EncounterFoeRow, EncounterHeroRow, EncounterView } from '@dnd/application';
+import { adjustmentOf } from '@dnd/domain';
 import { ArrowLeft, Check, Dices, Eye, EyeOff, Minus, Plus, Send, Swords, X } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
@@ -16,7 +17,7 @@ import { FoeAdjustDialog } from '../board/FoeAdjustDialog';
 import { FoeSearch } from '../board/FoeSearch';
 import { InitiativeField } from '../board/InitiativeField';
 import { RollFoeInitiativeButton } from '../board/RollFoeInitiativeButton';
-import { adjustmentOf, allHaveInitiative, type FoeGroup, foeGroups, parseWholeNumber } from '../encounterPresenter';
+import { allHaveInitiative, type FoeGroup, foeGroups, parseWholeNumber } from '../encounterPresenter';
 import { type EncounterCommands, useEncounterChange } from '../useEncounterChange';
 import { RecallButton } from './RecallButton';
 import { iconButton, INPUT_FEEDBACK } from '../controlStyles';

@@ -6,7 +6,8 @@
   "description": "Seed-Quellen (SRD) und Parser, die sie in Domain-Inhalte übersetzen.",
   "exports": {
     ".": "./src/index.ts",
-    "./equipment": "./src/items/equipmentValues.ts"
+    "./equipment": "./src/items/equipmentValues.ts",
+    "./clash": "./src/clash/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

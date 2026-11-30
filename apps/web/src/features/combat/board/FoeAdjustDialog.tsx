@@ -1,6 +1,6 @@
 'use client';
 
-import { ABILITIES, type FoeAdjustment, type FoeTraitText, type Monster } from '@dnd/domain';
+import { ABILITIES, adjustmentOf, type FoeAdjustment, type FoeTraitText, type Monster } from '@dnd/domain';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
@@ -9,7 +9,7 @@ import { Dialog, DialogContent, DialogTitle, DialogTrigger } from '@/components/
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { adjustmentOf, parseWholeNumber } from '../encounterPresenter';
+import { parseWholeNumber } from '../encounterPresenter';
 import type { EncounterCommands } from '../useEncounterChange';
 import { iconButton } from '../controlStyles';
 

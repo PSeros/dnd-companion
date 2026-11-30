@@ -1,5 +1,5 @@
-import type { AbilityScores } from '../abilities/abilityScore';
-import type { MonsterTrait } from '../compendium/monster';
+import { ABILITIES, type AbilityScores } from '../abilities/abilityScore';
+import type { Monster, MonsterTrait } from '../compendium/monster';
 import { type Encounter, type FoeCombatant, InvalidFoeChangeError, updateFoes } from './encounter';
 
 export interface FoeTraitText {
@@ -19,6 +19,42 @@ export interface FoeAdjustment {
   readonly abilities: AbilityScores;
   readonly traits: readonly FoeTraitText[];
   readonly actions: readonly FoeTraitText[];
+}
+
+/** Die Werte, die die Spielleitung anpassen darf, gefüllt mit dem Wertekasten */
+export function adjustmentOf(monster: Monster): FoeAdjustment {
+  return {
+    name: monster.name,
+    armorClass: monster.armorClass,
+    hitPoints: monster.hitPoints,
+    initiative: monster.initiative,
+    walkSpeed: monster.speeds.walk,
+    abilities: monster.abilities,
+    traits: monster.traits.map(({ name, description }) => ({ name, description })),
+    actions: monster.actions.map(({ name, description }) => ({ name, description })),
+  };
+}
+
+/** Hat die Spielleitung die Kopie eines Wertekastens für den Kampf nicht angepasst? Nur diese Werte kann sie ändern. */
+export function isUnadjusted(copy: Monster, original: Monster): boolean {
+  const [a, b] = [adjustmentOf(copy), adjustmentOf(original)];
+  return (
+    a.name === b.name &&
+    a.armorClass === b.armorClass &&
+    a.hitPoints === b.hitPoints &&
+    a.initiative === b.initiative &&
+    a.walkSpeed === b.walkSpeed &&
+    ABILITIES.every((ability) => a.abilities[ability] === b.abilities[ability]) &&
+    sameTexts(a.traits, b.traits) &&
+    sameTexts(a.actions, b.actions)
+  );
+}
+
+function sameTexts(a: readonly FoeTraitText[], b: readonly FoeTraitText[]): boolean {
+  return (
+    a.length === b.length &&
+    a.every((text, index) => text.name === b[index]?.name && text.description === b[index]?.description)
+  );
 }
 
 /** Ändert das Maximum, bleiben die erlittenen Wunden gleich. */

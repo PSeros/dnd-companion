@@ -349,6 +349,7 @@
       "invalidName": "Der Kampf braucht einen Namen mit höchstens 80 Zeichen."
     },
     "encounterNotFound": "Diesen Kampf gibt es nicht (mehr).",
+    "encounterImport": "Ein Gegner steht nicht im Bestiarium dieser Regelversion.",
     "wikiPageNotFound": "Diese Seite gibt es nicht (mehr).",
     "wikiTemplateNotFound": "Diese Vorlage gibt es nicht (mehr).",
     "secretBlockNotAllowed": "Geheimblöcke schreibt nur die Spielleitung. Für Privates gibt es private Einträge.",
@@ -2357,7 +2358,35 @@
       "confirmDelete": "Wirklich löschen",
       "foe": "{count}× {name}",
       "noFoes": "Noch keine Gegner",
-      "defaultName": "Neuer Kampf"
+      "defaultName": "Neuer Kampf",
+      "export": "{name} als JSON exportieren"
+    },
+    "import": {
+      "open": "Importieren",
+      "title": "Kampf importieren",
+      "json": "JSON",
+      "chooseFile": "Datei wählen",
+      "copyTemplate": "Vorlage kopieren",
+      "copied": "Kopiert",
+      "preview": "Vorschau",
+      "bestiary": "Bestiarium",
+      "custom": "Eigener Wertekasten",
+      "count": "{count}×",
+      "create": "Kampf anlegen",
+      "unknownMonster": "Nicht im Bestiarium",
+      "problems": {
+        "size": "Größe „{value}“ unbekannt",
+        "type": "Typ „{value}“ unbekannt",
+        "challengeRating": "Herausforderungsgrad „{value}“ unbekannt"
+      },
+      "errors": {
+        "json": "Kein gültiges JSON",
+        "shape": "Weder ein Kampf noch ein Wertekasten",
+        "field": "Ungültiger Wert bei „{path}“",
+        "monsterOrCustom": "Eintrag {entry} braucht entweder „monster“ oder „custom“",
+        "tooManyFoes": "Höchstens 60 Gegner je Kampf",
+        "tooLarge": "Die Datei ist zu groß"
+      }
     }
   },
   "wiki": {

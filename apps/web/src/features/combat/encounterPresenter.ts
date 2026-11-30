@@ -1,5 +1,5 @@
 import type { EncounterCompanionRow, EncounterCondition, EncounterFoeRow, EncounterRow } from '@dnd/application';
-import { type Effect, type FoeAdjustment, hitPointStatus, type HitPointStatus, type Monster } from '@dnd/domain';
+import { type Effect, hitPointStatus, type HitPointStatus } from '@dnd/domain';
 import { type EffectIcon, effectBadges } from '../characters/sheet/effectBadgePresenter';
 
 const STATUS_COLORS: Readonly<Record<HitPointStatus, string>> = {
@@ -75,20 +75,6 @@ export function allHaveInitiative(rows: readonly EncounterRow[]): boolean {
 /** Für „Initiative würfeln“: Helden tragen ihre selbst ein. */
 export function foesWaitForInitiative(rows: readonly EncounterRow[]): boolean {
   return rows.some((row) => row.kind === 'foe' && row.initiative === null);
-}
-
-/** Die Eingabefelder des Anpassen-Dialogs, gefüllt mit dem Wertekasten */
-export function adjustmentOf(monster: Monster): FoeAdjustment {
-  return {
-    name: monster.name,
-    armorClass: monster.armorClass,
-    hitPoints: monster.hitPoints,
-    initiative: monster.initiative,
-    walkSpeed: monster.speeds.walk,
-    abilities: monster.abilities,
-    traits: monster.traits.map(({ name, description }) => ({ name, description })),
-    actions: monster.actions.map(({ name, description }) => ({ name, description })),
-  };
 }
 
 const INITIATIVE_PATTERN = /^-?\d{1,2}$/;

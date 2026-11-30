@@ -22,7 +22,7 @@ import {
   rollFoeInitiative,
   setInitiative,
 } from './encounter';
-import { adjustFoes, type FoeAdjustment } from './foeAdjustment';
+import { adjustFoes, adjustmentOf, type FoeAdjustment, isUnadjusted } from './foeAdjustment';
 
 const OGRE = {
   name: 'Oger',
@@ -281,5 +281,39 @@ describe('adjustFoes', () => {
 
   it('lehnt einen leeren Namen ab', () => {
     expect(() => adjustFoes(withOgres(1), ['f1'], { ...adjustment, name: ' ' })).toThrow(InvalidFoeChangeError);
+  });
+});
+
+describe('adjustmentOf', () => {
+  it('übernimmt die Werte des Wertekastens', () => {
+    const adjustment = adjustmentOf(OGRE);
+
+    expect([adjustment.name, adjustment.armorClass, adjustment.hitPoints, adjustment.walkSpeed]).toEqual([
+      'Oger',
+      11,
+      59,
+      12,
+    ]);
+  });
+});
+
+describe('isUnadjusted', () => {
+  it('Given eine Kopie mit anders sortierten Attributen, When verglichen, Then unverändert', () => {
+    const copy = {
+      ...OGRE,
+      abilities: { charisma: 7, wisdom: 7, intelligence: 5, constitution: 16, dexterity: 8, strength: 19 },
+    };
+
+    expect(isUnadjusted(copy, OGRE)).toBe(true);
+  });
+
+  it('Given eine Kopie mit geändertem Aktionstext, When verglichen, Then angepasst', () => {
+    const copy = { ...OGRE, actions: [{ name: 'Knüppel', description: 'Trifft hart.', attack: null }] };
+
+    expect(isUnadjusted(copy, OGRE)).toBe(false);
+  });
+
+  it('Given eine Kopie mit mehr Trefferpunkten, When verglichen, Then angepasst', () => {
+    expect(isUnadjusted({ ...OGRE, hitPoints: 80 }, OGRE)).toBe(false);
   });
 });

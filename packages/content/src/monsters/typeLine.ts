@@ -71,12 +71,14 @@ export function parseTypeLine(text: string): MonsterTypeLine | null {
   };
 }
 
-function sizeOf(word: string): CreatureSize | null {
+/** Deutsche Größe am Wortanfang: „Kleiner“ → small */
+export function sizeOf(word: string): CreatureSize | null {
   const lower = word.toLowerCase();
   return SIZE_STEMS.find(([stem]) => lower.startsWith(stem))?.[1] ?? null;
 }
 
-function typeOf(word: string): CreatureType | null {
+/** Deutscher Kreaturentyp: „Humanoide“ → humanoid */
+export function typeOf(word: string): CreatureType | null {
   return TYPE_WORDS.find(([pattern]) => pattern.test(word))?.[1] ?? null;
 }
 
