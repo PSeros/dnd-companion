@@ -11,15 +11,38 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { cn } from '@/lib/utils';
 import { newWikiPageHref, wikiPageHref, wikiTemplatesHref } from '../wikiParams';
-import { filterWikiTree, wikiTree, type WikiTreeNode } from '../wikiTree';
+import {
+  filterWikiTree,
+  groupKey,
+  isExpanded,
+  pathToPage,
+  type TreeExpansion,
+  wikiTree,
+  type WikiTreeGroup,
+  type WikiTreeNode,
+} from '../wikiTree';
 import { VISIBILITY_ICONS } from './VisibilityIcon';
 
-/** Baum links wie in Obsidian; auf dem Handy aufklappbar, damit die Seite selbst vorn bleibt. */
+/** Auf- und Zuklappen für den ganzen Baum */
+interface TreeToggle {
+  readonly isOpen: (key: string) => boolean;
+  readonly toggle: (key: string) => void;
+}
+
+/**
+ * Baum links wie in Obsidian, eingeklappt bis auf den Weg zur geöffneten Seite; auf dem Handy aufklappbar, damit die
+ * Seite selbst vorn bleibt.
+ */
 export function WikiTree(props: { readonly campaignId: string; readonly pages: readonly WikiPageSummary[] }) {
   const t = useTranslations('wiki');
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState('');
   const groups = useMemo(() => filterWikiTree(wikiTree(props.pages), query), [props.pages, query]);
+  const tree = useTreeToggle(groups, query);
+  const search = (value: string) => {
+    setQuery(value);
+    tree.reset();
+  };
   return (
     <aside className="lg:w-60 lg:shrink-0">
       <Button
@@ -38,7 +61,7 @@ export function WikiTree(props: { readonly campaignId: string; readonly pages: r
             <Search aria-hidden className="absolute top-2.5 left-2.5 size-4 text-muted-foreground" />
             <Input
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => search(event.target.value)}
               aria-label={t('search')}
               placeholder={t('search')}
               className="pl-8"
@@ -52,7 +75,13 @@ export function WikiTree(props: { readonly campaignId: string; readonly pages: r
         </div>
         <div className="mt-3 flex flex-col gap-1">
           {groups.map((group) => (
-            <TreeGroup key={group.type} type={group.type} nodes={group.nodes} campaignId={props.campaignId} />
+            <TreeGroup
+              key={group.type}
+              type={group.type}
+              nodes={group.nodes}
+              campaignId={props.campaignId}
+              tree={tree}
+            />
           ))}
           {groups.length === 0 && (
             <p className="px-2 py-1 text-sm text-muted-foreground">
@@ -74,25 +103,41 @@ export function WikiTree(props: { readonly campaignId: string; readonly pages: r
   );
 }
 
+/** Beim Suchen beginnt alles aufgeklappt, von Hand Geklapptes gilt bis zur nächsten Eingabe. */
+function useTreeToggle(groups: readonly WikiTreeGroup[], query: string): TreeToggle & { readonly reset: () => void } {
+  const params = useParams<{ pageId?: string }>();
+  const [toggled, setToggled] = useState<ReadonlyMap<string, boolean>>(new Map());
+  const path = useMemo(() => pathToPage(groups, params.pageId), [groups, params.pageId]);
+  const expansion: TreeExpansion = { toggled, path, searching: query.trim() !== '' };
+  const isOpen = (key: string) => isExpanded(key, expansion);
+  return {
+    isOpen,
+    toggle: (key) => setToggled(new Map(toggled).set(key, !isOpen(key))),
+    reset: () => setToggled(new Map()),
+  };
+}
+
 function TreeGroup(props: {
   readonly type: string;
   readonly nodes: readonly WikiTreeNode[];
   readonly campaignId: string;
+  readonly tree: TreeToggle;
 }) {
-  const [open, setOpen] = useState(true);
+  const key = groupKey(props.type);
+  const open = props.tree.isOpen(key);
   const Chevron = open ? ChevronDown : ChevronRight;
   return (
     <section>
       <button
         type="button"
-        onClick={() => setOpen(!open)}
+        onClick={() => props.tree.toggle(key)}
         aria-expanded={open}
         className="flex min-h-8 w-full items-center gap-1 rounded-md px-1 text-left text-sm font-semibold text-heading hover:bg-accent"
       >
         <Chevron aria-hidden className="size-4 shrink-0 text-muted-foreground" />
         {props.type}
       </button>
-      {open && <TreeLevel nodes={props.nodes} campaignId={props.campaignId} depth={1} />}
+      {open && <TreeLevel nodes={props.nodes} campaignId={props.campaignId} depth={1} tree={props.tree} />}
     </section>
   );
 }
@@ -101,6 +146,7 @@ function TreeLevel(props: {
   readonly nodes: readonly WikiTreeNode[];
   readonly campaignId: string;
   readonly depth: number;
+  readonly tree: TreeToggle;
 }) {
   return (
     <ul className="flex flex-col">
@@ -111,11 +157,16 @@ function TreeLevel(props: {
   );
 }
 
-function TreeNode(props: { readonly node: WikiTreeNode; readonly campaignId: string; readonly depth: number }) {
+function TreeNode(props: {
+  readonly node: WikiTreeNode;
+  readonly campaignId: string;
+  readonly depth: number;
+  readonly tree: TreeToggle;
+}) {
   const t = useTranslations('wiki.visibility');
   const params = useParams<{ pageId?: string }>();
-  const [open, setOpen] = useState(true);
-  const { node } = props;
+  const { node, tree } = props;
+  const open = tree.isOpen(node.id);
   const current = params.pageId === node.id;
   const Chevron = open ? ChevronDown : ChevronRight;
   const VisibilityIcon = VISIBILITY_ICONS[node.visibility];
@@ -133,7 +184,7 @@ function TreeNode(props: { readonly node: WikiTreeNode; readonly campaignId: str
             type="button"
             aria-label={node.title}
             aria-expanded={open}
-            onClick={() => setOpen(!open)}
+            onClick={() => tree.toggle(node.id)}
             className="rounded-sm text-muted-foreground hover:text-foreground"
           >
             <Chevron aria-hidden className="size-4" />
@@ -157,7 +208,7 @@ function TreeNode(props: { readonly node: WikiTreeNode; readonly campaignId: str
         )}
       </div>
       {open && node.children.length > 0 && (
-        <TreeLevel nodes={node.children} campaignId={props.campaignId} depth={props.depth + 1} />
+        <TreeLevel nodes={node.children} campaignId={props.campaignId} depth={props.depth + 1} tree={tree} />
       )}
     </li>
   );

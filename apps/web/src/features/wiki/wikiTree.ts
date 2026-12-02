@@ -39,6 +39,47 @@ export function filterWikiTree(groups: readonly WikiTreeGroup[], query: string):
     .filter((group) => group.nodes.length > 0);
 }
 
+/** Was jemand von Hand auf- oder zugeklappt hat, gilt vor dem Standard. */
+export interface TreeExpansion {
+  readonly toggled: ReadonlyMap<string, boolean>;
+  /** Gruppe, Vorfahren und die geöffnete Seite selbst */
+  readonly path: ReadonlySet<string>;
+  readonly searching: boolean;
+}
+
+/** Gruppen haben ihren Typ als Schlüssel, Seiten ihre Kennung. */
+export function groupKey(type: string): string {
+  return `type:${type}`;
+}
+
+/** Standardmäßig eingeklappt; offen bleibt nur der Weg zur geöffneten Seite und beim Suchen alles. */
+export function isExpanded(key: string, expansion: TreeExpansion): boolean {
+  return expansion.toggled.get(key) ?? (expansion.searching || expansion.path.has(key));
+}
+
+/** Was aufgeklappt sein muss, damit die Seite im Baum steht und ihre Unterseiten zeigt */
+export function pathToPage(groups: readonly WikiTreeGroup[], pageId: string | undefined): ReadonlySet<string> {
+  if (pageId === undefined) {
+    return new Set();
+  }
+  return new Set(
+    groups.flatMap((group) => {
+      const path = pathIn(group.nodes, pageId);
+      return path.length === 0 ? [] : [groupKey(group.type), ...path];
+    }),
+  );
+}
+
+function pathIn(nodes: readonly WikiTreeNode[], pageId: string): readonly string[] {
+  return nodes.flatMap((node) => {
+    if (node.id === pageId) {
+      return [node.id];
+    }
+    const below = pathIn(node.children, pageId);
+    return below.length === 0 ? [] : [node.id, ...below];
+  });
+}
+
 function toNode(page: WikiPageSummary, pages: readonly WikiPageSummary[]): WikiTreeNode {
   const children = pages.filter((child) => child.parentId === page.id && child.type === page.type);
   return {

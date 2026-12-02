@@ -1,7 +1,7 @@
 import type { WikiPageSummary } from '@dnd/application';
 import { asWikiPageId } from '@dnd/domain';
 import { describe, expect, it } from 'vitest';
-import { filterWikiTree, wikiTree } from './wikiTree';
+import { filterWikiTree, groupKey, isExpanded, pathToPage, type TreeExpansion, wikiTree } from './wikiTree';
 
 function aPage(title: string, type: string, parent: string | null = null): WikiPageSummary {
   return {
@@ -61,5 +61,44 @@ describe('filterWikiTree', () => {
 
   it('lässt ohne Suchtext alles stehen', () => {
     expect(filterWikiTree(groups, '  ')).toBe(groups);
+  });
+});
+
+describe('pathToPage', () => {
+  const groups = wikiTree([
+    aPage('Götter', 'Sonstiges'),
+    aPage('Die alten Götter', 'Sonstiges', 'Götter'),
+    aPage('Zeus', 'Sonstiges', 'Die alten Götter'),
+    aPage('Aravor', 'Ort'),
+  ]);
+
+  it('Given eine verschachtelte Seite, When sie offen ist, Then liegen Gruppe, Vorfahren und sie selbst auf dem Weg', () => {
+    expect(pathToPage(groups, 'Zeus')).toEqual(new Set(['type:Sonstiges', 'Götter', 'Die alten Götter', 'Zeus']));
+  });
+
+  it('Given keine geöffnete Seite, When der Weg gesucht wird, Then ist er leer', () => {
+    expect(pathToPage(groups, undefined)).toEqual(new Set());
+  });
+});
+
+describe('isExpanded', () => {
+  const closed: TreeExpansion = { toggled: new Map(), path: new Set(), searching: false };
+
+  it('Given nichts geöffnet, When der Baum erscheint, Then ist eine Gruppe eingeklappt', () => {
+    expect(isExpanded(groupKey('NPC'), closed)).toBe(false);
+  });
+
+  it('Given eine geöffnete Seite, When der Baum erscheint, Then ist ihr Vorfahr aufgeklappt', () => {
+    expect(isExpanded('Götter', { ...closed, path: new Set(['Götter']) })).toBe(true);
+  });
+
+  it('Given eine Suche, When der Baum Treffer zeigt, Then ist alles aufgeklappt', () => {
+    expect(isExpanded('Götter', { ...closed, searching: true })).toBe(true);
+  });
+
+  it('Given ein Vorfahr wurde zugeklappt, When die Seite offen ist, Then bleibt er zu', () => {
+    const expansion = { ...closed, toggled: new Map([['Götter', false]]), path: new Set(['Götter']) };
+
+    expect(isExpanded('Götter', expansion)).toBe(false);
   });
 });

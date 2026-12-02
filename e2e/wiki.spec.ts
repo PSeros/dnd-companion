@@ -1,5 +1,5 @@
 import { fileURLToPath } from 'node:url';
-import { type Browser, expect, type Page, test, type TestInfo } from '@playwright/test';
+import { type Browser, expect, type Locator, type Page, test, type TestInfo } from '@playwright/test';
 import { aUser, createCampaign, registerViaPage } from './support';
 
 const PORTRAIT = fileURLToPath(new URL('./fixtures/portrait.png', import.meta.url));
@@ -54,6 +54,15 @@ async function createWikiPage(
   await page.getByRole('button', { name: 'Anlegen' }).click();
   await expect(editorOf(page)).toBeVisible();
   return page.url();
+}
+
+/** Auf dem Handy liegt der Baum hinter einem Knopf. */
+async function openTree(page: Page): Promise<Locator> {
+  const toggle = page.getByRole('button', { name: 'Seiten', exact: true });
+  if (await toggle.isVisible()) {
+    await toggle.click();
+  }
+  return page.getByRole('navigation', { name: 'Seiten' });
 }
 
 function editorOf(page: Page) {
@@ -311,21 +320,30 @@ test.describe('Wiki', () => {
     expect((await gm.request.get(src ?? '')).status()).toBe(404);
   });
 
-  test('der Baum gruppiert nach Typ und verschachtelt Unterseiten', async ({ browser }, testInfo) => {
+  test('der Baum gruppiert nach Typ, beginnt eingeklappt und klappt den Weg zur offenen Seite auf', async ({
+    browser,
+  }, testInfo) => {
     const { gm, wikiUrl } = await aTable(browser, testInfo);
     await createWikiPage(gm, wikiUrl, { title: 'Aravor', template: 'Ort' });
     await createWikiPage(gm, wikiUrl, { title: 'Sturmwacht', template: 'Ort' });
     await gm.getByLabel('Übergeordnet').selectOption({ label: 'Aravor' });
     await save(gm);
+    const sturmwachtUrl = gm.url();
     await gm.goto(wikiUrl);
-    if (await gm.getByRole('button', { name: 'Seiten', exact: true }).isVisible()) {
-      await gm.getByRole('button', { name: 'Seiten', exact: true }).click();
-    }
+    const tree = await openTree(gm);
+    const group = tree.getByRole('button', { name: 'Ort', exact: true });
 
-    const tree = gm.getByRole('navigation', { name: 'Seiten' });
-
-    await expect(tree.getByRole('button', { name: 'Ort' })).toBeVisible();
+    await expect(group).toHaveAttribute('aria-expanded', 'false');
+    await expect(tree.getByRole('link', { name: 'Aravor' })).toHaveCount(0);
+    await group.click();
+    await tree.getByRole('button', { name: 'Aravor', exact: true }).click();
     await expect(tree.getByRole('listitem').filter({ hasText: 'Aravor' })).toContainText('Sturmwacht');
+
+    await gm.goto(sturmwachtUrl);
+    await expect((await openTree(gm)).getByRole('link', { name: 'Sturmwacht' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
   });
 
   test('wer liest, sieht Gespeichertes von selbst; wer schreibt, wird vor dem Überschreiben gewarnt', async ({
