@@ -3,7 +3,7 @@
 import type { WikiPageSummary, WikiPageView } from '@dnd/application';
 import type { WikiTemplate } from '@dnd/domain';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, useTransition } from 'react';

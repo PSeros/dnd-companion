@@ -1,6 +1,6 @@
 import type { Feature } from '@dnd/domain';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { Markdown } from '@/components/markdown/Markdown';
 import { compendiumHref } from '../compendiumLinks';
 

@@ -2,7 +2,7 @@ import type { CompendiumEntryView } from '@dnd/application';
 import type { Spell } from '@dnd/domain';
 import { ArrowLeft, Clock, Crosshair, Hand, Hourglass, type LucideIcon, Sparkles, Users } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { SourceNote } from './SourceNote';

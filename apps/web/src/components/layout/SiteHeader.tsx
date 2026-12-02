@@ -1,5 +1,5 @@
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { GLOBAL_NAVIGATION } from '@/features/navigation/navigation';

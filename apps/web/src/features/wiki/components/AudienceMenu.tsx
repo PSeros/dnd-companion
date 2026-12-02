@@ -1,7 +1,6 @@
 'use client';
 
 import type { Visibility } from '@dnd/domain';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import { changeWikiPageAudienceAction } from '../actions';
@@ -19,14 +18,12 @@ export function AudienceMenu(props: {
   readonly editable: boolean;
 }) {
   const t = useTranslations('wiki.visibility');
-  const router = useRouter();
   const [pending, startTransition] = useTransition();
   const [error, setError] = useState<string | null>(null);
   const change = (value: AudienceValue) =>
     startTransition(async () => {
       const state = await changeWikiPageAudienceAction(props.target, value);
       setError(state.status === 'error' ? state.message : null);
-      router.refresh();
     });
   if (!props.editable) {
     const Icon = VISIBILITY_ICONS[props.visibility];

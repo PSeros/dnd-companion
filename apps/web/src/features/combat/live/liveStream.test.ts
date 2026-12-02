@@ -72,6 +72,26 @@ describe('liveStream', () => {
 
     expect(polls).toBe(0);
   });
+
+  it('hört auf, wenn der Leser den Stream abbricht', async () => {
+    let polls = 0;
+    const stream = liveStream({
+      cursor: 1,
+      latest: async () => {
+        polls += 1;
+        return 1;
+      },
+      sleep: async () => undefined,
+      intervalMs: 1000,
+      lifetimeMs: 3000,
+      signal: new AbortController().signal,
+    });
+
+    await stream.cancel();
+    await new Promise((resolve) => setTimeout(resolve, 10));
+
+    expect(polls).toBe(1);
+  });
 });
 
 describe('cursorOf', () => {

@@ -3,7 +3,7 @@
 import type { BattleBarToken, BattleBarView } from '@dnd/application';
 import { ChevronRight, SkipForward, Swords } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { usePathname } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { Fragment, type ReactNode } from 'react';

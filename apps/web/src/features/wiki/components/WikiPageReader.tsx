@@ -2,7 +2,7 @@ import type { WikiPageView } from '@dnd/application';
 import { splitWikilinks, wikilinkLabel } from '@dnd/domain';
 import { Pencil } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { deleteWikiPageAction } from '../actions';

@@ -1,7 +1,7 @@
 import type { HomebrewKind } from '@dnd/domain';
 import { FlaskConical, Gem, type LucideIcon, Pencil, Share2, Sparkles, Wand } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { EditionBadge } from '../../campaigns/components/EditionBadge';
 import type { HomebrewListItem } from '../presenters';

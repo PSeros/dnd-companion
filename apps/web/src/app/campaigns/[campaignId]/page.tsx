@@ -1,5 +1,5 @@
 import { UserPlus, Users } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { CampaignAbout } from '@/features/campaigns/components/CampaignAbout';

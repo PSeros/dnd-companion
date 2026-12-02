@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Plus } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { HomebrewList } from '@/features/homebrew/components/HomebrewList';

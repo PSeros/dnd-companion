@@ -2,7 +2,7 @@ import { HomebrewNotFoundError } from '@dnd/application';
 import { asHomebrewId, type Edition, homebrewName } from '@dnd/domain';
 import { ArrowLeft, ExternalLink, Share2 } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { z } from 'zod';

@@ -1,7 +1,7 @@
 import type { InventoryEntryId } from '@dnd/domain';
 import { BookOpen, CircleCheck, Diamond, FlaskConical, Minus, Pencil, Plus, Sparkles, Star } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { cn } from '@/lib/utils';

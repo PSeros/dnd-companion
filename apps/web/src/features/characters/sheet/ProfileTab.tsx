@@ -1,6 +1,6 @@
 import type { CharacterView } from '@dnd/application';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { AssignCharacterForm } from '../components/AssignCharacterForm';

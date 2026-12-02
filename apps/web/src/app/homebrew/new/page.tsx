@@ -1,7 +1,7 @@
 import { EDITIONS, HOMEBREW_KINDS, type HomebrewKind } from '@dnd/domain';
 import type { Metadata } from 'next';
 import { ArrowLeft } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { EditionSwitch } from '@/features/compendium/components/EditionSwitch';
 import { editionFromParams } from '@/features/compendium/editionParam';

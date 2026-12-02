@@ -2,7 +2,7 @@ import type { CampaignHeroes, HeroCompanion, HeroHealth, HeroStats, HeroView } f
 import type { Edition, HitPointStatus } from '@dnd/domain';
 import { Plus, Skull } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 import { characterLine } from '../../characters/characterLabels';

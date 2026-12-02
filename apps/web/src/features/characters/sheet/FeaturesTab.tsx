@@ -2,7 +2,7 @@ import type { CharacterView, ComradeView } from '@dnd/application';
 import { type CharacterBuild, type CharacterFeatureGroup, type Feature, hasMechanics, picksOf } from '@dnd/domain';
 import { Calculator } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { cn } from '@/lib/utils';

@@ -2,7 +2,7 @@ import type { CharacterView } from '@dnd/application';
 import type { Edition, UserId } from '@dnd/domain';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import type { SearchParamValues } from '@/features/compendium/urlParams';
 import { loadCharacterView } from '@/features/characters/loadCharacterView';

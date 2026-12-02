@@ -4,7 +4,7 @@ import type { EncounterFoeRow, EncounterHeroRow, EncounterView } from '@dnd/appl
 import { adjustmentOf } from '@dnd/domain';
 import { ArrowLeft, Check, Dices, Eye, EyeOff, Link2, Link2Off, Minus, Plus, Send, Swords, X } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { PortraitImage } from '../../characters/components/PortraitImage';

@@ -19,15 +19,24 @@ export function eventMessage(id: number): string {
 
 /** Fragt die Ereignistabelle ab und meldet nur, dass sich etwas geändert hat – den Stand lädt der Browser selbst. */
 export function liveStream(options: LiveStreamOptions): ReadableStream<Uint8Array> {
+  // Bricht der Browser ab, endet die Schleife beim nächsten Durchlauf, auch wenn die Plattform `request.signal` nicht
+  // auslöst.
+  const cancelled = new AbortController();
+  const signal = AbortSignal.any([options.signal, cancelled.signal]);
   return new ReadableStream({
     async start(controller) {
       controller.enqueue(encoder.encode(`retry: ${RECONNECT_MS}\n\n`));
       try {
-        await pump(options, (message) => controller.enqueue(encoder.encode(message)));
+        await pump({ ...options, signal }, (message) => controller.enqueue(encoder.encode(message)));
       } catch {
         // Der Browser verbindet neu; ein Aussetzer der Datenbank soll keine Fehlerseite erzeugen.
       }
-      controller.close();
+      if (!cancelled.signal.aborted) {
+        controller.close();
+      }
+    },
+    cancel() {
+      cancelled.abort();
     },
   });
 }

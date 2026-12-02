@@ -58,4 +58,21 @@ export default tseslint.config(
     files: ['apps/web/**'],
     settings: { next: { rootDir: 'apps/web' } },
   },
+  {
+    files: ['apps/web/src/**'],
+    ignores: ['apps/web/src/components/link/**'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          paths: [
+            {
+              name: 'next/link',
+              message: 'Link aus @/components/link/Link nehmen: Er lädt nicht vor.',
+            },
+          ],
+        },
+      ],
+    },
+  },
 );

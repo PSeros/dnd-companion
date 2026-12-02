@@ -1,6 +1,6 @@
 import { Activity, Compass, Gem, type LucideIcon, PersonStanding, Shield, Skull, Sparkles, Wand } from 'lucide-react';
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 
 export const metadata: Metadata = { title: 'Kompendium' };

@@ -1,7 +1,7 @@
 'use client';
 
 import { FlaskConical, Library, LogOut, Map, ShieldCheck } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {

@@ -3,7 +3,7 @@
 import type { SavedEncounters, SavedEncounterSummary } from '@dnd/application';
 import { FileDown, Pencil, Plus, Trash2 } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';

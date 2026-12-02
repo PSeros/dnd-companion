@@ -3,7 +3,7 @@
 import type { InventoryEntryId } from '@dnd/domain';
 import { Check, ChevronDown } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';
 import {

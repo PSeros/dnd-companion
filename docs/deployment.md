@@ -102,7 +102,8 @@ Ohne GitHub geht es auch mit `vercel deploy --prod` vom Rechner; `.vercelignore`
   Speicher, 100 GB Datenübertragung im Monat; Logs bleiben 1 Stunde. Neon Free: 1 GB Daten, 100 CU-Stunden im Monat,
   5 GB ausgehender Verkehr. Für eine Gruppe reicht das bequem.
 - **Erster Aufruf nach einer Pause:** Neon pausiert nach 5 Minuten ohne Zugriff; die erste Anfrage danach dauert einen
-  Moment länger.
+  Moment länger. Ein offener Tab hält Neon nur wach, solange ein Kampf läuft oder jemand innerhalb der letzten
+  10 Minuten etwas eingegeben hat.
 - **Backups:** Neon Free stellt nur die letzten 6 Stunden wieder her. Regelmäßig selbst sichern, z. B.
   `podman run --rm docker.io/library/postgres:18-alpine pg_dump 'postgresql://…' > backup.sql`.
 - **Grenzen der Plattform:** höchstens 4,5 MB pro Anfrage (Bilder verkleinert der Browser vorher) und 300 s pro

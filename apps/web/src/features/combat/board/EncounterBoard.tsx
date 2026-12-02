@@ -3,7 +3,7 @@
 import type { EncounterView } from '@dnd/application';
 import { Bookmark, Plus, Send, SkipBack, SkipForward } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';

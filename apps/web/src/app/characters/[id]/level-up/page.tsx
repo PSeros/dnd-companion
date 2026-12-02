@@ -2,7 +2,7 @@ import type { LevelUpOptions } from '@dnd/application';
 import { characterLevelOf, MAX_CHARACTER_LEVEL } from '@dnd/domain';
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import type { LevelUpInput } from '@/features/characters/levelUp/levelUpInput';

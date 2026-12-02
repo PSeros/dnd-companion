@@ -2,7 +2,7 @@ import type { ClassView } from '@dnd/application';
 import type { ClassDescription } from '@dnd/domain';
 import { Shield } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Markdown } from '@/components/markdown/Markdown';
 import { catalogHref, compendiumHref, featureCatalogHref } from '../compendiumLinks';

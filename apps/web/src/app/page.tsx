@@ -1,5 +1,5 @@
 import { BookOpen, NotebookPen, ScrollText, Sparkles, Swords, UserRound, type LucideIcon } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { LogoMark } from '@/components/layout/LogoMark';
 import { Button } from '@/components/ui/button';

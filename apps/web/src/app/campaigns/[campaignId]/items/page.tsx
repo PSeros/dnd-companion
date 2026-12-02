@@ -1,6 +1,6 @@
 import { Plus } from 'lucide-react';
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { campaignItemRows } from '@/features/campaigns/items/campaignItemRows';

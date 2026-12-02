@@ -17,7 +17,7 @@ import {
 import type { InventoryEntryId } from '@dnd/domain';
 import { CircleCheck, Diamond, FlaskConical, Minus, Plus, Star } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { useCallback, useId, useOptimistic, useState, useTransition } from 'react';
 import { cn } from '@/lib/utils';

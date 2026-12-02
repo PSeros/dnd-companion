@@ -1,9 +1,10 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useEffect, useRef } from 'react';
+import { useEffect, useState } from 'react';
+import { type LiveChannel, type LiveRequest, LiveSync } from './liveSync';
 
-const REFRESH_DELAY_MS = 200;
+const INPUT_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel'] as const;
 
 /**
  * Hört auf die Ereignisse des Servers und lädt die Seite neu, wenn sich etwas ändert; Eingaben in Formularen bleiben
@@ -11,41 +12,26 @@ const REFRESH_DELAY_MS = 200;
  */
 export function LiveConnection(props: { readonly cursor: number; readonly fast: boolean }) {
   const router = useRouter();
-  const cursor = useRef(props.cursor);
+  const [sync] = useState(() => new LiveSync({ connect: openEventSource, refresh: () => router.refresh() }, props));
+  useEffect(() => sync.showing(props.cursor), [sync, props.cursor]);
+  useEffect(() => sync.fight(props.fast), [sync, props.fast]);
   useEffect(() => {
-    cursor.current = Math.max(cursor.current, props.cursor);
-  }, [props.cursor]);
-  useEffect(() => {
-    let source: EventSource | null = null;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const refreshSoon = () => {
-      clearTimeout(timer);
-      timer = setTimeout(() => router.refresh(), REFRESH_DELAY_MS);
-    };
-    const connect = () => {
-      source = new EventSource(`/api/live?after=${cursor.current}&fast=${props.fast ? 1 : 0}`);
-      source.onmessage = (event) => {
-        cursor.current = Math.max(cursor.current, Number(event.lastEventId));
-        refreshSoon();
-      };
-    };
-    const onVisibility = () => {
-      source?.close();
-      source = null;
-      if (document.visibilityState === 'visible') {
-        connect();
-        refreshSoon();
-      }
-    };
-    if (document.visibilityState === 'visible') {
-      connect();
-    }
+    const onVisibility = () => (document.visibilityState === 'visible' ? sync.show() : sync.hide());
+    const onInput = () => sync.input();
+    onVisibility();
     document.addEventListener('visibilitychange', onVisibility);
+    INPUT_EVENTS.forEach((type) => document.addEventListener(type, onInput, { passive: true }));
     return () => {
       document.removeEventListener('visibilitychange', onVisibility);
-      clearTimeout(timer);
-      source?.close();
+      INPUT_EVENTS.forEach((type) => document.removeEventListener(type, onInput));
+      sync.stop();
     };
-  }, [props.fast, router]);
+  }, [sync]);
   return null;
+}
+
+function openEventSource(request: LiveRequest, onEvent: (id: number) => void): LiveChannel {
+  const source = new EventSource(`/api/live?after=${request.after}&fast=${request.fighting ? 1 : 0}`);
+  source.onmessage = (event) => onEvent(Number(event.lastEventId));
+  return source;
 }

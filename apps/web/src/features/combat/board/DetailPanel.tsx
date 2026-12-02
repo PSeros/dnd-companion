@@ -11,7 +11,7 @@ import type {
 import { EXHAUSTION_DEATH_LEVEL } from '@dnd/domain';
 import { BatteryLow, ChevronRight, Eye, EyeOff, Heart, Minus, Plus, Shield, Target, X, Zap } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { MonsterCard } from '../../compendium/components/MonsterCard';

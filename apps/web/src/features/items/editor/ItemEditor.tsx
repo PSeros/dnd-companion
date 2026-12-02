@@ -12,7 +12,7 @@ import {
   type Coin,
 } from '@dnd/domain';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { type FormEvent, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';

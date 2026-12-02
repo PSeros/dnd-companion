@@ -3,7 +3,7 @@
 import type { PlaySessionSummary } from '@dnd/application';
 import { ListTree, Plus } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useState, useTransition } from 'react';

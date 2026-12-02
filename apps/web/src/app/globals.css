@@ -103,10 +103,29 @@
   summary {
     cursor: pointer;
   }
+  /* Links laden nicht vor (components/link): Bis der Server antwortet, quittiert der Link den Klick selbst. */
+  a:has(> [data-link-pending]) {
+    cursor: progress;
+    opacity: 0.6;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    a:has(> [data-link-pending]) {
+      animation: link-pending 0.8s ease-in-out infinite alternate;
+    }
+  }
   h1,
   h2,
   h3 {
     @apply font-display text-heading;
     letter-spacing: 0.02em;
+  }
+}
+
+@keyframes link-pending {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.45;
   }
 }

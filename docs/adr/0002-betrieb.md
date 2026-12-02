@@ -38,6 +38,8 @@ die ADR 0001 noch nicht kannte (Stand Oktober 2026):
   wird in Teilen hochgeladen oder landet in einem Objektspeicher hinter einem Port.
 - Der Live-Kampf (Phase 4) wird pollend: Jede SSE-Verbindung fragt die Ereignistabelle in kurzen Abständen ab und endet
   vor 300 s; `EventSource` verbindet mit `Last-Event-ID` neu. Während einer Sitzung pausiert Neon deshalb nicht.
+  Ohne laufenden Kampf trennt der Browser nach 10 Minuten ohne Eingabe und verbindet erst bei der nächsten Eingabe
+  neu, damit ein vergessener Tab Funktion und Datenbank nicht wach hält.
 - `next build` braucht keine Laufzeitvariablen: Sitzungen werden erst nach `connection()` gelesen.
 - Vorschau-Deployments migrieren nicht. Teilen sie die Produktionsdatenbank, darf eine Vorschau keine neue Migration
   voraussetzen (oder man nutzt Neon-Branches für Vorschauen).

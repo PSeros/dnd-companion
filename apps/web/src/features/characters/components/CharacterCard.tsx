@@ -2,7 +2,7 @@ import type { CharacterSummary } from '@dnd/application';
 import { UserRound } from 'lucide-react';
 import type { Route } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { characterLine } from '../characterLabels';
 import { portraitUrl } from '../sheet/portraitUrl';

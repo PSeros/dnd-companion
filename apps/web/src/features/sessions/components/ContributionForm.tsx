@@ -1,7 +1,6 @@
 'use client';
 
 import type { SessionContributionView, WikiPageSummary } from '@dnd/application';
-import { useRouter } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useRef, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
@@ -28,7 +27,6 @@ export function ContributionForm(props: {
   readonly onDone: () => void;
 }) {
   const t = useTranslations('sessions.contribution');
-  const router = useRouter();
   const { context, existing } = props;
   const editor = useRef<MarkdownEditorHandle>(null);
   const body = useRef(existing?.body ?? '');
@@ -56,7 +54,6 @@ export function ContributionForm(props: {
         return;
       }
       props.onDone();
-      router.refresh();
     });
   return (
     <section aria-label={t('text')} className="flex flex-col gap-2 rounded-xl border bg-card p-3">

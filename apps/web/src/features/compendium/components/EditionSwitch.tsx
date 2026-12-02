@@ -1,6 +1,6 @@
 import type { Edition } from '@dnd/domain';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/utils';
 

@@ -1,6 +1,6 @@
 import { asPasswordResetToken } from '@dnd/domain';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { connection } from 'next/server';
 import { getTranslations } from 'next-intl/server';
 import { Alert, AlertDescription } from '@/components/ui/alert';

@@ -1,5 +1,5 @@
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { redirect } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { safeRedirectPath } from '@/features/auth/safeRedirectPath';

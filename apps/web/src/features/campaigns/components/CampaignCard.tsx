@@ -1,6 +1,6 @@
 import type { CampaignSummary } from '@dnd/application';
 import { ChevronRight, Users } from 'lucide-react';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { EditionBadge } from './EditionBadge';
 import { RoleBadge } from './RoleBadge';

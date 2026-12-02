@@ -1,7 +1,7 @@
 import { InviteNotFoundError, type InvitePreview } from '@dnd/application';
 import { asInviteToken } from '@dnd/domain';
 import type { Metadata } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { MailOpen } from 'lucide-react';
 import { Alert, AlertDescription } from '@/components/ui/alert';

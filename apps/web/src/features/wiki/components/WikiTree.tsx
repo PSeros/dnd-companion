@@ -3,7 +3,7 @@
 import type { WikiPageSummary } from '@dnd/application';
 import { ChevronDown, ChevronRight, FileStack, ListTree, Plus, Search } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useParams } from 'next/navigation';
 import { useTranslations } from 'next-intl';
 import { useMemo, useState } from 'react';

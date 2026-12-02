@@ -2,7 +2,7 @@ import { CharacterNotFoundError } from '@dnd/application';
 import { asCharacterId } from '@dnd/domain';
 import { ArrowLeft, ScrollText } from 'lucide-react';
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { notFound } from 'next/navigation';
 import { getTranslations } from 'next-intl/server';
 import { cache } from 'react';

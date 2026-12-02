@@ -3,7 +3,7 @@
 import type { Edition } from '@dnd/domain';
 import { Brain, Clock, Crosshair, Flame, Hand, Hourglass, KeyRound, type LucideIcon } from 'lucide-react';
 import type { Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { type ReactNode, useState } from 'react';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';

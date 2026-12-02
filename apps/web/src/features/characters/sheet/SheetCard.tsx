@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 import type { Route } from 'next';
 import Image from 'next/image';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { Fragment, type ReactNode } from 'react';
 import { SpecialSpeeds } from '../../compendium/components/MovementSpeeds';

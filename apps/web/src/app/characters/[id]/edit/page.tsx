@@ -1,6 +1,6 @@
 import { ArrowLeft } from 'lucide-react';
 import type { Metadata, Route } from 'next';
-import Link from 'next/link';
+import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { loadLevelUpOptions } from '@/features/characters/loadLevelUpOptions';
 import { SHEET_PARAM, SHEET_TABS } from '@/features/characters/sheet/sheetPresenter';
