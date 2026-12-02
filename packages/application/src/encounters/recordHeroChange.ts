@@ -36,6 +36,7 @@ function entriesOf(input: HeroChange, round: number): readonly EncounterLogEntry
     ...spellEntries(input, round),
     ...hitPointEntries(input, round),
     ...conditionEntries(input, round),
+    ...exhaustionEntries({ before, after, round, conditionName: input.conditionName }),
     ...rosterEntries({ before: before.companions, after: after.companions, round }),
   ];
 }
@@ -59,6 +60,24 @@ function conditionEntries(input: HeroChange, round: number): readonly EncounterL
       .filter((condition) => !holds.includes(condition))
       .map((condition) => ({ kind: 'conditionEnded', round, name, condition: conditionName(condition) }) as const),
   ];
+}
+
+/** Steigt oder sinkt die Stufe, steht die neue im Verlauf; bei 0 endet die Erschöpfung. */
+export function exhaustionEntries(input: {
+  readonly before: Character;
+  readonly after: Character;
+  readonly round: number;
+  readonly conditionName: ConditionNameOf;
+}): readonly EncounterLogEntry[] {
+  const { before, after, round } = input;
+  const level = after.state.exhaustion;
+  if (level === before.state.exhaustion) {
+    return [];
+  }
+  const name = input.conditionName('exhaustion');
+  return level === 0
+    ? [{ kind: 'conditionEnded', round, name: before.name, condition: name }]
+    : [{ kind: 'condition', round, name: before.name, condition: `${name} ${level}` }];
 }
 
 function conditionsOf(hero: Character): readonly EffectCondition[] {

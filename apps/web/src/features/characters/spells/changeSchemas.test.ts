@@ -55,6 +55,18 @@ describe('parseStateChange', () => {
     expect(parseStateChange({ kind: 'addCondition', condition: 'exhaustion' })).toBeNull();
   });
 
+  it('Given zwei Erschöpfungsstufen weniger, When geprüft wird, Then bleibt das Delta erhalten', () => {
+    expect(parseStateChange({ kind: 'exhaustion', delta: -2 })).toEqual({ kind: 'exhaustion', delta: -2 });
+  });
+
+  it('Given sieben Erschöpfungsstufen auf einmal, When geprüft wird, Then wird abgelehnt', () => {
+    expect(parseStateChange({ kind: 'exhaustion', delta: 7 })).toBeNull();
+  });
+
+  it('Given keine Änderung der Erschöpfung, When geprüft wird, Then wird abgelehnt', () => {
+    expect(parseStateChange({ kind: 'exhaustion', delta: 0 })).toBeNull();
+  });
+
   it('Given null Heilung, When geprüft wird, Then wird abgelehnt', () => {
     expect(parseStateChange({ kind: 'castSpell', spellId: '2014:x', poolId: null, healing: 0 })).toBeNull();
   });

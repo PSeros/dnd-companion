@@ -821,6 +821,78 @@ describe('Zustände der Helden', () => {
   });
 });
 
+describe('Erschöpfung der Helden', () => {
+  async function aFight() {
+    const table = await aTable();
+    await aRunningFight(table);
+    const elaria = async () => (await table.view()).rows.find((row): row is EncounterHeroRow => row.kind === 'hero');
+    const exhaust = async (delta: 1 | -1) =>
+      table.change({ kind: 'exhaustion', ids: [(await elaria())?.id ?? ''], delta });
+    const changeOwn = (change: StateChange) =>
+      table.bed.changeState.execute({ actorId: table.lyra, characterId: table.characterId, change });
+    const exhaustion = async () =>
+      (await table.bed.getCharacter.execute({ actorId: table.lyra, characterId: table.characterId })).character.state
+        .exhaustion;
+    return { ...table, elaria, exhaust, changeOwn, exhaustion };
+  }
+
+  it('Given ein laufender Kampf, When die SL Elaria erschöpft, Then trägt ihr Bogen Stufe 1', async () => {
+    const { exhaust, exhaustion } = await aFight();
+
+    await exhaust(1);
+
+    expect(await exhaustion()).toBe(1);
+  });
+
+  it('Given Elaria hat Stufe 2, When die SL eine Stufe nimmt, Then zeigt ihre Zeile Stufe 1', async () => {
+    const { exhaust, elaria } = await aFight();
+    await exhaust(1);
+    await exhaust(1);
+
+    await exhaust(-1);
+
+    expect((await elaria())?.exhaustion).toBe(1);
+  });
+
+  it('Given ein laufender Kampf, When die SL Elaria erschöpft, Then steht die Stufe im Verlauf', async () => {
+    const { exhaust, view } = await aFight();
+
+    await exhaust(1);
+
+    expect((await view()).log[0]).toEqual({ kind: 'condition', round: 1, name: 'Elaria', condition: 'Erschöpfung 1' });
+  });
+
+  it('Given keine Erschöpfung, When die SL eine Stufe nimmt, Then steht nichts im Verlauf', async () => {
+    const { exhaust, view } = await aFight();
+
+    await exhaust(-1);
+
+    expect((await view()).log.map(({ kind }) => kind)).toEqual(['started']);
+  });
+
+  it('Given ein laufender Kampf, When Lyra zwei Stufen setzt, Then sieht die SL die Stufe im Verlauf', async () => {
+    const { changeOwn, view } = await aFight();
+
+    await changeOwn({ kind: 'exhaustion', delta: 2 });
+
+    expect((await view()).log[0]).toEqual({ kind: 'condition', round: 1, name: 'Elaria', condition: 'Erschöpfung 2' });
+  });
+
+  it('Given Elaria hat Stufe 1, When Lyra sie auf 0 setzt, Then endet die Erschöpfung im Verlauf', async () => {
+    const { changeOwn, view } = await aFight();
+    await changeOwn({ kind: 'exhaustion', delta: 1 });
+
+    await changeOwn({ kind: 'exhaustion', delta: -1 });
+
+    expect((await view()).log[0]).toEqual({
+      kind: 'conditionEnded',
+      round: 1,
+      name: 'Elaria',
+      condition: 'Erschöpfung',
+    });
+  });
+});
+
 describe('Gefährten im Kampf', () => {
   /** Lyra hat im laufenden Kampf einen Goblin gerufen. */
   async function aFightWithCompanion() {

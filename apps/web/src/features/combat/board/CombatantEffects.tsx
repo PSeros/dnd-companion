@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 import { type EffectBadge, effectBadges } from '../../characters/sheet/effectBadgePresenter';
 import { EFFECT_ICONS } from '../../characters/sheet/effectIcons';
 import { cn } from '@/lib/utils';
-import { rowConditions, type RowEffect, rowEffects } from '../encounterPresenter';
+import { rowConditions, type RowEffect, rowEffects, rowExhaustion } from '../encounterPresenter';
 
 /** Unter Name und Werten über die ganze Breite, die Namensspalte allein ist zu schmal */
 const ROW_LINE = 'col-span-4 col-start-3 flex flex-wrap gap-x-3 pl-0.5 text-xs';
@@ -33,8 +33,18 @@ export function RowEffects({ effects }: { readonly effects: readonly Effect[] })
   return <StatusLine items={rowEffects(effects, t)} color="text-buff-foreground" />;
 }
 
-export function RowConditions({ conditions }: { readonly conditions: readonly EncounterCondition[] }) {
-  return <StatusLine items={rowConditions(conditions)} color="text-condition-foreground" />;
+export function RowConditions(props: {
+  readonly conditions: readonly EncounterCondition[];
+  /** Nur Helden tragen eine Stufe. */
+  readonly exhaustion: number;
+}) {
+  const t = useTranslations();
+  return (
+    <StatusLine
+      items={[...rowConditions(props.conditions), ...rowExhaustion(props.exhaustion, t)]}
+      color="text-condition-foreground"
+    />
+  );
 }
 
 export function EffectDetails({ effects }: { readonly effects: readonly Effect[] }) {

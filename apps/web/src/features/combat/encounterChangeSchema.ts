@@ -45,6 +45,7 @@ const schema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('temporaryHitPoints'), ids, amount: z.int().min(1).max(MAX_AMOUNT) }),
   z.strictObject({ kind: z.literal('addCondition'), ids, condition: z.string().min(1).max(80) }),
   z.strictObject({ kind: z.literal('removeCondition'), ids, condition: z.string().min(1).max(80) }),
+  z.strictObject({ kind: z.literal('exhaustion'), ids, delta: z.union([z.literal(1), z.literal(-1)]) }),
   z.strictObject({ kind: z.literal('adjust'), ids, adjustment }),
   z.strictObject({ kind: z.literal('rename'), name: z.string().trim().min(1).max(80) }),
   z.strictObject({ kind: z.literal('rollFoeInitiative') }),

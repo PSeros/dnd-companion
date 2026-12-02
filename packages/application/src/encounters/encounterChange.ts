@@ -52,6 +52,8 @@ export type EncounterChange =
   | { readonly kind: 'hidden'; readonly ids: readonly string[]; readonly hidden: boolean }
   | AmountChange
   | ConditionChange
+  /** Nur bei Helden: Die Stufe liegt auf ihrem Bogen, Gegner tragen Erschöpfung als Zustand beim Namen. */
+  | { readonly kind: 'exhaustion'; readonly ids: readonly string[]; readonly delta: 1 | -1 }
   | { readonly kind: 'adjust'; readonly ids: readonly string[]; readonly adjustment: FoeAdjustment }
   | { readonly kind: 'rename'; readonly name: string }
   | InitiativeChange
@@ -95,6 +97,8 @@ export function applyEncounterChange(
       return removeCombatants(encounter, change.ids);
     case 'rename':
       return renameEncounter(encounter, change.name);
+    case 'exhaustion':
+      return encounter;
     default:
       return applyCombatantChange(encounter, change);
   }

@@ -1,6 +1,6 @@
 import type { ConditionKey, ConditionRule, Edition, EffectCondition } from '@dnd/domain';
 
-export type ConditionNameOf = (condition: EffectCondition) => string;
+export type ConditionNameOf = (condition: ConditionKey) => string;
 export type ConditionKeyOf = (name: string) => ConditionKey | null;
 
 /** Zustände von Helden heißen in Tabelle und Verlauf wie die der Gegner: nach dem Regeltext ihrer Regelversion. */

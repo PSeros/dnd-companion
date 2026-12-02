@@ -151,7 +151,7 @@ function RowStatus({ row }: { readonly row: TableRow }) {
   return (
     <>
       {row.kind !== 'foe' && <RowEffects effects={row.effects} />}
-      <RowConditions conditions={row.conditions} />
+      <RowConditions conditions={row.conditions} exhaustion={row.kind === 'hero' ? row.exhaustion : 0} />
     </>
   );
 }

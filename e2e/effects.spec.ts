@@ -325,6 +325,22 @@ test.describe('Wirkungen auf der Karte', () => {
     await expect(page.getByRole('menuitem', { name: 'Vergiftet' })).toBeVisible();
   });
 
+  test('Given eine Karte, When Erschöpfung per Kästchen gesetzt und eine Stufe zurückgenommen wird, Then bleibt die Stufe gespeichert', async ({
+    page,
+  }) => {
+    const level = (value: number) => card(page).getByRole('group', { name: `Erschöpfung ${value}` });
+    await card(page).getByRole('button', { name: 'Erschöpfung auf Stufe 2' }).click();
+    await expect(level(2)).toHaveAttribute('aria-busy', 'false');
+    await page.reload();
+    await expect(level(2)).toBeVisible();
+
+    await card(page).getByRole('button', { name: 'Erschöpfung auf Stufe 1' }).click();
+    await expect(level(1)).toHaveAttribute('aria-busy', 'false');
+    await page.reload();
+
+    await expect(level(1)).toBeVisible();
+  });
+
   test('Given sieben Wirkungen, When die Karte erscheint, Then stehen fünf am Bild und der Rest als Zahl', async ({
     page,
   }) => {

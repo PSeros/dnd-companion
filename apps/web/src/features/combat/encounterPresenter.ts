@@ -52,6 +52,16 @@ export function rowConditions(conditions: readonly EncounterCondition[]): readon
   return conditions.map(({ name, key }) => ({ key: name, text: name, icon: key ?? 'custom' }));
 }
 
+/** Die Stufe eines Helden steht bei seinen Zuständen; ohne Erschöpfung nichts. */
+export function rowExhaustion(
+  level: number,
+  t: (key: string, values?: Record<string, string | number>) => string,
+): readonly RowEffect[] {
+  return level === 0
+    ? []
+    : [{ key: 'exhaustion', text: t('characters.sheet.exhaustion', { level }), icon: 'exhaustion' }];
+}
+
 export interface FoeGroup {
   readonly groupId: string;
   readonly foes: readonly EncounterFoeRow[];

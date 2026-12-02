@@ -45,6 +45,7 @@ import { AddConditionMenu } from './AddConditionMenu';
 import { EffectBadges } from './EffectBadges';
 import { effectBadges } from './effectBadgePresenter';
 import { EffectNotices } from './EffectNotices';
+import { ExhaustionPips } from './ExhaustionPips';
 import { portraitUrl } from './portraitUrl';
 import { PortraitUpload } from './PortraitControls';
 import { EditableOnly } from './SheetAccess';
@@ -274,7 +275,14 @@ function CardValues({ view }: { readonly view: CharacterView }) {
           </Fragment>
         ))}
       </dl>
-      <ExhaustionAndInspiration exhaustion={sheet.exhaustion} inspiration={state.inspiration} />
+      <ExhaustionPips characterId={character.id} level={state.exhaustion} />
+      {state.inspiration && (
+        <p className="flex justify-end border-t pt-3">
+          <span className="rounded-full border border-primary bg-secondary px-2.5 py-0.5 text-xs text-secondary-foreground">
+            {t('characters.sheet.inspiration')}
+          </span>
+        </p>
+      )}
       {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (
         <EditableOnly>
           <div className="border-t pt-3">
@@ -286,26 +294,6 @@ function CardValues({ view }: { readonly view: CharacterView }) {
             </Button>
           </div>
         </EditableOnly>
-      )}
-    </div>
-  );
-}
-
-/** Was nicht als Zeichen am Bild steht */
-function ExhaustionAndInspiration(props: { readonly exhaustion: number; readonly inspiration: boolean }) {
-  const t = useTranslations('characters.sheet');
-  if (props.exhaustion === 0 && !props.inspiration) {
-    return null;
-  }
-  return (
-    <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 text-sm">
-      <span className="text-muted-foreground">
-        {props.exhaustion > 0 && t('exhaustion', { level: props.exhaustion })}
-      </span>
-      {props.inspiration && (
-        <span className="rounded-full border border-primary bg-secondary px-2.5 py-0.5 text-xs text-secondary-foreground">
-          {t('inspiration')}
-        </span>
       )}
     </div>
   );

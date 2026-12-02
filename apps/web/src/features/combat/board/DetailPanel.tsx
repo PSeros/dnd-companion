@@ -8,7 +8,8 @@ import type {
   EncounterLogEntry,
   EncounterRow,
 } from '@dnd/application';
-import { ChevronRight, Eye, EyeOff, Heart, Shield, Target, X, Zap } from 'lucide-react';
+import { EXHAUSTION_DEATH_LEVEL } from '@dnd/domain';
+import { BatteryLow, ChevronRight, Eye, EyeOff, Heart, Minus, Plus, Shield, Target, X, Zap } from 'lucide-react';
 import type { Route } from 'next';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -152,17 +153,25 @@ function ConditionControls(props: {
   readonly active: readonly string[];
   readonly options: readonly string[];
   readonly commands: EncounterCommands;
+  /** Nur bei Helden: Erschöpfung ist eine Stufe auf ihrem Bogen, kein Zustand beim Namen. */
+  readonly exhaustion?: number;
 }) {
-  const t = useTranslations('combat');
-  const { commands } = props;
+  const t = useTranslations();
+  const { commands, exhaustion } = props;
   const ids = [props.id];
+  const exhaustionName = t('combat.exhaustion');
+  const options = props.options.filter((condition) => !props.active.includes(condition));
+  const pick = (condition: string) =>
+    exhaustion !== undefined && condition === exhaustionName
+      ? commands.run({ kind: 'exhaustion', ids, delta: 1 })
+      : commands.run({ kind: 'addCondition', ids, condition });
   return (
     <div className="flex flex-wrap items-center gap-1.5">
       {props.active.map((condition) => (
         <button
           key={condition}
           type="button"
-          aria-label={t('removeCondition', { condition })}
+          aria-label={t('combat.removeCondition', { condition })}
           disabled={commands.pending}
           onClick={() => commands.run({ kind: 'removeCondition', ids, condition })}
           className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-condition-border bg-condition px-2.5 text-sm text-condition-foreground transition-colors hover:border-condition-foreground/60 hover:bg-condition/70 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
@@ -171,12 +180,47 @@ function ConditionControls(props: {
           <X aria-hidden className="size-3.5" />
         </button>
       ))}
+      {exhaustion !== undefined && exhaustion > 0 && (
+        <ExhaustionChip id={props.id} level={exhaustion} commands={commands} />
+      )}
       <ConditionMenu
-        conditions={props.options.filter((condition) => !props.active.includes(condition))}
+        conditions={exhaustion === 0 ? [...options, exhaustionName].sort((a, b) => a.localeCompare(b, 'de')) : options}
         disabled={commands.pending}
-        onPick={(condition) => commands.run({ kind: 'addCondition', ids, condition })}
+        onPick={pick}
       />
     </div>
+  );
+}
+
+function ExhaustionChip(props: { readonly id: string; readonly level: number; readonly commands: EncounterCommands }) {
+  const t = useTranslations('combat');
+  const { commands, level } = props;
+  const change = (delta: 1 | -1) => commands.run({ kind: 'exhaustion', ids: [props.id], delta });
+  const stepButton =
+    'inline-flex size-7 items-center justify-center rounded-full transition-colors hover:bg-condition-border focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none disabled:pointer-events-none disabled:opacity-40';
+  return (
+    <span className="inline-flex min-h-8 items-center gap-1 rounded-full border border-condition-border bg-condition pr-0.5 pl-2.5 text-sm text-condition-foreground">
+      <BatteryLow aria-hidden className="size-3.5" />
+      {t('exhaustionLevel', { level })}
+      <button
+        type="button"
+        aria-label={t('exhaustionDown')}
+        disabled={commands.pending}
+        onClick={() => change(-1)}
+        className={stepButton}
+      >
+        <Minus aria-hidden className="size-3.5" />
+      </button>
+      <button
+        type="button"
+        aria-label={t('exhaustionUp')}
+        disabled={commands.pending || level === EXHAUSTION_DEATH_LEVEL}
+        onClick={() => change(1)}
+        className={stepButton}
+      >
+        <Plus aria-hidden className="size-3.5" />
+      </button>
+    </span>
   );
 }
 
@@ -226,7 +270,13 @@ function HeroDetails(props: {
           {hero.concentratingOn}
         </p>
       )}
-      <ConditionControls id={hero.id} active={namesOf(hero)} options={props.conditions} commands={props.commands} />
+      <ConditionControls
+        id={hero.id}
+        active={namesOf(hero)}
+        options={props.conditions}
+        commands={props.commands}
+        exhaustion={hero.exhaustion}
+      />
       <EffectDetails effects={hero.effects} />
     </aside>
   );

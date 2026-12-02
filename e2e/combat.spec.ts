@@ -490,4 +490,29 @@ test.describe('Kampf', () => {
     await gm.getByRole('tab', { name: 'Verlauf' }).click();
     await expect(gm.getByRole('list', { name: 'Verlauf' })).toContainText('Elaria: Liegend endet');
   });
+
+  test('Given Elaria im Kampf, When die SL sie erschöpft und eine Stufe nimmt, Then folgen Tabelle, Karte und Verlauf', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await startFight(gm, lyra, campaignUrl);
+    await lyra.goto(sheetUrl);
+    const order = gm.getByRole('list', { name: 'Reihenfolge' });
+    const level = (value: number) => lyra.getByRole('group', { name: `Erschöpfung ${value}` });
+
+    await order.getByRole('button', { name: /Elaria/ }).click();
+    await gm.getByRole('button', { name: 'Zustand', exact: true }).click();
+    await gm.getByRole('menuitem', { name: 'Erschöpfung', exact: true }).click();
+    await expect(order).toContainText('Erschöpfung 1');
+    await gm.getByRole('button', { name: 'Eine Erschöpfungsstufe mehr' }).click();
+    await expect(order).toContainText('Erschöpfung 2');
+    await expect(level(2)).toBeVisible(LIVE);
+
+    await gm.getByRole('button', { name: 'Eine Erschöpfungsstufe weniger' }).click();
+    await expect(order).toContainText('Erschöpfung 1');
+    await expect(level(1)).toBeVisible(LIVE);
+
+    await gm.getByRole('tab', { name: 'Verlauf' }).click();
+    await expect(gm.getByRole('list', { name: 'Verlauf' })).toContainText('Elaria: Erschöpfung 2');
+  });
 });

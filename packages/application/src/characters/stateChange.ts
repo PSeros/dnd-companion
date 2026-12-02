@@ -3,6 +3,7 @@ import {
   addEffect,
   adjustDeathSaves,
   castSpell,
+  changeExhaustion,
   type CharacterSpell,
   CharacterSpellNotFoundError,
   type CharacterState,
@@ -71,6 +72,8 @@ export type StateChange =
   | { readonly kind: 'applyEffect'; readonly effect: NewEffect }
   | { readonly kind: 'endEffect'; readonly effectId: string }
   | { readonly kind: 'addCondition'; readonly condition: EffectCondition }
+  /** Stufen dazu (> 0) oder weg (< 0) */
+  | { readonly kind: 'exhaustion'; readonly delta: number }
   | { readonly kind: 'damage'; readonly amount: number }
   | { readonly kind: 'heal'; readonly amount: number }
   | { readonly kind: 'temporaryHitPoints'; readonly amount: number }
@@ -173,6 +176,8 @@ function applyEffectOrHitPointChange(
       return endEffect(state, change.effectId);
     case 'addCondition':
       return addCondition(state, change.condition, context.ids.next());
+    case 'exhaustion':
+      return changeExhaustion(state, change.delta);
     default:
       return applyHitPointChange(state, change, context);
   }
@@ -297,7 +302,7 @@ type EffectOrHitPointChange = Exclude<
 
 type HitPointChange = Exclude<
   EffectOrHitPointChange,
-  { readonly kind: 'endConcentration' | 'applyEffect' | 'endEffect' | 'addCondition' }
+  { readonly kind: 'endConcentration' | 'applyEffect' | 'endEffect' | 'addCondition' | 'exhaustion' }
 >;
 
 function applyHitPointChange(state: CharacterState, change: HitPointChange, context: StateChangeContext) {

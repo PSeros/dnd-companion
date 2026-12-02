@@ -1,6 +1,7 @@
 import {
   addCondition,
   afterTurnBoundaries,
+  changeExhaustion,
   asCharacterId,
   type Campaign,
   type CampaignId,
@@ -20,7 +21,7 @@ import {
 } from '@dnd/domain';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { referencedContent } from '../characters/homebrewFeatures';
-import { effectConditionNamed } from '../compendium/conditionNames';
+import { conditionNamesOf, effectConditionNamed } from '../compendium/conditionNames';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
@@ -33,6 +34,8 @@ import {
   type EncounterChangeContext,
   logEntriesFor,
 } from './encounterChange';
+import type { EncounterLogEntry } from './encounterLog';
+import { exhaustionEntries } from './recordHeroChange';
 
 const D20 = 20;
 
@@ -67,12 +70,11 @@ export class ChangeEncounter {
         await repositories.encounters.save(after);
         const boundaries = input.change.kind === 'next' ? turnBoundaries(encounter, after) : [];
         await tickHeroEffects(repositories, { heroes, boundaries, now: this.deps.clock.now() });
-        await this.changeHeroConditions(repositories, { change: input.change, encounter, heroes, campaign });
-        const heroName = (combatant: Combatant) => nameOfHero(combatant, heroes);
-        const entries = logEntriesFor({ before: encounter, after, change: input.change, heroName });
-        if (after.status !== 'preparing') {
-          await repositories.events.record(campaign.id, entries);
-        }
+        const heroInput = { change: input.change, encounter, heroes, campaign };
+        await this.changeHeroConditions(repositories, heroInput);
+        const exhausted = exhaustedHeroes(heroInput, this.deps.clock.now());
+        await saveAll(repositories, exhausted);
+        await this.recordLog(repositories, { ...heroInput, after, exhausted });
       }),
     );
   }
@@ -106,6 +108,32 @@ export class ChangeEncounter {
         await repositories.characters.save(withState(hero, state, this.deps.clock.now()));
       }
     }
+  }
+
+  /** Vorbereitungen sehen die Mitspieler nicht, dort entsteht kein Verlauf. */
+  private async recordLog(
+    repositories: Pick<Repositories, 'events'>,
+    input: HeroConditionInput & { readonly after: Encounter; readonly exhausted: readonly HeroUpdate[] },
+  ): Promise<void> {
+    const { after, campaign } = input;
+    if (after.status === 'preparing') {
+      return;
+    }
+    const heroName = (combatant: Combatant) => nameOfHero(combatant, input.heroes);
+    const entries = logEntriesFor({ before: input.encounter, after, change: input.change, heroName });
+    const exhaustion = await this.exhaustionLog(input.exhausted, { campaign, round: after.round });
+    await repositories.events.record(campaign.id, [...entries, ...exhaustion]);
+  }
+
+  private async exhaustionLog(
+    exhausted: readonly HeroUpdate[],
+    input: { readonly campaign: Campaign; readonly round: number },
+  ): Promise<readonly EncounterLogEntry[]> {
+    if (exhausted.length === 0) {
+      return [];
+    }
+    const conditionName = conditionNamesOf(await this.deps.catalog.conditions(), input.campaign.edition);
+    return exhausted.flatMap((update) => exhaustionEntries({ ...update, round: input.round, conditionName }));
   }
 
   private async monsterFor(change: EncounterChange, campaign: Campaign): Promise<Monster | null> {
@@ -148,6 +176,29 @@ interface HeroConditionInput {
   readonly encounter: Encounter;
   readonly heroes: readonly Character[];
   readonly campaign: Campaign;
+}
+
+interface HeroUpdate {
+  readonly before: Character;
+  readonly after: Character;
+}
+
+/** Nur wer seine Stufe wirklich ändert: Bei 0 oder 6 bleibt der Bogen, wie er ist. */
+function exhaustedHeroes(input: HeroConditionInput, now: Date): readonly HeroUpdate[] {
+  const { change } = input;
+  if (change.kind !== 'exhaustion') {
+    return [];
+  }
+  return heroesAmong(input.encounter, input.heroes, change.ids).flatMap((before) => {
+    const state = changeExhaustion(before.state, change.delta);
+    return state === before.state ? [] : [{ before, after: withState(before, state, now) }];
+  });
+}
+
+async function saveAll(repositories: Pick<Repositories, 'characters'>, updates: readonly HeroUpdate[]) {
+  for (const { after } of updates) {
+    await repositories.characters.save(after);
+  }
 }
 
 function heroesAmong(

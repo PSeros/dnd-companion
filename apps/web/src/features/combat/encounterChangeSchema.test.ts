@@ -12,6 +12,14 @@ describe('parseEncounterChange', () => {
     });
   });
 
+  it('nimmt eine Erschöpfungsstufe weniger an', () => {
+    expect(parseEncounterChange({ kind: 'exhaustion', ids: [ID], delta: -1 })).toEqual({
+      kind: 'exhaustion',
+      ids: [ID],
+      delta: -1,
+    });
+  });
+
   it('nimmt das Weiterschalten an', () => {
     expect(parseEncounterChange({ kind: 'next' })).toEqual({ kind: 'next' });
   });
@@ -23,6 +31,7 @@ describe('parseEncounterChange', () => {
     ['mit unbekannter Art', { kind: 'delete' }],
     ['mit zu vielen Gegnern', { kind: 'addFoes', monsterId: 'a', count: 21, initiative: null }],
     ['mit ungültiger Kennung', { kind: 'remove', ids: ['abc'] }],
+    ['mit zwei Erschöpfungsstufen auf einmal', { kind: 'exhaustion', ids: [ID], delta: 2 }],
   ])('lehnt ein Kommando %s ab', (_, input) => {
     expect(parseEncounterChange(input)).toBeNull();
   });

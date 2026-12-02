@@ -10,6 +10,7 @@ import {
   parseInitiative,
   rowConditions,
   rowEffects,
+  rowExhaustion,
   shownRowOf,
   parseWholeNumber,
 } from './encounterPresenter';
@@ -131,6 +132,20 @@ describe('rowConditions', () => {
     expect(rowConditions([{ name: 'Verflucht', key: null }])).toEqual([
       { key: 'Verflucht', text: 'Verflucht', icon: 'custom' },
     ]);
+  });
+});
+
+describe('rowExhaustion', () => {
+  const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
+
+  it('Given Stufe 2, When die Zeile sie zeigt, Then steht sie mit dem Zeichen der Erschöpfung da', () => {
+    expect(rowExhaustion(2, t)).toEqual([
+      { key: 'exhaustion', text: 'characters.sheet.exhaustion(2)', icon: 'exhaustion' },
+    ]);
+  });
+
+  it('Given keine Erschöpfung, When die Zeile gebaut wird, Then steht nichts da', () => {
+    expect(rowExhaustion(0, t)).toEqual([]);
   });
 });
 

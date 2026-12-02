@@ -53,6 +53,8 @@ export interface EncounterHeroRow {
   readonly concentratingOn: string | null;
   readonly effects: readonly Effect[];
   readonly conditions: readonly EncounterCondition[];
+  /** Die Stufe, 0 ohne Erschöpfung */
+  readonly exhaustion: number;
   readonly dying: DeathSaveStatus | null;
   /** Gerufene Wesen handeln mit ihrem Helden und stehen unter ihm. */
   readonly companions: readonly EncounterCompanionRow[];
@@ -247,6 +249,7 @@ function heroRows(
           temporaryHitPoints: hero.state.temporaryHitPoints,
           concentratingOn: hero.state.concentratingOn,
           ...effectsAndConditions(hero.state.effects, context.conditionName),
+          exhaustion: hero.state.exhaustion,
           dying: dyingStatusOf(hero.state),
           companions: hero.companions.map((companion) => companionRow(companion, context.conditionName)),
         },
