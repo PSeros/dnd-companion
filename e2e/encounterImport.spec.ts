@@ -67,6 +67,29 @@ test.describe('Kampf importieren', () => {
     await expect(dialog.getByRole('button', { name: 'Kampf anlegen' })).toBeDisabled();
   });
 
+  test('Given einen laufenden Kampf, When die SL einen eigenen Wertekasten einfügt, Then kämpft er mit', async ({
+    page,
+  }, testInfo) => {
+    await savedFights(page, testInfo);
+    await (await paste(page, AMBUSH)).getByRole('button', { name: 'Kampf anlegen' }).click();
+    await page.getByRole('button', { name: 'Überfall am Hohlweg abrufen' }).click();
+    await expect(page.getByRole('button', { name: 'Kampf beenden' })).toBeVisible();
+    await page.getByRole('button', { name: 'Initiative würfeln', exact: true }).click();
+    await page.getByRole('button', { name: 'Kampf starten' }).click();
+    await page.getByRole('button', { name: 'Hinzufügen', exact: true }).click();
+    await page.getByRole('button', { name: 'Importieren' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Gegner importieren' });
+    await dialog
+      .getByRole('textbox', { name: 'JSON' })
+      .fill(JSON.stringify({ unitName: 'Moorhexe', maxHP: 40, armorClass: 14 }));
+
+    await dialog.getByRole('button', { name: 'Hinzufügen', exact: true }).click();
+
+    await expect(dialog).toHaveCount(0);
+    await page.getByRole('button', { name: 'Fertig' }).click();
+    await expect(page.getByRole('textbox', { name: 'Initiative von Moorhexe' })).toBeVisible();
+  });
+
   test('Given einen importierten Kampf, When exportiert, Then lässt sich die Datei wieder einlesen', async ({
     page,
   }, testInfo) => {

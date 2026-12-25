@@ -66,17 +66,19 @@ export class ImportEncounter {
     return this.deps.unitOfWork.run(async ({ campaigns, encounters }) => {
       const campaign = await loadCampaignForGameMaster(campaigns, input.campaignId, input.actorId);
       const resolved = resolveFoes(monsters, { campaign, foes: input.foes, ids: this.deps.ids });
-      const encounter = resolved.reduce(
-        (current, entry) => withFoes(current, entry, this.deps.ids),
-        newEncounter({ id: asEncounterId(this.deps.ids.next()), campaignId: campaign.id, name: input.name }),
-      );
+      const empty = newEncounter({
+        id: asEncounterId(this.deps.ids.next()),
+        campaignId: campaign.id,
+        name: input.name,
+      });
+      const encounter = addImportedFoes(empty, resolved, this.deps.ids);
       await encounters.save(encounter);
       return encounter.id;
     });
   }
 }
 
-function resolveFoes(
+export function resolveFoes(
   monsters: readonly Monster[],
   input: { readonly campaign: Campaign; readonly foes: readonly ImportedFoe[]; readonly ids: IdGenerator },
 ): readonly ResolvedFoe[] {
@@ -101,6 +103,11 @@ function bestiaryMonster(bestiary: readonly Monster[], name: string): Monster | 
 /** Eine eigene Kennung je Eintrag, damit „Hinzufügen“ aus dem Bestiarium nie in diese Gruppe fällt */
 function customMonster(data: MonsterData, input: { readonly id: string; readonly edition: Edition }): Monster {
   return { ...data, id: `custom:${input.id}`, slug: slugify(data.name), source: 'homebrew', edition: input.edition };
+}
+
+/** Jeder Eintrag wird eine eigene Gruppe; ein unbekannter Name bricht den ganzen Import ab. */
+export function addImportedFoes(encounter: Encounter, entries: readonly ResolvedFoe[], ids: IdGenerator): Encounter {
+  return entries.reduce((current, entry) => withFoes(current, entry, ids), encounter);
 }
 
 function withFoes(encounter: Encounter, entry: ResolvedFoe, ids: IdGenerator): Encounter {

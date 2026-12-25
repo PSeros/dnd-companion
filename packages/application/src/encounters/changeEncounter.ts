@@ -34,6 +34,7 @@ import {
   type EncounterChangeContext,
   logEntriesFor,
 } from './encounterChange';
+import { type ResolvedFoe, resolveFoes } from './encounterImport';
 import type { EncounterLogEntry } from './encounterLog';
 import { exhaustionEntries } from './recordHeroChange';
 
@@ -83,6 +84,7 @@ export class ChangeEncounter {
     return {
       ids: this.deps.ids,
       monster: await this.monsterFor(change, loaded.campaign),
+      imported: await this.importedFor(change, loaded.campaign),
       hero: await this.heroFor(change, loaded),
       rollD20: () => this.deps.random.integerBetween(1, D20),
     };
@@ -142,6 +144,13 @@ export class ChangeEncounter {
     }
     const monsters = await this.deps.catalog.monsters();
     return monsters.find((monster) => monster.id === change.monsterId && monster.edition === campaign.edition) ?? null;
+  }
+
+  private async importedFor(change: EncounterChange, campaign: Campaign): Promise<readonly ResolvedFoe[]> {
+    if (change.kind !== 'importFoes') {
+      return [];
+    }
+    return resolveFoes(await this.deps.catalog.monsters(), { campaign, foes: change.foes, ids: this.deps.ids });
   }
 
   private async heroFor(change: EncounterChange, context: Loaded): Promise<HeroCombatant | null> {

@@ -80,4 +80,18 @@ describe('parseEncounterFile', () => {
       error: { kind: 'field', path: 'maxHP' },
     });
   });
+
+  it('Given null bei den Angaben zur Gruppe, When gelesen, Then gelten die Standardwerte', () => {
+    const parsed = parseEncounterFile(
+      '{"name":null,"foes":[{"monster":"Wolf","custom":null,"count":null,"hidden":null,"initiative":null}]}',
+    );
+
+    expect(parsed).toEqual({
+      ok: true,
+      file: {
+        name: null,
+        foes: [{ source: { kind: 'bestiary', name: 'Wolf' }, count: 1, hidden: false, individualInitiative: false }],
+      },
+    });
+  });
 });

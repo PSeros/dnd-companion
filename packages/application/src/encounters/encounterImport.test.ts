@@ -2,6 +2,7 @@ import { CampaignPermissionError, type MonsterData } from '@dnd/domain';
 import { aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { EncounterImportError } from '../errors';
+import type { EncounterChange } from './encounterChange';
 import type { ImportedFoe } from './encounterImport';
 
 const goblin = aMonster({ name: 'Goblin', hitPoints: 7, edition: '2014' });
@@ -145,6 +146,61 @@ describe('ImportEncounter', () => {
     const table = await aTable();
 
     const attempt = table.importFoes([GOBLINS, { ...GOBLINS, source: { kind: 'bestiary', name: 'Owlbear' } }]);
+
+    await expect(attempt).rejects.toThrow(EncounterImportError);
+  });
+});
+
+describe('Gegner in den laufenden Kampf importieren', () => {
+  /** Ein Goblin mit Initiative 10 kämpft schon. */
+  async function aRunningFight() {
+    const table = await aTable();
+    const { bed, mira, campaignId } = table;
+    const savedId = await table.importFoes([{ ...GOBLINS, count: 1 }]);
+    await bed.recallEncounter.execute({ actorId: mira, campaignId, encounterId: savedId });
+    const view = async () => {
+      const encounter = await bed.getEncounter.execute({ actorId: mira, campaignId });
+      if (encounter === null) {
+        throw new Error('Kein laufender Kampf');
+      }
+      return encounter;
+    };
+    const { id: encounterId, rows } = await view();
+    const change = (input: EncounterChange) =>
+      bed.changeEncounter.execute({ actorId: mira, campaignId, encounterId, change: input });
+    await change({ kind: 'initiative', ids: rows.map((row) => row.id), value: 10 });
+    await change({ kind: 'start' });
+    return { change, view };
+  }
+
+  it('Given einen laufenden Kampf, When eigene Wesen dazukommen, Then stehen sie verborgen und ohne Initiative darin', async () => {
+    const fight = await aRunningFight();
+
+    await fight.change({ kind: 'importFoes', foes: [CLERICS] });
+
+    const foes = (await fight.view()).rows.flatMap((row) => (row.kind === 'foe' ? [row] : []));
+    expect(foes.map(({ name, initiative, hidden }) => [name, initiative, hidden])).toEqual([
+      ['Goblin', 10, false],
+      ['Evil Cleric 1', null, true],
+      ['Evil Cleric 2', null, true],
+    ]);
+  });
+
+  it('Given einen laufenden Kampf, When ein eigenes Wesen dazukommt, Then steht es im Verlauf', async () => {
+    const fight = await aRunningFight();
+
+    await fight.change({ kind: 'importFoes', foes: [{ ...CLERICS, count: 1 }] });
+
+    expect((await fight.view()).log[0]).toEqual({ kind: 'joined', round: 1, name: 'Evil Cleric' });
+  });
+
+  it('Given einen unbekannten Namen, When importiert, Then scheitert der Import', async () => {
+    const fight = await aRunningFight();
+
+    const attempt = fight.change({
+      kind: 'importFoes',
+      foes: [CLERICS, { ...GOBLINS, source: { kind: 'bestiary', name: 'Owlbear' } }],
+    });
 
     await expect(attempt).rejects.toThrow(EncounterImportError);
   });

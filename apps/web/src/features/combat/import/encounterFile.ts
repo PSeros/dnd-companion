@@ -42,6 +42,10 @@ export function readEncounterFile(text: string): FileRead {
   return { ok: true, name: parsed.file.name, entries: parsed.file.foes.map(fileEntry) };
 }
 
+export function hasProblem(entries: readonly FileEntry[]): boolean {
+  return entries.some((entry) => entry.kind === 'problem');
+}
+
 export function importedFoesOf(entries: readonly FileEntry[]): readonly ImportedFoe[] {
   return entries.flatMap((entry) => (entry.kind === 'foe' ? [entry.foe] : []));
 }

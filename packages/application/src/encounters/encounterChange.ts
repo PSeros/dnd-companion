@@ -28,6 +28,7 @@ import {
   startEncounter,
 } from '@dnd/domain';
 import type { IdGenerator } from '../ports/idGenerator';
+import { addImportedFoes, type ImportedFoe, type ResolvedFoe } from './encounterImport';
 import type { EncounterLogEntry } from './encounterLog';
 
 interface AmountChange {
@@ -45,6 +46,7 @@ interface ConditionChange {
 /** Was die Spielleitung am Kampf ändert – als Kommandos, die auf den aktuellen Stand angewendet werden */
 export type EncounterChange =
   | { readonly kind: 'addFoes'; readonly monsterId: string; readonly count: number; readonly initiative: number | null }
+  | { readonly kind: 'importFoes'; readonly foes: readonly ImportedFoe[] }
   | { readonly kind: 'extendGroup'; readonly groupId: string }
   | { readonly kind: 'addHero'; readonly characterId: string; readonly initiative: number | null }
   | { readonly kind: 'remove'; readonly ids: readonly string[] }
@@ -69,6 +71,8 @@ export interface EncounterChangeContext {
   readonly ids: IdGenerator;
   /** Nur bei `addFoes` vorhanden */
   readonly monster: Monster | null;
+  /** Nur bei `importFoes` gefüllt */
+  readonly imported: readonly ResolvedFoe[];
   /** Nur bei `addHero` vorhanden */
   readonly hero: HeroCombatant | null;
   /** Der Würfel fällt auf dem Server (Port `RandomSource`). */
@@ -89,6 +93,8 @@ export function applyEncounterChange(
   switch (change.kind) {
     case 'addFoes':
       return addFoesOf(encounter, change, context);
+    case 'importFoes':
+      return addImportedFoes(encounter, context.imported, context.ids);
     case 'extendGroup':
       return extendGroup(encounter, change.groupId, context.ids);
     case 'addHero':
@@ -267,6 +273,7 @@ function flowEntries(change: EncounterChange, context: LogContext): readonly Enc
     case 'previous':
       return after.round > before.round ? [{ kind: 'round', round }] : [];
     case 'addFoes':
+    case 'importFoes':
     case 'extendGroup':
     case 'addHero':
       return after.combatants

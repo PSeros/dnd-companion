@@ -4,7 +4,11 @@ Die Spielleitung kann einen gespeicherten Kampf als JSON vorbereiten und unter *
 Importieren** einfügen oder als Datei wählen. Die Vorschau zeigt jeden Eintrag mit RK, TP, HG und den erkannten
 Angriffen; erst wenn alles erkannt ist, lässt sich der Kampf anlegen. Das Symbol mit dem Pfeil nach unten in jeder
 Zeile lädt einen Kampf als Datei herunter, die sich unverändert wieder einlesen lässt. „Vorlage kopieren“ legt eine
-Anleitung samt Beispiel in die Zwischenablage, die man direkt einem Chatbot geben kann.
+Anleitung samt Format (Felder mit ihren Typen) in die Zwischenablage, die man direkt einem Chatbot geben kann.
+
+Im laufenden Kampf holt **Hinzufügen › Importieren** die Gegner derselben Formate dazu, auch eigene Wertekästen. Der
+Name in der Datei zählt dort nicht; die neuen Gegner kommen ohne Initiative an. „Vorlage kopieren“ beschreibt dort nur
+einzelne Gegner statt eines ganzen Kampfes.
 
 ## Formen
 

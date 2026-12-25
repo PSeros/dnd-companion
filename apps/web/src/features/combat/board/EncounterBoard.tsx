@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { FoeImportDialog } from '../import/FoeImportDialog';
 import { shownRowOf } from '../encounterPresenter';
 import { useEncounterChange } from '../useEncounterChange';
 import { AmountField } from './AmountField';
@@ -188,9 +189,12 @@ function AddDialog(props: {
           disabled={commands.pending}
           onPick={(option) => commands.run({ kind: 'addFoes', monsterId: option.id, count: 1, initiative: null })}
         />
-        <DialogClose asChild>
-          <Button className="self-end">{t('done')}</Button>
-        </DialogClose>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <FoeImportDialog target={{ campaignId: props.campaignId, encounterId: view.id }} />
+          <DialogClose asChild>
+            <Button className="h-11">{t('done')}</Button>
+          </DialogClose>
+        </div>
       </DialogContent>
     </Dialog>
   );

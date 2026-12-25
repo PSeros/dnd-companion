@@ -12,7 +12,13 @@ import { parseCharacterId } from '../characters/characterIdParam';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/attemptAction';
 import { type FormState, IDLE_FORM_STATE } from '../shared/formState';
 import { parseEncounterChange, parseInitiativeValue } from './encounterChangeSchema';
-import { checkedEntries, type ImportCheck, importedFoesOf, readEncounterFile } from './import/encounterFile';
+import {
+  checkedEntries,
+  hasProblem,
+  type ImportCheck,
+  importedFoesOf,
+  readEncounterFile,
+} from './import/encounterFile';
 import { MAX_FILE_LENGTH } from './import/fileLimits';
 
 function parseCampaignId(id: string): CampaignId | null {
@@ -158,12 +164,32 @@ export async function checkEncounterImportAction(campaignId: string, text: strin
   return { ok: true, name: read.name, entries: checkedEntries(read.entries, resolved) };
 }
 
+/** Holt die Gegner einer Kampf-Datei in einen bestehenden Kampf; der Name in der Datei spielt dabei keine Rolle. */
+export async function importFoesAction(
+  target: { readonly campaignId: string; readonly encounterId: string },
+  text: string,
+): Promise<FormState> {
+  const user = await requireUser();
+  const campaignId = parseCampaignId(target.campaignId);
+  const encounterId = parseEncounterId(target.encounterId);
+  const read = readEncounterFile(text.slice(0, MAX_FILE_LENGTH));
+  if (campaignId === null || encounterId === null || !read.ok || hasProblem(read.entries)) {
+    return invalidInputState();
+  }
+  const change = { kind: 'importFoes', foes: importedFoesOf(read.entries) } as const;
+  return afterChange(
+    await attemptAction(() =>
+      serverContainer().useCases.changeEncounter.execute({ actorId: user.id, campaignId, encounterId, change }),
+    ),
+  );
+}
+
 /** Legt den Kampf aus der Datei an und öffnet ihn zum Bearbeiten, wie „Neuer Kampf“. */
 export async function importEncounterAction(campaignId: string, text: string, name: string): Promise<FormState> {
   const user = await requireUser();
   const id = parseCampaignId(campaignId);
   const read = readEncounterFile(text.slice(0, MAX_FILE_LENGTH));
-  if (id === null || !read.ok || read.entries.some((entry) => entry.kind === 'problem')) {
+  if (id === null || !read.ok || hasProblem(read.entries)) {
     return invalidInputState();
   }
   const t = await getTranslations('combat.saved');

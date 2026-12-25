@@ -1,10 +1,9 @@
 import type { ClashEntity } from '@dnd/content/clash';
 import { z } from 'zod';
+import { MAX_COMBATANTS, MAX_GROUP } from './fileLimits';
 
 /** Grenzen wie beim Bearbeiten im Kampf, damit sich jeder importierte Gegner danach auch anpassen lässt */
 const MAX_ENTRIES = 30;
-const MAX_GROUP = 20;
-const MAX_COMBATANTS = 60;
 const MAX_TRAITS = 40;
 
 /** Eine Gruppe gleicher Gegner, wie sie in der Datei steht */
@@ -93,19 +92,22 @@ const clashSchema = z.object({
   hitDice: text(40),
 });
 
+/** Damit die Vorlage kein Feld vergisst, das der Import liest */
+export const STAT_BLOCK_FIELDS: readonly string[] = Object.keys(clashSchema.shape);
+
 const foeSchema = z
   .object({
-    monster: z.string().trim().min(1).max(80).optional(),
-    custom: clashSchema.optional(),
-    count: z.int().min(1).max(MAX_GROUP).default(1),
-    hidden: z.boolean().default(false),
-    initiative: z.enum(['group', 'individual']).default('group'),
+    monster: optional(z.string().trim().min(1).max(80)),
+    custom: optional(clashSchema),
+    count: optional(numeric(z.int().min(1).max(MAX_GROUP))).transform((count) => count ?? 1),
+    hidden: optional(z.boolean()).transform((hidden) => hidden ?? false),
+    initiative: optional(z.enum(['group', 'individual'])),
   })
   .refine((foe) => (foe.monster === undefined) !== (foe.custom === undefined), { message: 'monsterOrCustom' });
 
 const encounterSchema = z
   .object({
-    name: z.string().trim().max(80).optional(),
+    name: optional(z.string().trim().max(80)),
     foes: z.array(foeSchema).min(1).max(MAX_ENTRIES),
   })
   .refine((file) => file.foes.reduce((total, foe) => total + foe.count, 0) <= MAX_COMBATANTS, {

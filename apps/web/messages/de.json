@@ -2376,6 +2376,7 @@
     "import": {
       "open": "Importieren",
       "title": "Kampf importieren",
+      "foesTitle": "Gegner importieren",
       "json": "JSON",
       "chooseFile": "Datei wählen",
       "copyTemplate": "Vorlage kopieren",
