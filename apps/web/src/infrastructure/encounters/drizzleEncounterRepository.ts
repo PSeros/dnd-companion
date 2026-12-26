@@ -6,6 +6,7 @@ import {
   type Combatant,
   type Encounter,
   type EncounterId,
+  type EncounterStatus,
   type FoeCombatant,
 } from '@dnd/domain';
 import { and, asc, eq, inArray, ne } from 'drizzle-orm';
@@ -24,6 +25,14 @@ export class DrizzleEncounterRepository implements EncounterRepository {
 
   async findLive(campaignId: CampaignId): Promise<Encounter | null> {
     return (await this.findLiveByCampaigns([campaignId]))[0] ?? null;
+  }
+
+  async liveStatus(campaignId: CampaignId): Promise<EncounterStatus | null> {
+    const [row] = await this.tx
+      .select({ status: encounters.status })
+      .from(encounters)
+      .where(and(eq(encounters.campaignId, campaignId), ne(encounters.status, 'preparing')));
+    return row?.status ?? null;
   }
 
   async findLiveByCampaigns(campaignIds: readonly CampaignId[]): Promise<readonly Encounter[]> {

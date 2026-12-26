@@ -3,6 +3,7 @@
 import { FlaskConical, Library, LogOut, Map, ShieldCheck } from 'lucide-react';
 import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
+import { useState } from 'react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import {
   DropdownMenu,
@@ -12,20 +13,19 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu';
+import { isInstanceAdminAction } from '@/features/admin/actions';
 import { signOutAction } from '@/features/auth/actions';
 
-export function UserMenu({
-  name,
-  email,
-  admin,
-}: {
-  readonly name: string;
-  readonly email: string;
-  readonly admin: boolean;
-}) {
+export function UserMenu({ name, email }: { readonly name: string; readonly email: string }) {
   const t = useTranslations('nav');
+  const [admin, setAdmin] = useState<boolean | null>(null);
+  const opened = (open: boolean) => {
+    if (open && admin === null) {
+      isInstanceAdminAction().then(setAdmin, () => setAdmin(null));
+    }
+  };
   return (
-    <DropdownMenu>
+    <DropdownMenu onOpenChange={opened}>
       <DropdownMenuTrigger
         aria-label={t('userMenu')}
         className="flex items-center gap-2 rounded-full py-1 pr-3 pl-1 text-sm transition-colors outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring"
@@ -61,7 +61,7 @@ export function UserMenu({
             {t('homebrew')}
           </Link>
         </DropdownMenuItem>
-        {admin && (
+        {admin === true && (
           <DropdownMenuItem asChild>
             <Link href="/admin">
               <ShieldCheck aria-hidden />

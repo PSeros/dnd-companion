@@ -19,6 +19,7 @@ import { summaryOf } from '../characters/listMyCharacters';
 import { type ReferencedContent, referencedContent } from '../characters/homebrewFeatures';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { EventFeed } from '../ports/eventFeed';
+import type { Repositories } from '../ports/unitOfWork';
 
 /** Eine Figur in der Leiste. Für Mitspieler hat ein Gegner weder Namen noch Werte – das filtert der Server. */
 export interface BattleBarToken {
@@ -65,46 +66,20 @@ export class GetBattleBar {
   constructor(private readonly deps: CompendiumDeps & { readonly eventFeed: EventFeed }) {}
 
   async execute(input: { readonly actorId: UserId }): Promise<LiveStatus> {
-    const loaded = await this.deps.unitOfWork.run(async (repositories) => {
-      const campaigns = await repositories.campaigns.findByMember(input.actorId);
-      const [encounter] = await repositories.encounters.findLiveByCampaigns(campaigns.map(({ id }) => id));
-      const heroes = encounter === undefined ? [] : await repositories.characters.findByCampaign(encounter.campaignId);
-      return {
-        campaigns,
-        encounter,
-        heroes,
-        referenced: await referencedContent(repositories, heroes),
-      };
-    });
-    const { campaigns, encounter, heroes, referenced } = loaded;
+    const { campaigns, table } = await this.deps.unitOfWork.run((repositories) =>
+      loadTable(repositories, input.actorId),
+    );
     const cursor = await this.deps.eventFeed.latestEventId(campaigns.map(({ id }) => id));
-    const campaign = campaigns.find(({ id }) => id === encounter?.campaignId);
-    if (encounter === undefined || campaign === undefined || !isVisibleToTable(encounter)) {
+    if (table === null) {
       return { bar: null, cursor };
     }
-    const current = withoutMissingHeroes(
-      encounter,
-      heroes.map(({ id }) => id),
-    );
-    const prompts = await this.promptsFor({ ...input, encounter: current, campaign, heroes, referenced });
-    return { bar: barOf({ ...input, encounter: current, campaign, heroes, prompts }), cursor };
+    const prompts = await this.promptsFor(table);
+    return { bar: barOf({ ...input, ...table, prompts }), cursor };
   }
 
-  private async promptsFor(input: {
-    readonly actorId: UserId;
-    readonly encounter: Encounter;
-    readonly campaign: Campaign;
-    readonly heroes: readonly Character[];
-    readonly referenced: ReferencedContent;
-  }): Promise<readonly InitiativePrompt[]> {
-    const { actorId, encounter, campaign, heroes, referenced } = input;
-    const open = encounter.combatants.flatMap((combatant) => {
-      const asked = combatant.kind === 'hero' && combatant.initiativeRequested;
-      const hero = asked ? heroes.find(({ id }) => id === combatant.characterId) : undefined;
-      const relevant = encounter.status === 'initiative' || combatant.initiative === null;
-      return hero?.ownerId === actorId && relevant ? [{ hero, initiative: combatant.initiative }] : [];
-    });
-    if (open.length === 0) {
+  private async promptsFor(table: TableState): Promise<readonly InitiativePrompt[]> {
+    const { open, campaign, referenced } = table;
+    if (referenced === null) {
       return [];
     }
     const statsOf = await heroStatsOf(this.deps, { campaign, ...referenced });
@@ -115,6 +90,62 @@ export class GetBattleBar {
       initiative,
     }));
   }
+}
+
+interface OpenPrompt {
+  readonly hero: Character;
+  readonly initiative: number | null;
+}
+
+/** Was die Leiste zeigt; Helden und ihre Inhalte nur, wenn der Tisch den Kampf schon sieht. */
+interface TableState {
+  readonly encounter: Encounter;
+  readonly campaign: Campaign;
+  readonly heroes: readonly Character[];
+  readonly open: readonly OpenPrompt[];
+  /** Nur für offene Abfragen: Gegenstände und Homebrew der gefragten Helden */
+  readonly referenced: ReferencedContent | null;
+}
+
+async function loadTable(
+  repositories: Repositories,
+  actorId: UserId,
+): Promise<{ readonly campaigns: readonly Campaign[]; readonly table: TableState | null }> {
+  const campaigns = await repositories.campaigns.findByMember(actorId);
+  const [encounter] = await repositories.encounters.findLiveByCampaigns(campaigns.map(({ id }) => id));
+  const campaign = campaigns.find(({ id }) => id === encounter?.campaignId);
+  if (encounter === undefined || campaign === undefined || !isVisibleToTable(encounter)) {
+    return { campaigns, table: null };
+  }
+  const heroes = await repositories.characters.findByCampaign(campaign.id);
+  const current = withoutMissingHeroes(
+    encounter,
+    heroes.map(({ id }) => id),
+  );
+  const open = openPrompts({ actorId, encounter: current, heroes });
+  const referenced =
+    open.length === 0
+      ? null
+      : await referencedContent(
+          repositories,
+          open.map(({ hero }) => hero),
+        );
+  return { campaigns, table: { encounter: current, campaign, heroes, open, referenced } };
+}
+
+/** Eigene Helden, die ihre Initiative eintragen sollen oder sie vor dem Start noch ändern dürfen */
+function openPrompts(input: {
+  readonly actorId: UserId;
+  readonly encounter: Encounter;
+  readonly heroes: readonly Character[];
+}): readonly OpenPrompt[] {
+  const { actorId, encounter, heroes } = input;
+  return encounter.combatants.flatMap((combatant) => {
+    const asked = combatant.kind === 'hero' && combatant.initiativeRequested;
+    const hero = asked ? heroes.find(({ id }) => id === combatant.characterId) : undefined;
+    const relevant = encounter.status === 'initiative' || combatant.initiative === null;
+    return hero?.ownerId === actorId && relevant ? [{ hero, initiative: combatant.initiative }] : [];
+  });
 }
 
 /** Bis zur Abfrage oder zum Start bleibt ein abgerufener Kampf bei der Spielleitung. */

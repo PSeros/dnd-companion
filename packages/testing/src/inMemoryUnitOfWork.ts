@@ -30,6 +30,7 @@ import type {
   CharacterId,
   Encounter,
   EncounterId,
+  EncounterStatus,
   HomebrewEntry,
   HomebrewId,
   InviteToken,
@@ -169,6 +170,10 @@ class InMemoryEncounterRepository implements EncounterRepository {
 
   async findLive(campaignId: CampaignId): Promise<Encounter | null> {
     return (await this.findLiveByCampaigns([campaignId]))[0] ?? null;
+  }
+
+  async liveStatus(campaignId: CampaignId): Promise<EncounterStatus | null> {
+    return (await this.findLive(campaignId))?.status ?? null;
   }
 
   async findLiveByCampaigns(campaignIds: readonly CampaignId[]): Promise<readonly Encounter[]> {
@@ -352,6 +357,12 @@ class InMemoryCharacterRepository implements CharacterRepository {
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly Character[]> {
     return this.table.values().filter((character) => character.campaignId === campaignId);
+  }
+
+  async idsOwnedIn(campaignId: CampaignId, ownerId: UserId): Promise<readonly CharacterId[]> {
+    return (await this.findByCampaign(campaignId))
+      .filter((character) => character.ownerId === ownerId)
+      .map((character) => character.id);
   }
 
   async save(character: Character): Promise<void> {

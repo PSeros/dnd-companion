@@ -44,6 +44,14 @@ export class DrizzleCharacterRepository implements CharacterRepository {
     return rows.map(toCharacter);
   }
 
+  async idsOwnedIn(campaignId: CampaignId, ownerId: UserId): Promise<readonly CharacterId[]> {
+    const rows = await this.tx
+      .select({ id: characters.id })
+      .from(characters)
+      .where(and(eq(characters.campaignId, campaignId), eq(characters.ownerId, ownerId)));
+    return rows.map((row) => asCharacterId(row.id));
+  }
+
   async save(character: Character): Promise<void> {
     if (character.version === 0) {
       await this.insert(character);

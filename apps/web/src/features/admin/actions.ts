@@ -3,10 +3,15 @@
 import { asInviteToken, asUserId } from '@dnd/domain';
 import { revalidatePath } from 'next/cache';
 import { serverContainer } from '@/server/compositionRoot';
-import { requireUser } from '@/server/session';
+import { currentUserIsAdmin, requireUser } from '@/server/session';
 import { type ActionOutcome, attemptAction, invalidInputState } from '../shared/attemptAction';
 import { type FormState, IDLE_FORM_STATE } from '../shared/formState';
 import { parseInviteLimits } from '../shared/invites/inviteLimits';
+
+/** Das Benutzermenü fragt erst beim Öffnen, ob es die Verwaltung anbietet, statt bei jedem Seitenaufbau. */
+export async function isInstanceAdminAction(): Promise<boolean> {
+  return currentUserIsAdmin();
+}
 
 /** Ob der Akteur Admin ist, prüfen die Use Cases. */
 export async function createRegistrationInviteAction(_previous: FormState, formData: FormData): Promise<FormState> {

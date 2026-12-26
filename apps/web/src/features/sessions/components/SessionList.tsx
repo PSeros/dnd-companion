@@ -17,6 +17,8 @@ import { playSessionHref } from '../sessionParams';
 export function SessionList(props: { readonly campaignId: string; readonly sessions: readonly PlaySessionSummary[] }) {
   const t = useTranslations('sessions');
   const params = useParams<{ sessionId?: string }>();
+  // Ohne Session in der URL zeigt die Chronik die neueste.
+  const currentId = params.sessionId ?? props.sessions[0]?.id;
   const [open, setOpen] = useState(false);
   return (
     <aside className="lg:w-64 lg:shrink-0">
@@ -35,7 +37,7 @@ export function SessionList(props: { readonly campaignId: string; readonly sessi
         <ol className="flex flex-col gap-1">
           {props.sessions.map((session) => (
             <li key={session.id}>
-              <SessionLink campaignId={props.campaignId} session={session} current={params.sessionId === session.id} />
+              <SessionLink campaignId={props.campaignId} session={session} current={currentId === session.id} />
             </li>
           ))}
         </ol>

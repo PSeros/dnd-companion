@@ -447,6 +447,26 @@ describe('Initiative und Start', () => {
     expect(bar?.prompts.map((prompt) => [prompt.name, prompt.initiative])).toEqual([['Elaria', null]]);
   });
 
+  it('Given die SL fragt ab, When Lyra die Leiste lädt, Then steht ihr Initiativebonus dabei', async () => {
+    const { bed, lyra, recall, change } = await aTable();
+    await recall();
+
+    await change({ kind: 'requestInitiative' });
+
+    const { bar } = await bed.getBattleBar.execute({ actorId: lyra });
+    expect(bar?.prompts.map((prompt) => prompt.modifier)).toEqual([3]);
+  });
+
+  it('Given die SL fragt ab, When Morn ohne Helden die Leiste lädt, Then soll er nichts eintragen', async () => {
+    const { bed, morn, recall, change } = await aTable();
+    await recall();
+
+    await change({ kind: 'requestInitiative' });
+
+    const { bar } = await bed.getBattleBar.execute({ actorId: morn });
+    expect([bar?.status, bar?.prompts]).toEqual(['initiative', []]);
+  });
+
   it('Given die SL fragt ab, When Lyra eine 15 einträgt, Then steht sie bei der SL', async () => {
     const { bed, lyra, characterId, recall, change, view } = await aTable();
     await recall();

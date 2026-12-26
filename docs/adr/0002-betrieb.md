@@ -41,6 +41,8 @@ die ADR 0001 noch nicht kannte (Stand Oktober 2026):
   Ohne laufenden Kampf trennt der Browser nach 10 Minuten ohne Eingabe und verbindet erst bei der nächsten Eingabe
   neu, damit ein vergessener Tab Funktion und Datenbank nicht wach hält.
 - `next build` braucht keine Laufzeitvariablen: Sitzungen werden erst nach `connection()` gelesen.
+- Die Anmeldung steht fünf Minuten signiert im Cookie (Better-Auth `cookieCache`), damit nicht jede Anfrage die
+  Datenbank fragt. Abmelden und neues Passwort wirken auf anderen Geräten deshalb erst nach höchstens fünf Minuten.
 - Vorschau-Deployments migrieren nicht. Teilen sie die Produktionsdatenbank, darf eine Vorschau keine neue Migration
   voraussetzen (oder man nutzt Neon-Branches für Vorschauen).
 - Wer zuerst die Registrierung einer frischen Instanz öffnet, bekommt das erste Konto – direkt nach dem ersten

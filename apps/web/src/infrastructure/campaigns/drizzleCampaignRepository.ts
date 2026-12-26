@@ -7,23 +7,42 @@ import {
   DEFAULT_CAMPAIGN_RULES,
   type UserId,
 } from '@dnd/domain';
-import { and, eq, inArray } from 'drizzle-orm';
+import { and, eq, getTableColumns, inArray, type SQL, sql } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { campaignMembers, campaigns } from '../db/schema';
 
-type CampaignRow = typeof campaigns.$inferSelect;
+type CampaignRow = typeof campaigns.$inferSelect & { readonly members: readonly MemberJson[] };
 type MemberRow = typeof campaignMembers.$inferSelect;
+
+/** Mitglieder kommen als JSON aus derselben Abfrage; Zeitstempel sind darin Text. */
+interface MemberJson {
+  readonly userId: string;
+  readonly role: MemberRow['role'];
+  readonly joinedAt: string;
+}
+
+/** Ein Roundtrip statt zwei: Jede Abenteuer-Seite lädt das Abenteuer mehrmals. */
+const withMembers = {
+  ...getTableColumns(campaigns),
+  members: sql<readonly MemberJson[]>`coalesce(
+    json_agg(
+      json_build_object(
+        'userId', ${campaignMembers.userId},
+        'role', ${campaignMembers.role},
+        'joinedAt', ${campaignMembers.joinedAt}
+      )
+      order by ${campaignMembers.joinedAt}, ${campaignMembers.userId}
+    ) filter (where ${campaignMembers.userId} is not null),
+    '[]'::json
+  )`,
+};
 
 export class DrizzleCampaignRepository implements CampaignRepository {
   constructor(private readonly tx: Transaction) {}
 
   async findById(id: CampaignId): Promise<Campaign | null> {
-    const [row] = await this.tx.select().from(campaigns).where(eq(campaigns.id, id));
-    if (row === undefined) {
-      return null;
-    }
-    const members = await this.tx.select().from(campaignMembers).where(eq(campaignMembers.campaignId, id));
-    return toCampaign(row, members);
+    const [row] = await this.selectWithMembers(eq(campaigns.id, id));
+    return row === undefined ? null : toCampaign(row);
   }
 
   async findByMember(userId: UserId): Promise<readonly Campaign[]> {
@@ -31,25 +50,17 @@ export class DrizzleCampaignRepository implements CampaignRepository {
       .select({ campaignId: campaignMembers.campaignId })
       .from(campaignMembers)
       .where(eq(campaignMembers.userId, userId));
-    const rows = await this.tx.select().from(campaigns).where(inArray(campaigns.id, memberships));
-    if (rows.length === 0) {
-      return [];
-    }
-    const members = await this.tx
-      .select()
-      .from(campaignMembers)
-      .where(
-        inArray(
-          campaignMembers.campaignId,
-          rows.map((row) => row.id),
-        ),
-      );
-    return rows.map((row) =>
-      toCampaign(
-        row,
-        members.filter((member) => member.campaignId === row.id),
-      ),
-    );
+    const rows = await this.selectWithMembers(inArray(campaigns.id, memberships));
+    return rows.map(toCampaign);
+  }
+
+  private selectWithMembers(where: SQL) {
+    return this.tx
+      .select(withMembers)
+      .from(campaigns)
+      .leftJoin(campaignMembers, eq(campaignMembers.campaignId, campaigns.id))
+      .where(where)
+      .groupBy(campaigns.id);
   }
 
   async save(campaign: Campaign): Promise<void> {
@@ -99,7 +110,7 @@ function campaignColumns(campaign: Campaign) {
   };
 }
 
-function toCampaign(row: CampaignRow, members: readonly MemberRow[]): Campaign {
+function toCampaign(row: CampaignRow): Campaign {
   return {
     id: asCampaignId(row.id),
     name: row.name,
@@ -109,10 +120,10 @@ function toCampaign(row: CampaignRow, members: readonly MemberRow[]): Campaign {
     rules: { ...DEFAULT_CAMPAIGN_RULES, ...row.rules },
     createdAt: row.createdAt,
     version: row.version,
-    members: members.map((member) => ({
-      userId: asUserId(member.userId),
-      role: member.role,
-      joinedAt: member.joinedAt,
+    members: row.members.map((stored) => ({
+      userId: asUserId(stored.userId),
+      role: stored.role,
+      joinedAt: new Date(stored.joinedAt),
     })),
   };
 }

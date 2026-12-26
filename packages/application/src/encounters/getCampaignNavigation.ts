@@ -9,19 +9,17 @@ export interface CampaignNavigation {
   readonly ownCharacterIds: readonly CharacterId[];
 }
 
+/** Läuft auf jeder Abenteuer-Seite und bei jedem Live-Abgleich: nur Status und IDs, keine ganzen Kämpfe und Bögen. */
 export class GetCampaignNavigation {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignNavigation> {
     return this.deps.unitOfWork.run(async ({ campaigns, characters, encounters }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
-      const [encounter, heroes] = await Promise.all([
-        encounters.findLive(campaign.id),
-        characters.findByCampaign(campaign.id),
-      ]);
+      const status = await encounters.liveStatus(campaign.id);
       return {
-        combatLive: encounter?.status === 'running',
-        ownCharacterIds: heroes.filter((hero) => hero.ownerId === input.actorId).map((hero) => hero.id),
+        combatLive: status === 'running',
+        ownCharacterIds: await characters.idsOwnedIn(campaign.id, input.actorId),
       };
     });
   }

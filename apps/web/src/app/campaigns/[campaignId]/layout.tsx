@@ -1,28 +1,21 @@
 import type { ReactNode } from 'react';
-import { asCampaignId } from '@dnd/domain';
 import { getTranslations } from 'next-intl/server';
 import { CampaignFrame } from '@/features/campaigns/components/CampaignFrame';
 import { CampaignSidebar } from '@/features/campaigns/components/CampaignSidebar';
 import { EditionBadge } from '@/features/campaigns/components/EditionBadge';
 import { RoleBadge } from '@/features/campaigns/components/RoleBadge';
-import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
-import { serverContainer } from '@/server/compositionRoot';
-import { requireUser } from '@/server/session';
+import { loadCampaignNavigation, loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
 
 export default async function CampaignLayout(props: {
   readonly children: ReactNode;
   readonly params: Promise<{ campaignId: string }>;
 }) {
   const { campaignId } = await props.params;
-  const [t, campaign, user] = await Promise.all([
+  const [t, campaign, navigation] = await Promise.all([
     getTranslations('campaigns'),
     loadCampaignOverview(campaignId),
-    requireUser(),
+    loadCampaignNavigation(campaignId),
   ]);
-  const navigation = await serverContainer().useCases.getCampaignNavigation.execute({
-    actorId: user.id,
-    campaignId: asCampaignId(campaign.id),
-  });
   return (
     <CampaignFrame
       sidebar={
