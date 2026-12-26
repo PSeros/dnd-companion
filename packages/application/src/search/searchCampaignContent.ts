@@ -7,6 +7,7 @@ import {
   normalizeSearchText,
   playSessionAsSeenBy,
   sessionContributionAsSeenBy,
+  sortByRank,
   type UserId,
 } from '@dnd/domain';
 import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
@@ -29,7 +30,7 @@ export interface ContentHit {
   readonly excerpt: string;
 }
 
-type Candidate = Omit<ContentHit, 'excerpt' | 'campaignId' | 'campaignName'> & { readonly text: string };
+type Candidate = Omit<ContentHit, 'excerpt'> & { readonly text: string };
 
 /**
  * Sucht in Wiki, Sessions und Notizen, und zwar nur in dem, was der Benutzer selbst lesen darf: Verborgenes und
@@ -47,16 +48,22 @@ export class SearchCampaignContent {
     if (normalizeSearchText(input.query) === '') {
       return [];
     }
-    return this.deps.unitOfWork.run(async (repositories) => {
-      const member = await repositories.campaigns.findByMember(input.actorId);
-      const hits: ContentHit[] = [];
-      for (const campaign of member.filter((own) => input.campaignId === undefined || own.id === input.campaignId)) {
-        const candidates = await candidatesIn(campaign, { repositories, userId: input.actorId });
-        hits.push(...candidates.flatMap((candidate) => toHit(candidate, { campaign, query: input.query })));
-      }
-      return best(hits, input.query);
-    });
+    const candidates = await this.deps.unitOfWork.run((repositories) => readableContent(repositories, input));
+    const matching = candidates.filter(({ title, text }) => matchesSearch(`${title}\n${text}`, input.query));
+    return best(matching, input.query).map((candidate) => toHit(candidate, input.query));
   }
+}
+
+async function readableContent(
+  repositories: Repositories,
+  input: { readonly actorId: UserId; readonly campaignId?: CampaignId },
+): Promise<readonly Candidate[]> {
+  const member = await repositories.campaigns.findByMember(input.actorId);
+  const candidates: Candidate[] = [];
+  for (const campaign of member.filter((own) => input.campaignId === undefined || own.id === input.campaignId)) {
+    candidates.push(...(await candidatesIn(campaign, { repositories, userId: input.actorId })));
+  }
+  return candidates;
 }
 
 async function candidatesIn(
@@ -79,6 +86,7 @@ async function wikiCandidates(
     await repositories.wikiTemplates.findByCampaign(campaign.id),
   );
   return pages.map((page) => ({
+    ...originOf(campaign),
     kind: 'wikiPage',
     id: page.id,
     title: page.title,
@@ -99,6 +107,7 @@ async function sessionCandidates(
       .filter((contribution) => contribution.sessionId === session.id)
       .flatMap((contribution) => sessionContributionAsSeenBy(campaign, contribution, userId)?.body ?? []);
     return {
+      ...originOf(campaign),
       kind: 'session',
       id: session.id,
       title: seen.title,
@@ -115,40 +124,32 @@ async function noteCandidates(
   const notes = await repositories.notes.findByCampaign(campaign.id);
   return notes
     .flatMap((note) => noteAsSeenBy(campaign, note, userId) ?? [])
-    .map((note) => ({ kind: 'note', id: note.id, title: note.title, number: null, text: note.body }));
+    .map((note) => ({
+      ...originOf(campaign),
+      kind: 'note',
+      id: note.id,
+      title: note.title,
+      number: null,
+      text: note.body,
+    }));
 }
 
-function toHit(
-  candidate: Candidate,
-  context: { readonly campaign: Campaign; readonly query: string },
-): readonly ContentHit[] {
-  const { text, ...hit } = candidate;
-  const { campaign, query } = context;
-  if (!matchesSearch(`${candidate.title}\n${text}`, query)) {
-    return [];
-  }
-  return [
-    {
-      ...hit,
-      campaignId: campaign.id,
-      campaignName: campaign.name,
-      excerpt: matchExcerpt(text, query, EXCERPT_LENGTH),
-    },
-  ];
+function originOf(campaign: Campaign): Pick<Candidate, 'campaignId' | 'campaignName'> {
+  return { campaignId: campaign.id, campaignName: campaign.name };
+}
+
+/** Der Ausschnitt geht mehrfach über den ganzen Text; deshalb bekommen ihn nur die Treffer, die übrig bleiben. */
+function toHit({ text, ...hit }: Candidate, query: string): ContentHit {
+  return { ...hit, excerpt: matchExcerpt(text, query, EXCERPT_LENGTH) };
 }
 
 /** Treffer im Titel vor Treffern im Text, je Art nur die ersten. */
-function best(hits: readonly ContentHit[], query: string): readonly ContentHit[] {
+function best(matching: readonly Candidate[], query: string): readonly Candidate[] {
   const seen = new Map<ContentHitKind, number>();
-  return hits
-    .toSorted(
-      (a, b) =>
-        Number(matchesSearch(b.title, query)) - Number(matchesSearch(a.title, query)) ||
-        a.title.localeCompare(b.title, 'de'),
-    )
-    .filter((hit) => {
-      const count = (seen.get(hit.kind) ?? 0) + 1;
-      seen.set(hit.kind, count);
-      return count <= HITS_PER_KIND;
-    });
+  const inTitleFirst = (candidate: Candidate) => (matchesSearch(candidate.title, query) ? 0 : 1);
+  return sortByRank(matching, inTitleFirst, (a, b) => a.title.localeCompare(b.title, 'de')).filter(({ kind }) => {
+    const count = (seen.get(kind) ?? 0) + 1;
+    seen.set(kind, count);
+    return count <= HITS_PER_KIND;
+  });
 }

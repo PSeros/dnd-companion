@@ -46,6 +46,7 @@ import {
   DeleteWikiPage,
   DeleteWikiTemplate,
   GetWikiPage,
+  GetWikiPageExcerpt,
   GetWikiPageImage,
   RemoveWikiPageImage,
   SetWikiPageImage,
@@ -256,6 +257,7 @@ function wikiUseCases(deps: Deps) {
   return {
     listWikiPages: new ListWikiPages(deps),
     getWikiPage: new GetWikiPage(deps),
+    getWikiPageExcerpt: new GetWikiPageExcerpt(deps),
     createWikiPage: new CreateWikiPage(deps),
     createWikiPageFromTemplate: new CreateWikiPageFromTemplate(deps),
     updateWikiPage: new UpdateWikiPage(deps),

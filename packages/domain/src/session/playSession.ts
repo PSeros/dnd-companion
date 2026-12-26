@@ -69,7 +69,7 @@ export function playDateOf(now: Date): string {
   return now.toLocaleDateString('sv-SE', { timeZone: 'Europe/Berlin' });
 }
 
-export function nextSessionNumber(sessions: readonly PlaySession[]): number {
+export function nextSessionNumber(sessions: readonly Pick<PlaySession, 'number'>[]): number {
   return Math.max(0, ...sessions.map((session) => session.number)) + 1;
 }
 

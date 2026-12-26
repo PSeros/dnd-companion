@@ -1,8 +1,9 @@
 import type { Edition } from '../campaign/edition';
+import { sortByRank } from '../shared/sortByRank';
 import type { ContentSource } from './contentSource';
 import type { CreatureSize } from './creatureSize';
 import { type CreatureType, type Monster, MOVEMENT_MODES, type MovementMode } from './monster';
-import { matchesSearch, normalizeSearchText } from './searchText';
+import { matchesSearch, namePrefixRank } from './searchText';
 
 /** Wonach das Bestiarium die Fortbewegung filtert: nur normale Bewegung, jede andere Bewegungsart und Schweben */
 export const MOVEMENT_FILTERS = ['walkOnly', 'fly', 'hover', 'swim', 'climb', 'burrow'] as const;
@@ -34,9 +35,11 @@ const CRITERIA: readonly Criterion[] = [
   (monster, filter) => filter.query === undefined || matchesSearch(monster.name, filter.query),
 ];
 
+/** Namensanfänge zuerst, dann alphabetisch */
 export function filterMonsters(monsters: readonly Monster[], filter: MonsterFilter): readonly Monster[] {
   const matching = monsters.filter((monster) => CRITERIA.every((criterion) => criterion(monster, filter)));
-  return [...matching].sort(monsterOrder(filter.query));
+  const rank = namePrefixRank(filter.query);
+  return sortByRank(matching, (monster) => rank(monster.name), byNameThenEdition);
 }
 
 function anyOf<T>(wanted: readonly T[] | undefined, matches: (value: T) => boolean): boolean {
@@ -58,9 +61,7 @@ function hasSpeed(monster: Monster, mode: MovementMode): boolean {
   return (monster.speeds[mode] ?? 0) > 0;
 }
 
-/** Namensanfänge zuerst, dann alphabetisch; bei gleichem Namen 2014 vor 2024 */
-function monsterOrder(query: string | undefined): (a: Monster, b: Monster) => number {
-  const prefix = normalizeSearchText(query ?? '');
-  const rank = (monster: Monster) => (prefix !== '' && normalizeSearchText(monster.name).startsWith(prefix) ? 0 : 1);
-  return (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
+/** Bei gleichem Namen 2014 vor 2024 */
+function byNameThenEdition(a: Monster, b: Monster): number {
+  return a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
 }

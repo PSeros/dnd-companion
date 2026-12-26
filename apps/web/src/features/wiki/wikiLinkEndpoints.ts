@@ -1,6 +1,11 @@
 import 'server-only';
-import { CampaignNotFoundError, type CompendiumHit, type WikiLinkResolution } from '@dnd/application';
-import type { Edition } from '@dnd/domain';
+import {
+  CampaignNotFoundError,
+  type CompendiumHit,
+  type WikiLinkResolution,
+  WikiPageNotFoundError,
+} from '@dnd/application';
+import type { CampaignId, Edition, UserId } from '@dnd/domain';
 import { getTranslations } from 'next-intl/server';
 import type { CompendiumTarget } from '@/features/compendium/compendiumLinks';
 import { loadModel } from '@/features/compendium/ruleTooltipEndpoint';
@@ -26,15 +31,13 @@ export async function wikiLinkPreview(request: Request, rawCampaignId: string): 
     return notFound();
   }
   try {
-    const [resolved] = await serverContainer().useCases.resolveWikiLinks.execute({
-      actorId: user.id,
-      campaignId,
-      titles: [title],
-    });
-    const preview = resolved === undefined ? null : await toPreview(rawCampaignId, resolved, user.id);
-    return preview === null ? notFound() : Response.json(preview);
+    const { listWikiPages, resolveWikiLinks } = serverContainer().useCases;
+    const viewer = { actorId: user.id, campaignId };
+    const pages = await listWikiPages.execute(viewer);
+    const [resolved] = await resolveWikiLinks.execute({ ...viewer, titles: [title], pages });
+    return resolved === undefined ? notFound() : Response.json(await toPreview(viewer, resolved));
   } catch (error) {
-    if (error instanceof CampaignNotFoundError) {
+    if (error instanceof CampaignNotFoundError || error instanceof WikiPageNotFoundError) {
       return notFound();
     }
     throw error;
@@ -68,35 +71,35 @@ export async function wikiLinkRules(request: Request, rawCampaignId: string): Pr
   }
 }
 
-async function toPreview(
-  campaignId: string,
-  { target }: WikiLinkResolution,
-  viewerId: Parameters<typeof loadModel>[0]['scope']['viewerId'],
-): Promise<WikilinkPreview | null> {
-  if (target.kind === 'page') {
-    return {
-      title: target.title,
-      subtitle: target.type,
-      excerpt: target.excerpt,
-      href: wikiLinkTargetHref(campaignId, target),
-    };
+interface Viewer {
+  readonly actorId: UserId;
+  readonly campaignId: CampaignId;
+}
+
+async function toPreview(viewer: Viewer, { target }: WikiLinkResolution): Promise<WikilinkPreview> {
+  if (target.kind === 'rule') {
+    return rulePreview(viewer, target);
   }
-  return rulePreview(campaignId, target, viewerId);
+  return {
+    title: target.title,
+    subtitle: target.type,
+    excerpt: await serverContainer().useCases.getWikiPageExcerpt.execute({ ...viewer, id: target.id }),
+    href: wikiLinkTargetHref(viewer.campaignId, target),
+  };
 }
 
 async function rulePreview(
-  campaignId: string,
+  { actorId, campaignId }: Viewer,
   rule: {
     readonly ruleKind: CompendiumTarget['kind'];
     readonly slug: string;
     readonly name: string;
     readonly edition: Edition;
   },
-  viewerId: Parameters<typeof loadModel>[0]['scope']['viewerId'],
 ): Promise<WikilinkPreview> {
   const t = await getTranslations('wiki');
   const model = await loadModel({
-    scope: { viewerId, campaignId: parseCampaignId(campaignId) ?? undefined },
+    scope: { viewerId: actorId, campaignId },
     kind: rule.ruleKind,
     slug: rule.slug,
     edition: rule.edition,

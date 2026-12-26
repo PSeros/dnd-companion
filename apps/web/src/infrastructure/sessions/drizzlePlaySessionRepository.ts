@@ -1,10 +1,19 @@
-import { ConcurrentModificationError, type PlaySessionRepository } from '@dnd/application';
+import { ConcurrentModificationError, type PlaySessionRepository, type PlaySessionSummary } from '@dnd/application';
 import { asCampaignId, asPlaySessionId, type CampaignId, type PlaySession, type PlaySessionId } from '@dnd/domain';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray, or } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
-import { playSessions } from '../db/schema';
+import { mentionsInLink } from '../db/linkMention';
+import { playSessions, sessionContributions } from '../db/schema';
 
 type Row = typeof playSessions.$inferSelect;
+
+const SUMMARY_COLUMNS = {
+  id: playSessions.id,
+  number: playSessions.number,
+  title: playSessions.title,
+  playedOn: playSessions.playedOn,
+  inGameDay: playSessions.inGameDay,
+};
 
 export class DrizzlePlaySessionRepository implements PlaySessionRepository {
   constructor(private readonly tx: Transaction) {}
@@ -16,6 +25,31 @@ export class DrizzlePlaySessionRepository implements PlaySessionRepository {
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly PlaySession[]> {
     const rows = await this.tx.select().from(playSessions).where(eq(playSessions.campaignId, campaignId));
+    return rows.map(toPlaySession);
+  }
+
+  async summariesByCampaign(campaignId: CampaignId): Promise<readonly PlaySessionSummary[]> {
+    const rows = await this.tx
+      .select(SUMMARY_COLUMNS)
+      .from(playSessions)
+      .where(eq(playSessions.campaignId, campaignId));
+    return rows.map(toSummary);
+  }
+
+  async findMentioning(campaignId: CampaignId, title: string): Promise<readonly PlaySession[]> {
+    const mentioningContributions = this.tx
+      .select({ sessionId: sessionContributions.sessionId })
+      .from(sessionContributions)
+      .where(and(eq(sessionContributions.campaignId, campaignId), mentionsInLink(sessionContributions.body, title)));
+    const mentioned = or(
+      mentionsInLink(playSessions.recap, title),
+      mentionsInLink(playSessions.report, title),
+      inArray(playSessions.id, mentioningContributions),
+    );
+    const rows = await this.tx
+      .select()
+      .from(playSessions)
+      .where(and(eq(playSessions.campaignId, campaignId), mentioned));
     return rows.map(toPlaySession);
   }
 
@@ -66,14 +100,20 @@ function columns(session: PlaySession) {
   };
 }
 
-function toPlaySession(row: Row): PlaySession {
+function toSummary(row: Pick<Row, keyof typeof SUMMARY_COLUMNS>): PlaySessionSummary {
   return {
     id: asPlaySessionId(row.id),
-    campaignId: asCampaignId(row.campaignId),
     number: row.number,
     title: row.title,
     playedOn: row.playedOn,
     inGameDay: row.inGameDay,
+  };
+}
+
+function toPlaySession(row: Row): PlaySession {
+  return {
+    ...toSummary(row),
+    campaignId: asCampaignId(row.campaignId),
     heroIds: row.heroIds,
     recap: row.recap,
     report: row.report,

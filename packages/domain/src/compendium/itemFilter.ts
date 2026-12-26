@@ -1,7 +1,8 @@
 import type { Edition } from '../campaign/edition';
+import { sortByRank } from '../shared/sortByRank';
 import type { ContentSource } from './contentSource';
 import type { Item, ItemCategory, ItemRarity } from './item';
-import { matchesSearch, normalizeSearchText } from './searchText';
+import { matchesSearch, namePrefixRank } from './searchText';
 
 /** Leere oder fehlende Kriterien schränken nicht ein; Listen bedeuten „eines davon“. */
 export interface ItemFilter {
@@ -27,18 +28,18 @@ const CRITERIA: readonly Criterion[] = [
   (item, filter) => filter.query === undefined || matchesSearch(item.name, filter.query),
 ];
 
+/** Namensanfänge zuerst, dann alphabetisch */
 export function filterItems(items: readonly Item[], filter: ItemFilter): readonly Item[] {
   const matching = items.filter((item) => CRITERIA.every((criterion) => criterion(item, filter)));
-  return [...matching].sort(itemOrder(filter.query));
+  const rank = namePrefixRank(filter.query);
+  return sortByRank(matching, (item) => rank(item.name), byNameThenEdition);
 }
 
 function anyOf<T>(wanted: readonly T[] | undefined, matches: (value: T) => boolean): boolean {
   return wanted === undefined || wanted.length === 0 || wanted.some(matches);
 }
 
-/** Namensanfänge zuerst, dann alphabetisch; bei gleichem Namen 2014 vor 2024 */
-function itemOrder(query: string | undefined): (a: Item, b: Item) => number {
-  const prefix = normalizeSearchText(query ?? '');
-  const rank = (item: Item) => (prefix !== '' && normalizeSearchText(item.name).startsWith(prefix) ? 0 : 1);
-  return (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
+/** Bei gleichem Namen 2014 vor 2024 */
+function byNameThenEdition(a: Item, b: Item): number {
+  return a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
 }

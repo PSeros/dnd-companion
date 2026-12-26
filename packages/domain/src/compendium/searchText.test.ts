@@ -31,6 +31,15 @@ describe('matchesSearch', () => {
     expect(matchesSearch('Feuerball', 'feuer eis')).toBe(false);
   });
 
+  it.each([
+    ['`Feuer`ball', 'feuerball'],
+    ['Cafe\u0301 am Markt', 'cafe'],
+    ['Stra\u1E9Ee', 'strasse'],
+    ['Feuer\u00A0\n ball', 'ball feuer'],
+  ])('überliest Akzente, Codezeichen und Umbrüche in %j', (text, query) => {
+    expect(matchesSearch(text, query)).toBe(true);
+  });
+
   it('passt bei leerer Suche immer', () => {
     expect(matchesSearch('Feuerball', '   ')).toBe(true);
   });

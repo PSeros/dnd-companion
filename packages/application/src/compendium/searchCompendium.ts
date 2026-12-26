@@ -5,6 +5,7 @@ import {
   matchesSearch,
   normalizeSearchText,
   searchRank,
+  sortByRank,
   type Species,
   type Spell,
 } from '@dnd/domain';
@@ -68,12 +69,13 @@ export class SearchCompendium {
     return { hits: kept, totals };
   }
 
-  private async ranked(scope: CompendiumScope, query: string): Promise<CompendiumHit[]> {
+  private async ranked(scope: CompendiumScope, query: string): Promise<readonly CompendiumHit[]> {
     if (normalizeSearchText(query) === '') {
       return [];
     }
     const hits = await this.allHits(scope);
-    return hits.filter((hit) => matchesSearch(hit.name, query)).sort(byRankThenName(query));
+    const matching = hits.filter((hit) => matchesSearch(hit.name, query));
+    return sortByRank(matching, (hit) => searchRank(hit.name, query), byNameThenEdition);
   }
 
   /** Alle Einträge, die der Betrachter sehen darf, samt seinem eigenen und geteiltem Homebrew. */
@@ -128,7 +130,6 @@ function identity(kind: CompendiumHitKind, entry: Identified) {
   return { kind, slug: entry.slug, name: entry.name, edition: entry.edition, homebrew: entry.source === 'homebrew' };
 }
 
-function byRankThenName(query: string): (a: CompendiumHit, b: CompendiumHit) => number {
-  const rank = (hit: CompendiumHit) => searchRank(hit.name, query);
-  return (a, b) => rank(a) - rank(b) || a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
+function byNameThenEdition(a: CompendiumHit, b: CompendiumHit): number {
+  return a.name.localeCompare(b.name, 'de') || a.edition.localeCompare(b.edition);
 }

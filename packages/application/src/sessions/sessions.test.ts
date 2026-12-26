@@ -226,6 +226,23 @@ describe('Links aus Sessions ins Wiki', () => {
     expect(seen.sessionBacklinks).toEqual([{ id, number: 1, title: 'Die Brosche' }]);
   });
 
+  it('erscheinen auch, wenn nur ein Beitrag die Seite erwähnt', async () => {
+    const table = await aTable();
+    const { bed, lyra, morn, campaignId, id } = table;
+    const page = await aPageNamedOdalric(table);
+    await bed.addContribution.execute({
+      actorId: lyra,
+      campaignId,
+      sessionId: id,
+      body: '[[odalric]] ist verdächtig.',
+      audience: PARTY,
+    });
+
+    const seen = await bed.getWikiPage.execute({ actorId: morn, campaignId, id: page.id });
+
+    expect(seen.sessionBacklinks.map((backlink) => backlink.id)).toEqual([id]);
+  });
+
   it('verraten Mitspielern keine Erwähnung aus einem Geheimblock', async () => {
     const table = await aTable();
     const { bed, mira, lyra, campaignId, id } = table;

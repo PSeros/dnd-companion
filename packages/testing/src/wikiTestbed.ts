@@ -6,6 +6,7 @@ import {
   DeleteWikiPage,
   DeleteWikiTemplate,
   GetWikiPage,
+  GetWikiPageExcerpt,
   GetWikiPageImage,
   RemoveWikiPageImage,
   SetWikiPageImage,
@@ -26,6 +27,7 @@ export class WikiTestbed extends CampaignTestbed {
 
   readonly listWikiPages: ListWikiPages;
   readonly getWikiPage: GetWikiPage;
+  readonly getWikiPageExcerpt: GetWikiPageExcerpt;
   readonly createWikiPage: CreateWikiPage;
   readonly createWikiPageFromTemplate: CreateWikiPageFromTemplate;
   readonly updateWikiPage: UpdateWikiPage;
@@ -51,6 +53,7 @@ export class WikiTestbed extends CampaignTestbed {
     };
     this.listWikiPages = new ListWikiPages(this.wikiDeps);
     this.getWikiPage = new GetWikiPage(this.wikiDeps);
+    this.getWikiPageExcerpt = new GetWikiPageExcerpt(this.wikiDeps);
     this.createWikiPage = new CreateWikiPage(this.wikiDeps);
     this.createWikiPageFromTemplate = new CreateWikiPageFromTemplate(this.wikiDeps);
     this.updateWikiPage = new UpdateWikiPage(this.wikiDeps);

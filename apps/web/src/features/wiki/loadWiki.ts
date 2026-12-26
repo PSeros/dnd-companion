@@ -13,7 +13,7 @@ import { requireUser } from '@/server/session';
 import { wikiLinkTargetHref, type WikiLinkTargets } from './wikiLinkTargets';
 import { parseCampaignId, parseWikiPageId, parseWikiTemplateId } from './wikiParams';
 
-/** Layout und Seite brauchen dieselbe Liste; einmal pro Request genügt. */
+/** Layout, Seite und Linkauflösung brauchen dieselbe Liste; einmal pro Request genügt. */
 export const loadWikiPages = cache(async (rawCampaignId: string): Promise<readonly WikiPageSummary[]> => {
   const user = await requireUser();
   const campaignId = parseCampaignId(rawCampaignId) ?? notFound();
@@ -36,8 +36,12 @@ export function loadWikiLinkTargets(rawCampaignId: string, page: WikiPageView): 
 export async function loadLinkTargetsIn(rawCampaignId: string, texts: readonly string[]): Promise<WikiLinkTargets> {
   const user = await requireUser();
   const campaignId = parseCampaignId(rawCampaignId) ?? notFound();
-  const titles = wikilinkTargets(texts.join('\n'));
-  const resolved = await serverContainer().useCases.resolveWikiLinks.execute({ actorId: user.id, campaignId, titles });
+  const resolved = await serverContainer().useCases.resolveWikiLinks.execute({
+    actorId: user.id,
+    campaignId,
+    titles: wikilinkTargets(texts.join('\n')),
+    pages: await loadWikiPages(rawCampaignId),
+  });
   return Object.fromEntries(
     resolved.map(({ title, target }) => [wikilinkKey(title), wikiLinkTargetHref(rawCampaignId, target)]),
   );

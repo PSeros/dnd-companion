@@ -15,10 +15,10 @@ import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import { ConcurrentModificationError, PlaySessionNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
-import type { PlaySessionRepository } from '../ports/playSessionRepository';
+import type { PlaySessionRepository, PlaySessionSummary } from '../ports/playSessionRepository';
 import type { UnitOfWork } from '../ports/unitOfWork';
 import type { UserDirectory } from '../ports/userDirectory';
-import { type PlaySessionSummary, playSessionSummary, type PlaySessionView, playSessionView } from './playSessionView';
+import { type PlaySessionView, playSessionView } from './playSessionView';
 
 interface PlaySessionTarget {
   readonly actorId: UserId;
@@ -36,8 +36,8 @@ export class ListPlaySessions {
   }): Promise<readonly PlaySessionSummary[]> {
     return this.deps.unitOfWork.run(async ({ campaigns, playSessions }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
-      const sessions = await playSessions.findByCampaign(campaign.id);
-      return sessions.map(playSessionSummary).sort((a, b) => b.number - a.number);
+      const sessions = await playSessions.summariesByCampaign(campaign.id);
+      return sessions.toSorted((a, b) => b.number - a.number);
     });
   }
 }
@@ -54,7 +54,7 @@ export class GetPlaySession {
           campaign,
           session,
           contributions: await sessionContributions.findBySession(session.id),
-          characters: await characters.findByCampaign(campaign.id),
+          heroes: await characters.namesByCampaign(campaign.id),
         };
       },
     );
@@ -79,7 +79,7 @@ export class CreatePlaySession {
       const session = createPlaySession(campaign, {
         id: asPlaySessionId(this.deps.ids.next()),
         actorId: input.actorId,
-        number: nextSessionNumber(await playSessions.findByCampaign(campaign.id)),
+        number: nextSessionNumber(await playSessions.summariesByCampaign(campaign.id)),
         playedOn: playDateOf(now),
         now,
       });

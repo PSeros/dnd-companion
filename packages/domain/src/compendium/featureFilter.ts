@@ -1,8 +1,9 @@
 import type { Edition } from '../campaign/edition';
+import { sortByRank } from '../shared/sortByRank';
 import type { ContentSource } from './contentSource';
 import type { CharacterClass } from './characterClass';
 import { type FeatCategory, type Feature, FEATURE_KINDS, type FeatureKind } from './feature';
-import { matchesSearch, normalizeSearchText } from './searchText';
+import { matchesSearch, namePrefixRank } from './searchText';
 
 /** Leere oder fehlende Kriterien schränken nicht ein; Listen bedeuten „eines davon“. */
 export interface FeatureFilter {
@@ -39,9 +40,11 @@ const CRITERIA: readonly Criterion[] = [
   (feature, filter) => filter.query === undefined || matchesSearch(`${feature.name} ${feature.origin}`, filter.query),
 ];
 
+/** Treffer am Namensanfang zuerst, dann nach Herkunft, Stufe und Name */
 export function filterFeatures(features: readonly Feature[], filter: FeatureFilter): readonly Feature[] {
   const matching = matchingAll(features, filter, CRITERIA);
-  return [...matching].sort(featureOrder(filter.query));
+  const rank = namePrefixRank(filter.query);
+  return sortByRank(matching, (feature) => rank(feature.name), byOriginLevelName);
 }
 
 /** Wählbare Werte für Filter, deren Optionen aus den Daten kommen */
@@ -94,13 +97,6 @@ function anyOf<T>(wanted: readonly T[] | undefined, matches: (value: T) => boole
   return wanted === undefined || wanted.length === 0 || wanted.some(matches);
 }
 
-/** Treffer am Namensanfang zuerst, dann nach Herkunft, Stufe und Name */
-function featureOrder(query: string | undefined): (a: Feature, b: Feature) => number {
-  const prefix = normalizeSearchText(query ?? '');
-  const rank = (feature: Feature) => (prefix !== '' && normalizeSearchText(feature.name).startsWith(prefix) ? 0 : 1);
-  return (a, b) =>
-    rank(a) - rank(b) ||
-    a.origin.localeCompare(b.origin, 'de') ||
-    (a.level ?? 0) - (b.level ?? 0) ||
-    a.name.localeCompare(b.name, 'de');
+function byOriginLevelName(a: Feature, b: Feature): number {
+  return a.origin.localeCompare(b.origin, 'de') || (a.level ?? 0) - (b.level ?? 0) || byName(a.name, b.name);
 }

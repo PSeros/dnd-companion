@@ -1,4 +1,4 @@
-import { ConcurrentModificationError, type WikiPageRepository } from '@dnd/application';
+import { ConcurrentModificationError, type WikiPageOutline, type WikiPageRepository } from '@dnd/application';
 import {
   asCampaignId,
   asUserId,
@@ -8,11 +8,22 @@ import {
   type WikiPage,
   type WikiPageId,
 } from '@dnd/domain';
-import { and, eq } from 'drizzle-orm';
+import { and, eq, inArray, or } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
-import { wikiPages } from '../db/schema';
+import { mentionsInLink } from '../db/linkMention';
+import { wikiPages, wikiTemplates } from '../db/schema';
 
 type Row = typeof wikiPages.$inferSelect;
+
+const OUTLINE_COLUMNS = {
+  id: wikiPages.id,
+  title: wikiPages.title,
+  type: wikiPages.type,
+  parentId: wikiPages.parentId,
+  visibility: wikiPages.visibility,
+  authorId: wikiPages.authorId,
+  sharedWith: wikiPages.sharedWith,
+};
 
 export class DrizzleWikiPageRepository implements WikiPageRepository {
   constructor(private readonly tx: Transaction) {}
@@ -24,6 +35,28 @@ export class DrizzleWikiPageRepository implements WikiPageRepository {
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly WikiPage[]> {
     const rows = await this.tx.select().from(wikiPages).where(eq(wikiPages.campaignId, campaignId));
+    return rows.map(toWikiPage);
+  }
+
+  async outlinesByCampaign(campaignId: CampaignId): Promise<readonly WikiPageOutline[]> {
+    const rows = await this.tx.select(OUTLINE_COLUMNS).from(wikiPages).where(eq(wikiPages.campaignId, campaignId));
+    return rows.map(toOutline);
+  }
+
+  async findMentioning(campaignId: CampaignId, title: string): Promise<readonly WikiPage[]> {
+    const mentioningTemplates = this.tx
+      .select({ id: wikiTemplates.id })
+      .from(wikiTemplates)
+      .where(and(eq(wikiTemplates.campaignId, campaignId), mentionsInLink(wikiTemplates.properties, title)));
+    const mentioned = or(
+      mentionsInLink(wikiPages.body, title),
+      mentionsInLink(wikiPages.properties, title),
+      inArray(wikiPages.templateId, mentioningTemplates),
+    );
+    const rows = await this.tx
+      .select()
+      .from(wikiPages)
+      .where(and(eq(wikiPages.campaignId, campaignId), mentioned));
     return rows.map(toWikiPage);
   }
 
@@ -76,19 +109,25 @@ function columns(page: WikiPage) {
   };
 }
 
-function toWikiPage(row: Row): WikiPage {
+function toOutline(row: Pick<Row, keyof typeof OUTLINE_COLUMNS>): WikiPageOutline {
   return {
     id: asWikiPageId(row.id),
-    campaignId: asCampaignId(row.campaignId),
-    authorId: asUserId(row.authorId),
     title: row.title,
     type: row.type,
     parentId: row.parentId === null ? null : asWikiPageId(row.parentId),
+    visibility: row.visibility,
+    authorId: asUserId(row.authorId),
+    sharedWith: row.sharedWith,
+  };
+}
+
+function toWikiPage(row: Row): WikiPage {
+  return {
+    ...toOutline(row),
+    campaignId: asCampaignId(row.campaignId),
     templateId: row.templateId === null ? null : asWikiTemplateId(row.templateId),
     properties: row.properties,
     body: row.body,
-    visibility: row.visibility,
-    sharedWith: row.sharedWith,
     updatedAt: row.updatedAt,
     version: row.version,
   };

@@ -287,6 +287,64 @@ describe('Links zwischen Seiten', () => {
     expect(page.backlinks.map((link) => link.title).sort()).toEqual(['Steckbrief', 'Text']);
   });
 
+  it('zählen auch, wenn der Link nur in einem Feld der Vorlage steht', async () => {
+    const { bed, lyra, campaignId } = await aTable();
+    const { id } = await bed.createWikiPage.execute({
+      actorId: lyra,
+      campaignId,
+      content: content({ title: 'Sturmwacht' }),
+      audience: PARTY,
+    });
+    const template = await bed.createWikiTemplate.execute({
+      actorId: lyra,
+      campaignId,
+      content: { name: 'Bürger', pageType: 'NPC', properties: [], body: '' },
+    });
+    await bed.createWikiPage.execute({
+      actorId: lyra,
+      campaignId,
+      content: content({ title: 'Alma', templateId: template.id }),
+      audience: PARTY,
+    });
+    await bed.updateWikiTemplate.execute({
+      actorId: lyra,
+      campaignId,
+      id: template.id,
+      version: 1,
+      content: { name: 'Bürger', pageType: 'NPC', properties: [{ key: 'Ort', value: '[[Sturmwacht]]' }], body: '' },
+    });
+
+    const page = await bed.getWikiPage.execute({ actorId: lyra, campaignId, id });
+
+    expect(page.backlinks.map((link) => link.title)).toEqual(['Alma']);
+  });
+
+  it('zeigen am Verweis keine verborgene Elternseite', async () => {
+    const { bed, mira, lyra, campaignId } = await aTable();
+    const { id } = await bed.createWikiPage.execute({
+      actorId: mira,
+      campaignId,
+      content: content({ title: 'Sturmwacht' }),
+      audience: PARTY,
+    });
+    const hidden = await bed.createWikiPage.execute({
+      actorId: mira,
+      campaignId,
+      content: content({ title: 'Verschwörung' }),
+      audience: PRIVATE,
+    });
+    await bed.createWikiPage.execute({
+      actorId: mira,
+      campaignId,
+      content: content({ title: 'Hexe', parentId: hidden.id, body: '[[Sturmwacht]]' }),
+      audience: PARTY,
+    });
+
+    const page = await bed.getWikiPage.execute({ actorId: lyra, campaignId, id });
+
+    expect(page.backlinks.map((link) => link.parentId)).toEqual([null]);
+  });
+
   it('verraten Mitspielern keine Links aus Geheimblöcken', async () => {
     const { bed, mira, lyra, campaignId } = await aTable();
     const { id } = await bed.createWikiPage.execute({
@@ -416,7 +474,7 @@ describe('Links zwischen Seiten', () => {
     const { id } = await bed.createWikiPage.execute({
       actorId: mira,
       campaignId,
-      content: content({ title: 'Sturmwacht', type: 'Ort', body: '# Stadt\n\nGroß.\n\n> [!sl]\n> Geheim' }),
+      content: content({ title: 'Sturmwacht', type: 'Ort' }),
       audience: PARTY,
     });
     await bed.createWikiPage.execute({
@@ -430,15 +488,46 @@ describe('Links zwischen Seiten', () => {
       actorId: lyra,
       campaignId,
       titles: ['sturmwacht', 'Nebelschritt', 'Hexe', 'Niemand'],
+      pages: await bed.listWikiPages.execute({ actorId: lyra, campaignId }),
     });
 
     expect(resolved).toEqual([
-      { title: 'sturmwacht', target: { kind: 'page', id, title: 'Sturmwacht', type: 'Ort', excerpt: 'Groß.' } },
+      { title: 'sturmwacht', target: { kind: 'page', id, title: 'Sturmwacht', type: 'Ort' } },
       {
         title: 'Nebelschritt',
         target: { kind: 'rule', ruleKind: 'spell', slug: 'nebelschritt', name: 'Nebelschritt', edition: '2014' },
       },
     ]);
+  });
+});
+
+describe('Vorschau einer Seite', () => {
+  it('beginnt mit dem Text ohne Überschrift und ohne Geheimblöcke', async () => {
+    const { bed, mira, lyra, campaignId } = await aTable();
+    const { id } = await bed.createWikiPage.execute({
+      actorId: mira,
+      campaignId,
+      content: content({ body: '# Stadt\n\nGroß.\n\n> [!sl]\n> Geheim' }),
+      audience: PARTY,
+    });
+
+    const excerpt = await bed.getWikiPageExcerpt.execute({ actorId: lyra, campaignId, id });
+
+    expect(excerpt).toBe('Groß.');
+  });
+
+  it('gibt es für verborgene Seiten nicht', async () => {
+    const { bed, mira, lyra, campaignId } = await aTable();
+    const { id } = await bed.createWikiPage.execute({
+      actorId: lyra,
+      campaignId,
+      content: content(),
+      audience: PRIVATE,
+    });
+
+    const preview = bed.getWikiPageExcerpt.execute({ actorId: mira, campaignId, id });
+
+    await expect(preview).rejects.toThrow(WikiPageNotFoundError);
   });
 });
 

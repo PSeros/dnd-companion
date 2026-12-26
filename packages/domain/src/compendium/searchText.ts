@@ -14,12 +14,27 @@ export function normalizeSearchText(text: string): string {
  * Umlaut tippt, meint ihn aber: „Bär“ findet nur Bären, nicht „Barbar“ oder „Unsichtbarkeit“.
  */
 export function matchesSearch(text: string, query: string): boolean {
-  const literal = literalSearchText(text);
-  const folded = normalizeSearchText(text);
-  return searchTerms(query).every((term) => {
-    const plain = normalizeSearchText(term);
-    return plain === term ? folded.includes(plain) : literal.includes(term);
-  });
+  const literal = text.toLowerCase();
+  const folded = withoutAccents(literal);
+  return searchTerms(query).every((term) =>
+    normalizeSearchText(term) === term ? folded.includes(term) : literal.includes(term),
+  );
+}
+
+/** Alles, was `normalizeSearchText` an kleingeschriebenem Text ändern kann; `^` und `` ` `` zählen als Akzente. */
+const ACCENT_CANDIDATES = /[\^`\u0080-\uffff]+/g;
+
+/**
+ * Faltet wie `normalizeSearchText`, aber nur die wenigen Stellen, die es betrifft: Die Suche geht über ganze Wikis.
+ * Leerraum bleibt stehen, denn Suchwörter enthalten keinen.
+ */
+function withoutAccents(lowerCase: string): string {
+  return lowerCase.replace(ACCENT_CANDIDATES, (run) =>
+    run
+      .replaceAll('ß', 'ss')
+      .normalize('NFKD')
+      .replace(/\p{Diacritic}/gu, ''),
+  );
 }
 
 const PLACEMENTS = 3;
@@ -34,6 +49,12 @@ export function searchRank(text: string, query: string): number {
     return literal;
   }
   return PLACEMENTS + (placementOf(normalizeSearchText(text), normalizeSearchText(query)) ?? PLACEMENTS - 1);
+}
+
+/** 0, wenn ein Name mit der Suche beginnt, sonst 1; ohne Suche sind alle gleich. */
+export function namePrefixRank(query: string | undefined): (name: string) => number {
+  const prefix = normalizeSearchText(query ?? '');
+  return (name) => (prefix !== '' && normalizeSearchText(name).startsWith(prefix) ? 0 : 1);
 }
 
 function literalSearchText(text: string): string {

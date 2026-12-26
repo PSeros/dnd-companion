@@ -2,6 +2,7 @@ import type {
   CampaignEventRepository,
   CampaignItemRepository,
   CampaignRepository,
+  CharacterName,
   CharacterRepository,
   EncounterLogEntry,
   EncounterRepository,
@@ -12,43 +13,46 @@ import type {
   RegistrationInviteRepository,
   NoteRepository,
   PlaySessionRepository,
+  PlaySessionSummary,
   PortraitRepository,
   Repositories,
   SessionContributionRepository,
   UnitOfWork,
   WikiImageRepository,
+  WikiPageOutline,
   WikiPageRepository,
   WikiTemplateRepository,
 } from '@dnd/application';
-import type {
-  Campaign,
-  CampaignId,
-  CampaignItem,
-  CampaignItemId,
-  CampaignInvite,
-  Character,
-  CharacterId,
-  Encounter,
-  EncounterId,
-  EncounterStatus,
-  HomebrewEntry,
-  HomebrewId,
-  InviteToken,
-  PasswordResetLink,
-  PasswordResetToken,
-  RegistrationInvite,
-  Note,
-  NoteId,
-  PlaySession,
-  PlaySessionId,
-  PortraitImage,
-  SessionContribution,
-  SessionContributionId,
-  UserId,
-  WikiPage,
-  WikiPageId,
-  WikiTemplate,
-  WikiTemplateId,
+import {
+  type Campaign,
+  type CampaignId,
+  type CampaignItem,
+  type CampaignItemId,
+  type CampaignInvite,
+  type Character,
+  type CharacterId,
+  type Encounter,
+  type EncounterId,
+  type EncounterStatus,
+  type HomebrewEntry,
+  type HomebrewId,
+  type InviteToken,
+  type PasswordResetLink,
+  type PasswordResetToken,
+  type RegistrationInvite,
+  type Note,
+  type NoteId,
+  type PlaySession,
+  type PlaySessionId,
+  type PortraitImage,
+  type SessionContribution,
+  type SessionContributionId,
+  type UserId,
+  type WikiPage,
+  type WikiPageId,
+  type WikiTemplate,
+  type WikiTemplateId,
+  wikilinkKey,
 } from '@dnd/domain';
 import { VersionedTable } from './versionedTable';
 
@@ -155,7 +159,7 @@ function repositoriesOver(draft: Tables, nextEventId: { value: number }): Reposi
     notes: new InMemoryNoteRepository(draft.notes),
     playSessions: new InMemoryPlaySessionRepository(draft.playSessions, draft.sessionContributions),
     sessionContributions: new InMemorySessionContributionRepository(draft.sessionContributions),
-    wikiPages: new InMemoryWikiPageRepository(draft.wikiPages),
+    wikiPages: new InMemoryWikiPageRepository(draft.wikiPages, draft.wikiTemplates),
     wikiImages: new InMemoryWikiImageRepository(draft.wikiImages),
     wikiTemplates: new InMemoryWikiTemplateRepository(draft.wikiTemplates),
   };
@@ -359,6 +363,10 @@ class InMemoryCharacterRepository implements CharacterRepository {
     return this.table.values().filter((character) => character.campaignId === campaignId);
   }
 
+  async namesByCampaign(campaignId: CampaignId): Promise<readonly CharacterName[]> {
+    return (await this.findByCampaign(campaignId)).map(({ id, name }) => ({ id, name }));
+  }
+
   async idsOwnedIn(campaignId: CampaignId, ownerId: UserId): Promise<readonly CharacterId[]> {
     return (await this.findByCampaign(campaignId))
       .filter((character) => character.ownerId === ownerId)
@@ -391,7 +399,10 @@ class InMemoryPortraitRepository implements PortraitRepository {
 }
 
 class InMemoryWikiPageRepository implements WikiPageRepository {
-  constructor(private readonly table: VersionedTable<WikiPage>) {}
+  constructor(
+    private readonly table: VersionedTable<WikiPage>,
+    private readonly templates: VersionedTable<WikiTemplate>,
+  ) {}
 
   async findById(id: WikiPageId): Promise<WikiPage | null> {
     return this.table.get(id);
@@ -399,6 +410,28 @@ class InMemoryWikiPageRepository implements WikiPageRepository {
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly WikiPage[]> {
     return this.table.values().filter((page) => page.campaignId === campaignId);
+  }
+
+  async outlinesByCampaign(campaignId: CampaignId): Promise<readonly WikiPageOutline[]> {
+    return (await this.findByCampaign(campaignId)).map(
+      ({ id, title, type, parentId, visibility, authorId, sharedWith }) => ({
+        id,
+        title,
+        type,
+        parentId,
+        visibility,
+        authorId,
+        sharedWith,
+      }),
+    );
+  }
+
+  async findMentioning(campaignId: CampaignId, title: string): Promise<readonly WikiPage[]> {
+    return (await this.findByCampaign(campaignId)).filter((page) => {
+      const template = page.templateId === null ? null : this.templates.get(page.templateId);
+      const fields = [...page.properties, ...(template?.properties ?? [])];
+      return mentions([page.body, ...fields.map((field) => field.value)], title);
+    });
   }
 
   async save(page: WikiPage): Promise<void> {
@@ -484,6 +517,23 @@ class InMemoryPlaySessionRepository implements PlaySessionRepository {
     return this.table.values().filter((session) => session.campaignId === campaignId);
   }
 
+  async summariesByCampaign(campaignId: CampaignId): Promise<readonly PlaySessionSummary[]> {
+    return (await this.findByCampaign(campaignId)).map(({ id, number, title, playedOn, inGameDay }) => ({
+      id,
+      number,
+      title,
+      playedOn,
+      inGameDay,
+    }));
+  }
+
+  async findMentioning(campaignId: CampaignId, title: string): Promise<readonly PlaySession[]> {
+    return (await this.findByCampaign(campaignId)).filter((session) => {
+      const contributions = this.contributions.values().filter((contribution) => contribution.sessionId === session.id);
+      return mentions([session.recap, session.report, ...contributions.map(({ body }) => body)], title);
+    });
+  }
+
   async save(session: PlaySession): Promise<void> {
     this.table.save(session.id, session);
   }
@@ -507,7 +557,11 @@ class InMemorySessionContributionRepository implements SessionContributionReposi
   }
 
   async findBySession(sessionId: PlaySessionId): Promise<readonly SessionContribution[]> {
-    return this.table.values().filter((contribution) => contribution.sessionId === sessionId);
+    return this.findBySessions([sessionId]);
+  }
+
+  async findBySessions(sessionIds: readonly PlaySessionId[]): Promise<readonly SessionContribution[]> {
+    return this.table.values().filter((contribution) => sessionIds.includes(contribution.sessionId));
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly SessionContribution[]> {
@@ -521,4 +575,9 @@ class InMemorySessionContributionRepository implements SessionContributionReposi
   async delete(id: SessionContributionId): Promise<void> {
     this.table.delete(id);
   }
+}
+
+/** Wie die Vorauswahl der Datenbank: Der Titel kommt vor; ob als Link, prüft erst der Use Case. */
+function mentions(texts: readonly string[], title: string): boolean {
+  return texts.some((text) => wikilinkKey(text).includes(wikilinkKey(title)));
 }

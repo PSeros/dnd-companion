@@ -10,6 +10,7 @@ import {
   createWikiPage,
   isVisibleTo,
   noteWithRenamedLinks,
+  plainExcerpt,
   reviseWikiPage,
   type UserId,
   type AudienceChoice,
@@ -31,15 +32,19 @@ import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
 import type { WikiPageRepository } from '../ports/wikiPageRepository';
 import type { WikiTemplateRepository } from '../ports/wikiTemplateRepository';
 import {
+  linksTo,
   loadVisibleWikiPage,
   pagesSeenBy,
   sessionsLinkingTo,
-  wikiPageSummary,
+  summariesSeenBy,
   type WikiPageSummary,
   type WikiPageView,
   wikiPageView,
+  type WikiSessionBacklink,
   withTemplateFields,
 } from './wikiPageView';
+
+const EXCERPT_LENGTH = 280;
 
 interface WikiPageTarget {
   readonly actorId: UserId;
@@ -56,10 +61,8 @@ export class ListWikiPages {
   }): Promise<readonly WikiPageSummary[]> {
     return this.deps.unitOfWork.run(async ({ campaigns, wikiPages }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
-      const pages = await wikiPages.findByCampaign(campaign.id);
-      return pagesSeenBy(campaign, pages, input.actorId)
-        .map(wikiPageSummary)
-        .sort((a, b) => a.title.localeCompare(b.title, 'de'));
+      const outlines = await wikiPages.outlinesByCampaign(campaign.id);
+      return summariesSeenBy(outlines, input.actorId).toSorted((a, b) => a.title.localeCompare(b.title, 'de'));
     });
   }
 }
@@ -69,30 +72,65 @@ export class GetWikiPage {
 
   async execute(input: WikiPageTarget): Promise<WikiPageView> {
     return this.deps.unitOfWork.run(async (repositories) => {
-      const { campaigns, wikiPages, wikiImages, wikiTemplates, playSessions, sessionContributions } = repositories;
+      const { campaigns, wikiPages, wikiImages } = repositories;
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
-      const pages = withTemplateFields(
-        pagesSeenBy(campaign, await wikiPages.findByCampaign(campaign.id), input.actorId),
-        await wikiTemplates.findByCampaign(campaign.id),
-      );
-      const page = pages.find((candidate) => candidate.id === input.id);
-      if (page === undefined) {
+      const summaries = summariesSeenBy(await wikiPages.outlinesByCampaign(campaign.id), input.actorId);
+      const summary = summaries.find((candidate) => candidate.id === input.id);
+      if (summary === undefined) {
         throw new WikiPageNotFoundError(input.id);
       }
-      const imageUpdatedAt = await wikiImages.updatedAt(page.id);
-      const sessionBacklinks = sessionsLinkingTo(campaign, {
-        title: page.title,
-        sessions: await playSessions.findByCampaign(campaign.id),
-        contributions: await sessionContributions.findByCampaign(campaign.id),
-        userId: input.actorId,
-      });
+      const { page, linking } = await loadPageWithLinking(repositories, { campaign, summary, userId: input.actorId });
       return wikiPageView(campaign, {
         page,
-        visiblePages: pages,
+        summary,
+        backlinks: summaries.filter((candidate) => linking.has(candidate.id)),
         userId: input.actorId,
-        imageUpdatedAt,
-        sessionBacklinks,
+        imageUpdatedAt: await wikiImages.updatedAt(page.id),
+        sessionBacklinks: await loadSessionBacklinks(repositories, { campaign, page, userId: input.actorId }),
       });
+    });
+  }
+}
+
+/** Die Seite und wer auf sie verlinkt; Texte kommen nur von ihr und von Seiten, die ihren Titel erwähnen. */
+async function loadPageWithLinking(
+  { wikiPages, wikiTemplates }: Pick<Repositories, 'wikiPages' | 'wikiTemplates'>,
+  target: { readonly campaign: Campaign; readonly summary: WikiPageSummary; readonly userId: UserId },
+): Promise<{ readonly page: WikiPage; readonly linking: ReadonlySet<WikiPageId> }> {
+  const { campaign, summary, userId } = target;
+  const templates = await wikiTemplates.findByCampaign(campaign.id);
+  const asSeen = (pages: readonly WikiPage[]) => withTemplateFields(pagesSeenBy(campaign, pages, userId), templates);
+  const [page] = asSeen([await loadVisibleWikiPage(wikiPages, { campaign, id: summary.id, userId })]);
+  if (page === undefined) {
+    throw new WikiPageNotFoundError(summary.id);
+  }
+  const mentioning = asSeen(await wikiPages.findMentioning(campaign.id, page.title));
+  return { page, linking: new Set(mentioning.filter((other) => linksTo(other, page)).map((other) => other.id)) };
+}
+
+async function loadSessionBacklinks(
+  { playSessions, sessionContributions }: Pick<Repositories, 'playSessions' | 'sessionContributions'>,
+  target: { readonly campaign: Campaign; readonly page: WikiPage; readonly userId: UserId },
+): Promise<readonly WikiSessionBacklink[]> {
+  const { campaign, page, userId } = target;
+  const sessions = await playSessions.findMentioning(campaign.id, page.title);
+  if (sessions.length === 0) {
+    return [];
+  }
+  const contributions = await sessionContributions.findBySessions(sessions.map((session) => session.id));
+  return sessionsLinkingTo(campaign, { title: page.title, sessions, contributions, userId });
+}
+
+/** Der Anfang des Textes für die Vorschau eines Links, ohne die übrige Seite zusammenzustellen. */
+export class GetWikiPageExcerpt {
+  constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
+
+  async execute(input: WikiPageTarget): Promise<string> {
+    return this.deps.unitOfWork.run(async ({ campaigns, wikiPages }) => {
+      const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
+      const page = await loadVisibleWikiPage(wikiPages, { campaign, id: input.id, userId: input.actorId });
+      const [seen] = pagesSeenBy(campaign, [page], input.actorId);
+      return plainExcerpt(seen?.body ?? '', EXCERPT_LENGTH);
     });
   }
 }

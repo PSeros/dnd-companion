@@ -137,13 +137,13 @@ export {
 export { RevokeInvite } from './invites/revokeInvite';
 export type { CampaignItemRepository } from './ports/campaignItemRepository';
 export type { NoteRepository } from './ports/noteRepository';
-export type { PlaySessionRepository } from './ports/playSessionRepository';
+export type { PlaySessionRepository, PlaySessionSummary } from './ports/playSessionRepository';
 export type { SessionContributionRepository } from './ports/sessionContributionRepository';
 export type { WikiImageRepository } from './ports/wikiImageRepository';
-export type { WikiPageRepository } from './ports/wikiPageRepository';
+export type { WikiPageOutline, WikiPageRepository } from './ports/wikiPageRepository';
 export type { WikiTemplateRepository } from './ports/wikiTemplateRepository';
 export type { CampaignRepository } from './ports/campaignRepository';
-export type { CharacterRepository } from './ports/characterRepository';
+export type { CharacterName, CharacterRepository } from './ports/characterRepository';
 export type { Clock } from './ports/clock';
 export type { CompendiumCatalog } from './ports/compendiumCatalog';
 export type { HomebrewRepository } from './ports/homebrewRepository';
@@ -211,6 +211,7 @@ export {
   CreateWikiPageFromTemplate,
   DeleteWikiPage,
   GetWikiPage,
+  GetWikiPageExcerpt,
   ListWikiPages,
   UpdateWikiPage,
 } from './wiki/wikiPages';
@@ -228,12 +229,7 @@ export {
   SetNoteTask,
   UpdateNote,
 } from './notes/notes';
-export type {
-  PlaySessionSummary,
-  PlaySessionView,
-  SessionContributionView,
-  SessionHero,
-} from './sessions/playSessionView';
+export type { PlaySessionView, SessionContributionView } from './sessions/playSessionView';
 export {
   CreatePlaySession,
   DeletePlaySession,

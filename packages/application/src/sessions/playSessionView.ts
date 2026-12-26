@@ -1,11 +1,9 @@
 import {
   canDeleteSessionContribution,
   type Campaign,
-  type Character,
   type CharacterId,
   hasCampaignPermission,
   type PlaySession,
-  type PlaySessionId,
   playSessionAsSeenBy,
   requireRole,
   type SessionContribution,
@@ -14,20 +12,9 @@ import {
   type UserId,
   type Visibility,
 } from '@dnd/domain';
+import type { CharacterName } from '../ports/characterRepository';
+import type { PlaySessionSummary } from '../ports/playSessionRepository';
 import type { UserSummary } from '../ports/userDirectory';
-
-export interface PlaySessionSummary {
-  readonly id: PlaySessionId;
-  readonly number: number;
-  readonly title: string;
-  readonly playedOn: string;
-  readonly inGameDay: string;
-}
-
-export interface SessionHero {
-  readonly id: CharacterId;
-  readonly name: string;
-}
 
 export interface SessionContributionView {
   readonly id: SessionContributionId;
@@ -46,21 +33,11 @@ export interface PlaySessionView extends PlaySessionSummary {
   readonly report: string;
   readonly heroIds: readonly CharacterId[];
   /** Alle Helden des Abenteuers; wer dabei war, steht in `heroIds`. */
-  readonly heroes: readonly SessionHero[];
+  readonly heroes: readonly CharacterName[];
   readonly contributions: readonly SessionContributionView[];
   readonly canWriteRecap: boolean;
   readonly canDelete: boolean;
   readonly version: number;
-}
-
-export function playSessionSummary(session: PlaySession): PlaySessionSummary {
-  return {
-    id: session.id,
-    number: session.number,
-    title: session.title,
-    playedOn: session.playedOn,
-    inGameDay: session.inGameDay,
-  };
 }
 
 export function playSessionView(
@@ -68,7 +45,7 @@ export function playSessionView(
   input: {
     readonly session: PlaySession;
     readonly contributions: readonly SessionContribution[];
-    readonly characters: readonly Character[];
+    readonly heroes: readonly CharacterName[];
     readonly authors: readonly UserSummary[];
     readonly userId: UserId;
   },
@@ -77,11 +54,11 @@ export function playSessionView(
   const session = playSessionAsSeenBy(campaign, input.session, userId);
   const canManage = hasCampaignPermission(requireRole(campaign, userId), 'manageSessions');
   return {
-    ...playSessionSummary(session),
+    ...summaryOf(session),
     recap: session.recap,
     report: session.report,
     heroIds: session.heroIds,
-    heroes: input.characters.map((character) => ({ id: character.id, name: character.name })),
+    heroes: input.heroes,
     contributions: input.contributions.flatMap((contribution) => {
       const seen = sessionContributionAsSeenBy(campaign, contribution, userId);
       return seen === null ? [] : [contributionView(campaign, seen, input)];
@@ -90,6 +67,11 @@ export function playSessionView(
     canDelete: canManage,
     version: session.version,
   };
+}
+
+function summaryOf(session: PlaySession): PlaySessionSummary {
+  const { id, number, title, playedOn, inGameDay } = session;
+  return { id, number, title, playedOn, inGameDay };
 }
 
 function contributionView(

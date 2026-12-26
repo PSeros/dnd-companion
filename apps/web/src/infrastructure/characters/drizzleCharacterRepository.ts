@@ -1,4 +1,4 @@
-import { type CharacterRepository, ConcurrentModificationError } from '@dnd/application';
+import { type CharacterName, type CharacterRepository, ConcurrentModificationError } from '@dnd/application';
 import {
   asCampaignId,
   asCharacterId,
@@ -42,6 +42,14 @@ export class DrizzleCharacterRepository implements CharacterRepository {
   async findByCampaign(campaignId: CampaignId): Promise<readonly Character[]> {
     const rows = await this.tx.select().from(characters).where(eq(characters.campaignId, campaignId));
     return rows.map(toCharacter);
+  }
+
+  async namesByCampaign(campaignId: CampaignId): Promise<readonly CharacterName[]> {
+    const rows = await this.tx
+      .select({ id: characters.id, name: characters.name })
+      .from(characters)
+      .where(eq(characters.campaignId, campaignId));
+    return rows.map((row) => ({ id: asCharacterId(row.id), name: row.name }));
   }
 
   async idsOwnedIn(campaignId: CampaignId, ownerId: UserId): Promise<readonly CharacterId[]> {

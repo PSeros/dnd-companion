@@ -9,7 +9,7 @@ import {
   type SessionContribution,
   type SessionContributionId,
 } from '@dnd/domain';
-import { and, asc, eq } from 'drizzle-orm';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import { isUniqueViolation, type Transaction } from '../db/database';
 import { sessionContributions } from '../db/schema';
 
@@ -24,10 +24,14 @@ export class DrizzleSessionContributionRepository implements SessionContribution
   }
 
   async findBySession(sessionId: PlaySessionId): Promise<readonly SessionContribution[]> {
+    return this.findBySessions([sessionId]);
+  }
+
+  async findBySessions(sessionIds: readonly PlaySessionId[]): Promise<readonly SessionContribution[]> {
     const rows = await this.tx
       .select()
       .from(sessionContributions)
-      .where(eq(sessionContributions.sessionId, sessionId))
+      .where(inArray(sessionContributions.sessionId, sessionIds))
       .orderBy(asc(sessionContributions.createdAt));
     return rows.map(toContribution);
   }

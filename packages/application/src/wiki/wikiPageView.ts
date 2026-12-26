@@ -21,7 +21,7 @@ import {
   type WikiTemplateId,
 } from '@dnd/domain';
 import { WikiPageNotFoundError } from '../errors';
-import type { WikiPageRepository } from '../ports/wikiPageRepository';
+import type { WikiPageOutline, WikiPageRepository } from '../ports/wikiPageRepository';
 
 export interface WikiPageSummary {
   readonly id: WikiPageId;
@@ -55,13 +55,21 @@ export interface WikiSessionBacklink {
   readonly title: string;
 }
 
-/** Alle Seiten, die der Benutzer sehen darf, mit gefiltertem Text. Alles Weitere rechnet nur noch hierüber. */
+/** Die Seiten, die der Benutzer sehen darf, mit gefiltertem Text. Alles Weitere rechnet nur noch hierüber. */
 export function pagesSeenBy(campaign: Campaign, pages: readonly WikiPage[], userId: UserId): readonly WikiPage[] {
-  const visible = pages.flatMap((page) => wikiPageAsSeenBy(campaign, page, userId) ?? []);
+  return pages.flatMap((page) => wikiPageAsSeenBy(campaign, page, userId) ?? []);
+}
+
+/** Dasselbe ohne Texte; braucht alle Seiten des Abenteuers, damit nur verborgene Elternseiten wegfallen. */
+export function summariesSeenBy(outlines: readonly WikiPageOutline[], userId: UserId): readonly WikiPageSummary[] {
+  const visible = outlines.filter((page) => isVisibleTo(page, userId));
   const visibleIds = new Set(visible.map((page) => page.id));
   return visible.map((page) => ({
-    ...page,
+    id: page.id,
+    title: page.title,
+    type: page.type,
     parentId: page.parentId !== null && visibleIds.has(page.parentId) ? page.parentId : null,
+    visibility: page.visibility,
   }));
 }
 
@@ -80,15 +88,12 @@ export function withTemplateFields(
   }));
 }
 
-export function wikiPageSummary(page: WikiPage): WikiPageSummary {
-  return { id: page.id, title: page.title, type: page.type, parentId: page.parentId, visibility: page.visibility };
-}
-
 export function wikiPageView(
   campaign: Campaign,
   input: {
     readonly page: WikiPage;
-    readonly visiblePages: readonly WikiPage[];
+    readonly summary: WikiPageSummary;
+    readonly backlinks: readonly WikiPageSummary[];
     readonly userId: UserId;
     readonly imageUpdatedAt: Date | null;
     readonly sessionBacklinks: readonly WikiSessionBacklink[];
@@ -96,7 +101,7 @@ export function wikiPageView(
 ): WikiPageView {
   const { page, userId } = input;
   return {
-    ...wikiPageSummary(page),
+    ...input.summary,
     templateId: page.templateId,
     properties: page.properties,
     body: page.body,
@@ -105,7 +110,7 @@ export function wikiPageView(
     updatedAt: page.updatedAt,
     version: page.version,
     canManage: canManageWikiPage(campaign, page, userId),
-    backlinks: input.visiblePages.filter((other) => linksTo(other, page)).map(wikiPageSummary),
+    backlinks: input.backlinks,
     sessionBacklinks: input.sessionBacklinks,
     imageVersion: input.imageUpdatedAt?.getTime() ?? null,
   };
@@ -135,7 +140,7 @@ export function sessionsLinkingTo(
     .sort((a, b) => b.number - a.number);
 }
 
-function linksTo(from: WikiPage, to: WikiPage): boolean {
+export function linksTo(from: WikiPage, to: WikiPage): boolean {
   const key = wikilinkKey(to.title);
   return from.id !== to.id && wikiPageLinkTargets(from).some((target) => wikilinkKey(target) === key);
 }

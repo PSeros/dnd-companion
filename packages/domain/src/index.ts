@@ -107,6 +107,7 @@ export * from './ruleset/rulesetFor';
 export * from './session/playSession';
 export * from './session/sessionContribution';
 export * from './shared/ids';
+export * from './shared/sortByRank';
 export * from './sheet/computeSheet';
 export * from './sheet/d20Adjustment';
 export * from './sheet/derivedSheet';
