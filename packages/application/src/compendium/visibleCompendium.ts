@@ -14,7 +14,7 @@ import {
 } from '@dnd/domain';
 import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
-import type { UnitOfWork } from '../ports/unitOfWork';
+import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
 
 /** Wer schaut, und wo: global im Kompendium oder in einem Abenteuer */
 export interface CompendiumScope {
@@ -26,6 +26,8 @@ export interface CompendiumScope {
 export interface VisibleCompendium {
   readonly spells: readonly Spell[];
   readonly features: readonly Feature[];
+  /** Die Schatzkammer samt Homebrew-Gegenständen */
+  readonly items: readonly Item[];
   /** Regelversion des Abenteuers; null im globalen Kompendium */
   readonly edition: Edition | null;
 }
@@ -37,47 +39,41 @@ export interface CompendiumDeps {
 
 /** SRD-Inhalte plus das Homebrew, das der Betrachter sehen darf. */
 export async function visibleCompendium(deps: CompendiumDeps, scope: CompendiumScope): Promise<VisibleCompendium> {
-  const [spells, features, homebrew] = await Promise.all([
-    deps.catalog.spells(),
-    deps.catalog.features(),
-    visibleHomebrew(deps.unitOfWork, scope),
-  ]);
+  const homebrew = await deps.unitOfWork.run((repositories) => visibleHomebrew(repositories, scope));
+  return compendiumWith(deps.catalog, homebrew);
+}
+
+export interface VisibleHomebrew {
+  readonly edition: Edition | null;
+  readonly entries: readonly HomebrewEntry[];
+}
+
+/** Der Katalog samt schon geladenem Homebrew */
+export async function compendiumWith(
+  catalog: CompendiumCatalog,
+  { edition, entries }: VisibleHomebrew,
+): Promise<VisibleCompendium> {
+  const [spells, features, items] = await Promise.all([catalog.spells(), catalog.features(), catalog.items()]);
   return {
-    edition: homebrew.edition,
-    spells: inEdition(
-      [...spells, ...homebrew.entries.flatMap((entry) => homebrewSpell(entry) ?? [])],
-      homebrew.edition,
-    ),
-    features: inEdition(
-      [...features, ...homebrew.entries.flatMap((entry) => homebrewFeature(entry) ?? [])],
-      homebrew.edition,
-    ),
+    edition,
+    spells: inEdition([...spells, ...entries.flatMap((entry) => homebrewSpell(entry) ?? [])], edition),
+    features: inEdition([...features, ...entries.flatMap((entry) => homebrewFeature(entry) ?? [])], edition),
+    items: inEdition([...items, ...entries.flatMap((entry) => homebrewItem(entry) ?? [])], edition),
   };
 }
 
-/** Die Schatzkammer samt den Homebrew-Gegenständen, die der Betrachter sehen darf; im Abenteuer nur dessen Regelversion */
-export async function visibleItems(deps: CompendiumDeps, scope: CompendiumScope): Promise<Item[]> {
-  const [items, homebrew] = await Promise.all([deps.catalog.items(), visibleHomebrew(deps.unitOfWork, scope)]);
-  return inEdition([...items, ...homebrew.entries.flatMap((entry) => homebrewItem(entry) ?? [])], homebrew.edition);
-}
-
-async function visibleHomebrew(
-  unitOfWork: UnitOfWork,
+export async function visibleHomebrew(
+  { campaigns, homebrew }: Pick<Repositories, 'campaigns' | 'homebrew'>,
   scope: CompendiumScope,
-): Promise<{ readonly edition: Edition | null; readonly entries: readonly HomebrewEntry[] }> {
-  return unitOfWork.run(async ({ campaigns, homebrew }) => {
-    if (scope.campaignId !== undefined) {
-      const campaign = await loadCampaignForMember(campaigns, scope.campaignId, scope.viewerId);
-      const entries = await homebrew.findVisible({ userId: scope.viewerId, campaignIds: [campaign.id] });
-      return { edition: campaign.edition, entries };
-    }
-    const memberships = await campaigns.findByMember(scope.viewerId);
-    const entries = await homebrew.findVisible({
-      userId: scope.viewerId,
-      campaignIds: memberships.map((campaign) => campaign.id),
-    });
-    return { edition: null, entries };
-  });
+): Promise<VisibleHomebrew> {
+  const ownerIds = [scope.viewerId];
+  if (scope.campaignId !== undefined) {
+    const campaign = await loadCampaignForMember(campaigns, scope.campaignId, scope.viewerId);
+    return { edition: campaign.edition, entries: await homebrew.findVisible({ ownerIds, campaignIds: [campaign.id] }) };
+  }
+  const memberships = await campaigns.findByMember(scope.viewerId);
+  const campaignIds = memberships.map((campaign) => campaign.id);
+  return { edition: null, entries: await homebrew.findVisible({ ownerIds, campaignIds }) };
 }
 
 /** Im Abenteuer gilt nur dessen Regelversion (`edition`); global sind beide sichtbar (null). */

@@ -12,7 +12,7 @@ import { UsePips } from '../sheet/UsePips';
 import { CastDialog } from './CastDialog';
 import { ChangeButton } from './ChangeButton';
 import {
-  type CastTarget,
+  type CastTargets,
   endsConcentration,
   matchesSpellFilter,
   spellCastEntry,
@@ -35,7 +35,7 @@ interface SpellListProps {
   /** In Tiergestalt wird nicht gezaubert. */
   readonly castingBlocked: boolean;
   /** Wen die Wirkung eines Zaubers erreichen kann */
-  readonly targets: readonly CastTarget[];
+  readonly targets: CastTargets;
 }
 
 /** Zauber nach Grad, mit den Plätzen in der Überschrift; Suche und Filter wirken sofort im Browser. */

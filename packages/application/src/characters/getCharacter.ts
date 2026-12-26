@@ -6,7 +6,6 @@ import {
   type CharacterFeature,
   type CharacterId,
   type DerivedSheet,
-  filterMonsters,
   type FullSheetAccess,
   type Monster,
   resolveBuild,
@@ -14,10 +13,11 @@ import {
   type Spell,
   type UserId,
 } from '@dnd/domain';
-import { type MonsterSummary, monsterSummary } from '../compendium/searchMonsters';
-import { type CompendiumDeps, visibleCompendium, visibleItems } from '../compendium/visibleCompendium';
+import { type MonsterSummary } from '../compendium/searchMonsters';
+import { type CompendiumDeps, compendiumWith, visibleHomebrew } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
-import { characterCatalogFor } from './homebrewFeatures';
+import { buildCatalogFor } from './buildOptions';
+import { homebrewFeaturesFrom, withHomebrewFeatures } from './homebrewFeatures';
 import { referencedItems } from './referencedItems';
 import {
   type CharacterSpellsView,
@@ -56,10 +56,9 @@ export interface CharacterView {
   readonly featureCreatures: readonly MonsterSummary[];
   /** null für Charaktere ohne Tiergestalt */
   readonly wildShape: WildShapeView | null;
-  /** Die Favoriten als Liste der Gefährten und was man dazu suchen kann */
+  /** Die Favoriten als Liste der Gefährten */
   readonly companionRoster: {
     readonly forms: readonly WildShapeFormView[];
-    readonly options: readonly MonsterSummary[];
     /** Ein Merkmal erlaubt den Tiergefährten-Bund beim Rufen. */
     readonly canBond: boolean;
   };
@@ -70,15 +69,13 @@ export class GetCharacter {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<CharacterView> {
-    const { character, campaign, access, given, catalog } = await this.loadVisible(input);
-    if (!seesFullSheet(access)) {
-      throw new CharacterNotFoundError(input.characterId);
-    }
-    const [{ features, spells }, catalogItems, monsters] = await Promise.all([
-      visibleCompendium(this.deps, { viewerId: character.ownerId }),
-      visibleItems(this.deps, { viewerId: character.ownerId }),
+    const { character, campaign, access, given, homebrew } = await this.loadVisible(input);
+    const [baseCatalog, { features, spells, items: catalogItems }, monsters] = await Promise.all([
+      buildCatalogFor(this.deps.catalog, character.edition),
+      compendiumWith(this.deps.catalog, homebrew),
       this.deps.catalog.monsters(),
     ]);
+    const catalog = withHomebrewFeatures(baseCatalog, homebrewFeaturesFrom(homebrew.entries, [character]));
     // Ohne Abenteuer gilt die einfache Traglast.
     const encumbrance = campaign?.rules.encumbrance ?? 'standard';
     const items = [...catalogItems, ...given];
@@ -100,13 +97,19 @@ export class GetCharacter {
     };
   }
 
+  /** Das Homebrew des Besitzers einmal: Es füllt das Kompendium und den Aufbau. */
   private loadVisible(input: { readonly actorId: UserId; readonly characterId: CharacterId }) {
     return this.deps.unitOfWork.run(async (repositories) => {
-      const visible = await loadVisibleCharacter(repositories, input);
+      const { character, campaign, access } = await loadVisibleCharacter(repositories, input);
+      if (!seesFullSheet(access)) {
+        throw new CharacterNotFoundError(input.characterId);
+      }
       return {
-        ...visible,
-        given: await referencedItems(repositories, [visible.character]),
-        catalog: await characterCatalogFor(this.deps.catalog, repositories, visible.character),
+        character,
+        campaign,
+        access,
+        given: await referencedItems(repositories, [character]),
+        homebrew: await visibleHomebrew(repositories, { viewerId: character.ownerId }),
       };
     });
   }
@@ -146,7 +149,6 @@ function companionRosterOf(
   const byId = new Map(monsters.map((monster) => [monster.id, monster]));
   return {
     forms: character.favoriteCreatureIds.map((id) => ({ id, monster: byId.get(id) ?? null })),
-    options: filterMonsters(monsters, { edition: character.edition }).map(monsterSummary),
     canBond: companionBondOf(resolveBuild(character.build, catalog)) !== null,
   };
 }

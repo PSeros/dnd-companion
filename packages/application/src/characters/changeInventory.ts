@@ -10,11 +10,11 @@ import type { Clock } from '../ports/clock';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { UnitOfWork } from '../ports/unitOfWork';
-import { applyInventoryChange, type InventoryChange, needsSpells } from './inventoryChange';
-import { spellLookupFor } from './spellcastingContext';
+import { applyInventoryChange, type InventoryChange } from './inventoryChange';
+import { spellLookupOf } from './spellcastingContext';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { referencedItems } from './referencedItems';
-import { visibleItems } from '../compendium/visibleCompendium';
+import { visibleCompendium } from '../compendium/visibleCompendium';
 
 /** Was abgelegt, eingepackt oder entfernt wird, schaltet seine Schalter ab (Flammenzunge). */
 export class ChangeInventory {
@@ -33,11 +33,7 @@ export class ChangeInventory {
     readonly change: InventoryChange;
   }): Promise<void> {
     const { change } = input;
-    const catalogItems = await visibleItems(this.deps, { viewerId: input.actorId });
-    const spellOf = await spellLookupFor(this.deps, {
-      viewerId: input.actorId,
-      needed: change.kind === 'addItem' && needsSpells(change.copy),
-    });
+    const { items: catalogItems, spells } = await visibleCompendium(this.deps, { viewerId: input.actorId });
     await this.deps.unitOfWork.run(async (repositories) => {
       const character = await loadOwnCharacter(repositories.characters, input);
       const given = await referencedItems(repositories, [character]);
@@ -48,7 +44,7 @@ export class ChangeInventory {
         items,
         resolve,
         ids: this.deps.ids,
-        spellById: spellOf(character.edition),
+        spellById: spellLookupOf(spells)(character.edition),
       });
       const now = this.deps.clock.now();
       const state = withoutInactiveItemToggles(character.state, inventory, resolve);

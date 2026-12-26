@@ -1,18 +1,17 @@
-import type { CharacterSpellsView, CharacterView, ComradeView } from '@dnd/application';
+import type { CharacterSpellsView, CharacterView } from '@dnd/application';
 import { PawPrint } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+import { castTargetsOf } from '../inventory/itemUseContext';
 import { EditableOnly } from '../sheet/SheetAccess';
 import { type PrepareClass, PrepareSpellsDialog, type SpellOption } from './PrepareSpellsDialog';
 import { SpellDetails } from './SpellDetails';
 import { SpellList } from './SpellList';
 import { SpellsSidebar } from './SpellsSidebar';
-import { comradeTargets, ownCastTargets, spellGroups } from './spellsPresenter';
+import { spellGroups } from './spellsPresenter';
 
 export interface SpellsTabInput {
   /** Alle Zauber der Regelversion, die der Besitzer sehen darf – für den Dialog „Zauber vorbereiten“ */
   readonly options: readonly SpellOption[];
-  /** Die anderen Helden des Abenteuers, mit den TP, die der Besitzer sehen darf */
-  readonly comrades: readonly ComradeView[];
 }
 
 /** Links Zauberwirken, Konzentration, Ressourcen und Ladungen; rechts die Zauber nach Grad zum Aufklappen */
@@ -48,10 +47,7 @@ export function SpellsTab(props: { readonly view: CharacterView; readonly input:
           concentratingOn={view.character.state.concentratingOn}
           showClass={view.spells.classes.length > 1}
           castingBlocked={view.wildShape?.castingBlocked === true}
-          targets={[
-            ...ownCastTargets(view.character, sheet, t),
-            ...(input?.comrades ?? []).flatMap((comrade) => comradeTargets(comrade, t)),
-          ]}
+          targets={castTargetsOf(view, t)}
           actions={
             input !== null && (
               // Lädt das Server-Element noch nach, hält React es im Dev-Modus für einen Listeneintrag ohne Schlüssel.

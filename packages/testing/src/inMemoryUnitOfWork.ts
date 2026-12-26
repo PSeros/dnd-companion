@@ -324,18 +324,23 @@ class InMemoryHomebrewRepository implements HomebrewRepository {
     return this.table.get(id);
   }
 
+  async findByIds(ids: readonly HomebrewId[]): Promise<readonly HomebrewEntry[]> {
+    return this.table.values().filter((entry) => ids.includes(entry.id));
+  }
+
   async findByOwner(ownerId: UserId): Promise<readonly HomebrewEntry[]> {
     return this.table.values().filter((entry) => entry.ownerId === ownerId);
   }
 
-  async findVisible(viewer: {
-    readonly userId: UserId;
+  async findVisible(viewers: {
+    readonly ownerIds: readonly UserId[];
     readonly campaignIds: readonly CampaignId[];
   }): Promise<readonly HomebrewEntry[]> {
     return this.table
       .values()
       .filter(
-        (entry) => entry.ownerId === viewer.userId || entry.sharedWith.some((id) => viewer.campaignIds.includes(id)),
+        (entry) =>
+          viewers.ownerIds.includes(entry.ownerId) || entry.sharedWith.some((id) => viewers.campaignIds.includes(id)),
       );
   }
 

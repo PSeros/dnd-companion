@@ -6,6 +6,7 @@ import {
   castBlocked,
   castChangeOf,
   type CastChoice,
+  type CastDialogModel,
   type CastEntryModel,
   type CastTarget,
   castingTimingOf,
@@ -15,6 +16,7 @@ import {
   initialTargetIds,
   isUnlimited,
   matchesSpellFilter,
+  needsComrades,
   ownCastTargets,
   reachableTargets,
   spellCastEntry,
@@ -578,6 +580,29 @@ describe('ownCastTargets', () => {
       '9 / 11',
       true,
     ]);
+  });
+});
+
+describe('needsComrades', () => {
+  const dialogFor = (targets: CastDialogModel['targets']): CastDialogModel => ({
+    summary: '',
+    targets,
+    healing: null,
+    enteredTemporaryHitPoints: false,
+    summon: null,
+    variants: [],
+    conditionChoices: [],
+  });
+  const others = dialogFor({ allies: 3, perSlotAbove: 1 });
+  const onlySelf = dialogFor({ allies: 1, perSlotAbove: 0, self: true });
+
+  it.each([
+    { name: 'ein Zauber auf Verbündete im Abenteuer', dialog: others, hasComrades: true, needed: true },
+    { name: 'ein Zauber auf Verbündete ohne Abenteuer', dialog: others, hasComrades: false, needed: false },
+    { name: 'Reichweite „Selbst“', dialog: onlySelf, hasComrades: true, needed: false },
+    { name: 'eine reine Beschwörung', dialog: dialogFor(null), hasComrades: true, needed: false },
+  ])('Given $name, Then lädt der Dialog die Kameraden: $needed', ({ dialog, hasComrades, needed }) => {
+    expect(needsComrades(dialog, { own: [], hasComrades })).toBe(needed);
   });
 });
 

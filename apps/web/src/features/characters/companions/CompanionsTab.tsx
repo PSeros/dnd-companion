@@ -22,7 +22,7 @@ import {
 export function CompanionsTab(props: { readonly view: CharacterView; readonly selectedId: string | null }) {
   const t = useTranslations();
   const { character, companionRoster } = props.view;
-  const { options, canBond } = companionRoster;
+  const { canBond } = companionRoster;
   const characterId = character.id;
   const medallions = new Map(companionMedallions(character.companions).map((entry) => [entry.key, entry]));
   // Gerufene Wesen zeigen ihre eigene Kopie: Ein Bund hat ihre Werte verändert.
@@ -39,7 +39,7 @@ export function CompanionsTab(props: { readonly view: CharacterView; readonly se
           <AddCreatureDialog
             characterId={characterId}
             target="companions"
-            options={options.map((option) => creatureTile(option, t))}
+            options={{ allOf: character.edition }}
             rememberedIds={forms.map((form) => form.id)}
             limit={null}
           />

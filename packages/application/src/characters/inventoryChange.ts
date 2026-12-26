@@ -79,13 +79,8 @@ export interface InventoryContext {
   readonly items: ReadonlyMap<string, Item>;
   readonly resolve: EntryResolver;
   readonly ids: IdGenerator;
-  /** Zauber der Regelversion für Schriftrollen; nur geladen, wenn eine hinzukommt */
+  /** Zauber der Regelversion für Schriftrollen */
   readonly spellById: (id: string) => Spell | null;
-}
-
-/** Zauber lädt der Use Case nur, wenn eine Schriftrolle hinzukommt. */
-export function needsSpells(copy: CopyChoice | undefined): boolean {
-  return copy?.scroll !== undefined;
 }
 
 export function applyInventoryChange(

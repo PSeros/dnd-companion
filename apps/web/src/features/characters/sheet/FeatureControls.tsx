@@ -6,7 +6,7 @@ import { cn } from '@/lib/utils';
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { CastDialog } from '../spells/CastDialog';
 import { ChangeButton } from '../spells/ChangeButton';
-import type { CastTarget, PoolModel } from '../spells/spellsPresenter';
+import type { CastTargets, PoolModel } from '../spells/spellsPresenter';
 import type { FeatureControlsModel, FeatureToggleModel, GrantedSpellModel } from './featureControlsPresenter';
 import { EditableOnly } from './SheetAccess';
 import { UsePips } from './UsePips';
@@ -16,7 +16,7 @@ interface FeatureControlsProps {
   readonly featureId: string;
   readonly featureName: string;
   readonly controls: FeatureControlsModel;
-  readonly targets: readonly CastTarget[];
+  readonly targets: CastTargets;
   readonly concentratingOn: string | null;
   /** In Tiergestalt wird nicht gezaubert. */
   readonly castingBlocked: boolean;

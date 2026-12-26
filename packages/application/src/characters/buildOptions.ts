@@ -1,4 +1,4 @@
-import { type BuildCatalog, classGroupsOf, type Edition, type UserId } from '@dnd/domain';
+import { type BuildCatalog, classGroupsOf, type Edition, type Feature, type UserId } from '@dnd/domain';
 import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
 
@@ -18,11 +18,18 @@ export class ListBuildOptions {
       buildCatalogFor(this.deps.catalog, input.edition),
       visibleCompendium(this.deps, { viewerId: input.viewerId }),
     ]);
-    const subclasses = Object.fromEntries(
-      catalog.classes.map((entry) => [entry.id, classGroupsOf(features, entry).subclasses]),
-    );
-    return { edition: input.edition, catalog, subclasses };
+    return buildOptionsOf(catalog, { edition: input.edition, features });
   }
+}
+
+export function buildOptionsOf(
+  catalog: BuildCatalog,
+  input: { readonly edition: Edition; readonly features: readonly Feature[] },
+): BuildOptions {
+  const subclasses = Object.fromEntries(
+    catalog.classes.map((entry) => [entry.id, classGroupsOf(input.features, entry).subclasses]),
+  );
+  return { edition: input.edition, catalog, subclasses };
 }
 
 /**

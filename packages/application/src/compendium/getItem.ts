@@ -1,12 +1,7 @@
 import type { Edition, Item } from '@dnd/domain';
 import { CompendiumEntryNotFoundError } from '../errors';
-import {
-  type CompendiumDeps,
-  type CompendiumEntryView,
-  type CompendiumScope,
-  pickEdition,
-  visibleItems,
-} from './visibleCompendium';
+import { itemsFor } from './searchItems';
+import { type CompendiumDeps, type CompendiumEntryView, type CompendiumScope, pickEdition } from './visibleCompendium';
 
 export interface ItemView extends CompendiumEntryView<Item> {
   /** Inhalt eines Ausrüstungspakets mit Namen; leer bei allen anderen */
@@ -22,10 +17,7 @@ export class GetItem {
     readonly edition?: Edition;
     readonly scope?: CompendiumScope;
   }): Promise<ItemView> {
-    const [items, packs] = await Promise.all([
-      input.scope === undefined ? this.deps.catalog.items() : visibleItems(this.deps, input.scope),
-      this.deps.catalog.packs(),
-    ]);
+    const [items, packs] = await Promise.all([itemsFor(this.deps, input.scope), this.deps.catalog.packs()]);
     const view = pickEdition(items, input, packs);
     if (view === null) {
       throw new CompendiumEntryNotFoundError('item', input.slug);

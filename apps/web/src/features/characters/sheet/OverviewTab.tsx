@@ -1,4 +1,4 @@
-import type { CharacterView, ComradeView } from '@dnd/application';
+import type { CharacterView } from '@dnd/application';
 import { ABILITIES, type DerivedSheet, SKILL_ABILITIES, SKILLS } from '@dnd/domain';
 import { CircleDot, Star } from 'lucide-react';
 import type { Route } from 'next';
@@ -17,8 +17,7 @@ import { type RollHint, rollHints } from './traitsPresenter';
 import { UsePips } from './UsePips';
 
 /** Bento-Grid: Attribute oben über die ganze Breite, Fertigkeiten als hohe Spalte, daneben je zwei Kacheln. */
-export function OverviewTab(props: { readonly view: CharacterView; readonly comrades: readonly ComradeView[] }) {
-  const { view } = props;
+export function OverviewTab({ view }: { readonly view: CharacterView }) {
   const { sheet } = view;
   if (sheet === null) {
     return null;
@@ -30,7 +29,7 @@ export function OverviewTab(props: { readonly view: CharacterView; readonly comr
       <SpellSlots view={view} sheet={sheet} />
       <Resources view={view} sheet={sheet} />
       <Effects view={view} />
-      <Favorites view={view} comrades={props.comrades} />
+      <Favorites view={view} />
     </div>
   );
 }
@@ -234,13 +233,12 @@ function Effects({ view }: { readonly view: CharacterView }) {
   );
 }
 
-function Favorites(props: { readonly view: CharacterView; readonly comrades: readonly ComradeView[] }) {
+function Favorites({ view }: { readonly view: CharacterView }) {
   const t = useTranslations();
-  const { view } = props;
   const rows = favoriteRows(view.inventory, itemUseContextOf(view, t));
   const targets: PowerTargets = {
     characterId: view.character.id,
-    targets: castTargetsOf(view, props.comrades, t),
+    targets: castTargetsOf(view, t),
     concentratingOn: view.character.state.concentratingOn,
   };
   return (

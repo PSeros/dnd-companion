@@ -31,6 +31,8 @@ function aCatalog(...packs: PackFolder[]) {
   return { store, clock, catalog: new SrdWithPacksCatalog({ store, clock }) };
 }
 
+const AMULET = '---\ntype: item\nname: Amulett der Tiefe\ncategory: wondrous\nrarity: uncommon\n---\nText.';
+
 const packNames = async (catalog: SrdWithPacksCatalog) => (await catalog.packs()).map((pack) => pack.name);
 
 describe('SrdWithPacksCatalog', () => {
@@ -64,6 +66,40 @@ describe('SrdWithPacksCatalog', () => {
     await catalog.packs();
 
     expect(store.reads).toBe(1);
+  });
+
+  it('Given derselbe Paketstand, When die Gegenstände zweimal geladen werden, Then wird die Liste nur einmal gebaut', async () => {
+    const { catalog } = aCatalog(aPack('Buch'));
+    const first = await catalog.items();
+
+    const second = await catalog.items();
+
+    expect(second).toBe(first);
+  });
+
+  it('Given ein neuer Paketstand, When das Intervall vorbei ist, Then stehen seine Gegenstände in der Liste', async () => {
+    const { store, clock, catalog } = aCatalog(aPack('Buch'));
+    await catalog.items();
+    store.upload([{ ...aPack('Buch'), files: [{ path: 'amulett.md', text: AMULET }] }]);
+    clock.advanceBy(30_000);
+
+    const items = await catalog.items();
+
+    expect(items.filter((item) => item.source === 'pack:buch').map((item) => item.name)).toEqual(['Amulett der Tiefe']);
+  });
+
+  it('Given ein Paketgegenstand mit Grundwaffe als Kennung, When die Schatzkammer geladen wird, Then hat er deren Werte', async () => {
+    const hammer = {
+      path: 'hammer.md',
+      text: '---\ntype: item\nname: Hammer der Bergfeste\ncategory: weapon\nrarity: uncommon\nbase: kriegshammer\n---\nText.',
+    };
+    const { catalog } = aCatalog({ ...aPack('Buch'), files: [hammer] });
+
+    const items = await catalog.items();
+
+    expect(items.find((item) => item.name === 'Hammer der Bergfeste')).toMatchObject({
+      weapon: { damage: { dice: '1W8' } },
+    });
   });
 
   it('Given ein Paketgegenstand mit Grundwaffe, When die Schatzkammer geladen wird, Then hat er deren Werte aus dem SRD', async () => {

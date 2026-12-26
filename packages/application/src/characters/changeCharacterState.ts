@@ -27,7 +27,7 @@ import {
   withState,
 } from '@dnd/domain';
 import { conditionNamesOf } from '../compendium/conditionNames';
-import type { CompendiumDeps } from '../compendium/visibleCompendium';
+import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { Repositories } from '../ports/unitOfWork';
@@ -47,7 +47,7 @@ import {
 import { equippedSheet } from './equippedSheet';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { referencedItems } from './referencedItems';
-import { type SpellcastingContext, spellcastingContext } from './spellcastingContext';
+import { type SpellcastingContext, spellcastingContextOf } from './spellcastingContext';
 import { itemAdjustmentOf } from './itemUse';
 import { applyStateChange, inventoryAfterChange, type StateChange, type StateChangeContext } from './stateChange';
 import { wildShapeRulesOf } from './wildShapeView';
@@ -77,10 +77,12 @@ export class ChangeCharacterState {
 
   /** Was vor der Transaktion geladen wird */
   private async contentFor(input: { readonly actorId: UserId; readonly change: StateChange }): Promise<Content> {
-    const spells = await spellcastingContext(this.deps, input.actorId);
+    const spells = usesSpells(input.change)
+      ? (await visibleCompendium(this.deps, { viewerId: input.actorId })).spells
+      : [];
     const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
     const [items, conditionRules] = await Promise.all([this.deps.catalog.items(), this.deps.catalog.conditions()]);
-    return { spells, monsters, items, conditionRules };
+    return { spells: spellcastingContextOf(this.deps.catalog, spells), monsters, items, conditionRules };
   }
 
   private async partyInputOf(
@@ -232,6 +234,11 @@ async function otherHeroes(
     return [];
   }
   return (await repositories.characters.findByCampaign(caster.campaignId)).filter((hero) => hero.id !== caster.id);
+}
+
+/** Nur Wirken und Benutzen schlagen Zauber nach; TP, Ressourcen und Rasten kommen ohne aus. */
+function usesSpells(change: StateChange): boolean {
+  return change.kind === 'castSpell' || change.kind === 'useItem';
 }
 
 function summons(change: StateChange): boolean {

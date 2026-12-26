@@ -1,4 +1,4 @@
-import type { CharacterView, ComradeView } from '@dnd/application';
+import type { CharacterView } from '@dnd/application';
 import { type CharacterBuild, type CharacterFeatureGroup, type Feature, hasMechanics, picksOf } from '@dnd/domain';
 import { Calculator } from 'lucide-react';
 import type { Route } from 'next';
@@ -10,7 +10,7 @@ import { compendiumHref } from '../../compendium/compendiumLinks';
 import { pickLabel } from '../choices/choicePresenter';
 import { featureSubtitle } from '../../compendium/presenters/featureLabels';
 import { AdjustmentsSection } from '../adjustments/AdjustmentsSection';
-import { comradeTargets, ownCastTargets } from '../spells/spellsPresenter';
+import { castTargetsOf } from '../inventory/itemUseContext';
 import { FeatureControls } from './FeatureControls';
 import { featureControlsOf } from './featureControlsPresenter';
 import { featureGroupsOf, featuresInGroup, SHEET_PARAM, SHEET_TABS } from './sheetPresenter';
@@ -38,8 +38,6 @@ export function FeaturesTab(props: FeatureListProps) {
 interface FeatureListProps {
   readonly view: CharacterView;
   readonly group: CharacterFeatureGroup | null;
-  /** Die anderen Helden des Abenteuers als mögliche Ziele; nur für den Besitzer geladen */
-  readonly comrades: readonly ComradeView[];
 }
 
 function FeatureList(props: FeatureListProps) {
@@ -48,13 +46,7 @@ function FeatureList(props: FeatureListProps) {
   const base = `/characters/${view.character.id}?${SHEET_PARAM.tab}=${SHEET_TABS.features}`;
   const features = featuresInGroup(view.features, group);
   const { sheet } = view;
-  const targets =
-    sheet === null
-      ? []
-      : [
-          ...ownCastTargets(view.character, sheet, t),
-          ...props.comrades.flatMap((comrade) => comradeTargets(comrade, t)),
-        ];
+  const targets = castTargetsOf(view, t);
   return (
     <div className="space-y-4">
       <nav aria-label={t('characters.sheet.featureFilter')} className="flex flex-wrap gap-2">

@@ -24,7 +24,7 @@ import { characterSheet } from './characterSheet';
 import { characterCatalogFor } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { applySpellChange } from './spellChange';
-import { type SpellcastingContext, spellcastingContext } from './spellcastingContext';
+import { type SpellcastingContext, spellcastingContextOf } from './spellcastingContext';
 
 /** Zauber, die mit der neuen Stufe in die aufsteigende Klasse kommen bzw. getauscht werden (Kennungen) */
 export interface LevelUpSpells {
@@ -44,10 +44,8 @@ export class LevelUpCharacter {
   constructor(private readonly deps: CompendiumDeps & { readonly clock: Clock }) {}
 
   async execute(input: LevelUpCharacterInput): Promise<void> {
-    const [context, { features }] = await Promise.all([
-      spellcastingContext(this.deps, input.actorId),
-      visibleCompendium(this.deps, { viewerId: input.actorId }),
-    ]);
+    const { features, spells: known } = await visibleCompendium(this.deps, { viewerId: input.actorId });
+    const context = spellcastingContextOf(this.deps.catalog, known);
     await this.deps.unitOfWork.run(async (repositories) => {
       const { characters } = repositories;
       const character = await loadOwnCharacter(characters, input);

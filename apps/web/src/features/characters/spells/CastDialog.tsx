@@ -3,6 +3,8 @@
 import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useJson } from '../../shared/useJson';
 import {
   ChargesLeft,
   ChoicePicker,
@@ -20,10 +22,12 @@ import {
   type CastDialogModel,
   type CastEntryModel,
   type CastTarget,
+  type CastTargets,
   endsConcentration,
   healingPrefillOf,
   initialTargetIds,
   maximumTargetsOf,
+  needsComrades,
   reachableTargets,
 } from './spellsPresenter';
 import { summonableCreatures, summonMaximumOf } from './summonPresenter';
@@ -34,7 +38,7 @@ interface CastFormProps {
   readonly characterId: string;
   readonly entry: CastEntryModel;
   readonly dialog: CastDialogModel;
-  readonly targets: readonly CastTarget[];
+  readonly targets: CastTargets;
   readonly concentratingOn: string | null;
   /** Standard: „Wirken“; Merkmale werden ausgelöst, Tränke getrunken */
   readonly triggerLabel?: string;
@@ -75,20 +79,52 @@ export function OpenedCastDialog(
   );
 }
 
-function CastDialogContent(props: CastFormProps & { readonly onDone: () => void }) {
+interface CastContentProps extends CastFormProps {
+  readonly onDone: () => void;
+}
+
+function CastDialogContent(props: CastContentProps) {
+  const { entry, dialog, targets } = props;
   return (
     <DialogContent className="flex max-h-[90vh] flex-col gap-3.5 overflow-y-auto border-buff-border sm:max-w-xl">
-      <CastForm {...props} />
+      <div className="pr-8">
+        <DialogTitle className="font-display text-xl">{entry.name}</DialogTitle>
+        <DialogDescription>{dialog.summary}</DialogDescription>
+      </div>
+      {needsComrades(dialog, targets) ? (
+        <CastFormWithComrades {...props} />
+      ) : (
+        <CastForm {...props} candidates={targets.own} />
+      )}
     </DialogContent>
   );
 }
 
+/** Lädt die Seite neu (Live-Abgleich), kommen mit den eigenen Zielen auch die Kameraden frisch. */
+function CastFormWithComrades(props: CastContentProps) {
+  const t = useTranslations('characters.spells');
+  const { characterId, targets } = props;
+  const comrades = useJson<readonly CastTarget[]>(`/api/characters/${characterId}/comrades`, targets.own);
+  switch (comrades.status) {
+    case 'loading':
+      return <Skeleton role="status" aria-label={t('targetsLoading')} className="h-28 rounded-xl" />;
+    case 'failed':
+      return (
+        <p role="alert" className="text-sm text-destructive">
+          {t('targetsFailed')}
+        </p>
+      );
+    case 'loaded':
+      return <CastForm {...props} candidates={[...targets.own, ...comrades.data]} />;
+  }
+}
+
 /** Lebt nur, solange der Dialog offen ist: Beim nächsten Öffnen beginnt die Auswahl neu. */
-function CastForm(props: CastFormProps & { readonly onDone: () => void }) {
+function CastForm(props: CastContentProps & { readonly candidates: readonly CastTarget[] }) {
   const t = useTranslations('characters.spells');
   const { entry, dialog, characterId } = props;
   const { options } = entry;
-  const targets = reachableTargets(dialog, { targets: props.targets, characterId });
+  const targets = reachableTargets(dialog, { targets: props.candidates, characterId });
   const [option, setOption] = useState(options.find(isOptionAvailable));
   const [targetIds, setTargetIds] = useState(initialTargetIds(dialog, targets));
   const [healing, setHealing] = useState(healingPrefillOf(dialog, entry.level, option));
@@ -108,10 +144,6 @@ function CastForm(props: CastFormProps & { readonly onDone: () => void }) {
   };
   return (
     <>
-      <div className="pr-8">
-        <DialogTitle className="font-display text-xl">{entry.name}</DialogTitle>
-        <DialogDescription>{dialog.summary}</DialogDescription>
-      </div>
       {dialog.targets !== null && (
         <TargetPicker
           targets={targets}
@@ -163,12 +195,11 @@ function CastForm(props: CastFormProps & { readonly onDone: () => void }) {
 
 /** Platz bzw. Grad wählen, wirken; darunter, ob das eine andere Konzentration beendet */
 function CastFooter(
-  props: CastFormProps & {
+  props: CastContentProps & {
     readonly option: CastOption | undefined;
     readonly onChoose: (option: CastOption) => void;
     readonly change: StateChange;
     readonly blocked: boolean;
-    readonly onDone: () => void;
   },
 ) {
   const t = useTranslations('characters.spells');

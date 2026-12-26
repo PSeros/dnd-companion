@@ -1,4 +1,4 @@
-import type { CharacterView, ComradeView } from '@dnd/application';
+import type { CharacterView } from '@dnd/application';
 import { PackagePlus } from 'lucide-react';
 import type { Route } from 'next';
 import { Link } from '@/components/link/Link';
@@ -21,8 +21,6 @@ export interface InventoryTabInput {
   readonly bases: readonly BaseOption[];
   /** Zauber der Regelversion für Zauberschriftrollen; nur für den Besitzer geladen */
   readonly scrollSpells: readonly ScrollSpellOption[];
-  /** Die anderen Helden des Abenteuers als Ziele; nur für den Besitzer geladen */
-  readonly comrades: readonly ComradeView[];
 }
 
 /** Kacheln je Behälter links, die große Gegenstandskarte rechts; darüber Münzen, Traglast und Einstimmung */
@@ -72,7 +70,7 @@ export function InventoryTab(props: { readonly view: CharacterView; readonly inp
               characterId={characterId}
               card={card}
               editable={view.access === 'owner'}
-              targets={castTargetsOf(view, input.comrades, t)}
+              targets={castTargetsOf(view, t)}
               concentratingOn={view.character.state.concentratingOn}
             />
           </div>

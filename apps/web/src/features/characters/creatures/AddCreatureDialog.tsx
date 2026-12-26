@@ -1,19 +1,24 @@
 'use client';
 
-import { matchesSearch } from '@dnd/domain';
+import { type Edition, matchesSearch } from '@dnd/domain';
 import { Heart, PawPrint, Plus, Shield, Star } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { useState } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
+import { useJson } from '../../shared/useJson';
 import { MovementSpeeds } from '../../compendium/components/MovementSpeeds';
 import { useSheetEditable } from '../sheet/SheetAccess';
 import { ChangeButton, type SheetRequest } from '../spells/ChangeButton';
 import type { FormTileModel } from '../wildShape/wildShapePresenter';
 
 type CreatureTarget = 'wildShape' | 'companions';
+
+/** Erlaubte Gestalten stehen fest; das ganze Bestiarium lädt der Dialog erst beim Öffnen. */
+type CreatureOptions = readonly FormTileModel[] | { readonly allOf: Edition };
 
 const NAMESPACE = { wildShape: 'characters.wildShape', companions: 'characters.companions' } as const;
 
@@ -34,7 +39,7 @@ function toggleRequest(
 export function AddCreatureDialog(props: {
   readonly characterId: string;
   readonly target: CreatureTarget;
-  readonly options: readonly FormTileModel[];
+  readonly options: CreatureOptions;
   readonly rememberedIds: readonly string[];
   /** null = Favoriten ohne Obergrenze (2014) */
   readonly limit: number | null;
@@ -48,7 +53,18 @@ export function AddCreatureDialog(props: {
   }
   const remembered = new Set(props.rememberedIds);
   const full = props.limit !== null && remembered.size >= props.limit;
-  const options = props.options.filter((option) => query.trim() === '' || matchesSearch(option.name, query));
+  const row = (option: FormTileModel) => (
+    <OptionRow
+      key={option.id}
+      characterId={props.characterId}
+      target={props.target}
+      option={option}
+      remembered={remembered.has(option.id)}
+      favorites={props.limit === null}
+      full={full}
+      onTransformed={() => setOpen(false)}
+    />
+  );
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
@@ -67,25 +83,57 @@ export function AddCreatureDialog(props: {
           placeholder={t('searchPlaceholder')}
         />
         <ul className="grid min-h-0 flex-1 content-start gap-1.5 overflow-y-auto">
-          {options.length === 0 && <li className="text-sm text-muted-foreground">{t('empty')}</li>}
-          {options.map((option) => (
-            <OptionRow
-              key={option.id}
-              characterId={props.characterId}
-              target={props.target}
-              option={option}
-              remembered={remembered.has(option.id)}
-              favorites={props.limit === null}
-              full={full}
-              onTransformed={() => setOpen(false)}
-            />
-          ))}
+          {'allOf' in props.options ? (
+            <LoadedOptions edition={props.options.allOf} query={query} empty={t('empty')} row={row} />
+          ) : (
+            <MatchingOptions options={props.options} query={query} empty={t('empty')} row={row} />
+          )}
         </ul>
         <DialogClose asChild>
           <Button className="self-end">{t('done')}</Button>
         </DialogClose>
       </DialogContent>
     </Dialog>
+  );
+}
+
+interface OptionListProps {
+  readonly query: string;
+  readonly empty: string;
+  readonly row: (option: FormTileModel) => ReactNode;
+}
+
+function LoadedOptions(props: OptionListProps & { readonly edition: Edition }) {
+  const t = useTranslations('characters.companions');
+  const creatures = useJson<readonly FormTileModel[]>(`/api/creatures?edition=${props.edition}`);
+  switch (creatures.status) {
+    case 'loading':
+      return (
+        <li>
+          <Skeleton role="status" aria-label={t('loading')} className="h-40 rounded-xl" />
+        </li>
+      );
+    case 'failed':
+      return (
+        <li>
+          <p role="alert" className="text-sm text-destructive">
+            {t('loadFailed')}
+          </p>
+        </li>
+      );
+    case 'loaded':
+      return <MatchingOptions {...props} options={creatures.data} />;
+  }
+}
+
+function MatchingOptions(props: OptionListProps & { readonly options: readonly FormTileModel[] }) {
+  const matching = props.options.filter(
+    (option) => props.query.trim() === '' || matchesSearch(option.name, props.query),
+  );
+  return matching.length === 0 ? (
+    <li className="text-sm text-muted-foreground">{props.empty}</li>
+  ) : (
+    matching.map(props.row)
   );
 }
 

@@ -1,5 +1,6 @@
 import { type Character, type Edition, resolveBuild, type Spell, type UserId } from '@dnd/domain';
-import { type CompendiumDeps, type CompendiumScope, visibleCompendium } from '../compendium/visibleCompendium';
+import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
+import type { CompendiumCatalog } from '../ports/compendiumCatalog';
 import { buildCatalogFor } from './buildOptions';
 
 export interface SpellcastingContext {
@@ -12,12 +13,16 @@ export interface SpellcastingContext {
 
 /** Was Zauber-Änderungen brauchen; wird vor der Transaktion des Charakters geladen. */
 export async function spellcastingContext(deps: CompendiumDeps, ownerId: UserId): Promise<SpellcastingContext> {
-  const { spells } = await visibleCompendium(deps, { viewerId: ownerId });
+  return spellcastingContextOf(deps.catalog, (await visibleCompendium(deps, { viewerId: ownerId })).spells);
+}
+
+/** Dasselbe aus schon geladenen Zaubern */
+export function spellcastingContextOf(catalog: CompendiumCatalog, spells: readonly Spell[]): SpellcastingContext {
   return {
-    spellOf: lookupById(spells),
+    spellOf: spellLookupOf(spells),
     spellNamed: (edition) => (name) => spells.find((spell) => spell.name === name && spell.edition === edition) ?? null,
     spellcastingClassNames: async (character) => {
-      const resolved = resolveBuild(character.build, await buildCatalogFor(deps.catalog, character.edition));
+      const resolved = resolveBuild(character.build, await buildCatalogFor(catalog, character.edition));
       return resolved.classes.flatMap(({ characterClass }) =>
         characterClass === null || characterClass.spellcasting === null ? [] : [characterClass.name],
       );
@@ -25,18 +30,8 @@ export async function spellcastingContext(deps: CompendiumDeps, ownerId: UserId)
   };
 }
 
-/** Zauber nach Kennung, wie sie der Betrachter sieht; ohne Bedarf wird nichts geladen und nichts gefunden. */
-export async function spellLookupFor(
-  deps: CompendiumDeps,
-  scope: CompendiumScope & { readonly needed: boolean },
-): Promise<(edition: Edition) => (id: string) => Spell | null> {
-  if (!scope.needed) {
-    return () => () => null;
-  }
-  return lookupById((await visibleCompendium(deps, scope)).spells);
-}
-
-function lookupById(spells: readonly Spell[]): (edition: Edition) => (id: string) => Spell | null {
+/** Zauber einer Regelversion nach Kennung */
+export function spellLookupOf(spells: readonly Spell[]): (edition: Edition) => (id: string) => Spell | null {
   const byId = new Map(spells.map((spell) => [spell.id, spell]));
   return (edition) => (id) => {
     const spell = byId.get(id);

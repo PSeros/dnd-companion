@@ -1,5 +1,5 @@
-import type { CharacterView, ComradeView } from '@dnd/application';
-import { type CastTarget, comradeTargets, ownCastTargets } from '../spells/spellsPresenter';
+import type { CharacterView } from '@dnd/application';
+import { type CastTargets, ownCastTargets } from '../spells/spellsPresenter';
 import type { ItemUseContext } from './itemPowersPresenter';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -16,10 +16,11 @@ export function itemUseContextOf(view: CharacterView, t: Translate): ItemUseCont
   };
 }
 
-/** Der eigene Charakter mit seinen Wesen und die Kameraden des Abenteuers */
-export function castTargetsOf(view: CharacterView, comrades: readonly ComradeView[], t: Translate): CastTarget[] {
+/** Der eigene Charakter mit seinen Wesen; Kameraden gibt es nur im Abenteuer. */
+export function castTargetsOf(view: CharacterView, t: Translate): CastTargets {
   const { sheet } = view;
-  return sheet === null
-    ? []
-    : [...ownCastTargets(view.character, sheet, t), ...comrades.flatMap((comrade) => comradeTargets(comrade, t))];
+  return {
+    own: sheet === null ? [] : ownCastTargets(view.character, sheet, t),
+    hasComrades: sheet !== null && view.campaign !== null,
+  };
 }

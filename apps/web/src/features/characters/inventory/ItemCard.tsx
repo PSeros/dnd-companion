@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils';
 import { MAX_PIPS } from '../sheet/pipLimits';
 import { EditableOnly } from '../sheet/SheetAccess';
 import { UsePips } from '../sheet/UsePips';
-import type { CastTarget } from '../spells/spellsPresenter';
+import type { CastTargets } from '../spells/spellsPresenter';
 import { InventoryButton } from './InventoryButton';
 import { PILL_BUTTON, STEPPER_BUTTON } from './inventoryStyles';
 import type { ItemCardModel } from './itemCardPresenter';
@@ -21,7 +21,7 @@ export function ItemCard(props: {
   readonly characterId: string;
   readonly card: ItemCardModel;
   readonly editable: boolean;
-  readonly targets: readonly CastTarget[];
+  readonly targets: CastTargets;
   readonly concentratingOn: string | null;
 }) {
   const { card, characterId } = props;
@@ -101,7 +101,7 @@ function ChargesSection(props: {
 function PowersSection(props: {
   readonly characterId: string;
   readonly card: ItemCardModel;
-  readonly targets: readonly CastTarget[];
+  readonly targets: CastTargets;
   readonly concentratingOn: string | null;
 }) {
   const t = useTranslations('characters.inventory');

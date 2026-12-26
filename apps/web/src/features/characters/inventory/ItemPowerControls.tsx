@@ -20,13 +20,13 @@ import { parseAmount } from '../hitPoints/numberInput';
 import { changeStateAction } from '../spells/actions';
 import { ChangeButton } from '../spells/ChangeButton';
 import { itemUseOf } from '../spells/castOptions';
-import type { CastTarget } from '../spells/spellsPresenter';
+import type { CastTargets } from '../spells/spellsPresenter';
 import { changeInventoryAction } from './actions';
 import type { ItemPowerModel, ItemToggleModel } from './itemPowersPresenter';
 
 export interface PowerTargets {
   readonly characterId: string;
-  readonly targets: readonly CastTarget[];
+  readonly targets: CastTargets;
   readonly concentratingOn: string | null;
 }
 

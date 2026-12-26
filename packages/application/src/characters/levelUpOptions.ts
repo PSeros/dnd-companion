@@ -2,7 +2,7 @@ import type { Character, CharacterId, Feature, UserId } from '@dnd/domain';
 import { type FeatureSummary, featureSummary } from '../compendium/searchFeatures';
 import type { SpellSummary } from '../compendium/searchSpells';
 import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
-import { type BuildOptions, ListBuildOptions } from './buildOptions';
+import { type BuildOptions, buildOptionsOf } from './buildOptions';
 import { characterCatalogFor } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
 
@@ -27,14 +27,11 @@ export class GetLevelUpOptions {
       return { character: own, catalog: await characterCatalogFor(this.deps.catalog, repositories, own) };
     });
     const { edition } = character;
-    const [build, { features, spells }] = await Promise.all([
-      new ListBuildOptions(this.deps).execute({ viewerId: input.actorId, edition }),
-      visibleCompendium(this.deps, { viewerId: input.actorId }),
-    ]);
+    const { features, spells } = await visibleCompendium(this.deps, { viewerId: input.actorId });
     const inEdition = <T extends { readonly edition: string }>(entry: T) => entry.edition === edition;
     return {
       character,
-      build: { ...build, catalog },
+      build: buildOptionsOf(catalog, { edition, features }),
       feats: features.filter((feature) => inEdition(feature) && feature.kind === 'feat'),
       classFeatures: features
         .filter(

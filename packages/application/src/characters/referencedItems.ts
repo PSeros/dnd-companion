@@ -22,10 +22,7 @@ export async function referencedItems(
   const homebrewIds = unique(characters.flatMap((character) => referencedHomebrewItemIds(character.inventory)));
   const [campaignItems, homebrew] = await Promise.all([
     campaignIds.length === 0 ? [] : repositories.campaignItems.findByIds(campaignIds),
-    Promise.all(homebrewIds.map((id) => repositories.homebrew.findById(id))),
+    homebrewIds.length === 0 ? [] : repositories.homebrew.findByIds(homebrewIds),
   ]);
-  return [
-    ...campaignItems.map(itemOfCampaignItem),
-    ...homebrew.flatMap((entry) => (entry === null ? [] : (homebrewItem(entry) ?? []))),
-  ];
+  return [...campaignItems.map(itemOfCampaignItem), ...homebrew.flatMap((entry) => homebrewItem(entry) ?? [])];
 }

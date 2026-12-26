@@ -46,12 +46,6 @@ describe('Favoriten sind die Liste', () => {
     await expect(change({ kind: 'favorite', creatureId: WOLF_2024 })).rejects.toThrow(CompendiumEntryNotFoundError);
   });
 
-  it('Given ein Charakter nach 2014, When die Liste entsteht, Then bietet sie nur Kreaturen von 2014 an', async () => {
-    const { view } = await aCharacterAfter();
-
-    expect((await view()).companionRoster.options.map(({ id }) => id)).toEqual([WOLF]);
-  });
-
   it('Given ein Favorit, When er entfernt wird, Then ist die Liste leer', async () => {
     const { change, favorites } = await aCharacterAfter(favorite);
 
@@ -138,7 +132,7 @@ describe('Bund eines Tiergefährten', () => {
 
   it('Given das Merkmal, When ein Wolf mit Bund gerufen wird, Then bekommt er den Übungsbonus auf die RK', async () => {
     const { change, view } = await aBondedCharacter();
-    const armorClass = (await view()).companionRoster.options[0]?.armorClass ?? 0;
+    const { armorClass } = aMonster({ name: 'Wolf' });
 
     await change(callBonded);
 

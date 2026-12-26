@@ -11,10 +11,10 @@ import {
   withInventory,
 } from '@dnd/domain';
 import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
-import { type CopyChoice, needsSpells, receiveItem } from '../characters/inventoryChange';
+import { type CopyChoice, receiveItem } from '../characters/inventoryChange';
 import { referencedItems } from '../characters/referencedItems';
-import { spellLookupFor } from '../characters/spellcastingContext';
-import { type CompendiumDeps, visibleItems } from '../compendium/visibleCompendium';
+import { spellLookupOf } from '../characters/spellcastingContext';
+import { type CompendiumDeps, visibleCompendium } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
@@ -41,8 +41,7 @@ export class GiveItem {
   async execute(input: GiveItemInput): Promise<void> {
     // Die SL gibt auch eigenes Homebrew, das sie (noch) nicht geteilt hat; der Charakter behält es über die Kennung.
     const scope = { viewerId: input.actorId, campaignId: input.campaignId };
-    const catalogItems = await visibleItems(this.deps, scope);
-    const spellOf = await spellLookupFor(this.deps, { ...scope, needed: needsSpells(input.copy) });
+    const { items: catalogItems, spells } = await visibleCompendium(this.deps, scope);
     await this.deps.unitOfWork.run(async (repositories) => {
       const { campaigns, characters, campaignItems } = repositories;
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
@@ -61,7 +60,7 @@ export class GiveItem {
         items,
         resolve: entryResolver((id) => items.get(id) ?? null, character.edition),
         ids: this.deps.ids,
-        spellById: spellOf(character.edition),
+        spellById: spellLookupOf(spells)(character.edition),
       });
       await characters.save(withInventory(character, received, this.deps.clock.now()));
     });

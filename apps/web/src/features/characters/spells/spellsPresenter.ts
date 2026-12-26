@@ -120,6 +120,13 @@ export interface CastTarget {
   readonly dashed: boolean;
 }
 
+/** Wen ein Dialog zur Wahl stellt; die Kameraden lädt er erst beim Öffnen. */
+export interface CastTargets {
+  /** Der eigene Charakter und seine Wesen */
+  readonly own: readonly CastTarget[];
+  readonly hasComrades: boolean;
+}
+
 export interface SpellRowModel {
   /** Ein Zauber kann für zwei Klassen dastehen – erst mit der Klasse eindeutig. */
   readonly key: string;
@@ -355,6 +362,11 @@ export function healingPrefillOf(dialog: CastDialogModel, level: number, option:
   return prefill === null
     ? ''
     : String(prefill + (dialog.healing?.perSlotAbove ?? 0) * slotsAbove(castLevelOf(level, option)));
+}
+
+/** Nur wer auf andere wirken kann, braucht die Kameraden. */
+export function needsComrades(dialog: CastDialogModel, targets: CastTargets): boolean {
+  return targets.hasComrades && dialog.targets !== null && dialog.targets.self !== true;
 }
 
 /** Reichweite „Selbst“ lässt nur den eigenen Charakter als Ziel zu. */

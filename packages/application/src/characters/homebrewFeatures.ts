@@ -1,4 +1,13 @@
-import { type BuildCatalog, type Character, type Feature, homebrewFeature, type Item } from '@dnd/domain';
+import {
+  type BuildCatalog,
+  type CampaignId,
+  type Character,
+  type Feature,
+  type HomebrewEntry,
+  homebrewFeature,
+  isHomebrewVisibleTo,
+  type Item,
+} from '@dnd/domain';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
 import type { Repositories } from '../ports/unitOfWork';
 import { buildCatalogFor } from './buildOptions';
@@ -30,18 +39,31 @@ export async function homebrewFeaturesOf(
   repositories: Pick<Repositories, 'homebrew'>,
   characters: readonly Character[],
 ): Promise<Feature[]> {
-  const viewers = new Map(characters.map((character) => [viewerKey(character), character]));
-  const found = await Promise.all(
-    [...viewers.values()].map(async (character) => {
-      const entries = await repositories.homebrew.findVisible({
-        userId: character.ownerId,
-        campaignIds: character.campaignId === null ? [] : [character.campaignId],
-      });
-      return entries.filter((entry) => entry.edition === character.edition);
-    }),
-  );
-  const unique = new Map(found.flat().map((entry) => [entry.id, entry]));
-  return [...unique.values()].flatMap((entry) => homebrewFeature(entry) ?? []);
+  if (characters.length === 0) {
+    return [];
+  }
+  const entries = await repositories.homebrew.findVisible({
+    ownerIds: [...new Set(characters.map((character) => character.ownerId))],
+    campaignIds: [...new Set(characters.flatMap(campaignIdsOf))],
+  });
+  return homebrewFeaturesFrom(entries, characters);
+}
+
+/** Dieselben Merkmale aus schon geladenen Einträgen */
+export function homebrewFeaturesFrom(entries: readonly HomebrewEntry[], characters: readonly Character[]): Feature[] {
+  return entries
+    .filter((entry) =>
+      characters.some(
+        (character) =>
+          entry.edition === character.edition &&
+          isHomebrewVisibleTo(entry, { userId: character.ownerId, campaignIds: campaignIdsOf(character) }),
+      ),
+    )
+    .flatMap((entry) => homebrewFeature(entry) ?? []);
+}
+
+function campaignIdsOf(character: Character): CampaignId[] {
+  return character.campaignId === null ? [] : [character.campaignId];
 }
 
 /** Der Katalog eines Charakters: SRD und Pakete seiner Regelversion samt dem Homebrew, mit dem er rechnet */
@@ -60,8 +82,4 @@ export async function characterCatalogFor(
 /** Der Katalog samt den Homebrew-Merkmalen aus `homebrewFeaturesOf` */
 export function withHomebrewFeatures(catalog: BuildCatalog, features: readonly Feature[]): BuildCatalog {
   return { ...catalog, features: [...catalog.features, ...features] };
-}
-
-function viewerKey(character: Character): string {
-  return `${character.ownerId}|${character.campaignId ?? ''}|${character.edition}`;
 }

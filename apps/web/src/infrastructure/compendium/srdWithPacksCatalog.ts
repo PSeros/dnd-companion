@@ -44,9 +44,9 @@ export function srdBase(srd: typeof Content): SrdBase {
   };
 }
 
-interface Catalog {
-  readonly srd: SrdBase;
-  readonly packs: LoadedContentPacks;
+/** Alle Listen eines Paketstands; unveränderlich, deshalb genügt es, sie einmal je Stand zu berechnen. */
+interface Catalog extends SrdBase {
+  readonly packs: readonly ContentPack[];
 }
 
 /** So lange gelten geladene Pakete, bevor die Datenbank wieder nach einem neuen Stand gefragt wird. */
@@ -59,61 +59,46 @@ const PACK_REFRESH_MS = 30_000;
  */
 export class SrdWithPacksCatalog implements CompendiumCatalog {
   private srd: Promise<SrdBase> | undefined;
-  private loadedPacks: { readonly revision: string; readonly packs: LoadedContentPacks } | undefined;
-  private currentPacks: Promise<LoadedContentPacks> | undefined;
+  private loaded: { readonly revision: string; readonly catalog: Catalog } | undefined;
+  private current: Promise<Catalog> | undefined;
   private nextPackCheck = 0;
 
   constructor(private readonly deps: { readonly store: ContentPackStore; readonly clock: Clock }) {}
 
   async spells(): Promise<readonly Spell[]> {
-    const { srd, packs } = await this.load();
-    return keepingSpellMechanics(srd.spells, overlayEntries(srd.spells, packs.spells));
+    return (await this.upToDate()).spells;
   }
 
   async features(): Promise<readonly Feature[]> {
-    const { srd, packs } = await this.load();
-    return keepingMechanics(srd.features, overlayEntries(srd.features, packs.features));
+    return (await this.upToDate()).features;
   }
 
   async conditions(): Promise<readonly ConditionRule[]> {
-    return (await this.load()).srd.conditions;
+    return (await this.upToDate()).conditions;
   }
 
-  /** Neue Klassen können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
   async classes(): Promise<readonly ClassDescription[]> {
-    return (await this.load()).srd.classes;
+    return (await this.upToDate()).classes;
   }
 
   async species(): Promise<readonly Species[]> {
-    const { srd, packs } = await this.load();
-    return overlayEntries(srd.species, packs.species);
+    return (await this.upToDate()).species;
   }
 
   async backgrounds(): Promise<readonly Background[]> {
-    const { srd, packs } = await this.load();
-    return overlayEntries(srd.backgrounds, packs.backgrounds);
+    return (await this.upToDate()).backgrounds;
   }
 
   async items(): Promise<readonly Item[]> {
-    const { srd, packs } = await this.load();
-    return overlayEntries(srd.items, {
-      ...packs.items,
-      entries: packs.items.entries.map((item) => withBaseStats(item, srd.items)),
-    });
+    return (await this.upToDate()).items;
   }
 
-  /** Monster können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
   async monsters(): Promise<readonly Monster[]> {
-    return (await this.load()).srd.monsters;
+    return (await this.upToDate()).monsters;
   }
 
   async packs(): Promise<readonly ContentPack[]> {
-    return (await this.load()).packs.packs;
-  }
-
-  private async load(): Promise<Catalog> {
-    const [srd, packs] = await Promise.all([this.loadSrd(), this.packsUpToDate()]);
-    return { srd, packs };
+    return (await this.upToDate()).packs;
   }
 
   private loadSrd(): Promise<SrdBase> {
@@ -122,45 +107,67 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
   }
 
   /** Höchstens eine Nachfrage pro Intervall; schlägt sie fehl, fragt die nächste Anfrage erneut. */
-  private packsUpToDate(): Promise<LoadedContentPacks> {
+  private upToDate(): Promise<Catalog> {
     const now = this.deps.clock.now().getTime();
-    if (this.currentPacks === undefined || now >= this.nextPackCheck) {
+    if (this.current === undefined || now >= this.nextPackCheck) {
       this.nextPackCheck = now + PACK_REFRESH_MS;
-      this.currentPacks = this.refreshPacks().catch((error: unknown) => {
+      this.current = this.refresh().catch((error: unknown) => {
         this.nextPackCheck = 0;
         throw error;
       });
     }
-    return this.currentPacks;
+    return this.current;
   }
 
-  private async refreshPacks(): Promise<LoadedContentPacks> {
+  private async refresh(): Promise<Catalog> {
     const revision = await this.deps.store.revision();
-    if (this.loadedPacks?.revision === revision) {
-      return this.loadedPacks.packs;
+    if (this.loaded?.revision === revision) {
+      return this.loaded.catalog;
     }
+    const srd = await this.loadSrd();
     const packs = combineContentPacks((await this.deps.store.folders()).map(parseContentPack));
-    logProblems([...packs.problems, ...replacementProblems(packs, await this.loadSrd())]);
-    this.loadedPacks = { revision, packs };
-    return packs;
+    logProblems([...packs.problems, ...replacementProblems(packs, srd)]);
+    const catalog = catalogOf(srd, packs);
+    this.loaded = { revision, catalog };
+    return catalog;
   }
 }
 
+/** Klassen, Zustände und Monster können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
+function catalogOf(srd: SrdBase, packs: LoadedContentPacks): Catalog {
+  const withBaseStats = baseStatsFrom(srd.items);
+  return {
+    ...srd,
+    spells: keepingSpellMechanics(srd.spells, overlayEntries(srd.spells, packs.spells)),
+    features: keepingMechanics(srd.features, overlayEntries(srd.features, packs.features)),
+    species: overlayEntries(srd.species, packs.species),
+    backgrounds: overlayEntries(srd.backgrounds, packs.backgrounds),
+    items: overlayEntries(srd.items, { ...packs.items, entries: packs.items.entries.map(withBaseStats) }),
+    packs: packs.packs,
+  };
+}
+
 /** Paketgegenstände mit `base` übernehmen Werte und Gewicht der genannten Waffe oder Rüstung aus dem SRD. */
-function withBaseStats(item: Item, srdItems: readonly Item[]): Item {
-  if (item.variant === null || item.weapon !== null || item.armor !== null) {
-    return item;
+function baseStatsFrom(srdItems: readonly Item[]): (item: Item) => Item {
+  const bases = new Map<string, Item>();
+  for (const item of srdItems) {
+    for (const key of [item.slug, normalizeSearchText(item.name)]) {
+      const baseKey = `${item.edition}:${key}`;
+      if (item.rarity === null && !bases.has(baseKey)) {
+        bases.set(baseKey, item);
+      }
+    }
   }
-  const wanted = normalizeSearchText(item.variant);
-  const base = srdItems.find(
-    (candidate) =>
-      candidate.edition === item.edition &&
-      candidate.rarity === null &&
-      (candidate.slug === item.variant || normalizeSearchText(candidate.name) === wanted),
-  );
-  return base === undefined
-    ? item
-    : { ...item, weapon: base.weapon, armor: base.armor, weight: item.weight ?? base.weight };
+  return (item) => {
+    if (item.variant === null || item.weapon !== null || item.armor !== null) {
+      return item;
+    }
+    const base =
+      bases.get(`${item.edition}:${item.variant}`) ?? bases.get(`${item.edition}:${normalizeSearchText(item.variant)}`);
+    return base === undefined
+      ? item
+      : { ...item, weapon: base.weapon, armor: base.armor, weight: item.weight ?? base.weight };
+  };
 }
 
 function logProblems(problems: readonly ContentPackProblem[]) {
