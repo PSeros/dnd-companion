@@ -2,6 +2,7 @@ import type { Ability, AbilityScores } from '../abilities/abilityScore';
 import type { Edition } from '../campaign/edition';
 import type { DamageType } from '../combat/damage';
 import type { Skill } from '../proficiency/skill';
+import type { CharacterClass } from './characterClass';
 import type { ContentSource } from './contentSource';
 import type { CreatureSize } from './creatureSize';
 
@@ -58,6 +59,16 @@ export interface MonsterTrait {
 export interface MonsterSkill {
   readonly skill: Skill;
   readonly bonus: number;
+}
+
+/**
+ * Das Wesen wächst mit dem, der es ruft (Urtiere des Waldläufers): TP = `hitPoints` + Klassenstufe ×
+ * `hitPointsPerLevel`, dazu Übungsbonus, Zauberangriff und Zauber-SG. Der Wertekasten selbst nennt feste Beispielwerte.
+ */
+export interface CreatureScaling {
+  readonly characterClass: CharacterClass;
+  readonly hitPoints: number;
+  readonly hitPointsPerLevel: number;
 }
 
 /** Ein Wertekasten aus dem Bestiarium – Monster, Tiere und Nichtspielercharaktere */
@@ -119,6 +130,8 @@ export interface Monster {
   readonly legendaryActions: readonly MonsterTrait[];
   /** Hintergrund als Markdown; leer, wenn das Regelwerk keinen hat */
   readonly description: string;
+  /** Fehlt bei Wesen mit festen Werten */
+  readonly scaling?: CreatureScaling;
 }
 
 /** Ein Wertekasten ohne Kennung, Quelle und Regelversion – die vergibt, wer ihn einsetzt (z. B. ein Kampf). */

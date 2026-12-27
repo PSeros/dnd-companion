@@ -134,7 +134,14 @@ export const SRD51_FEATURE_MECHANICS: CuratedMechanics = {
   'Kämpfer|Durchschnaufen': {
     ...entry({
       cost: { pool: 'fighter.secondWind', amount: 1 },
-      actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 1, perSlotAbove: 0, self: true },
+          amount: 'entered',
+          roll: { dice: '1W10', perLevel: 1 },
+        },
+      ],
     }),
   },
   'Mönch|Ungerüstete Bewegung': {

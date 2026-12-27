@@ -52,9 +52,11 @@ function extraFormsOf(form: WildShapeForm, rules: WildShapeRules): ExtraForms | 
   return rules.extraForms.find((extra) => extra.names.some((candidate) => normalizeSearchText(candidate) === name));
 }
 
+/** Wesen, die mit einem Beschwörer wachsen, sind keine Tiere aus der Natur. */
 function withinLimits(form: WildShapeForm, rules: WildShapeRules): boolean {
   const { limits } = rules;
   return (
+    form.scaling === undefined &&
     (rules.creatures === 'anyCreature' || form.type === 'beast') &&
     form.challengeRating <= limits.maxChallenge &&
     (limits.flying || (form.speeds.fly ?? 0) === 0) &&

@@ -35,6 +35,7 @@ import {
   type RestContext,
   rollDeathSaveFor,
   type SlotHealing,
+  type Summoner,
   type Spell,
   spendResource,
   spendRolledHitDie,
@@ -74,6 +75,8 @@ export type StateChange =
   | { readonly kind: 'addCondition'; readonly condition: EffectCondition }
   /** Stufen dazu (> 0) oder weg (< 0) */
   | { readonly kind: 'exhaustion'; readonly delta: number }
+  /** (Heroische) Inspiration bekommen oder ausgeben; man hat sie oder nicht. */
+  | { readonly kind: 'inspiration'; readonly active: boolean }
   | { readonly kind: 'damage'; readonly amount: number }
   | { readonly kind: 'heal'; readonly amount: number }
   | { readonly kind: 'temporaryHitPoints'; readonly amount: number }
@@ -134,6 +137,8 @@ export interface StateChangeContext extends ItemContext {
   readonly features: readonly Feature[];
   /** Für Wirkungen, die mit Stufe oder Attribut wachsen; null, solange der Bogen nicht berechnet werden kann */
   readonly casterSheet: Pick<DerivedSheet, 'level' | 'abilities'> | null;
+  /** Für Wesen, die mit dem Beschwörer wachsen; null, solange der Bogen nicht berechnet werden kann */
+  readonly summoner: Summoner | null;
   /** An seinem Zug laufen Schalter mit Dauer herunter. */
   readonly characterId: string;
 }
@@ -178,6 +183,8 @@ function applyEffectOrHitPointChange(
       return addCondition(state, change.condition, context.ids.next());
     case 'exhaustion':
       return changeExhaustion(state, change.delta);
+    case 'inspiration':
+      return { ...state, inspiration: change.active };
     default:
       return applyHitPointChange(state, change, context);
   }
@@ -302,7 +309,7 @@ type EffectOrHitPointChange = Exclude<
 
 type HitPointChange = Exclude<
   EffectOrHitPointChange,
-  { readonly kind: 'endConcentration' | 'applyEffect' | 'endEffect' | 'addCondition' | 'exhaustion' }
+  { readonly kind: 'endConcentration' | 'applyEffect' | 'endEffect' | 'addCondition' | 'exhaustion' | 'inspiration' }
 >;
 
 function applyHitPointChange(state: CharacterState, change: HitPointChange, context: StateChangeContext) {

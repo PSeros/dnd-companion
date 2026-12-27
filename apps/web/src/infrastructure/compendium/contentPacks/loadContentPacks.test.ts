@@ -91,6 +91,7 @@ describe('replacementProblems', () => {
       species: [],
       backgrounds: [],
       items: [],
+      monsters: [],
     });
 
     expect(problems).toEqual([

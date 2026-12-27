@@ -49,11 +49,12 @@ export function monsterSections(document: StructuredDocument, section: Heading):
 export function monstersOf(sections: readonly MonsterSection[], source: ContentSource, edition: Edition): Monster[] {
   return sections.map((section) => {
     const slug = slugify(section.name);
-    return { id: contentId(edition, slug), slug, source, edition, name: section.name, ...parseMonster(section) };
+    return { id: contentId(edition, slug), slug, source, edition, name: section.name, ...parseStatBlock(section) };
   });
 }
 
-function parseMonster(section: MonsterSection): Omit<Monster, 'id' | 'slug' | 'source' | 'edition' | 'name'> {
+/** Ein Werteblock in der Schreibweise des SRD; wirft, wenn eine Pflichtangabe fehlt. */
+export function parseStatBlock(section: MonsterSection): Omit<Monster, 'id' | 'slug' | 'source' | 'edition' | 'name'> {
   const end = section.lines.indexOf(STAT_BLOCK_END);
   const statBlock = end === -1 ? section.lines : section.lines.slice(0, end);
   const headerEnd = statBlock.findIndex((line) => line.startsWith('**') || line.startsWith('#'));

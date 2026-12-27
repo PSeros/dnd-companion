@@ -54,7 +54,20 @@ export const SRD521_SUBCLASS_MECHANICS: CuratedMechanics = {
   'Zirkel des Landes|Beistand des Landes': {
     ...entry({
       cost: { pool: 'druid.wildShape', amount: 1 },
-      actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 1, perSlotAbove: 0 },
+          amount: 'entered',
+          roll: {
+            diceByLevel: [
+              [1, '2W6'],
+              [10, '3W6'],
+              [14, '4W6'],
+            ],
+          },
+        },
+      ],
     }),
   },
   'Zirkel des Landes|Natürliche Erholung': { ...uses(1, 'longRest') },
@@ -82,7 +95,24 @@ export const SRD521_SUBCLASS_MECHANICS: CuratedMechanics = {
   'Champion|Überlegener kritischer Treffer': { effects: [onSheet({ kind: 'criticalRange', minimum: 18 })] },
   'Krieger der Offenen Hand|Unversehrtheit des Körpers': {
     ...uses('wisdom', 'longRest'),
-    ...entry({ actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' }] }),
+    ...entry({
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 1, perSlotAbove: 0, self: true },
+          amount: 'entered',
+          roll: {
+            diceByLevel: [
+              [1, '1W6'],
+              [5, '1W8'],
+              [11, '1W10'],
+              [17, '1W12'],
+            ],
+            ability: 'wisdom',
+          },
+        },
+      ],
+    }),
   },
   'Schwur der Hingabe|Heilige Waffe': {
     ...entry({

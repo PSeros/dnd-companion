@@ -234,6 +234,7 @@ describe('Zauber in Tiergestalt', () => {
           rest: null,
           constitutionModifier: 0,
           slotHealing: null,
+          summoner: null,
           ids: { next: () => 'unbenutzt' },
           monsters: [],
           features: [],

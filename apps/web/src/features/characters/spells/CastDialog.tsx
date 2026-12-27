@@ -31,6 +31,7 @@ import {
   needsComrades,
   reachableTargets,
 } from './spellsPresenter';
+import { type DialogRoll, rollText } from './rollPresenter';
 import { summonableCreatures, summonMaximumOf } from './summonPresenter';
 import type { StateChange } from '@dnd/application';
 import type { EffectCondition } from '@dnd/domain';
@@ -132,6 +133,7 @@ function ComradesCastForm(props: CastContentProps) {
 /** Lebt nur, solange der Dialog offen ist: Beim nächsten Öffnen beginnt die Auswahl neu. */
 function CastForm(props: CastContentProps & { readonly candidates: readonly CastTarget[] }) {
   const t = useTranslations('characters.spells');
+  const tRoot = useTranslations();
   const { entry, dialog, characterId } = props;
   const { options } = entry;
   const targets = reachableTargets(dialog, { targets: props.candidates, characterId });
@@ -144,6 +146,8 @@ function CastForm(props: CastContentProps & { readonly candidates: readonly Cast
   const [variant, setVariant] = useState<string | null>(null);
   const [condition, setCondition] = useState<EffectCondition | null>(null);
   const choice = { option, targetIds, healing, temporaryHitPoints, creatureId, count, variant, condition };
+  const rollOf = (roll: DialogRoll | undefined) =>
+    roll === undefined ? null : rollText(roll, { level: entry.level, option, t: tRoot });
   const toggle = (id: string) =>
     setTargetIds(targetIds.includes(id) ? targetIds.filter((other) => other !== id) : [...targetIds, id]);
   const chooseSlot = (candidate: CastOption) => {
@@ -178,9 +182,15 @@ function CastForm(props: CastContentProps & { readonly candidates: readonly Cast
           onChoose={setCondition}
         />
       )}
-      {dialog.healing !== null && <HealingField value={healing} onChange={setHealing} />}
+      {dialog.healing !== null && (
+        <HealingField roll={rollOf(dialog.healing.roll)} value={healing} onChange={setHealing} />
+      )}
       {dialog.enteredTemporaryHitPoints && (
-        <TemporaryHitPointsField value={temporaryHitPoints} onChange={setTemporaryHitPoints} />
+        <TemporaryHitPointsField
+          roll={rollOf(dialog.temporaryHitPointsRoll)}
+          value={temporaryHitPoints}
+          onChange={setTemporaryHitPoints}
+        />
       )}
       {dialog.summon !== null && (
         <SummonFields

@@ -4,6 +4,7 @@ import {
   type EntryKey,
   type Feature,
   type Item,
+  type Monster,
   type Overlay,
   type Replacement,
   type Species,
@@ -33,12 +34,13 @@ export interface LoadedContentPacks {
   readonly species: PackOverlay<Species>;
   readonly backgrounds: PackOverlay<Background>;
   readonly items: PackOverlay<Item>;
+  readonly monsters: PackOverlay<Monster>;
   readonly problems: readonly ContentPackProblem[];
 }
 
 /** Was Pakete überlagern können: die Einträge des SRD, an deren Stelle sie treten */
 export type OverlayBase = Readonly<
-  Record<'spells' | 'features' | 'species' | 'backgrounds' | 'items', readonly EntryKey[]>
+  Record<'spells' | 'features' | 'species' | 'backgrounds' | 'items' | 'monsters', readonly EntryKey[]>
 >;
 
 const NO_ENTRIES = { entries: [], replaces: [] } as const;
@@ -50,6 +52,7 @@ export const NO_CONTENT_PACKS: LoadedContentPacks = {
   species: NO_ENTRIES,
   backgrounds: NO_ENTRIES,
   items: NO_ENTRIES,
+  monsters: NO_ENTRIES,
   problems: [],
 };
 
@@ -78,6 +81,7 @@ export function combineContentPacks(parsed: readonly ParsedContentPack[]): Loade
   const species = firstOfEach(parsed.flatMap((pack) => pack.species));
   const backgrounds = firstOfEach(parsed.flatMap((pack) => pack.backgrounds));
   const items = firstOfEach(parsed.flatMap((pack) => pack.items));
+  const monsters = firstOfEach(parsed.flatMap((pack) => pack.monsters));
   return {
     packs: parsed.flatMap((pack) => (pack.pack === null ? [] : [pack.pack])),
     spells: toOverlay(spells.kept),
@@ -85,9 +89,10 @@ export function combineContentPacks(parsed: readonly ParsedContentPack[]): Loade
     species: toOverlay(species.kept),
     backgrounds: toOverlay(backgrounds.kept),
     items: toOverlay(items.kept),
+    monsters: toOverlay(monsters.kept),
     problems: [
       ...parsed.flatMap((pack) => pack.problems),
-      ...[spells, features, species, backgrounds, items].flatMap((collection) => collection.problems),
+      ...[spells, features, species, backgrounds, items, monsters].flatMap((collection) => collection.problems),
     ],
   };
 }
@@ -100,6 +105,7 @@ export function replacementProblems(packs: LoadedContentPacks, base: OverlayBase
     ...unmatchedReplacements(base.species, packs.species.replaces),
     ...unmatchedReplacements(base.backgrounds, packs.backgrounds.replaces),
     ...unmatchedReplacements(base.items, packs.items.replaces),
+    ...unmatchedReplacements(base.monsters, packs.monsters.replaces),
   ].map(({ file, slug, edition }) => ({
     file,
     message: `replaces: „${slug}“ gibt es nach den Regeln von ${edition} nicht`,

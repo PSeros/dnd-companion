@@ -67,6 +67,10 @@ describe('parseStateChange', () => {
     expect(parseStateChange({ kind: 'exhaustion', delta: 0 })).toBeNull();
   });
 
+  it('nimmt Inspiration an', () => {
+    expect(parseStateChange({ kind: 'inspiration', active: true })).toEqual({ kind: 'inspiration', active: true });
+  });
+
   it('Given null Heilung, When geprüft wird, Then wird abgelehnt', () => {
     expect(parseStateChange({ kind: 'castSpell', spellId: '2014:x', poolId: null, healing: 0 })).toBeNull();
   });

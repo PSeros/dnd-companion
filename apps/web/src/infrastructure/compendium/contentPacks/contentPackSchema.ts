@@ -104,6 +104,7 @@ const MAX_WEIGHT_KG = 1000;
 const MAX_BONUS = 3;
 const MAX_BUNDLE = 1000;
 const MAX_ARMOR_CLASS = 30;
+const MAX_SCALED_HIT_POINTS = 100;
 
 /**
  * Werte stehen wie in den Tabellen des Regelwerks („50 GM“, „1W8 Hieb“, „Vielseitig (1W10)“). Magische Waffen und
@@ -157,6 +158,21 @@ const itemSchema = z.strictObject({
   replaces,
 });
 
+/** Der Wertekasten selbst steht unter dem Kopf, geschrieben wie im SRD. */
+const monsterSchema = z.strictObject({
+  type: z.literal('monster'),
+  name,
+  /** Wächst mit dem, der es ruft: TP = hitPoints + Klassenstufe × hitPointsPerLevel, dazu ÜB, Zauberangriff und SG */
+  scaling: z
+    .strictObject({
+      class: z.enum(CHARACTER_CLASSES),
+      hitPoints: z.int().min(0).max(MAX_SCALED_HIT_POINTS),
+      hitPointsPerLevel: z.int().min(0).max(MAX_SCALED_HIT_POINTS),
+    })
+    .optional(),
+  replaces,
+});
+
 /** Ein Eintrag pro Markdown-Datei; `type` bestimmt die übrigen Felder. */
 export const entrySchema = z.discriminatedUnion('type', [
   spellSchema,
@@ -192,6 +208,7 @@ export const entrySchema = z.discriminatedUnion('type', [
   speciesSchema,
   backgroundSchema,
   itemSchema,
+  monsterSchema,
 ]);
 
 export type PackEntry = z.infer<typeof entrySchema>;
@@ -199,7 +216,8 @@ export type SpellPackEntry = Extract<PackEntry, { type: 'spell' }>;
 export type SpeciesPackEntry = Extract<PackEntry, { type: 'species' }>;
 export type BackgroundPackEntry = Extract<PackEntry, { type: 'background' }>;
 export type ItemPackEntry = Extract<PackEntry, { type: 'item' }>;
+export type MonsterPackEntry = Extract<PackEntry, { type: 'monster' }>;
 export type FeaturePackEntry = Exclude<
   PackEntry,
-  SpellPackEntry | SpeciesPackEntry | BackgroundPackEntry | ItemPackEntry
+  SpellPackEntry | SpeciesPackEntry | BackgroundPackEntry | ItemPackEntry | MonsterPackEntry
 >;

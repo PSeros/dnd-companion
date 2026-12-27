@@ -25,7 +25,79 @@ const SPELL = file(
   'Funken regnen herab.',
 );
 
+const BEAST = [
+  'Mittelgroßes Tier, gesinnungslos',
+  '',
+  'Rüstungsklasse 15 (natürliche Rüstung)',
+  '',
+  'Trefferpunkte 20 (3W8)',
+  '',
+  'Bewegungsrate 12 m, Klettern 12 m',
+  '',
+  'STR GES KON INT WEI CHA',
+  '',
+  '14 (+2) 14 (+2) 15 (+2) 8 (−1) 14 (+2) 11 (+0)',
+  '',
+  'Sinne Dunkelsicht 18 m, Passive Wahrnehmung 12',
+  '',
+  'Sprachen −',
+  '',
+  'Herausforderungsgrad 0 (0 EP)',
+  '',
+  '**Aktionen**',
+  '',
+  '**Biss:** Nahkampfwaffenangriff: +4 auf Treffer, Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4) Hiebschaden.',
+];
+
+describe('Wertekästen', () => {
+  it('Given ein Wertekasten wie im SRD, When das Paket gelesen wird, Then steht er mit Werten und Angriff da', () => {
+    const pack = aPack([file('wertekaesten/x.md', '---', 'type: monster', 'name: Nebelwolf', '---', ...BEAST)]);
+
+    expect(pack.monsters[0]?.entry).toMatchObject({
+      id: '2024:nebelwolf',
+      type: 'beast',
+      armorClass: 15,
+      hitPoints: 20,
+      speeds: { walk: 12, climb: 12 },
+      actions: [{ name: 'Biss', attack: { attackBonus: 4, damage: [{ average: 8, dice: '1W8+4' }] } }],
+    });
+  });
+
+  it('Given ein mitwachsendes Wesen, When das Paket gelesen wird, Then kennt es Klasse und TP je Stufe', () => {
+    const scaling = 'scaling: { class: ranger, hitPoints: 5, hitPointsPerLevel: 5 }';
+    const pack = aPack([file('x.md', '---', 'type: monster', 'name: Nebelwolf', scaling, '---', ...BEAST)]);
+
+    expect(pack.monsters[0]?.entry.scaling).toEqual({
+      characterClass: 'ranger',
+      hitPoints: 5,
+      hitPointsPerLevel: 5,
+    });
+  });
+
+  it('Given ein Wertekasten ohne Pflichtangaben, When das Paket gelesen wird, Then wird die Datei gemeldet', () => {
+    const pack = aPack([file('x.md', '---', 'type: monster', 'name: Nebelwolf', '---', 'Nur Text.')]);
+
+    expect([pack.monsters, pack.problems.map((problem) => problem.file)]).toEqual([[], ['Unser Buch/x.md']]);
+  });
+});
+
 describe('parseContentPack', () => {
+  it('Given eingetippte Heilung mit roll, When das Paket gelesen wird, Then weiß der Dialog, was zu würfeln ist', () => {
+    const action =
+      '  - { targets: { allies: 1 }, heal: entered, roll: { diceByLevel: { 7: 2W8, 1: 1W8 }, ability: wisdom } }';
+    const pack = aPack([file('x.md', '---', 'type: feat', 'name: X', 'actions:', action, '---', 'Text.')]);
+
+    expect(pack.features[0]?.entry.mechanics.actions[0]).toMatchObject({
+      roll: {
+        diceByLevel: [
+          [1, '1W8'],
+          [7, '2W8'],
+        ],
+        ability: 'wisdom',
+      },
+    });
+  });
+
   it('Given ein Zauber mit Wirkung auf Ziele, When das Paket gelesen wird, Then trägt er die Mechanik', () => {
     const pack = aPack([
       file(

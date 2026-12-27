@@ -71,6 +71,21 @@ export interface TemporaryHitPointsAmount {
   readonly perSlotAbove?: number;
 }
 
+/**
+ * Was für einen eingetippten Betrag gewürfelt wird, nur zur Anzeige („3W8 + 4“). `diceByLevel` ([ab Stufe, Würfel]) und
+ * `perLevel` folgen der Klassenstufe des Merkmals; `half`: nur die Hälfte zählt (Vampirgriff).
+ */
+export interface AmountRoll {
+  readonly dice?: string;
+  readonly diceByLevel?: readonly (readonly [number, string])[];
+  readonly bonus?: number;
+  readonly perLevel?: number;
+  readonly dicePerSlotAbove?: number;
+  readonly bonusPerSlotAbove?: number;
+  readonly ability?: Ability | 'spellcasting';
+  readonly half?: true;
+}
+
 export type EffectAction = Extract<EntryAction, { readonly kind: 'effect' }>;
 export type HealAction = Extract<EntryAction, { readonly kind: 'heal' }>;
 export type TemporaryHitPointsAction = Extract<EntryAction, { readonly kind: 'temporaryHitPoints' }>;
@@ -98,11 +113,13 @@ export type EntryAction =
       readonly targets: ActionTargets;
       readonly amount: 'entered' | number;
       readonly perSlotAbove?: number;
+      readonly roll?: AmountRoll;
     }
   | {
       readonly kind: 'temporaryHitPoints';
       readonly targets: ActionTargets;
       readonly amount: TemporaryHitPointsAmount | 'entered';
+      readonly roll?: AmountRoll;
     }
   /**
    * Namen je Regelversion, aufgelöst gegen das Bestiarium. `exclusive`: Neu gewirkt ersetzt der Eintrag, was er selbst

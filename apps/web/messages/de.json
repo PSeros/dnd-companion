@@ -1262,7 +1262,10 @@
       "exhaustion": "Erschöpfung {level}",
       "exhaustionLabel": "Erschöpfung",
       "exhaustionTo": "Erschöpfung auf Stufe {level}",
-      "inspiration": "Inspiration",
+      "inspiration": {
+        "2014": "Inspiration",
+        "2024": "Heroische Inspiration"
+      },
       "conditionNames": {
         "blinded": "Blind",
         "charmed": "Bezaubert",
@@ -1466,6 +1469,8 @@
       "summons": "Ruft ein Wesen",
       "amount": "Betrag",
       "temporaryAmount": "Temporäre TP",
+      "halfOf": "Hälfte von {roll}",
+      "openModifier": "Modifikator",
       "variant": "Wahl",
       "conditionToEnd": "Endet",
       "creatures": "Wesen",
@@ -2369,7 +2374,8 @@
       "waitingForInitiative": "Initiative wird abgefragt",
       "initiativeOf": "Initiative von {name}",
       "initiative": "Initiative",
-      "roll": "Wurf",
+      "initiativeRoll": "Wurf für die Initiative",
+      "roll": "W20",
       "rollDie": "Würfeln",
       "submit": "Eintragen",
       "saved": "Eingetragen"

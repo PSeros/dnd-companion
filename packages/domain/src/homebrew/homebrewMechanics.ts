@@ -1,6 +1,7 @@
-import type { EntryAction, EntryMechanics } from '../compendium/entryMechanics';
+import type { EffectAction, EntryAction, EntryMechanics } from '../compendium/entryMechanics';
 import type { Feature } from '../compendium/feature';
 import type { EffectChange } from '../effects/effectChange';
+import { isAmountRoll } from '../spellcasting/amountRoll';
 import type { FeatureData } from './homebrewContent';
 
 const MAX_ACTIONS = 8;
@@ -71,17 +72,21 @@ function checkAction(action: EntryAction): void {
     Number.isInteger(action.targets.allies) && action.targets.allies >= 1 && action.targets.allies <= MAX_TARGETS,
     'Ziele müssen 1–99 sein',
   );
-  if (action.kind === 'effect') {
-    check(
-      (action.variants ?? []).length <= MAX_ENTRIES && (action.higherSlots ?? []).length <= MAX_ENTRIES,
-      'zu viele',
-    );
-    checkChanges([
-      ...action.changes,
-      ...(action.variants ?? []).flatMap((variant) => variant.changes),
-      ...(action.higherSlots ?? []).flatMap((slot) => slot.changes),
-    ]);
+  if (action.kind === 'heal' || action.kind === 'temporaryHitPoints') {
+    check(action.roll === undefined || isAmountRoll(action.roll), 'Würfel wie 1W8');
   }
+  if (action.kind === 'effect') {
+    checkEffect(action);
+  }
+}
+
+function checkEffect(action: EffectAction): void {
+  check((action.variants ?? []).length <= MAX_ENTRIES && (action.higherSlots ?? []).length <= MAX_ENTRIES, 'zu viele');
+  checkChanges([
+    ...action.changes,
+    ...(action.variants ?? []).flatMap((variant) => variant.changes),
+    ...(action.higherSlots ?? []).flatMap((slot) => slot.changes),
+  ]);
 }
 
 function checkCreatures(creatures: readonly string[]): void {

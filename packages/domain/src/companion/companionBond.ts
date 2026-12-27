@@ -1,8 +1,9 @@
 import { ABILITIES, abilityModifier } from '../abilities/abilityScore';
 import { characterLevelOf } from '../character/characterLevel';
 import type { ResolvedBuild } from '../character/resolvedBuild';
-import type { Monster, MonsterDamage, MonsterTrait } from '../compendium/monster';
+import type { Monster, MonsterTrait } from '../compendium/monster';
 import { proficiencyBonus } from '../proficiency/proficiencyBonus';
+import { boostedAttack } from './boostedAttack';
 
 /** Was der Bund eines Tiergefährten an den Werten ändert */
 export interface CompanionBond {
@@ -31,7 +32,7 @@ export function companionBondOf(resolved: ResolvedBuild): CompanionBond | null {
 /** Eine Kopie des Wertekastens mit dem Übungsbonus auf RK, Angriff, Schaden, geübte Rettungswürfe und Fertigkeiten */
 export function bondedCreature(creature: Monster, bond: CompanionBond): Monster {
   const bonus = bond.proficiencyBonus;
-  const trained = (trait: MonsterTrait) => bondedTrait(trait, bonus);
+  const trained = (trait: MonsterTrait) => boostedAttack(trait, { attack: bonus, damage: bonus });
   return {
     ...creature,
     armorClass: creature.armorClass + bonus,
@@ -56,50 +57,4 @@ function bondedSavingThrows(creature: Monster, bonus: number): Monster['savingTh
     return [ability, save === abilityModifier(creature.abilities[ability]) ? save : save + bonus] as const;
   });
   return Object.fromEntries(entries) as Monster['savingThrows'];
-}
-
-function bondedTrait(trait: MonsterTrait, bonus: number): MonsterTrait {
-  const { attack } = trait;
-  if (attack === null) {
-    return trait;
-  }
-  const [first, ...others] = attack.damage;
-  const damage = first === undefined ? null : bondedDamage(first, bonus);
-  const hit = `${signedNumber(attack.attackBonus)} auf Treffer`;
-  const boostedHit = `${signedNumber(attack.attackBonus + bonus)} auf Treffer`;
-  return {
-    ...trait,
-    description:
-      first === undefined || damage === null
-        ? trait.description.replace(hit, boostedHit)
-        : trait.description.replace(hit, boostedHit).replace(damageText(first), damageText(damage)),
-    attack: {
-      ...attack,
-      attackBonus: attack.attackBonus + bonus,
-      damage: damage === null ? attack.damage : [damage, ...others],
-    },
-  };
-}
-
-function bondedDamage(damage: MonsterDamage, bonus: number): MonsterDamage {
-  return {
-    ...damage,
-    average: damage.average + bonus,
-    dice: damage.dice === null ? null : diceWithBonus(damage.dice, bonus),
-  };
-}
-
-function damageText(damage: MonsterDamage): string {
-  return damage.dice === null ? `Treffer: ${damage.average} ` : `${damage.average} (${damage.dice})`;
-}
-
-/** „2W4+2“ + 3 → „2W4+5“ */
-function diceWithBonus(dice: string, bonus: number): string {
-  const [, base = dice, modifier = '0'] = /^(.*?)([+-]\d+)?$/.exec(dice) ?? [];
-  const total = Number(modifier) + bonus;
-  return total === 0 ? base : `${base}${signedNumber(total)}`;
-}
-
-function signedNumber(value: number): string {
-  return value >= 0 ? `+${value}` : `${value}`;
 }

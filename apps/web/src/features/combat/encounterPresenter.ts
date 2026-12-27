@@ -95,6 +95,17 @@ export function parseInitiative(text: string): number | null {
   return INITIATIVE_PATTERN.test(trimmed) ? Number(trimmed) : null;
 }
 
+/** Der eingetippte Wurf plus Bonus; ohne berechenbaren Bogen (null) gilt das Eingetippte als Gesamtwert. */
+export function initiativeTotal(text: string, modifier: number | null): number | null {
+  const roll = parseInitiative(text);
+  return roll === null ? null : roll + (modifier ?? 0);
+}
+
+/** Der Wurf hinter einer eingetragenen Initiative; leer, solange keine da ist */
+export function initiativeRollText(initiative: number | null, modifier: number | null): string {
+  return initiative === null ? '' : String(initiative - (modifier ?? 0));
+}
+
 /** Ein Eingabefeld für ganze Zahlen: Was nicht passt, fällt auf den alten Wert zurück. */
 export function parseWholeNumber(text: string, fallback: number): number {
   const value = Number(text);

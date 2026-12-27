@@ -1,5 +1,5 @@
 import { type ItemAction, type ItemMechanics, type ItemPower } from '@dnd/domain';
-import { add, advantage, cure, heal, lasting, marker, ONE_ALLY, SELF, speed } from '../../spells/spellMechanics';
+import { add, advantage, cure, lasting, marker, ONE_ALLY, rolledHeal, SELF, speed } from '../../spells/spellMechanics';
 import {
   chargeCost,
   fixedCharges,
@@ -76,7 +76,14 @@ export const WONDROUS_6: ItemTable = {
     'rauchfass-der-luftelementar-herrschaft': { mechanics: elementalVessel('Luftelementar') },
     'restaurative-salbe': {
       mechanics: item({
-        powers: [power('Einnehmen', chargeCost(1), heal(ONE_ALLY, 'entered'), cure(ONE_ALLY, ['poisoned'], 'all'))],
+        powers: [
+          power(
+            'Einnehmen',
+            chargeCost(1),
+            rolledHeal(ONE_ALLY, { dice: '2W8', bonus: 2 }),
+            cure(ONE_ALLY, ['poisoned'], 'all'),
+          ),
+        ],
       }),
       charges: rolledStart(fixedCharges(5), '1W4+1'),
     },

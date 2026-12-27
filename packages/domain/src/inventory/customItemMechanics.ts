@@ -17,6 +17,7 @@ import type {
 } from '../compendium/itemMechanics';
 import { MOVEMENT_MODES } from '../compendium/monster';
 import { MAX_SPELL_LEVEL } from '../compendium/spell';
+import { isAmountRoll } from '../spellcasting/amountRoll';
 import { CREATURE_THREATS, D20_TESTS, D20_THREATS, type D20Scope } from '../effects/d20Scope';
 import { EFFECT_CONDITIONS } from '../effects/effect';
 import { type EffectChange, NUMERIC_STATS, SENSES, STAT_OPERATIONS } from '../effects/effectChange';
@@ -219,6 +220,9 @@ function isSummon(action: SummonAction): boolean {
 }
 
 function isTargetedAction(action: Exclude<ItemAction, SummonAction>): boolean {
+  if ('roll' in action && action.roll !== undefined && !isAmountRoll(action.roll)) {
+    return false;
+  }
   switch (action.kind) {
     case 'effect':
       return isEffectAction(action);

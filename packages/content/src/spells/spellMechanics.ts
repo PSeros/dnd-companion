@@ -4,6 +4,7 @@ import {
   type ChallengeOption,
   type ChallengeStep,
   type ActionTargets,
+  type AmountRoll,
   ANY_NUMBER_OF_ALLIES,
   type D20Scope,
   type DamageType,
@@ -84,6 +85,15 @@ export function heal(targets: ActionTargets, amount: 'entered' | number): EntryA
   return { kind: 'heal', targets, amount };
 }
 
+/** Am Tisch gewürfelt und eingetippt; der Dialog zeigt, was zu würfeln ist. */
+export function rolledHeal(targets: ActionTargets, roll: AmountRoll): EntryAction {
+  return { kind: 'heal', targets, amount: 'entered', roll };
+}
+
+export function rolledTemporaryHitPoints(targets: ActionTargets, roll: AmountRoll): EntryAction {
+  return { kind: 'temporaryHitPoints', targets, amount: 'entered', roll };
+}
+
 export function cure(targets: ActionTargets, conditions: readonly EffectCondition[], pick: 'one' | 'all'): EntryAction {
   return { kind: 'removeConditions', targets, conditions, pick };
 }
@@ -160,28 +170,37 @@ export const BLESS = spell(
   ]),
 );
 
-/** Der Betrag wird am Tisch gewürfelt und eingetippt. */
-export const CURE_WOUNDS = spell(heal(ONE_ALLY, 'entered'));
-export const HEALING_WORD = CURE_WOUNDS;
-export const MASS_HEALING_WORD = spell(heal(allies(6, 0), 'entered'));
-export const MASS_CURE_WOUNDS = MASS_HEALING_WORD;
+/** Heilung mit Zauberwirken-Modifikator; jeder Grad darüber bringt `dicePerSlotAbove` Würfel mehr. */
+function castingHeal(targets: ActionTargets, dice: string, dicePerSlotAbove: number): EntryMechanics {
+  return spell(rolledHeal(targets, { dice, dicePerSlotAbove, ability: 'spellcasting' }));
+}
+
+export const CURE_WOUNDS_2014 = castingHeal(ONE_ALLY, '1W8', 1);
+export const CURE_WOUNDS_2024 = castingHeal(ONE_ALLY, '2W8', 2);
+export const HEALING_WORD_2014 = castingHeal(ONE_ALLY, '1W4', 1);
+export const HEALING_WORD_2024 = castingHeal(ONE_ALLY, '2W4', 2);
+export const MASS_HEALING_WORD_2014 = castingHeal(allies(6, 0), '1W4', 1);
+export const MASS_HEALING_WORD_2024 = castingHeal(allies(6, 0), '2W4', 1);
+export const MASS_CURE_WOUNDS_2014 = castingHeal(allies(6, 0), '3W8', 1);
+export const MASS_CURE_WOUNDS_2024 = castingHeal(allies(6, 0), '5W8', 1);
+export const PRAYER_OF_HEALING_2014 = castingHeal(allies(6, 0), '2W8', 1);
+export const PRAYER_OF_HEALING_2024 = spell(rolledHeal(allies(5, 0), { dice: '2W8', dicePerSlotAbove: 1 }));
 /** Die erste Heilung wird eingetippt; das Zeichen erinnert eine Stunde lang an 1 TP zu Beginn jedes Zuges. */
-export const REGENERATE = spell(heal(ONE_ALLY, 'entered'), marker(ONE_ALLY, lasting(null)));
+export const REGENERATE = spell(rolledHeal(ONE_ALLY, { dice: '4W8', bonus: 15 }), marker(ONE_ALLY, lasting(null)));
 /** Das Zeichen hält mit der Konzentration: So lange lässt sich der Angriff wiederholen. */
-export const VAMPIRIC_TOUCH = spell(heal(SELF, 'entered'), marker(SELF, concentration(ONE_MINUTE)));
+export const VAMPIRIC_TOUCH = spell(
+  rolledHeal(SELF, { dice: '3W6', dicePerSlotAbove: 1, half: true }),
+  marker(SELF, concentration(ONE_MINUTE)),
+);
 /** Zurück mit 1 TP; die Heilung setzt auch die Todesrettungswürfe zurück. */
 export const REVIVIFY = spell(heal(ONE_ALLY, 1));
 
-export function prayerOfHealing(targets: number): EntryMechanics {
-  return spell(heal(allies(targets, 0), 'entered'));
-}
-
 /** Das Zeichen hält, solange die temporären TP da sind (2014 höchstens eine Stunde); 2024 wirkt der Zauber nur sofort. */
 export const FALSE_LIFE_2014 = spell(
-  { kind: 'temporaryHitPoints', targets: SELF, amount: 'entered' },
+  rolledTemporaryHitPoints(SELF, { dice: '1W4', bonus: 4, bonusPerSlotAbove: 5 }),
   marker(SELF, { concentration: false, rounds: null, whileTemporaryHitPoints: true }),
 );
-export const FALSE_LIFE_2024 = spell({ kind: 'temporaryHitPoints', targets: SELF, amount: 'entered' });
+export const FALSE_LIFE_2024 = spell(rolledTemporaryHitPoints(SELF, { dice: '2W4', bonus: 4, bonusPerSlotAbove: 5 }));
 
 export const FEATHER_FALL = spell(marker(allies(5, 0), lasting(ONE_MINUTE)));
 export const SANCTUARY = spell(marker(ONE_ALLY, lasting(ONE_MINUTE)));

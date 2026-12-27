@@ -283,7 +283,11 @@ export const SRD521_ITEMS: readonly Item[] = [
                   "perSlotAbove": 0,
                   "self": true
                 },
-                "amount": "entered"
+                "amount": "entered",
+                "roll": {
+                  "dice": "2W4",
+                  "bonus": 2
+                }
               }
             ]
           },
@@ -6646,7 +6650,11 @@ export const SRD521_ITEMS: readonly Item[] = [
                   "allies": 1,
                   "perSlotAbove": 0
                 },
-                "amount": "entered"
+                "amount": "entered",
+                "roll": {
+                  "dice": "2W4",
+                  "bonus": 2
+                }
               }
             ]
           },
@@ -12826,7 +12834,10 @@ export const SRD521_ITEMS: readonly Item[] = [
                   "perSlotAbove": 0,
                   "self": true
                 },
-                "amount": "entered"
+                "amount": "entered",
+                "roll": {
+                  "dice": "1W6"
+                }
               }
             ]
           },
@@ -15859,7 +15870,10 @@ export const SRD521_ITEMS: readonly Item[] = [
                   "perSlotAbove": 0,
                   "self": true
                 },
-                "amount": "entered"
+                "amount": "entered",
+                "roll": {
+                  "bonus": 15
+                }
               }
             ]
           },
@@ -23729,7 +23743,11 @@ export const SRD521_ITEMS: readonly Item[] = [
                   "perSlotAbove": 0,
                   "self": true
                 },
-                "amount": "entered"
+                "amount": "entered",
+                "roll": {
+                  "dice": "4W6",
+                  "half": true
+                }
               }
             ]
           },

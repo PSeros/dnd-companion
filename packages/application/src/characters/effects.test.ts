@@ -281,6 +281,28 @@ describe('Wirkungen setzen und beenden', () => {
   });
 });
 
+describe('Inspiration', () => {
+  const inspirationOf = async ({ bed, lyra, elaria }: Awaited<ReturnType<typeof aParty>>) =>
+    (await bed.getCharacter.execute({ actorId: lyra, characterId: elaria })).character.state.inspiration;
+
+  it('Given keine Inspiration, When der Spieler sie bekommt, Then steht sie auf dem Bogen', async () => {
+    const party = await aParty();
+
+    await party.changeElaria({ kind: 'inspiration', active: true });
+
+    expect(await inspirationOf(party)).toBe(true);
+  });
+
+  it('Given Inspiration, When der Spieler sie ausgibt, Then ist sie weg', async () => {
+    const party = await aParty();
+    await party.changeElaria({ kind: 'inspiration', active: true });
+
+    await party.changeElaria({ kind: 'inspiration', active: false });
+
+    expect(await inspirationOf(party)).toBe(false);
+  });
+});
+
 describe('Ende der Konzentration', () => {
   it('Given gebundene Wirkungen, When Elaria die Konzentration beendet, Then enden sie bei allen Zielen', async () => {
     const { changeElaria, elariasEffects, mariksEffects } = await aPartyUnderConcentration();

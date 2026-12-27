@@ -2,7 +2,6 @@ import type { ItemSpellView, MonsterSummary } from '@dnd/application';
 import {
   baseLevelOf,
   chargesLeft,
-  type DerivedSheet,
   type Effect,
   type InventoryEntry,
   type Item,
@@ -19,6 +18,7 @@ import {
 import { compendiumHref } from '../../compendium/compendiumLinks';
 import { effectText } from '../../items/editor/effectLabels';
 import type { CastOption, ItemCastTarget } from '../spells/castOptions';
+import type { DialogSheet } from '../spells/rollPresenter';
 import { type CastDialogModel, castDialogOf, type CastEntryModel } from '../spells/spellsPresenter';
 import { signed } from '../wizard/wizardLabels';
 
@@ -71,7 +71,7 @@ export interface ItemChargesModel {
 /** Was Eigenschaften und Schalter vom Charakter wissen müssen */
 export interface ItemUseContext {
   /** null, solange keine Klasse gewählt ist: Dann gibt es keine Dialoge mit Zielen. */
-  readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'> | null;
+  readonly sheet: DialogSheet | null;
   readonly itemSpells: readonly ItemSpellView[];
   /** Die Wesen, die Eigenschaften der Gegenstände rufen (Horn von Walhalla) */
   readonly itemCreatures: readonly MonsterSummary[];
@@ -258,7 +258,7 @@ function dialogOf(
 function effectDialogOf(
   power: ItemPower,
   context: PowerOfItem & {
-    readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>;
+    readonly sheet: DialogSheet;
     readonly spell: ItemSpellView | null;
     readonly remaining: number;
   },

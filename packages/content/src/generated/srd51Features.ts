@@ -2223,7 +2223,11 @@ export const SRD51_FEATURES: readonly Feature[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W10",
+            "perLevel": 1
+          }
         }
       ],
       "toggles": [],
@@ -3320,7 +3324,10 @@ export const SRD51_FEATURES: readonly Feature[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "perLevel": 3
+          }
         }
       ],
       "toggles": [],

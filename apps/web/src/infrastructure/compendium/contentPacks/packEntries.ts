@@ -7,6 +7,7 @@ import {
   type Feature,
   featureSlug,
   type Item,
+  type Monster,
   NO_ENTRY_MECHANICS,
   parseSpellComponents,
   slugify,
@@ -14,10 +15,12 @@ import {
   type Spell,
 } from '@dnd/domain';
 import { parseCost, parseDamageParts, parseWeaponProperties } from '@dnd/content/equipment';
+import { parseStatBlock } from '@dnd/content/monsters';
 import type {
   BackgroundPackEntry,
   FeaturePackEntry,
   ItemPackEntry,
+  MonsterPackEntry,
   SpeciesPackEntry,
   SpellPackEntry,
 } from './contentPackSchema';
@@ -165,6 +168,24 @@ export function toItem(entry: ItemPackEntry, description: string, pack: ContentP
     charges: entry.charges === undefined ? null : chargesOf(entry.charges),
     mechanics: itemMechanicsOf(entry),
     description,
+  };
+}
+
+/** Wirft, wenn im Wertekasten eine Pflichtangabe fehlt. */
+export function toMonster(entry: MonsterPackEntry, statBlock: string, pack: ContentPack): Monster {
+  const { name, scaling } = entry;
+  return {
+    ...identity(name, pack),
+    ...parseStatBlock({ name, lines: statBlock.split('\n') }),
+    ...(scaling === undefined
+      ? {}
+      : {
+          scaling: {
+            characterClass: scaling.class,
+            hitPoints: scaling.hitPoints,
+            hitPointsPerLevel: scaling.hitPointsPerLevel,
+          },
+        }),
   };
 }
 

@@ -22,6 +22,7 @@ import {
   spellCastEntry,
   spellGroups,
 } from './spellsPresenter';
+import { rollText } from './rollPresenter';
 import { summonableCreatures, summonMaximumOf } from './summonPresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
@@ -191,6 +192,48 @@ describe('Wirken mit Dialog', () => {
 
   it('Given ein Platz, Then kennt die Option ihren Grad für die Höchstzahl der Ziele', () => {
     expect(rowOf(bless)?.castOptions[0]?.slotLevel).toBe(1);
+  });
+});
+
+describe('Was zu würfeln ist', () => {
+  const plain = (key: string) => key;
+  const slotOption = (slotLevel: number) => ({ poolId: `spellSlot:${slotLevel}`, label: '', remaining: 1, slotLevel });
+  const cure = { roll: { dice: '1W8', dicePerSlotAbove: 1, ability: 'spellcasting' }, modifier: 4 } as const;
+
+  it('Given Wunden heilen, When der 3. Grad gewählt ist, Then steht 3W8 + 4 da', () => {
+    expect(rollText(cure, { level: 1, option: slotOption(3), t: plain })).toBe('3W8 + 4');
+  });
+
+  it('Given ein negativer Modifikator, Then wird er abgezogen', () => {
+    expect(rollText({ ...cure, modifier: -1 }, { level: 1, option: slotOption(1), t: plain })).toBe('1W8 − 1');
+  });
+
+  it('Given Vampirgriff, Then zählt die Hälfte', () => {
+    const drain = { roll: { dice: '3W6', half: true }, modifier: null } as const;
+
+    expect(rollText(drain, { level: 3, option: slotOption(3), t })).toBe('characters.spells.halfOf(3W6)');
+  });
+
+  it('Given ein Zauber zweier Klassen, Then zählt das Attribut der Klasse, für die er dasteht', () => {
+    const casterSheet = {
+      ...sheet,
+      abilities: { intelligence: { score: 18, modifier: 4 }, wisdom: { score: 14, modifier: 2 } },
+      spellcasting: [
+        { className: 'Magier', ability: 'intelligence' },
+        { className: 'Kleriker', ability: 'wisdom' },
+      ],
+    } as unknown as DerivedSheet;
+    const spell = aSpell({
+      name: 'Wunden heilen',
+      mechanics: {
+        ...NO_ENTRY_MECHANICS,
+        actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered', roll: cure.roll }],
+      },
+    });
+
+    const row = spellGroups(spells([entry(spell, { className: 'Kleriker' })]), casterSheet, t)[0]?.rows[0];
+
+    expect(row?.dialog?.healing?.roll?.modifier).toBe(2);
   });
 });
 

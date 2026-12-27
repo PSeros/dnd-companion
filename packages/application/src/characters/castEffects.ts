@@ -3,6 +3,7 @@ import {
   type CastLevel,
   type Character,
   conditionsToRemove,
+  creatureForSummoner,
   deliverEffects,
   effectOfAction,
   type EffectSource,
@@ -266,11 +267,12 @@ function applySummon(party: readonly Character[], action: SummonAction, run: Cas
   }
   const { caster, context, now } = run.party;
   const candidates = summonCandidatesFor(context.monsters, { action, edition: caster.edition });
-  const creature = candidates.find(({ id }) => id === summon.creatureId);
-  const maximum = summonMaximum(action, { cast: run.level, challengeRating: creature?.challengeRating ?? null });
-  if (creature === undefined || summon.count < 1 || summon.count > maximum) {
+  const block = candidates.find(({ id }) => id === summon.creatureId);
+  const maximum = summonMaximum(action, { cast: run.level, challengeRating: block?.challengeRating ?? null });
+  if (block === undefined || summon.count < 1 || summon.count > maximum) {
     throw new InvalidCastTargetsError();
   }
+  const creature = context.summoner === null ? block : creatureForSummoner(block, context.summoner);
   const ids = Array.from({ length: summon.count }, () => context.ids.next());
   const concentrationOf = run.entry.concentration ? caster.id : null;
   const summoning = { creature, ids, concentrationOf, summonedBy: run.entry.id, exclusive: action.exclusive };

@@ -1,4 +1,4 @@
-import { CompanionError } from '@dnd/domain';
+import { CompanionError, NO_ENTRY_MECHANICS } from '@dnd/domain';
 import { aFeature, aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { CharacterNotFoundError, CompendiumEntryNotFoundError } from '../errors';
@@ -143,6 +143,62 @@ describe('Bund eines Tiergefährten', () => {
     const { change } = await aCharacterAfter();
 
     await expect(change(callBonded)).rejects.toThrow(CompanionError);
+  });
+});
+
+describe('Wesen, die mit ihrem Beschwörer wachsen', () => {
+  const BEAST = aMonster({
+    name: 'Nebelwolf',
+    armorClass: 15,
+    scaling: { characterClass: 'wizard', hitPoints: 5, hitPointsPerLevel: 5 },
+  });
+  const summoning = aFeature({
+    name: 'Nebelruf',
+    origin: 'Magier',
+    characterClass: 'wizard',
+    level: 1,
+    mechanics: {
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'summon', creatures: ['Nebelwolf'], count: 1, exclusive: true }],
+    },
+  });
+
+  async function aSummoner() {
+    const characters = new CharacterTestbed({
+      ...CATALOG,
+      monsters: [BEAST],
+      features: [...(CATALOG.features ?? []), summoning],
+    });
+    const lyra = characters.user('Lyra');
+    const characterId = await characters.characterOf(lyra);
+    const view = () => characters.getCharacter.execute({ actorId: lyra, characterId });
+    return { characters, lyra, characterId, view };
+  }
+
+  it('Given ein Merkmal, das ruft, When es ausgelöst wird, Then hat das Wesen die TP nach Klassenstufe', async () => {
+    const { characters, lyra, characterId, view } = await aSummoner();
+    const { level } = (await view()).sheet ?? { level: 0 };
+
+    await characters.changeState.execute({
+      actorId: lyra,
+      characterId,
+      change: { kind: 'useFeature', featureId: summoning.id, summon: { creatureId: BEAST.id, count: 1 } },
+    });
+
+    expect((await view()).character.companions[0]?.hitPoints.maximum).toBe(5 + 5 * level);
+  });
+
+  it('Given ein Favorit, When er von Hand gerufen wird, Then wächst er genauso', async () => {
+    const { characters, lyra, characterId, view } = await aSummoner();
+    const { level } = (await view()).sheet ?? { level: 0 };
+
+    await characters.changeCompanions.execute({
+      actorId: lyra,
+      characterId,
+      change: { kind: 'call', creatureId: BEAST.id, count: 1, bonded: false },
+    });
+
+    expect((await view()).character.companions[0]?.hitPoints.maximum).toBe(5 + 5 * level);
   });
 });
 

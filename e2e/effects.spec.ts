@@ -117,6 +117,7 @@ test.describe('Wirkungen auf der Karte', () => {
     await row.getByRole('button', { name: 'Wirken' }).click();
     const dialog = page.getByRole('dialog', { name: 'Wunden heilen' });
     await expect(dialog.getByRole('button', { name: 'Wirken' })).toBeDisabled();
+    await expect(dialog.getByText(/^1W8( [+−] \d)?$/)).toBeVisible();
     await dialog.getByLabel('Betrag').fill('3');
     await dialog.getByRole('button', { name: 'Wirken' }).click();
 
@@ -339,6 +340,15 @@ test.describe('Wirkungen auf der Karte', () => {
     await page.reload();
 
     await expect(level(1)).toBeVisible();
+  });
+
+  test('Given eine Karte, When die Inspiration angekreuzt wird, Then bleibt sie gespeichert', async ({ page }) => {
+    const inspiration = card(page).getByRole('switch', { name: 'Inspiration' });
+    await inspiration.click();
+    await expect(inspiration).toHaveAttribute('aria-busy', 'false');
+    await page.reload();
+
+    await expect(inspiration).toBeChecked();
   });
 
   test('Given sieben Wirkungen, When die Karte erscheint, Then stehen fünf am Bild und der Rest als Zahl', async ({

@@ -6,6 +6,7 @@ import {
   type CompanionBond,
   companionBondOf,
   CompanionError,
+  creatureForSummoner,
   damageCompanion,
   endEffect,
   endEffectsWithoutTemporaryHitPoints,
@@ -15,6 +16,8 @@ import {
   type Monster,
   newCompanions,
   resolveBuild,
+  type Summoner,
+  summonerOf,
   updateCompanion,
   type UserId,
   withAddedCompanions,
@@ -30,8 +33,12 @@ import { CompendiumEntryNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { CompanionAmountKind, CompanionChange } from './companionChange';
+import type { Repositories } from '../ports/unitOfWork';
 import { buildCatalogFor } from './buildOptions';
+import { equippedSheet } from './equippedSheet';
+import { characterCatalogFor } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
+import { referencedItems } from './referencedItems';
 
 const AMOUNTS: Readonly<Record<CompanionAmountKind, (companion: Companion, amount: number) => Companion>> = {
   damage: damageCompanion,
@@ -51,6 +58,8 @@ interface ChangeContext {
   readonly change: CompanionChange;
   readonly monsters: readonly Monster[];
   readonly bond: CompanionBond | null;
+  /** Nur geladen, wenn die Kreatur mit dem Beschwörer wächst */
+  readonly summoner: Summoner | null;
 }
 
 /** Nur der Besitzer; die Kreaturen kommen aus dem Bestiarium der Regelversion des Charakters. */
@@ -67,7 +76,8 @@ export class ChangeCompanions {
     await this.deps.unitOfWork.run(async (repositories) => {
       const before = await loadOwnCharacter(repositories.characters, input);
       const bond = await this.bondFor(before, input.change);
-      const changed = this.changed(before, { change: input.change, monsters, bond });
+      const summoner = await this.summonerFor(repositories, before, { change: input.change, monsters });
+      const changed = this.changed(before, { change: input.change, monsters, bond, summoner });
       const after = endEffectsWithoutTemporaryHitPoints(changed, this.deps.clock.now());
       await repositories.characters.save(after);
       await recordCompanionChange(repositories, { before, after, change: input.change });
@@ -75,7 +85,7 @@ export class ChangeCompanions {
   }
 
   private changed(character: Character, context: ChangeContext): Character {
-    const { change, monsters, bond } = context;
+    const { change, monsters } = context;
     const { favoriteCreatureIds, companions } = character;
     const now = this.deps.clock.now();
     switch (change.kind) {
@@ -88,7 +98,7 @@ export class ChangeCompanions {
         return withFavoriteCreatures(remaining, withoutFavoriteCreature(favoriteCreatureIds, change.creatureId), now);
       }
       case 'call':
-        return withCompanions(character, this.called(character, { ...change, monsters, bond }), now);
+        return withCompanions(character, this.called(character, { ...context, ...change }), now);
       case 'dismiss':
         return withCompanions(character, withoutCreature(companions, change.creatureId), now);
       default:
@@ -103,12 +113,7 @@ export class ChangeCompanions {
   /** Sind schon Wesen dieser Kreatur da, bleibt es dabei: Ein doppelter Klick ruft nicht nach. */
   private called(
     character: Character,
-    call: {
-      readonly creatureId: string;
-      readonly count: number;
-      readonly monsters: readonly Monster[];
-      readonly bond: CompanionBond | null;
-    },
+    call: Omit<ChangeContext, 'change'> & { readonly creatureId: string; readonly count: number },
   ): readonly Companion[] {
     const { companions } = character;
     if (companions.some(({ creature }) => creature.id === call.creatureId)) {
@@ -117,10 +122,30 @@ export class ChangeCompanions {
     const creature = creatureOf(call.creatureId, { character, monsters: call.monsters });
     const count = Math.min(Math.max(1, call.count), MAX_CALLED_AT_ONCE);
     const ids = Array.from({ length: count }, () => this.deps.ids.next());
-    return withAddedCompanions(
-      companions,
-      newCompanions(call.bond === null ? creature : bondedCreature(creature, call.bond), ids),
-    );
+    return withAddedCompanions(companions, newCompanions(calledCreature(creature, call), ids));
+  }
+
+  private async summonerFor(
+    repositories: Repositories,
+    character: Character,
+    input: { readonly change: CompanionChange; readonly monsters: readonly Monster[] },
+  ): Promise<Summoner | null> {
+    const { change, monsters } = input;
+    if (change.kind !== 'call' || monsters.find(({ id }) => id === change.creatureId)?.scaling === undefined) {
+      return null;
+    }
+    const [catalog, items, given] = await Promise.all([
+      characterCatalogFor(this.deps.catalog, repositories, character),
+      this.deps.catalog.items(),
+      referencedItems(repositories, [character]),
+    ]);
+    const { sheet } = equippedSheet(character, {
+      catalog,
+      items: [...items, ...given],
+      encumbrance: 'standard',
+      form: null,
+    });
+    return sheet === null ? null : summonerOf(resolveBuild(character.build, catalog), sheet);
   }
 
   /** null ohne Bund; wer ihn verlangt, ohne das Merkmal zu haben, bekommt eine Absage. */
@@ -136,6 +161,14 @@ export class ChangeCompanions {
     }
     return bond;
   }
+}
+
+/** Wer mit dem Beschwörer wächst, hat dessen Übungsbonus schon; der Bund käme sonst doppelt dazu. */
+function calledCreature(creature: Monster, context: Pick<ChangeContext, 'bond' | 'summoner'>): Monster {
+  if (context.summoner !== null) {
+    return creatureForSummoner(creature, context.summoner);
+  }
+  return context.bond === null ? creature : bondedCreature(creature, context.bond);
 }
 
 function creatureOf(

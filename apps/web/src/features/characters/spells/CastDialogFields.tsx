@@ -72,13 +72,21 @@ function TargetTile(props: { readonly target: CastTarget; readonly pressed: bool
   );
 }
 
+interface AmountFieldProps {
+  /** „3W8 + 4“: was zu würfeln ist; null, wenn der Eintrag es nicht nennt */
+  readonly roll: string | null;
+  readonly value: string;
+  readonly onChange: (value: string) => void;
+}
+
 /** Der Betrag wird am Tisch gewürfelt und nur eingetippt. */
-export function HealingField(props: { readonly value: string; readonly onChange: (value: string) => void }) {
+export function HealingField(props: AmountFieldProps) {
   const t = useTranslations('characters.spells');
   return (
     <label className="flex items-center gap-2 text-sm text-muted-foreground">
       <Heart aria-hidden className="size-4 shrink-0 text-destructive" />
       <span className="sr-only">{t('amount')}</span>
+      <RollHint roll={props.roll} />
       <Input
         inputMode="numeric"
         value={props.value}
@@ -90,12 +98,13 @@ export function HealingField(props: { readonly value: string; readonly onChange:
 }
 
 /** Temporäre TP, am Tisch gewürfelt */
-export function TemporaryHitPointsField(props: { readonly value: string; readonly onChange: (value: string) => void }) {
+export function TemporaryHitPointsField(props: AmountFieldProps) {
   const t = useTranslations('characters.spells');
   return (
     <label className="flex items-center gap-2 text-sm text-muted-foreground">
       <ShieldPlus aria-hidden className="size-4 shrink-0 text-buff-foreground" />
       <span className="sr-only">{t('temporaryAmount')}</span>
+      <RollHint roll={props.roll} />
       <Input
         inputMode="numeric"
         value={props.value}
@@ -104,6 +113,10 @@ export function TemporaryHitPointsField(props: { readonly value: string; readonl
       />
     </label>
   );
+}
+
+function RollHint({ roll }: { readonly roll: string | null }) {
+  return roll === null ? null : <strong className="shrink-0 text-base whitespace-nowrap text-heading">{roll}</strong>;
 }
 
 /** Genau eine Möglichkeit wählen: Variante einer Wirkung oder der Zustand, der enden soll */

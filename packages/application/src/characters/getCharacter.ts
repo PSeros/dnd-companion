@@ -5,12 +5,15 @@ import {
   companionBondOf,
   type CharacterFeature,
   type CharacterId,
+  creatureForSummoner,
   type DerivedSheet,
   type FullSheetAccess,
   type Monster,
+  type ResolvedBuild,
   resolveBuild,
   seesFullSheet,
   type Spell,
+  summonerOf,
   type UserId,
 } from '@dnd/domain';
 import { type MonsterSummary } from '../compendium/searchMonsters';
@@ -82,7 +85,9 @@ export class GetCharacter {
     const form = activeFormOf(character, monsters);
     const { sheet, inventory } = equippedSheet(character, { catalog, items, encumbrance, form });
     // Aufgelöst, damit Werte nach Stufe und Attribut als feste Zahlen dastehen
-    const owned = resolveBuild(character.build, { ...catalog, features }).features;
+    const resolved = resolveBuild(character.build, { ...catalog, features });
+    const owned = resolved.features;
+    const creatures = creaturesFor(monsters, { resolved, sheet });
     return {
       character,
       summary: summaryOf(character),
@@ -91,9 +96,9 @@ export class GetCharacter {
       sheet,
       inventory,
       features: owned,
-      ...spellViewsOf(character, { owned, inventory, catalog, sheet, spells, monsters }),
+      ...spellViewsOf(character, { owned, inventory, catalog, sheet, spells, monsters: creatures }),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
-      companionRoster: companionRosterOf(character, { monsters, catalog }),
+      companionRoster: companionRosterOf(character, { monsters: creatures, catalog }),
     };
   }
 
@@ -138,6 +143,19 @@ function spellViewsOf(
       { monsters, edition },
     ),
   };
+}
+
+/** Wesen, die mit dem Beschwörer wachsen, stehen mit seinen Werten zur Wahl. */
+function creaturesFor(
+  monsters: readonly Monster[],
+  context: { readonly resolved: ResolvedBuild; readonly sheet: DerivedSheet | null },
+): readonly Monster[] {
+  const { resolved, sheet } = context;
+  if (sheet === null) {
+    return monsters;
+  }
+  const summoner = summonerOf(resolved, sheet);
+  return monsters.map((monster) => creatureForSummoner(monster, summoner));
 }
 
 function companionRosterOf(

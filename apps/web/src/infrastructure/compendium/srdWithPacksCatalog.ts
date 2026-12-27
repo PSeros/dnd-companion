@@ -133,7 +133,7 @@ export class SrdWithPacksCatalog implements CompendiumCatalog {
   }
 }
 
-/** Klassen, Zustände und Monster können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
+/** Klassen und Zustände können Pakete noch nicht enthalten (siehe docs/content-packs.md). */
 function catalogOf(srd: SrdBase, packs: LoadedContentPacks): Catalog {
   const withBaseStats = baseStatsFrom(srd.items);
   return {
@@ -143,6 +143,7 @@ function catalogOf(srd: SrdBase, packs: LoadedContentPacks): Catalog {
     species: overlayEntries(srd.species, packs.species),
     backgrounds: overlayEntries(srd.backgrounds, packs.backgrounds),
     items: overlayEntries(srd.items, { ...packs.items, entries: packs.items.entries.map(withBaseStats) }),
+    monsters: overlayEntries(srd.monsters, packs.monsters),
     packs: packs.packs,
   };
 }

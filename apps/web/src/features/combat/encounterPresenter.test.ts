@@ -7,6 +7,8 @@ import {
   foeGroups,
   foesWaitForInitiative,
   hitPointBar,
+  initiativeRollText,
+  initiativeTotal,
   parseInitiative,
   rowConditions,
   rowEffects,
@@ -74,6 +76,34 @@ describe('foesWaitForInitiative', () => {
 
   it('ist falsch, wenn alle Gegner Initiative haben', () => {
     expect(foesWaitForInitiative([aFoe('a', 'g'), aFoe('b', 'h')])).toBe(false);
+  });
+});
+
+describe('initiativeTotal', () => {
+  it('Given Bonus +3, When eine 14 gewürfelt wird, Then ist die Initiative 17', () => {
+    expect(initiativeTotal('14', 3)).toBe(17);
+  });
+
+  it('Given Bonus −2, When eine 1 gewürfelt wird, Then ist die Initiative negativ', () => {
+    expect(initiativeTotal('1', -2)).toBe(-1);
+  });
+
+  it('Given kein berechenbarer Bogen, When eine 14 eingetippt wird, Then gilt sie als Gesamtwert', () => {
+    expect(initiativeTotal('14', null)).toBe(14);
+  });
+
+  it('Given ein leeres Feld, Then gibt es keine Initiative', () => {
+    expect(initiativeTotal('', 3)).toBeNull();
+  });
+});
+
+describe('initiativeRollText', () => {
+  it('Given Initiative 17 mit Bonus +3, Then steht der Wurf 14 im Feld', () => {
+    expect(initiativeRollText(17, 3)).toBe('14');
+  });
+
+  it('Given noch keine Initiative, Then bleibt das Feld leer', () => {
+    expect(initiativeRollText(null, 3)).toBe('');
   });
 });
 

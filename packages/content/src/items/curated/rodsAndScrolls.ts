@@ -1,5 +1,5 @@
 import type { EffectChange, ItemCharges } from '@dnd/domain';
-import { advantage, ANY_ALLIES, effect, heal, lasting, SELF, TEN_MINUTES } from '../../spells/spellMechanics';
+import { advantage, ANY_ALLIES, effect, lasting, rolledHeal, SELF, TEN_MINUTES } from '../../spells/spellMechanics';
 import {
   always,
   daily,
@@ -49,7 +49,7 @@ export const RODS_AND_SCROLLS: ItemTable = {
         toggles: [{ changes: [thisWeaponDice('2W6', 'fire')] }, { changes: [BATTERING_RAM] }],
         powers: [
           daily('Lähmen'),
-          withUses(power('Leben entziehen', FREE, heal(SELF, 'entered'))),
+          withUses(power('Leben entziehen', FREE, rolledHeal(SELF, { dice: '4W6', half: true }))),
           daily('Terrorisieren'),
         ],
       }),

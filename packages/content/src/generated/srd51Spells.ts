@@ -2255,7 +2255,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W4",
+            "bonus": 4,
+            "bonusPerSlotAbove": 5
+          }
         },
         {
           "kind": "effect",
@@ -3291,7 +3296,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "allies": 6,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "2W8",
+            "dicePerSlotAbove": 1,
+            "ability": "spellcasting"
+          }
         }
       ],
       "toggles": [],
@@ -4223,7 +4233,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W4",
+            "dicePerSlotAbove": 1,
+            "ability": "spellcasting"
+          }
         }
       ],
       "toggles": [],
@@ -6056,7 +6071,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "allies": 6,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W4",
+            "dicePerSlotAbove": 1,
+            "ability": "spellcasting"
+          }
         }
       ],
       "toggles": [],
@@ -6152,7 +6172,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "allies": 6,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "3W8",
+            "dicePerSlotAbove": 1,
+            "ability": "spellcasting"
+          }
         }
       ],
       "toggles": [],
@@ -7094,7 +7119,11 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "4W8",
+            "bonus": 15
+          }
         },
         {
           "kind": "effect",
@@ -10520,7 +10549,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "3W6",
+            "dicePerSlotAbove": 1,
+            "half": true
+          }
         },
         {
           "kind": "effect",
@@ -12242,7 +12276,12 @@ export const SRD51_SPELLS: readonly Spell[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W8",
+            "dicePerSlotAbove": 1,
+            "ability": "spellcasting"
+          }
         }
       ],
       "toggles": [],

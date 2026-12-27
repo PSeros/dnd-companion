@@ -46,6 +46,7 @@ import { EffectBadges } from './EffectBadges';
 import { effectBadges } from './effectBadgePresenter';
 import { EffectNotices } from './EffectNotices';
 import { ExhaustionPips } from './ExhaustionPips';
+import { InspirationToggle } from './InspirationToggle';
 import { portraitUrl } from './portraitUrl';
 import { PortraitUpload } from './PortraitControls';
 import { EditableOnly } from './SheetAccess';
@@ -276,13 +277,7 @@ function CardValues({ view }: { readonly view: CharacterView }) {
         ))}
       </dl>
       <ExhaustionPips characterId={character.id} level={state.exhaustion} />
-      {state.inspiration && (
-        <p className="flex justify-end border-t pt-3">
-          <span className="rounded-full border border-primary bg-secondary px-2.5 py-0.5 text-xs text-secondary-foreground">
-            {t('characters.sheet.inspiration')}
-          </span>
-        </p>
-      )}
+      <InspirationToggle characterId={character.id} edition={character.edition} active={state.inspiration} />
       {characterLevelOf(character.build) < MAX_CHARACTER_LEVEL && (
         <EditableOnly>
           <div className="border-t pt-3">

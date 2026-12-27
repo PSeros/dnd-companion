@@ -1472,7 +1472,28 @@ export const SRD521_FEATURES: readonly Feature[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "diceByLevel": [
+              [
+                1,
+                "1W8"
+              ],
+              [
+                7,
+                "2W8"
+              ],
+              [
+                13,
+                "3W8"
+              ],
+              [
+                18,
+                "4W8"
+              ]
+            ],
+            "ability": "wisdom"
+          }
         }
       ],
       "toggles": [],
@@ -2341,7 +2362,23 @@ export const SRD521_FEATURES: readonly Feature[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "diceByLevel": [
+              [
+                1,
+                "2W6"
+              ],
+              [
+                10,
+                "3W6"
+              ],
+              [
+                14,
+                "4W6"
+              ]
+            ]
+          }
         }
       ],
       "toggles": [],
@@ -2496,7 +2533,11 @@ export const SRD521_FEATURES: readonly Feature[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W10",
+            "perLevel": 1
+          }
         }
       ],
       "toggles": [],
@@ -3949,7 +3990,28 @@ export const SRD521_FEATURES: readonly Feature[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "diceByLevel": [
+              [
+                1,
+                "1W6"
+              ],
+              [
+                5,
+                "1W8"
+              ],
+              [
+                11,
+                "1W10"
+              ],
+              [
+                17,
+                "1W12"
+              ]
+            ],
+            "ability": "wisdom"
+          }
         }
       ],
       "toggles": [],
@@ -5210,7 +5272,11 @@ export const SRD521_FEATURES: readonly Feature[] = [
             "perSlotAbove": 0,
             "self": true
           },
-          "amount": "entered"
+          "amount": "entered",
+          "roll": {
+            "dice": "1W8",
+            "ability": "wisdom"
+          }
         }
       ],
       "toggles": [],

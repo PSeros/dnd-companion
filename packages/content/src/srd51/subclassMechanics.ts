@@ -51,7 +51,11 @@ export const SRD51_SUBCLASS_MECHANICS: CuratedMechanics = {
   'Champion|Überlegener kritischer Treffer': { effects: [onSheet({ kind: 'criticalRange', minimum: 18 })] },
   'Weg der Offenen Hand|Unversehrtheit des Körpers': {
     ...uses(1, 'longRest'),
-    ...entry({ actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' }] }),
+    ...entry({
+      actions: [
+        { kind: 'heal', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered', roll: { perLevel: 3 } },
+      ],
+    }),
   },
   'Weg der Offenen Hand|Innere Ruhe': {
     ...entry({

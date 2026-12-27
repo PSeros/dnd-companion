@@ -279,6 +279,7 @@ export const usesSchema = z.strictObject({
 
 const MAX_ROUNDS = 14400;
 const MAX_HEALING = 1000;
+const ROLL_DICE = /^\d{1,2}W\d{1,3}$/;
 
 /**
  * Was eine Wirkung ändert; leer ist sie nur ein Zeichen mit Dauer (Todesschutz). Zahlen und Würfel dürfen nach Stufe
@@ -320,6 +321,19 @@ const applySchema = changesSchema.extend({ condition: z.enum(EFFECT_CONDITIONS).
 const ACTION_KINDS = ['apply', 'heal', 'temporaryHitPoints', 'summon', 'cure'] as const;
 
 const fixedAmount = z.int().min(1).max(MAX_HEALING);
+
+/** `spellcasting`: der Modifikator, mit dem der Zauber gewirkt wird; `half`: nur die Hälfte zählt (Vampirgriff) */
+const rollSchema = z.strictObject({
+  dice: z.string().regex(ROLL_DICE).optional(),
+  /** Würfel ab dieser Klassenstufe */
+  diceByLevel: z.record(level, z.string().regex(ROLL_DICE)).optional(),
+  bonus: z.int().min(0).max(MAX_HEALING).optional(),
+  perLevel: z.int().min(0).max(MAX_COUNT).optional(),
+  dicePerSlotAbove: z.int().min(0).max(MAX_COUNT).optional(),
+  bonusPerSlotAbove: z.int().min(0).max(MAX_HEALING).optional(),
+  ability: z.enum([...ABILITIES, 'spellcasting']).optional(),
+  half: z.literal(true).optional(),
+});
 
 /** Eine ausgelöste Wirkung: genau eins von `apply`, `heal`, `temporaryHitPoints`, `summon` oder `cure` */
 export const actionSchema = z
@@ -375,6 +389,8 @@ export const actionSchema = z
         }),
       ])
       .optional(),
+    /** Was für ein eingetipptes heal oder temporaryHitPoints zu würfeln ist; der Dialog zeigt es an. */
+    roll: rollSchema.optional(),
     summon: z
       .strictObject({
         creatures: z.array(name).min(1).max(MAX_COUNT),
@@ -395,6 +411,12 @@ export const actionSchema = z
   .refine((action) => ACTION_KINDS.filter((kind) => action[kind] !== undefined).length === 1, {
     message: 'genau eins von apply, heal, temporaryHitPoints, summon oder cure angeben',
   })
+  .refine(
+    (action) => action.roll === undefined || action.heal === 'entered' || action.temporaryHitPoints === 'entered',
+    {
+      message: 'roll gehört zu heal: entered oder temporaryHitPoints: entered',
+    },
+  )
   .refine((action) => (action.summon === undefined) === (action.targets !== undefined), {
     message: 'apply, heal, temporaryHitPoints und cure brauchen targets, summon kommt ohne aus',
   })

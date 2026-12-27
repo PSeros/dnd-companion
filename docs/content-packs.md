@@ -1,7 +1,7 @@
 # Inhaltspakete
 
-Ein Inhaltspaket ergänzt das Kompendium um Zauber, Fähigkeiten, Völker/Spezies, Hintergründe und Gegenstände, die nicht
-im SRD stehen – etwa Unterklassen, Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
+Ein Inhaltspaket ergänzt das Kompendium um Zauber, Fähigkeiten, Völker/Spezies, Hintergründe, Gegenstände und
+Wertekästen, die nicht im SRD stehen – etwa Unterklassen, Talente und Spezies aus euren Büchern. Pakete gelten für **alle Benutzer der Instanz**, wie das SRD (anders als
 Homebrew, das einem Benutzer gehört). Sie erscheinen in Katalogen, Filtern („Regeln & Quelle“), Tooltips und Strg+K.
 
 > **Nie ins App-Repository.** Buchinhalte gehören in ein eigenes, privates Repository und werden nur in die Datenbank
@@ -20,6 +20,7 @@ dnd-inhalte/                  ← privates Repository, hochgeladen mit pnpm cont
     hintergruende/laternentraeger.md
     talente/zaeh.md
     gegenstaende/hammer-der-bergfeste.md
+    wertekaesten/nebelwolf.md
   xanathar-2014/
     paket.yaml
     …
@@ -168,7 +169,9 @@ Punkte einer Klassenressource.
 
 Ziele: `allies` (Standard 1, `any` für jede Kreatur deiner Wahl), `perSlotAbove`, `self: true` für Reichweite „Selbst“
 (nur der Wirkende). Dauer: `concentration`, `rounds` (1 Minute = 10) oder für 8 und 24 Stunden `endsOnRest: longRest`;
-ohne beides gilt die Wirkung, bis jemand sie beendet. `whileTemporaryHitPoints: true` beendet sie, sobald das Ziel keine
+ohne beides gilt die Wirkung, bis jemand sie beendet. Zu `heal: entered` und `temporaryHitPoints: entered` zeigt der
+Dialog mit `roll`, was zu würfeln ist, z. B. `roll: { dice: 1W8, dicePerSlotAbove: 1, ability: spellcasting }`; möglich
+sind auch `bonus`, `bonusPerSlotAbove`, `perLevel` (× Klassenstufe), `diceByLevel: { 1: 1W8, 7: 2W8 }` und `half: true`. `whileTemporaryHitPoints: true` beendet sie, sobald das Ziel keine
 temporären TP mehr hat (Rüstung von Agathys). `summon` kennt zusätzlich `perSlotAbove` für mehr Wesen je Grad.
 
 Werte in `apply`: `attackRolls` und `savingThrows` (Zahl oder Würfel wie `1W4`), `armorClass`, `speed`, `hitPointMaximum`,
@@ -448,6 +451,51 @@ powers:
 …
 ```
 
+### Wertekästen
+
+Der Kopf nennt nur `type: monster` und `name`; der Wertekasten steht darunter in der Schreibweise des SRD, jede Angabe
+als eigener Absatz. Pflicht sind Typzeile, Rüstungsklasse, Trefferpunkte mit Würfeln, Bewegungsrate, Attribute, Sinne mit
+Passiver Wahrnehmung, Sprachen (`−` für keine) und Herausforderungsgrad mit EP. Nach `---` folgt freier Text.
+
+```markdown
+---
+type: monster
+name: Nebelwolf
+scaling: { class: ranger, hitPoints: 5, hitPointsPerLevel: 5 } # optional
+---
+
+Mittelgroßes Tier, gesinnungslos
+
+Rüstungsklasse 15 (natürliche Rüstung)
+
+Trefferpunkte 20 (3W8)
+
+Bewegungsrate 12 m, Klettern 12 m
+
+STR GES KON INT WEI CHA
+
+14 (+2) 14 (+2) 15 (+2) 8 (−1) 14 (+2) 11 (+0)
+
+Rettungswürfe Str +4, Ges +4
+
+Sinne Dunkelsicht 18 m, Passive Wahrnehmung 12
+
+Sprachen −
+
+Herausforderungsgrad 0 (0 EP)
+
+**Witterung:** Text des Merkmals.
+
+**Aktionen**
+
+**Biss:** Nahkampfwaffenangriff: +4 auf Treffer, Reichweite 1,5 m, ein Ziel. Treffer: 8 (1W8+4) Hiebschaden.
+```
+
+Mit `scaling` wächst das Wesen mit dem, der es ruft: TP = `hitPoints` + Klassenstufe × `hitPointsPerLevel`. Schreibt den
+Kasten für Übungsbonus +2. Was der Beschwörer darüber hat, kommt auf RK, alle Rettungswürfe und den Schaden; für den
+Angriff und jedes „SG 12“ im Text gelten sein Zauberangriff und Zauber-SG. Als Tiergestalt und über Beschwörungen nach
+Herausforderungsgrad sind solche Wesen nicht wählbar. Ein Merkmal ruft sie mit `actions`: `summon`.
+
 ### Werte
 
 | Feld                    | Werte                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -519,4 +567,3 @@ Neue Klassen (z. B. Magieschmied) können Pakete noch nicht enthalten, weil die 
 kennt. Unterklassen, Optionen, Völker/Spezies samt Unterarten, Hintergründe, Talente und Gegenstände gehen bereits.
 Bei Gegenständen bleiben Text: Zerstörungswurf nach der letzten Ladung, Abklingzeiten in Tagen, Nachteil für Angriffe
 gegen den Träger, Schadensverringerung als Reaktion und Zauberspeicher.
-Monster (Wertekästen) kennt das Format noch nicht; das Bestiarium zeigt bisher nur die Monster und Tiere des SRD.

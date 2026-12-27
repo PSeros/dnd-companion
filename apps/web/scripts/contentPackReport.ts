@@ -9,6 +9,7 @@ const COLLECTIONS = [
   ['species', 'Völker/Spezies'],
   ['backgrounds', 'Hintergründe'],
   ['items', 'Gegenstände'],
+  ['monsters', 'Wertekästen'],
 ] as const;
 
 /** Liest und prüft die Pakete eines Ordners und nennt pro Paket, was es enthält, und jede fehlerhafte Datei. */

@@ -22,6 +22,7 @@ const AVERAGE = { score: 10, modifier: 0 };
 const SHEET: ItemUseContext['sheet'] = {
   level: 5,
   abilities: Object.fromEntries(ABILITIES.map((ability) => [ability, AVERAGE])) as Record<Ability, AbilityValue>,
+  spellcasting: [],
 };
 
 const CURE_WOUNDS: ItemSpellView = {

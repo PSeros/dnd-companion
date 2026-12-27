@@ -126,7 +126,22 @@ export const SRD521_FEATURE_MECHANICS: CuratedMechanics = {
   'Kleriker|Göttliche Macht fokussieren': {
     ...entry({
       cost: { pool: 'cleric.channelDivinity', amount: 1 },
-      actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 1, perSlotAbove: 0 },
+          amount: 'entered',
+          roll: {
+            diceByLevel: [
+              [1, '1W8'],
+              [7, '2W8'],
+              [13, '3W8'],
+              [18, '4W8'],
+            ],
+            ability: 'wisdom',
+          },
+        },
+      ],
     }),
   },
   'Druide|Druidisch': { ...entry({ grants: { preparedSpells: [{ minLevel: 1, names: ['Mit Tieren sprechen'] }] } }) },
@@ -141,7 +156,14 @@ export const SRD521_FEATURE_MECHANICS: CuratedMechanics = {
   'Kämpfer|Durchschnaufen': {
     ...entry({
       cost: { pool: 'fighter.secondWind', amount: 1 },
-      actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 1, perSlotAbove: 0, self: true },
+          amount: 'entered',
+          roll: { dice: '1W10', perLevel: 1 },
+        },
+      ],
     }),
   },
   'Mönch|Ungerüstete Bewegung': {
@@ -260,7 +282,14 @@ export const SRD521_FEATURE_MECHANICS: CuratedMechanics = {
   'Waldläufer|Unermüdlichkeit': {
     ...uses('wisdom', 'longRest'),
     ...entry({
-      actions: [{ kind: 'temporaryHitPoints', targets: { allies: 1, perSlotAbove: 0, self: true }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'temporaryHitPoints',
+          targets: { allies: 1, perSlotAbove: 0, self: true },
+          amount: 'entered',
+          roll: { dice: '1W8', ability: 'wisdom' },
+        },
+      ],
     }),
   },
   'Waldläufer|Naturschleier': {

@@ -7,7 +7,8 @@
   "exports": {
     ".": "./src/index.ts",
     "./equipment": "./src/items/equipmentValues.ts",
-    "./clash": "./src/clash/index.ts"
+    "./clash": "./src/clash/index.ts",
+    "./monsters": "./src/monsters/index.ts"
   },
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"

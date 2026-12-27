@@ -13,6 +13,7 @@ import {
   ONE_MINUTE,
   PHYSICAL_RESISTANCES,
   resistance,
+  rolledHeal,
   speed,
   TEN_MINUTES,
   UNTIL_LONG_REST,
@@ -118,7 +119,6 @@ const GIANTS_2024: readonly (readonly [string, number])[] = [
 /** Tränke und Öle */
 export const POTIONS: ItemTable = {
   shared: {
-    heiltrank: { mechanics: potion(heal(ONE_ALLY, 'entered')) },
     liebestrank: { mechanics: potion(withCondition(marker(ONE_ALLY, lasting(null)), 'charmed')) },
     'oel-der-koerperlosigkeit': { mechanics: consumable('Auftragen', marker(ONE_ALLY, lasting(null))) },
     'trank-der-geschwindigkeit': { mechanics: potion(effect(ONE_ALLY, lasting(ONE_MINUTE), SWIFTNESS)) },
@@ -142,6 +142,8 @@ export const POTIONS: ItemTable = {
     },
   },
   srd51: {
+    // Wie viel er heilt, hängt an der Seltenheit; die Tabelle steht im Text.
+    heiltrank: { mechanics: potion(heal(ONE_ALLY, 'entered')) },
     'oel-der-glaette': { mechanics: slipperyOil(marker(ONE_ALLY, UNTIL_LONG_REST)) },
     'oel-der-schaerfe': { mechanics: consumable('Auftragen', effect(ONE_ALLY, lasting(null), SHARPNESS)) },
     // 2014 gilt die Resistenz nur gegen nichtmagischen Schaden; das kann die App nicht trennen
@@ -161,6 +163,7 @@ export const POTIONS: ItemTable = {
     'elixier-der-gesundheit': {
       mechanics: potion(cure(ONE_ALLY, ['blinded', 'paralyzed', 'deafened', 'poisoned'], 'all')),
     },
+    heiltrank: { mechanics: potion(rolledHeal(ONE_ALLY, { dice: '2W4', bonus: 2 })) },
     heiltraenke: { mechanics: potion(heal(ONE_ALLY, 'entered')) },
     'oel-der-glaette': {
       mechanics: slipperyOil(effect(ONE_ALLY, UNTIL_LONG_REST, [speed('swim', 'walking')])),

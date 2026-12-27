@@ -43,6 +43,23 @@ const temporaryHitPoints = z.strictObject({
   perSlotAbove,
 });
 
+const dice = z.string().regex(/^\d{1,2}W\d{1,3}$/);
+
+/** Kommt mit einer Kopie aus dem SRD: was der Dialog zu würfeln vorschlägt */
+const roll = z.strictObject({
+  dice: dice.optional(),
+  diceByLevel: z
+    .array(z.tuple([z.int().min(1).max(20), dice]))
+    .max(20)
+    .optional(),
+  bonus: z.int().min(0).max(500).optional(),
+  perLevel: z.int().min(0).max(10).optional(),
+  dicePerSlotAbove: z.int().min(0).max(20).optional(),
+  bonusPerSlotAbove: z.int().min(0).max(100).optional(),
+  ability: z.enum([...ABILITIES, 'spellcasting']).optional(),
+  half: z.literal(true).optional(),
+});
+
 /** Was beim Wirken, Auslösen oder Benutzen passiert; Gegenstände nutzen es auch. */
 export const actionSchema = z.discriminatedUnion('kind', [
   effectAction,
@@ -51,11 +68,13 @@ export const actionSchema = z.discriminatedUnion('kind', [
     targets: targetsSchema,
     amount: z.union([z.literal('entered'), z.int().min(1).max(1000)]),
     perSlotAbove,
+    roll: roll.optional(),
   }),
   z.strictObject({
     kind: z.literal('temporaryHitPoints'),
     targets: targetsSchema,
     amount: z.union([z.literal('entered'), temporaryHitPoints]),
+    roll: roll.optional(),
   }),
   z.strictObject({
     kind: z.literal('removeConditions'),

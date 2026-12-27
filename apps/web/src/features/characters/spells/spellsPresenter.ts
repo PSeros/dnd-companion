@@ -30,6 +30,13 @@ import {
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
 import { castLevelOf, type CastOption, type ItemCastTarget, itemUseOf } from './castOptions';
 import { type SummonModel, summonMaximumOf, summonModelOf } from './summonPresenter';
+import {
+  type DialogHealing,
+  type DialogRoll,
+  type DialogSheet,
+  healingOf,
+  temporaryHitPointsRollOf,
+} from './rollPresenter';
 import { effectText } from '../../items/editor/effectLabels';
 import { hitPointRingOf, ringBackground } from '../companions/companionPresenter';
 
@@ -61,10 +68,10 @@ export interface CastDialogModel {
   readonly summary: string;
   /** null: Der Eintrag hat keine Ziele, er ruft nur etwas herbei. */
   readonly targets: ActionTargets | null;
-  /** null: keine Heilung; `prefill` null heißt, der Betrag wird am Tisch gewürfelt und eingetippt. */
-  readonly healing: { readonly prefill: number | null; readonly perSlotAbove: number } | null;
+  readonly healing: DialogHealing | null;
   /** Temporäre TP, die am Tisch gewürfelt und eingetippt werden (Falsches Leben) */
   readonly enteredTemporaryHitPoints: boolean;
+  readonly temporaryHitPointsRoll?: DialogRoll;
   readonly summon: SummonModel | null;
   /** Die Namen, aus denen beim Wirken genau einer gewählt wird; leer ohne Wahl */
   readonly variants: readonly string[];
@@ -219,7 +226,10 @@ function spellRow(
   const { entry, ready } = view;
   const { level } = entry.spell;
   const facts = factsOf(view.spell);
-  const dialog = view.spell === null ? null : castDialogOf(view.spell, { ...context, summons: view.summons });
+  const dialog =
+    view.spell === null
+      ? null
+      : castDialogOf(view.spell, { ...context, summons: view.summons, className: entry.className });
   return {
     key: `${entry.className}:${entry.spell.id}`,
     spellId: entry.spell.id,
@@ -284,8 +294,10 @@ export function castDialogOf(
   entry: Pick<Spell, 'mechanics'> & { readonly duration: string },
   context: {
     readonly summons: readonly MonsterSummary[];
-    readonly sheet: Pick<DerivedSheet, 'level' | 'abilities'>;
+    readonly sheet: DialogSheet;
     readonly t: Translate;
+    /** Die Klasse, für die der Zauber dasteht; ohne zählt die erste zaubernde */
+    readonly className?: string;
   },
 ): CastDialogModel | null {
   const { mechanics } = entry;
@@ -297,10 +309,11 @@ export function castDialogOf(
   return {
     targets,
     summary: summaryOf(entry, context),
-    healing: healingOf(mechanics),
+    healing: healingOf(mechanics, context),
     enteredTemporaryHitPoints: mechanics.actions.some(
       (action) => action.kind === 'temporaryHitPoints' && action.amount === 'entered',
     ),
+    ...temporaryHitPointsRollOf(mechanics, context),
     summon: summon === null ? null : summonModelOf(summon, context),
     variants: mechanics.actions.flatMap((action) =>
       action.kind === 'effect' ? (action.variants ?? []).map(({ name }) => name) : [],
@@ -337,13 +350,6 @@ export function spellCastEntry(row: SpellRowModel, t: (key: string) => string): 
     options: row.castsWithoutSlot ? [...row.castOptions, withoutSlot] : row.castOptions,
     needsOption: true,
   };
-}
-
-function healingOf(mechanics: Spell['mechanics']): CastDialogModel['healing'] {
-  const heal = mechanics.actions.find((action) => action.kind === 'heal');
-  return heal === undefined
-    ? null
-    : { prefill: heal.amount === 'entered' ? null : heal.amount, perSlotAbove: heal.perSlotAbove ?? 0 };
 }
 
 /** Wie viele Ziele der gewählte Platz erlaubt */

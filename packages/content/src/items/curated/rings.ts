@@ -2,7 +2,7 @@ import type { DamageType, EffectChange, ItemMechanics, ItemPower, ItemVariant } 
 import {
   advantage,
   concentration,
-  heal,
+  rolledHeal,
   immunity,
   lasting,
   marker,
@@ -190,7 +190,7 @@ const SEE_THROUGH_MARKER = marker(SELF, lasting(ONE_MINUTE));
 const SEE_THROUGH: ItemPower = power('Durchsicht', FREE, SEE_THROUGH_MARKER);
 
 /** Heilung im Zeittakt kennt die App nicht; der Knopf trägt die eingetippte Heilung ein. */
-const REGENERATION: ItemMechanics = item({ powers: [power('Heilung', FREE, heal(SELF, 'entered'))] });
+const REGENERATION: ItemMechanics = item({ powers: [power('Heilung', FREE, rolledHeal(SELF, { dice: '1W6' }))] });
 
 const INVISIBILITY: ItemMechanics = item({
   powers: [power('Unsichtbar werden', FREE, withCondition(marker(SELF, lasting(null)), 'invisible'))],

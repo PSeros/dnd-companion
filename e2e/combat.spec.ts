@@ -54,14 +54,15 @@ function bar(page: Page): Locator {
   return page.getByRole('region', { name: 'Kampf', exact: true });
 }
 
-/** Elaria würfelt eine 15, damit beginnt sie vor den Goblins. */
+/** Elaria würfelt eine 12 und hat +3 auf Initiative: Mit 15 beginnt sie vor den Goblins. */
 async function startFight(gm: Page, lyra: Page, campaignUrl: string): Promise<void> {
   await prepareGoblins(gm, campaignUrl);
   await gm.getByRole('button', { name: 'Hinterhalt abrufen' }).click();
   await gm.getByRole('button', { name: 'Initiative abfragen' }).click();
   const prompt = bar(lyra).getByRole('form', { name: 'Initiative von Elaria' });
   await expect(prompt).toBeVisible(LIVE);
-  await prompt.getByRole('textbox', { name: 'Initiative' }).fill('15');
+  await prompt.getByRole('textbox', { name: 'Wurf für die Initiative' }).fill('12');
+  await expect(prompt.getByRole('status')).toHaveText('+3 = 15');
   await prompt.getByRole('button', { name: 'Eintragen' }).click();
   await expect(gm.getByRole('textbox', { name: 'Initiative von Elaria' })).toHaveValue('15', LIVE);
   await gm.getByRole('button', { name: 'Kampf starten' }).click();

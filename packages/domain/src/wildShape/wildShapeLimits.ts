@@ -1,7 +1,10 @@
 import type { Monster } from '../compendium/monster';
 
 /** Was die Regeln über eine Gestalt wissen müssen */
-export type WildShapeForm = Pick<Monster, 'id' | 'name' | 'type' | 'challengeRating' | 'speeds' | 'hitPoints'>;
+export type WildShapeForm = Pick<
+  Monster,
+  'id' | 'name' | 'type' | 'challengeRating' | 'speeds' | 'hitPoints' | 'scaling'
+>;
 
 /** Welche Gestalten die Druidenstufe erlaubt und wie lange sie halten */
 export interface WildShapeLimits {

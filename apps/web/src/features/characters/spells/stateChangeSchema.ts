@@ -79,6 +79,7 @@ const changeSchema = z.discriminatedUnion('kind', [
       .max(EXHAUSTION_DEATH_LEVEL)
       .refine((delta) => delta !== 0),
   }),
+  z.strictObject({ kind: z.literal('inspiration'), active: z.boolean() }),
   z.strictObject({ kind: z.literal('damage'), amount }),
   z.strictObject({ kind: z.literal('heal'), amount }),
   z.strictObject({ kind: z.literal('temporaryHitPoints'), amount }),

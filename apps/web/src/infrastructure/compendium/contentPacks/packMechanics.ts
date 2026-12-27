@@ -1,6 +1,7 @@
 import {
   type ActionDuration,
   type ActionTargets,
+  type AmountRoll,
   ANY_NUMBER_OF_ALLIES,
   ARMOR_CONDITIONS,
   type ArmorCondition,
@@ -117,15 +118,39 @@ export function actionOf(action: PackAction): EntryAction {
   if (action.heal !== undefined) {
     return typeof action.heal === 'object'
       ? { kind: 'heal', targets, ...action.heal }
-      : { kind: 'heal', targets, amount: action.heal };
+      : { kind: 'heal', targets, amount: action.heal, ...rollOf(action) };
   }
   if (action.temporaryHitPoints !== undefined) {
-    return { kind: 'temporaryHitPoints', targets, amount: temporaryHitPointsOf(action.temporaryHitPoints) };
+    return {
+      kind: 'temporaryHitPoints',
+      targets,
+      amount: temporaryHitPointsOf(action.temporaryHitPoints),
+      ...rollOf(action),
+    };
   }
   if (action.cure !== undefined) {
     return { kind: 'removeConditions', targets, ...action.cure };
   }
   return effectActionOf(action, targets);
+}
+
+function rollOf({ roll }: PackAction): { readonly roll?: AmountRoll } {
+  if (roll === undefined) {
+    return {};
+  }
+  const { diceByLevel, ...rest } = roll;
+  return {
+    roll: {
+      ...rest,
+      ...(diceByLevel === undefined
+        ? {}
+        : {
+            diceByLevel: Object.entries(diceByLevel)
+              .map(([level, dice]) => [Number(level), dice] as const)
+              .toSorted(([a], [b]) => a - b),
+          }),
+    },
+  };
 }
 
 function targetsOf(targets: PackTargets): ActionTargets {

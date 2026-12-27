@@ -78,6 +78,7 @@ export function summonCandidatesFor(
   return monsters.filter(
     (monster) =>
       monster.edition === input.edition &&
+      monster.scaling === undefined &&
       byChallenge.types.includes(monster.type) &&
       monster.challengeRating <= ceiling,
   );
@@ -174,7 +175,6 @@ export function fixedHealing(heal: HealAction, cast: CastLevel): number | null {
   return heal.amount === 'entered' ? null : heal.amount + (heal.perSlotAbove ?? 0) * slotsAbove(cast);
 }
 
-/** Wie viele Wesen der Platz erlaubt */
 /**
  * Wie viele Wesen der Platz erlaubt. Nach Herausforderungsgrad hängt das an der Kreatur: die beste Möglichkeit, deren
  * HG sie erreicht (ein Wolf mit HG ¼ kommt zu acht); ohne gewählte Kreatur die größte Zahl überhaupt, ohne passende 0.

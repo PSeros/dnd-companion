@@ -1,6 +1,7 @@
 import type { EntryAction, EntryGrants } from '../compendium/entryMechanics';
 import type { Feature, FeatureEffect } from '../compendium/feature';
 import { resolveScaledChange, type ScaleContext } from '../effects/scaledChange';
+import { rollAtLevel } from '../spellcasting/amountRoll';
 
 /**
  * Setzt Werte, die mit Stufe oder Attribut wachsen, für einen Charakter ein: Danach tragen Wirkungen und Auslöser nur
@@ -38,6 +39,9 @@ function scaledEffect(effect: FeatureEffect, context: ScaleContext): FeatureEffe
 }
 
 function scaledAction(action: EntryAction, context: ScaleContext): EntryAction {
+  if (action.kind === 'heal' || action.kind === 'temporaryHitPoints') {
+    return action.roll === undefined ? action : { ...action, roll: rollAtLevel(action.roll, context.level) };
+  }
   if (action.kind !== 'effect' || action.scaled === undefined) {
     return action;
   }

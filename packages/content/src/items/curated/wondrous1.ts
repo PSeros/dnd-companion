@@ -1,5 +1,5 @@
 import type { ItemMechanics } from '@dnd/domain';
-import { advantage, add, heal, immuneTo, immunity, resistance, SELF } from '../../spells/spellMechanics';
+import { advantage, add, immuneTo, immunity, resistance, rolledHeal, SELF } from '../../spells/spellMechanics';
 import {
   atLeast,
   chargeCost,
@@ -58,7 +58,7 @@ export const WONDROUS_1: ItemTable = {
     'anhaenger-der-gesundheit': {
       mechanics: item({
         passive: [{ change: advantage({ test: 'savingThrow', against: 'poisoned' }) }],
-        powers: [withUses(power('Heilen', FREE, heal(SELF, 'entered')))],
+        powers: [withUses(power('Heilen', FREE, rolledHeal(SELF, { dice: '2W4', bonus: 2 })))],
       }),
     },
     'augen-der-bezauberung': { mechanics: charmingEyes({ charges: 1, perLevelAbove: 1 }) },

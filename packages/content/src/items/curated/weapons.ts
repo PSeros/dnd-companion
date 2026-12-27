@@ -127,7 +127,14 @@ export const WEAPONS: ItemTable = {
     'schwert-des-lebensentzugs': {
       mechanics: item({
         passive: always(diceOnNatural20('3W6', 'necrotic')),
-        powers: [power('Entziehen', FREE, { kind: 'temporaryHitPoints', targets: SELF, amount: 'entered' })],
+        powers: [
+          power('Entziehen', FREE, {
+            kind: 'temporaryHitPoints',
+            targets: SELF,
+            amount: 'entered',
+            roll: { dice: '3W6' },
+          }),
+        ],
       }),
     },
     'streitkolben-des-niederstreckens': {
@@ -168,7 +175,14 @@ export const WEAPONS: ItemTable = {
     'schwert-des-lebensentzugs': {
       mechanics: item({
         passive: always(diceOnNatural20('15', 'necrotic')),
-        powers: [power('Entziehen', FREE, { kind: 'temporaryHitPoints', targets: SELF, amount: 'entered' })],
+        powers: [
+          power('Entziehen', FREE, {
+            kind: 'temporaryHitPoints',
+            targets: SELF,
+            amount: 'entered',
+            roll: { bonus: 15 },
+          }),
+        ],
       }),
     },
     'streitkolben-des-niederstreckens': {
