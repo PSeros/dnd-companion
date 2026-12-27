@@ -8,21 +8,21 @@ import {
   type InviteToken,
 } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { campaignInvites } from '../db/schema';
 
 type InviteRow = typeof campaignInvites.$inferSelect;
 
 export class DrizzleInviteRepository implements InviteRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findByToken(token: InviteToken): Promise<CampaignInvite | null> {
-    const [row] = await this.tx.select().from(campaignInvites).where(eq(campaignInvites.token, token));
+    const [row] = await this.db.select().from(campaignInvites).where(eq(campaignInvites.token, token));
     return row === undefined ? null : toInvite(row);
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly CampaignInvite[]> {
-    const rows = await this.tx.select().from(campaignInvites).where(eq(campaignInvites.campaignId, campaignId));
+    const rows = await this.db.select().from(campaignInvites).where(eq(campaignInvites.campaignId, campaignId));
     return rows.map(toInvite);
   }
 
@@ -36,14 +36,14 @@ export class DrizzleInviteRepository implements InviteRepository {
 
   private async insert(invite: CampaignInvite): Promise<void> {
     try {
-      await this.tx.insert(campaignInvites).values({ ...invite, version: 1 });
+      await this.db.insert(campaignInvites).values({ ...invite, version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('CampaignInvite', invite.token) : error;
     }
   }
 
   private async update(invite: CampaignInvite): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(campaignInvites)
       .set({ ...invite, version: invite.version + 1 })
       .where(and(eq(campaignInvites.token, invite.token), eq(campaignInvites.version, invite.version)))

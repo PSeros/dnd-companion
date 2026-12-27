@@ -1,9 +1,9 @@
 import { type Campaign, type CampaignId, roleOf, type UserId } from '@dnd/domain';
 import { CampaignNotFoundError } from '../errors';
-import type { CampaignRepository } from '../ports/campaignRepository';
+import type { ReadRepositories } from '../ports/unitOfWork';
 
 export async function loadCampaignForMember(
-  campaigns: CampaignRepository,
+  campaigns: ReadRepositories['campaigns'],
   campaignId: CampaignId,
   userId: UserId,
 ): Promise<Campaign> {

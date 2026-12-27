@@ -13,7 +13,7 @@ import {
   type UserId,
 } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { characters } from '../db/schema';
 import type { StoredCharacterBuild, StoredCharacterState, StoredCompanion } from '../db/schema/characters';
 import {
@@ -27,25 +27,25 @@ import { inventoryWithDefaults } from './storedInventory';
 type CharacterRow = typeof characters.$inferSelect;
 
 export class DrizzleCharacterRepository implements CharacterRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: CharacterId): Promise<Character | null> {
-    const [row] = await this.tx.select().from(characters).where(eq(characters.id, id));
+    const [row] = await this.db.select().from(characters).where(eq(characters.id, id));
     return row === undefined ? null : toCharacter(row);
   }
 
   async findByOwner(ownerId: UserId): Promise<readonly Character[]> {
-    const rows = await this.tx.select().from(characters).where(eq(characters.ownerId, ownerId));
+    const rows = await this.db.select().from(characters).where(eq(characters.ownerId, ownerId));
     return rows.map(toCharacter);
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly Character[]> {
-    const rows = await this.tx.select().from(characters).where(eq(characters.campaignId, campaignId));
+    const rows = await this.db.select().from(characters).where(eq(characters.campaignId, campaignId));
     return rows.map(toCharacter);
   }
 
   async namesByCampaign(campaignId: CampaignId): Promise<readonly CharacterName[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select({ id: characters.id, name: characters.name })
       .from(characters)
       .where(eq(characters.campaignId, campaignId));
@@ -53,7 +53,7 @@ export class DrizzleCharacterRepository implements CharacterRepository {
   }
 
   async idsOwnedIn(campaignId: CampaignId, ownerId: UserId): Promise<readonly CharacterId[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select({ id: characters.id })
       .from(characters)
       .where(and(eq(characters.campaignId, campaignId), eq(characters.ownerId, ownerId)));
@@ -69,19 +69,19 @@ export class DrizzleCharacterRepository implements CharacterRepository {
   }
 
   async delete(id: CharacterId): Promise<void> {
-    await this.tx.delete(characters).where(eq(characters.id, id));
+    await this.db.delete(characters).where(eq(characters.id, id));
   }
 
   private async insert(character: Character): Promise<void> {
     try {
-      await this.tx.insert(characters).values({ ...columns(character), version: 1 });
+      await this.db.insert(characters).values({ ...columns(character), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('Character', character.id) : error;
     }
   }
 
   private async update(character: Character): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(characters)
       .set({ ...columns(character), version: character.version + 1 })
       .where(and(eq(characters.id, character.id), eq(characters.version, character.version)))

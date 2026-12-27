@@ -16,7 +16,7 @@ export class PreviewInvite {
   constructor(private readonly deps: { unitOfWork: UnitOfWork; clock: Clock }) {}
 
   async execute(input: { readonly token: InviteToken; readonly viewerId: UserId | null }): Promise<InvitePreview> {
-    return this.deps.unitOfWork.run(async ({ campaigns, invites }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, invites }) => {
       const invite = await loadInvite(invites, input.token);
       const campaign = await campaigns.findById(invite.campaignId);
       if (campaign === null) {

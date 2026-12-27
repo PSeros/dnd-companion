@@ -22,7 +22,7 @@ export class ListCampaignItems {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignItemList> {
-    return this.deps.unitOfWork.run(async ({ campaigns, campaignItems }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, campaignItems }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const items = await campaignItems.findByCampaign(campaign.id);
       return {
@@ -44,7 +44,7 @@ export class GetCampaignItem {
     readonly campaignId: CampaignId;
     readonly id: CampaignItemId;
   }): Promise<CampaignItemView> {
-    return this.deps.unitOfWork.run(async ({ campaigns, campaignItems }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, campaignItems }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const item = await loadCampaignItem(campaignItems, campaign, input.id);
       if (!isCampaignItemVisibleTo(campaign, item, input.actorId)) {

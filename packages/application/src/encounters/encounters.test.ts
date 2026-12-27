@@ -1,11 +1,13 @@
 import { CampaignPermissionError, type Effect, EncounterError } from '@dnd/domain';
-import { aCondition, aMonster, CHARACTER_CATALOG, CharacterTestbed } from '@dnd/testing';
+import { aCondition, aMonster, CHARACTER_CATALOG, CharacterTestbed, InMemoryCompendiumCatalog } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import { ConcurrentModificationError, EncounterNotFoundError } from '../errors';
+import type { EventFeed } from '../ports/eventFeed';
 import { retryOnConflict } from './encounterAccess';
 import type { EncounterChange } from './encounterChange';
 import type { CompanionChange } from '../characters/companionChange';
 import type { StateChange } from '../characters/stateChange';
+import { GetBattleBar } from './getBattleBar';
 import type { EncounterFoeRow, EncounterHeroRow } from './getEncounter';
 
 const goblin = aMonster({ name: 'Goblin', hitPoints: 7, edition: '2014' });
@@ -716,6 +718,24 @@ describe('Die Leiste', () => {
     const { cursor } = await table.bed.getBattleBar.execute({ actorId: table.morn });
 
     expect(cursor).toBe(await table.bed.latestCampaignEvent.execute({ campaignIds: [table.campaignId] }));
+  });
+
+  it('Given der Kampf endet, während Morn lädt, When der Stand das Ende schon kennt, Then auch die Leiste', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+    const { bed, mira, morn, campaignId } = table;
+    const eventFeed: EventFeed = {
+      latestEventId: async (campaignIds) => {
+        await bed.endEncounter.execute({ actorId: mira, campaignId });
+        return bed.unitOfWork.latestEventId(campaignIds);
+      },
+    };
+    const catalog = new InMemoryCompendiumCatalog(CHARACTER_CATALOG);
+    const getBattleBar = new GetBattleBar({ catalog, unitOfWork: bed.unitOfWork, eventFeed });
+
+    const { bar } = await getBattleBar.execute({ actorId: morn });
+
+    expect(bar).toBeNull();
   });
 });
 

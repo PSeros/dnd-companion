@@ -137,7 +137,7 @@ import { BetterAuthService } from '@/infrastructure/auth/betterAuthService';
 import { DrizzleUserDirectory } from '@/infrastructure/auth/drizzleUserDirectory';
 import { DrizzleContentPackStore } from '@/infrastructure/compendium/contentPacks/drizzleContentPackStore';
 import { SrdWithPacksCatalog } from '@/infrastructure/compendium/srdWithPacksCatalog';
-import { createDatabase, type Database } from '@/infrastructure/db/database';
+import type { Database } from '@/infrastructure/db/database';
 import { DrizzleUnitOfWork } from '@/infrastructure/db/drizzleUnitOfWork';
 import { DrizzleEventFeed } from '@/infrastructure/encounters/drizzleCampaignEventRepository';
 import { SharpImageProcessor } from '@/infrastructure/images/sharpImageProcessor';
@@ -146,6 +146,7 @@ import { SystemClock } from '@/infrastructure/system/systemClock';
 import { UuidIdGenerator } from '@/infrastructure/system/uuidIdGenerator';
 import type { AuthService } from './authService';
 import { type ServerEnv, serverEnv, vercelPreviewOrigins } from './env';
+import { serverDatabase } from './serverDatabase';
 
 /** Einzige Stelle, an der konkrete Adapter erzeugt und mit den Use Cases verdrahtet werden. */
 export interface ServerContainer {
@@ -165,7 +166,7 @@ export function serverContainer(): ServerContainer {
 
 function createServerContainer(): ServerContainer {
   const env = serverEnv();
-  const database = createDatabase(env.DATABASE_URL);
+  const database = serverDatabase();
   const betterAuth = createBetterAuth({
     database,
     secret: env.BETTER_AUTH_SECRET,

@@ -15,8 +15,8 @@ import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import { ConcurrentModificationError, PlaySessionNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
-import type { PlaySessionRepository, PlaySessionSummary } from '../ports/playSessionRepository';
-import type { UnitOfWork } from '../ports/unitOfWork';
+import type { PlaySessionSummary } from '../ports/playSessionRepository';
+import type { ReadRepositories, UnitOfWork } from '../ports/unitOfWork';
 import type { UserDirectory } from '../ports/userDirectory';
 import { type PlaySessionView, playSessionView } from './playSessionView';
 
@@ -34,7 +34,7 @@ export class ListPlaySessions {
     readonly actorId: UserId;
     readonly campaignId: CampaignId;
   }): Promise<readonly PlaySessionSummary[]> {
-    return this.deps.unitOfWork.run(async ({ campaigns, playSessions }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, playSessions }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const sessions = await playSessions.summariesByCampaign(campaign.id);
       return sessions.toSorted((a, b) => b.number - a.number);
@@ -46,16 +46,15 @@ export class GetPlaySession {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork; readonly users: UserDirectory }) {}
 
   async execute(input: PlaySessionTarget): Promise<PlaySessionView> {
-    const loaded = await this.deps.unitOfWork.run(
+    const loaded = await this.deps.unitOfWork.read(
       async ({ campaigns, playSessions, sessionContributions, characters }) => {
         const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
         const session = await loadPlaySession(playSessions, input);
-        return {
-          campaign,
-          session,
-          contributions: await sessionContributions.findBySession(session.id),
-          heroes: await characters.namesByCampaign(campaign.id),
-        };
+        const [contributions, heroes] = await Promise.all([
+          sessionContributions.findBySession(session.id),
+          characters.namesByCampaign(campaign.id),
+        ]);
+        return { campaign, session, contributions, heroes };
       },
     );
     const authors = await this.deps.users.findByIds(loaded.contributions.map((contribution) => contribution.authorId));
@@ -131,7 +130,7 @@ export class DeletePlaySession {
 
 /** Sessions anderer Abenteuer verhalten sich wie nicht vorhandene. */
 export async function loadPlaySession(
-  repository: PlaySessionRepository,
+  repository: ReadRepositories['playSessions'],
   target: { readonly campaignId: CampaignId; readonly id: PlaySessionId },
 ): Promise<PlaySession> {
   const session = await repository.findById(target.id);

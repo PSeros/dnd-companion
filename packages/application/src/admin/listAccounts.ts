@@ -23,7 +23,7 @@ export class ListAccounts {
     await assertInstanceAdmin(this.deps.users, input.actorId);
     const [accounts, links] = await Promise.all([
       this.deps.users.listAccounts(),
-      this.deps.unitOfWork.run(({ passwordResetLinks }) => passwordResetLinks.findAll()),
+      this.deps.unitOfWork.read(({ passwordResetLinks }) => passwordResetLinks.findAll()),
     ]);
     const open = openPasswordResetLinks(links, this.deps.clock.now());
     return accounts.map((account, index) => ({

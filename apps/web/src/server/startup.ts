@@ -1,6 +1,6 @@
-import { createDatabase } from '@/infrastructure/db/database';
 import { migrateDatabase } from '@/infrastructure/db/migrate';
-import { runsOnVercel, serverEnv } from './env';
+import { runsOnVercel } from './env';
+import { serverDatabase } from './serverDatabase';
 
 /**
  * Auf Vercel migriert der Build (apps/web/vercel.json): Den Ordner `drizzle/` gibt es im Funktionspaket nicht, und
@@ -10,5 +10,5 @@ export async function prepareServer(): Promise<void> {
   if (runsOnVercel()) {
     return;
   }
-  await migrateDatabase(createDatabase(serverEnv().DATABASE_URL));
+  await migrateDatabase(serverDatabase());
 }

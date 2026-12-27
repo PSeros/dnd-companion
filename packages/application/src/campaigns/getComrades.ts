@@ -28,7 +28,7 @@ export class GetComrades {
     readonly actorId: UserId;
     readonly characterId: CharacterId;
   }): Promise<readonly ComradeView[]> {
-    const loaded = await this.deps.unitOfWork.run(async (repositories) => {
+    const loaded = await this.deps.unitOfWork.read(async (repositories) => {
       const character = await loadOwnCharacter(repositories.characters, input);
       if (character.campaignId === null) {
         return null;

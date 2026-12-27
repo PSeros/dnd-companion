@@ -9,7 +9,7 @@ import {
   type WikiPageId,
 } from '@dnd/domain';
 import { and, eq, inArray, or } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { mentionsInLink } from '../db/linkMention';
 import { wikiPages, wikiTemplates } from '../db/schema';
 
@@ -26,25 +26,25 @@ const OUTLINE_COLUMNS = {
 };
 
 export class DrizzleWikiPageRepository implements WikiPageRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: WikiPageId): Promise<WikiPage | null> {
-    const [row] = await this.tx.select().from(wikiPages).where(eq(wikiPages.id, id));
+    const [row] = await this.db.select().from(wikiPages).where(eq(wikiPages.id, id));
     return row === undefined ? null : toWikiPage(row);
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly WikiPage[]> {
-    const rows = await this.tx.select().from(wikiPages).where(eq(wikiPages.campaignId, campaignId));
+    const rows = await this.db.select().from(wikiPages).where(eq(wikiPages.campaignId, campaignId));
     return rows.map(toWikiPage);
   }
 
   async outlinesByCampaign(campaignId: CampaignId): Promise<readonly WikiPageOutline[]> {
-    const rows = await this.tx.select(OUTLINE_COLUMNS).from(wikiPages).where(eq(wikiPages.campaignId, campaignId));
+    const rows = await this.db.select(OUTLINE_COLUMNS).from(wikiPages).where(eq(wikiPages.campaignId, campaignId));
     return rows.map(toOutline);
   }
 
   async findMentioning(campaignId: CampaignId, title: string): Promise<readonly WikiPage[]> {
-    const mentioningTemplates = this.tx
+    const mentioningTemplates = this.db
       .select({ id: wikiTemplates.id })
       .from(wikiTemplates)
       .where(and(eq(wikiTemplates.campaignId, campaignId), mentionsInLink(wikiTemplates.properties, title)));
@@ -53,7 +53,7 @@ export class DrizzleWikiPageRepository implements WikiPageRepository {
       mentionsInLink(wikiPages.properties, title),
       inArray(wikiPages.templateId, mentioningTemplates),
     );
-    const rows = await this.tx
+    const rows = await this.db
       .select()
       .from(wikiPages)
       .where(and(eq(wikiPages.campaignId, campaignId), mentioned));
@@ -69,19 +69,19 @@ export class DrizzleWikiPageRepository implements WikiPageRepository {
   }
 
   async delete(id: WikiPageId): Promise<void> {
-    await this.tx.delete(wikiPages).where(eq(wikiPages.id, id));
+    await this.db.delete(wikiPages).where(eq(wikiPages.id, id));
   }
 
   private async insert(page: WikiPage): Promise<void> {
     try {
-      await this.tx.insert(wikiPages).values({ ...columns(page), version: 1 });
+      await this.db.insert(wikiPages).values({ ...columns(page), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('WikiPage', page.id) : error;
     }
   }
 
   private async update(page: WikiPage): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(wikiPages)
       .set({ ...columns(page), version: page.version + 1 })
       .where(and(eq(wikiPages.id, page.id), eq(wikiPages.version, page.version)))

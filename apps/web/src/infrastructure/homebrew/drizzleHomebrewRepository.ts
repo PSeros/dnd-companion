@@ -12,7 +12,7 @@ import {
 } from '@dnd/domain';
 import { and, eq, getTableColumns, inArray, or, type SQL, sql } from 'drizzle-orm';
 import { customItemWithDefaults } from '../characters/storedInventory';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { homebrewEntries, homebrewShares } from '../db/schema';
 
 type EntryRow = typeof homebrewEntries.$inferSelect & { readonly sharedWith: readonly string[] };
@@ -27,7 +27,7 @@ const withShares = {
 };
 
 export class DrizzleHomebrewRepository implements HomebrewRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: HomebrewId): Promise<HomebrewEntry | null> {
     const [entry] = await this.selectWithShares(eq(homebrewEntries.id, id));
@@ -46,7 +46,7 @@ export class DrizzleHomebrewRepository implements HomebrewRepository {
     readonly ownerIds: readonly UserId[];
     readonly campaignIds: readonly CampaignId[];
   }): Promise<readonly HomebrewEntry[]> {
-    const shared = this.tx
+    const shared = this.db
       .select({ entryId: homebrewShares.entryId })
       .from(homebrewShares)
       .where(inArray(homebrewShares.campaignId, [...viewers.campaignIds]));
@@ -56,7 +56,7 @@ export class DrizzleHomebrewRepository implements HomebrewRepository {
   }
 
   private async selectWithShares(where: SQL | undefined): Promise<HomebrewEntry[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select(withShares)
       .from(homebrewEntries)
       .leftJoin(homebrewShares, eq(homebrewShares.entryId, homebrewEntries.id))
@@ -71,28 +71,28 @@ export class DrizzleHomebrewRepository implements HomebrewRepository {
     } else {
       await this.update(entry);
     }
-    await this.tx.delete(homebrewShares).where(eq(homebrewShares.entryId, entry.id));
+    await this.db.delete(homebrewShares).where(eq(homebrewShares.entryId, entry.id));
     if (entry.sharedWith.length > 0) {
-      await this.tx
+      await this.db
         .insert(homebrewShares)
         .values(entry.sharedWith.map((campaignId) => ({ entryId: entry.id, campaignId })));
     }
   }
 
   async delete(id: HomebrewId): Promise<void> {
-    await this.tx.delete(homebrewEntries).where(eq(homebrewEntries.id, id));
+    await this.db.delete(homebrewEntries).where(eq(homebrewEntries.id, id));
   }
 
   private async insert(entry: HomebrewEntry): Promise<void> {
     try {
-      await this.tx.insert(homebrewEntries).values({ ...columns(entry), version: 1 });
+      await this.db.insert(homebrewEntries).values({ ...columns(entry), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('HomebrewEntry', entry.id) : error;
     }
   }
 
   private async update(entry: HomebrewEntry): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(homebrewEntries)
       .set({ ...columns(entry), version: entry.version + 1 })
       .where(and(eq(homebrewEntries.id, entry.id), eq(homebrewEntries.version, entry.version)))

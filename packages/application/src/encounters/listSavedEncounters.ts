@@ -18,7 +18,7 @@ export class ListSavedEncounters {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<SavedEncounters> {
-    return this.deps.unitOfWork.run(async ({ campaigns, encounters }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, encounters }) => {
       const campaign = await loadCampaignForGameMaster(campaigns, input.campaignId, input.actorId);
       const [saved, live] = await Promise.all([encounters.findSaved(campaign.id), encounters.findLive(campaign.id)]);
       return { encounters: saved.map(summaryOf), liveExists: live !== null };

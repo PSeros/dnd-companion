@@ -7,8 +7,7 @@ import {
   type UserId,
 } from '@dnd/domain';
 import { CharacterNotFoundError } from '../errors';
-import type { CampaignRepository } from '../ports/campaignRepository';
-import type { CharacterRepository } from '../ports/characterRepository';
+import type { ReadRepositories } from '../ports/unitOfWork';
 
 export interface VisibleCharacter {
   readonly character: Character;
@@ -19,7 +18,7 @@ export interface VisibleCharacter {
 
 /** Wer den Charakter gar nicht sehen darf, erfährt nicht, dass es ihn gibt. */
 export async function loadVisibleCharacter(
-  repositories: { readonly characters: CharacterRepository; readonly campaigns: CampaignRepository },
+  repositories: Pick<ReadRepositories, 'characters' | 'campaigns'>,
   input: { readonly actorId: UserId; readonly characterId: CharacterId },
 ): Promise<VisibleCharacter> {
   const character = await repositories.characters.findById(input.characterId);

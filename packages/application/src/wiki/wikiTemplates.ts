@@ -35,7 +35,7 @@ export class ListWikiTemplates {
     readonly actorId: UserId;
     readonly campaignId: CampaignId;
   }): Promise<readonly WikiTemplate[]> {
-    return this.deps.unitOfWork.run(async ({ campaigns, wikiTemplates }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, wikiTemplates }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const templates = await wikiTemplates.findByCampaign(campaign.id);
       return templates

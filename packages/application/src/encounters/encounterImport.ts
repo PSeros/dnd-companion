@@ -50,7 +50,7 @@ export class PreviewEncounterImport {
   constructor(private readonly deps: ImportDeps) {}
 
   async execute(input: ImportInput): Promise<readonly ResolvedFoe[]> {
-    const campaign = await this.deps.unitOfWork.run(({ campaigns }) =>
+    const campaign = await this.deps.unitOfWork.read(({ campaigns }) =>
       loadCampaignForGameMaster(campaigns, input.campaignId, input.actorId),
     );
     return resolveFoes(await this.deps.catalog.monsters(), { campaign, foes: input.foes, ids: this.deps.ids });

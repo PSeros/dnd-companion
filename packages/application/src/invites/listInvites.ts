@@ -42,7 +42,7 @@ export class ListInvites {
   constructor(private readonly deps: { unitOfWork: UnitOfWork; clock: Clock }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<readonly InviteView[]> {
-    const invites = await this.deps.unitOfWork.run(async ({ campaigns, invites: inviteRepository }) => {
+    const invites = await this.deps.unitOfWork.read(async ({ campaigns, invites: inviteRepository }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       assertCampaignPermission(campaign, input.actorId, 'manageInvites');
       return inviteRepository.findByCampaign(campaign.id);

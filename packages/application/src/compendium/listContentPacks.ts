@@ -12,7 +12,7 @@ export class ListContentPacks {
     if (campaignId === undefined) {
       return packs;
     }
-    const campaign = await this.deps.unitOfWork.run(({ campaigns }) =>
+    const campaign = await this.deps.unitOfWork.read(({ campaigns }) =>
       loadCampaignForMember(campaigns, campaignId, viewerId),
     );
     return packs.filter((pack) => pack.edition === campaign.edition);

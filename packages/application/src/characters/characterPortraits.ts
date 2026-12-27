@@ -49,7 +49,7 @@ export class GetCharacterPortrait {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: CharacterInput): Promise<PortraitImage> {
-    return this.deps.unitOfWork.run(async (repositories) => {
+    return this.deps.unitOfWork.read(async (repositories) => {
       const { portraits } = repositories;
       const { character } = await loadVisibleCharacter(repositories, input);
       const portrait = await portraits.find(character.id);

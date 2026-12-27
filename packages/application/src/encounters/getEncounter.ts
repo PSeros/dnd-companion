@@ -152,16 +152,14 @@ export class GetEncounter {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<EncounterView | null> {
-    const loaded = await this.deps.unitOfWork.run(async (repositories) => {
+    const loaded = await this.deps.unitOfWork.read(async (repositories) => {
       const campaign = await loadCampaignForGameMaster(repositories.campaigns, input.campaignId, input.actorId);
       const { encounter, heroes } = await loadLiveEncounter(repositories, campaign.id);
-      return {
-        campaign,
-        encounter,
-        heroes,
-        referenced: await referencedContent(repositories, heroes),
-        log: encounter === null ? [] : await repositories.events.log(campaign.id),
-      };
+      const [referenced, log] = await Promise.all([
+        referencedContent(repositories, heroes),
+        encounter === null ? [] : repositories.events.log(campaign.id),
+      ]);
+      return { campaign, encounter, heroes, referenced, log };
     });
     return loaded.encounter === null ? null : encounterViewOf(this.deps, { ...loaded, encounter: loaded.encounter });
   }
@@ -176,7 +174,7 @@ export class GetSavedEncounter {
     readonly campaignId: CampaignId;
     readonly encounterId: EncounterId;
   }): Promise<EncounterView> {
-    const loaded = await this.deps.unitOfWork.run(async (repositories) => {
+    const loaded = await this.deps.unitOfWork.read(async (repositories) => {
       const campaign = await loadCampaignForGameMaster(repositories.campaigns, input.campaignId, input.actorId);
       return { campaign, ...(await loadEncounterById(repositories, input)) };
     });

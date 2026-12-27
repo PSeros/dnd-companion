@@ -99,18 +99,16 @@ export class GetCharacter {
 
   /** Das Homebrew des Besitzers einmal: Es füllt das Kompendium und den Aufbau. */
   private loadVisible(input: { readonly actorId: UserId; readonly characterId: CharacterId }) {
-    return this.deps.unitOfWork.run(async (repositories) => {
+    return this.deps.unitOfWork.read(async (repositories) => {
       const { character, campaign, access } = await loadVisibleCharacter(repositories, input);
       if (!seesFullSheet(access)) {
         throw new CharacterNotFoundError(input.characterId);
       }
-      return {
-        character,
-        campaign,
-        access,
-        given: await referencedItems(repositories, [character]),
-        homebrew: await visibleHomebrew(repositories, { viewerId: character.ownerId }),
-      };
+      const [given, homebrew] = await Promise.all([
+        referencedItems(repositories, [character]),
+        visibleHomebrew(repositories, { viewerId: character.ownerId }),
+      ]);
+      return { character, campaign, access, given, homebrew };
     });
   }
 }

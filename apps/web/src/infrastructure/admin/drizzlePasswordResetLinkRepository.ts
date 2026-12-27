@@ -1,21 +1,21 @@
 import { ConcurrentModificationError, type PasswordResetLinkRepository } from '@dnd/application';
 import { asPasswordResetToken, asUserId, type PasswordResetLink, type PasswordResetToken } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { passwordResetLinks } from '../db/schema';
 
 type LinkRow = typeof passwordResetLinks.$inferSelect;
 
 export class DrizzlePasswordResetLinkRepository implements PasswordResetLinkRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findByToken(token: PasswordResetToken): Promise<PasswordResetLink | null> {
-    const [row] = await this.tx.select().from(passwordResetLinks).where(eq(passwordResetLinks.token, token));
+    const [row] = await this.db.select().from(passwordResetLinks).where(eq(passwordResetLinks.token, token));
     return row === undefined ? null : toLink(row);
   }
 
   async findAll(): Promise<readonly PasswordResetLink[]> {
-    const rows = await this.tx.select().from(passwordResetLinks);
+    const rows = await this.db.select().from(passwordResetLinks);
     return rows.map(toLink);
   }
 
@@ -29,14 +29,14 @@ export class DrizzlePasswordResetLinkRepository implements PasswordResetLinkRepo
 
   private async insert(link: PasswordResetLink): Promise<void> {
     try {
-      await this.tx.insert(passwordResetLinks).values({ ...toRow(link), version: 1 });
+      await this.db.insert(passwordResetLinks).values({ ...toRow(link), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('PasswordResetLink', link.token) : error;
     }
   }
 
   private async update(link: PasswordResetLink): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(passwordResetLinks)
       .set({ ...toRow(link), version: link.version + 1 })
       .where(and(eq(passwordResetLinks.token, link.token), eq(passwordResetLinks.version, link.version)))

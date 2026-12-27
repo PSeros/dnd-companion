@@ -15,6 +15,7 @@ import type {
   PlaySessionRepository,
   PlaySessionSummary,
   PortraitRepository,
+  ReadRepositories,
   Repositories,
   SessionContributionRepository,
   UnitOfWork,
@@ -107,6 +108,11 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
     wikiTemplates: new VersionedTable<WikiTemplate>('WikiTemplate'),
   };
   private readonly nextEventId = { value: 1 };
+
+  /** Ohne Arbeitskopie, wie das Lesen aus dem Pool: Es sieht den zuletzt gespeicherten Stand. */
+  async read<T>(work: (repositories: ReadRepositories) => Promise<T>): Promise<T> {
+    return work(repositoriesOver(this.tables, this.nextEventId));
+  }
 
   async run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
     const draft = copyOf(this.tables);

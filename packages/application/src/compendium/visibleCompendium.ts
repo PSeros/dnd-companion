@@ -14,7 +14,7 @@ import {
 } from '@dnd/domain';
 import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
-import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
+import type { ReadRepositories, UnitOfWork } from '../ports/unitOfWork';
 
 /** Wer schaut, und wo: global im Kompendium oder in einem Abenteuer */
 export interface CompendiumScope {
@@ -39,7 +39,7 @@ export interface CompendiumDeps {
 
 /** SRD-Inhalte plus das Homebrew, das der Betrachter sehen darf. */
 export async function visibleCompendium(deps: CompendiumDeps, scope: CompendiumScope): Promise<VisibleCompendium> {
-  const homebrew = await deps.unitOfWork.run((repositories) => visibleHomebrew(repositories, scope));
+  const homebrew = await deps.unitOfWork.read((repositories) => visibleHomebrew(repositories, scope));
   return compendiumWith(deps.catalog, homebrew);
 }
 
@@ -63,7 +63,7 @@ export async function compendiumWith(
 }
 
 export async function visibleHomebrew(
-  { campaigns, homebrew }: Pick<Repositories, 'campaigns' | 'homebrew'>,
+  { campaigns, homebrew }: Pick<ReadRepositories, 'campaigns' | 'homebrew'>,
   scope: CompendiumScope,
 ): Promise<VisibleHomebrew> {
   const ownerIds = [scope.viewerId];

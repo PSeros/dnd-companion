@@ -1,21 +1,21 @@
 import type { CampaignEventRepository, EncounterLogEntry, EventFeed } from '@dnd/application';
 import type { CampaignId } from '@dnd/domain';
 import { desc, eq, inArray, isNotNull, and, max } from 'drizzle-orm';
-import type { Database, Transaction } from '../db/database';
+import type { Database, QueryExecutor } from '../db/database';
 import { campaignEvents } from '../db/schema';
 
 const LOG_LIMIT = 200;
 
 export class DrizzleCampaignEventRepository implements CampaignEventRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async record(campaignId: CampaignId, entries: readonly EncounterLogEntry[]): Promise<void> {
     const rows = entries.length === 0 ? [{ campaignId, entry: null }] : entries.map((entry) => ({ campaignId, entry }));
-    await this.tx.insert(campaignEvents).values(rows);
+    await this.db.insert(campaignEvents).values(rows);
   }
 
   async log(campaignId: CampaignId): Promise<readonly EncounterLogEntry[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select({ entry: campaignEvents.entry })
       .from(campaignEvents)
       .where(and(eq(campaignEvents.campaignId, campaignId), isNotNull(campaignEvents.entry)))
@@ -25,7 +25,7 @@ export class DrizzleCampaignEventRepository implements CampaignEventRepository {
   }
 
   async clear(campaignId: CampaignId): Promise<void> {
-    await this.tx.delete(campaignEvents).where(eq(campaignEvents.campaignId, campaignId));
+    await this.db.delete(campaignEvents).where(eq(campaignEvents.campaignId, campaignId));
   }
 }
 

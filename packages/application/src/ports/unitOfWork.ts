@@ -34,7 +34,16 @@ export interface Repositories {
   readonly wikiTemplates: WikiTemplateRepository;
 }
 
-/** Alles innerhalb von `run` wird gemeinsam gespeichert oder gemeinsam verworfen (Transaktion). */
+type WriteMethod = 'save' | 'delete' | 'record' | 'clear';
+
+/** Dieselben Repositories ohne ihre schreibenden Methoden */
+export type ReadRepositories = {
+  readonly [Name in keyof Repositories]: Omit<Repositories[Name], WriteMethod>;
+};
+
 export interface UnitOfWork {
+  /** Für reines Lesen: ohne Transaktion, deshalb laufen unabhängige Abfragen in `Promise.all` wirklich gleichzeitig. */
+  read<T>(work: (repositories: ReadRepositories) => Promise<T>): Promise<T>;
+  /** Alles innerhalb von `run` wird gemeinsam gespeichert oder gemeinsam verworfen (Transaktion). */
   run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T>;
 }

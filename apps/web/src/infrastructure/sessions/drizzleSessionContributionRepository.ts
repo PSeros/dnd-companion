@@ -10,16 +10,16 @@ import {
   type SessionContributionId,
 } from '@dnd/domain';
 import { and, asc, eq, inArray } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { sessionContributions } from '../db/schema';
 
 type Row = typeof sessionContributions.$inferSelect;
 
 export class DrizzleSessionContributionRepository implements SessionContributionRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: SessionContributionId): Promise<SessionContribution | null> {
-    const [row] = await this.tx.select().from(sessionContributions).where(eq(sessionContributions.id, id));
+    const [row] = await this.db.select().from(sessionContributions).where(eq(sessionContributions.id, id));
     return row === undefined ? null : toContribution(row);
   }
 
@@ -28,7 +28,7 @@ export class DrizzleSessionContributionRepository implements SessionContribution
   }
 
   async findBySessions(sessionIds: readonly PlaySessionId[]): Promise<readonly SessionContribution[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select()
       .from(sessionContributions)
       .where(inArray(sessionContributions.sessionId, sessionIds))
@@ -37,7 +37,7 @@ export class DrizzleSessionContributionRepository implements SessionContribution
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly SessionContribution[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select()
       .from(sessionContributions)
       .where(eq(sessionContributions.campaignId, campaignId));
@@ -53,19 +53,19 @@ export class DrizzleSessionContributionRepository implements SessionContribution
   }
 
   async delete(id: SessionContributionId): Promise<void> {
-    await this.tx.delete(sessionContributions).where(eq(sessionContributions.id, id));
+    await this.db.delete(sessionContributions).where(eq(sessionContributions.id, id));
   }
 
   private async insert(contribution: SessionContribution): Promise<void> {
     try {
-      await this.tx.insert(sessionContributions).values({ ...columns(contribution), version: 1 });
+      await this.db.insert(sessionContributions).values({ ...columns(contribution), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('SessionContribution', contribution.id) : error;
     }
   }
 
   private async update(contribution: SessionContribution): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(sessionContributions)
       .set({ ...columns(contribution), version: contribution.version + 1 })
       .where(and(eq(sessionContributions.id, contribution.id), eq(sessionContributions.version, contribution.version)))

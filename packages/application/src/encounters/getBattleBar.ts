@@ -19,7 +19,7 @@ import { summaryOf } from '../characters/listMyCharacters';
 import { type ReferencedContent, referencedContent } from '../characters/homebrewFeatures';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 import type { EventFeed } from '../ports/eventFeed';
-import type { Repositories } from '../ports/unitOfWork';
+import type { ReadRepositories } from '../ports/unitOfWork';
 
 /** Eine Figur in der Leiste. Für Mitspieler hat ein Gegner weder Namen noch Werte – das filtert der Server. */
 export interface BattleBarToken {
@@ -66,10 +66,11 @@ export class GetBattleBar {
   constructor(private readonly deps: CompendiumDeps & { readonly eventFeed: EventFeed }) {}
 
   async execute(input: { readonly actorId: UserId }): Promise<LiveStatus> {
-    const { campaigns, table } = await this.deps.unitOfWork.run((repositories) =>
-      loadTable(repositories, input.actorId),
-    );
-    const cursor = await this.deps.eventFeed.latestEventId(campaigns.map(({ id }) => id));
+    const { unitOfWork, eventFeed } = this.deps;
+    const campaigns = await unitOfWork.read((repositories) => repositories.campaigns.findByMember(input.actorId));
+    // Der Stand kommt vor den Daten: Was währenddessen geschieht, holt die Verbindung nach.
+    const cursor = await eventFeed.latestEventId(campaigns.map(({ id }) => id));
+    const table = await unitOfWork.read((repositories) => loadTable(repositories, { ...input, campaigns }));
     if (table === null) {
       return { bar: null, cursor };
     }
@@ -108,14 +109,14 @@ interface TableState {
 }
 
 async function loadTable(
-  repositories: Repositories,
-  actorId: UserId,
-): Promise<{ readonly campaigns: readonly Campaign[]; readonly table: TableState | null }> {
-  const campaigns = await repositories.campaigns.findByMember(actorId);
+  repositories: ReadRepositories,
+  viewer: { readonly actorId: UserId; readonly campaigns: readonly Campaign[] },
+): Promise<TableState | null> {
+  const { actorId, campaigns } = viewer;
   const [encounter] = await repositories.encounters.findLiveByCampaigns(campaigns.map(({ id }) => id));
   const campaign = campaigns.find(({ id }) => id === encounter?.campaignId);
   if (encounter === undefined || campaign === undefined || !isVisibleToTable(encounter)) {
-    return { campaigns, table: null };
+    return null;
   }
   const heroes = await repositories.characters.findByCampaign(campaign.id);
   const current = withoutMissingHeroes(
@@ -130,7 +131,7 @@ async function loadTable(
           repositories,
           open.map(({ hero }) => hero),
         );
-  return { campaigns, table: { encounter: current, campaign, heroes, open, referenced } };
+  return { encounter: current, campaign, heroes, open, referenced };
 }
 
 /** Eigene Helden, die ihre Initiative eintragen sollen oder sie vor dem Start noch ändern dürfen */

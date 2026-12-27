@@ -10,7 +10,7 @@ import {
   sortByRank,
   type UserId,
 } from '@dnd/domain';
-import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
+import type { ReadRepositories, UnitOfWork } from '../ports/unitOfWork';
 import { pagesSeenBy, withTemplateFields } from '../wiki/wikiPageView';
 
 const HITS_PER_KIND = 5;
@@ -48,14 +48,14 @@ export class SearchCampaignContent {
     if (normalizeSearchText(input.query) === '') {
       return [];
     }
-    const candidates = await this.deps.unitOfWork.run((repositories) => readableContent(repositories, input));
+    const candidates = await this.deps.unitOfWork.read((repositories) => readableContent(repositories, input));
     const matching = candidates.filter(({ title, text }) => matchesSearch(`${title}\n${text}`, input.query));
     return best(matching, input.query).map((candidate) => toHit(candidate, input.query));
   }
 }
 
 async function readableContent(
-  repositories: Repositories,
+  repositories: ReadRepositories,
   input: { readonly actorId: UserId; readonly campaignId?: CampaignId },
 ): Promise<readonly Candidate[]> {
   const member = await repositories.campaigns.findByMember(input.actorId);
@@ -68,7 +68,7 @@ async function readableContent(
 
 async function candidatesIn(
   campaign: Campaign,
-  context: { readonly repositories: Repositories; readonly userId: UserId },
+  context: { readonly repositories: ReadRepositories; readonly userId: UserId },
 ): Promise<readonly Candidate[]> {
   return [
     ...(await wikiCandidates(campaign, context)),
@@ -79,7 +79,7 @@ async function candidatesIn(
 
 async function wikiCandidates(
   campaign: Campaign,
-  { repositories, userId }: { readonly repositories: Repositories; readonly userId: UserId },
+  { repositories, userId }: { readonly repositories: ReadRepositories; readonly userId: UserId },
 ): Promise<readonly Candidate[]> {
   const pages = withTemplateFields(
     pagesSeenBy(campaign, await repositories.wikiPages.findByCampaign(campaign.id), userId),
@@ -97,7 +97,7 @@ async function wikiCandidates(
 
 async function sessionCandidates(
   campaign: Campaign,
-  { repositories, userId }: { readonly repositories: Repositories; readonly userId: UserId },
+  { repositories, userId }: { readonly repositories: ReadRepositories; readonly userId: UserId },
 ): Promise<readonly Candidate[]> {
   const contributions = await repositories.sessionContributions.findByCampaign(campaign.id);
   const sessions = await repositories.playSessions.findByCampaign(campaign.id);
@@ -119,7 +119,7 @@ async function sessionCandidates(
 
 async function noteCandidates(
   campaign: Campaign,
-  { repositories, userId }: { readonly repositories: Repositories; readonly userId: UserId },
+  { repositories, userId }: { readonly repositories: ReadRepositories; readonly userId: UserId },
 ): Promise<readonly Candidate[]> {
   const notes = await repositories.notes.findByCampaign(campaign.id);
   return notes

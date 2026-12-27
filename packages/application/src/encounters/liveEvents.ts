@@ -7,7 +7,7 @@ export class ListLiveCampaigns {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId }): Promise<readonly CampaignId[]> {
-    const campaigns = await this.deps.unitOfWork.run(({ campaigns }) => campaigns.findByMember(input.actorId));
+    const campaigns = await this.deps.unitOfWork.read(({ campaigns }) => campaigns.findByMember(input.actorId));
     return campaigns.map((campaign) => campaign.id);
   }
 }

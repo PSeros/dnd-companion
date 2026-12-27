@@ -14,7 +14,7 @@ export class ListMyCampaigns {
   constructor(private readonly deps: { unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId }): Promise<readonly CampaignSummary[]> {
-    const campaigns = await this.deps.unitOfWork.run((repositories) =>
+    const campaigns = await this.deps.unitOfWork.read((repositories) =>
       repositories.campaigns.findByMember(input.actorId),
     );
     return campaigns

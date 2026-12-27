@@ -22,7 +22,7 @@ export class GetLevelUpOptions {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<LevelUpOptions> {
-    const { character, catalog } = await this.deps.unitOfWork.run(async (repositories) => {
+    const { character, catalog } = await this.deps.unitOfWork.read(async (repositories) => {
       const own = await loadOwnCharacter(repositories.characters, input);
       return { character: own, catalog: await characterCatalogFor(this.deps.catalog, repositories, own) };
     });

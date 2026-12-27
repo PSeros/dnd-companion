@@ -11,13 +11,12 @@ import {
   withoutMissingHeroes,
 } from '@dnd/domain';
 import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
-import type { CampaignRepository } from '../ports/campaignRepository';
-import type { Repositories } from '../ports/unitOfWork';
+import type { ReadRepositories } from '../ports/unitOfWork';
 import { ConcurrentModificationError, EncounterNotFoundError } from '../errors';
 
 /** Kämpfe leitet nur die Spielleitung. */
 export async function loadCampaignForGameMaster(
-  campaigns: CampaignRepository,
+  campaigns: ReadRepositories['campaigns'],
   campaignId: CampaignId,
   actorId: UserId,
 ): Promise<Campaign> {
@@ -35,7 +34,7 @@ export interface LoadedEncounter {
 
 /** Der abgerufene Kampf mit den Charakteren des Abenteuers – wer das Abenteuer verlassen hat, fällt heraus. */
 export async function loadLiveEncounter(
-  repositories: Pick<Repositories, 'encounters' | 'characters'>,
+  repositories: Pick<ReadRepositories, 'encounters' | 'characters'>,
   campaignId: CampaignId,
 ): Promise<LoadedEncounter> {
   const [encounter, heroes] = await Promise.all([
@@ -47,7 +46,7 @@ export async function loadLiveEncounter(
 
 /** Ein bestimmter Kampf dieses Abenteuers, gespeichert oder abgerufen */
 export async function loadEncounterById(
-  repositories: Pick<Repositories, 'encounters' | 'characters'>,
+  repositories: Pick<ReadRepositories, 'encounters' | 'characters'>,
   input: { readonly campaignId: CampaignId; readonly encounterId: EncounterId },
 ): Promise<LoadedEncounter & { readonly encounter: Encounter }> {
   const [encounter, heroes] = await Promise.all([

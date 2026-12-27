@@ -1,10 +1,10 @@
 import type { Character, CharacterId, UserId } from '@dnd/domain';
 import { CharacterNotFoundError } from '../errors';
-import type { CharacterRepository } from '../ports/characterRepository';
+import type { ReadRepositories } from '../ports/unitOfWork';
 
 /** Fremde Charaktere gelten als nicht vorhanden – ihre Existenz wird nicht verraten. */
 export async function loadOwnCharacter(
-  characters: CharacterRepository,
+  characters: ReadRepositories['characters'],
   input: { readonly actorId: UserId; readonly characterId: CharacterId },
 ): Promise<Character> {
   const character = await characters.findById(input.characterId);

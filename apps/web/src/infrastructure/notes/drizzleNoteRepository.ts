@@ -1,21 +1,21 @@
 import { ConcurrentModificationError, type NoteRepository } from '@dnd/application';
 import { asCampaignId, asNoteId, asUserId, type CampaignId, type Note, type NoteId } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { notes } from '../db/schema';
 
 type Row = typeof notes.$inferSelect;
 
 export class DrizzleNoteRepository implements NoteRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: NoteId): Promise<Note | null> {
-    const [row] = await this.tx.select().from(notes).where(eq(notes.id, id));
+    const [row] = await this.db.select().from(notes).where(eq(notes.id, id));
     return row === undefined ? null : toNote(row);
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly Note[]> {
-    const rows = await this.tx.select().from(notes).where(eq(notes.campaignId, campaignId));
+    const rows = await this.db.select().from(notes).where(eq(notes.campaignId, campaignId));
     return rows.map(toNote);
   }
 
@@ -28,19 +28,19 @@ export class DrizzleNoteRepository implements NoteRepository {
   }
 
   async delete(id: NoteId): Promise<void> {
-    await this.tx.delete(notes).where(eq(notes.id, id));
+    await this.db.delete(notes).where(eq(notes.id, id));
   }
 
   private async insert(note: Note): Promise<void> {
     try {
-      await this.tx.insert(notes).values({ ...columns(note), version: 1 });
+      await this.db.insert(notes).values({ ...columns(note), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('Note', note.id) : error;
     }
   }
 
   private async update(note: Note): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(notes)
       .set({ ...columns(note), version: note.version + 1 })
       .where(and(eq(notes.id, note.id), eq(notes.version, note.version)))

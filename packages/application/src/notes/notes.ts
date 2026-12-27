@@ -35,7 +35,7 @@ export class ListNotes {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork; readonly users: UserDirectory }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<readonly NoteView[]> {
-    const { campaign, notes } = await this.deps.unitOfWork.run(async (repositories) => {
+    const { campaign, notes } = await this.deps.unitOfWork.read(async (repositories) => {
       const member = await loadCampaignForMember(repositories.campaigns, input.campaignId, input.actorId);
       return { campaign: member, notes: await repositories.notes.findByCampaign(member.id) };
     });

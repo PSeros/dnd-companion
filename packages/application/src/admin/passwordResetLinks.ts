@@ -64,7 +64,7 @@ export class PreviewPasswordReset {
 
   /** null, solange der Link nicht nutzbar ist. */
   async execute(input: { readonly token: PasswordResetToken }): Promise<PasswordResetPreview | null> {
-    const link = await this.deps.unitOfWork.run(({ passwordResetLinks }) =>
+    const link = await this.deps.unitOfWork.read(({ passwordResetLinks }) =>
       passwordResetLinks.findByToken(input.token),
     );
     if (link === null || inviteStatus(link, this.deps.clock.now()) !== 'usable') {

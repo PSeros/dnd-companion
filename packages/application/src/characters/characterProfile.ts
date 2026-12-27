@@ -21,7 +21,7 @@ export class GetCharacterProfile {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork; readonly users: UserDirectory }) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<CharacterProfileView> {
-    const { character, campaign, access } = await this.deps.unitOfWork.run((repositories) =>
+    const { character, campaign, access } = await this.deps.unitOfWork.read((repositories) =>
       loadVisibleCharacter(repositories, input),
     );
     const [owner] = await this.deps.users.findByIds([character.ownerId]);

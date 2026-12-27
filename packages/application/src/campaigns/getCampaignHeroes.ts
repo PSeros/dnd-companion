@@ -55,16 +55,7 @@ export class GetCampaignHeroes {
   constructor(private readonly deps: CompendiumDeps & { readonly users: UserDirectory }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignHeroes> {
-    const { campaign, heroes, own, referenced } = await this.deps.unitOfWork.run(async (repositories) => {
-      const loaded = await loadCampaignForMember(repositories.campaigns, input.campaignId, input.actorId);
-      const inCampaign = await repositories.characters.findByCampaign(loaded.id);
-      return {
-        campaign: loaded,
-        heroes: inCampaign,
-        own: await repositories.characters.findByOwner(input.actorId),
-        referenced: await referencedContent(repositories, inCampaign),
-      };
-    });
+    const { campaign, heroes, own, referenced } = await this.load(input);
     const role = requireRole(campaign, input.actorId);
     const seesSheets = hasCampaignPermission(role, 'viewCharacterSheets');
     const [users, statsOf] = await Promise.all([
@@ -83,6 +74,17 @@ export class GetCampaignHeroes {
         .filter((character) => character.campaignId !== campaign.id && character.edition === campaign.edition)
         .map(summaryOf),
     };
+  }
+
+  private load(input: { readonly actorId: UserId; readonly campaignId: CampaignId }) {
+    return this.deps.unitOfWork.read(async (repositories) => {
+      const campaign = await loadCampaignForMember(repositories.campaigns, input.campaignId, input.actorId);
+      const [heroes, own] = await Promise.all([
+        repositories.characters.findByCampaign(campaign.id),
+        repositories.characters.findByOwner(input.actorId),
+      ]);
+      return { campaign, heroes, own, referenced: await referencedContent(repositories, heroes) };
+    });
   }
 }
 

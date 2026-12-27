@@ -28,7 +28,7 @@ import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import { ConcurrentModificationError, WikiPageNotFoundError, WikiTemplateNotFoundError } from '../errors';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
-import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
+import type { ReadRepositories, Repositories, UnitOfWork } from '../ports/unitOfWork';
 import type { WikiPageRepository } from '../ports/wikiPageRepository';
 import type { WikiTemplateRepository } from '../ports/wikiTemplateRepository';
 import {
@@ -59,7 +59,7 @@ export class ListWikiPages {
     readonly actorId: UserId;
     readonly campaignId: CampaignId;
   }): Promise<readonly WikiPageSummary[]> {
-    return this.deps.unitOfWork.run(async ({ campaigns, wikiPages }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, wikiPages }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const outlines = await wikiPages.outlinesByCampaign(campaign.id);
       return summariesSeenBy(outlines, input.actorId).toSorted((a, b) => a.title.localeCompare(b.title, 'de'));
@@ -71,7 +71,7 @@ export class GetWikiPage {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: WikiPageTarget): Promise<WikiPageView> {
-    return this.deps.unitOfWork.run(async (repositories) => {
+    return this.deps.unitOfWork.read(async (repositories) => {
       const { campaigns, wikiPages, wikiImages } = repositories;
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const summaries = summariesSeenBy(await wikiPages.outlinesByCampaign(campaign.id), input.actorId);
@@ -80,13 +80,17 @@ export class GetWikiPage {
         throw new WikiPageNotFoundError(input.id);
       }
       const { page, linking } = await loadPageWithLinking(repositories, { campaign, summary, userId: input.actorId });
+      const [imageUpdatedAt, sessionBacklinks] = await Promise.all([
+        wikiImages.updatedAt(page.id),
+        loadSessionBacklinks(repositories, { campaign, page, userId: input.actorId }),
+      ]);
       return wikiPageView(campaign, {
         page,
         summary,
         backlinks: summaries.filter((candidate) => linking.has(candidate.id)),
         userId: input.actorId,
-        imageUpdatedAt: await wikiImages.updatedAt(page.id),
-        sessionBacklinks: await loadSessionBacklinks(repositories, { campaign, page, userId: input.actorId }),
+        imageUpdatedAt,
+        sessionBacklinks,
       });
     });
   }
@@ -94,13 +98,16 @@ export class GetWikiPage {
 
 /** Die Seite und wer auf sie verlinkt; Texte kommen nur von ihr und von Seiten, die ihren Titel erwähnen. */
 async function loadPageWithLinking(
-  { wikiPages, wikiTemplates }: Pick<Repositories, 'wikiPages' | 'wikiTemplates'>,
+  { wikiPages, wikiTemplates }: Pick<ReadRepositories, 'wikiPages' | 'wikiTemplates'>,
   target: { readonly campaign: Campaign; readonly summary: WikiPageSummary; readonly userId: UserId },
 ): Promise<{ readonly page: WikiPage; readonly linking: ReadonlySet<WikiPageId> }> {
   const { campaign, summary, userId } = target;
-  const templates = await wikiTemplates.findByCampaign(campaign.id);
+  const [templates, stored] = await Promise.all([
+    wikiTemplates.findByCampaign(campaign.id),
+    loadVisibleWikiPage(wikiPages, { campaign, id: summary.id, userId }),
+  ]);
   const asSeen = (pages: readonly WikiPage[]) => withTemplateFields(pagesSeenBy(campaign, pages, userId), templates);
-  const [page] = asSeen([await loadVisibleWikiPage(wikiPages, { campaign, id: summary.id, userId })]);
+  const [page] = asSeen([stored]);
   if (page === undefined) {
     throw new WikiPageNotFoundError(summary.id);
   }
@@ -109,7 +116,7 @@ async function loadPageWithLinking(
 }
 
 async function loadSessionBacklinks(
-  { playSessions, sessionContributions }: Pick<Repositories, 'playSessions' | 'sessionContributions'>,
+  { playSessions, sessionContributions }: Pick<ReadRepositories, 'playSessions' | 'sessionContributions'>,
   target: { readonly campaign: Campaign; readonly page: WikiPage; readonly userId: UserId },
 ): Promise<readonly WikiSessionBacklink[]> {
   const { campaign, page, userId } = target;
@@ -126,7 +133,7 @@ export class GetWikiPageExcerpt {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: WikiPageTarget): Promise<string> {
-    return this.deps.unitOfWork.run(async ({ campaigns, wikiPages }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, wikiPages }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const page = await loadVisibleWikiPage(wikiPages, { campaign, id: input.id, userId: input.actorId });
       const [seen] = pagesSeenBy(campaign, [page], input.actorId);

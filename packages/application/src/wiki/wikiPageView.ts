@@ -21,7 +21,8 @@ import {
   type WikiTemplateId,
 } from '@dnd/domain';
 import { WikiPageNotFoundError } from '../errors';
-import type { WikiPageOutline, WikiPageRepository } from '../ports/wikiPageRepository';
+import type { ReadRepositories } from '../ports/unitOfWork';
+import type { WikiPageOutline } from '../ports/wikiPageRepository';
 
 export interface WikiPageSummary {
   readonly id: WikiPageId;
@@ -147,7 +148,7 @@ export function linksTo(from: WikiPage, to: WikiPage): boolean {
 
 /** Fremde und verborgene Seiten verhalten sich gleich: Ihre Existenz wird nicht verraten. */
 export async function loadVisibleWikiPage(
-  repository: WikiPageRepository,
+  repository: ReadRepositories['wikiPages'],
   target: { readonly campaign: Campaign; readonly id: WikiPageId; readonly userId: UserId },
 ): Promise<WikiPage> {
   const page = await repository.findById(target.id);

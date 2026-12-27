@@ -15,7 +15,7 @@ export class SearchFoes {
     readonly campaignId: CampaignId;
     readonly query: string;
   }): Promise<readonly FoeOption[]> {
-    const campaign = await this.deps.unitOfWork.run(({ campaigns }) =>
+    const campaign = await this.deps.unitOfWork.read(({ campaigns }) =>
       loadCampaignForGameMaster(campaigns, input.campaignId, input.actorId),
     );
     const monsters = await this.deps.catalog.monsters();

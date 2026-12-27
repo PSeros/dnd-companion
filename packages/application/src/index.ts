@@ -154,7 +154,7 @@ export type { RegistrationInviteRepository } from './ports/registrationInviteRep
 export type { PasswordResetLinkRepository } from './ports/passwordResetLinkRepository';
 export type { PortraitRepository } from './ports/portraitRepository';
 export type { RandomSource } from './ports/randomSource';
-export type { Repositories, UnitOfWork } from './ports/unitOfWork';
+export type { ReadRepositories, Repositories, UnitOfWork } from './ports/unitOfWork';
 export type { AccountSummary, UserDirectory, UserSummary } from './ports/userDirectory';
 export type { EncounterLogEntry } from './encounters/encounterLog';
 export type { EncounterChange } from './encounters/encounterChange';

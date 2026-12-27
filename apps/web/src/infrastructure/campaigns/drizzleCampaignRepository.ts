@@ -8,7 +8,7 @@ import {
   type UserId,
 } from '@dnd/domain';
 import { and, eq, getTableColumns, inArray, type SQL, sql } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { campaignMembers, campaigns } from '../db/schema';
 
 type CampaignRow = typeof campaigns.$inferSelect & { readonly members: readonly MemberJson[] };
@@ -38,7 +38,7 @@ const withMembers = {
 };
 
 export class DrizzleCampaignRepository implements CampaignRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: CampaignId): Promise<Campaign | null> {
     const [row] = await this.selectWithMembers(eq(campaigns.id, id));
@@ -46,7 +46,7 @@ export class DrizzleCampaignRepository implements CampaignRepository {
   }
 
   async findByMember(userId: UserId): Promise<readonly Campaign[]> {
-    const memberships = this.tx
+    const memberships = this.db
       .select({ campaignId: campaignMembers.campaignId })
       .from(campaignMembers)
       .where(eq(campaignMembers.userId, userId));
@@ -55,7 +55,7 @@ export class DrizzleCampaignRepository implements CampaignRepository {
   }
 
   private selectWithMembers(where: SQL) {
-    return this.tx
+    return this.db
       .select(withMembers)
       .from(campaigns)
       .leftJoin(campaignMembers, eq(campaignMembers.campaignId, campaigns.id))
@@ -74,14 +74,14 @@ export class DrizzleCampaignRepository implements CampaignRepository {
 
   private async insertCampaign(campaign: Campaign): Promise<void> {
     try {
-      await this.tx.insert(campaigns).values({ ...campaignColumns(campaign), version: 1 });
+      await this.db.insert(campaigns).values({ ...campaignColumns(campaign), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('Campaign', campaign.id) : error;
     }
   }
 
   private async updateCampaign(campaign: Campaign): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(campaigns)
       .set({ ...campaignColumns(campaign), version: campaign.version + 1 })
       .where(and(eq(campaigns.id, campaign.id), eq(campaigns.version, campaign.version)))
@@ -92,8 +92,8 @@ export class DrizzleCampaignRepository implements CampaignRepository {
   }
 
   private async replaceMembers(campaign: Campaign): Promise<void> {
-    await this.tx.delete(campaignMembers).where(eq(campaignMembers.campaignId, campaign.id));
-    await this.tx
+    await this.db.delete(campaignMembers).where(eq(campaignMembers.campaignId, campaign.id));
+    await this.db
       .insert(campaignMembers)
       .values(campaign.members.map((member) => ({ campaignId: campaign.id, ...member })));
   }

@@ -1,7 +1,7 @@
 import { ConcurrentModificationError, type PlaySessionRepository, type PlaySessionSummary } from '@dnd/application';
 import { asCampaignId, asPlaySessionId, type CampaignId, type PlaySession, type PlaySessionId } from '@dnd/domain';
 import { and, eq, inArray, or } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { mentionsInLink } from '../db/linkMention';
 import { playSessions, sessionContributions } from '../db/schema';
 
@@ -16,20 +16,20 @@ const SUMMARY_COLUMNS = {
 };
 
 export class DrizzlePlaySessionRepository implements PlaySessionRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: PlaySessionId): Promise<PlaySession | null> {
-    const [row] = await this.tx.select().from(playSessions).where(eq(playSessions.id, id));
+    const [row] = await this.db.select().from(playSessions).where(eq(playSessions.id, id));
     return row === undefined ? null : toPlaySession(row);
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly PlaySession[]> {
-    const rows = await this.tx.select().from(playSessions).where(eq(playSessions.campaignId, campaignId));
+    const rows = await this.db.select().from(playSessions).where(eq(playSessions.campaignId, campaignId));
     return rows.map(toPlaySession);
   }
 
   async summariesByCampaign(campaignId: CampaignId): Promise<readonly PlaySessionSummary[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select(SUMMARY_COLUMNS)
       .from(playSessions)
       .where(eq(playSessions.campaignId, campaignId));
@@ -37,7 +37,7 @@ export class DrizzlePlaySessionRepository implements PlaySessionRepository {
   }
 
   async findMentioning(campaignId: CampaignId, title: string): Promise<readonly PlaySession[]> {
-    const mentioningContributions = this.tx
+    const mentioningContributions = this.db
       .select({ sessionId: sessionContributions.sessionId })
       .from(sessionContributions)
       .where(and(eq(sessionContributions.campaignId, campaignId), mentionsInLink(sessionContributions.body, title)));
@@ -46,7 +46,7 @@ export class DrizzlePlaySessionRepository implements PlaySessionRepository {
       mentionsInLink(playSessions.report, title),
       inArray(playSessions.id, mentioningContributions),
     );
-    const rows = await this.tx
+    const rows = await this.db
       .select()
       .from(playSessions)
       .where(and(eq(playSessions.campaignId, campaignId), mentioned));
@@ -62,19 +62,19 @@ export class DrizzlePlaySessionRepository implements PlaySessionRepository {
   }
 
   async delete(id: PlaySessionId): Promise<void> {
-    await this.tx.delete(playSessions).where(eq(playSessions.id, id));
+    await this.db.delete(playSessions).where(eq(playSessions.id, id));
   }
 
   private async insert(session: PlaySession): Promise<void> {
     try {
-      await this.tx.insert(playSessions).values({ ...columns(session), version: 1 });
+      await this.db.insert(playSessions).values({ ...columns(session), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('PlaySession', session.id) : error;
     }
   }
 
   private async update(session: PlaySession): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(playSessions)
       .set({ ...columns(session), version: session.version + 1 })
       .where(and(eq(playSessions.id, session.id), eq(playSessions.version, session.version)))

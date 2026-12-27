@@ -14,13 +14,13 @@ export class GetCampaignNavigation {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignNavigation> {
-    return this.deps.unitOfWork.run(async ({ campaigns, characters, encounters }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, characters, encounters }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
-      const status = await encounters.liveStatus(campaign.id);
-      return {
-        combatLive: status === 'running',
-        ownCharacterIds: await characters.idsOwnedIn(campaign.id, input.actorId),
-      };
+      const [status, ownCharacterIds] = await Promise.all([
+        encounters.liveStatus(campaign.id),
+        characters.idsOwnedIn(campaign.id, input.actorId),
+      ]);
+      return { combatLive: status === 'running', ownCharacterIds };
     });
   }
 }

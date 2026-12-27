@@ -19,7 +19,7 @@ export class ListMyCharacters {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: { readonly actorId: UserId }): Promise<readonly CharacterSummary[]> {
-    const characters = await this.deps.unitOfWork.run(({ characters }) => characters.findByOwner(input.actorId));
+    const characters = await this.deps.unitOfWork.read(({ characters }) => characters.findByOwner(input.actorId));
     return characters.map(summaryOf).sort((a, b) => a.name.localeCompare(b.name, 'de'));
   }
 }

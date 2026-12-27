@@ -1,4 +1,4 @@
-import type { Repositories, UnitOfWork } from '@dnd/application';
+import type { ReadRepositories, Repositories, UnitOfWork } from '@dnd/application';
 import { DrizzlePasswordResetLinkRepository } from '../admin/drizzlePasswordResetLinkRepository';
 import { DrizzleRegistrationInviteRepository } from '../admin/drizzleRegistrationInviteRepository';
 import { DrizzleCampaignItemRepository } from '../campaignItems/drizzleCampaignItemRepository';
@@ -15,31 +15,37 @@ import { DrizzleSessionContributionRepository } from '../sessions/drizzleSession
 import { DrizzleWikiImageRepository } from '../wiki/drizzleWikiImageRepository';
 import { DrizzleWikiPageRepository } from '../wiki/drizzleWikiPageRepository';
 import { DrizzleWikiTemplateRepository } from '../wiki/drizzleWikiTemplateRepository';
-import type { Database } from './database';
+import type { Database, QueryExecutor } from './database';
 
 export class DrizzleUnitOfWork implements UnitOfWork {
   constructor(private readonly database: Database) {}
 
-  run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
-    return this.database.transaction((tx) =>
-      work({
-        campaigns: new DrizzleCampaignRepository(tx),
-        campaignItems: new DrizzleCampaignItemRepository(tx),
-        invites: new DrizzleInviteRepository(tx),
-        registrationInvites: new DrizzleRegistrationInviteRepository(tx),
-        passwordResetLinks: new DrizzlePasswordResetLinkRepository(tx),
-        homebrew: new DrizzleHomebrewRepository(tx),
-        characters: new DrizzleCharacterRepository(tx),
-        portraits: new DrizzlePortraitRepository(tx),
-        encounters: new DrizzleEncounterRepository(tx),
-        events: new DrizzleCampaignEventRepository(tx),
-        notes: new DrizzleNoteRepository(tx),
-        playSessions: new DrizzlePlaySessionRepository(tx),
-        sessionContributions: new DrizzleSessionContributionRepository(tx),
-        wikiPages: new DrizzleWikiPageRepository(tx),
-        wikiImages: new DrizzleWikiImageRepository(tx),
-        wikiTemplates: new DrizzleWikiTemplateRepository(tx),
-      }),
-    );
+  read<T>(work: (repositories: ReadRepositories) => Promise<T>): Promise<T> {
+    return work(repositoriesOver(this.database));
   }
+
+  run<T>(work: (repositories: Repositories) => Promise<T>): Promise<T> {
+    return this.database.transaction((tx) => work(repositoriesOver(tx)));
+  }
+}
+
+function repositoriesOver(db: QueryExecutor): Repositories {
+  return {
+    campaigns: new DrizzleCampaignRepository(db),
+    campaignItems: new DrizzleCampaignItemRepository(db),
+    invites: new DrizzleInviteRepository(db),
+    registrationInvites: new DrizzleRegistrationInviteRepository(db),
+    passwordResetLinks: new DrizzlePasswordResetLinkRepository(db),
+    homebrew: new DrizzleHomebrewRepository(db),
+    characters: new DrizzleCharacterRepository(db),
+    portraits: new DrizzlePortraitRepository(db),
+    encounters: new DrizzleEncounterRepository(db),
+    events: new DrizzleCampaignEventRepository(db),
+    notes: new DrizzleNoteRepository(db),
+    playSessions: new DrizzlePlaySessionRepository(db),
+    sessionContributions: new DrizzleSessionContributionRepository(db),
+    wikiPages: new DrizzleWikiPageRepository(db),
+    wikiImages: new DrizzleWikiImageRepository(db),
+    wikiTemplates: new DrizzleWikiTemplateRepository(db),
+  };
 }

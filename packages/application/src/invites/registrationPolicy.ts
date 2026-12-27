@@ -1,6 +1,6 @@
 import { type InviteToken, inviteStatus, type InviteUsage } from '@dnd/domain';
 import type { Clock } from '../ports/clock';
-import type { Repositories, UnitOfWork } from '../ports/unitOfWork';
+import type { ReadRepositories, UnitOfWork } from '../ports/unitOfWork';
 import type { UserDirectory } from '../ports/userDirectory';
 
 export type RegistrationVerdict = 'allowed' | 'inviteRequired' | 'inviteUnusable';
@@ -42,14 +42,14 @@ export class InviteOnlyRegistration implements RegistrationPolicy {
   }
 
   private isUsable(input: RegistrationRequest): Promise<boolean> {
-    return this.deps.unitOfWork.run(async (repositories) => {
+    return this.deps.unitOfWork.read(async (repositories) => {
       const invite = await findInvite(repositories, input);
       return invite !== null && inviteStatus(invite, this.deps.clock.now()) === 'usable';
     });
   }
 }
 
-function findInvite(repositories: Repositories, input: RegistrationRequest): Promise<InviteUsage | null> {
+function findInvite(repositories: ReadRepositories, input: RegistrationRequest): Promise<InviteUsage | null> {
   if (input.registrationInvite !== null) {
     return repositories.registrationInvites.findByToken(input.registrationInvite);
   }

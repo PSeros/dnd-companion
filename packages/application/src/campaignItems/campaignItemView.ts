@@ -7,7 +7,7 @@ import {
   itemOfCampaignItem,
   type ItemVisibility,
 } from '@dnd/domain';
-import type { CampaignItemRepository } from '../ports/campaignItemRepository';
+import type { ReadRepositories } from '../ports/unitOfWork';
 import { CampaignItemNotFoundError } from '../errors';
 
 export interface CampaignItemView {
@@ -30,7 +30,7 @@ export function campaignItemView(campaignItem: CampaignItem): CampaignItemView {
 
 /** Ein Gegenstand aus einem anderen Abenteuer gilt hier als nicht vorhanden. */
 export async function loadCampaignItem(
-  campaignItems: CampaignItemRepository,
+  campaignItems: ReadRepositories['campaignItems'],
   campaign: Campaign,
   id: CampaignItemId,
 ): Promise<CampaignItem> {

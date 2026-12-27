@@ -1,21 +1,21 @@
 import { ConcurrentModificationError, type WikiTemplateRepository } from '@dnd/application';
 import { asCampaignId, asWikiTemplateId, type CampaignId, type WikiTemplate, type WikiTemplateId } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { wikiTemplates } from '../db/schema';
 
 type Row = typeof wikiTemplates.$inferSelect;
 
 export class DrizzleWikiTemplateRepository implements WikiTemplateRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: WikiTemplateId): Promise<WikiTemplate | null> {
-    const [row] = await this.tx.select().from(wikiTemplates).where(eq(wikiTemplates.id, id));
+    const [row] = await this.db.select().from(wikiTemplates).where(eq(wikiTemplates.id, id));
     return row === undefined ? null : toWikiTemplate(row);
   }
 
   async findByCampaign(campaignId: CampaignId): Promise<readonly WikiTemplate[]> {
-    const rows = await this.tx.select().from(wikiTemplates).where(eq(wikiTemplates.campaignId, campaignId));
+    const rows = await this.db.select().from(wikiTemplates).where(eq(wikiTemplates.campaignId, campaignId));
     return rows.map(toWikiTemplate);
   }
 
@@ -28,19 +28,19 @@ export class DrizzleWikiTemplateRepository implements WikiTemplateRepository {
   }
 
   async delete(id: WikiTemplateId): Promise<void> {
-    await this.tx.delete(wikiTemplates).where(eq(wikiTemplates.id, id));
+    await this.db.delete(wikiTemplates).where(eq(wikiTemplates.id, id));
   }
 
   private async insert(template: WikiTemplate): Promise<void> {
     try {
-      await this.tx.insert(wikiTemplates).values({ ...columns(template), version: 1 });
+      await this.db.insert(wikiTemplates).values({ ...columns(template), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('WikiTemplate', template.id) : error;
     }
   }
 
   private async update(template: WikiTemplate): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(wikiTemplates)
       .set({ ...columns(template), version: template.version + 1 })
       .where(and(eq(wikiTemplates.id, template.id), eq(wikiTemplates.version, template.version)))

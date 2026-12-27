@@ -41,7 +41,7 @@ export class ExportEncounter {
     readonly campaignId: CampaignId;
     readonly encounterId: EncounterId;
   }): Promise<EncounterExport> {
-    const encounter = await this.deps.unitOfWork.run(async (repositories) => {
+    const encounter = await this.deps.unitOfWork.read(async (repositories) => {
       const campaign = await loadCampaignForGameMaster(repositories.campaigns, input.campaignId, input.actorId);
       return (await loadEncounterById(repositories, { campaignId: campaign.id, encounterId: input.encounterId }))
         .encounter;

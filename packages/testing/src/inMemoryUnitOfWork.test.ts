@@ -22,7 +22,16 @@ describe('InMemoryUnitOfWork', () => {
       }),
     ).rejects.toThrow('Abbruch');
 
-    const stored = await unitOfWork.run(({ campaigns }) => campaigns.findById(campaign.id));
+    const stored = await unitOfWork.read(({ campaigns }) => campaigns.findById(campaign.id));
     expect(stored).toBeNull();
+  });
+
+  it('liest, was vorher gespeichert wurde', async () => {
+    const unitOfWork = new InMemoryUnitOfWork();
+    await unitOfWork.run(({ campaigns }) => campaigns.save(campaign));
+
+    const stored = await unitOfWork.read(({ campaigns }) => campaigns.findById(campaign.id));
+
+    expect(stored?.name).toBe('Testabenteuer');
   });
 });

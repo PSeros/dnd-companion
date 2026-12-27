@@ -9,18 +9,18 @@ import {
   type Item,
 } from '@dnd/domain';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
-import type { Repositories } from '../ports/unitOfWork';
+import type { ReadRepositories } from '../ports/unitOfWork';
 import { buildCatalogFor } from './buildOptions';
 import { referencedItems } from './referencedItems';
 
-/** Was Bögen über Katalog und Pakete hinaus brauchen; kommt aus der Transaktion des Aufrufers. */
+/** Was Bögen über Katalog und Pakete hinaus brauchen; kommt aus den Repositories des Aufrufers. */
 export interface ReferencedContent {
   readonly given: readonly Item[];
   readonly homebrew: readonly Feature[];
 }
 
 export async function referencedContent(
-  repositories: Pick<Repositories, 'campaignItems' | 'homebrew'>,
+  repositories: Pick<ReadRepositories, 'campaignItems' | 'homebrew'>,
   characters: readonly Character[],
 ): Promise<ReferencedContent> {
   const [given, homebrew] = await Promise.all([
@@ -36,7 +36,7 @@ export async function referencedContent(
  * bei der Spielleitung gleich.
  */
 export async function homebrewFeaturesOf(
-  repositories: Pick<Repositories, 'homebrew'>,
+  repositories: Pick<ReadRepositories, 'homebrew'>,
   characters: readonly Character[],
 ): Promise<Feature[]> {
   if (characters.length === 0) {
@@ -69,7 +69,7 @@ function campaignIdsOf(character: Character): CampaignId[] {
 /** Der Katalog eines Charakters: SRD und Pakete seiner Regelversion samt dem Homebrew, mit dem er rechnet */
 export async function characterCatalogFor(
   catalog: CompendiumCatalog,
-  repositories: Pick<Repositories, 'homebrew'>,
+  repositories: Pick<ReadRepositories, 'homebrew'>,
   character: Character,
 ): Promise<BuildCatalog> {
   const [base, homebrew] = await Promise.all([

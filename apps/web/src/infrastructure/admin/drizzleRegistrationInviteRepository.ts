@@ -1,21 +1,21 @@
 import { ConcurrentModificationError, type RegistrationInviteRepository } from '@dnd/application';
 import { asInviteToken, asUserId, type InviteToken, type RegistrationInvite } from '@dnd/domain';
 import { and, eq } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { registrationInvites } from '../db/schema';
 
 type InviteRow = typeof registrationInvites.$inferSelect;
 
 export class DrizzleRegistrationInviteRepository implements RegistrationInviteRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findByToken(token: InviteToken): Promise<RegistrationInvite | null> {
-    const [row] = await this.tx.select().from(registrationInvites).where(eq(registrationInvites.token, token));
+    const [row] = await this.db.select().from(registrationInvites).where(eq(registrationInvites.token, token));
     return row === undefined ? null : toInvite(row);
   }
 
   async findAll(): Promise<readonly RegistrationInvite[]> {
-    const rows = await this.tx.select().from(registrationInvites);
+    const rows = await this.db.select().from(registrationInvites);
     return rows.map(toInvite);
   }
 
@@ -29,14 +29,14 @@ export class DrizzleRegistrationInviteRepository implements RegistrationInviteRe
 
   private async insert(invite: RegistrationInvite): Promise<void> {
     try {
-      await this.tx.insert(registrationInvites).values({ ...invite, version: 1 });
+      await this.db.insert(registrationInvites).values({ ...invite, version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('RegistrationInvite', invite.token) : error;
     }
   }
 
   private async update(invite: RegistrationInvite): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(registrationInvites)
       .set({ ...invite, version: invite.version + 1 })
       .where(and(eq(registrationInvites.token, invite.token), eq(registrationInvites.version, invite.version)))

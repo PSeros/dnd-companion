@@ -48,7 +48,7 @@ export class GetWikiPageImage {
   constructor(private readonly deps: { readonly unitOfWork: UnitOfWork }) {}
 
   async execute(input: WikiImageTarget): Promise<PortraitImage> {
-    return this.deps.unitOfWork.run(async ({ campaigns, wikiPages, wikiImages }) => {
+    return this.deps.unitOfWork.read(async ({ campaigns, wikiPages, wikiImages }) => {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const page = await loadVisibleWikiPage(wikiPages, { campaign, id: input.id, userId: input.actorId });
       const image = await wikiImages.find(page.id);

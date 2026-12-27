@@ -51,7 +51,7 @@ export class ListRegistrationInvites {
 
   async execute(input: { readonly actorId: UserId }): Promise<readonly InviteView[]> {
     await assertInstanceAdmin(this.deps.users, input.actorId);
-    const invites = await this.deps.unitOfWork.run(({ registrationInvites }) => registrationInvites.findAll());
+    const invites = await this.deps.unitOfWork.read(({ registrationInvites }) => registrationInvites.findAll());
     return toInviteViews(invites, this.deps.clock.now());
   }
 }

@@ -10,16 +10,16 @@ import {
   type FoeCombatant,
 } from '@dnd/domain';
 import { and, asc, eq, inArray, ne } from 'drizzle-orm';
-import { isUniqueViolation, type Transaction } from '../db/database';
+import { isUniqueViolation, type QueryExecutor } from '../db/database';
 import { encounters } from '../db/schema';
 
 type Row = typeof encounters.$inferSelect;
 
 export class DrizzleEncounterRepository implements EncounterRepository {
-  constructor(private readonly tx: Transaction) {}
+  constructor(private readonly db: QueryExecutor) {}
 
   async findById(id: EncounterId): Promise<Encounter | null> {
-    const [row] = await this.tx.select().from(encounters).where(eq(encounters.id, id));
+    const [row] = await this.db.select().from(encounters).where(eq(encounters.id, id));
     return row === undefined ? null : toEncounter(row);
   }
 
@@ -28,7 +28,7 @@ export class DrizzleEncounterRepository implements EncounterRepository {
   }
 
   async liveStatus(campaignId: CampaignId): Promise<EncounterStatus | null> {
-    const [row] = await this.tx
+    const [row] = await this.db
       .select({ status: encounters.status })
       .from(encounters)
       .where(and(eq(encounters.campaignId, campaignId), ne(encounters.status, 'preparing')));
@@ -39,7 +39,7 @@ export class DrizzleEncounterRepository implements EncounterRepository {
     if (campaignIds.length === 0) {
       return [];
     }
-    const rows = await this.tx
+    const rows = await this.db
       .select()
       .from(encounters)
       .where(and(inArray(encounters.campaignId, [...campaignIds]), ne(encounters.status, 'preparing')));
@@ -47,7 +47,7 @@ export class DrizzleEncounterRepository implements EncounterRepository {
   }
 
   async findSaved(campaignId: CampaignId): Promise<readonly Encounter[]> {
-    const rows = await this.tx
+    const rows = await this.db
       .select()
       .from(encounters)
       .where(and(eq(encounters.campaignId, campaignId), eq(encounters.status, 'preparing')))
@@ -64,19 +64,19 @@ export class DrizzleEncounterRepository implements EncounterRepository {
   }
 
   async delete(id: EncounterId): Promise<void> {
-    await this.tx.delete(encounters).where(eq(encounters.id, id));
+    await this.db.delete(encounters).where(eq(encounters.id, id));
   }
 
   private async insert(encounter: Encounter): Promise<void> {
     try {
-      await this.tx.insert(encounters).values({ ...columns(encounter), version: 1 });
+      await this.db.insert(encounters).values({ ...columns(encounter), version: 1 });
     } catch (error) {
       throw isUniqueViolation(error) ? new ConcurrentModificationError('Encounter', encounter.id) : error;
     }
   }
 
   private async update(encounter: Encounter): Promise<void> {
-    const updated = await this.tx
+    const updated = await this.db
       .update(encounters)
       .set({ ...columns(encounter), version: encounter.version + 1 })
       .where(and(eq(encounters.id, encounter.id), eq(encounters.version, encounter.version)))

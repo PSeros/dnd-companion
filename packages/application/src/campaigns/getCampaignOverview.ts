@@ -45,7 +45,7 @@ export class GetCampaignOverview {
   constructor(private readonly deps: { unitOfWork: UnitOfWork; users: UserDirectory }) {}
 
   async execute(input: { readonly actorId: UserId; readonly campaignId: CampaignId }): Promise<CampaignOverview> {
-    const campaign = await this.deps.unitOfWork.run(({ campaigns }) =>
+    const campaign = await this.deps.unitOfWork.read(({ campaigns }) =>
       loadCampaignForMember(campaigns, input.campaignId, input.actorId),
     );
     const users = await this.deps.users.findByIds(campaign.members.map((member) => member.userId));

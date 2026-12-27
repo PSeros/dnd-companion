@@ -6,15 +6,14 @@ import {
   referencedCampaignItemIds,
   referencedHomebrewItemIds,
 } from '@dnd/domain';
-import type { CampaignItemRepository } from '../ports/campaignItemRepository';
-import type { HomebrewRepository } from '../ports/homebrewRepository';
+import type { ReadRepositories } from '../ports/unitOfWork';
 
 /**
  * Gegenstände der Spielleitung und Homebrew-Gegenstände, auf die Inventare verweisen – über ihre Kennung, also auch
  * geheime und nicht mehr geteilte: Wer einen Gegenstand hat, behält ihn.
  */
 export async function referencedItems(
-  repositories: { readonly campaignItems: CampaignItemRepository; readonly homebrew: HomebrewRepository },
+  repositories: Pick<ReadRepositories, 'campaignItems' | 'homebrew'>,
   characters: readonly Pick<Character, 'inventory'>[],
 ): Promise<Item[]> {
   const unique = <T>(ids: readonly T[]) => [...new Set(ids)];
