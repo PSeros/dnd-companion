@@ -11,7 +11,8 @@ import type { AudienceValue } from '../../wiki/audienceOption';
 import { type AudienceMember, AudiencePicker } from '../../wiki/components/AudiencePicker';
 import { ConflictBanner } from '../../wiki/components/ConflictBanner';
 import { EditorToolbar } from '../../wiki/components/EditorToolbar';
-import { type EditorMode, MarkdownEditor, type MarkdownEditorHandle } from '../../wiki/editor/MarkdownEditor';
+import { LazyMarkdownEditor } from '../../wiki/editor/LazyMarkdownEditor';
+import type { EditorMode, MarkdownEditorHandle } from '../../wiki/editor/MarkdownEditor';
 import { useWikiLinkLookup } from '../../wiki/useWikiLinkLookup';
 import { createNoteAction, overwriteNoteAction, saveNoteAction } from '../actions';
 
@@ -74,7 +75,7 @@ export function NoteDialog(props: {
           withTasks
         />
         <div className="[&_.cm-content]:min-h-40!">
-          <MarkdownEditor
+          <LazyMarkdownEditor
             handle={editor}
             initialValue={draft.initialBody}
             mode={mode}

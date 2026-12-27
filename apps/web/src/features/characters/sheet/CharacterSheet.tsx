@@ -2,8 +2,8 @@ import type { CharacterView } from '@dnd/application';
 import type { CharacterFeatureGroup } from '@dnd/domain';
 import { Eye } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-import { InventoryTab, type InventoryTabInput } from '../inventory/InventoryTab';
-import { hasSpellsTab, SpellsTab, type SpellsTabInput } from '../spells/SpellsTab';
+import { InventoryTab } from '../inventory/InventoryTab';
+import { hasSpellsTab, SpellsTab } from '../spells/SpellsTab';
 import { FeaturesTab } from './FeaturesTab';
 import { NotesTab } from './NotesTab';
 import { OverviewTab } from './OverviewTab';
@@ -21,10 +21,8 @@ interface CharacterSheetProps {
   readonly view: CharacterView;
   readonly tab: SheetTab;
   readonly group: CharacterFeatureGroup | null;
-  /** Nur im Inventar-Reiter geladen: die Schatzkammer der Regelversion für den Dialog „Hinzufügen“ */
-  readonly inventory: InventoryTabInput | null;
-  /** Nur im Zauber-Reiter des Besitzers geladen: die Zauber der Regelversion für den Dialog „Zauber vorbereiten“ */
-  readonly spells: SpellsTabInput | null;
+  /** Der gewählte Gegenstand im Reiter Inventar */
+  readonly inventoryEntry: string | null;
   /** Nur im Profil-Reiter des Besitzers geladen: die Abenteuer, in die der Charakter kann */
   readonly profile: ProfileTabInput | null;
   /** Die gewählte Gestalt im Reiter Tiergestalt */
@@ -72,13 +70,13 @@ function TabContent(props: CharacterSheetProps) {
     case 'features':
       return <FeaturesTab view={view} group={props.group} />;
     case 'spells':
-      return <SpellsTab view={view} input={props.spells} />;
+      return <SpellsTab view={view} />;
     case 'wildShape':
       return <WildShapeTab view={view} selectedFormId={props.wildShapeForm} />;
     case 'companions':
       return <CompanionsTab view={view} selectedId={props.companion} />;
     case 'inventory':
-      return <LoadedInventory view={view} input={props.inventory} />;
+      return <InventoryTab view={view} selectedId={props.inventoryEntry} />;
     case 'profile':
       return <ProfileTab view={view} input={props.profile} />;
     case 'notes':
@@ -86,10 +84,6 @@ function TabContent(props: CharacterSheetProps) {
     case 'settings':
       return <SettingsTab view={view} />;
   }
-}
-
-function LoadedInventory(props: { readonly view: CharacterView; readonly input: InventoryTabInput | null }) {
-  return props.input === null ? null : <InventoryTab view={props.view} input={props.input} />;
 }
 
 /** Zauber nur für Zauberwirker, Tiergestalt nur für Druiden ab der Stufe, die sie kennt, Einstellungen nur für den Besitzer */

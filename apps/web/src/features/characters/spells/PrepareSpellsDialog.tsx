@@ -1,14 +1,22 @@
 'use client';
 
-import { matchesSearch, type SpellcastingClass, type SpellPreparationMode, type SpellTally } from '@dnd/domain';
+import {
+  type Edition,
+  matchesSearch,
+  type SpellcastingClass,
+  type SpellPreparationMode,
+  type SpellTally,
+} from '@dnd/domain';
 import { BookOpen, Lock } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { useOptimistic, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogClose, DialogContent, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
+import { Skeleton } from '@/components/ui/skeleton';
 import { cn } from '@/lib/utils';
 import { SpellFlags } from '../../compendium/components/SpellFlags';
+import { type Loaded, useJson } from '../../shared/useJson';
 import { changeSpellsAction } from './actions';
 
 /** Ein Zauber der Regelversion, aus dem gewählt werden kann */
@@ -40,14 +48,18 @@ export interface PrepareClass {
 
 /**
  * Bekannte Zauber wählen, vorbereiten oder ins Zauberbuch schreiben – je nach Klasse. Jeder Haken gilt sofort,
- * der Dialog bleibt offen.
+ * der Dialog bleibt offen. Die Zauber der Regelversion lädt er erst beim Öffnen.
  */
 export function PrepareSpellsDialog(props: {
   readonly characterId: string;
+  readonly edition: Edition;
   readonly classes: readonly PrepareClass[];
-  readonly options: readonly SpellOption[];
+  /** Zauber des Charakters, die im Kompendium fehlen; sie bleiben abwählbar. */
+  readonly missing: readonly SpellOption[];
 }) {
   const t = useTranslations('characters.spells.dialog');
+  const [open, setOpen] = useState(false);
+  const spells = useJson<readonly SpellOption[]>(open ? `/api/spells?edition=${props.edition}` : null);
   const [className, setClassName] = useState(props.classes[0]?.className ?? '');
   const current = props.classes.find((candidate) => candidate.className === className) ?? props.classes[0];
   if (current === undefined) {
@@ -55,7 +67,7 @@ export function PrepareSpellsDialog(props: {
   }
   const title = t(`open.${current.mode ?? 'custom'}`);
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
         <Button variant="outline" className="border-buff-border text-buff-foreground">
           <BookOpen aria-hidden />
@@ -76,7 +88,8 @@ export function PrepareSpellsDialog(props: {
           key={current.className}
           characterId={props.characterId}
           spellClass={current}
-          options={props.options}
+          spells={spells}
+          missing={props.missing}
         />
         <DialogClose asChild>
           <Button className="self-end">{t('done')}</Button>
@@ -89,17 +102,18 @@ export function PrepareSpellsDialog(props: {
 function ClassSpells(props: {
   readonly characterId: string;
   readonly spellClass: PrepareClass;
-  readonly options: readonly SpellOption[];
+  readonly spells: Loaded<readonly SpellOption[]>;
+  readonly missing: readonly SpellOption[];
 }) {
   const t = useTranslations('characters.spells');
-  const { spellClass } = props;
+  const { spellClass, spells } = props;
   const levels = gradesOf(spellClass);
   const [level, setLevel] = useState(levels[0] ?? 0);
   const [query, setQuery] = useState('');
   const [allClasses, setAllClasses] = useState(spellClass.spellList === null);
   const chosen = new Map(spellClass.entries.map((entry) => [entry.spellId, entry]));
   const spellList = allClasses ? null : spellClass.spellList;
-  const options = props.options.filter((option) =>
+  const options = selectable(spells, props.missing).filter((option) =>
     offered(option, { level, spellList: chosen.has(option.id) ? null : spellList, query }),
   );
   const counter = counterOf(spellClass, level);
@@ -147,8 +161,11 @@ function ClassSpells(props: {
           </label>
         )}
       </div>
+      <LoadStatus status={spells.status} />
       <ul className="grid min-h-0 flex-1 content-start gap-1.5 overflow-y-auto sm:grid-cols-2">
-        {options.length === 0 && <li className="text-sm text-muted-foreground">{t('dialog.empty')}</li>}
+        {spells.status === 'loaded' && options.length === 0 && (
+          <li className="text-sm text-muted-foreground">{t('dialog.empty')}</li>
+        )}
         {options.map((option) => (
           <OptionRow
             key={option.id}
@@ -162,6 +179,27 @@ function ClassSpells(props: {
       </ul>
     </div>
   );
+}
+
+function LoadStatus({ status }: { readonly status: Loaded<unknown>['status'] }) {
+  const t = useTranslations('characters.spells.dialog');
+  switch (status) {
+    case 'loading':
+      return <Skeleton aria-label={t('loading')} className="h-60 rounded-xl" />;
+    case 'failed':
+      return (
+        <p role="alert" className="text-sm text-destructive">
+          {t('loadFailed')}
+        </p>
+      );
+    case 'loaded':
+      return null;
+  }
+}
+
+/** Bis die Zauber geladen sind, steht nichts zur Wahl. */
+function selectable(spells: Loaded<readonly SpellOption[]>, missing: readonly SpellOption[]): readonly SpellOption[] {
+  return spells.status === 'loaded' ? [...spells.data, ...missing] : [];
 }
 
 function OptionRow(props: {

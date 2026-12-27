@@ -45,10 +45,15 @@ export interface BaseOption {
   readonly kind: 'weapon' | 'armor';
 }
 
-export function itemOptionsOf(
-  items: readonly ItemSummary[],
-  t: Translate,
-): { readonly options: readonly ItemOption[]; readonly bases: readonly BaseOption[] } {
+/** Alles, woraus der Dialog „Gegenstand hinzufügen“ wählen lässt */
+export interface Treasury {
+  readonly options: readonly ItemOption[];
+  readonly bases: readonly BaseOption[];
+  /** Zauber der Regelversion für Zauberschriftrollen */
+  readonly scrollSpells: readonly ScrollSpellOption[];
+}
+
+export function itemOptionsOf(items: readonly ItemSummary[], t: Translate): Omit<Treasury, 'scrollSpells'> {
   return {
     options: items.map((item) => ({
       id: item.id,

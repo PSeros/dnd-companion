@@ -3,7 +3,7 @@
 import type { Route } from 'next';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { useState, useTransition } from 'react';
-import type { SearchParamValues } from './urlParams';
+import { type SearchParamValues, searchParamValues } from './urlParams';
 
 /**
  * Der Filter lebt in der URL – so lassen sich Ansichten teilen und der Server rendert die Treffer.
@@ -18,11 +18,11 @@ export function useUrlFilter<F>(codec: {
   const searchParams = useSearchParams();
   const [pending, startTransition] = useTransition();
   const urlKey = searchParams.toString();
-  const [filter, setFilter] = useState(() => codec.fromParams(valuesOf(searchParams)));
+  const [filter, setFilter] = useState(() => codec.fromParams(searchParamValues(searchParams)));
   const [syncedUrlKey, setSyncedUrlKey] = useState(urlKey);
   if (urlKey !== syncedUrlKey) {
     setSyncedUrlKey(urlKey);
-    setFilter(codec.fromParams(valuesOf(searchParams)));
+    setFilter(codec.fromParams(searchParamValues(searchParams)));
   }
   const update = (next: F) => {
     setFilter(next);
@@ -30,12 +30,6 @@ export function useUrlFilter<F>(codec: {
     startTransition(() => router.replace(`${pathname}${query === '' ? '' : `?${query}`}` as Route, { scroll: false }));
   };
   return { filter, update, pending };
-}
-
-function valuesOf(searchParams: URLSearchParams): SearchParamValues {
-  const values: Record<string, string[]> = {};
-  searchParams.forEach((value, key) => (values[key] = [...(values[key] ?? []), value]));
-  return values;
 }
 
 export function toggle<T>(values: readonly T[] | undefined, value: T): T[] {

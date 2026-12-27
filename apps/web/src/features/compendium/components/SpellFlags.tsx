@@ -1,7 +1,7 @@
 import { Brain, Flame } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import type { ReactNode } from 'react';
-import { Tooltip, TooltipContent, TooltipTrigger } from '@/components/ui/tooltip';
+import { LazyTooltip } from '@/components/ui/lazy-tooltip';
 
 /** Kompakte Symbole für Ritual und Konzentration – mit Tooltip für die Bedeutung. */
 export function SpellFlags({ ritual, concentration }: { readonly ritual: boolean; readonly concentration: boolean }) {
@@ -16,13 +16,10 @@ export function SpellFlags({ ritual, concentration }: { readonly ritual: boolean
 
 function Flag({ label, icon }: { readonly label: string; readonly icon: ReactNode }) {
   return (
-    <Tooltip>
-      <TooltipTrigger asChild>
-        <span role="img" aria-label={label} className="text-buff-foreground">
-          {icon}
-        </span>
-      </TooltipTrigger>
-      <TooltipContent>{label}</TooltipContent>
-    </Tooltip>
+    <LazyTooltip content={label}>
+      <span role="img" aria-label={label} className="text-buff-foreground">
+        {icon}
+      </span>
+    </LazyTooltip>
   );
 }

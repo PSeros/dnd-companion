@@ -6,7 +6,8 @@ import { useRef, useState, useTransition } from 'react';
 import { Button } from '@/components/ui/button';
 import { type AudienceMember, AudiencePicker } from '../../wiki/components/AudiencePicker';
 import { EditorToolbar } from '../../wiki/components/EditorToolbar';
-import { type EditorMode, MarkdownEditor, type MarkdownEditorHandle } from '../../wiki/editor/MarkdownEditor';
+import { LazyMarkdownEditor } from '../../wiki/editor/LazyMarkdownEditor';
+import type { EditorMode, MarkdownEditorHandle } from '../../wiki/editor/MarkdownEditor';
 import { addContributionAction, updateContributionAction } from '../actions';
 import type { AudienceValue } from '../../wiki/audienceOption';
 import { useWikiLinkLookup } from '../../wiki/useWikiLinkLookup';
@@ -59,7 +60,7 @@ export function ContributionForm(props: {
     <section aria-label={t('text')} className="flex flex-col gap-2 rounded-xl border bg-card p-3">
       <EditorToolbar editor={editor} mode={mode} onModeChange={setMode} canWriteSecrets={context.canWriteSecrets} />
       <div className="[&_.cm-content]:min-h-24!">
-        <MarkdownEditor
+        <LazyMarkdownEditor
           handle={editor}
           initialValue={existing?.body ?? ''}
           mode={mode}

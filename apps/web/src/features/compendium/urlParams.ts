@@ -11,6 +11,13 @@ import {
 /** Rohwerte aus Next.js `searchParams` (ein Wert oder mehrere). */
 export type SearchParamValues = Readonly<Record<string, string | readonly string[] | undefined>>;
 
+/** Dieselbe Form wie die `searchParams` einer Seite */
+export function searchParamValues(searchParams: URLSearchParams): SearchParamValues {
+  const values: Record<string, string[]> = {};
+  searchParams.forEach((value, key) => (values[key] = [...(values[key] ?? []), value]));
+  return values;
+}
+
 export function firstParam(value: string | readonly string[] | undefined): string | undefined {
   return typeof value === 'string' ? value : value?.[0];
 }

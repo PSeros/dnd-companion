@@ -367,6 +367,11 @@
     "english": "Englisch"
   },
   "compendium": {
+    "results": {
+      "loading": "Weitere Einträge werden geladen",
+      "failed": "Weitere Einträge konnten nicht geladen werden.",
+      "retry": "Erneut versuchen"
+    },
     "title": "Kompendium",
     "subtitle": "Regeltexte aus den offiziellen deutschen Systemreferenzdokumenten 5.1 (2014) und 5.2.1 (2024) – durchsuchbar, verlinkbar, mit eigenem Homebrew.",
     "sections": {
@@ -1490,6 +1495,8 @@
         "inBook": "{count} im Buch",
         "alwaysPrepared": "{name}: immer vorbereitet",
         "empty": "Keine Zauber auf dieser Liste.",
+        "loading": "Zauber werden geladen",
+        "loadFailed": "Die Zauber konnten nicht geladen werden.",
         "done": "Fertig"
       },
       "chargeCost": "{count, plural, one {# Ladung} other {# Ladungen}}",
@@ -1544,6 +1551,8 @@
         "search": "In der Schatzkammer suchen …",
         "searchLabel": "In der Schatzkammer suchen",
         "noResults": "Nichts gefunden.",
+        "loading": "Schatzkammer wird geladen",
+        "loadFailed": "Die Schatzkammer konnte nicht geladen werden.",
         "more": "{count, plural, one {# weiterer Treffer – such genauer} other {# weitere Treffer – such genauer}}",
         "target": "Ort",
         "base": "Grundlage",

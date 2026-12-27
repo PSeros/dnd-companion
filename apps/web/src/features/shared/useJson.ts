@@ -7,11 +7,14 @@ export type Loaded<T> =
 
 /**
  * Lädt JSON, sobald die Komponente erscheint, und erneut, wenn sich `revision` ändert; bis dahin bleibt der alte Stand
- * stehen.
+ * stehen. `null` heißt „noch nicht“ oder „gerade nicht“, etwa bei geschlossenem Dialog.
  */
-export function useJson<T>(url: string, revision?: unknown): Loaded<T> {
+export function useJson<T>(url: string | null, revision?: unknown): Loaded<T> {
   const [state, setState] = useState<Loaded<T>>({ status: 'loading' });
   useEffect(() => {
+    if (url === null) {
+      return undefined;
+    }
     const controller = new AbortController();
     const settle = (next: (current: Loaded<T>) => Loaded<T>) => {
       if (!controller.signal.aborted) {

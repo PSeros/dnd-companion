@@ -11,24 +11,18 @@ import { inventoryModel } from './inventoryPresenter';
 import { ItemCard } from './ItemCard';
 import { itemCardModel } from './itemCardPresenter';
 import { castTargetsOf, itemUseContextOf } from './itemUseContext';
-import type { BaseOption, ItemOption, ScrollSpellOption } from './itemOptions';
 import { ItemTiles } from './ItemTiles';
 
-export interface InventoryTabInput {
+/** Kacheln je Behälter links, die große Gegenstandskarte rechts; darüber Münzen, Traglast und Einstimmung */
+export function InventoryTab(props: {
+  readonly view: CharacterView;
   /** Die geöffnete Karte („?gegenstand=“); ohne Angabe der erste Eintrag */
   readonly selectedId: string | null;
-  readonly options: readonly ItemOption[];
-  readonly bases: readonly BaseOption[];
-  /** Zauber der Regelversion für Zauberschriftrollen; nur für den Besitzer geladen */
-  readonly scrollSpells: readonly ScrollSpellOption[];
-}
-
-/** Kacheln je Behälter links, die große Gegenstandskarte rechts; darüber Münzen, Traglast und Einstimmung */
-export function InventoryTab(props: { readonly view: CharacterView; readonly input: InventoryTabInput }) {
+}) {
   const t = useTranslations();
-  const { view, input } = props;
+  const { view, selectedId } = props;
   const characterId = view.character.id;
-  const model = inventoryModel(view.inventory, { selectedId: input.selectedId, t });
+  const model = inventoryModel(view.inventory, { selectedId, t });
   const use = itemUseContextOf(view, t);
   const card =
     model.selected === null
@@ -47,13 +41,7 @@ export function InventoryTab(props: { readonly view: CharacterView; readonly inp
                   {t('characters.inventory.newItem')}
                 </Link>
               </Button>
-              <AddItemDialog
-                characterId={characterId}
-                options={input.options}
-                bases={input.bases}
-                scrollSpells={input.scrollSpells}
-                places={model.places}
-              />
+              <AddItemDialog characterId={characterId} edition={view.character.edition} places={model.places} />
             </div>
           </EditableOnly>
           {card === null ? (

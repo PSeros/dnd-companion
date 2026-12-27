@@ -5,9 +5,10 @@ import { Brain, Clock, Crosshair, Flame, Hand, Hourglass, KeyRound, type LucideI
 import type { Route } from 'next';
 import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
-import { type ReactNode, useState } from 'react';
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import { type ReactNode, useEffect, useRef, useState } from 'react';
+import { Popover, PopoverAnchor, PopoverContent } from '@/components/ui/popover';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useHoverPreview } from '@/components/ui/useHoverPreview';
 import type { RuleFactKey, RuleTooltipModel } from '../presenters/ruleTooltipModel';
 
 import type { CompendiumKind } from '../compendiumLinks';
@@ -52,32 +53,52 @@ export function RuleTooltip(props: {
   readonly newTab?: boolean;
   readonly children: ReactNode;
 }) {
+  const anchor = useRef<HTMLAnchorElement>(null);
+  const preview = useHoverPreview();
+  return (
+    <>
+      <Link
+        ref={anchor}
+        href={props.href as Route}
+        className={props.className}
+        {...(props.newTab === true ? { target: '_blank', rel: 'noopener' } : {})}
+        {...preview.trigger}
+      >
+        {props.children}
+      </Link>
+      {preview.used && (
+        <Popover open={preview.open} onOpenChange={preview.close}>
+          <PopoverAnchor virtualRef={anchor} />
+          <PopoverContent
+            role="tooltip"
+            align="start"
+            className="w-[22rem] border-buff-border bg-popover p-4 shadow-2xl shadow-black/60"
+            onOpenAutoFocus={keepFocus}
+            onCloseAutoFocus={keepFocus}
+            onFocusOutside={keepFocus}
+            {...preview.card}
+          >
+            <LoadedRule kind={props.kind} slug={props.slug} edition={props.edition} />
+          </PopoverContent>
+        </Popover>
+      )}
+    </>
+  );
+}
+
+/** Die Vorschau nimmt der Seite nie den Fokus. */
+function keepFocus(event: Event) {
+  event.preventDefault();
+}
+
+function LoadedRule(props: { readonly kind: CompendiumKind; readonly slug: string; readonly edition: Edition }) {
+  const { kind, slug, edition } = props;
   const [model, setModel] = useState<RuleTooltipModel | null>(null);
   const [failed, setFailed] = useState(false);
-  const open = (isOpen: boolean) => {
-    if (isOpen && model === null) {
-      loadRule(props.kind, props.slug, props.edition).then(setModel, () => setFailed(true));
-    }
-  };
-  return (
-    <HoverCard openDelay={250} closeDelay={120} onOpenChange={open}>
-      <HoverCardTrigger asChild>
-        <Link
-          href={props.href as Route}
-          className={props.className}
-          {...(props.newTab === true ? { target: '_blank', rel: 'noopener' } : {})}
-        >
-          {props.children}
-        </Link>
-      </HoverCardTrigger>
-      <HoverCardContent
-        align="start"
-        className="w-[22rem] border-buff-border bg-popover p-4 shadow-2xl shadow-black/60"
-      >
-        <RuleTooltipBody model={model} failed={failed} />
-      </HoverCardContent>
-    </HoverCard>
-  );
+  useEffect(() => {
+    loadRule(kind, slug, edition).then(setModel, () => setFailed(true));
+  }, [kind, slug, edition]);
+  return <RuleTooltipBody model={model} failed={failed} />;
 }
 
 function RuleTooltipBody({ model, failed }: { readonly model: RuleTooltipModel | null; readonly failed: boolean }) {

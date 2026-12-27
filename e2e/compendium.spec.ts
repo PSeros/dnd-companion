@@ -20,6 +20,27 @@ test.describe('Kompendium', () => {
     await expect(page.getByRole('link', { name: 'Spätzündender Feuerball' })).toBeVisible();
   });
 
+  test('Given der ganze Zauberkatalog, When jemand herunterscrollt, einen Zauber öffnet und zurückgeht, Then stehen die nachgeladenen Zeilen noch da', async ({
+    page,
+  }) => {
+    await page.goto('/compendium/spells?regeln=2014');
+    const rows = page
+      .getByRole('region', { name: 'Zauber' })
+      .getByRole('listitem')
+      .filter({ has: page.getByRole('link') });
+    await expect(rows).toHaveCount(50);
+
+    await rows.last().scrollIntoViewIfNeeded();
+    await expect(rows.nth(60)).toBeAttached();
+    const spell = rows.nth(60).getByRole('link');
+    const name = await spell.innerText();
+    await spell.click();
+    await expect(page.getByRole('heading', { level: 1, name })).toBeVisible();
+    await page.goBack();
+
+    await expect(page.getByRole('link', { name, exact: true })).toBeInViewport();
+  });
+
   test('Given Filter für Grad und Klasse, When beide gewählt sind, Then passen alle Treffer zu beiden', async ({
     page,
   }) => {

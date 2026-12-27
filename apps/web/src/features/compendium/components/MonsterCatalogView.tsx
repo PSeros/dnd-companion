@@ -1,6 +1,7 @@
 import type { MonsterFilter } from '@dnd/domain';
 import { Suspense } from 'react';
 import { serverContainer } from '@/server/compositionRoot';
+import { monsterFilterToParams } from '../monsterFilterParams';
 import { MonsterFilterBar } from './MonsterFilterBar';
 import { MonsterResultList } from './MonsterResultList';
 
@@ -12,7 +13,10 @@ export async function MonsterCatalogView({ filter }: { readonly filter: MonsterF
       <Suspense>
         <MonsterFilterBar />
       </Suspense>
-      <MonsterResultList monsters={monsters} />
+      <MonsterResultList
+        monsters={monsters}
+        request={{ kind: 'monster', query: monsterFilterToParams(filter).toString() }}
+      />
     </div>
   );
 }

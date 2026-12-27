@@ -2,6 +2,7 @@ import type { CompendiumScope } from '@dnd/application';
 import type { ItemFilter } from '@dnd/domain';
 import { Suspense } from 'react';
 import { serverContainer } from '@/server/compositionRoot';
+import { itemFilterToParams } from '../itemFilterParams';
 import { ItemFilterBar } from './ItemFilterBar';
 import { ItemResultList } from './ItemResultList';
 
@@ -17,7 +18,7 @@ export async function ItemCatalogView(props: { readonly filter: ItemFilter; read
       <Suspense>
         <ItemFilterBar packs={packs} />
       </Suspense>
-      <ItemResultList items={items} />
+      <ItemResultList items={items} request={{ kind: 'item', query: itemFilterToParams(props.filter).toString() }} />
     </div>
   );
 }

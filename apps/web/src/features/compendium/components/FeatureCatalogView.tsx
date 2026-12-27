@@ -2,6 +2,7 @@ import type { CompendiumScope } from '@dnd/application';
 import type { FeatureFilter } from '@dnd/domain';
 import { Suspense } from 'react';
 import { serverContainer } from '@/server/compositionRoot';
+import { featureFilterToParams } from '../featureFilterParams';
 import { FeatureFilterBar } from './FeatureFilterBar';
 import { FeatureResultList } from './FeatureResultList';
 
@@ -18,7 +19,10 @@ export async function FeatureCatalogView(props: { readonly filter: FeatureFilter
       <Suspense>
         <FeatureFilterBar showEdition={campaignId === undefined} facets={facets} packs={packs} />
       </Suspense>
-      <FeatureResultList features={features} campaignId={campaignId} />
+      <FeatureResultList
+        features={features}
+        request={{ kind: 'feature', query: featureFilterToParams(props.filter).toString(), campaignId }}
+      />
     </div>
   );
 }

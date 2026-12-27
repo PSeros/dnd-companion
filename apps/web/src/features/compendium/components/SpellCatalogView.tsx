@@ -2,6 +2,7 @@ import type { CompendiumScope } from '@dnd/application';
 import type { SpellFilter } from '@dnd/domain';
 import { Suspense } from 'react';
 import { serverContainer } from '@/server/compositionRoot';
+import { spellFilterToParams } from '../spellFilterParams';
 import { SpellFilterBar } from './SpellFilterBar';
 import { SpellResultList } from './SpellResultList';
 
@@ -18,7 +19,10 @@ export async function SpellCatalogView(props: { readonly filter: SpellFilter; re
       <Suspense>
         <SpellFilterBar showEdition={campaignId === undefined} packs={packs} />
       </Suspense>
-      <SpellResultList spells={spells} campaignId={campaignId} />
+      <SpellResultList
+        spells={spells}
+        request={{ kind: 'spell', query: spellFilterToParams(props.filter).toString(), campaignId }}
+      />
     </div>
   );
 }
