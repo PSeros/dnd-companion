@@ -50,7 +50,7 @@ export class AddSessionContribution {
         now: this.deps.clock.now(),
       });
       await sessionContributions.save(contribution);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['sessions'] });
       return { id: contribution.id };
     });
   }
@@ -80,7 +80,7 @@ export class UpdateSessionContribution {
           now: this.deps.clock.now(),
         }),
       );
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['sessions'] });
     });
   }
 }
@@ -96,7 +96,7 @@ export class DeleteSessionContribution {
         throw new SessionContributionPermissionError();
       }
       await sessionContributions.delete(stored.id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['sessions'] });
     });
   }
 }

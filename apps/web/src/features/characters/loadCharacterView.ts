@@ -2,6 +2,7 @@ import 'server-only';
 import { CharacterNotFoundError, type CharacterView } from '@dnd/application';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
+import { loadLiveCursor } from '@/features/combat/live/loadLiveCursor';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 import { parseCharacterId } from './characterIdParam';
@@ -13,6 +14,7 @@ export const loadCharacterView = cache(async (rawCharacterId: string): Promise<C
   if (characterId === null) {
     notFound();
   }
+  await loadLiveCursor();
   try {
     return await serverContainer().useCases.getCharacter.execute({ actorId: user.id, characterId });
   } catch (error) {

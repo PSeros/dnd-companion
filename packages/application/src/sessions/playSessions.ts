@@ -83,7 +83,7 @@ export class CreatePlaySession {
         now,
       });
       await playSessions.save(session);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['sessions'] });
       return { id: session.id };
     });
   }
@@ -109,7 +109,7 @@ export class UpdatePlaySession {
           now: this.deps.clock.now(),
         }),
       );
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['sessions'] });
     });
   }
 }
@@ -123,7 +123,7 @@ export class DeletePlaySession {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       assertCampaignPermission(campaign, input.actorId, 'manageSessions');
       await playSessions.delete((await loadPlaySession(playSessions, input)).id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['sessions'] });
     });
   }
 }

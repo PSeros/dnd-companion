@@ -41,7 +41,7 @@ export class RecallEncounter {
       await encounters.save(
         recallEncounter(saved, { id: asEncounterId(ids.next()), heroes: combatants, nextId: () => ids.next() }),
       );
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: 'everything' });
     });
   }
 }

@@ -98,7 +98,7 @@ export class UpdateWikiTemplate {
         renames: input.renames ?? [],
         now: this.deps.clock.now(),
       });
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
     });
   }
 }
@@ -114,7 +114,7 @@ export class DeleteWikiTemplate {
       const template = await loadTemplate(wikiTemplates, input);
       await releasePages(wikiPages, { template, now: this.deps.clock.now() });
       await wikiTemplates.delete(template.id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
     });
   }
 }

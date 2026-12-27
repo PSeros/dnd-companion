@@ -1,11 +1,16 @@
 import { describe, expect, it } from 'vitest';
 import { cursorOf, type LiveStreamOptions, liveStream } from './liveStream';
 
+/** `ids`: das neueste Ereignis bei jeder Abfrage */
 async function messagesOf(options: Partial<LiveStreamOptions> & { readonly ids: readonly number[] }): Promise<string> {
   const ids = [...options.ids];
   const stream = liveStream({
     cursor: 1,
     latest: async () => ids.shift() ?? 0,
+    newsSince: async (after) => {
+      const id = ids.shift() ?? 0;
+      return id > after ? { id, topics: ['wiki'] } : null;
+    },
     sleep: async () => undefined,
     intervalMs: 1000,
     lifetimeMs: 3000,
@@ -16,14 +21,14 @@ async function messagesOf(options: Partial<LiveStreamOptions> & { readonly ids: 
 }
 
 describe('liveStream', () => {
-  it('meldet ein neues Ereignis mit seiner Kennung', async () => {
-    expect(await messagesOf({ ids: [2, 2, 2] })).toContain('id: 2\ndata: changed\n\n');
+  it('meldet ein neues Ereignis mit Kennung und Themen', async () => {
+    expect(await messagesOf({ ids: [2, 2, 2] })).toContain('id: 2\ndata: ["wiki"]\n\n');
   });
 
   it('meldet jedes Ereignis nur einmal', async () => {
     const text = await messagesOf({ ids: [2, 2, 2] });
 
-    expect(text.match(/data: changed/g)).toHaveLength(1);
+    expect(text.match(/data:/g)).toHaveLength(1);
   });
 
   it('schweigt, solange nichts passiert', async () => {
@@ -40,20 +45,20 @@ describe('liveStream', () => {
 
   it('endet nach seiner Lebenszeit, damit der Browser neu verbindet', async () => {
     let polls = 0;
-    const latest = async () => {
+    const newsSince = async () => {
       polls += 1;
-      return 1;
+      return null;
     };
 
-    await messagesOf({ ids: [], latest });
+    await messagesOf({ ids: [], newsSince });
 
     expect(polls).toBe(3);
   });
 
   it('endet still, wenn die Datenbank aussetzt', async () => {
-    const latest = () => Promise.reject(new Error('weg'));
+    const newsSince = () => Promise.reject(new Error('weg'));
 
-    expect(await messagesOf({ ids: [], latest })).toBe('retry: 1000\n\n');
+    expect(await messagesOf({ ids: [], newsSince })).toBe('retry: 1000\n\n');
   });
 
   it('hört auf, wenn der Browser die Verbindung schließt', async () => {
@@ -64,9 +69,9 @@ describe('liveStream', () => {
     await messagesOf({
       ids: [],
       signal: controller.signal,
-      latest: async () => {
+      newsSince: async () => {
         polls += 1;
-        return 1;
+        return null;
       },
     });
 
@@ -77,9 +82,10 @@ describe('liveStream', () => {
     let polls = 0;
     const stream = liveStream({
       cursor: 1,
-      latest: async () => {
+      latest: async () => 1,
+      newsSince: async () => {
         polls += 1;
-        return 1;
+        return null;
       },
       sleep: async () => undefined,
       intervalMs: 1000,

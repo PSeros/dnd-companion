@@ -32,6 +32,7 @@ import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { Repositories } from '../ports/unitOfWork';
 import { retryOnConflict } from '../encounters/encounterAccess';
+import { changedHeroes, heroTopics } from '../encounters/liveTopics';
 import { recordHeroChange } from '../encounters/recordHeroChange';
 import { heroStatsOf } from '../campaigns/heroStats';
 import { characterCatalogFor, referencedContent } from './homebrewFeatures';
@@ -217,12 +218,12 @@ async function saveReached(
     readonly campaignId: CampaignId | null;
   },
 ): Promise<void> {
-  const reached = input.after.filter((hero, index) => hero !== input.before[index]);
-  for (const hero of reached) {
-    await repositories.characters.save(hero);
+  const reached = changedHeroes(input.before, input.after);
+  for (const { after } of reached) {
+    await repositories.characters.save(after);
   }
   if (reached.length > 0 && input.campaignId !== null) {
-    await repositories.events.record(input.campaignId, []);
+    await repositories.events.record(input.campaignId, { topics: heroTopics(reached) });
   }
 }
 

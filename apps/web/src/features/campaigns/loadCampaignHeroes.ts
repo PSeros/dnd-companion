@@ -3,6 +3,7 @@ import { CampaignNotFoundError, type CampaignHeroes } from '@dnd/application';
 import { asCampaignId } from '@dnd/domain';
 import { notFound } from 'next/navigation';
 import { z } from 'zod';
+import { loadLiveCursor } from '@/features/combat/live/loadLiveCursor';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 
@@ -13,6 +14,7 @@ export async function loadCampaignHeroes(rawCampaignId: string): Promise<Campaig
   if (!campaignId.success) {
     notFound();
   }
+  await loadLiveCursor();
   try {
     return await serverContainer().useCases.getCampaignHeroes.execute({
       actorId: user.id,

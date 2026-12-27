@@ -372,4 +372,23 @@ test.describe('Wiki', () => {
     await expect(lyra.getByRole('link', { name: 'Bearbeiten' })).toBeVisible();
     await expect(readerOf(gm)).toContainText('Fassung von Lyra', { timeout: 20_000 });
   });
+
+  test('wer über „Zurück“ zu einer Seite kommt, sieht, was inzwischen gespeichert wurde', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, wikiUrl } = await aTable(browser, testInfo);
+    const pageUrl = (await createWikiPage(gm, wikiUrl, { title: 'Hafen' })).replace(/\/edit$/, '');
+    await writeSource(gm, 'Erste Fassung');
+    await lyra.goto(pageUrl);
+    await expect(readerOf(lyra)).toContainText('Erste Fassung');
+    await lyra.getByRole('banner').getByRole('link').first().click();
+    await expect(lyra).toHaveURL('/');
+    await writeSource(gm, 'Zweite Fassung');
+    // Die Meldung kommt ohne Kampf nach bis zu 5 s; sie soll eintreffen, solange Lyra woanders ist.
+    await lyra.waitForTimeout(7000);
+
+    await lyra.goBack();
+
+    await expect(readerOf(lyra)).toContainText('Zweite Fassung', { timeout: 20_000 });
+  });
 });

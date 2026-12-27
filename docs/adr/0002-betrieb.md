@@ -40,6 +40,9 @@ die ADR 0001 noch nicht kannte (Stand Oktober 2026):
   vor 300 s; `EventSource` verbindet mit `Last-Event-ID` neu. Während einer Sitzung pausiert Neon deshalb nicht.
   Ohne laufenden Kampf trennt der Browser nach 10 Minuten ohne Eingabe und verbindet erst bei der nächsten Eingabe
   neu, damit ein vergessener Tab Funktion und Datenbank nicht wach hält.
+- Jedes Ereignis nennt seine Themen (`LiveTopic`): Eine Seite lädt nur neu, wenn sie eines davon zeigt
+  (`<LiveTopics interests=… />`), die Kampfleiste lädt für sich über `/api/live/bar`. Neue Seiten mit Live-Daten melden
+  ihre Themen an, und ihre Lader rufen vorher `loadLiveCursor()` auf. Ereignisse ohne Themen betreffen alle Seiten.
 - `next build` braucht keine Laufzeitvariablen: Sitzungen werden erst nach `connection()` gelesen.
 - Die Anmeldung steht fünf Minuten signiert im Cookie (Better-Auth `cookieCache`), damit nicht jede Anfrage die
   Datenbank fragt. Abmelden und neues Passwort wirken auf anderen Geräten deshalb erst nach höchstens fünf Minuten.

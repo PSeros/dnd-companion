@@ -7,6 +7,7 @@ import '@fontsource-variable/cinzel';
 import '@fontsource-variable/inter';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { BattleBar } from '@/features/combat/bar/BattleBar';
+import { LiveProvider } from '@/features/combat/live/LiveProvider';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { APP_BACKGROUND_COLOR } from '@/lib/appTheme';
 import './globals.css';
@@ -29,17 +30,19 @@ export default async function RootLayout({ children }: { readonly children: Reac
       <body className="flex min-h-dvh flex-col">
         <NextIntlClientProvider>
           <TooltipProvider delayDuration={300}>
-            <SiteHeader />
-            <main className="flex-1">{children}</main>
-            <footer className="border-t text-sm text-muted-foreground">
-              <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-                <span>{t('compatible')}</span>
-                <Link href="/legal/attribution" className="underline-offset-4 hover:text-foreground hover:underline">
-                  {t('attribution')}
-                </Link>
-              </div>
-            </footer>
-            <BattleBar />
+            <LiveProvider>
+              <SiteHeader />
+              <main className="flex-1">{children}</main>
+              <footer className="border-t text-sm text-muted-foreground">
+                <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
+                  <span>{t('compatible')}</span>
+                  <Link href="/legal/attribution" className="underline-offset-4 hover:text-foreground hover:underline">
+                    {t('attribution')}
+                  </Link>
+                </div>
+              </footer>
+              <BattleBar />
+            </LiveProvider>
           </TooltipProvider>
         </NextIntlClientProvider>
       </body>

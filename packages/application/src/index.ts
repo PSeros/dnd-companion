@@ -166,6 +166,7 @@ export {
   type BattleBarView,
   GetBattleBar,
   type InitiativePrompt,
+  type LiveStatus,
 } from './encounters/getBattleBar';
 export { type CampaignNavigation, GetCampaignNavigation } from './encounters/getCampaignNavigation';
 export {
@@ -178,7 +179,8 @@ export {
   GetEncounter,
   GetSavedEncounter,
 } from './encounters/getEncounter';
-export { LatestCampaignEvent, ListLiveCampaigns } from './encounters/liveEvents';
+export { CampaignNewsSince, GetLiveCursor, LatestCampaignEvent, ListLiveCampaigns } from './encounters/liveEvents';
+export type { LiveTopic, LiveTopics } from './encounters/liveTopics';
 export { CreateEncounter } from './encounters/createEncounter';
 export { DeleteEncounter } from './encounters/deleteEncounter';
 export {
@@ -201,9 +203,9 @@ export {
   type ExportedFoeGroup,
 } from './encounters/exportEncounter';
 export { type FoeOption, SearchFoes } from './encounters/searchFoes';
-export type { CampaignEventRepository } from './ports/campaignEventRepository';
+export type { CampaignEventRepository, CampaignNews } from './ports/campaignEventRepository';
 export type { EncounterRepository } from './ports/encounterRepository';
-export type { EventFeed } from './ports/eventFeed';
+export type { EventFeed, LiveNews } from './ports/eventFeed';
 export type { WikiPageSummary, WikiPageView, WikiSessionBacklink } from './wiki/wikiPageView';
 export {
   ChangeWikiPageAudience,

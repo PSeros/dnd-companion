@@ -1,5 +1,6 @@
 import { gmToChoose } from '@/features/campaigns/gmToChoose';
 import { loadCampaignOverview } from '@/features/campaigns/loadCampaignOverview';
+import { LiveTopics } from '@/features/combat/live/LiveTopics';
 import { NoteBoard } from '@/features/notes/components/NoteBoard';
 import { loadNotes } from '@/features/notes/loadNotes';
 import { NOTE_QUERY_PARAM } from '@/features/notes/noteParams';
@@ -24,19 +25,22 @@ export default async function NotesPage(props: {
     notes.map((note) => note.body),
   );
   return (
-    <NoteBoard
-      key={initialQuery}
-      initialQuery={initialQuery}
-      campaignId={campaignId}
-      notes={notes}
-      targets={targets}
-      pages={pages}
-      knownLinks={Object.keys(targets)}
-      members={campaign.members
-        .filter((member) => member.userId !== user.id)
-        .map((member) => ({ userId: member.userId, name: member.displayName ?? '' }))}
-      gmUserId={gmToChoose(campaign, user.id)}
-      canWriteSecrets={campaign.viewerRole === 'gm'}
-    />
+    <>
+      <LiveTopics interests={['notes', 'wiki']} />
+      <NoteBoard
+        key={initialQuery}
+        initialQuery={initialQuery}
+        campaignId={campaignId}
+        notes={notes}
+        targets={targets}
+        pages={pages}
+        knownLinks={Object.keys(targets)}
+        members={campaign.members
+          .filter((member) => member.userId !== user.id)
+          .map((member) => ({ userId: member.userId, name: member.displayName ?? '' }))}
+        gmUserId={gmToChoose(campaign, user.id)}
+        canWriteSecrets={campaign.viewerRole === 'gm'}
+      />
+    </>
   );
 }

@@ -2,6 +2,7 @@ import type { Character, Companion } from '@dnd/domain';
 import type { CompanionChange } from '../characters/companionChange';
 import type { Repositories } from '../ports/unitOfWork';
 import type { EncounterLogEntry } from './encounterLog';
+import { heroTopics } from './liveTopics';
 
 interface CompanionTransition {
   readonly before: Character;
@@ -22,7 +23,10 @@ export async function recordCompanionChange(
   if (encounter === null) {
     return;
   }
-  await repositories.events.record(campaignId, entriesOf(transition, encounter.round));
+  await repositories.events.record(campaignId, {
+    topics: heroTopics([transition]),
+    entries: entriesOf(transition, encounter.round),
+  });
 }
 
 function entriesOf(transition: CompanionTransition, round: number): readonly EncounterLogEntry[] {

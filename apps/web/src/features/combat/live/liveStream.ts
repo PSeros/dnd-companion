@@ -1,9 +1,12 @@
+import type { LiveNews } from '@dnd/application';
+
 const encoder = new TextEncoder();
 
 export interface LiveStreamOptions {
   /** Bis hierher kennt der Browser alles */
   readonly cursor: number | null;
   readonly latest: () => Promise<number>;
+  readonly newsSince: (after: number) => Promise<LiveNews | null>;
   readonly sleep: (milliseconds: number) => Promise<void>;
   readonly intervalMs: number;
   /** Die Verbindung endet vor der Zeitgrenze von Vercel, der Browser verbindet von selbst neu (ADR 0002). */
@@ -13,11 +16,11 @@ export interface LiveStreamOptions {
 
 const RECONNECT_MS = 1000;
 
-export function eventMessage(id: number): string {
-  return `id: ${id}\ndata: changed\n\n`;
+function eventMessage({ id, topics }: LiveNews): string {
+  return `id: ${id}\ndata: ${JSON.stringify(topics)}\n\n`;
 }
 
-/** Fragt die Ereignistabelle ab und meldet nur, dass sich etwas geändert hat – den Stand lädt der Browser selbst. */
+/** Fragt die Ereignistabelle ab und meldet nur, worum es ging – den Stand lädt der Browser selbst. */
 export function liveStream(options: LiveStreamOptions): ReadableStream<Uint8Array> {
   // Bricht der Browser ab, endet die Schleife beim nächsten Durchlauf, auch wenn die Plattform `request.signal` nicht
   // auslöst.
@@ -45,10 +48,10 @@ async function pump(options: LiveStreamOptions, send: (message: string) => void)
   const polls = Math.floor(options.lifetimeMs / options.intervalMs);
   let seen = options.cursor ?? (await options.latest());
   for (let poll = 0; poll < polls && !options.signal.aborted; poll += 1) {
-    const latest = await options.latest();
-    if (latest > seen) {
-      seen = latest;
-      send(eventMessage(latest));
+    const news = await options.newsSince(seen);
+    if (news !== null) {
+      seen = news.id;
+      send(eventMessage(news));
     }
     await options.sleep(options.intervalMs);
   }

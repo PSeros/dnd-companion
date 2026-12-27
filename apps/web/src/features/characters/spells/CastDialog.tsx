@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl';
 import { useState } from 'react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { Skeleton } from '@/components/ui/skeleton';
+import { LiveWatch } from '../../combat/live/LiveWatch';
 import { useJson } from '../../shared/useJson';
 import {
   ChargesLeft,
@@ -100,8 +101,17 @@ function CastDialogContent(props: CastContentProps) {
   );
 }
 
-/** Lädt die Seite neu (Live-Abgleich), kommen mit den eigenen Zielen auch die Kameraden frisch. */
+/** Zeigt die TP der Kameraden: Ändert sich einer, lädt die Seite neu und mit den eigenen Zielen auch sie. */
 function CastFormWithComrades(props: CastContentProps) {
+  return (
+    <>
+      <LiveWatch interests={['heroes']} />
+      <ComradesCastForm {...props} />
+    </>
+  );
+}
+
+function ComradesCastForm(props: CastContentProps) {
   const t = useTranslations('characters.spells');
   const { characterId, targets } = props;
   const comrades = useJson<readonly CastTarget[]>(`/api/characters/${characterId}/comrades`, targets.own);

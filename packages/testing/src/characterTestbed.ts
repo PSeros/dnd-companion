@@ -24,6 +24,7 @@ import {
   GetSavedEncounter,
   GetLevelUpOptions,
   LatestCampaignEvent,
+  CampaignNewsSince,
   PassTime,
   LevelUpCharacter,
   ListBuildOptions,
@@ -293,6 +294,7 @@ export class CharacterTestbed extends CompendiumTestbed {
   readonly exportEncounter = new ExportEncounter(this.characterDeps);
   readonly listLiveCampaigns = new ListLiveCampaigns(this.characterDeps);
   readonly latestCampaignEvent = new LatestCampaignEvent(this.characterDeps);
+  readonly campaignNewsSince = new CampaignNewsSince(this.characterDeps);
   readonly passTime = new PassTime(this.characterDeps);
 
   constructor(content: CatalogContent = CHARACTER_CATALOG) {

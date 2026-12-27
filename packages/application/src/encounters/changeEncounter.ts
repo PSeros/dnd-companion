@@ -36,6 +36,7 @@ import {
 } from './encounterChange';
 import { type ResolvedFoe, resolveFoes } from './encounterImport';
 import type { EncounterLogEntry } from './encounterLog';
+import { changedHeroes, encounterTopics, type HeroUpdate, heroTopics } from './liveTopics';
 import { exhaustionEntries } from './recordHeroChange';
 
 const D20 = 20;
@@ -69,15 +70,25 @@ export class ChangeEncounter {
           await this.contextFor(input.change, { repositories, campaign, heroes }),
         );
         await repositories.encounters.save(after);
-        const boundaries = input.change.kind === 'next' ? turnBoundaries(encounter, after) : [];
-        await tickHeroEffects(repositories, { heroes, boundaries, now: this.deps.clock.now() });
         const heroInput = { change: input.change, encounter, heroes, campaign };
-        await this.changeHeroConditions(repositories, heroInput);
-        const exhausted = exhaustedHeroes(heroInput, this.deps.clock.now());
-        await saveAll(repositories, exhausted);
-        await this.recordLog(repositories, { ...heroInput, after, exhausted });
+        const { updated, exhausted } = await this.heroUpdates(heroInput, after);
+        await saveAll(repositories, updated);
+        await this.recordLog(repositories, { ...heroInput, after, exhausted, updated });
       }),
     );
+  }
+
+  /** Was das Kommando auf den Bögen ändert; der Verlauf nennt daraus nur die Erschöpfung. */
+  private async heroUpdates(input: HeroConditionInput, after: Encounter) {
+    const now = this.deps.clock.now();
+    const boundaries = input.change.kind === 'next' ? turnBoundaries(input.encounter, after) : [];
+    const exhausted = exhaustedHeroes(input, now);
+    const updated = [
+      ...heroesPastBoundaries({ heroes: input.heroes, boundaries, now }),
+      ...(await this.heroesWithConditions(input, now)),
+      ...exhausted,
+    ];
+    return { updated, exhausted };
   }
 
   private async contextFor(change: EncounterChange, loaded: Loaded): Promise<EncounterChangeContext> {
@@ -91,31 +102,33 @@ export class ChangeEncounter {
   }
 
   /** Die Zustände der Helden liegen auf ihrem Bogen; das Kommando nennt sie beim Namen wie die der Gegner. */
-  private async changeHeroConditions(repositories: Pick<Repositories, 'characters'>, input: HeroConditionInput) {
+  private async heroesWithConditions(input: HeroConditionInput, now: Date): Promise<readonly HeroUpdate[]> {
     const { change, encounter, heroes, campaign } = input;
     if (change.kind !== 'addCondition' && change.kind !== 'removeCondition') {
-      return;
+      return [];
     }
     const rules = await this.deps.catalog.conditions();
     const condition = effectConditionNamed(rules, { edition: campaign.edition, name: change.condition });
     if (condition === null) {
-      return;
+      return [];
     }
-    for (const hero of heroesAmong(encounter, heroes, change.ids)) {
+    return heroesAmong(encounter, heroes, change.ids).flatMap((hero) => {
       const state =
         change.kind === 'addCondition'
           ? addCondition(hero.state, condition, this.deps.ids.next())
           : removeCondition(hero.state, condition);
-      if (state !== hero.state) {
-        await repositories.characters.save(withState(hero, state, this.deps.clock.now()));
-      }
-    }
+      return state === hero.state ? [] : [{ before: hero, after: withState(hero, state, now) }];
+    });
   }
 
   /** Vorbereitungen sehen die Mitspieler nicht, dort entsteht kein Verlauf. */
   private async recordLog(
     repositories: Pick<Repositories, 'events'>,
-    input: HeroConditionInput & { readonly after: Encounter; readonly exhausted: readonly HeroUpdate[] },
+    input: HeroConditionInput & {
+      readonly after: Encounter;
+      readonly exhausted: readonly HeroUpdate[];
+      readonly updated: readonly HeroUpdate[];
+    },
   ): Promise<void> {
     const { after, campaign } = input;
     if (after.status === 'preparing') {
@@ -124,7 +137,11 @@ export class ChangeEncounter {
     const heroName = (combatant: Combatant) => nameOfHero(combatant, input.heroes);
     const entries = logEntriesFor({ before: input.encounter, after, change: input.change, heroName });
     const exhaustion = await this.exhaustionLog(input.exhausted, { campaign, round: after.round });
-    await repositories.events.record(campaign.id, [...entries, ...exhaustion]);
+    const topics = encounterTopics(input.encounter, after);
+    await repositories.events.record(campaign.id, {
+      topics: topics === 'everything' ? topics : [...topics, ...heroTopics(input.updated)],
+      entries: [...entries, ...exhaustion],
+    });
   }
 
   private async exhaustionLog(
@@ -187,11 +204,6 @@ interface HeroConditionInput {
   readonly campaign: Campaign;
 }
 
-interface HeroUpdate {
-  readonly before: Character;
-  readonly after: Character;
-}
-
 /** Nur wer seine Stufe wirklich ändert: Bei 0 oder 6 bleibt der Bogen, wie er ist. */
 function exhaustedHeroes(input: HeroConditionInput, now: Date): readonly HeroUpdate[] {
   const { change } = input;
@@ -222,20 +234,16 @@ function heroesAmong(
 }
 
 /** Nur wer eine betroffene Wirkung trägt, wird gespeichert: Alle anderen Bögen behalten ihre Version. */
-async function tickHeroEffects(
-  repositories: Pick<Repositories, 'characters'>,
-  input: {
-    readonly heroes: readonly Character[];
-    readonly boundaries: readonly TurnBoundaryEvent[];
-    readonly now: Date;
-  },
-): Promise<void> {
-  for (const hero of input.heroes) {
-    const next = updateEffectHolders(hero, (holder) => afterTurnBoundaries(holder, input.boundaries), input.now);
-    if (next !== hero) {
-      await repositories.characters.save(next);
-    }
-  }
+function heroesPastBoundaries(input: {
+  readonly heroes: readonly Character[];
+  readonly boundaries: readonly TurnBoundaryEvent[];
+  readonly now: Date;
+}): readonly HeroUpdate[] {
+  const { heroes, boundaries, now } = input;
+  return changedHeroes(
+    heroes,
+    heroes.map((hero) => updateEffectHolders(hero, (holder) => afterTurnBoundaries(holder, boundaries), now)),
+  );
 }
 
 function nameOfHero(combatant: Combatant, heroes: readonly Character[]): string {

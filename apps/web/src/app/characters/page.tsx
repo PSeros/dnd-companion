@@ -4,6 +4,8 @@ import { Link } from '@/components/link/Link';
 import { getTranslations } from 'next-intl/server';
 import { Button } from '@/components/ui/button';
 import { CharacterCard } from '@/features/characters/components/CharacterCard';
+import { LiveTopics } from '@/features/combat/live/LiveTopics';
+import { loadLiveCursor } from '@/features/combat/live/loadLiveCursor';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 
@@ -11,12 +13,14 @@ export const metadata: Metadata = { title: 'Meine Charaktere' };
 
 export default async function CharactersPage() {
   const user = await requireUser();
+  await loadLiveCursor();
   const [t, characters] = await Promise.all([
     getTranslations('characters'),
     serverContainer().useCases.listMyCharacters.execute({ actorId: user.id }),
   ]);
   return (
     <div>
+      <LiveTopics interests={characters.map(({ id }) => `hero:${id}` as const)} />
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-3xl font-semibold sm:text-4xl">{t('title')}</h1>

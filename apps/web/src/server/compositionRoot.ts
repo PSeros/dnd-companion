@@ -65,6 +65,8 @@ import {
   EndEncounter,
   EnterInitiative,
   GetBattleBar,
+  GetLiveCursor,
+  CampaignNewsSince,
   GetCampaignNavigation,
   GetEncounter,
   GetSavedEncounter,
@@ -384,5 +386,7 @@ function encounterUseCases(deps: Deps) {
     exportEncounter: new ExportEncounter(deps),
     listLiveCampaigns: new ListLiveCampaigns(deps),
     latestCampaignEvent: new LatestCampaignEvent(deps),
+    getLiveCursor: new GetLiveCursor(deps),
+    campaignNewsSince: new CampaignNewsSince(deps),
   };
 }

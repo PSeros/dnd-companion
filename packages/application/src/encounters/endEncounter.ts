@@ -15,7 +15,7 @@ export class EndEncounter {
       }
       await encounters.delete(encounter.id);
       await events.clear(campaign.id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: 'everything' });
     });
   }
 }

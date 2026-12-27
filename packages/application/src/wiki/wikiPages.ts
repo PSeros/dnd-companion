@@ -164,7 +164,7 @@ export class CreateWikiPage {
       });
       await assertNewParentAllowed(campaign, { wikiPages, page, actorId: input.actorId });
       await wikiPages.save(page);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
       return { id: page.id };
     });
   }
@@ -197,7 +197,7 @@ export class CreateWikiPageFromTemplate {
         now: this.deps.clock.now(),
       });
       await wikiPages.save(page);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
       return { id: page.id };
     });
   }
@@ -230,7 +230,7 @@ export class UpdateWikiPage {
       }
       await wikiPages.save(revised);
       await followRename(repositories, { stored, title: revised.title, now: this.deps.clock.now() });
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
       return { version: revised.version + 1 };
     });
   }
@@ -250,7 +250,7 @@ export class ChangeWikiPageAudience {
           now: this.deps.clock.now(),
         }),
       );
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
     });
   }
 }
@@ -269,7 +269,7 @@ export class DeleteWikiPage {
         await wikiPages.save({ ...child, parentId: null });
       }
       await wikiPages.delete(page.id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
     });
   }
 }

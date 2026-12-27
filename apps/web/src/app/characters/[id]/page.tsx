@@ -14,6 +14,7 @@ import {
   sheetTabFromParams,
   wildShapeFormFromParams,
 } from '@/features/characters/sheet/sheetPresenter';
+import { LiveTopics } from '@/features/combat/live/LiveTopics';
 import { serverContainer } from '@/server/compositionRoot';
 
 type Props = {
@@ -36,6 +37,7 @@ export default async function CharacterPage({ params, searchParams }: Props) {
   const back = backLink(view);
   return (
     <div className="space-y-5">
+      <LiveTopics interests={[`hero:${view.character.id}`]} />
       <Link
         href={back.href as Route}
         className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"

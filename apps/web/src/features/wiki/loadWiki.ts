@@ -8,6 +8,7 @@ import {
 import { wikilinkKey, wikilinkTargets, type WikiTemplate } from '@dnd/domain';
 import { notFound } from 'next/navigation';
 import { cache } from 'react';
+import { loadLiveCursor } from '@/features/combat/live/loadLiveCursor';
 import { serverContainer } from '@/server/compositionRoot';
 import { requireUser } from '@/server/session';
 import { wikiLinkTargetHref, type WikiLinkTargets } from './wikiLinkTargets';
@@ -17,6 +18,7 @@ import { parseCampaignId, parseWikiPageId, parseWikiTemplateId } from './wikiPar
 export const loadWikiPages = cache(async (rawCampaignId: string): Promise<readonly WikiPageSummary[]> => {
   const user = await requireUser();
   const campaignId = parseCampaignId(rawCampaignId) ?? notFound();
+  await loadLiveCursor();
   return orNotFound(() => serverContainer().useCases.listWikiPages.execute({ actorId: user.id, campaignId }));
 });
 
@@ -24,6 +26,7 @@ export async function loadWikiPage(rawCampaignId: string, rawPageId: string): Pr
   const user = await requireUser();
   const campaignId = parseCampaignId(rawCampaignId) ?? notFound();
   const id = parseWikiPageId(rawPageId) ?? notFound();
+  await loadLiveCursor();
   return orNotFound(() => serverContainer().useCases.getWikiPage.execute({ actorId: user.id, campaignId, id }));
 }
 
@@ -50,6 +53,7 @@ export async function loadLinkTargetsIn(rawCampaignId: string, texts: readonly s
 export async function loadWikiTemplates(rawCampaignId: string): Promise<readonly WikiTemplate[]> {
   const user = await requireUser();
   const campaignId = parseCampaignId(rawCampaignId) ?? notFound();
+  await loadLiveCursor();
   return orNotFound(() => serverContainer().useCases.listWikiTemplates.execute({ actorId: user.id, campaignId }));
 }
 

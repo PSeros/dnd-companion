@@ -25,7 +25,7 @@ export class SetWikiPageImage {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const page = await loadVisibleWikiPage(wikiPages, { campaign, id: input.id, userId: input.actorId });
       await wikiImages.save(page.id, image, this.deps.clock.now());
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
     });
   }
 }
@@ -38,7 +38,7 @@ export class RemoveWikiPageImage {
       const campaign = await loadCampaignForMember(campaigns, input.campaignId, input.actorId);
       const page = await loadVisibleWikiPage(wikiPages, { campaign, id: input.id, userId: input.actorId });
       await wikiImages.delete(page.id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['wiki'] });
     });
   }
 }

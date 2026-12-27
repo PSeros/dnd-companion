@@ -729,6 +729,8 @@ describe('Die Leiste', () => {
         await bed.endEncounter.execute({ actorId: mira, campaignId });
         return bed.unitOfWork.latestEventId(campaignIds);
       },
+      latestEventIdFor: (userId) => bed.unitOfWork.latestEventIdFor(userId),
+      newsSince: (campaignIds, after) => bed.unitOfWork.newsSince(campaignIds, after),
     };
     const catalog = new InMemoryCompendiumCatalog(CHARACTER_CATALOG);
     const getBattleBar = new GetBattleBar({ catalog, unitOfWork: bed.unitOfWork, eventFeed });
@@ -738,6 +740,118 @@ describe('Die Leiste', () => {
     expect(bar).toBeNull();
   });
 });
+
+/** Worüber die offenen Seiten Bescheid bekommen, wenn `act` läuft */
+async function topicsOf(table: Table, act: () => Promise<unknown>) {
+  const campaignIds = [table.campaignId];
+  const after = await table.bed.latestCampaignEvent.execute({ campaignIds });
+  await act();
+  return (await table.bed.campaignNewsSince.execute({ campaignIds, after }))?.topics ?? null;
+}
+
+describe('Themen der Ereignisse', () => {
+  it('Given ein laufender Kampf, When ein Gegner Schaden nimmt, Then betrifft es nur die Kampfseite der SL', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+    const [first = ''] = await table.foeIds();
+
+    const topics = await topicsOf(table, () => table.change({ kind: 'damage', ids: [first], amount: 3 }));
+
+    expect(topics).toEqual(['combat']);
+  });
+
+  it('Given ein laufender Kampf, When ein Gegner besiegt wird, Then betrifft es auch die Leiste', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+    const [first = ''] = await table.foeIds();
+
+    const topics = await topicsOf(table, () => table.change({ kind: 'damage', ids: [first], amount: 7 }));
+
+    expect(topics).toEqual(['combat', 'table']);
+  });
+
+  it('Given ein laufender Kampf, When die SL einen Gegner verbirgt, Then betrifft es auch die Leiste', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+    const [first = ''] = await table.foeIds();
+
+    const topics = await topicsOf(table, () => table.change({ kind: 'hidden', ids: [first], hidden: true }));
+
+    expect(topics).toEqual(['combat', 'table']);
+  });
+
+  it('Given keine Wirkungen, When die SL weiterschaltet, Then bleiben die Bögen unberührt', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+
+    const topics = await topicsOf(table, () => table.change({ kind: 'next' }));
+
+    expect(topics).toEqual(['combat', 'table']);
+  });
+
+  it('Given Elaria im Kampf, When die SL sie vergiftet, Then betrifft es ihren Bogen', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+    const ids = (await table.view()).rows.filter(({ kind }) => kind === 'hero').map(({ id }) => id);
+
+    const topics = await topicsOf(table, () => table.change({ kind: 'addCondition', ids, condition: 'Vergiftet' }));
+
+    expect(topics).toEqual(['combat', `hero:${table.characterId}`]);
+  });
+
+  it('Given Elaria mit 7 TP, When sie 1 Schaden nimmt, Then betrifft es nur ihren Bogen', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+
+    const topics = await topicsOf(table, () => elariaTakes(table, 1));
+
+    expect(topics).toEqual([`hero:${table.characterId}`]);
+  });
+
+  it('Given Elaria mit 7 TP, When sie zu Boden geht, Then betrifft es auch die Leiste', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+
+    const topics = await topicsOf(table, () => elariaTakes(table, 7));
+
+    expect(topics).toEqual([`hero:${table.characterId}`, 'table']);
+  });
+
+  it('Given die Initiative wird abgefragt, When sich Elarias Bogen ändert, Then lädt die Abfrage nach', async () => {
+    const table = await aTable();
+    await table.recall();
+    await table.change({ kind: 'requestInitiative' });
+
+    const topics = await topicsOf(table, () => elariaTakes(table, 1));
+
+    expect(topics).toEqual([`hero:${table.characterId}`, 'table']);
+  });
+
+  it('Given ein abgerufener Kampf, When die SL die Initiative abfragt, Then laden alle Seiten neu', async () => {
+    const table = await aTable();
+    await table.recall();
+
+    const topics = await topicsOf(table, () => table.change({ kind: 'requestInitiative' }));
+
+    expect(topics).toBe('everything');
+  });
+
+  it('Given ein laufender Kampf, When die SL ihn beendet, Then laden alle Seiten neu', async () => {
+    const table = await aTable();
+    await aRunningFight(table);
+
+    const topics = await topicsOf(table, () =>
+      table.bed.endEncounter.execute({ actorId: table.mira, campaignId: table.campaignId }),
+    );
+
+    expect(topics).toBe('everything');
+  });
+});
+
+function elariaTakes(table: Table, amount: number): Promise<void> {
+  const { bed, lyra, characterId } = table;
+  return bed.changeState.execute({ actorId: lyra, characterId, change: { kind: 'damage', amount } });
+}
 
 describe('Navigation', () => {
   it('Given Lyras Charakter im Abenteuer, When die Navigation geladen wird, Then führt sie zu ihm', async () => {

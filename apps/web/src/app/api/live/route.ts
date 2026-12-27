@@ -23,6 +23,7 @@ export async function GET(request: Request): Promise<Response> {
   const stream = liveStream({
     cursor: cursorOf(request.headers.get('last-event-id'), url.searchParams.get('after')),
     latest: () => useCases.latestCampaignEvent.execute({ campaignIds }),
+    newsSince: (after) => useCases.campaignNewsSince.execute({ campaignIds, after }),
     sleep,
     intervalMs: url.searchParams.get('fast') === '1' ? FIGHTING_INTERVAL_MS : IDLE_INTERVAL_MS,
     lifetimeMs: LIFETIME_MS,

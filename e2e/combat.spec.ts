@@ -266,6 +266,27 @@ test.describe('Kampf', () => {
     await expect(tokens.last()).toHaveAccessibleName('Elaria');
   });
 
+  test('Given Lyra liest im Kompendium, When die SL weiterschaltet, Then folgt die Leiste, ohne dass die Seite lädt', async ({
+    browser,
+  }, testInfo) => {
+    const { gm, lyra, campaignUrl, sheetUrl } = await aTable(browser, testInfo);
+    await lyra.goto(sheetUrl);
+    await startFight(gm, lyra, campaignUrl);
+    await lyra.goto('/compendium/conditions');
+    await expect(bar(lyra).getByText('Du bist dran')).toBeVisible(LIVE);
+    const pageLoads: string[] = [];
+    lyra.on('request', (request) => {
+      if (request.headers()['rsc'] !== undefined) {
+        pageLoads.push(request.url());
+      }
+    });
+
+    await gm.getByRole('button', { name: 'Nächster Zug' }).click();
+
+    await expect(bar(lyra).getByText('Gegner ist dran')).toBeVisible(LIVE);
+    expect(pageLoads).toEqual([]);
+  });
+
   test('Given zwei Goblins, When die SL einzeln und gesammelt Schaden gibt, Then stimmen TP und Verlauf', async ({
     browser,
   }, testInfo) => {

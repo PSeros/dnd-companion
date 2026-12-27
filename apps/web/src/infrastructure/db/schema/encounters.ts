@@ -1,4 +1,4 @@
-import type { EncounterLogEntry } from '@dnd/application';
+import type { EncounterLogEntry, LiveTopic } from '@dnd/application';
 import { type Combatant, ENCOUNTER_STATUSES } from '@dnd/domain';
 import { sql } from 'drizzle-orm';
 import {
@@ -49,6 +49,8 @@ export const campaignEvents = pgTable(
       .notNull()
       .references(() => campaigns.id, { onDelete: 'cascade' }),
     entry: jsonb('entry').$type<EncounterLogEntry>(),
+    /** null betrifft alle Seiten, auch bei Zeilen einer älteren Fassung der App */
+    topics: text('topics').array().$type<LiveTopic[]>(),
     createdAt: timestamp('created_at', { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index('campaign_events_campaign_id_id_idx').on(table.campaignId, table.id)],

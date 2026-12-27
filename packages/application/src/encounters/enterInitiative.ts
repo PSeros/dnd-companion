@@ -24,7 +24,7 @@ export class EnterInitiative {
           throw new EncounterError('notStarted');
         }
         await encounters.save(setInitiative(encounter, [hero.id], input.initiative));
-        await events.record(encounter.campaignId, []);
+        await events.record(encounter.campaignId, { topics: ['table'] });
       }),
     );
   }

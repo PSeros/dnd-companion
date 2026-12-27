@@ -3,6 +3,7 @@ import type { StateChange } from '../characters/stateChange';
 import type { ConditionNameOf } from '../compendium/conditionNames';
 import type { Repositories } from '../ports/unitOfWork';
 import type { EncounterLogEntry } from './encounterLog';
+import { heroTopics, type LiveTopic } from './liveTopics';
 import { rosterEntries } from './recordCompanionChange';
 
 interface HeroChange {
@@ -27,7 +28,12 @@ export async function recordHeroChange(
   if (encounter === null) {
     return;
   }
-  await repositories.events.record(campaignId, entriesOf(input, encounter.round));
+  // Vor dem Start zeigt die Leiste den Initiativebonus, und den kann jede Änderung am Bogen verschieben.
+  const prompt: readonly LiveTopic[] = encounter.status === 'initiative' ? ['table'] : [];
+  await repositories.events.record(campaignId, {
+    topics: [...heroTopics([input]), ...prompt],
+    entries: entriesOf(input, encounter.round),
+  });
 }
 
 function entriesOf(input: HeroChange, round: number): readonly EncounterLogEntry[] {

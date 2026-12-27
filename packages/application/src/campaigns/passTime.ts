@@ -1,5 +1,6 @@
 import { assertCampaignPermission, type CampaignId, partyAfterTime, type UserId } from '@dnd/domain';
 import { retryOnConflict } from '../encounters/encounterAccess';
+import { changedHeroes, heroTopics } from '../encounters/liveTopics';
 import type { Clock } from '../ports/clock';
 import type { UnitOfWork } from '../ports/unitOfWork';
 import { loadCampaignForMember } from './loadCampaignForMember';
@@ -25,12 +26,12 @@ export class PassTime {
         assertCampaignPermission(campaign, input.actorId, 'trackTime');
         const heroes = await characters.findByCampaign(campaign.id);
         const after = partyAfterTime(heroes, { rounds: input.rounds, now: this.deps.clock.now() });
-        const changed = after.filter((hero, index) => hero !== heroes[index]);
+        const changed = changedHeroes(heroes, after);
         for (const hero of changed) {
-          await characters.save(hero);
+          await characters.save(hero.after);
         }
         if (changed.length > 0) {
-          await events.record(campaign.id, []);
+          await events.record(campaign.id, { topics: heroTopics(changed) });
         }
       }),
     );

@@ -1,12 +1,11 @@
 import type {
-  CampaignEventRepository,
   CampaignItemRepository,
   CampaignRepository,
   CharacterName,
   CharacterRepository,
-  EncounterLogEntry,
   EncounterRepository,
   EventFeed,
+  LiveNews,
   HomebrewRepository,
   InviteRepository,
   PasswordResetLinkRepository,
@@ -55,6 +54,7 @@ import {
   type WikiTemplateId,
   wikilinkKey,
 } from '@dnd/domain';
+import { InMemoryEventRepository, newsOf, type StoredEvent } from './inMemoryCampaignEvents';
 import { VersionedTable } from './versionedTable';
 
 interface Tables {
@@ -79,12 +79,6 @@ interface Tables {
 interface StoredWikiImage {
   readonly image: PortraitImage;
   readonly updatedAt: Date;
-}
-
-interface StoredEvent {
-  readonly id: number;
-  readonly campaignId: CampaignId;
-  readonly entry: EncounterLogEntry | null;
 }
 
 /** Transaktionale In-Memory-Persistenz: Wirft `work`, bleibt der vorherige Stand erhalten. */
@@ -126,6 +120,15 @@ export class InMemoryUnitOfWork implements UnitOfWork, EventFeed {
       0,
       ...this.tables.events.filter((event) => campaignIds.includes(event.campaignId)).map((event) => event.id),
     );
+  }
+
+  async latestEventIdFor(userId: UserId): Promise<number> {
+    const campaigns = this.tables.campaigns.values().filter(({ members }) => members.some((m) => m.userId === userId));
+    return this.latestEventId(campaigns.map(({ id }) => id));
+  }
+
+  async newsSince(campaignIds: readonly CampaignId[], after: number): Promise<LiveNews | null> {
+    return newsOf(this.tables.events.filter((event) => campaignIds.includes(event.campaignId) && event.id > after));
   }
 }
 
@@ -205,33 +208,6 @@ class InMemoryEncounterRepository implements EncounterRepository {
 
   async delete(id: EncounterId): Promise<void> {
     this.table.delete(id);
-  }
-}
-
-class InMemoryEventRepository implements CampaignEventRepository {
-  constructor(
-    private readonly events: StoredEvent[],
-    private readonly nextId: { value: number },
-  ) {}
-
-  async record(campaignId: CampaignId, entries: readonly EncounterLogEntry[]): Promise<void> {
-    const rows = entries.length === 0 ? [null] : entries;
-    for (const entry of rows) {
-      this.events.push({ id: this.nextId.value, campaignId, entry });
-      this.nextId.value += 1;
-    }
-  }
-
-  async log(campaignId: CampaignId): Promise<readonly EncounterLogEntry[]> {
-    return this.events
-      .filter((event) => event.campaignId === campaignId)
-      .flatMap((event) => (event.entry === null ? [] : [event.entry]))
-      .reverse();
-  }
-
-  async clear(campaignId: CampaignId): Promise<void> {
-    const kept = this.events.filter((event) => event.campaignId !== campaignId);
-    this.events.splice(0, this.events.length, ...kept);
   }
 }
 

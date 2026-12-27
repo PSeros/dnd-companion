@@ -64,7 +64,7 @@ export class CreateNote {
         now: this.deps.clock.now(),
       });
       await notes.save(note);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['notes'] });
       return { id: note.id };
     });
   }
@@ -130,7 +130,7 @@ export class DeleteNote {
         throw new NotePermissionError();
       }
       await notes.delete(stored.id);
-      await events.record(campaign.id, []);
+      await events.record(campaign.id, { topics: ['notes'] });
     });
   }
 }
@@ -143,7 +143,7 @@ function changeNote(
   return unitOfWork.run(async ({ campaigns, notes, events }: Repositories) => {
     const campaign = await loadCampaignForMember(campaigns, target.campaignId, target.actorId);
     await notes.save(change(campaign, await loadVisibleNote(notes, target)));
-    await events.record(campaign.id, []);
+    await events.record(campaign.id, { topics: ['notes'] });
   });
 }
 
