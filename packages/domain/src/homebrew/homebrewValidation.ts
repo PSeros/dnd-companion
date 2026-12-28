@@ -6,6 +6,7 @@ import { validCustomItem } from '../inventory/customItem';
 import type { CustomItem } from '../inventory/inventory';
 import { InvalidInventoryEntryError } from '../inventory/inventoryCommands';
 import type { FeatureData, HomebrewContent, SpellData } from './homebrewContent';
+import { InvalidCreatureError, validHomebrewCreature } from './homebrewCreature';
 import { InvalidMechanicsError, validFeatureMechanics, validSpellMechanics } from './homebrewMechanics';
 
 const MAX_NAME_LENGTH = 80;
@@ -28,6 +29,8 @@ export function validateHomebrewContent(content: HomebrewContent): HomebrewConte
       return { kind: 'feature', feature: validateFeature(content.feature) };
     case 'item':
       return { kind: 'item', item: validateItem(content.item) };
+    case 'creature':
+      return { kind: 'creature', creature: checked(() => validHomebrewCreature(content.creature)) };
   }
 }
 
@@ -91,12 +94,12 @@ function spellMechanics({ mechanics }: SpellData): Pick<SpellData, 'mechanics'> 
   return mechanics === undefined ? {} : { mechanics: checked(() => validSpellMechanics(mechanics)) };
 }
 
-/** Die Mechanik meldet ihre eigenen Fehler; hier werden sie zu Homebrew-Fehlern. */
+/** Mechanik und Kreaturen melden ihre eigenen Fehler; hier werden sie zu Homebrew-Fehlern. */
 function checked<T>(validate: () => T): T {
   try {
     return validate();
   } catch (error) {
-    if (error instanceof InvalidMechanicsError) {
+    if (error instanceof InvalidMechanicsError || error instanceof InvalidCreatureError) {
       throw new InvalidHomebrewError(error.message);
     }
     throw error;

@@ -74,8 +74,10 @@ function actionOf(
   context: { readonly view: CharacterView; readonly sheet: DerivedSheet; readonly t: Translate },
 ): FeatureActionModel | null {
   const { view, sheet, t } = context;
-  const creatures = summonActionOf(feature.mechanics)?.creatures ?? [];
-  const summons = view.featureCreatures.filter(({ name }) => creatures.includes(name));
+  const summon = summonActionOf(feature.mechanics);
+  const summons = view.featureCreatures.filter(
+    ({ id, name }) => summon?.creatures.includes(name) === true || summon?.bound?.includes(id) === true,
+  );
   const dialog = castDialogOf({ mechanics: feature.mechanics, duration: '' }, { summons, sheet, t });
   return dialog === null
     ? null

@@ -3,11 +3,11 @@
 import {
   CHALLENGE_RATINGS,
   challengeRatingText,
+  type ContentPack,
   CREATURE_SIZES,
   CREATURE_TYPES,
   type CreatureSize,
   type CreatureType,
-  EDITIONS,
   type MonsterFilter,
   MOVEMENT_FILTERS,
   type MovementFilter,
@@ -17,7 +17,7 @@ import { useTranslations } from 'next-intl';
 import { Button } from '@/components/ui/button';
 import { monsterFilterFromParams, monsterFilterToParams } from '../monsterFilterParams';
 import { toggle, useUrlFilter } from '../useUrlFilter';
-import { FilterRow, SearchField } from './CatalogFilters';
+import { FilterRow, ScopeFilterRow, SearchField } from './CatalogFilters';
 import { FilterChip } from './FilterChip';
 import { MOVEMENT_FILTER_ICONS } from './movementIcons';
 
@@ -25,7 +25,7 @@ const CODEC = { fromParams: monsterFilterFromParams, toParams: monsterFilterToPa
 const SELECT = 'h-8 rounded-md border bg-background px-2 text-sm text-foreground';
 const ANY = '';
 
-export function MonsterFilterBar() {
+export function MonsterFilterBar({ packs }: { readonly packs: readonly ContentPack[] }) {
   const t = useTranslations();
   const { filter, update, pending } = useUrlFilter<MonsterFilter>(CODEC);
   return (
@@ -36,17 +36,7 @@ export function MonsterFilterBar() {
         label={t('monsters.searchLabel')}
         placeholder={t('monsters.searchPlaceholder')}
       />
-      <FilterRow label={t('monsters.filters.edition')}>
-        {EDITIONS.map((edition) => (
-          <FilterChip
-            key={edition}
-            pressed={filter.edition === edition}
-            onToggle={() => update({ ...filter, edition: filter.edition === edition ? undefined : edition })}
-          >
-            {t(`editions.${edition}`)}
-          </FilterChip>
-        ))}
-      </FilterRow>
+      <ScopeFilterRow filter={filter} showEdition packs={packs} onChange={update} />
       <FilterRow label={t('monsters.filters.challenge')}>
         <ChallengeSelect
           label={t('monsters.challengeFrom')}

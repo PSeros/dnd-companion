@@ -10,7 +10,7 @@ import {
   HomebrewPermissionError,
   homebrewFeature,
   homebrewItem,
-  homebrewItemIdOf,
+  homebrewEntryIdOf,
   homebrewSpell,
   isHomebrewVisibleTo,
   reviseHomebrewEntry,
@@ -321,7 +321,7 @@ describe('homebrewItem', () => {
   });
 
   it('Given die Kennung eines Homebrew-Gegenstands, When sie gelesen wird, Then ergibt sie den Eintrag', () => {
-    expect([homebrewItemIdOf(`homebrew:${id}`), homebrewItemIdOf('2014:dolch')]).toEqual([id, null]);
+    expect([homebrewEntryIdOf(`homebrew:${id}`), homebrewEntryIdOf('2014:dolch')]).toEqual([id, null]);
   });
 
   it('Given ein Gegenstand mit Bonus +4, When er angelegt wird, Then ist das Homebrew ungültig', () => {

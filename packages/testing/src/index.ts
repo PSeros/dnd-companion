@@ -12,6 +12,7 @@ export {
   aClass,
   aCondition,
   aFeature,
+  aHomebrewCreature,
   aMonster,
   anIronSkinFeat,
   anItem,

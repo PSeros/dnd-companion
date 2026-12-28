@@ -183,6 +183,13 @@
       "when": 1798369542198,
       "tag": "0025_event_topics",
       "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "7",
+      "when": 1798420629064,
+      "tag": "0026_homebrew_creatures",
+      "breakpoints": true
     }
   ]
 }

@@ -169,6 +169,7 @@ Neue Begriffe kommen zuerst hierher und dann in den Code.
 | Ausrüstungspaket (Entdeckerausrüstung)  | `Item.contents`                      |
 | Meisterschaft (Waffe, 2024)             | `WeaponStats.mastery`                |
 | Homebrew                                | `homebrew` (Quelle), `HomebrewEntry` |
+| Homebrew-Kreatur, gebunden an Zauber …  | `HomebrewCreature`, `bindings`       |
 | Fähigkeit (Merkmal, Talent …)           | `Feature`                            |
 | Talentkategorie                         | `FeatCategory`                       |
 | Gruppe (Unterklasse, Optionsliste …)    | `Feature.origin`, Filter `origins`   |

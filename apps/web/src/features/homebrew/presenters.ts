@@ -24,6 +24,7 @@ const COMPENDIUM_SECTIONS: Readonly<Record<HomebrewKind, string>> = {
   spell: 'spells',
   feature: 'abilities',
   item: 'items',
+  creature: 'monsters',
 };
 
 export function homebrewListItem(entry: HomebrewEntry, campaigns: readonly CampaignSummary[]): HomebrewListItem {

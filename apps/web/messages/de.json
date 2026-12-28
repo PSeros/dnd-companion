@@ -553,7 +553,7 @@
   },
   "homebrew": {
     "title": "Homebrew",
-    "subtitle": "Eigene Zauber, Talente und Merkmale. Sie erscheinen in deinem Kompendium und in den Abenteuern, mit denen du sie teilst.",
+    "subtitle": "Eigene Zauber, Talente, Merkmale, Gegenstände und Kreaturen. Sie erscheinen in deinem Kompendium und in den Abenteuern, mit denen du sie teilst.",
     "newSpell": "Neuer Zauber",
     "newFeature": "Neue Fähigkeit",
     "emptyTitle": "Noch kein Homebrew",
@@ -561,7 +561,8 @@
     "kinds": {
       "spell": "Zauber",
       "feature": "Fähigkeit",
-      "item": "Gegenstand"
+      "item": "Gegenstand",
+      "creature": "Kreatur"
     },
     "edit": "Bearbeiten",
     "editNamed": "{name} bearbeiten",
@@ -574,7 +575,7 @@
     "saved": "Gespeichert.",
     "share": {
       "title": "Mit Abenteuern teilen",
-      "hint": "Geteiltes Homebrew sehen alle Mitglieder des Abenteuers in dessen Kompendium.",
+      "hint": "Geteiltes Homebrew sehen alle Mitglieder des Abenteuers in dessen Kompendium, geheime Kreaturen nur die Spielleitung.",
       "noCampaigns": "Du bist noch in keinem Abenteuer.",
       "incompatible": "andere Regelversion",
       "share": "Teilen",
@@ -797,7 +798,8 @@
         "longRest": "bis zur langen Rast",
         "dawn": "bis zum Morgengrauen"
       }
-    }
+    },
+    "newCreature": "Neue Kreatur"
   },
   "attributes": {
     "strength": "Stärke",
@@ -2568,5 +2570,98 @@
       "oldest": "Älteste zuerst",
       "title": "Nach Titel"
     }
+  },
+  "creatureEditor": {
+    "newTitle": "Neue Kreatur",
+    "editTitle": "Kreatur bearbeiten",
+    "templateSearch": "Aus dem Bestiarium übernehmen …",
+    "tags": "Untertyp",
+    "alignment": "Gesinnung",
+    "combat": "Kampfwerte",
+    "armorNote": "Zusatz zur RK",
+    "hitDice": "Trefferwürfel (W{die})",
+    "speed": "{mode} (m)",
+    "abilities": "Attribute",
+    "properties": "Eigenschaften",
+    "proficientSave": "Geübt im Rettungswurf {ability}",
+    "training": {
+      "proficient": "geübt",
+      "expert": "doppelt geübt"
+    },
+    "traits": "Merkmale und Aktionen",
+    "legendaryIntro": "Einleitung",
+    "unnamed": "Ohne Namen",
+    "traitName": "Name des Eintrags",
+    "traitText": "Text",
+    "attackEffect": "Zusätzliche Wirkung",
+    "removeTrait": "{name} entfernen",
+    "addAttack": "Angriff",
+    "add": {
+      "traits": "Merkmal",
+      "actions": "Aktion",
+      "bonusActions": "Bonusaktion",
+      "reactions": "Reaktion",
+      "legendaryActions": "Legendäre Aktion"
+    },
+    "attackKind": "Angriffsart",
+    "meleeOrRanged": "Nah- oder Fernkampf",
+    "attackAbility": "Angriffsattribut",
+    "fixedValues": "Feste Werte",
+    "attackText": "{kind}: {bonus} auf Treffer, Reichweite {reach}.",
+    "hitText": "Treffer: {damage}.",
+    "attackKinds": {
+      "melee": "Nahkampfangriff",
+      "ranged": "Fernkampfangriff",
+      "meleeOrRanged": "Nah- oder Fernkampfangriff"
+    },
+    "damageNames": {
+      "acid": "Säureschaden",
+      "bludgeoning": "Wuchtschaden",
+      "cold": "Kälteschaden",
+      "fire": "Feuerschaden",
+      "force": "Energieschaden",
+      "lightning": "Blitzschaden",
+      "necrotic": "nekrotischer Schaden",
+      "piercing": "Stichschaden",
+      "poison": "Giftschaden",
+      "psychic": "psychischer Schaden",
+      "radiant": "gleißender Schaden",
+      "slashing": "Hiebschaden",
+      "thunder": "Schallschaden"
+    },
+    "sizeStems": {
+      "tiny": "Winzig",
+      "small": "Klein",
+      "medium": "Mittelgroß",
+      "large": "Groß",
+      "huge": "Riesig",
+      "gargantuan": "Gigantisch"
+    },
+    "typeTexts": {
+      "aberration": "{size}e Aberration",
+      "beast": "{size}es Tier",
+      "celestial": "{size}es Celestisches Wesen",
+      "construct": "{size}es Konstrukt",
+      "dragon": "{size}er Drache",
+      "elemental": "{size}er Elementar",
+      "fey": "{size}es Feenwesen",
+      "fiend": "{size}er Unhold",
+      "giant": "{size}er Riese",
+      "humanoid": "{size}er Humanoide",
+      "monstrosity": "{size}e Monstrosität",
+      "ooze": "{size}er Schlick",
+      "plant": "{size}e Pflanze",
+      "undead": "{size}er Untoter"
+    },
+    "forPlayers": "Für Mitspieler",
+    "bindings": "Beschwören mit",
+    "bindingKind": "Art",
+    "bindingKinds": {
+      "spell": "Zauber",
+      "feature": "Talent/Merkmal"
+    },
+    "bindingName": "Name",
+    "bind": "Verbinden",
+    "removeBinding": "{name} lösen"
   }
 }

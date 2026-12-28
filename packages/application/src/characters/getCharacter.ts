@@ -20,7 +20,7 @@ import { type MonsterSummary } from '../compendium/searchMonsters';
 import { type CompendiumDeps, compendiumWith, visibleHomebrew } from '../compendium/visibleCompendium';
 import { CharacterNotFoundError } from '../errors';
 import { buildCatalogFor } from './buildOptions';
-import { homebrewFeaturesFrom, withHomebrewFeatures } from './homebrewFeatures';
+import { homebrewFeaturesFrom, referencedCreatures, withHomebrewFeatures, withKeptCreatures } from './homebrewFeatures';
 import { referencedItems } from './referencedItems';
 import {
   type CharacterSpellsView,
@@ -72,22 +72,24 @@ export class GetCharacter {
   constructor(private readonly deps: CompendiumDeps) {}
 
   async execute(input: { readonly actorId: UserId; readonly characterId: CharacterId }): Promise<CharacterView> {
-    const { character, campaign, access, given, homebrew } = await this.loadVisible(input);
-    const [baseCatalog, { features, spells, items: catalogItems }, monsters] = await Promise.all([
+    const { character, campaign, access, given, homebrew, kept } = await this.loadVisible(input);
+    const [baseCatalog, { features, spells, items: catalogItems, monsters: visible }] = await Promise.all([
       buildCatalogFor(this.deps.catalog, character.edition),
       compendiumWith(this.deps.catalog, homebrew),
-      this.deps.catalog.monsters(),
     ]);
     const catalog = withHomebrewFeatures(baseCatalog, homebrewFeaturesFrom(homebrew.entries, [character]));
     // Ohne Abenteuer gilt die einfache Traglast.
     const encumbrance = campaign?.rules.encumbrance ?? 'standard';
     const items = [...catalogItems, ...given];
+    const monsters = withKeptCreatures(visible, kept);
     const form = activeFormOf(character, monsters);
     const { sheet, inventory } = equippedSheet(character, { catalog, items, encumbrance, form });
     // Aufgelöst, damit Werte nach Stufe und Attribut als feste Zahlen dastehen
     const resolved = resolveBuild(character.build, { ...catalog, features });
     const owned = resolved.features;
     const creatures = creaturesFor(monsters, { resolved, sheet });
+    // Rufen lässt sich nur, was der Besitzer noch sieht.
+    const summonable = creatures.filter(({ id }) => !kept.some((creature) => creature.id === id) || isIn(visible, id));
     return {
       character,
       summary: summaryOf(character),
@@ -96,7 +98,7 @@ export class GetCharacter {
       sheet,
       inventory,
       features: owned,
-      ...spellViewsOf(character, { owned, inventory, catalog, sheet, spells, monsters: creatures }),
+      ...spellViewsOf(character, { owned, inventory, catalog, sheet, spells, monsters: summonable }),
       wildShape: wildShapeView(character, { catalog, monsters, campaignRules: campaign?.rules ?? null }),
       companionRoster: companionRosterOf(character, { monsters: creatures, catalog }),
     };
@@ -109,11 +111,12 @@ export class GetCharacter {
       if (!seesFullSheet(access)) {
         throw new CharacterNotFoundError(input.characterId);
       }
-      const [given, homebrew] = await Promise.all([
+      const [given, homebrew, kept] = await Promise.all([
         referencedItems(repositories, [character]),
         visibleHomebrew(repositories, { viewerId: character.ownerId }),
+        referencedCreatures(repositories, [character]),
       ]);
-      return { character, campaign, access, given, homebrew };
+      return { character, campaign, access, given, homebrew, kept };
     });
   }
 }
@@ -143,6 +146,10 @@ function spellViewsOf(
       { monsters, edition },
     ),
   };
+}
+
+function isIn(monsters: readonly Monster[], id: string): boolean {
+  return monsters.some((monster) => monster.id === id);
 }
 
 /** Wesen, die mit dem Beschwörer wachsen, stehen mit seinen Werten zur Wahl. */

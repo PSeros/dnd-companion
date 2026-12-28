@@ -133,6 +133,10 @@ export type EntryAction =
       readonly exclusive: boolean;
       readonly perSlotAbove?: number;
       readonly byChallenge?: SummonByChallenge;
+      /** Kennungen gebundener Homebrew-Kreaturen (`withBoundCreatures`); nie gespeichert */
+      readonly bound?: readonly string[];
+      /** Nur aus einer Bindung entstanden: Der Eintrag geht auch, ohne etwas zu rufen. */
+      readonly optional?: true;
     }
   /** Beendet Zustände bei den Zielen: alle genannten oder, bei `pick: 'one'`, den beim Wirken gewählten */
   | {

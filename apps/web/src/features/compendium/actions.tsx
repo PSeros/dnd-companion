@@ -50,7 +50,7 @@ async function rowsOf(
       return <ItemRows items={catalogPage(items, offset)} />;
     }
     case 'monster': {
-      const monsters = await useCases.searchMonsters.execute({ filter: monsterFilterFromParams(params) });
+      const monsters = await useCases.searchMonsters.execute({ scope, filter: monsterFilterFromParams(params) });
       return <MonsterRows monsters={catalogPage(monsters, offset)} />;
     }
   }

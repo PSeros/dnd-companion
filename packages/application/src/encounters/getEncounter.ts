@@ -181,7 +181,7 @@ export class GetSavedEncounter {
     if (loaded.encounter.status !== 'preparing') {
       throw new EncounterNotFoundError(input.encounterId);
     }
-    return encounterViewOf(this.deps, { ...loaded, referenced: { given: [], homebrew: [] }, log: [] });
+    return encounterViewOf(this.deps, { ...loaded, referenced: { given: [], homebrew: [], creatures: [] }, log: [] });
   }
 }
 

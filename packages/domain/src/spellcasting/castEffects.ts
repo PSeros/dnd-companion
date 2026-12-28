@@ -65,8 +65,23 @@ export function summonCandidates(
   );
 }
 
-/** Wer gerufen werden kann: die genannten Kreaturen oder, nach Herausforderungsgrad, jede passende bis zum höchsten Grad */
+/** Wer gerufen werden kann: was die Regel hergibt, dazu die gebundenen Homebrew-Kreaturen */
 export function summonCandidatesFor(
+  monsters: readonly Monster[],
+  input: { readonly action: SummonAction; readonly edition: Edition },
+): readonly Monster[] {
+  const byRule = candidatesByRule(monsters, input);
+  const bound = boundCandidates(monsters, input.action).filter((monster) => !byRule.includes(monster));
+  return bound.length === 0 ? byRule : [...byRule, ...bound];
+}
+
+export function boundCandidates(monsters: readonly Monster[], action: SummonAction): readonly Monster[] {
+  const { bound } = action;
+  return bound === undefined ? [] : monsters.filter(({ id }) => bound.includes(id));
+}
+
+/** Die genannten Kreaturen oder, nach Herausforderungsgrad, jede passende bis zum höchsten Grad */
+function candidatesByRule(
   monsters: readonly Monster[],
   input: { readonly action: SummonAction; readonly edition: Edition },
 ): readonly Monster[] {
@@ -175,13 +190,16 @@ export function fixedHealing(heal: HealAction, cast: CastLevel): number | null {
   return heal.amount === 'entered' ? null : heal.amount + (heal.perSlotAbove ?? 0) * slotsAbove(cast);
 }
 
+/** Die gewählte Kreatur, soweit sie für die Anzahl zählt */
+export type SummonChoice = Pick<Monster, 'id' | 'challengeRating'>;
+
 /**
  * Wie viele Wesen der Platz erlaubt. Nach Herausforderungsgrad hängt das an der Kreatur: die beste Möglichkeit, deren
- * HG sie erreicht (ein Wolf mit HG ¼ kommt zu acht); ohne gewählte Kreatur die größte Zahl überhaupt, ohne passende 0.
+ * HG sie erreicht (ein Wolf mit HG ¼ kommt zu acht); ohne gewählte Kreatur die größte Zahl überhaupt, ohne passende 0. Gebundene kommen immer mindestens einmal.
  */
 export function summonMaximum(
   summon: SummonAction,
-  input: { readonly cast: CastLevel; readonly challengeRating: number | null },
+  input: { readonly cast: CastLevel; readonly creature: SummonChoice | null },
 ): number {
   const { byChallenge } = summon;
   if (byChallenge === undefined) {
@@ -191,10 +209,11 @@ export function summonMaximum(
   const counts = byChallenge.options
     .filter(
       ({ maxChallenge }) =>
-        input.challengeRating === null || input.challengeRating <= maxChallenge + step.challengeBonus,
+        input.creature === null || input.creature.challengeRating <= maxChallenge + step.challengeBonus,
     )
     .map(({ count }) => count * step.factor);
-  return Math.max(0, ...counts);
+  const isBound = input.creature !== null && summon.bound?.includes(input.creature.id) === true;
+  return Math.max(isBound ? 1 : 0, ...counts);
 }
 
 const NO_STEP = { factor: 1, challengeBonus: 0 } as const;

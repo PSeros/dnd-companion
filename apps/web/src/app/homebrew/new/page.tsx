@@ -8,6 +8,9 @@ import { editionFromParams } from '@/features/compendium/editionParam';
 import { firstParam, SCOPE_PARAM, type SearchParamValues } from '@/features/compendium/urlParams';
 import { createHomebrewItemAction } from '@/features/homebrew/actions';
 import { HomebrewForm } from '@/features/homebrew/components/HomebrewForm';
+import { CreatureEditor } from '@/features/homebrew/creatures/CreatureEditor';
+import { createHomebrewCreatureAction } from '@/features/homebrew/creatures/creatureActions';
+import { loadCreatureOptions } from '@/features/homebrew/creatures/loadCreatureOptions';
 import { loadMechanicsOptions, loadNameOptions } from '@/features/homebrew/mechanics/loadMechanicsOptions';
 import { ItemEditor } from '@/features/items/editor/ItemEditor';
 import { loadItemTemplates } from '@/features/items/loadItemTemplates';
@@ -42,6 +45,21 @@ export default async function NewHomebrewPage({ searchParams }: { readonly searc
           copies
           cancelHref="/homebrew"
           save={createHomebrewItemAction.bind(null, edition)}
+        />
+      </div>
+    );
+  }
+  if (kind === 'creature') {
+    return (
+      <div className="space-y-6">
+        {editionSwitch}
+        <CreatureEditor
+          key={edition}
+          eyebrow={t('title')}
+          initial={null}
+          edition={edition}
+          options={await loadCreatureOptions(edition)}
+          save={createHomebrewCreatureAction.bind(null, edition)}
         />
       </div>
     );

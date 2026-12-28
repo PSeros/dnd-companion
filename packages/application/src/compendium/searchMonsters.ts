@@ -1,5 +1,5 @@
 import { filterMonsters, type Monster, type MonsterFilter } from '@dnd/domain';
-import type { CompendiumDeps } from './visibleCompendium';
+import { type CompendiumDeps, type CompendiumScope, monstersFor } from './visibleCompendium';
 
 /** Was die Liste des Bestiariums zeigt – der Wertekasten kommt erst mit der Detailseite. */
 export type MonsterSummary = Pick<
@@ -22,10 +22,14 @@ export type MonsterSummary = Pick<
 >;
 
 export class SearchMonsters {
-  constructor(private readonly deps: Pick<CompendiumDeps, 'catalog'>) {}
+  constructor(private readonly deps: CompendiumDeps) {}
 
-  async execute(input: { readonly filter: MonsterFilter }): Promise<readonly MonsterSummary[]> {
-    const monsters = await this.deps.catalog.monsters();
+  /** Mit `scope` auch Homebrew-Kreaturen, die der Betrachter sehen darf */
+  async execute(input: {
+    readonly filter: MonsterFilter;
+    readonly scope?: CompendiumScope;
+  }): Promise<readonly MonsterSummary[]> {
+    const monsters = await monstersFor(this.deps, input.scope);
     return filterMonsters(monsters, input.filter).map(monsterSummary);
   }
 }

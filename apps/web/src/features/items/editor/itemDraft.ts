@@ -242,12 +242,12 @@ function armorDraftOf(armor: NonNullable<CustomItem['armor']>): ArmorDraft {
   };
 }
 
-function numberText(value: number | null): string {
+export function numberText(value: number | null): string {
   return value === null ? '' : String(value).replace('.', ',');
 }
 
 /** Deutsches Komma wie im Regelwerk („0,5“); leer = nicht angegeben */
-function optionalNumber(text: string): number | null {
+export function optionalNumber(text: string): number | null {
   const normalized = text.trim().replace(',', '.');
   return normalized === '' ? null : Number(normalized);
 }

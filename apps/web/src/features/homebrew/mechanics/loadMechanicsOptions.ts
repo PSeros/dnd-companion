@@ -16,9 +16,10 @@ export async function loadMechanicsOptions(edition: Edition): Promise<MechanicsO
 /** Namen für Zauber und Beschwörungen, auch für die Eigenschaften von Gegenständen */
 export async function loadNameOptions(edition: Edition): Promise<Omit<MechanicsOptions, 'pools'>> {
   const { useCases } = serverContainer();
+  const input = { scope: await globalScope(), filter: { edition } };
   const [spells, monsters] = await Promise.all([
-    useCases.searchSpells.execute({ scope: await globalScope(), filter: { edition } }),
-    useCases.searchMonsters.execute({ filter: { edition } }),
+    useCases.searchSpells.execute(input),
+    useCases.searchMonsters.execute(input),
   ]);
   return { spells: uniqueNames(spells), creatures: uniqueNames(monsters) };
 }

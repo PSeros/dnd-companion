@@ -1,4 +1,5 @@
 import {
+  boundCandidates,
   type BuildCatalog,
   type Character,
   type CharacterFeature,
@@ -262,8 +263,13 @@ export function featureCreaturesView(
   features: readonly Pick<Feature, 'mechanics'>[],
   context: { readonly monsters: readonly Monster[]; readonly edition: Edition },
 ): readonly MonsterSummary[] {
-  const names = new Set(features.flatMap((feature) => summonActionOf(feature.mechanics)?.creatures ?? []));
-  return summonCandidates(context.monsters, { names: [...names], edition: context.edition }).map(monsterSummary);
+  const actions = features.flatMap((feature) => summonActionOf(feature.mechanics) ?? []);
+  const names = [...new Set(actions.flatMap(({ creatures }) => creatures))];
+  const candidates = [
+    ...summonCandidates(context.monsters, { names, edition: context.edition }),
+    ...actions.flatMap((action) => boundCandidates(context.monsters, action)),
+  ];
+  return [...new Set(candidates)].map(monsterSummary);
 }
 
 function summonedBy({ effect }: ItemPower): readonly string[] {

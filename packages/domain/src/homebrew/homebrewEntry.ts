@@ -1,18 +1,21 @@
 import type { Campaign } from '../campaign/campaign';
 import { roleOf } from '../campaign/campaign';
 import type { Edition } from '../campaign/edition';
+import type { Character } from '../character/character';
 import { homebrewId } from '../compendium/contentSource';
 import { NO_ENTRY_MECHANICS } from '../compendium/entryMechanics';
 import { type Feature, NO_MECHANICS } from '../compendium/feature';
 import { slugify } from '../compendium/slug';
 import type { Spell } from '../compendium/spell';
 import type { Item } from '../compendium/item';
+import type { Monster } from '../compendium/monster';
 import { type Inventory, itemFromCustom } from '../inventory/inventory';
 import { asHomebrewId, type CampaignId, type HomebrewId, type UserId } from '../shared/ids';
+import type { BoundCreature } from './creatureBindings';
 import type { HomebrewContent } from './homebrewContent';
 import { validateHomebrewContent } from './homebrewValidation';
 
-/** Eigener Zauber, eigene Fähigkeit oder eigener Gegenstand; sichtbar für den Besitzer und die Abenteuer, mit denen er sie teilt. */
+/** Eigener Zauber, eigene Fähigkeit, eigener Gegenstand oder eigene Kreatur; sichtbar für den Besitzer und die Abenteuer, mit denen er sie teilt. */
 export interface HomebrewEntry {
   readonly id: HomebrewId;
   readonly ownerId: UserId;
@@ -64,7 +67,7 @@ export interface HomebrewRevision {
   readonly now: Date;
 }
 
-/** Die Art (Zauber/Fähigkeit/Gegenstand) bleibt, die Regelversion auch – geteilte Abenteuer verlassen sich darauf. */
+/** Die Art (Zauber/Fähigkeit/Gegenstand/Kreatur) bleibt, die Regelversion auch – geteilte Abenteuer verlassen sich darauf. */
 export function reviseHomebrewEntry(entry: HomebrewEntry, revision: HomebrewRevision): HomebrewEntry {
   assertHomebrewOwner(entry, revision.actorId);
   if (revision.content.kind !== entry.content.kind) {
@@ -112,6 +115,19 @@ export function isHomebrewVisibleTo(
   return entry.ownerId === viewer.userId || entry.sharedWith.some((id) => viewer.campaignIds.includes(id));
 }
 
+/** Geheime Kreaturen sehen im geteilten Abenteuer nur ihr Besitzer und dessen Spielleitung. */
+export function isSecretFrom(
+  entry: HomebrewEntry,
+  viewer: { readonly userId: UserId; readonly gameMasterOf: readonly CampaignId[] },
+): boolean {
+  return (
+    entry.content.kind === 'creature' &&
+    entry.content.creature.visibility === 'secret' &&
+    entry.ownerId !== viewer.userId &&
+    !entry.sharedWith.some((id) => viewer.gameMasterOf.includes(id))
+  );
+}
+
 export function homebrewName(entry: HomebrewEntry): string {
   switch (entry.content.kind) {
     case 'spell':
@@ -120,6 +136,8 @@ export function homebrewName(entry: HomebrewEntry): string {
       return entry.content.feature.name;
     case 'item':
       return entry.content.item.name;
+    case 'creature':
+      return entry.content.creature.monster.name;
   }
 }
 
@@ -153,7 +171,7 @@ export function homebrewFeature(entry: HomebrewEntry): Feature | null {
   };
 }
 
-const ITEM_ID_PREFIX = 'homebrew:';
+const ENTRY_ID_PREFIX = 'homebrew:';
 
 /**
  * Gegenstände tragen die Kennung des Eintrags (`homebrew:<uuid>`), nicht den Namen: Inventare finden sie so auch dann,
@@ -164,21 +182,58 @@ export function homebrewItem(entry: HomebrewEntry): Item | null {
     return null;
   }
   return itemFromCustom(entry.content.item, {
-    id: `${ITEM_ID_PREFIX}${entry.id}`,
+    id: `${ENTRY_ID_PREFIX}${entry.id}`,
     slug: homebrewSlug(entry),
     edition: entry.edition,
   });
 }
 
-/** Die Eintrags-Kennung hinter `homebrew:<uuid>` eines Gegenstands im Inventar; null für alles andere */
-export function homebrewItemIdOf(contentId: string): HomebrewId | null {
-  return contentId.startsWith(ITEM_ID_PREFIX) ? asHomebrewId(contentId.slice(ITEM_ID_PREFIX.length)) : null;
+/** Die Eintrags-Kennung hinter `homebrew:<uuid>` eines Gegenstands oder einer Kreatur; null für alles andere */
+export function homebrewEntryIdOf(contentId: string): HomebrewId | null {
+  return contentId.startsWith(ENTRY_ID_PREFIX) ? asHomebrewId(contentId.slice(ENTRY_ID_PREFIX.length)) : null;
+}
+
+/** Kreaturen tragen wie Gegenstände die Kennung des Eintrags: Favoriten und Gestalten überstehen das Umbenennen. */
+export function homebrewMonster(entry: HomebrewEntry): Monster | null {
+  return entry.content.kind === 'creature'
+    ? {
+        ...entry.content.creature.monster,
+        id: `${ENTRY_ID_PREFIX}${entry.id}`,
+        slug: homebrewSlug(entry),
+        source: 'homebrew',
+        edition: entry.edition,
+      }
+    : null;
+}
+
+/** An welche Zauber und Fähigkeiten die Kreatur dieses Eintrags gebunden ist; leer bei allem anderen */
+export function boundCreaturesOf(entry: HomebrewEntry): readonly BoundCreature[] {
+  return entry.content.kind === 'creature'
+    ? entry.content.creature.bindings.map((binding) => ({
+        ...binding,
+        creatureId: `${ENTRY_ID_PREFIX}${entry.id}`,
+        edition: entry.edition,
+      }))
+    : [];
+}
+
+/** Homebrew-Kreaturen, die Charaktere sich gemerkt oder deren Gestalt sie angenommen haben */
+export function referencedHomebrewCreatureIds(
+  character: Pick<Character, 'favoriteCreatureIds' | 'wildShapeForms' | 'state'>,
+): HomebrewId[] {
+  const { wildShape } = character.state;
+  const ids = [
+    ...character.favoriteCreatureIds,
+    ...character.wildShapeForms,
+    ...(wildShape === null ? [] : [wildShape.formId]),
+  ];
+  return [...new Set(ids.flatMap((id) => homebrewEntryIdOf(id) ?? []))];
 }
 
 /** Homebrew-Gegenstände, auf die ein Inventar verweist */
 export function referencedHomebrewItemIds(inventory: Inventory): HomebrewId[] {
   const ids = inventory.entries.flatMap((entry) =>
-    entry.item.source === 'compendium' ? (homebrewItemIdOf(entry.item.reference.id) ?? []) : [],
+    entry.item.source === 'compendium' ? (homebrewEntryIdOf(entry.item.reference.id) ?? []) : [],
   );
   return [...new Set(ids)];
 }

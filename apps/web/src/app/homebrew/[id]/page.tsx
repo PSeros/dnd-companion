@@ -9,6 +9,9 @@ import { z } from 'zod';
 import { EditionBadge } from '@/features/campaigns/components/EditionBadge';
 import { DeleteHomebrewButton } from '@/features/homebrew/components/DeleteHomebrewButton';
 import { HomebrewForm } from '@/features/homebrew/components/HomebrewForm';
+import { CreatureEditor } from '@/features/homebrew/creatures/CreatureEditor';
+import { updateHomebrewCreatureAction } from '@/features/homebrew/creatures/creatureActions';
+import { loadCreatureOptions } from '@/features/homebrew/creatures/loadCreatureOptions';
 import { loadMechanicsOptions, loadNameOptions } from '@/features/homebrew/mechanics/loadMechanicsOptions';
 import { ShareList } from '@/features/homebrew/components/ShareList';
 import { updateHomebrewItemAction } from '@/features/homebrew/actions';
@@ -62,6 +65,20 @@ export default async function EditHomebrewPage({ params }: { readonly params: Pr
             copies
             cancelHref="/homebrew"
             save={updateHomebrewItemAction.bind(null, entry.id)}
+          />
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <EntryLinks item={item} edition={entry.edition} />
+            <DeleteHomebrewButton entryId={entry.id} />
+          </div>
+        </>
+      ) : entry.content.kind === 'creature' ? (
+        <>
+          <CreatureEditor
+            eyebrow={`${t('title')} · ${homebrewName(entry)}`}
+            initial={entry.content.creature}
+            edition={entry.edition}
+            options={await loadCreatureOptions(entry.edition)}
+            save={updateHomebrewCreatureAction.bind(null, entry.id)}
           />
           <div className="flex flex-wrap items-center justify-between gap-3">
             <EntryLinks item={item} edition={entry.edition} />

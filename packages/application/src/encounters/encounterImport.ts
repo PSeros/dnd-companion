@@ -13,7 +13,7 @@ import {
   splitGroupInitiative,
   type UserId,
 } from '@dnd/domain';
-import type { CompendiumDeps } from '../compendium/visibleCompendium';
+import { type CompendiumDeps, visibleHomebrew, withHomebrewMonsters } from '../compendium/visibleCompendium';
 import { EncounterImportError } from '../errors';
 import type { IdGenerator } from '../ports/idGenerator';
 import { loadCampaignForGameMaster } from './encounterAccess';
@@ -50,10 +50,12 @@ export class PreviewEncounterImport {
   constructor(private readonly deps: ImportDeps) {}
 
   async execute(input: ImportInput): Promise<readonly ResolvedFoe[]> {
-    const campaign = await this.deps.unitOfWork.read(({ campaigns }) =>
-      loadCampaignForGameMaster(campaigns, input.campaignId, input.actorId),
-    );
-    return resolveFoes(await this.deps.catalog.monsters(), { campaign, foes: input.foes, ids: this.deps.ids });
+    const { campaign, homebrew } = await this.deps.unitOfWork.read(async (repositories) => ({
+      campaign: await loadCampaignForGameMaster(repositories.campaigns, input.campaignId, input.actorId),
+      homebrew: await visibleHomebrew(repositories, { viewerId: input.actorId, campaignId: input.campaignId }),
+    }));
+    const monsters = withHomebrewMonsters(await this.deps.catalog.monsters(), homebrew.entries);
+    return resolveFoes(monsters, { campaign, foes: input.foes, ids: this.deps.ids });
   }
 }
 
@@ -62,9 +64,12 @@ export class ImportEncounter {
   constructor(private readonly deps: ImportDeps) {}
 
   async execute(input: ImportInput & { readonly name: string }): Promise<EncounterId> {
-    const monsters = await this.deps.catalog.monsters();
-    return this.deps.unitOfWork.run(async ({ campaigns, encounters }) => {
+    const bestiary = await this.deps.catalog.monsters();
+    return this.deps.unitOfWork.run(async ({ campaigns, encounters, homebrew }) => {
       const campaign = await loadCampaignForGameMaster(campaigns, input.campaignId, input.actorId);
+      const scope = { viewerId: input.actorId, campaignId: campaign.id };
+      const { entries } = await visibleHomebrew({ campaigns, homebrew }, scope);
+      const monsters = withHomebrewMonsters(bestiary, entries);
       const resolved = resolveFoes(monsters, { campaign, foes: input.foes, ids: this.deps.ids });
       const empty = newEncounter({
         id: asEncounterId(this.deps.ids.next()),

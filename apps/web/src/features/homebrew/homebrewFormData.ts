@@ -177,9 +177,9 @@ function featureContent(
   };
 }
 
-/** Zauber und Fähigkeiten haben ein Textformular; Gegenstände bearbeitet der Gegenstands-Editor. */
-export type TextHomebrewKind = Exclude<HomebrewKind, 'item'>;
-export type TextHomebrewContent = Exclude<HomebrewContent, { readonly kind: 'item' }>;
+/** Zauber und Fähigkeiten haben ein Textformular; Gegenstände und Kreaturen haben eigene Editoren. */
+export type TextHomebrewKind = Exclude<HomebrewKind, 'item' | 'creature'>;
+export type TextHomebrewContent = Exclude<HomebrewContent, { readonly kind: 'item' | 'creature' }>;
 
 /** Vorbelegung eines neuen Eintrags */
 export function emptyHomebrewContent(kind: TextHomebrewKind): TextHomebrewContent {

@@ -75,13 +75,12 @@ export class SearchCompendium {
   /** Alle Einträge, die der Betrachter sehen darf, samt seinem eigenen und geteiltem Homebrew. */
   async allHits(scope: CompendiumScope): Promise<CompendiumHit[]> {
     const { catalog } = this.deps;
-    const [visible, conditions, classes, species, backgrounds, monsters] = await Promise.all([
+    const [visible, conditions, classes, species, backgrounds] = await Promise.all([
       visibleCompendium(this.deps, scope),
       catalog.conditions(),
       catalog.classes(),
       catalog.species(),
       catalog.backgrounds(),
-      catalog.monsters(),
     ]);
     const { edition } = visible;
     return [
@@ -92,7 +91,7 @@ export class SearchCompendium {
       ...inEdition(species, edition).map(speciesHit),
       ...inEdition(backgrounds, edition).map((entry) => plainHit('background', entry)),
       ...visible.items.map((entry) => plainHit('item', entry)),
-      ...inEdition(monsters, edition).map((entry) => plainHit('monster', entry)),
+      ...visible.monsters.map((entry) => plainHit('monster', entry)),
     ];
   }
 }

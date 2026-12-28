@@ -1,16 +1,25 @@
 import {
+  type BoundCreature,
+  boundCreaturesOf,
+  type Campaign,
   type CampaignId,
   type ContentPack,
   type ContentSource,
   type Edition,
   type Feature,
+  hasCampaignPermission,
   type HomebrewEntry,
   homebrewFeature,
   homebrewItem,
-  type Item,
+  homebrewMonster,
   homebrewSpell,
+  isSecretFrom,
+  type Item,
+  type Monster,
+  roleOf,
   type Spell,
   type UserId,
+  withBoundCreatures,
 } from '@dnd/domain';
 import { loadCampaignForMember } from '../campaigns/loadCampaignForMember';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
@@ -28,6 +37,10 @@ export interface VisibleCompendium {
   readonly features: readonly Feature[];
   /** Die Schatzkammer samt Homebrew-Gegenständen */
   readonly items: readonly Item[];
+  /** Das Bestiarium samt Homebrew-Kreaturen */
+  readonly monsters: readonly Monster[];
+  /** Schon in Zaubern und Fähigkeiten enthalten; für Kataloge, die ihre Fähigkeiten selbst laden */
+  readonly boundCreatures: readonly BoundCreature[];
   /** Regelversion des Abenteuers; null im globalen Kompendium */
   readonly edition: Edition | null;
 }
@@ -53,15 +66,42 @@ export async function compendiumWith(
   catalog: CompendiumCatalog,
   { edition, entries }: VisibleHomebrew,
 ): Promise<VisibleCompendium> {
-  const [spells, features, items] = await Promise.all([catalog.spells(), catalog.features(), catalog.items()]);
+  const [spells, features, items, monsters] = await Promise.all([
+    catalog.spells(),
+    catalog.features(),
+    catalog.items(),
+    catalog.monsters(),
+  ]);
+  const boundCreatures = entries.flatMap(boundCreaturesOf);
+  const allSpells = [...spells, ...entries.flatMap((entry) => homebrewSpell(entry) ?? [])];
+  const allFeatures = [...features, ...entries.flatMap((entry) => homebrewFeature(entry) ?? [])];
   return {
     edition,
-    spells: inEdition([...spells, ...entries.flatMap((entry) => homebrewSpell(entry) ?? [])], edition),
-    features: inEdition([...features, ...entries.flatMap((entry) => homebrewFeature(entry) ?? [])], edition),
+    spells: inEdition(withBoundCreatures(allSpells, boundCreatures, 'spell'), edition),
+    features: inEdition(withBoundCreatures(allFeatures, boundCreatures, 'feature'), edition),
     items: inEdition([...items, ...entries.flatMap((entry) => homebrewItem(entry) ?? [])], edition),
+    monsters: inEdition(withHomebrewMonsters(monsters, entries), edition),
+    boundCreatures,
   };
 }
 
+export function withHomebrewMonsters(
+  monsters: readonly Monster[],
+  entries: readonly HomebrewEntry[],
+): readonly Monster[] {
+  const homebrew = entries.flatMap((entry) => homebrewMonster(entry) ?? []);
+  return homebrew.length === 0 ? monsters : [...monsters, ...homebrew];
+}
+
+/** Mit `scope` auch Homebrew-Kreaturen, die der Betrachter sehen darf */
+export async function monstersFor(
+  deps: CompendiumDeps,
+  scope: CompendiumScope | undefined,
+): Promise<readonly Monster[]> {
+  return scope === undefined ? deps.catalog.monsters() : (await visibleCompendium(deps, scope)).monsters;
+}
+
+/** Was der Betrachter sehen darf; geheime Kreaturen anderer sieht er nur in Abenteuern, die er leitet. */
 export async function visibleHomebrew(
   { campaigns, homebrew }: Pick<ReadRepositories, 'campaigns' | 'homebrew'>,
   scope: CompendiumScope,
@@ -69,11 +109,27 @@ export async function visibleHomebrew(
   const ownerIds = [scope.viewerId];
   if (scope.campaignId !== undefined) {
     const campaign = await loadCampaignForMember(campaigns, scope.campaignId, scope.viewerId);
-    return { edition: campaign.edition, entries: await homebrew.findVisible({ ownerIds, campaignIds: [campaign.id] }) };
+    const found = await homebrew.findVisible({ ownerIds, campaignIds: [campaign.id] });
+    return { edition: campaign.edition, entries: withoutSecrets(found, scope.viewerId, [campaign]) };
   }
   const memberships = await campaigns.findByMember(scope.viewerId);
   const campaignIds = memberships.map((campaign) => campaign.id);
-  return { edition: null, entries: await homebrew.findVisible({ ownerIds, campaignIds }) };
+  const found = await homebrew.findVisible({ ownerIds, campaignIds });
+  return { edition: null, entries: withoutSecrets(found, scope.viewerId, memberships) };
+}
+
+function withoutSecrets(
+  entries: readonly HomebrewEntry[],
+  userId: UserId,
+  campaigns: readonly Campaign[],
+): readonly HomebrewEntry[] {
+  const gameMasterOf = campaigns.filter((campaign) => leads(campaign, userId)).map(({ id }) => id);
+  return entries.filter((entry) => !isSecretFrom(entry, { userId, gameMasterOf }));
+}
+
+function leads(campaign: Campaign, userId: UserId): boolean {
+  const role = roleOf(campaign, userId);
+  return role !== undefined && hasCampaignPermission(role, 'manageEncounters');
 }
 
 /** Im Abenteuer gilt nur dessen Regelversion (`edition`); global sind beide sichtbar (null). */

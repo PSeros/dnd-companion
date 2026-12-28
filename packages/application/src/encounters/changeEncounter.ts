@@ -22,7 +22,7 @@ import {
 import { heroStatsOf } from '../campaigns/heroStats';
 import { referencedContent } from '../characters/homebrewFeatures';
 import { conditionNamesOf, effectConditionNamed } from '../compendium/conditionNames';
-import type { CompendiumDeps } from '../compendium/visibleCompendium';
+import { type CompendiumDeps, visibleHomebrew, withHomebrewMonsters } from '../compendium/visibleCompendium';
 import type { Clock } from '../ports/clock';
 import type { IdGenerator } from '../ports/idGenerator';
 import type { RandomSource } from '../ports/randomSource';
@@ -67,7 +67,7 @@ export class ChangeEncounter {
         const after = applyEncounterChange(
           encounter,
           input.change,
-          await this.contextFor(input.change, { repositories, campaign, heroes }),
+          await this.contextFor(input.change, { repositories, campaign, heroes, actorId: input.actorId }),
         );
         await repositories.encounters.save(after);
         const heroInput = { change: input.change, encounter, heroes, campaign };
@@ -94,8 +94,8 @@ export class ChangeEncounter {
   private async contextFor(change: EncounterChange, loaded: Loaded): Promise<EncounterChangeContext> {
     return {
       ids: this.deps.ids,
-      monster: await this.monsterFor(change, loaded.campaign),
-      imported: await this.importedFor(change, loaded.campaign),
+      monster: await this.monsterFor(change, loaded),
+      imported: await this.importedFor(change, loaded),
       hero: await this.heroFor(change, loaded),
       rollD20: () => this.deps.random.integerBetween(1, D20),
     };
@@ -155,19 +155,27 @@ export class ChangeEncounter {
     return exhausted.flatMap((update) => exhaustionEntries({ ...update, round: input.round, conditionName }));
   }
 
-  private async monsterFor(change: EncounterChange, campaign: Campaign): Promise<Monster | null> {
+  private async monsterFor(change: EncounterChange, loaded: Loaded): Promise<Monster | null> {
     if (change.kind !== 'addFoes') {
       return null;
     }
-    const monsters = await this.deps.catalog.monsters();
-    return monsters.find((monster) => monster.id === change.monsterId && monster.edition === campaign.edition) ?? null;
+    const monsters = await this.bestiaryFor(loaded);
+    const { edition } = loaded.campaign;
+    return monsters.find((monster) => monster.id === change.monsterId && monster.edition === edition) ?? null;
   }
 
-  private async importedFor(change: EncounterChange, campaign: Campaign): Promise<readonly ResolvedFoe[]> {
+  /** Das Bestiarium samt dem Homebrew, das die Spielleitung in diesem Abenteuer sieht */
+  private async bestiaryFor({ repositories, campaign, actorId }: Loaded): Promise<readonly Monster[]> {
+    const { entries } = await visibleHomebrew(repositories, { viewerId: actorId, campaignId: campaign.id });
+    return withHomebrewMonsters(await this.deps.catalog.monsters(), entries);
+  }
+
+  private async importedFor(change: EncounterChange, loaded: Loaded): Promise<readonly ResolvedFoe[]> {
     if (change.kind !== 'importFoes') {
       return [];
     }
-    return resolveFoes(await this.deps.catalog.monsters(), { campaign, foes: change.foes, ids: this.deps.ids });
+    const monsters = await this.bestiaryFor(loaded);
+    return resolveFoes(monsters, { campaign: loaded.campaign, foes: change.foes, ids: this.deps.ids });
   }
 
   private async heroFor(change: EncounterChange, context: Loaded): Promise<HeroCombatant | null> {
@@ -195,6 +203,7 @@ interface Loaded {
   readonly repositories: Repositories;
   readonly campaign: Campaign;
   readonly heroes: readonly Character[];
+  readonly actorId: UserId;
 }
 
 interface HeroConditionInput {

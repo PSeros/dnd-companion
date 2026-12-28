@@ -36,7 +36,7 @@ import type { CompanionAmountKind, CompanionChange } from './companionChange';
 import type { Repositories } from '../ports/unitOfWork';
 import { buildCatalogFor } from './buildOptions';
 import { equippedSheet } from './equippedSheet';
-import { characterCatalogFor } from './homebrewFeatures';
+import { bestiaryOf, characterCatalogFor } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { referencedItems } from './referencedItems';
 
@@ -72,9 +72,9 @@ export class ChangeCompanions {
     readonly change: CompanionChange;
   }): Promise<void> {
     const needsBestiary = input.change.kind === 'favorite' || input.change.kind === 'call';
-    const monsters = needsBestiary ? await this.deps.catalog.monsters() : [];
     await this.deps.unitOfWork.run(async (repositories) => {
       const before = await loadOwnCharacter(repositories.characters, input);
+      const monsters = needsBestiary ? await bestiaryOf(this.deps.catalog, repositories, before) : [];
       const bond = await this.bondFor(before, input.change);
       const summoner = await this.summonerFor(repositories, before, { change: input.change, monsters });
       const changed = this.changed(before, { change: input.change, monsters, bond, summoner });

@@ -1,7 +1,7 @@
 import type { BuildCatalog, Campaign, Character, Item, Monster } from '@dnd/domain';
 import { buildCatalogFor } from '../characters/buildOptions';
 import { equippedSheet } from '../characters/equippedSheet';
-import { type ReferencedContent, withHomebrewFeatures } from '../characters/homebrewFeatures';
+import { type ReferencedContent, withHomebrewFeatures, withKeptCreatures } from '../characters/homebrewFeatures';
 import { activeFormOf } from '../characters/wildShapeView';
 import type { CompendiumDeps } from '../compendium/visibleCompendium';
 
@@ -35,7 +35,7 @@ export async function heroStatsOf(
   const context: StatsContext = {
     catalog: withHomebrewFeatures(catalog, input.homebrew),
     items: [...catalogItems, ...input.given],
-    monsters,
+    monsters: withKeptCreatures(monsters, input.creatures),
     campaign,
   };
   return (character) => statsOf(character, context);

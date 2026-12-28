@@ -20,6 +20,7 @@ import type { Clock } from '../ports/clock';
 import type { Repositories } from '../ports/unitOfWork';
 import { buildCatalogFor } from './buildOptions';
 import { characterSheet } from './characterSheet';
+import { bestiaryOf } from './homebrewFeatures';
 import { loadOwnCharacter } from './loadOwnCharacter';
 import { type AllowedWildShape, type WildShapeContext, wildShapeRulesOf } from './wildShapeView';
 
@@ -39,25 +40,20 @@ export class ChangeWildShape {
     readonly characterId: CharacterId;
     readonly change: WildShapeChange;
   }): Promise<void> {
-    const monsters = await this.deps.catalog.monsters();
     await this.deps.unitOfWork.run(async (repositories) => {
       const character = await loadOwnCharacter(repositories.characters, input);
-      const context = await this.contextFor(character, { repositories, monsters });
+      const context = await this.contextFor(character, repositories);
       await repositories.characters.save(
         changed(character, { change: input.change, context, now: this.deps.clock.now() }),
       );
     });
   }
 
-  private async contextFor(
-    character: Character,
-    loaded: { readonly repositories: Repositories; readonly monsters: readonly Monster[] },
-  ): Promise<WildShapeContext> {
-    const campaign =
-      character.campaignId === null ? null : await loaded.repositories.campaigns.findById(character.campaignId);
+  private async contextFor(character: Character, repositories: Repositories): Promise<WildShapeContext> {
+    const campaign = character.campaignId === null ? null : await repositories.campaigns.findById(character.campaignId);
     return {
       catalog: await buildCatalogFor(this.deps.catalog, character.edition),
-      monsters: loaded.monsters,
+      monsters: await bestiaryOf(this.deps.catalog, repositories, character),
       campaignRules: campaign?.rules ?? null,
     };
   }

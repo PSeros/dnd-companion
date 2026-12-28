@@ -1,12 +1,17 @@
 import type { HomebrewKind } from '@dnd/domain';
-import { FlaskConical, Gem, type LucideIcon, Pencil, Share2, Sparkles, Wand } from 'lucide-react';
+import { FlaskConical, Gem, type LucideIcon, PawPrint, Pencil, Share2, Sparkles, Wand } from 'lucide-react';
 import type { Route } from 'next';
 import { Link } from '@/components/link/Link';
 import { useTranslations } from 'next-intl';
 import { EditionBadge } from '../../campaigns/components/EditionBadge';
 import type { HomebrewListItem } from '../presenters';
 
-const KIND_ICONS: Readonly<Record<HomebrewKind, LucideIcon>> = { spell: Sparkles, feature: Wand, item: Gem };
+const KIND_ICONS: Readonly<Record<HomebrewKind, LucideIcon>> = {
+  spell: Sparkles,
+  feature: Wand,
+  item: Gem,
+  creature: PawPrint,
+};
 
 export function HomebrewList({ items }: { readonly items: readonly HomebrewListItem[] }) {
   const t = useTranslations('homebrew');

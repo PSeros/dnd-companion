@@ -5,9 +5,13 @@ import {
   type Feature,
   type HomebrewEntry,
   homebrewFeature,
+  homebrewMonster,
   isHomebrewVisibleTo,
   type Item,
+  type Monster,
+  referencedHomebrewCreatureIds,
 } from '@dnd/domain';
+import { visibleHomebrew, withHomebrewMonsters } from '../compendium/visibleCompendium';
 import type { CompendiumCatalog } from '../ports/compendiumCatalog';
 import type { ReadRepositories } from '../ports/unitOfWork';
 import { buildCatalogFor } from './buildOptions';
@@ -17,17 +21,49 @@ import { referencedItems } from './referencedItems';
 export interface ReferencedContent {
   readonly given: readonly Item[];
   readonly homebrew: readonly Feature[];
+  /** Homebrew-Kreaturen, die Favorit oder Gestalt sind */
+  readonly creatures: readonly Monster[];
 }
 
 export async function referencedContent(
   repositories: Pick<ReadRepositories, 'campaignItems' | 'homebrew'>,
   characters: readonly Character[],
 ): Promise<ReferencedContent> {
-  const [given, homebrew] = await Promise.all([
+  const [given, homebrew, creatures] = await Promise.all([
     referencedItems(repositories, characters),
     homebrewFeaturesOf(repositories, characters),
+    referencedCreatures(repositories, characters),
   ]);
-  return { given, homebrew };
+  return { given, homebrew, creatures };
+}
+
+/** Über ihre Kennung, also auch geheime und nicht mehr geteilte: Wer eine Kreatur hat, behält sie. */
+export async function referencedCreatures(
+  repositories: Pick<ReadRepositories, 'homebrew'>,
+  characters: readonly Character[],
+): Promise<readonly Monster[]> {
+  const ids = [...new Set(characters.flatMap(referencedHomebrewCreatureIds))];
+  const entries = ids.length === 0 ? [] : await repositories.homebrew.findByIds(ids);
+  return entries.flatMap((entry) => homebrewMonster(entry) ?? []);
+}
+
+/** Das Bestiarium eines Charakters: Katalog, Homebrew, das der Besitzer sieht, und was der Charakter schon hat */
+export async function bestiaryOf(
+  catalog: CompendiumCatalog,
+  repositories: Pick<ReadRepositories, 'campaigns' | 'homebrew'>,
+  character: Character,
+): Promise<readonly Monster[]> {
+  const [monsters, visible, kept] = await Promise.all([
+    catalog.monsters(),
+    visibleHomebrew(repositories, { viewerId: character.ownerId }),
+    referencedCreatures(repositories, [character]),
+  ]);
+  return withKeptCreatures(withHomebrewMonsters(monsters, visible.entries), kept);
+}
+
+export function withKeptCreatures(monsters: readonly Monster[], kept: readonly Monster[]): readonly Monster[] {
+  const missing = kept.filter(({ id }) => !monsters.some((monster) => monster.id === id));
+  return missing.length === 0 ? monsters : [...monsters, ...missing];
 }
 
 /**

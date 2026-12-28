@@ -399,6 +399,7 @@ export function castBlocked(
     choice.targetIds.length > maximumTargetsOf(dialog, entry.level, choice.option) ||
     (choice.targetIds.length > 0 && missesTargetChoice(dialog, choice)) ||
     (dialog.summon !== null &&
+      !(dialog.summon.action.optional === true && choice.creatureId === null) &&
       !isValidSummon(
         summonMaximumOf(dialog.summon, { level: entry.level, option: choice.option, creatureId: choice.creatureId }),
         choice,

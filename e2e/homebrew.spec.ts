@@ -153,3 +153,45 @@ test.describe('Homebrew mit Mechanik', () => {
     await expect(page.getByRole('button', { name: 'Auslösen' })).toBeDisabled();
   });
 });
+
+test.describe('Homebrew-Kreaturen', () => {
+  test('Given eine Kreatur nach Vorlage, an Vertrauten finden gebunden, When Elaria den Zauber wirkt, Then ruft sie sie', async ({
+    page,
+  }, testInfo) => {
+    const user = aUser(testInfo, 'Tamsin');
+    await registerViaPage(page, user);
+    await page.goto('/homebrew');
+    await page.getByRole('link', { name: 'Neue Kreatur' }).click();
+    await page.getByRole('searchbox', { name: 'Vorlage' }).fill('Eulenbär');
+    await page.getByRole('button', { name: /^Eulenbär/ }).click();
+    const name = page.getByRole('region', { name: 'Grunddaten' }).getByRole('textbox', { name: 'Name' });
+    await expect(name).toHaveValue('Eulenbär');
+    await name.fill('Moorschreiter');
+    await page.getByRole('textbox', { name: 'Stärke' }).fill('22');
+    const preview = page.getByRole('complementary', { name: 'Wertekasten' });
+    await expect(preview.getByRole('heading', { name: 'Moorschreiter' })).toBeVisible();
+    await expect(page.getByRole('button', { name: /^Klauen \+8/ })).toBeVisible();
+    const bindings = page.getByRole('region', { name: 'Beschwören mit' });
+    await bindings.getByLabel('Name').fill('Vertrauten finden');
+    await bindings.getByRole('button', { name: 'Verbinden' }).click();
+    await page.getByRole('button', { name: 'Anlegen' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Kreatur bearbeiten' })).toBeVisible();
+
+    await page.goto('/compendium/monsters?quelle=homebrew');
+    await page.getByRole('link', { name: 'Moorschreiter' }).click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Moorschreiter' })).toBeVisible();
+
+    await createHighElfWizard(page, 'Elaria');
+    const spell = { id: '2014:vertrauten-finden', name: 'Vertrauten finden', level: 1, className: 'Magier' };
+    await addPreparedSpell(user, spell);
+    await page.goto(`${new URL(page.url()).pathname}?reiter=zauber`);
+    const row = page.getByRole('listitem').filter({ has: page.getByRole('button', { name: /^Vertrauten finden/ }) });
+    await row.getByRole('button', { name: 'Wirken' }).click();
+    const dialog = page.getByRole('dialog', { name: 'Vertrauten finden' });
+    await dialog.getByRole('button', { name: /^Moorschreiter/ }).click();
+    await dialog.getByRole('button', { name: 'Wirken' }).click();
+
+    await expect(dialog).toBeHidden();
+    await expect(page.getByRole('button', { name: 'Moorschreiter öffnen' }).first()).toBeVisible();
+  });
+});

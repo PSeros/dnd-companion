@@ -286,7 +286,7 @@ describe('summonMaximum', () => {
   it('Given zwei Wesen mehr je Grad und ein Platz einen Grad höher, Then kommen zwei dazu', () => {
     const summon = { kind: 'summon', creatures: ['Skelett'], count: 1, exclusive: false, perSlotAbove: 2 } as const;
 
-    expect(summonMaximum(summon, { cast: { spellLevel: 3, slotLevel: 4 }, challengeRating: null })).toBe(3);
+    expect(summonMaximum(summon, { cast: { spellLevel: 3, slotLevel: 4 }, creature: null })).toBe(3);
   });
 
   const conjureAnimals = {
@@ -310,15 +310,30 @@ describe('summonMaximum', () => {
   } as const;
 
   it('Given Tiere beschwören und ein Wolf mit HG ¼, Then kommen acht', () => {
-    expect(summonMaximum(conjureAnimals, { cast: { spellLevel: 3, slotLevel: 3 }, challengeRating: 0.25 })).toBe(8);
+    expect(
+      summonMaximum(conjureAnimals, {
+        cast: { spellLevel: 3, slotLevel: 3 },
+        creature: { id: 'x', challengeRating: 0.25 },
+      }),
+    ).toBe(8);
   });
 
   it('Given Tiere beschwören mit einem Platz des 6. Grades und ein Braunbär mit HG 1, Then kommen vier', () => {
-    expect(summonMaximum(conjureAnimals, { cast: { spellLevel: 3, slotLevel: 6 }, challengeRating: 1 })).toBe(4);
+    expect(
+      summonMaximum(conjureAnimals, {
+        cast: { spellLevel: 3, slotLevel: 6 },
+        creature: { id: 'x', challengeRating: 1 },
+      }),
+    ).toBe(4);
   });
 
   it('Given Tiere beschwören und ein Tier mit HG 3, Then kommt keins', () => {
-    expect(summonMaximum(conjureAnimals, { cast: { spellLevel: 3, slotLevel: 3 }, challengeRating: 3 })).toBe(0);
+    expect(
+      summonMaximum(conjureAnimals, {
+        cast: { spellLevel: 3, slotLevel: 3 },
+        creature: { id: 'x', challengeRating: 3 },
+      }),
+    ).toBe(0);
   });
 
   it('Given Elementar beschwören mit einem Platz des 7. Grades, Then darf der HG 7 sein', () => {
@@ -334,7 +349,12 @@ describe('summonMaximum', () => {
       },
     } as const;
 
-    expect(summonMaximum(conjureElemental, { cast: { spellLevel: 5, slotLevel: 7 }, challengeRating: 7 })).toBe(1);
+    expect(
+      summonMaximum(conjureElemental, {
+        cast: { spellLevel: 5, slotLevel: 7 },
+        creature: { id: 'x', challengeRating: 7 },
+      }),
+    ).toBe(1);
   });
 });
 

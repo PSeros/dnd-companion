@@ -6,8 +6,10 @@ import {
   type Feature,
   type FeatureData,
   type HomebrewContent,
+  type HomebrewCreature,
   type Item,
   type Monster,
+  type MonsterData,
   NO_ENTRY_MECHANICS,
   NO_ITEM_MECHANICS,
   type Species,
@@ -162,9 +164,7 @@ export function anItem(overrides: Partial<Item> & Pick<Item, 'name'>): Item {
 }
 
 /** Ein Wolf (SRD 5.1) als Grundlage; der Rest kommt aus den Überschreibungen. */
-const WOLF: Omit<Monster, 'id' | 'slug' | 'name'> = {
-  source: 'srd51',
-  edition: '2014',
+const WOLF_VALUES: Omit<MonsterData, 'name'> = {
   typeText: 'Mittelgroßes Tier',
   sizes: ['medium'],
   type: 'beast',
@@ -205,7 +205,14 @@ const WOLF: Omit<Monster, 'id' | 'slug' | 'name'> = {
 
 export function aMonster(overrides: Partial<Monster> & Pick<Monster, 'name'>): Monster {
   const slug = overrides.slug ?? overrides.name.toLowerCase().replace(/\s+/g, '-');
-  return { id: contentId(overrides.edition ?? '2014', slug), slug, ...WOLF, ...overrides };
+  return {
+    id: contentId(overrides.edition ?? '2014', slug),
+    slug,
+    source: 'srd51',
+    edition: '2014',
+    ...WOLF_VALUES,
+    ...overrides,
+  };
 }
 
 /** Ein eigenes Talent „Eiserne Haut“, das die RK um 1 hebt; `changes` überschreibt Felder der Fähigkeit. */
@@ -229,6 +236,22 @@ export function anIronSkinFeat(changes: Partial<FeatureData> = {}): HomebrewCont
           per: null,
         },
       ],
+      ...changes,
+    },
+  };
+}
+
+/** Inhalt einer Homebrew-Kreatur: ein „Moorschreiter“ mit den Werten eines Wolfs, öffentlich und ungebunden */
+export function aHomebrewCreature(
+  changes: Partial<HomebrewCreature> = {},
+  monster: Partial<MonsterData> = {},
+): HomebrewContent {
+  return {
+    kind: 'creature',
+    creature: {
+      monster: { ...WOLF_VALUES, name: 'Moorschreiter', ...monster },
+      visibility: 'public',
+      bindings: [],
       ...changes,
     },
   };

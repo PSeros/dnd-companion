@@ -197,7 +197,7 @@ function CastForm(props: CastContentProps & { readonly candidates: readonly Cast
           creatures={summonableCreatures(dialog.summon, { level: entry.level, option })}
           maximum={summonMaximumOf(dialog.summon, { level: entry.level, option, creatureId })}
           creatureId={creatureId}
-          onSelect={setCreatureId}
+          onSelect={(id) => setCreatureId(id === creatureId && dialog.summon?.action.optional === true ? null : id)}
           count={count}
           onCount={setCount}
         />

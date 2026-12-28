@@ -39,7 +39,7 @@ export function summonMaximumOf(summon: SummonModel | null, choice: SummonChoice
   const creature = summon.creatures.find(({ id }) => id === choice.creatureId);
   return summonMaximum(summon.action, {
     cast: castLevelOf(choice.level, choice.option),
-    challengeRating: creature?.challengeRating ?? null,
+    creature: creature ?? null,
   });
 }
 

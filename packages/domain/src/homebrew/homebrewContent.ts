@@ -2,6 +2,7 @@ import type { EntryMechanics } from '../compendium/entryMechanics';
 import type { Feature } from '../compendium/feature';
 import type { Spell } from '../compendium/spell';
 import type { CustomItem } from '../inventory/inventory';
+import type { HomebrewCreature } from './homebrewCreature';
 
 /**
  * Inhalt eines Zaubers ohne Kennung, Quelle und Regelversion – die ergeben sich aus dem Homebrew-Eintrag. Einträge von
@@ -20,10 +21,11 @@ export type FeatureData = Omit<
 > &
   Partial<Pick<Feature, 'effects' | 'uses' | 'mechanics' | 'abilityIncrease'>>;
 
-export const HOMEBREW_KINDS = ['spell', 'feature', 'item'] as const;
+export const HOMEBREW_KINDS = ['spell', 'feature', 'item', 'creature'] as const;
 export type HomebrewKind = (typeof HOMEBREW_KINDS)[number];
 
 export type HomebrewContent =
   | { readonly kind: 'spell'; readonly spell: SpellData }
   | { readonly kind: 'feature'; readonly feature: FeatureData }
-  | { readonly kind: 'item'; readonly item: CustomItem };
+  | { readonly kind: 'item'; readonly item: CustomItem }
+  | { readonly kind: 'creature'; readonly creature: HomebrewCreature };

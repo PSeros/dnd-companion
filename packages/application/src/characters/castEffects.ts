@@ -268,7 +268,7 @@ function applySummon(party: readonly Character[], action: SummonAction, run: Cas
   const { caster, context, now } = run.party;
   const candidates = summonCandidatesFor(context.monsters, { action, edition: caster.edition });
   const block = candidates.find(({ id }) => id === summon.creatureId);
-  const maximum = summonMaximum(action, { cast: run.level, challengeRating: block?.challengeRating ?? null });
+  const maximum = summonMaximum(action, { cast: run.level, creature: block ?? null });
   if (block === undefined || summon.count < 1 || summon.count > maximum) {
     throw new InvalidCastTargetsError();
   }

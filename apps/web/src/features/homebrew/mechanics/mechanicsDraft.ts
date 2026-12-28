@@ -79,7 +79,9 @@ export function isEntryAction(action: ItemAction): action is EntryAction {
   return !('amount' in action) || action.amount !== 'spentCharges';
 }
 
-export function mechanicsDraftOf(content: Exclude<HomebrewContent, { readonly kind: 'item' }>): MechanicsDraft {
+export function mechanicsDraftOf(
+  content: Extract<HomebrewContent, { readonly kind: 'spell' | 'feature' }>,
+): MechanicsDraft {
   if (content.kind === 'spell') {
     return { ...EMPTY_MECHANICS_DRAFT, actions: content.spell.mechanics?.actions ?? [] };
   }

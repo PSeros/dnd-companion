@@ -1,4 +1,5 @@
 import {
+  type BoundCreature,
   type BuildCatalog,
   type CampaignId,
   type Character,
@@ -21,6 +22,7 @@ import {
   summonerOf,
   type UserId,
   withAdjustment,
+  withBoundCreatures,
   withBuild,
   withCompanions,
   withInventory,
@@ -79,12 +81,17 @@ export class ChangeCharacterState {
 
   /** Was vor der Transaktion geladen wird */
   private async contentFor(input: { readonly actorId: UserId; readonly change: StateChange }): Promise<Content> {
-    const spells = usesSpells(input.change)
-      ? (await visibleCompendium(this.deps, { viewerId: input.actorId })).spells
-      : [];
-    const monsters = summons(input.change) ? await this.deps.catalog.monsters() : [];
+    const calls = summons(input.change);
+    const visible =
+      usesSpells(input.change) || calls ? await visibleCompendium(this.deps, { viewerId: input.actorId }) : null;
     const [items, conditionRules] = await Promise.all([this.deps.catalog.items(), this.deps.catalog.conditions()]);
-    return { spells: spellcastingContextOf(this.deps.catalog, spells), monsters, items, conditionRules };
+    return {
+      spells: spellcastingContextOf(this.deps.catalog, visible?.spells ?? []),
+      monsters: calls ? (visible?.monsters ?? []) : [],
+      boundCreatures: visible?.boundCreatures ?? [],
+      items,
+      conditionRules,
+    };
   }
 
   private async partyInputOf(
@@ -96,7 +103,8 @@ export class ChangeCharacterState {
     },
   ): Promise<PartyInput> {
     const { character, change, content } = input;
-    const catalog = await characterCatalogFor(this.deps.catalog, repositories, character);
+    const own = await characterCatalogFor(this.deps.catalog, repositories, character);
+    const catalog = { ...own, features: withBoundCreatures(own.features, content.boundCreatures, 'feature') };
     const items = [...content.items, ...(await referencedItems(repositories, [character]))];
     const context = changeContextOf(character, {
       catalog,
@@ -163,6 +171,7 @@ export class ChangeCharacterState {
 interface Content {
   readonly spells: SpellcastingContext;
   readonly monsters: readonly Monster[];
+  readonly boundCreatures: readonly BoundCreature[];
   readonly items: readonly Item[];
   readonly conditionRules: Awaited<ReturnType<CompendiumDeps['catalog']['conditions']>>;
 }
