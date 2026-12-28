@@ -329,6 +329,8 @@ describe('parseContentPack', () => {
         '  - halfProficiency: { test: abilityCheck, ability: strength, rounding: up }',
         '  - minimumRoll: { value: 10, test: abilityCheck, proficientOnly: true }',
         '  - criticalRange: 19',
+        '  - healingBonus: { base: 2, perSpellLevel: 1 }',
+        '  - maximumHealing: true',
         '  - climb: walking',
         '  - weaponDice: { dice: 1W8, type: radiant }',
         '    when: meleeWeapon',
@@ -354,6 +356,8 @@ describe('parseContentPack', () => {
       sheet({ kind: 'halfProficiency', scope: { test: 'abilityCheck', ability: 'strength' }, rounding: 'up' }),
       sheet({ kind: 'minimumRoll', scope: { test: 'abilityCheck' }, value: 10, proficientOnly: true }),
       sheet({ kind: 'criticalRange', minimum: 19 }),
+      sheet({ kind: 'healingBonus', bonus: { base: 2, perSpellLevel: 1 } }),
+      sheet({ kind: 'maximumHealing' }),
       sheet({ kind: 'movement', mode: 'climb', value: 'walking' }),
       sheet({ kind: 'weaponDamageDice', dice: '1W8', damageType: 'radiant', when: 'meleeWeapon' }),
       {

@@ -28,10 +28,22 @@ export const SRD51_SUBCLASS_MECHANICS: CuratedMechanics = {
     ...entry({ toggles: [{ changes: [immuneTo('charmed'), immuneTo('frightened')] }] }),
   },
   'Schule des Wissens|Zusätzliches Wissen': { ...skillChoice(null, 3) },
+  'Domäne des Lebens|Jünger des Lebens': {
+    effects: [onSheet({ kind: 'healingBonus', bonus: { base: 2, perSpellLevel: 1 } })],
+  },
+  'Domäne des Lebens|Höchste Heilung': { effects: [onSheet({ kind: 'maximumHealing' })] },
   'Domäne des Lebens|Göttliche Macht fokussieren: Leben erhalten': {
     ...entry({
       cost: { pool: 'cleric.channelDivinity', amount: 1 },
-      actions: [{ kind: 'heal', targets: { allies: 99, perSlotAbove: 0 }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 99, perSlotAbove: 0 },
+          amount: 'entered',
+          shared: { total: 0, perLevel: 5 },
+          upToHalf: true,
+        },
+      ],
     }),
   },
   'Zirkel des Landes|Natürliche Erholung': { ...uses(1, 'longRest') },

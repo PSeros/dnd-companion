@@ -17,7 +17,7 @@ import { affectedValues } from './affectedValues';
 import type { AbilityValue, D20Value, DerivedSheet, OtherSpeeds, SkillValue, SpellcastingValue } from './derivedSheet';
 import type { SheetFeature, SheetInput, SpellSource, WeaponEffect } from './sheetInput';
 import { featurePools, hitDicePools, pactMagicPools, resourceValues, spellSlotPools } from './sheetResources';
-import { conditionImmunitiesOf, criticalRangeOf, extraWeaponDamageOf, sensesOf } from './sheetTraits';
+import { conditionImmunitiesOf, criticalRangeOf, extraWeaponDamageOf, sensesOf, spellHealingOf } from './sheetTraits';
 
 const MIN_ABILITY_SCORE = 1;
 const MAX_ABILITY_SCORE = 30;
@@ -58,6 +58,7 @@ function sheetValues(input: SheetInput, state: CharacterState, ruleset: Ruleset)
       ...state.effects.flatMap(weaponEffectsOf),
     ],
     extraWeaponDamage: extraWeaponDamageOf(context.changes),
+    spellHealing: spellHealingOf(context.changes),
     senses: sensesOf(context.changes),
     defenses: defensesOf(context.changes),
     conditionImmunities: conditionImmunitiesOf(context.changes),

@@ -1,6 +1,6 @@
 import type { EffectCondition } from '../effects/effect';
 import type { EffectChange } from '../effects/effectChange';
-import type { ExtraWeaponDamage, Senses } from './derivedSheet';
+import type { ExtraWeaponDamage, Senses, SpellHealing } from './derivedSheet';
 
 const NATURAL_CRITICAL = 20;
 
@@ -25,6 +25,13 @@ export function criticalRangeOf(changes: readonly EffectChange[]): number {
     NATURAL_CRITICAL,
     ...changes.flatMap((change) => (change.kind === 'criticalRange' ? [change.minimum] : [])),
   );
+}
+
+export function spellHealingOf(changes: readonly EffectChange[]): SpellHealing {
+  return {
+    bonuses: changes.flatMap((change) => (change.kind === 'healingBonus' ? [change.bonus] : [])),
+    maximized: changes.some((change) => change.kind === 'maximumHealing'),
+  };
 }
 
 export function extraWeaponDamageOf(changes: readonly EffectChange[]): ExtraWeaponDamage[] {

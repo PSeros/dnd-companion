@@ -15,6 +15,7 @@ import {
   type EffectCondition,
   type EntryAction,
   type EntryMechanics,
+  healingBonusOf,
   type HitPoints,
   matchesSearch,
   maximumTargets,
@@ -27,6 +28,7 @@ import {
   type TemporaryHitPointsAction,
   temporaryHitPointsAmount,
 } from '@dnd/domain';
+import { type HealingChoice, healingAmountOf, missesHealing, wholeNumber } from './healingChoice';
 import { healthRing } from '../../campaigns/heroes/heroPresenter';
 import { castLevelOf, type CastOption, type ItemCastTarget, itemUseOf } from './castOptions';
 import { type SummonModel, summonMaximumOf, summonModelOf } from './summonPresenter';
@@ -34,6 +36,7 @@ import {
   type DialogHealing,
   type DialogRoll,
   type DialogSheet,
+  healingCastOf,
   healingOf,
   temporaryHitPointsRollOf,
 } from './rollPresenter';
@@ -103,10 +106,8 @@ export interface CastEntryModel {
 }
 
 /** Was im Dialog gerade gewählt ist */
-export interface CastChoice {
+export interface CastChoice extends HealingChoice {
   readonly option: CastOption | undefined;
-  readonly targetIds: readonly string[];
-  readonly healing: string;
   readonly temporaryHitPoints: string;
   readonly creatureId: string | null;
   readonly count: string;
@@ -291,7 +292,8 @@ function castOptionsFor(level: number, context: { readonly sheet: DerivedSheet; 
 
 /** null: Der Eintrag hat keine ausgelöste Wirkung. */
 export function castDialogOf(
-  entry: Pick<Spell, 'mechanics'> & { readonly duration: string },
+  /** Nur Zauber haben einen Grad; Merkmale und Eigenschaften von Gegenständen lassen ihn weg. */
+  entry: Pick<Spell, 'mechanics' | 'duration'> & Partial<Pick<Spell, 'level'>>,
   context: {
     readonly summons: readonly MonsterSummary[];
     readonly sheet: DialogSheet;
@@ -309,7 +311,7 @@ export function castDialogOf(
   return {
     targets,
     summary: summaryOf(entry, context),
-    healing: healingOf(mechanics, context),
+    healing: healingOf(mechanics, { ...context, isSpell: entry.level !== undefined }),
     enteredTemporaryHitPoints: mechanics.actions.some(
       (action) => action.kind === 'temporaryHitPoints' && action.amount === 'entered',
     ),
@@ -364,10 +366,13 @@ export function isUnlimited(maximum: number): boolean {
 
 /** Eine feste Heilung wächst mit dem Platz; gewürfelte bleibt leer. */
 export function healingPrefillOf(dialog: CastDialogModel, level: number, option: CastOption | undefined): string {
-  const prefill = dialog.healing?.prefill ?? null;
-  return prefill === null
-    ? ''
-    : String(prefill + (dialog.healing?.perSlotAbove ?? 0) * slotsAbove(castLevelOf(level, option)));
+  const { healing } = dialog;
+  if (healing === null || healing.prefill === null) {
+    return '';
+  }
+  const cast = healingCastOf(level, option);
+  const bonus = healing.spellHealing === undefined ? 0 : healingBonusOf(healing.spellHealing, cast);
+  return String(healing.prefill + healing.perSlotAbove * slotsAbove(cast.cast) + bonus);
 }
 
 /** Nur wer auf andere wirken kann, braucht die Kameraden. */
@@ -410,7 +415,7 @@ export function castBlocked(
 /** Was mit Zielen zusätzlich feststehen muss: Betrag, Wahl, Zustand */
 function missesTargetChoice(dialog: CastDialogModel, choice: CastChoice): boolean {
   return (
-    (dialog.healing !== null && wholeNumber(choice.healing) === null) ||
+    missesHealing(dialog.healing, choice) ||
     (dialog.enteredTemporaryHitPoints && wholeNumber(choice.temporaryHitPoints) === null) ||
     (dialog.variants.length > 0 && choice.variant === null) ||
     (dialog.conditionChoices.length > 0 && choice.condition === null)
@@ -437,11 +442,10 @@ export function castChangeOf(entry: CastEntryModel, dialog: CastDialogModel, cho
 
 /** Eingetippte Beträge: Heilung, temporäre TP, Zahl der Wesen */
 function amountsOf(dialog: CastDialogModel, choice: CastChoice): Partial<CastReach> {
-  const healing = wholeNumber(choice.healing);
   const temporaryHitPoints = wholeNumber(choice.temporaryHitPoints);
   const count = wholeNumber(choice.count);
   return {
-    ...(dialog.healing === null || healing === null ? {} : { healing }),
+    ...healingAmountOf(dialog.healing, choice),
     ...(!dialog.enteredTemporaryHitPoints || temporaryHitPoints === null ? {} : { temporaryHitPoints }),
     ...(dialog.summon === null || choice.creatureId === null || count === null
       ? {}
@@ -455,11 +459,6 @@ function selectionsOf(dialog: CastDialogModel, choice: CastChoice): Partial<Cast
     ...(dialog.variants.length === 0 || choice.variant === null ? {} : { variant: choice.variant }),
     ...(dialog.conditionChoices.length === 0 || choice.condition === null ? {} : { condition: choice.condition }),
   };
-}
-
-function wholeNumber(text: string): number | null {
-  const value = Number(text);
-  return text.trim() !== '' && Number.isInteger(value) && value >= 1 ? value : null;
 }
 
 function summaryOf(

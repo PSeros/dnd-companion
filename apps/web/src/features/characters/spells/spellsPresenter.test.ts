@@ -1,10 +1,18 @@
 import type { CharacterSpellsView, MonsterSummary } from '@dnd/application';
-import { asCharacterId, type DerivedSheet, NO_ENTRY_MECHANICS, type Spell } from '@dnd/domain';
+import {
+  asCharacterId,
+  type DerivedSheet,
+  type EntryMechanics,
+  type HealAction,
+  NO_ENTRY_MECHANICS,
+  type Spell,
+} from '@dnd/domain';
 import { aMonster, aSpell } from '@dnd/testing';
 import { describe, expect, it } from 'vitest';
 import {
   castBlocked,
   castChangeOf,
+  castDialogOf,
   type CastChoice,
   type CastDialogModel,
   type CastEntryModel,
@@ -22,7 +30,8 @@ import {
   spellCastEntry,
   spellGroups,
 } from './spellsPresenter';
-import { rollText } from './rollPresenter';
+import { sharedBonusOf } from './healingChoice';
+import { healingCastOf, rollText } from './rollPresenter';
 import { summonableCreatures, summonMaximumOf } from './summonPresenter';
 
 const t = (key: string, values: Record<string, string | number> = {}) => `${key}(${Object.values(values).join('|')})`;
@@ -214,6 +223,62 @@ describe('Was zu würfeln ist', () => {
     expect(rollText(drain, { level: 3, option: slotOption(3), t })).toBe('characters.spells.halfOf(3W6)');
   });
 
+  describe('mit Jünger des Lebens', () => {
+    const spellHealing = { bonuses: [{ base: 2, perSpellLevel: 1 }], maximized: false } as const;
+    const lifeSheet = {
+      ...sheet,
+      abilities: { wisdom: { score: 14, modifier: 2 } },
+      spellcasting: [{ className: 'Kleriker', ability: 'wisdom' }],
+      spellHealing,
+    } as unknown as DerivedSheet;
+    type Heal = Pick<HealAction, 'amount' | 'perSlotAbove' | 'withoutBonus' | 'roll' | 'shared'>;
+    const healing = (action: Heal): EntryMechanics => ({
+      ...NO_ENTRY_MECHANICS,
+      actions: [{ kind: 'heal', targets: { allies: 1, perSlotAbove: 0 }, ...action }],
+    });
+    const dialogOf = (action: Heal, level?: number) => {
+      const entry = { mechanics: healing(action), duration: '', ...(level === undefined ? {} : { level }) };
+      const dialog = castDialogOf(entry, { summons: [], sheet: lifeSheet, t });
+      if (dialog === null) {
+        throw new Error('Kein Dialog');
+      }
+      return dialog;
+    };
+    const textOf = (dialog: ReturnType<typeof dialogOf>, level: number) =>
+      dialog.healing?.roll === undefined
+        ? null
+        : rollText(dialog.healing.roll, { level, option: slotOption(level), t: plain });
+
+    it('Given Wunden heilen, Then steht der Bonus im Würfelvorschlag', () => {
+      expect(textOf(dialogOf({ amount: 'entered', roll: cure.roll }, 1), 1)).toBe('1W8 + 5');
+    });
+
+    it('Given ein Merkmal, das heilt, Then zählt der Bonus nicht', () => {
+      expect(textOf(dialogOf({ amount: 'entered', roll: { dice: '2W6' } }), 1)).toBe('2W6');
+    });
+
+    it('Given Vampirgriff, Then kommt der Bonus nach dem Halbieren', () => {
+      const drain = { amount: 'entered', roll: { dice: '3W6', half: true } } as const;
+
+      expect(textOf(dialogOf(drain, 3), 3)).toBe('characters.spells.halfOf + 5');
+    });
+
+    it('Given Heilung mit festem Betrag, Then ist er samt Bonus vorbelegt', () => {
+      expect(healingPrefillOf(dialogOf({ amount: 70, perSlotAbove: 10 }, 6), 6, slotOption(7))).toBe('89');
+    });
+
+    it('Given Massen-Heilung, Then kommt der Bonus je Ziel neben den Vorrat', () => {
+      const { healing } = dialogOf({ amount: 'entered', shared: { total: 700 } }, 9);
+      const bonus = healing === null ? null : sharedBonusOf(healing, healingCastOf(9, slotOption(9)));
+
+      expect([healing?.sharedTotal, bonus]).toEqual([700, 11]);
+    });
+
+    it('Given Wiederbeleben, Then bleibt es bei 1 TP', () => {
+      expect(healingPrefillOf(dialogOf({ amount: 1, withoutBonus: true }, 3), 3, slotOption(3))).toBe('1');
+    });
+  });
+
   it('Given ein Zauber zweier Klassen, Then zählt das Attribut der Klasse, für die er dasteht', () => {
     const casterSheet = {
       ...sheet,
@@ -289,6 +354,7 @@ describe('Heilen und Beschwören im Dialog', () => {
     option: { poolId: 'spellSlot:1', label: '1', remaining: 1, slotLevel: 1 },
     targetIds: [],
     healing: '',
+    healingShares: {},
     temporaryHitPoints: '',
     creatureId: null,
     count: '1',
@@ -365,6 +431,38 @@ describe('Heilen und Beschwören im Dialog', () => {
 
   it('Given kein freier Platz, Then ist Wirken gesperrt', () => {
     expect(castBlocked(dialogOf(cure), ENTRY, choice({ option: undefined }))).toBe(true);
+  });
+
+  describe('mit einem Vorrat zum Aufteilen', () => {
+    const preserveLife = {
+      ...dialogOf(cure),
+      targets: { allies: 99, perSlotAbove: 0 },
+      healing: { prefill: null, perSlotAbove: 0, sharedTotal: 10 },
+    } as const;
+    const shared = (healingShares: Record<string, string>) =>
+      choice({ option: undefined, targetIds: ['elaria', 'marik'], healingShares });
+
+    it.each([
+      ['alles verteilt ist', { elaria: '4', marik: '6' }, false],
+      ['zu viel verteilt ist', { elaria: '5', marik: '6' }, true],
+      ['ein Ziel leer ausgeht', { elaria: '4' }, true],
+    ])('Given 10 TP, When %s, Then ist Auslösen gesperrt: %j → %s', (_, shares, blocked) => {
+      expect(castBlocked(preserveLife, FEATURE_ENTRY, shared(shares))).toBe(blocked);
+    });
+
+    it('Then schickt das Kommando nur die Anteile der gewählten Ziele', () => {
+      const change = castChangeOf(FEATURE_ENTRY, preserveLife, shared({ elaria: '4', marik: '6', wolf: '9' }));
+
+      expect(change).toEqual({
+        kind: 'useFeature',
+        featureId: 'talent',
+        targetIds: ['elaria', 'marik'],
+        healingShares: [
+          { targetId: 'elaria', amount: 4 },
+          { targetId: 'marik', amount: 6 },
+        ],
+      });
+    });
   });
 
   it('Given eine Beschwörung, Then schickt das Kommando Kreatur und Anzahl', () => {
@@ -461,6 +559,7 @@ describe('Wahl, Zustände, Selbst und höhere Grade im Dialog', () => {
     option: option(1),
     targetIds: ['elaria'],
     healing: '',
+    healingShares: {},
     temporaryHitPoints: '',
     creatureId: null,
     count: '1',

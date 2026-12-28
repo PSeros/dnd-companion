@@ -28,6 +28,14 @@ export type Sense = (typeof SENSES)[number];
 /** Halber Übungsbonus, abgerundet (Alleskönner) oder aufgerundet (Bemerkenswerter Athlet 2014) */
 export type HalfRounding = 'down' | 'up';
 
+/** Zusätzliche TP bei jedem Heilzauber ab dem 1. Grad: `base` + `perSpellLevel` × Grad (Jünger des Lebens) */
+export interface HealingBonus {
+  readonly base: number;
+  readonly perSpellLevel: number;
+  /** Nur mit einem Zauberplatz gewirkt (2024), nicht aus einem Gegenstand oder ohne Platz */
+  readonly slotOnly?: true;
+}
+
 /** Eine mechanische Änderung durch einen Effekt, ein Merkmal oder einen Gegenstand. */
 export type EffectChange =
   | { readonly kind: 'd20Bonus'; readonly scope: D20Scope; readonly amount: number }
@@ -70,7 +78,11 @@ export type EffectChange =
   /** Ein W20 unter `value` zählt als `value` (Verlässliches Talent); `proficientOnly`: nur bei geübten Würfen */
   | { readonly kind: 'minimumRoll'; readonly scope: D20Scope; readonly value: number; readonly proficientOnly: boolean }
   /** Waffenangriffe treffen ab diesem W20-Ergebnis kritisch (Verbesserter kritischer Treffer: 19). */
-  | { readonly kind: 'criticalRange'; readonly minimum: number };
+  | { readonly kind: 'criticalRange'; readonly minimum: number }
+  /** Heilzauber des Trägers stellen mehr TP wieder her (Jünger des Lebens). */
+  | { readonly kind: 'healingBonus'; readonly bonus: HealingBonus }
+  /** Heilzauber des Trägers brauchen keinen Wurf: Jeder Würfel zählt voll (Höchste Heilung). */
+  | { readonly kind: 'maximumHealing' };
 
 export type StatChange = Extract<EffectChange, { kind: 'stat' }>;
 

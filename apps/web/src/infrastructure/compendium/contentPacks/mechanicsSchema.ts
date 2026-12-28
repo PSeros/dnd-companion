@@ -208,6 +208,14 @@ export const effectSchema = z
       .extend({ value: z.int().min(2).max(MAX_D20), proficientOnly: z.boolean().default(false) })
       .optional(),
     criticalRange: z.int().min(2).max(MAX_D20).optional(),
+    healingBonus: z
+      .strictObject({
+        base: z.int().min(0).max(MAX_BONUS).default(0),
+        perSpellLevel: z.int().min(0).max(MAX_BONUS).default(0),
+        slotOnly: z.literal(true).optional(),
+      })
+      .optional(),
+    maximumHealing: z.literal(true).optional(),
     weaponDice: z.strictObject({ dice, ...weaponDiceFields }).optional(),
     abilityScore: abilityScoreSchema.optional(),
     wildShape: wildShapeSchema.optional(),

@@ -4,7 +4,7 @@ import type { DamageDefenses, DamageType } from '../combat/damage';
 import type { HitPoints } from '../combat/hitPoints';
 import type { EffectCondition } from '../effects/effect';
 import type { CreatureThreat } from '../effects/d20Scope';
-import type { Sense, SpecialMovementMode } from '../effects/effectChange';
+import type { HealingBonus, Sense, SpecialMovementMode } from '../effects/effectChange';
 import type { WeaponCondition } from '../effects/weaponCondition';
 import type { ProficiencyLevel } from '../proficiency/proficiencyLevel';
 import type { Skill } from '../proficiency/skill';
@@ -36,6 +36,13 @@ export interface SpellcastingValue {
   readonly ability: Ability;
   readonly saveDc: number;
   readonly attackBonus: number;
+}
+
+/** Was Merkmale an den Heilzaubern des Wirkenden ändern */
+export interface SpellHealing {
+  readonly bonuses: readonly HealingBonus[];
+  /** Jeder Heilwürfel zählt mit seiner höchsten Zahl (Höchste Heilung). */
+  readonly maximized: boolean;
 }
 
 export type OtherSpeeds = Readonly<Partial<Record<SpecialMovementMode, number>>>;
@@ -91,6 +98,8 @@ export interface DerivedSheet {
   readonly hitDice: readonly HitDicePool[];
   readonly casterLevel: number;
   readonly spellcasting: readonly SpellcastingValue[];
+  /** Was zu den eigenen Heilzaubern dazukommt; der Dialog rechnet es in den Würfelvorschlag */
+  readonly spellHealing: SpellHealing;
   /** Zauberplätze, Paktplätze und Merkmal-Ressourcen */
   readonly resources: readonly ResourceValue[];
   /** Für die Waffenangriffe im Inventar */

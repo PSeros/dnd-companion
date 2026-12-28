@@ -13,6 +13,7 @@ describe('rollPromptOf', () => {
       bonus: 3,
       openModifier: false,
       half: false,
+      bonusAfterHalf: 0,
     });
   });
 

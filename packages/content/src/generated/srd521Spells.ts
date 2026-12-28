@@ -1027,7 +1027,8 @@ export const SRD521_SPELLS: readonly Spell[] = [
             "perSlotAbove": 0
           },
           "amount": 5,
-          "perSlotAbove": 5
+          "perSlotAbove": 5,
+          "withoutBonus": true
         }
       ],
       "toggles": [],
@@ -6657,7 +6658,10 @@ export const SRD521_SPELLS: readonly Spell[] = [
             "allies": 99,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "shared": {
+            "total": 700
+          }
         },
         {
           "kind": "removeConditions",
@@ -10621,7 +10625,8 @@ export const SRD521_SPELLS: readonly Spell[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": 1
+          "amount": 1,
+          "withoutBonus": true
         }
       ],
       "toggles": [],
@@ -12540,7 +12545,8 @@ export const SRD521_SPELLS: readonly Spell[] = [
             "allies": 1,
             "perSlotAbove": 0
           },
-          "amount": 1
+          "amount": 1,
+          "withoutBonus": true
         }
       ],
       "toggles": [],

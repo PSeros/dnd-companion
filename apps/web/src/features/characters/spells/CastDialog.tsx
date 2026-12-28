@@ -10,6 +10,7 @@ import {
   ChargesLeft,
   ChoicePicker,
   HealingField,
+  HealingSharesField,
   SlotButton,
   SummonFields,
   TargetPicker,
@@ -31,7 +32,8 @@ import {
   needsComrades,
   reachableTargets,
 } from './spellsPresenter';
-import { type DialogRoll, rollText } from './rollPresenter';
+import { sharedBonusOf, sharedOut } from './healingChoice';
+import { type DialogRoll, healingCastOf, rollText } from './rollPresenter';
 import { summonableCreatures, summonMaximumOf } from './summonPresenter';
 import type { StateChange } from '@dnd/application';
 import type { EffectCondition } from '@dnd/domain';
@@ -140,12 +142,23 @@ function CastForm(props: CastContentProps & { readonly candidates: readonly Cast
   const [option, setOption] = useState(options.find(isOptionAvailable));
   const [targetIds, setTargetIds] = useState(initialTargetIds(dialog, targets));
   const [healing, setHealing] = useState(healingPrefillOf(dialog, entry.level, option));
+  const [healingShares, setHealingShares] = useState<Readonly<Record<string, string>>>({});
   const [temporaryHitPoints, setTemporaryHitPoints] = useState('');
   const [creatureId, setCreatureId] = useState<string | null>(null);
   const [count, setCount] = useState('1');
   const [variant, setVariant] = useState<string | null>(null);
   const [condition, setCondition] = useState<EffectCondition | null>(null);
-  const choice = { option, targetIds, healing, temporaryHitPoints, creatureId, count, variant, condition };
+  const choice = {
+    option,
+    targetIds,
+    healing,
+    healingShares,
+    temporaryHitPoints,
+    creatureId,
+    count,
+    variant,
+    condition,
+  };
   const rollOf = (roll: DialogRoll | undefined) =>
     roll === undefined ? null : rollText(roll, { level: entry.level, option, t: tRoot });
   const toggle = (id: string) =>
@@ -182,7 +195,17 @@ function CastForm(props: CastContentProps & { readonly candidates: readonly Cast
           onChoose={setCondition}
         />
       )}
-      {dialog.healing !== null && (
+      {dialog.healing?.sharedTotal !== undefined && (
+        <HealingSharesField
+          targets={targets.filter(({ id }) => targetIds.includes(id))}
+          total={dialog.healing.sharedTotal}
+          spent={sharedOut(choice)}
+          bonus={sharedBonusOf(dialog.healing, healingCastOf(entry.level, option))}
+          shares={healingShares}
+          onChange={(id, value) => setHealingShares({ ...healingShares, [id]: value })}
+        />
+      )}
+      {dialog.healing !== null && dialog.healing.sharedTotal === undefined && (
         <HealingField roll={rollOf(dialog.healing.roll)} value={healing} onChange={setHealing} />
       )}
       {dialog.enteredTemporaryHitPoints && (

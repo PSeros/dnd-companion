@@ -35,6 +35,10 @@ const recharges = z
 const reach = {
   targetIds: z.array(z.string().min(1).max(MAX_ID_LENGTH)).max(MAX_TARGETS).optional(),
   healing: amount.optional(),
+  healingShares: z
+    .array(z.strictObject({ targetId: z.string().min(1).max(MAX_ID_LENGTH), amount }))
+    .max(MAX_TARGETS)
+    .optional(),
   temporaryHitPoints: amount.optional(),
   summon: z
     .strictObject({ creatureId: z.string().min(1).max(MAX_ID_LENGTH), count: z.int().min(1).max(MAX_CALLED_AT_ONCE) })

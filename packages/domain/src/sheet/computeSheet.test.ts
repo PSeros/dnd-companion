@@ -511,4 +511,15 @@ describe('computeSheet – halbe Übung und Mindestwurf', () => {
 
     expect(sheet.criticalRange).toBe(18);
   });
+
+  it('Given Jünger des Lebens und Höchste Heilung, Then stehen beide für die Heilzauber am Bogen', () => {
+    const input = withFeature(
+      { kind: 'healingBonus', bonus: { base: 2, perSpellLevel: 1 } },
+      { kind: 'maximumHealing' },
+    );
+
+    const sheet = computeSheet(input, rested, ruleset2014);
+
+    expect(sheet.spellHealing).toEqual({ bonuses: [{ base: 2, perSpellLevel: 1 }], maximized: true });
+  });
 });

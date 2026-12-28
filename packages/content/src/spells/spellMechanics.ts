@@ -85,6 +85,11 @@ export function heal(targets: ActionTargets, amount: 'entered' | number): EntryA
   return { kind: 'heal', targets, amount };
 }
 
+/** Wer mit 1 TP zurückkehrt, wird nicht geheilt: Heilboni zählen nicht. */
+function revive(targets: ActionTargets): EntryAction {
+  return { kind: 'heal', targets, amount: 1, withoutBonus: true };
+}
+
 /** Am Tisch gewürfelt und eingetippt; der Dialog zeigt, was zu würfeln ist. */
 export function rolledHeal(targets: ActionTargets, roll: AmountRoll): EntryAction {
   return { kind: 'heal', targets, amount: 'entered', roll };
@@ -193,7 +198,7 @@ export const VAMPIRIC_TOUCH = spell(
   marker(SELF, concentration(ONE_MINUTE)),
 );
 /** Zurück mit 1 TP; die Heilung setzt auch die Todesrettungswürfe zurück. */
-export const REVIVIFY = spell(heal(ONE_ALLY, 1));
+export const REVIVIFY = spell(revive(ONE_ALLY));
 
 /** Das Zeichen hält, solange die temporären TP da sind (2014 höchstens eine Stunde); 2024 wirkt der Zauber nur sofort. */
 export const FALSE_LIFE_2014 = spell(
@@ -229,7 +234,7 @@ export const AID = spell(
       changes: [add('hitPointMaximum', 5 * (minSlot - 1))],
     })),
   },
-  { kind: 'heal', targets: allies(3, 0), amount: 5, perSlotAbove: 5 },
+  { kind: 'heal', targets: allies(3, 0), amount: 5, perSlotAbove: 5, withoutBonus: true },
 );
 
 export const PROTECTION_FROM_POISON = spell(
@@ -458,8 +463,8 @@ const PENALTY_2014: readonly EffectChange[] = [
 ];
 const PENALTY_2024: readonly EffectChange[] = [{ kind: 'd20Bonus', scope: {}, amount: -4 }];
 
-export const RAISE_DEAD_2014 = spell(revivalPenalty(PENALTY_2014), heal(ONE_ALLY, 1));
-export const RAISE_DEAD_2024 = spell(revivalPenalty(PENALTY_2024), heal(ONE_ALLY, 1));
+export const RAISE_DEAD_2014 = spell(revivalPenalty(PENALTY_2014), revive(ONE_ALLY));
+export const RAISE_DEAD_2024 = spell(revivalPenalty(PENALTY_2024), revive(ONE_ALLY));
 export const RESURRECTION_2014 = spell(revivalPenalty(PENALTY_2014));
 export const RESURRECTION_2024 = spell(revivalPenalty(PENALTY_2024));
 
@@ -470,9 +475,12 @@ export function healSpell(endedConditions: readonly EffectCondition[]): EntryMec
   );
 }
 
-/** Die 700 TP verteilt der Tisch; der Dialog nimmt einen Betrag für alle Ziele. */
+/** 700 TP, die der Wirkende unter den Zielen aufteilt */
 export function massHeal(endedConditions: readonly EffectCondition[]): EntryMechanics {
-  return spell(heal(ANY_ALLIES, 'entered'), cure(ANY_ALLIES, endedConditions, 'all'));
+  return spell(
+    { kind: 'heal', targets: ANY_ALLIES, amount: 'entered', shared: { total: 700 } },
+    cure(ANY_ALLIES, endedConditions, 'all'),
+  );
 }
 
 /** „Gegen Gift immun“ heißt auch: nicht vergiftet. Das TP-Maximum (+2W10) bleibt am Tisch. */

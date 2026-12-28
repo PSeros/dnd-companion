@@ -75,6 +75,47 @@ const RECOVERY_HANDS = wizardFeature('Probehände', {
     cost: { pool: 'wizard.arcaneRecovery', amount: 'entered' },
   },
 });
+/** Wie Leben erhalten: 5 TP je Stufe, aufgeteilt, höchstens bis zur Hälfte */
+const PRESERVE = wizardFeature('Probeleben', {
+  name: '',
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [
+      {
+        kind: 'heal',
+        targets: { allies: 99, perSlotAbove: 0 },
+        amount: 'entered',
+        shared: { total: 0, perLevel: 5 },
+        upToHalf: true,
+      },
+    ],
+  },
+});
+/** Wie Massen-Heilung, nur kleiner */
+const HEALING_FLOOD = aSpell({
+  name: 'Probeflut',
+  level: 1,
+  classes: ['cleric'],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    actions: [{ kind: 'heal', targets: { allies: 99, perSlotAbove: 0 }, amount: 'entered', shared: { total: 4 } }],
+  },
+});
+const FLOOD_GIFT = wizardFeature('Probequell', {
+  name: '',
+  effects: [
+    {
+      target: 'sheet',
+      change: { kind: 'healingBonus', bonus: { base: 1, perSpellLevel: 1 } },
+      when: null,
+      per: null,
+    },
+  ],
+  mechanics: {
+    ...NO_ENTRY_MECHANICS,
+    grants: { spells: [{ name: 'Probeflut', uses: 1, recharge: 'longRest' }], savingThrows: [] },
+  },
+});
 const MAGE_ARMOR = aSpell({ name: 'Magierrüstung', level: 1 });
 const SHIELD_OF_FAITH = aSpell({ name: 'Schild des Glaubens', level: 1, classes: ['cleric'] });
 const DARKNESS = aSpell({ name: 'Dunkelheit', level: 2 });
@@ -110,7 +151,15 @@ const GIFT_POOL = `grant:${GIFT.id}:wunden-heilen`;
 async function aParty() {
   const bed = new CharacterTestbed({
     ...CHARACTER_CATALOG,
-    spells: [...(CHARACTER_CATALOG.spells ?? []), CURE_WOUNDS, MAGE_ARMOR, SHIELD_OF_FAITH, DARKNESS, SLEEP],
+    spells: [
+      ...(CHARACTER_CATALOG.spells ?? []),
+      CURE_WOUNDS,
+      HEALING_FLOOD,
+      MAGE_ARMOR,
+      SHIELD_OF_FAITH,
+      DARKNESS,
+      SLEEP,
+    ],
     features: [
       ...(CHARACTER_CATALOG.features ?? []),
       SHARP_SHOT,
@@ -118,6 +167,8 @@ async function aParty() {
       GIFT,
       RECOVERY_SHIELD,
       RECOVERY_HANDS,
+      PRESERVE,
+      FLOOD_GIFT,
       AT_WILL,
       FROM_RECOVERY,
       LATER,
@@ -255,6 +306,74 @@ describe('Auslösen mit Kosten aus einer Klassenressource', () => {
     await change({ kind: 'useFeature', featureId: RECOVERY_HANDS.id, targetIds: [elaria], healing: 1 });
 
     expect(await recoveryLeft(view)).toBe(0);
+  });
+});
+
+describe('Heilung zum Aufteilen', () => {
+  const preserve = (...healingShares: { readonly targetId: string; readonly amount: number }[]): StateChange => ({
+    kind: 'useFeature',
+    featureId: PRESERVE.id,
+    targetIds: healingShares.map(({ targetId }) => targetId),
+    healingShares,
+  });
+
+  /** Beide liegen bei 0 TP. */
+  async function aDownedParty() {
+    const party = await aParty();
+    await party.change({ kind: 'damage', amount: 10 });
+    await party.changeMarik({ kind: 'damage', amount: 10 });
+    return party;
+  }
+
+  it('Given Stufe 1, When 5 TP aufgeteilt werden, Then bekommt jeder seinen Anteil', async () => {
+    const { elaria, marik, change, view, marikState } = await aDownedParty();
+    const before = (await view()).character.state.hitPoints;
+
+    await change(preserve({ targetId: elaria, amount: 1 }, { targetId: marik, amount: 3 }));
+
+    expect([before, (await view()).character.state.hitPoints, (await marikState()).hitPoints]).toEqual([0, 1, 3]);
+  });
+
+  it('Given Stufe 1, When 6 TP verteilt werden, Then wird abgelehnt', async () => {
+    const { elaria, marik, change } = await aDownedParty();
+
+    await expect(change(preserve({ targetId: elaria, amount: 3 }, { targetId: marik, amount: 3 }))).rejects.toThrow(
+      InvalidCastTargetsError,
+    );
+  });
+
+  it('Given Marik bei 0 TP, When mehr auf ihn geht als bis zur Hälfte fehlt, Then verfällt der Rest', async () => {
+    const { marik, change, marikState } = await aDownedParty();
+
+    await change(preserve({ targetId: marik, amount: 5 }));
+
+    expect((await marikState()).hitPoints).toBe(3);
+  });
+
+  it('Given ein Zauber mit Vorrat und ein Heilbonus, Then bekommt jedes Ziel den Bonus zusätzlich', async () => {
+    const { elaria, marik, change, view, marikState } = await aDownedParty();
+    const healingShares = [
+      { targetId: elaria, amount: 1 },
+      { targetId: marik, amount: 3 },
+    ];
+
+    await change({
+      kind: 'castSpell',
+      spellId: HEALING_FLOOD.id,
+      poolId: `grant:${FLOOD_GIFT.id}:probeflut`,
+      targetIds: [elaria, marik],
+      healingShares,
+    });
+
+    expect([(await view()).character.state.hitPoints, (await marikState()).hitPoints]).toEqual([3, 5]);
+  });
+
+  it('Given ein Betrag für alle statt Anteilen, Then wird abgelehnt', async () => {
+    const { elaria, change } = await aDownedParty();
+
+    await expect(
+      change({ kind: 'useFeature', featureId: PRESERVE.id, targetIds: [elaria], healing: 3 }),
+    ).rejects.toThrow(InvalidCastTargetsError);
   });
 });
 

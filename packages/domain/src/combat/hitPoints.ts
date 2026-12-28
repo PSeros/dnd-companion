@@ -35,6 +35,11 @@ export function heal(hitPoints: HitPoints, amount: number): HitPoints {
   return { ...hitPoints, current: Math.min(hitPoints.maximum, hitPoints.current + amount) };
 }
 
+/** Wie viel noch fehlt, bis die Hälfte des Maximums erreicht ist; darüber 0 */
+export function healableToHalf({ current, maximum }: Pick<HitPoints, 'current' | 'maximum'>): number {
+  return Math.max(0, Math.floor(maximum / 2) - current);
+}
+
 /** Temporäre TP stapeln nicht: Es zählt der höhere Wert. */
 export function grantTemporaryHitPoints(hitPoints: HitPoints, amount: number): HitPoints {
   return { ...hitPoints, temporary: Math.max(hitPoints.temporary, amount) };

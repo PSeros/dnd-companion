@@ -8,7 +8,8 @@ type D20Change = Extract<
   { readonly kind: 'd20Bonus' | 'd20Dice' | 'rollMode' | 'autoFail' | 'halfProficiency' | 'minimumRoll' }
 >;
 type WeaponChange = Extract<EffectChange, { readonly kind: 'weaponBonus' | 'weaponDamageDice' | 'criticalRange' }>;
-type ValueChange = Exclude<EffectChange, D20Change | WeaponChange>;
+type HealingChange = Extract<EffectChange, { readonly kind: 'healingBonus' | 'maximumHealing' }>;
+type ValueChange = Exclude<EffectChange, D20Change | WeaponChange | HealingChange>;
 
 const D20_KINDS: readonly EffectChange['kind'][] = [
   'd20Bonus',
@@ -25,6 +26,9 @@ export function effectText(change: EffectChange, t: Translate): string {
   if (isD20Change(change)) {
     return d20Text(change, t);
   }
+  if (isHealingChange(change)) {
+    return healingText(change, t);
+  }
   return isWeaponChange(change) ? weaponText(change, t) : valueText(change, t);
 }
 
@@ -34,6 +38,19 @@ function isD20Change(change: EffectChange): change is D20Change {
 
 function isWeaponChange(change: EffectChange): change is WeaponChange {
   return WEAPON_KINDS.includes(change.kind);
+}
+
+function isHealingChange(change: EffectChange): change is HealingChange {
+  return change.kind === 'healingBonus' || change.kind === 'maximumHealing';
+}
+
+function healingText(change: HealingChange, t: Translate): string {
+  return change.kind === 'maximumHealing'
+    ? t('itemEditor.effects.maximumHealingText')
+    : t('itemEditor.effects.healingBonusText', {
+        base: change.bonus.base,
+        perSpellLevel: change.bonus.perSpellLevel,
+      });
 }
 
 function d20Text(change: D20Change, t: Translate): string {

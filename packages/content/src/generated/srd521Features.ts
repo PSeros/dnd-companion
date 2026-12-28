@@ -1815,7 +1815,21 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "healingBonus",
+          "bonus": {
+            "base": 2,
+            "perSpellLevel": 1,
+            "slotOnly": true
+          }
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Domäne des Lebens",
@@ -1835,7 +1849,12 @@ export const SRD521_FEATURES: readonly Feature[] = [
             "allies": 99,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "shared": {
+            "total": 0,
+            "perLevel": 5
+          },
+          "upToHalf": true
         }
       ],
       "toggles": [],
@@ -1909,7 +1928,16 @@ export const SRD521_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "maximumHealing"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "kind": "subclassFeature",
     "origin": "Domäne des Lebens",

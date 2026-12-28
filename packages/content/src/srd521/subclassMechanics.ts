@@ -44,10 +44,22 @@ export const SRD521_SUBCLASS_MECHANICS: CuratedMechanics = {
       },
     }),
   },
+  'Domäne des Lebens|Jünger des Lebens': {
+    effects: [onSheet({ kind: 'healingBonus', bonus: { base: 2, perSpellLevel: 1, slotOnly: true } })],
+  },
+  'Domäne des Lebens|Höchste Heilung': { effects: [onSheet({ kind: 'maximumHealing' })] },
   'Domäne des Lebens|Leben erhalten': {
     ...entry({
       cost: { pool: 'cleric.channelDivinity', amount: 1 },
-      actions: [{ kind: 'heal', targets: { allies: 99, perSlotAbove: 0 }, amount: 'entered' }],
+      actions: [
+        {
+          kind: 'heal',
+          targets: { allies: 99, perSlotAbove: 0 },
+          amount: 'entered',
+          shared: { total: 0, perLevel: 5 },
+          upToHalf: true,
+        },
+      ],
     }),
   },
   'Zirkel des Landes|Zirkelzauber des Landes': { ...swappableOptionChoice('Zirkelzauber des Landes', fixed(1)) },

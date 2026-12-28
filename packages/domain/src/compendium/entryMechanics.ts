@@ -71,6 +71,12 @@ export interface TemporaryHitPointsAmount {
   readonly perSlotAbove?: number;
 }
 
+/** Ein Vorrat, den der Wirkende unter den Zielen aufteilt: `total` plus `perLevel` je Klassenstufe (Leben erhalten: 5) */
+export interface SharedHealing {
+  readonly total: number;
+  readonly perLevel?: number;
+}
+
 /**
  * Was für einen eingetippten Betrag gewürfelt wird, nur zur Anzeige („3W8 + 4“). `diceByLevel` ([ab Stufe, Würfel]) und
  * `perLevel` folgen der Klassenstufe des Merkmals; `half`: nur die Hälfte zählt (Vampirgriff).
@@ -113,6 +119,12 @@ export type EntryAction =
       readonly targets: ActionTargets;
       readonly amount: 'entered' | number;
       readonly perSlotAbove?: number;
+      /** Stellt keine TP wieder her, sondern erhöht oder setzt sie (Beistand, Wiederbeleben): Heilboni zählen nicht. */
+      readonly withoutBonus?: true;
+      /** Statt eines Betrags je Ziel */
+      readonly shared?: SharedHealing;
+      /** Heilt niemanden über die Hälfte seines TP-Maximums hinaus (Leben erhalten). */
+      readonly upToHalf?: true;
       readonly roll?: AmountRoll;
     }
   | {

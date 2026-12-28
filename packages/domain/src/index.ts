@@ -117,6 +117,7 @@ export * from './sheet/d20Adjustment';
 export * from './sheet/derivedSheet';
 export * from './sheet/sheetInput';
 export * from './spellcasting/amountRoll';
+export * from './spellcasting/spellHealing';
 export * from './spellcasting/castEffects';
 export * from './spellcasting/castSpell';
 export * from './spellcasting/spellcastingProgression';

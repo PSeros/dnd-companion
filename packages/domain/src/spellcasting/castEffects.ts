@@ -190,6 +190,25 @@ export function fixedHealing(heal: HealAction, cast: CastLevel): number | null {
   return heal.amount === 'entered' ? null : heal.amount + (heal.perSlotAbove ?? 0) * slotsAbove(cast);
 }
 
+/** So viel vom Vorrat bekommt dieses Ziel. */
+export interface HealingShare {
+  readonly targetId: string;
+  readonly amount: number;
+}
+
+/** Jedes Ziel bekommt genau einen Anteil, zusammen höchstens den Vorrat. */
+export function assertHealingShares(
+  shares: readonly HealingShare[],
+  limits: { readonly targetIds: readonly string[]; readonly total: number },
+): void {
+  const targets = new Set(shares.map(({ targetId }) => targetId));
+  const spent = shares.reduce((sum, { amount }) => sum + amount, 0);
+  const complete = shares.length === limits.targetIds.length && limits.targetIds.every((id) => targets.has(id));
+  if (!complete || spent > limits.total) {
+    throw new InvalidCastTargetsError();
+  }
+}
+
 /** Die gewählte Kreatur, soweit sie für die Anzahl zählt */
 export type SummonChoice = Pick<Monster, 'id' | 'challengeRating'>;
 

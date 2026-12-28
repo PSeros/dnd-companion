@@ -92,6 +92,12 @@ function deathSavesAfterDamage(saves: DeathSaves, outcome: ReturnType<typeof tak
   return outcome.damagedWhileDown ? recordDamageWhileDown(saves) : saves;
 }
 
+/** Die TP, die Heilung füllt: 2014 in Tiergestalt die der Gestalt, sonst die eigenen */
+export function healedHitPoints(state: CharacterState, hitPointMaximum: number): HitPoints {
+  const form = state.wildShape?.hitPoints ?? null;
+  return form === null ? asHitPoints(state, hitPointMaximum) : { ...form, temporary: 0 };
+}
+
 /** 2014 heilt die Tiergestalt mit eigenen TP; wer bei 0 TP Heilung erhält, kommt zu sich (auch nach dem Tod). */
 export function healCharacter(state: CharacterState, amount: number, hitPointMaximum: number): CharacterState {
   assertAmount(amount);

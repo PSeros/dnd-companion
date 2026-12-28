@@ -130,6 +130,8 @@ Werte in `effects`:
   `swimming`, `jumping`, `breakingDoors`, `examining`, `silentMovement`, `sphereOfAnnihilation`.
 - `halfProficiency: { test: abilityCheck, rounding: down }` (halber Übungsbonus auf ungeübte Würfe, `rounding: up`
   rundet auf), `minimumRoll: { value: 10, test: abilityCheck, proficientOnly: true }`, `criticalRange: 19`.
+- Heilzauber des Charakters: `healingBonus: { base: 2, perSpellLevel: 1 }` rechnet 2 + Grad in den Würfelvorschlag
+  (Jünger des Lebens; `slotOnly: true` nur mit Zauberplatz), `maximumHealing: true` zählt jeden Heilwürfel voll.
 - `weaponAttack`/`weaponDamage` für Waffenangriffe, `weaponDice: { dice: 1W8, type: radiant }` für Zusatzwürfel bei
   Treffern. Mit `against: dragons` (Kreaturenart wie oben) oder `onNatural20: true` steht der Zusatzschaden nur als
   Hinweis am Angriff.

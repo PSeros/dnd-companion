@@ -57,7 +57,13 @@ export function changesOf(apply: PackChanges): ConvertedChanges {
 
 /** Eine passive Wirkung; das Schema lässt genau einen Wert zu, die Reihenfolge hier ist darum gleichgültig. */
 export function sheetChangeOf(effect: PackEffect, name: string): Valued {
-  return formulaOrDefense(effect, name) ?? traitOf(effect) ?? d20EffectOf(effect) ?? statEffectOf(effect);
+  return (
+    formulaOrDefense(effect, name) ??
+    healingOf(effect) ??
+    traitOf(effect) ??
+    d20EffectOf(effect) ??
+    statEffectOf(effect)
+  );
 }
 
 function statEffectOf(effect: PackEffect): Valued {
@@ -88,6 +94,16 @@ function formulaOrDefense(effect: PackEffect, name: string): Valued | null {
     return fixed({ kind: 'damageDefense', defense: 'immunity', damageType: effect.immunity });
   }
   return effect.conditionImmunity === undefined ? null : fixed(conditionImmunity(effect.conditionImmunity));
+}
+
+/** Was zu den eigenen Heilzaubern dazukommt */
+function healingOf(effect: PackEffect): Valued | null {
+  if (effect.healingBonus !== undefined) {
+    const { base, perSpellLevel, slotOnly } = effect.healingBonus;
+    const bonus = { base, perSpellLevel, ...(slotOnly === undefined ? {} : { slotOnly }) };
+    return fixed({ kind: 'healingBonus', bonus });
+  }
+  return effect.maximumHealing === undefined ? null : fixed({ kind: 'maximumHealing' });
 }
 
 /** Sinne, Bewegungsarten, Krit-Bereich und Zusatzwürfel */

@@ -1,5 +1,6 @@
 import type { Character } from '../character/character';
-import { grantCharacterTemporaryHitPoints, healCharacter } from '../combat/characterHitPoints';
+import { grantCharacterTemporaryHitPoints, healCharacter, healedHitPoints } from '../combat/characterHitPoints';
+import { healableToHalf, type HitPoints } from '../combat/hitPoints';
 import type { Monster } from '../compendium/monster';
 import {
   grantCompanionTemporaryHitPoints,
@@ -119,17 +120,32 @@ function heroAfterTime(
     : passed;
 }
 
-export function healTargets(
-  character: Character,
-  healing: { readonly targetIds: readonly string[]; readonly amount: number; readonly maximum: number },
-  now: Date,
-): Character {
-  const { targetIds, amount, maximum } = healing;
-  const state = targetIds.includes(character.id) ? healCharacter(character.state, amount, maximum) : character.state;
-  const companions = character.companions.map((companion) =>
-    targetIds.includes(companion.id) ? healCompanion(companion, amount) : companion,
+export interface TargetHealing {
+  readonly targetIds: readonly string[];
+  readonly amount: number;
+  /** TP-Maximum des Charakters; Wesen kennen ihres selbst */
+  readonly maximum: number;
+  readonly upToHalf?: true;
+}
+
+export function healTargets(character: Character, healing: TargetHealing, now: Date): Character {
+  const { targetIds, maximum } = healing;
+  const state = character.state;
+  const amount = targetIds.includes(character.id) ? healingFor(healedHitPoints(state, maximum), healing) : 0;
+  const companions = character.companions.map((companion) => {
+    const healed = targetIds.includes(companion.id) ? healingFor(companion.hitPoints, healing) : 0;
+    return healed === 0 ? companion : healCompanion(companion, healed);
+  });
+  return withHolders(
+    character,
+    { state: amount === 0 ? state : healCharacter(state, amount, maximum), companions },
+    now,
   );
-  return withHolders(character, { state, companions }, now);
+}
+
+/** 0, wenn die Heilung bei der Hälfte endet und das Ziel schon darüber liegt */
+function healingFor(hitPoints: HitPoints, { amount, upToHalf }: TargetHealing): number {
+  return upToHalf === true ? Math.min(amount, healableToHalf(hitPoints)) : amount;
 }
 
 export function grantTemporaryHitPointsTo(

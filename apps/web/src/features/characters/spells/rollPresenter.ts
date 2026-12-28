@@ -1,4 +1,13 @@
-import { type AmountRoll, type DerivedSheet, type EntryMechanics, rollPromptOf } from '@dnd/domain';
+import {
+  type AmountRoll,
+  type DerivedSheet,
+  type EntryMechanics,
+  type HealAction,
+  type HealingCast,
+  rollPromptOf,
+  type SpellHealing,
+  withSpellHealing,
+} from '@dnd/domain';
 import { castLevelOf, type CastOption } from './castOptions';
 
 type Translate = (key: string, values?: Record<string, string | number>) => string;
@@ -7,16 +16,22 @@ type Translate = (key: string, values?: Record<string, string | number>) => stri
 export interface DialogRoll {
   readonly roll: AmountRoll;
   readonly modifier: number | null;
+  /** Nur bei Heilzaubern: was Merkmale des Wirkenden dazugeben */
+  readonly spellHealing?: SpellHealing;
 }
 
 /** Was der Dialog vom Bogen braucht */
-export type DialogSheet = Pick<DerivedSheet, 'level' | 'abilities' | 'spellcasting'>;
+export type DialogSheet = Pick<DerivedSheet, 'level' | 'abilities' | 'spellcasting' | 'spellHealing'>;
 
 /** `prefill` null heißt, der Betrag wird am Tisch gewürfelt und eingetippt. */
 export interface DialogHealing {
   readonly prefill: number | null;
   readonly perSlotAbove: number;
   readonly roll?: DialogRoll;
+  /** Für den festen Betrag; beim Wurf steht es an `roll`. */
+  readonly spellHealing?: SpellHealing;
+  /** So viele TP teilt der Wirkende unter den Zielen auf; ohne bekommt jedes denselben Betrag. */
+  readonly sharedTotal?: number;
 }
 
 interface RollContext {
@@ -24,15 +39,38 @@ interface RollContext {
   readonly className?: string;
 }
 
-export function healingOf(mechanics: EntryMechanics, context: RollContext): DialogHealing | null {
+/** Heilboni gelten nur für Zauber, nicht für Merkmale und Tränke. */
+interface HealingContext extends RollContext {
+  readonly isSpell: boolean;
+}
+
+export function healingOf(mechanics: EntryMechanics, context: HealingContext): DialogHealing | null {
   const heal = mechanics.actions.find((action) => action.kind === 'heal');
-  return heal === undefined
-    ? null
-    : {
-        prefill: heal.amount === 'entered' ? null : heal.amount,
-        perSlotAbove: heal.perSlotAbove ?? 0,
-        ...(heal.roll === undefined ? {} : { roll: dialogRollOf(heal.roll, context) }),
-      };
+  if (heal === undefined) {
+    return null;
+  }
+  const bonus = spellHealingFor(heal, context);
+  return {
+    prefill: heal.amount === 'entered' ? null : heal.amount,
+    perSlotAbove: heal.perSlotAbove ?? 0,
+    ...(heal.shared === undefined ? {} : { sharedTotal: heal.shared.total }),
+    ...(heal.roll === undefined ? bonus : { roll: { ...dialogRollOf(heal.roll, context), ...bonus } }),
+  };
+}
+
+function spellHealingFor(
+  heal: HealAction,
+  { isSpell, sheet }: HealingContext,
+): { readonly spellHealing?: SpellHealing } {
+  return isSpell && heal.withoutBonus !== true ? { spellHealing: sheet.spellHealing } : {};
+}
+
+/** Nur Zauberplätze haben Vorrat und Grad; ein Talent wirkt ohne Grad, ein Gegenstand ohne Vorrat. */
+export function healingCastOf(level: number, option: CastOption | undefined): HealingCast {
+  return {
+    cast: castLevelOf(level, option),
+    withSlot: option !== undefined && option.poolId !== null && option.slotLevel !== null,
+  };
 }
 
 export function temporaryHitPointsRollOf(
@@ -51,15 +89,17 @@ function dialogRollOf(roll: AmountRoll, { sheet, className }: RollContext): Dial
 
 /** „3W8 + 4“ für den gewählten Platz */
 export function rollText(
-  { roll, modifier }: DialogRoll,
+  { roll, modifier, spellHealing }: DialogRoll,
   context: { readonly level: number; readonly option: CastOption | undefined; readonly t: Translate },
 ): string {
   const { t } = context;
-  const prompt = rollPromptOf(roll, { cast: castLevelOf(context.level, context.option), modifier });
+  const cast = healingCastOf(context.level, context.option);
+  const plain = rollPromptOf(roll, { cast: cast.cast, modifier });
+  const prompt = spellHealing === undefined ? plain : withSpellHealing(plain, spellHealing, cast);
   const { dice, bonus } = prompt;
   const number = dice === null ? String(bonus) : signedPart(bonus);
   const text = `${dice ?? ''}${number}${prompt.openModifier ? ` + ${t('characters.spells.openModifier')}` : ''}`;
-  return prompt.half ? t('characters.spells.halfOf', { roll: text }) : text;
+  return prompt.half ? `${t('characters.spells.halfOf', { roll: text })}${signedPart(prompt.bonusAfterHalf)}` : text;
 }
 
 function signedPart(bonus: number): string {

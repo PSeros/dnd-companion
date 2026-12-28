@@ -1,4 +1,4 @@
-import type { EntryAction, EntryGrants } from '../compendium/entryMechanics';
+import type { EntryAction, EntryGrants, HealAction } from '../compendium/entryMechanics';
 import type { Feature, FeatureEffect } from '../compendium/feature';
 import { resolveScaledChange, type ScaleContext } from '../effects/scaledChange';
 import { rollAtLevel } from '../spellcasting/amountRoll';
@@ -38,7 +38,15 @@ function scaledEffect(effect: FeatureEffect, context: ScaleContext): FeatureEffe
   return change === null ? [] : [{ ...rest, change }];
 }
 
+function withSharedAtLevel(action: HealAction, level: number): HealAction {
+  const { total = 0, perLevel = 0 } = action.shared ?? {};
+  return { ...action, shared: { total: total + perLevel * level } };
+}
+
 function scaledAction(action: EntryAction, context: ScaleContext): EntryAction {
+  if (action.kind === 'heal' && action.shared !== undefined) {
+    return withSharedAtLevel(action, context.level);
+  }
   if (action.kind === 'heal' || action.kind === 'temporaryHitPoints') {
     return action.roll === undefined ? action : { ...action, roll: rollAtLevel(action.roll, context.level) };
   }

@@ -1419,7 +1419,20 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "healingBonus",
+          "bonus": {
+            "base": 2,
+            "perSpellLevel": 1
+          }
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Jünger des Lebens",
     "kind": "subclassFeature",
@@ -1439,7 +1452,12 @@ export const SRD51_FEATURES: readonly Feature[] = [
             "allies": 99,
             "perSlotAbove": 0
           },
-          "amount": "entered"
+          "amount": "entered",
+          "shared": {
+            "total": 0,
+            "perLevel": 5
+          },
+          "upToHalf": true
         }
       ],
       "toggles": [],
@@ -1540,7 +1558,16 @@ export const SRD51_FEATURES: readonly Feature[] = [
     "featCategory": null,
     "prerequisite": null,
     "choice": null,
-    "effects": [],
+    "effects": [
+      {
+        "target": "sheet",
+        "change": {
+          "kind": "maximumHealing"
+        },
+        "when": null,
+        "per": null
+      }
+    ],
     "uses": null,
     "name": "Höchste Heilung",
     "kind": "subclassFeature",

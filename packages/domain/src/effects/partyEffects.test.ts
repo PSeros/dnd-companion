@@ -184,6 +184,29 @@ describe('healTargets', () => {
     expect([result.state.hitPoints, result.companions[0]?.hitPoints.current]).toEqual([5, 5]);
   });
 
+  it.each([
+    [30, 10],
+    [3, 8],
+  ])('Given 5 von 20 TP und Heilung bis zur Hälfte, When %i geheilt werden, Then sind es %i', (amount, expected) => {
+    const result = healTargets(wounded(), { targetIds: ['elaria'], amount, maximum: 20, upToHalf: true }, NOW);
+
+    expect(result.state.hitPoints).toBe(expected);
+  });
+
+  it('Given schon mehr als die Hälfte, When bis zur Hälfte geheilt wird, Then bleibt es dasselbe Objekt', () => {
+    const character = wounded();
+
+    expect(healTargets(character, { targetIds: ['elaria'], amount: 3, maximum: 8, upToHalf: true }, NOW)).toBe(
+      character,
+    );
+  });
+
+  it('Given ein Wesen mit 2 von 10 TP, When bis zur Hälfte geheilt wird, Then sind es 5', () => {
+    const healing = { targetIds: ['wolf'], amount: 9, maximum: 20, upToHalf: true } as const;
+
+    expect(healTargets(wounded([hurtWolf]), healing, NOW).companions[0]?.hitPoints.current).toBe(5);
+  });
+
   it('Given kein Ziel dabei, When geheilt wird, Then bleibt es dasselbe Objekt', () => {
     const character = wounded();
 

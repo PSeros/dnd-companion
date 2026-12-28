@@ -12,6 +12,8 @@ export interface RollPrompt {
   /** Der Modifikator zählt, steht aber nicht fest (ein Zauber ohne zaubernde Klasse). */
   readonly openModifier: boolean;
   readonly half: boolean;
+  /** Kommt erst nach dem Halbieren dazu; ohne `half` immer 0 */
+  readonly bonusAfterHalf: number;
 }
 
 /** `modifier`: der Attributsmodifikator zu `roll.ability`; null, wenn es keinen gibt */
@@ -26,6 +28,7 @@ export function rollPromptOf(
     bonus: (roll.bonus ?? 0) + (roll.bonusPerSlotAbove ?? 0) * above + (usesModifier ? (context.modifier ?? 0) : 0),
     openModifier: usesModifier && context.modifier === null,
     half: roll.half === true,
+    bonusAfterHalf: 0,
   };
 }
 

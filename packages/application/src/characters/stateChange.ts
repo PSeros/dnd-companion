@@ -22,6 +22,7 @@ import {
   grantPoolId,
   healCharacter,
   healWildShapeWithSlot,
+  type HealingShare,
   type HitDie,
   type Inventory,
   type Monster,
@@ -99,6 +100,8 @@ export interface CastReach {
   readonly targetIds?: readonly string[];
   /** Eingetippte Heilung je Ziel */
   readonly healing?: number;
+  /** Heilung aus einem Vorrat, aufgeteilt auf die Ziele (Leben erhalten) */
+  readonly healingShares?: readonly HealingShare[];
   /** Eingetippte temporäre TP je Ziel (Falsches Leben) */
   readonly temporaryHitPoints?: number;
   readonly summon?: CastSummon;
@@ -136,7 +139,7 @@ export interface StateChangeContext extends ItemContext {
   /** Die Merkmale des Charakters */
   readonly features: readonly Feature[];
   /** Für Wirkungen, die mit Stufe oder Attribut wachsen; null, solange der Bogen nicht berechnet werden kann */
-  readonly casterSheet: Pick<DerivedSheet, 'level' | 'abilities'> | null;
+  readonly casterSheet: Pick<DerivedSheet, 'level' | 'abilities' | 'spellHealing'> | null;
   /** Für Wesen, die mit dem Beschwörer wachsen; null, solange der Bogen nicht berechnet werden kann */
   readonly summoner: Summoner | null;
   /** An seinem Zug laufen Schalter mit Dauer herunter. */

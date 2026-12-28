@@ -1471,6 +1471,8 @@
       "summons": "Ruft ein Wesen",
       "amount": "Betrag",
       "temporaryAmount": "Temporäre TP",
+      "shared": "Aufteilen",
+      "sharedCount": "{spent} von {total} TP",
       "halfOf": "Hälfte von {roll}",
       "openModifier": "Modifikator",
       "variant": "Wahl",
@@ -2055,6 +2057,8 @@
         "truesight": "Wahrsicht"
       },
       "conditionImmunityText": "Immun gegen {condition}",
+      "healingBonusText": "Heilzauber: +{base} und +{perSpellLevel} je Grad",
+      "maximumHealingText": "Heilzauber: jeder Würfel zählt voll",
       "halfProficiencyText": {
         "down": "Halber Übungsbonus auf ungeübte {scope}",
         "up": "Halber Übungsbonus (aufgerundet) auf ungeübte {scope}"

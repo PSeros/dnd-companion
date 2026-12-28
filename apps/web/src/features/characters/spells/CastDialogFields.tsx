@@ -97,6 +97,62 @@ export function HealingField(props: AmountFieldProps) {
   );
 }
 
+/** Ein Vorrat, den der Wirkende auf die gewählten Ziele verteilt: je Ziel ein Feld */
+export function HealingSharesField(props: {
+  readonly targets: readonly CastTarget[];
+  readonly total: number;
+  readonly spent: number;
+  /** Kommt bei jedem Ziel zum Anteil dazu und zählt nicht zum Vorrat (Jünger des Lebens) */
+  readonly bonus: number;
+  readonly shares: Readonly<Record<string, string>>;
+  readonly onChange: (id: string, value: string) => void;
+}) {
+  const t = useTranslations('characters.spells');
+  const { spent, total } = props;
+  return (
+    <>
+      <div className="flex justify-between text-xs text-muted-foreground">
+        <span>{t('shared')}</span>
+        <span className={cn('font-semibold', spent > total ? 'text-destructive' : 'text-buff-foreground')}>
+          {t('sharedCount', { spent, total })}
+        </span>
+      </div>
+      {props.targets.map((target) => (
+        <HealingShareRow
+          key={target.id}
+          name={target.name}
+          bonus={props.bonus}
+          value={props.shares[target.id] ?? ''}
+          onChange={(value) => props.onChange(target.id, value)}
+        />
+      ))}
+    </>
+  );
+}
+
+function HealingShareRow(props: {
+  readonly name: string;
+  readonly bonus: number;
+  readonly value: string;
+  readonly onChange: (value: string) => void;
+}) {
+  const t = useTranslations('characters.spells');
+  return (
+    <label className="flex items-center gap-2 text-sm text-heading">
+      <Heart aria-hidden className="size-4 shrink-0 text-destructive" />
+      <span className="min-w-0 flex-1 truncate">{props.name}</span>
+      <Input
+        inputMode="numeric"
+        value={props.value}
+        onChange={(event) => props.onChange(event.target.value)}
+        placeholder={t('amount')}
+        className="w-24"
+      />
+      {props.bonus > 0 && <strong className="shrink-0 text-buff-foreground">+ {props.bonus}</strong>}
+    </label>
+  );
+}
+
 /** Temporäre TP, am Tisch gewürfelt */
 export function TemporaryHitPointsField(props: AmountFieldProps) {
   const t = useTranslations('characters.spells');

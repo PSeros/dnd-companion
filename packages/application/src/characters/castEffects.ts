@@ -1,5 +1,6 @@
 import {
   assertCastTargets,
+  assertHealingShares,
   type CastLevel,
   type Character,
   conditionsToRemove,
@@ -15,8 +16,10 @@ import {
   baseLevelOf,
   findPool,
   fixedHealing,
+  healingBonusOf,
   grantTemporaryHitPointsTo,
   type HealAction,
+  type HealingShare,
   healTargets,
   InvalidCastTargetsError,
   maximumTargets,
@@ -207,18 +210,54 @@ function applyEffect(party: readonly Character[], action: EffectAction, run: Cas
   );
 }
 
-/** Eingetippt kommt der Betrag aus dem Dialog, sonst gilt der feste Betrag des Eintrags. */
 function applyHealing(party: readonly Character[], action: HealAction, run: CastRun): readonly Character[] {
+  const { hitPointMaximumOf, now } = run.party;
+  const limit = action.upToHalf === undefined ? {} : { upToHalf: action.upToHalf };
+  return healingSharesOf(action, run).reduce(
+    (current, { targetId, amount }) =>
+      current.map((hero) =>
+        healTargets(hero, { targetIds: [targetId], amount, maximum: hitPointMaximumOf(hero), ...limit }, now),
+      ),
+    party,
+  );
+}
+
+/** Aus einem Vorrat bekommt jedes Ziel seinen Anteil, sonst alle denselben Betrag. */
+function healingSharesOf(action: HealAction, run: CastRun): readonly HealingShare[] {
   const { targetIds, change } = run;
   if (targetIds.length === 0) {
-    return party;
+    return [];
   }
-  const amount = change.healing ?? fixedHealing(action, run.level);
+  if (action.shared !== undefined) {
+    const shares = change.healingShares ?? [];
+    assertHealingShares(shares, { targetIds, total: action.shared.total });
+    const bonus = sharedBonusOf(run);
+    return shares.map(({ targetId, amount }) => ({ targetId, amount: amount + bonus }));
+  }
+  const amount = healingAmountOf(action, run);
+  return targetIds.map((targetId) => ({ targetId, amount }));
+}
+
+/**
+ * Heilboni kommen je Ziel zum Anteil dazu, ohne den Vorrat zu belasten. Bei einem Betrag für alle stecken sie schon im
+ * eingetippten Wert.
+ */
+function sharedBonusOf({ entry, change, level, party }: CastRun): number {
+  const { casterSheet } = party.context;
+  if (entry.source !== 'spell' || casterSheet === null) {
+    return 0;
+  }
+  const withSlot = change.kind === 'castSpell' && level.slotLevel !== null;
+  return healingBonusOf(casterSheet.spellHealing, { cast: level, withSlot });
+}
+
+/** Eingetippt kommt der Betrag aus dem Dialog, sonst gilt der feste Betrag des Eintrags. */
+function healingAmountOf(action: HealAction, run: CastRun): number {
+  const amount = run.change.healing ?? fixedHealing(action, run.level);
   if (amount === null) {
     throw new InvalidCastTargetsError();
   }
-  const { hitPointMaximumOf, now } = run.party;
-  return party.map((hero) => healTargets(hero, { targetIds, amount, maximum: hitPointMaximumOf(hero) }, now));
+  return amount;
 }
 
 function applyTemporaryHitPoints(
